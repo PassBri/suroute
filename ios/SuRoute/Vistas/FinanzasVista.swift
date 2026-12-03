@@ -17,6 +17,21 @@ struct FinanzasVista: View {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 16) {
                             ResumenMes(ym: String(Fecha.iso().prefix(7)))
+                            // Registro: todo lo anotado, por año, mes, semana o día
+                            NavigationLink(value: RutaFin.registro(.mes, Fecha.iso())) {
+                                Hoja {
+                                    HStack(spacing: 12) {
+                                        Image(systemName: "list.bullet.rectangle").font(.title2).foregroundStyle(Tema.burdeos)
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text(L("reg_titulo")).font(.headline).foregroundStyle(Tema.tinta)
+                                            Text(L("reg_mes_btn_d")).font(.footnote).foregroundStyle(Tema.tintaSuave)
+                                        }
+                                        Spacer()
+                                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Tema.tintaSuave)
+                                    }
+                                }
+                            }
+                            .buttonStyle(.plain)
                             Hoja {
                                 HStack {
                                     Text(L("cu_mes_a_mes")).font(.headline)
@@ -68,6 +83,7 @@ struct FinanzasVista: View {
                 case .dia(let f): DiaFin(fecha: f)
                 case .negocios: NegociosVista()
                 case .negocio(let n, let lugar): NegocioVista(neg: n, lugar: lugar)
+                case .registro(let e, let f): RegistroFinVista(escala: e, fecha: Fecha.de(f) ?? Date())
                 }
             }
             .onChange(of: fase) { _, f in if f == .active { fin.revisarCierre() } else { fin.ultimoUso = min(fin.ultimoUso, Date()) } }
@@ -75,7 +91,7 @@ struct FinanzasVista: View {
     }
 }
 
-enum RutaFin: Hashable { case mes(String), dia(String), negocios, negocio(NegocioItem, String) }
+enum RutaFin: Hashable { case mes(String), dia(String), negocios, negocio(NegocioItem, String), registro(EscalaReg, String) }
 
 /// El mes actual en una hoja: lo disponible, lo que entró y salió, y «Registrar hoy».
 private struct ResumenMes: View {
@@ -127,6 +143,11 @@ private struct MesFin: View {
                 Fila(L("cu_ing"), t.ing); Fila(L("cu_gas"), t.gas); Fila(L("cu_aho"), t.aho); Fila(L("cu_inv"), t.inv); Fila(L("cu_gen"), t.gen)
                 Fila(L("cu_disp"), t.disp, fuerte: true)
             }
+            Section {
+                NavigationLink(value: RutaFin.registro(.mes, ym + "-01")) {
+                    Label(L("reg_mes_btn", Fecha.nombreMes(Int(ym.suffix(2)) ?? 1).lowercased()), systemImage: "list.bullet.rectangle")
+                }
+            } footer: { Text(L("reg_mes_btn_d")) }
             Section(L("cu_dia_a_dia")) {
                 ForEach(dias, id: \.self) { f in
                     let x = Movs.totales(f)

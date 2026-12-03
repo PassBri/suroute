@@ -3428,4 +3428,29 @@
     <string name="bja_por_submetas">По подцелям: %1$d %%</string>
     <string name="bja_usar_submetas">Брать значение подцелей</string>
     <string name="bja_ajustar_camp">Прогресс лагеря: %1$d %%. Нажмите, чтобы задать вручную</string>
+    <string name="reg_titulo">Журнал</string>
+    <string name="reg_anio">Год</string>
+    <string name="reg_mes">Месяц</string>
+    <string name="reg_semana">Неделя</string>
+    <string name="reg_dia">День</string>
+    <string name="reg_semana_de">Неделя с %1$s по %2$s</string>
+    <string name="reg_total">Всего доступно</string>
+    <string name="reg_solo">Только: %1$s</string>
+    <string name="reg_ver_todo">Показать всё</string>
+    <string name="reg_reciente">Сначала новые</string>
+    <string name="reg_antiguo">Сначала старые</string>
+    <string name="reg_vacio">За этот период пока ничего не записано.</string>
+    <string name="reg_vacio_tipo">За этот период нет: %1$s.</string>
+    <string name="reg_anotar">Записать операцию</string>
+    <string name="reg_cada_mes">Каждый месяц</string>
+    <string name="reg_programado">Запланировано</string>
+    <string name="reg_abrir">Журнал: всё, что вы записали</string>
+    <string name="reg_mes_btn">Журнал: %1$s</string>
+    <string name="reg_mes_btn_d">Каждая операция, день за днём</string>
+    <plurals name="reg_movs">
+        <item quantity="one">%d операция</item>
+        <item quantity="few">%d операции</item>
+        <item quantity="many">%d операций</item>
+        <item quantity="other">%d операций</item>
+    </plurals>
 </resources>

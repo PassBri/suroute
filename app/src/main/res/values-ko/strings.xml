@@ -3428,4 +3428,27 @@
     <string name="bja_por_submetas">하위 목표 기준: %1$d%%</string>
     <string name="bja_usar_submetas">하위 목표 값 사용</string>
     <string name="bja_ajustar_camp">캠프 진행률: %1$d%%. 탭하여 직접 설정</string>
+    <string name="reg_titulo">기록</string>
+    <string name="reg_anio">연</string>
+    <string name="reg_mes">월</string>
+    <string name="reg_semana">주</string>
+    <string name="reg_dia">일</string>
+    <string name="reg_semana_de">%1$s~%2$s 주</string>
+    <string name="reg_total">사용 가능 합계</string>
+    <string name="reg_solo">%1$s만</string>
+    <string name="reg_ver_todo">모두 보기</string>
+    <string name="reg_reciente">최신순</string>
+    <string name="reg_antiguo">오래된 순</string>
+    <string name="reg_vacio">이 기간에는 아직 기록이 없습니다.</string>
+    <string name="reg_vacio_tipo">이 기간에 %1$s 항목이 없습니다.</string>
+    <string name="reg_anotar">거래 기록하기</string>
+    <string name="reg_cada_mes">매월</string>
+    <string name="reg_programado">예정</string>
+    <string name="reg_abrir">기록: 적어 둔 모든 것</string>
+    <string name="reg_mes_btn">%1$s 기록</string>
+    <string name="reg_mes_btn_d">모든 거래를 날짜별로 보기</string>
+    <plurals name="reg_movs">
+        <item quantity="one">%d건</item>
+        <item quantity="other">%d건</item>
+    </plurals>
 </resources>

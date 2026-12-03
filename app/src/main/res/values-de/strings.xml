@@ -3428,4 +3428,27 @@
     <string name="bja_por_submetas">Aus den Teilzielen: %1$d %%</string>
     <string name="bja_usar_submetas">Wert der Teilziele verwenden</string>
     <string name="bja_ajustar_camp">Fortschritt des Lagers: %1$d %%. Tippen, um ihn von Hand zu setzen</string>
+    <string name="reg_titulo">Verlauf</string>
+    <string name="reg_anio">Jahr</string>
+    <string name="reg_mes">Monat</string>
+    <string name="reg_semana">Woche</string>
+    <string name="reg_dia">Tag</string>
+    <string name="reg_semana_de">Woche vom %1$s bis %2$s</string>
+    <string name="reg_total">Verfügbar gesamt</string>
+    <string name="reg_solo">Nur %1$s</string>
+    <string name="reg_ver_todo">Alle zeigen</string>
+    <string name="reg_reciente">Neueste zuerst</string>
+    <string name="reg_antiguo">Älteste zuerst</string>
+    <string name="reg_vacio">In diesem Zeitraum ist noch nichts eingetragen.</string>
+    <string name="reg_vacio_tipo">Keine %1$s in diesem Zeitraum.</string>
+    <string name="reg_anotar">Buchung eintragen</string>
+    <string name="reg_cada_mes">Jeden Monat</string>
+    <string name="reg_programado">Geplant</string>
+    <string name="reg_abrir">Verlauf: alles Eingetragene</string>
+    <string name="reg_mes_btn">Verlauf %1$s</string>
+    <string name="reg_mes_btn_d">Jede Buchung, Tag für Tag</string>
+    <plurals name="reg_movs">
+        <item quantity="one">%d Buchung</item>
+        <item quantity="other">%d Buchungen</item>
+    </plurals>
 </resources>

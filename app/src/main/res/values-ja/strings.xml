@@ -3428,4 +3428,27 @@
     <string name="bja_por_submetas">サブ目標から：%1$d%%</string>
     <string name="bja_usar_submetas">サブ目標の値を使う</string>
     <string name="bja_ajustar_camp">キャンプの進み具合：%1$d%%。タップして手動で設定</string>
+    <string name="reg_titulo">記録</string>
+    <string name="reg_anio">年</string>
+    <string name="reg_mes">月</string>
+    <string name="reg_semana">週</string>
+    <string name="reg_dia">日</string>
+    <string name="reg_semana_de">%1$s〜%2$s の週</string>
+    <string name="reg_total">使える合計</string>
+    <string name="reg_solo">%1$s のみ</string>
+    <string name="reg_ver_todo">すべて表示</string>
+    <string name="reg_reciente">新しい順</string>
+    <string name="reg_antiguo">古い順</string>
+    <string name="reg_vacio">この期間はまだ何も記録されていません。</string>
+    <string name="reg_vacio_tipo">この期間に%1$sはありません。</string>
+    <string name="reg_anotar">記録する</string>
+    <string name="reg_cada_mes">毎月</string>
+    <string name="reg_programado">予定</string>
+    <string name="reg_abrir">記録：書き留めたすべて</string>
+    <string name="reg_mes_btn">%1$sの記録</string>
+    <string name="reg_mes_btn_d">すべての取引を日ごとに見る</string>
+    <plurals name="reg_movs">
+        <item quantity="one">%d 件</item>
+        <item quantity="other">%d 件</item>
+    </plurals>
 </resources>

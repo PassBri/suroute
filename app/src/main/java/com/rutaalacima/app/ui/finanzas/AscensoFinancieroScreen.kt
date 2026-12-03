@@ -483,6 +483,9 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
     }
     /** Hasta cuándo queda abierto el módulo tras la huella (5 minutos o hasta salir de la app). */
     var abiertoHasta by mutableStateOf(0L)
+    /** Registro: el tipo por el que se filtra la lista (null = todo) y si va primero lo más antiguo. */
+    var filtroRegistro by mutableStateOf<String?>(null)
+    var registroViejos by mutableStateOf(false)
     val abierto get() = System.currentTimeMillis() < abiertoHasta
     /** El ojo: es el mismo de toda la app (Discreto) y se recuerda en este teléfono. */
     var oculto: Boolean
@@ -577,14 +580,16 @@ sealed interface NivelCuentas {
     data object HitosN : NivelCuentas
     /** Mi negocio: las cuentas de cada negocio, aparte de las finanzas personales. */
     data object NegocioN : NivelCuentas
+    /** Registro: todo lo anotado, por año, mes, semana o día (escala: anio|mes|semana|dia). */
+    data class RegistroN(val escala: String, val f: LocalDate) : NivelCuentas
 
-    fun codigo(): String = when (this) { Balance -> "b"; is Anio -> "a:$a"; is Mes -> "m:$ym"; is Dia -> "d:$f"; DeudasN -> "deudas"; PatrimonioN -> "patrimonio"; is SaludN -> if (a == null) "salud" else "salud:$a"; GraficaN -> "grafica"; MetasN -> "metasfin"; FijosN -> "fijos"; HitosN -> "hitos"; NegocioN -> "negocio" }
-    fun arriba(): NivelCuentas? = when (this) { Balance -> null; is Anio -> Balance; is Mes -> Anio(ym.year); is Dia -> Mes(YearMonth.from(f)); DeudasN, PatrimonioN, is SaludN, GraficaN, MetasN, FijosN, HitosN, NegocioN -> Balance }
+    fun codigo(): String = when (this) { Balance -> "b"; is Anio -> "a:$a"; is Mes -> "m:$ym"; is Dia -> "d:$f"; DeudasN -> "deudas"; PatrimonioN -> "patrimonio"; is SaludN -> if (a == null) "salud" else "salud:$a"; GraficaN -> "grafica"; MetasN -> "metasfin"; FijosN -> "fijos"; HitosN -> "hitos"; NegocioN -> "negocio"; is RegistroN -> "r:$escala,$f" }
+    fun arriba(): NivelCuentas? = when (this) { Balance -> null; is Anio -> Balance; is Mes -> Anio(ym.year); is Dia -> Mes(YearMonth.from(f)); DeudasN, PatrimonioN, is SaludN, GraficaN, MetasN, FijosN, HitosN, NegocioN, is RegistroN -> Balance }
 
     companion object {
         fun de(c: String?): NivelCuentas = runCatching {
             val (t, v) = (c ?: "b").split(":", limit = 2).let { it[0] to it.getOrElse(1) { "" } }
-            when (t) { "a" -> Anio(v.toInt()); "m" -> Mes(YearMonth.parse(v)); "d" -> Dia(LocalDate.parse(v)); "deudas" -> DeudasN; "patrimonio" -> PatrimonioN; "salud" -> SaludN(v.toIntOrNull()); "grafica" -> GraficaN; "metasfin" -> MetasN; "fijos" -> FijosN; "hitos" -> HitosN; "negocio" -> NegocioN; else -> Balance }
+            when (t) { "a" -> Anio(v.toInt()); "m" -> Mes(YearMonth.parse(v)); "d" -> Dia(LocalDate.parse(v)); "deudas" -> DeudasN; "patrimonio" -> PatrimonioN; "salud" -> SaludN(v.toIntOrNull()); "grafica" -> GraficaN; "metasfin" -> MetasN; "fijos" -> FijosN; "hitos" -> HitosN; "negocio" -> NegocioN; "r" -> v.split(",").let { RegistroN(EscalaReg.de(it[0]).codigo, LocalDate.parse(it[1])) }; else -> Balance }
         }.getOrDefault(Balance)
     }
 }
@@ -703,6 +708,7 @@ fun AscensoFinancieroScreen(inicial: String?, onBack: () -> Unit, onAprende: () 
             val perfilB by vm.perfil.collectAsStateWithLifecycle(initialValue = com.rutaalacima.app.data.local.PerfilEntity())
             BarraFinanzas(nivel, libro, plata, ir, nacimiento = perfilB.anioNacimiento, vida = perfilB.esperanzaVida ?: 100, onInforme = { InformeFinanciero.imprimir(ctxB, libro); com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(listoB) }) { verdeR ->
                 // Herramientas (antes en la barra de arriba): deshacer, rehacer, ocultar montos, candado y descargar el análisis
+                BotonRiel(ICONO_REGISTRO, stringResource(R.string.reg_abrir), nivel is NivelCuentas.RegistroN, verdeR) { ir(registroDesde(nivel)) }
                 val deshecho = stringResource(R.string.cu_deshecho); val rehecho = stringResource(R.string.cu_rehecho)
                 BotonRiel(Icons.AutoMirrored.Filled.Undo, stringResource(R.string.cu_deshacer_ultimo), false, verdeR, enabled = vm.puedeDeshacer) {
                     vm.deshacer { if (it) com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(deshecho) } }
@@ -753,6 +759,7 @@ fun AscensoFinancieroScreen(inicial: String?, onBack: () -> Unit, onAprende: () 
                         NivelCuentas.HitosN -> item(key = "hitos-solo") { HitosBalance(libro, plata, vm) }
                         NivelCuentas.NegocioN -> item(key = "negocio-solo") { NegocioPantalla(libro, plata, vm) }
                         is NivelCuentas.SaludN -> saludNivel(n.a, libro, plata, ir)
+                        is NivelCuentas.RegistroN -> registro(n, libro, plata, ir)
                         NivelCuentas.GraficaN -> item(key = "grafica-sola") { if (libro.dias.isEmpty()) RutaCard { Text(stringResource(R.string.gr_vacia), style = MaterialTheme.typography.bodyMedium) } else GraficaAscensoCard(libro, plata) }
                     }
                 }
@@ -779,6 +786,7 @@ private fun Migas(n: NivelCuentas, ir: (NivelCuentas) -> Unit) {
             NivelCuentas.NegocioN -> add(stringResource(R.string.ng_titulo) to n)
             is NivelCuentas.SaludN -> add(stringResource(R.string.cu_salud) to n)
             NivelCuentas.GraficaN -> add(stringResource(R.string.gr_titulo) to n)
+            is NivelCuentas.RegistroN -> add(stringResource(R.string.reg_titulo) to n)
             else -> {}
         }
     }
@@ -787,6 +795,7 @@ private fun Migas(n: NivelCuentas, ir: (NivelCuentas) -> Unit) {
         is NivelCuentas.Anio -> NivelCuentas.Anio(n.a - 1) to NivelCuentas.Anio(n.a + 1)
         is NivelCuentas.Mes -> NivelCuentas.Mes(n.ym.minusMonths(1)) to NivelCuentas.Mes(n.ym.plusMonths(1))
         is NivelCuentas.Dia -> NivelCuentas.Dia(n.f.minusDays(1)) to NivelCuentas.Dia(n.f.plusDays(1))
+        is NivelCuentas.RegistroN -> EscalaReg.de(n.escala).let { e -> NivelCuentas.RegistroN(n.escala, moverReg(e, n.f, -1)) to NivelCuentas.RegistroN(n.escala, moverReg(e, n.f, 1)) }
         else -> null
     }
     Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -1054,6 +1063,7 @@ private fun LazyListScope.balance(libro: Libro, plata: (Double) -> String, ir: (
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilledTonalButton(onClick = { ir(NivelCuentas.Dia(hoy())) }, Modifier.weight(1f)) { Text(stringResource(R.string.cu_hoy), maxLines = 1) }
             FilledTonalButton(onClick = { ir(NivelCuentas.Mes(YearMonth.from(hoy()))) }, Modifier.weight(1f)) { Text(nombreMes(hoy().monthValue), maxLines = 1) }
+            FilledTonalButton(onClick = { ir(NivelCuentas.RegistroN(EscalaReg.MES.codigo, hoy())) }, Modifier.weight(1f)) { Text(stringResource(R.string.reg_titulo), maxLines = 1) }
         }
     }
     // Las tarjetas del balance, en el orden que eligió la persona (igual que la web: "fin#orden-balance")
@@ -1165,6 +1175,18 @@ private fun LazyListScope.mes(ym: YearMonth, libro: Libro, plata: (Double) -> St
     }
     if (!ym.isAfter(YearMonth.from(hoyF)) && com.rutaalacima.app.domain.model.Fijos.ausentes(libro.fijos, ym.toString()).isNotEmpty())
         item(key = "fijos-antes") { AvisoFijosAntes(ym, libro, vm) }
+    item(key = "reg-entrada") {
+        androidx.compose.material3.OutlinedCard(onClick = { ir(NivelCuentas.RegistroN(EscalaReg.MES.codigo, ym.atDay(1))) }, modifier = Modifier.fillMaxWidth()) {
+            Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(ICONO_REGISTRO, null, tint = MaterialTheme.colorScheme.primary); Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.reg_mes_btn, nombreMes(ym.monthValue).lowercase()), style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.reg_mes_btn_d), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null)
+            }
+        }
+    }
     item(key = "tabla") {
         RutaCard {
             Row(verticalAlignment = Alignment.CenterVertically) {

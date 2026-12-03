@@ -3428,4 +3428,27 @@
     <string name="bja_por_submetas">Dai sotto-obiettivi: %1$d %%</string>
     <string name="bja_usar_submetas">Usa quello dei sotto-obiettivi</string>
     <string name="bja_ajustar_camp">Avanzamento del campo: %1$d %%. Tocca per impostarlo a mano</string>
+    <string name="reg_titulo">Registro</string>
+    <string name="reg_anio">Anno</string>
+    <string name="reg_mes">Mese</string>
+    <string name="reg_semana">Settimana</string>
+    <string name="reg_dia">Giorno</string>
+    <string name="reg_semana_de">Settimana dal %1$s al %2$s</string>
+    <string name="reg_total">Totale disponibile</string>
+    <string name="reg_solo">Solo %1$s</string>
+    <string name="reg_ver_todo">Vedi tutto</string>
+    <string name="reg_reciente">Prima i più recenti</string>
+    <string name="reg_antiguo">Prima i più vecchi</string>
+    <string name="reg_vacio">Ancora niente annotato in questo periodo.</string>
+    <string name="reg_vacio_tipo">Nessun %1$s in questo periodo.</string>
+    <string name="reg_anotar">Annota un movimento</string>
+    <string name="reg_cada_mes">Ogni mese</string>
+    <string name="reg_programado">Programmato</string>
+    <string name="reg_abrir">Registro: tutto ciò che hai annotato</string>
+    <string name="reg_mes_btn">Registro di %1$s</string>
+    <string name="reg_mes_btn_d">Vedi ogni movimento, giorno per giorno</string>
+    <plurals name="reg_movs">
+        <item quantity="one">%d movimento</item>
+        <item quantity="other">%d movimenti</item>
+    </plurals>
 </resources>

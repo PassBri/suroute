@@ -3428,4 +3428,31 @@
     <string name="bja_por_submetas">حسب الأهداف الفرعية: %1$d%%</string>
     <string name="bja_usar_submetas">استخدام قيمة الأهداف الفرعية</string>
     <string name="bja_ajustar_camp">تقدّم المخيّم: %1$d%%. المس لضبطه يدويًا</string>
+    <string name="reg_titulo">السجل</string>
+    <string name="reg_anio">سنة</string>
+    <string name="reg_mes">شهر</string>
+    <string name="reg_semana">أسبوع</string>
+    <string name="reg_dia">يوم</string>
+    <string name="reg_semana_de">أسبوع %1$s إلى %2$s</string>
+    <string name="reg_total">إجمالي المتاح</string>
+    <string name="reg_solo">%1$s فقط</string>
+    <string name="reg_ver_todo">عرض الكل</string>
+    <string name="reg_reciente">الأحدث أولًا</string>
+    <string name="reg_antiguo">الأقدم أولًا</string>
+    <string name="reg_vacio">لا يوجد شيء مسجّل في هذه الفترة بعد.</string>
+    <string name="reg_vacio_tipo">لا يوجد %1$s في هذه الفترة.</string>
+    <string name="reg_anotar">سجّل حركة</string>
+    <string name="reg_cada_mes">كل شهر</string>
+    <string name="reg_programado">مجدول</string>
+    <string name="reg_abrir">السجل: كل ما دوّنته</string>
+    <string name="reg_mes_btn">سجل %1$s</string>
+    <string name="reg_mes_btn_d">شاهد كل حركة يومًا بيوم</string>
+    <plurals name="reg_movs">
+        <item quantity="one">%d حركة</item>
+        <item quantity="zero">%d حركة</item>
+        <item quantity="two">حركتان</item>
+        <item quantity="few">%d حركات</item>
+        <item quantity="many">%d حركة</item>
+        <item quantity="other">%d حركات</item>
+    </plurals>
 </resources>

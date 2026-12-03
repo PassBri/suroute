@@ -3428,4 +3428,27 @@
     <string name="bja_por_submetas">D’après les sous-objectifs : %1$d %%</string>
     <string name="bja_usar_submetas">Utiliser celui des sous-objectifs</string>
     <string name="bja_ajustar_camp">Avancement du camp : %1$d %%. Touchez pour le régler à la main</string>
+    <string name="reg_titulo">Registre</string>
+    <string name="reg_anio">Année</string>
+    <string name="reg_mes">Mois</string>
+    <string name="reg_semana">Semaine</string>
+    <string name="reg_dia">Jour</string>
+    <string name="reg_semana_de">Semaine du %1$s au %2$s</string>
+    <string name="reg_total">Total disponible</string>
+    <string name="reg_solo">Seulement : %1$s</string>
+    <string name="reg_ver_todo">Tout voir</string>
+    <string name="reg_reciente">Plus récents d’abord</string>
+    <string name="reg_antiguo">Plus anciens d’abord</string>
+    <string name="reg_vacio">Rien n’est encore noté sur cette période.</string>
+    <string name="reg_vacio_tipo">Aucun élément (%1$s) sur cette période.</string>
+    <string name="reg_anotar">Noter un mouvement</string>
+    <string name="reg_cada_mes">Chaque mois</string>
+    <string name="reg_programado">Programmé</string>
+    <string name="reg_abrir">Registre : tout ce que vous avez noté</string>
+    <string name="reg_mes_btn">Registre de %1$s</string>
+    <string name="reg_mes_btn_d">Voir chaque mouvement, jour par jour</string>
+    <plurals name="reg_movs">
+        <item quantity="one">%d mouvement</item>
+        <item quantity="other">%d mouvements</item>
+    </plurals>
 </resources>

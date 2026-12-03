@@ -3428,4 +3428,27 @@
     <string name="bja_por_submetas">按子目标：%1$d%%</string>
     <string name="bja_usar_submetas">使用子目标的数值</string>
     <string name="bja_ajustar_camp">营地进度：%1$d%%。点按可手动设置</string>
+    <string name="reg_titulo">流水记录</string>
+    <string name="reg_anio">年</string>
+    <string name="reg_mes">月</string>
+    <string name="reg_semana">周</string>
+    <string name="reg_dia">日</string>
+    <string name="reg_semana_de">%1$s 至 %2$s 这一周</string>
+    <string name="reg_total">可用总额</string>
+    <string name="reg_solo">仅%1$s</string>
+    <string name="reg_ver_todo">查看全部</string>
+    <string name="reg_reciente">最新的在前</string>
+    <string name="reg_antiguo">最早的在前</string>
+    <string name="reg_vacio">这段时间还没有任何记录。</string>
+    <string name="reg_vacio_tipo">这段时间没有%1$s。</string>
+    <string name="reg_anotar">记一笔</string>
+    <string name="reg_cada_mes">每月</string>
+    <string name="reg_programado">已排定</string>
+    <string name="reg_abrir">流水记录：你记下的一切</string>
+    <string name="reg_mes_btn">%1$s的流水记录</string>
+    <string name="reg_mes_btn_d">逐日查看每一笔</string>
+    <plurals name="reg_movs">
+        <item quantity="one">%d 笔</item>
+        <item quantity="other">%d 笔</item>
+    </plurals>
 </resources>

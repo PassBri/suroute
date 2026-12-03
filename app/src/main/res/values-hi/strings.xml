@@ -3428,4 +3428,27 @@
     <string name="bja_por_submetas">उप-लक्ष्यों से: %1$d%%</string>
     <string name="bja_usar_submetas">उप-लक्ष्यों वाला मान इस्तेमाल करें</string>
     <string name="bja_ajustar_camp">पड़ाव की प्रगति: %1$d%%. हाथ से तय करने के लिए छुएँ</string>
+    <string name="reg_titulo">रजिस्टर</string>
+    <string name="reg_anio">साल</string>
+    <string name="reg_mes">महीना</string>
+    <string name="reg_semana">हफ़्ता</string>
+    <string name="reg_dia">दिन</string>
+    <string name="reg_semana_de">%1$s से %2$s का हफ़्ता</string>
+    <string name="reg_total">कुल उपलब्ध</string>
+    <string name="reg_solo">केवल %1$s</string>
+    <string name="reg_ver_todo">सब देखें</string>
+    <string name="reg_reciente">नए पहले</string>
+    <string name="reg_antiguo">पुराने पहले</string>
+    <string name="reg_vacio">इस अवधि में अभी कुछ दर्ज नहीं है।</string>
+    <string name="reg_vacio_tipo">इस अवधि में कोई %1$s नहीं।</string>
+    <string name="reg_anotar">लेन-देन दर्ज करें</string>
+    <string name="reg_cada_mes">हर महीने</string>
+    <string name="reg_programado">निर्धारित</string>
+    <string name="reg_abrir">रजिस्टर: आपने जो कुछ दर्ज किया</string>
+    <string name="reg_mes_btn">%1$s का रजिस्टर</string>
+    <string name="reg_mes_btn_d">हर लेन-देन, दिन-ब-दिन देखें</string>
+    <plurals name="reg_movs">
+        <item quantity="one">%d लेन-देन</item>
+        <item quantity="other">%d लेन-देन</item>
+    </plurals>
 </resources>

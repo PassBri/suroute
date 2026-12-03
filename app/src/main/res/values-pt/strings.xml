@@ -3428,4 +3428,27 @@
     <string name="bja_por_submetas">Pelas submetas: %1$d %%</string>
     <string name="bja_usar_submetas">Usar o das submetas</string>
     <string name="bja_ajustar_camp">Avanço do acampamento: %1$d %%. Toque para defini-lo à mão</string>
+    <string name="reg_titulo">Registro</string>
+    <string name="reg_anio">Ano</string>
+    <string name="reg_mes">Mês</string>
+    <string name="reg_semana">Semana</string>
+    <string name="reg_dia">Dia</string>
+    <string name="reg_semana_de">Semana de %1$s a %2$s</string>
+    <string name="reg_total">Total disponível</string>
+    <string name="reg_solo">Só %1$s</string>
+    <string name="reg_ver_todo">Ver tudo</string>
+    <string name="reg_reciente">Mais recentes primeiro</string>
+    <string name="reg_antiguo">Mais antigos primeiro</string>
+    <string name="reg_vacio">Ainda não há nada anotado neste período.</string>
+    <string name="reg_vacio_tipo">Não há %1$s neste período.</string>
+    <string name="reg_anotar">Anotar um movimento</string>
+    <string name="reg_cada_mes">Todo mês</string>
+    <string name="reg_programado">Programado</string>
+    <string name="reg_abrir">Registro: tudo o que você anotou</string>
+    <string name="reg_mes_btn">Registro de %1$s</string>
+    <string name="reg_mes_btn_d">Ver cada movimento, dia a dia</string>
+    <plurals name="reg_movs">
+        <item quantity="one">%d movimento</item>
+        <item quantity="other">%d movimentos</item>
+    </plurals>
 </resources>

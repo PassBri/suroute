@@ -3428,4 +3428,27 @@
     <string name="bja_por_submetas">From sub-goals: %1$d %%</string>
     <string name="bja_usar_submetas">Use the sub-goals value</string>
     <string name="bja_ajustar_camp">Camp progress: %1$d %%. Tap to set it by hand</string>
+    <string name="reg_titulo">Log</string>
+    <string name="reg_anio">Year</string>
+    <string name="reg_mes">Month</string>
+    <string name="reg_semana">Week</string>
+    <string name="reg_dia">Day</string>
+    <string name="reg_semana_de">Week of %1$s to %2$s</string>
+    <string name="reg_total">Total available</string>
+    <string name="reg_solo">Only %1$s</string>
+    <string name="reg_ver_todo">Show all</string>
+    <string name="reg_reciente">Newest first</string>
+    <string name="reg_antiguo">Oldest first</string>
+    <string name="reg_vacio">Nothing recorded in this period yet.</string>
+    <string name="reg_vacio_tipo">No %1$s in this period.</string>
+    <string name="reg_anotar">Record a transaction</string>
+    <string name="reg_cada_mes">Every month</string>
+    <string name="reg_programado">Scheduled</string>
+    <string name="reg_abrir">Log: everything you recorded</string>
+    <string name="reg_mes_btn">%1$s log</string>
+    <string name="reg_mes_btn_d">See every transaction, day by day</string>
+    <plurals name="reg_movs">
+        <item quantity="one">%d transaction</item>
+        <item quantity="other">%d transactions</item>
+    </plurals>
 </resources>
