@@ -500,7 +500,8 @@ const DET = {
     }
     const metas = c.anuales.filter(x => x.anio === a);
     return cab(av(edad ?? "·", a < hoy.getFullYear() ? "var(--burdeos)" : a === hoy.getFullYear() ? "var(--oro)" : "#B8A99C"),
-      `${a}${edad !== null ? ` · ${edad} años` : ""}`, a < hoy.getFullYear() ? "Año vivido" : a === hoy.getFullYear() ? "Año en curso" : "Por vivir") + cuerpo(
+      `${a}${edad !== null ? ` · ${edad} años` : ""}`, a < hoy.getFullYear() ? "Año vivido" : a === hoy.getFullYear() ? "Año en curso" : "Por vivir",
+      `<button class="rb" data-acc="informeRuta" data-arg="a:${a}" aria-label="Imprimir el año" title="Imprimir el año (PDF)">${ic("imprimir")}</button>`) + cuerpo(
       `<div class="migas"><button data-sel="puntos">Mi vida en años</button> › <span>${a}</span></div>` +
       // La cinta de años y ‹ año › ya están en la barra de vida (a la derecha)
 
@@ -619,7 +620,7 @@ function detMes(arg) {
     cal += `<button class="dia btn-dia ${ok ? "hecho" : ""} ${pasado && !esHoy ? "pasado" : ""} ${esHoy ? "hoy" : ""}" data-sel="d:${iso(f)}" aria-label="${d} de ${MESES[m - 1]}" style="font-size:11px">${d}</button>`;
   }
   const campoMes = (n, etq) => campo(etq, `<textarea ${bind("mes", clave, n, "", `mes`)}>${esc(b[n] || "")}</textarea>`);
-  return cab(av(MES_C[m - 1], "var(--burdeos)"), `${mayus(MESES[m - 1])} ${a}`, `${ms.length} metas este mes`) + cuerpo(
+  return cab(av(MES_C[m - 1], "var(--burdeos)"), `${mayus(MESES[m - 1])} ${a}`, `${ms.length} metas este mes`, `<button class="rb" data-acc="informeRuta" data-arg="m:${arg}" aria-label="Imprimir el mes" title="Imprimir el mes (PDF)">${ic("imprimir")}</button>`) + cuerpo(
     `<div class="migas"><button data-sel="puntos">Mi vida en años</button> › <button data-sel="a:${a}">${a}</button> › <span>${mayus(MESES[m - 1])}</span></div>` +
     (window.focoMes ? focoMes(a, m) : hoja(`<div class="cab-lista-btn"><div class="etiqueta">Metas del mes</div><button class="btn mini oro" data-acc="nuevaMetaMes" data-arg="${clave}">${ic("mas")} Nueva meta</button></div>
       ${ms.map(x => `<div class="meta-fila"><div class="arriba"><button style="text-align:left" data-ir="metas" data-arg="m:${x.id}"><i class="eje-punto" style="background:${COLOR_EJE[ejeEfectivo("meta_mes", x)] || "#7A4A6B"}" title="${esc(NOMBRE_EJE[ejeEfectivo("meta_mes", x)] || "Confluencia")}"></i> ${esc(x.texto)}</button>${cadena("meta_mes", x)}<span class="pct">${pctTxt(avanceMetaMes(x))}</span></div>${tiraDias(x)}</div>`).join("") || `<p class="suave" style="margin:8px 0 0">Sin metas este mes.</p>`}${sinPasoEsteMes(a, m)}`)) +
@@ -667,7 +668,7 @@ function detDia(fecha) {
   const campoAg = (n, etq, ph = "") => campo(etq, `<textarea ${bind("agenda", fecha, n, "", "agenda")} placeholder="${esc(ph)}">${esc(ag[n] || "")}</textarea>`);
   const habitos = habitosDelDia(fecha, marc);
   const sellada = esHoy && !abiertas(hoy.getFullYear()).has(fraseIndice(hoy));
-  return cab(av(f.getDate(), "var(--burdeos)"), "Tu día", fechaLarga(f), `<button class="rb" data-acc="informeRuta" data-arg="d:${fecha}" aria-label="Descargar informe PDF de días" title="Informe PDF (este día o varios)">${ic("descargar")}</button>`) + cuerpo(
+  return cab(av(f.getDate(), "var(--burdeos)"), "Tu día", fechaLarga(f), `<button class="rb" data-acc="informeRuta" data-arg="d:${fecha}" aria-label="Imprimir el día (o varios días)" title="Imprimir el día o varios días (PDF)">${ic("imprimir")}</button>`) + cuerpo(
     `<div class="migas"><button data-ir="ruta" data-arg="puntos">Mi vida en años</button> › <button data-ir="ruta" data-arg="a:${f.getFullYear()}">${f.getFullYear()}</button> › <button data-ir="ruta" data-arg="m:${fecha.slice(0, 7)}">${mayus(MESES[f.getMonth()])}</button> › <span>${f.getDate()}</span></div>` +
     (esHoy ? `<div class="cielo-dia"><div class="cielo" data-cielo="hud"></div>${p.cumbreFrase ? `<button type="button" class="cielo-cumbre" data-ir="ruta" data-arg="vida" aria-label="Tu cumbre: ${esc(p.cumbreFrase)}. Ver tu ruta"><span class="frase-vida">${esc(p.cumbreFrase)}</span></button>` : ""}</div>` : "") +
     `<nav class="dia-indice" aria-label="Secciones del día">${[["plan", "bandera", "Plan"], ["acts", "lista", "Actividades"], ["habitos", "check", "Hábitos"], ["bienestar", "bienestar", "Bienestar"], ["cierre", "tema", "Cierre"]]

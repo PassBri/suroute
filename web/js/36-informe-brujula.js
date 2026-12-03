@@ -67,6 +67,25 @@ function htmlContra({ logo, sobre, lema, msj, firma }) {
       <p class="tapa-sobre">${sobre}</p><p class="contra-lema">${lema}</p><i class="tapa-regla"></i><p class="contra-msj">${msj}</p><p class="contra-firma">${firma}</p></div>
       <footer class="contra-pie"><img src="${logo}" alt="SuRoute"><span>suroute.com · Método Ruta a la Cima</span></footer></div></section>`;
 }
+/** Un documento para imprimir con las portadas de la marca: portada y contraportada a hoja completa (burdeos para
+ *  Mi ruta y la Brújula, verde para Ascenso financiero), encabezado y pie en cada hoja, y el cuerpo en medio. */
+function docConTapas({ tema = "burdeos", titulo, cabIzq, cabDer, tapa, contra, css = "", cuerpo }) {
+  const t = TEMAS_TAPA[tema] || TEMAS_TAPA.burdeos, logo = new URL("iconos/logo-horizontal-crema.svg", location.href).href;
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titulo)} · SuRoute</title>
+  <style>@import url("https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wght@0,8..144,500;0,8..144,600;1,8..144,500&family=Roboto:wght@400;500;700&display=swap");
+    *{box-sizing:border-box}body{margin:0;background:#E6EAEC;font:14px/1.5 Roboto,system-ui,sans-serif;color:#1D2427;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .doc{max-width:860px;margin:24px auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgb(0 0 0/.12)}
+    .pag{padding:34px 44px 40px}.pag h2,.pag h3{break-after:avoid}
+    .barra-acc{position:sticky;top:0;z-index:2;display:flex;gap:8px;justify-content:center;padding:12px;background:#E6EAEC}
+    .barra-acc button{font:500 14px Roboto,sans-serif;padding:10px 20px;border-radius:999px;border:0;background:${t.acento};color:#fff;cursor:pointer}.barra-acc button.sec{background:#fff;color:${t.acento}}
+    ${cssTapas(tema)}.tapa h1{font-size:56px}
+    ${css}
+    .tapa h1{font:600 56px/1.02 "Roboto Serif",Georgia,serif;color:#FBF4E6;margin:0;padding:0;border:0}
+    @media print{${paginaInforme(cabIzq, cabDer, t.acento)}body{background:#fff}.doc{margin:0;max-width:none;border-radius:0;box-shadow:none;overflow:visible}.barra-acc{display:none}.pag{padding:0}}</style></head>
+  <body><div class="barra-acc"><button onclick="print()">Guardar como PDF</button><button class="sec" onclick="close()">Cerrar</button></div>
+  <div class="doc">${htmlTapa({ logo, ...tapa })}<div class="pag">${cuerpo}</div>${contra ? htmlContra({ logo, ...contra }) : ""}</div></body></html>`;
+}
+window.docConTapas = docConTapas;
 window.cssTapas = cssTapas; window.paginaInforme = paginaInforme; window.htmlTapa = htmlTapa; window.htmlContra = htmlContra;
 
 async function informeBrujula() {

@@ -294,10 +294,21 @@
     .hecho{color:#2F6B4A;font-weight:600}.pie{margin-top:36px;color:#9A8F87;font-size:12px}@media print{.pag{padding:0}@page{margin:16mm}}`;
   const barraInf = p => `<div class="barra"><i style="width:${Math.max(0, Math.min(100, (p || 0) * 100))}%"></i></div>`;
   const txtInf = (etq, v) => v && String(v).trim() ? `<h3>${etq}</h3><p class="txt">${esc(v)}</p>` : "";
-  const docInf = (titulo, sub, cuerpoH) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${esc(titulo)} · SuRoute</title><style>${CSS_INF}</style></head>
-    <body><div class="pag"><div class="marca">SUROUTE · RUTA A LA CIMA</div><h1>${esc(titulo)}</h1><p class="sub">${esc(sub)}</p>${cuerpoH}
-    <p class="pie">Generado el ${hoyFecha().toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" })} con tus datos de SuRoute. Es privado: compártelo solo si quieres.</p></div>
-    <script>addEventListener("load",()=>setTimeout(()=>print(),350))<\/script></body></html>`;
+  const docInf = (titulo, sub, cuerpoH) => {
+    const p = perfil(), hoyT = hoyFecha().toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
+    const pie = `<p class="pie">Generado el ${hoyT} con tus datos de SuRoute. Es privado: compártelo solo si quieres.</p>`;
+    if (!window.docConTapas) return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${esc(titulo)} · SuRoute</title><style>${CSS_INF}</style></head>
+      <body><div class="pag"><div class="marca">SUROUTE · RUTA A LA CIMA</div><h1>${esc(titulo)}</h1><p class="sub">${esc(sub)}</p>${cuerpoH}${pie}</div></body></html>`;
+    return docConTapas({ tema: "burdeos", titulo, cabIzq: `SuRoute · Mi ruta · ${sub}`, cabDer: titulo,
+      tapa: { lado: "Método Ruta a la Cima", sobre: "Informe de Mi ruta", titulo: mayus(esc(titulo).replace(/^Informe de /, "").replace(/^Informe del /, "")), anio: esc(sub),
+        citaTit: "Mi cumbre", cita: p.cumbreFrase ? esc(p.cumbreFrase) : "",
+        ficha: [["Titular", esc(p.nombre || "—")], ["Periodo", mayus(esc(titulo.replace(/^Informe (de|del) /, "")))], ["Emitido", hoyT], ["Documento", "Informe de Mi ruta"]] },
+      contra: { sobre: "Sigue subiendo", lema: "Tu vida es la montaña.<br>Cada día es un paso.<br>La cumbre es tu propósito.",
+        msj: "Este informe es una foto de tu camino, no un juicio. Mira lo que funcionó y repítelo; mira lo que costó y ajusta el paso. Lo que se registra se puede mejorar, y lo que se mejora un poco cada día se vuelve cumbre.",
+        firma: "Nos vemos en la cumbre." },
+      css: CSS_INF.replace("*{box-sizing:border-box}body{font:14px/1.5 Roboto,system-ui,sans-serif;color:#2B2522;margin:0;background:#fff}", "").replace("@media print{.pag{padding:0}@page{margin:16mm}}", "") + `.pag h1{display:none}`,
+      cuerpo: cuerpoH + pie });
+  };
   function abrirInforme(html, nombre) {
     const w = window.open("", "_blank");
     if (!w) { const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: nombre + ".html" }); a.click(); toast("Informe descargado: ábrelo y elige «Guardar como PDF»"); return; }

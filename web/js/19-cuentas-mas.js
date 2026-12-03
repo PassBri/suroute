@@ -1237,7 +1237,8 @@ DET["finanzas.r"] = arg => {
     migasAsc([["Balance general", "b"], ["Registro", ""]]) +
     `<div class="reg">
       <div class="reg-barra"><div class="seg reg-escala" role="radiogroup" aria-label="Ver por">${REG_ESC.map(([k, t]) => `<button type="button" role="radio" aria-checked="${escala === k}" class="seg-b" data-sel="r:${k},${f}">${t}</button>`).join("")}</div>
-        <div class="reg-periodo"><b>${regTitulo(escala, f)}</b>${hoyI < ini || hoyI > fin ? `<button class="btn mini" data-sel="r:${escala},${hoyI}">Hoy</button>` : ""}</div></div>
+        <div class="reg-periodo"><b>${regTitulo(escala, f)}</b>${hoyI < ini || hoyI > fin ? `<button class="btn mini" data-sel="r:${escala},${hoyI}">Hoy</button>` : ""}
+          <button class="btn mini" data-acc="regImprimir" data-arg="${escala},${f}" title="Imprimir este periodo (PDF)">${ic("imprimir")} Imprimir</button></div></div>
       <div class="reg-sumas">${tipos.map(tarjeta).join("")}
         <div class="reg-suma total${!filtro && s.disp < 0 ? " neg" : ""}"><span class="reg-ic">${ic("balanza")}</span><small>Total disponible</small><b>${plata(s.disp)}</b></div></div>
       <div class="reg-cab"><span>${filtro ? `Solo ${ASC.TIPOS.find(t => t[0] === filtro)[1].toLowerCase()} · <button class="enlace" data-acc="regTipo" data-arg="">ver todo</button>` : `${n} ${n === 1 ? "movimiento" : "movimientos"}`}</span>
@@ -1249,3 +1250,57 @@ ACC.regTipo = (_, k) => { estado.regTipo = estado.regTipo === k || !k ? null : k
 ACC.regOrden = () => { estado.regViejos = !estado.regViejos; pintarDetalle(); };
 /** El botón que abre el registro desde cualquier vista de Ascenso financiero. */
 window.regBoton = (esc = "mes", f = iso(hoyFecha())) => `<button class="rb" data-sel="r:${esc},${f}" aria-label="Registro: todo lo anotado" title="Registro: todo lo anotado">${ic("lista")}</button>`;
+
+/* ---------- Imprimir el registro del periodo (año, mes, semana o día) con las portadas verdes ---------- */
+function registroImprimible(escala, f) {
+  const [ini, fin] = regRango(escala, f), titulo = regTitulo(escala, f);
+  const dias = escala === "anio" ? diasConMovs(true).filter(x => x >= ini && x <= fin)
+    : (() => { const xs = []; for (let x = ini; x <= fin; x = sumarDias(x, 1)) xs.push(x); return xs; })();
+  const porDia = dias.map(x => [x, movsDe(x)]).filter(([, xs]) => xs.length), todos = porDia.flatMap(([, xs]) => xs), s = sumar(todos);
+  const p = perfil(), hoyT = hoyFecha().toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
+  const COL = { ing: "#2F6B4A", gas: "#6B2A1A", aho: "#2F5D7C", inv: "#6A4A7E", gen: "#A0522D" };
+  const nTipo = t => ASC.TIPOS.find(x => x[0] === t)?.[1] || t, signo = t => t === "ing" ? "+ " : t === "gas" || t === "gen" ? "− " : "";
+  const tipos = ASC.TIPOS.filter(([k]) => k !== "gen" || s.gen);
+  const resumen = `<div class="sumas">${tipos.map(([k, n]) => `<div style="--c:${COL[k]}"><i></i><span>${n}</span><b>${plata(s[k])}</b></div>`).join("")}
+    <div class="total"><span>Total disponible</span><b>${plata(s.disp)}</b></div></div>`;
+  // En qué se fue: cada tipo por categoría, de mayor a menor
+  const porCat = tipos.map(([k, n]) => { const m = {}; todos.filter(y => y.t === k).forEach(y => { const c = catDe(k, y.c)?.[1] || "Otro"; m[c] = (m[c] || 0) + (Number(y.m) || 0); });
+    const xs = Object.entries(m).sort((a, b) => b[1] - a[1]); if (!xs.length) return "";
+    return `<div class="cat" style="--c:${COL[k]}"><h3><i></i>${n} <span>${plata(s[k])}</span></h3><table>${xs.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="b"><span class="bar"><i style="width:${s[k] ? Math.round(v / s[k] * 100) : 0}%"></i></span></td><td class="n">${plata(v)}</td><td class="n p">${s[k] ? Math.round(v / s[k] * 100) : 0} %</td></tr>`).join("")}</table></div>`; }).join("");
+  const filaMov = y => { const cat = catDe(y.t, y.c)?.[1] || "", nota = (y.n || "").trim(), tit = nota && nota !== "Registro del día" ? nota : cat;
+    return `<tr class="${y.prog ? "prog" : ""}"><td class="t"><i style="background:${COL[y.t]}"></i>${nTipo(y.t).replace(/s$/, "")}</td><td>${esc(tit)}${tit !== cat ? `<small>${esc(cat)}</small>` : ""}${y.fx ? `<small>Cada mes</small>` : ""}</td><td class="n" style="color:${y.t === "gas" || y.t === "gen" ? "#1D2427" : COL[y.t]}">${signo(y.t)}${plata(Number(y.m) || 0)}</td></tr>`; };
+  const bloqueDia = ([x, xs]) => { const d = deIso(x), sd = sumar(xs.filter(y => !y.prog));
+    return `<section class="dia"><h3>${mayus(d.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" }))}<span class="${sd.disp < 0 ? "neg" : ""}">${sd.disp >= 0 ? "+ " : "− "}${plata(Math.abs(sd.disp))}</span></h3><table>${xs.map(filaMov).join("")}</table></section>`; };
+  let lista = "";
+  if (escala === "anio") lista = [...new Set(porDia.map(([x]) => x.slice(0, 7)))].map(ym => { const ds = porDia.filter(([x]) => x.startsWith(ym)), sm = sumar(ds.flatMap(([, xs]) => xs));
+    return `<h2 class="mes">${mayus(MESES[Number(ym.slice(5)) - 1])}<span>Entró ${plata(sm.ing)} · salió ${plata(sm.gas + sm.aho + sm.inv + sm.gen)} · quedó ${plata(sm.disp)}</span></h2>${ds.map(bloqueDia).join("")}`; }).join("");
+  else lista = porDia.map(bloqueDia).join("");
+  const css = `h2{font:600 19px/1.3 "Roboto Serif",Georgia,serif;color:#1D4535;margin:26px 0 10px;padding-bottom:6px;border-bottom:.5px solid #CFE0D6;display:flex;align-items:baseline;gap:12px}
+    h2 span{margin-left:auto;font:400 12px Roboto,sans-serif;color:#5A666B}h2:first-child{margin-top:0}
+    .sumas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sumas div{border:.5px solid #D9E3DD;border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}
+    .sumas i{grid-row:span 2;width:10px;height:10px;border-radius:50%;background:var(--c)}.sumas span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5A666B}.sumas b{font:600 16px "Roboto Serif",Georgia,serif;font-variant-numeric:tabular-nums}
+    .sumas .total{grid-column:1/-1;background:#EEF5F0;border-color:#BFD7C8;grid-template-columns:1fr auto}.sumas .total span{font-size:12px;color:#1D4535;font-weight:600}.sumas .total b{font-size:20px;color:#1D4535;grid-row:1}
+    .cats{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}.cat{break-inside:avoid}.cat h3{display:flex;align-items:center;gap:8px;font:600 14px Roboto,sans-serif;margin:10px 0 4px}.cat h3 i{width:9px;height:9px;border-radius:50%;background:var(--c)}.cat h3 span{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+    table{width:100%;border-collapse:collapse}td{padding:5px 6px;border-bottom:.5px solid #EEF1F0;vertical-align:top;font-size:12.5px}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}td.p{color:#5A666B;font-weight:400;width:44px}
+    td.b{width:34%}.bar{display:block;height:5px;border-radius:3px;background:#EEF1F0;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--c)}
+    td small{display:block;color:#5A666B;font-size:11px}td.t{width:96px;color:#5A666B;font-size:11.5px;white-space:nowrap}td.t i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+    tr.prog td{opacity:.55}.dia{break-inside:avoid;margin:0 0 12px}.dia h3{display:flex;justify-content:space-between;font:600 13.5px Roboto,sans-serif;margin:0 0 4px;padding:6px 8px;background:#F4F8F5;border-radius:8px}
+    .dia h3 span{font-variant-numeric:tabular-nums;color:#1D4535}.dia h3 span.neg{color:#B3261E}h2.mes{break-after:avoid}.vacio{color:#5A666B;font-style:italic}
+    .pie{margin-top:28px;color:#5A666B;font-size:11.5px}`;
+  return docConTapas({ tema: "verde", titulo: `Registro · ${titulo}`, cabIzq: `SuRoute · Ascenso financiero · ${titulo}`, cabDer: "Registro de movimientos",
+    tapa: { lado: "Ascenso financiero", sobre: "Registro de movimientos", titulo: escala === "anio" ? "Mi año<br>financiero" : escala === "mes" ? "Mi mes<br>financiero" : escala === "semana" ? "Mi semana<br>financiera" : "Mi día<br>financiero",
+      anio: esc(titulo), citaTit: "Total disponible del periodo", cita: `${plata(s.disp)} · ${todos.length} ${todos.length === 1 ? "movimiento" : "movimientos"}`,
+      ficha: [["Titular", esc(p.nombre || "—")], ["Ingresos", plata(s.ing)], ["Gastos", plata(s.gas)], ["Ahorro e inversión", plata(s.aho + s.inv)]] },
+    contra: { sobre: "Sigue subiendo", lema: "Cada peso es un paso.<br>Tu libertad financiera<br>es una cumbre.",
+      msj: "Lo que se anota se puede mirar, y lo que se mira se puede cambiar. Revisa en qué se fue tu dinero, celebra lo que ahorraste e invertiste y elige un solo ajuste para el próximo periodo.",
+      firma: "Nos vemos en la cumbre." },
+    css, cuerpo: `<h2>Resumen</h2>${resumen}${porCat ? `<h2>En qué se fue</h2><div class="cats">${porCat}</div>` : ""}
+      <h2>Movimiento por movimiento</h2>${lista || `<p class="vacio">No hay nada anotado en este periodo.</p>`}
+      <p class="pie">Generado el ${hoyT} con tus datos de SuRoute. Es privado: compártelo solo si quieres.</p>` });
+}
+window.registroImprimible = registroImprimible;
+ACC.regImprimir = (_, arg) => {
+  const [e, f] = String(arg).split(","), html = registroImprimible(e, f), w = window.open("", "_blank");
+  if (!w) { const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: `registro-${f}.html` }); a.click(); toast("Descargado: ábrelo y elige «Guardar como PDF»"); return; }
+  w.document.open(); w.document.write(html); w.document.close(); toast("Listo: elige «Guardar como PDF»");
+};
