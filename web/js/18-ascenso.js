@@ -271,6 +271,9 @@ function migasAsc(partes) {
 }
 /** ‹ › del periodo: van en la cabecera, junto al título (que ya dice la fecha), para no gastar una fila entera. */
 const navPeriodo = (antes, despues, etq) => `<span class="asc-nav-cab" role="group" aria-label="Cambiar de periodo · ${esc(etq)}"><button class="rb" data-sel="${antes}" aria-label="Anterior" title="Anterior">${ic("izq")}</button><button class="rb" data-sel="${despues}" aria-label="Siguiente" title="Siguiente">${ic("der")}</button></span>`;
+/** Desde la vista abierta, el registro del mismo periodo: el año, el mes o el día que estás mirando. */
+const regDesdeSel = () => { const [t, a] = String(estado.sel || "").split(":"), hoy = iso(hoyFecha());
+  return t === "a" ? ["anio", `${a}-01-01`] : t === "m" ? ["mes", `${a}-01`] : t === "d" ? ["dia", a] : ["mes", hoy]; };
 const avAsc = () => av(ic("finanzas"), "var(--ok)");
 const ymDe = (a, m) => `${a}-${String(m).padStart(2, "0")}`;
 
@@ -313,7 +316,7 @@ document.addEventListener("keydown", e => {
   e.preventDefault(); e.shiftKey ? ACC.ascRehacer() : ACC.ascDeshacer();
 });
 const histAsc = () => `<button class="rb" data-acc="ascDeshacer" ${HIST.atras.length ? "" : "disabled"} aria-label="Deshacer el último cambio" title="Deshacer el último cambio (Ctrl+Z)">${ic("deshacer")}</button><button class="rb" data-acc="ascRehacer" ${HIST.adelante.length ? "" : "disabled"} aria-label="Rehacer" title="Rehacer (Ctrl+Shift+Z)">${ic("rehacer")}</button>`;
-const ojoAsc = () => histAsc() + (typeof bloqueoFin === "function" ? (bloqueoFin()
+const ojoAsc = () => (estado.sel?.startsWith?.("r:") ? "" : window.regBoton?.(...regDesdeSel()) || "") + histAsc() + (typeof bloqueoFin === "function" ? (bloqueoFin()
     ? `<button class="rb" data-acc="ascBloquearSalir" aria-label="Bloquear y salir" title="Bloquear y salir">${ic("candado")}</button>`
     : `<button class="rb" data-acc="ascProteger" aria-label="Proteger con PIN" title="Proteger con PIN">${ic("candado")}</button>`) : "") + `<button class="rb" data-acc="ascInforme" aria-label="Descargar el análisis financiero completo" title="Descargar el análisis financiero completo">${ic("descargar")}</button><button class="rb" data-acc="ascOjo" aria-label="${estado.ascOculto ? "Mostrar montos" : "Ocultar montos"}" title="${estado.ascOculto ? "Mostrar montos" : "Ocultar montos"}">${ic(estado.ascOculto ? "ojoNo" : "ojo")}</button>`;
 DET["finanzas.b"] = () => {
@@ -326,6 +329,7 @@ DET["finanzas.b"] = () => {
     migasAsc([["Balance general", "b"]]) +
     (t.n ? "" : `<div class="aviso">${ic("finanzas")} Empieza por hoy: anota lo que entró y salió. Cada día suma al mes, cada mes al año y cada año a este balance.<button class="btn lleno" data-sel="d:${iso(hoyFecha())}" style="margin-left:auto">Registrar hoy</button></div>`) +
     seccionesBalance([
+      ["registro", "Registro", `<button class="hoja asc-sube reg-entrada" data-sel="r:mes,${iso(hoyFecha())}"><span>Registro</span><b>Todo lo que anotaste, movimiento por movimiento</b><small>Por año, mes, semana o día · con las sumas de ingresos, gastos, ahorro e inversión</small>${ic("der")}</button>`],
       ["cifras", "Las cifras", cifras(t)],
       ["dona", "¿Qué hiciste con lo que entró?", donaDestino(t)],
       ["meses", "Tus últimos 12 meses", hoja(`<div class="cab-lista-btn"><h3 style="margin:0">Tus últimos 12 meses</h3><span class="suave" style="font-size:13px">Toca un mes para abrirlo</span></div>${grafica(ultimos12()) || `<p class="suave">Cuando anotes movimientos verás aquí cada mes.</p>`}`)],
@@ -365,6 +369,7 @@ DET["finanzas.m"] = arg => {
     migasAsc([["Balance general", "b"], [String(a), "a:" + a], [mayus(MESES[m - 1]), ""]]) + cifras(t) +
     hoja(`<h3 style="margin:0 0 8px">Presupuesto de gastos</h3>${campo("Lo máximo que quieres gastar este mes", `<input type="text" inputmode="decimal" data-resp="${FIN_WB}|${claveFinPresupuesto(ym)}" value="${esc(respuesta(claveFinPresupuesto(ym)))}" placeholder="Ej. ${plata(1500000)}">`)}
       ${uso != null ? `<div class="fin-pres"><div class="barra"><i style="width:${Math.min(100, uso * 100)}%;${uso > 1 ? "background:var(--peligro, #B3261E)" : ""}"></i></div><span class="suave">Gastaste ${plata(t.gas)} de ${plata(pres)}${uso > 1 ? " · te pasaste " + plata(t.gas - pres) : " · te quedan " + plata(pres - t.gas)}</span></div>` : ""}`) +
+    `<button class="hoja asc-sube reg-entrada" data-sel="r:mes,${ym}-01"><span>Registro de ${MESES[m - 1]}</span><b>Ver cada movimiento, día por día</b><small>Entró ${plata(t.ing)} · gastos ${plata(t.gas)} · ahorro ${plata(t.aho)} · inversión ${plata(t.inv)}</small>${ic("der")}</button>` +
     hoja(`<div class="cab-lista-btn"><h3 style="margin:0">Día a día</h3><span class="botones-mini">${movsPropiosMes(ant).length ? `<button class="btn mini" data-acc="ascTraerMes" data-arg="${ym}" title="Copia los movimientos de ${MESES[(m + 10) % 12]} al mismo día de ${MESES[m - 1]}; los fijos ya se repiten solos">${ic("copiar")} Traer de ${MESES[(m + 10) % 12]}</button>` : ""}${movsPropiosMes(ym).length ? `<button class="btn mini" data-acc="ascDuplicarMes" data-arg="${ym}" title="Copia los movimientos de ${MESES[m - 1]} al mismo día de ${MESES[m % 12]}; los fijos ya se repiten solos">${ic("copiar")} Duplicar al mes siguiente</button>` : ""}<button class="btn mini lleno" data-sel="d:${hoyI.startsWith(ym) ? hoyI : ym + "-01"}">${ic("mas")} Registrar</button></span></div>
       ${filas.length ? grafica(filas) + tablaPeriodos(filas, "Día", t) : `<p class="suave">Aún no hay movimientos en ${MESES[m - 1]}.</p>`}`) +
     (window.hitosHoja?.(ym, `Hitos de ${MESES[m - 1]}`) || "") + fijosHoja(ym) + mochilas(t) + porCategoria(t), "max-width:980px");

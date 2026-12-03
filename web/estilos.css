@@ -6147,3 +6147,61 @@ form:not(.pap-on) > .pap-editor { display: none; }
 .md-nivel1 b.t-m { font-size: clamp(20px, 2.8vw, 30px); }
 .md-nivel1 b.t-l { font-size: clamp(18px, 2.3vw, 25px); line-height: 1.25; }
 .md-nivel1 b.t-xl { font-size: clamp(16px, 1.6vw, 24px); line-height: 1.3; }
+
+/* ---------- Ascenso financiero · Registro: todo lo anotado, por año, mes, semana o día ---------- */
+.reg { display: grid; gap: 14px; }
+.reg-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.reg-esc { flex: none; display: inline-flex; width: auto; }
+.reg-periodo { display: flex; align-items: center; gap: 10px; font-family: var(--font-titulo); font-size: 17px; color: var(--tinta); }
+.reg-sumas { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; }
+.reg-suma { --c: var(--tinta-suave); display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left;
+  padding: 10px 12px; border-radius: 14px; border: 1px solid var(--linea); background: var(--hoja); color: var(--tinta); font: inherit; cursor: pointer; min-height: 56px;
+  transition: background .15s cubic-bezier(.2,0,0,1), border-color .15s cubic-bezier(.2,0,0,1); }
+.reg-suma .reg-ic { grid-row: span 2; }
+.reg-suma small { font-size: 12px; color: var(--tinta-suave); }
+.reg-suma b { font-size: 15.5px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.reg-suma.activa { border-color: var(--c); background: color-mix(in srgb, var(--c) 9%, var(--hoja)); }
+.reg-suma.total { grid-column: 1 / -1; grid-template-columns: auto 1fr auto; grid-template-rows: auto; cursor: default; background: color-mix(in srgb, var(--oro) 10%, var(--hoja)); border-color: color-mix(in srgb, var(--oro) 40%, var(--linea)); }
+.reg-suma.total .reg-ic { grid-row: auto; } .reg-suma.total small { font-size: 13.5px; color: var(--tinta); font-weight: 500; }
+.reg-suma.total b { font-family: var(--font-titulo); font-size: 19px; }
+.reg-suma.total.neg b { color: #B3261E; }
+@media (hover: hover) and (pointer: fine) { button.reg-suma:hover { border-color: var(--c); } }
+.reg .t-ing { --c: var(--c-ing); } .reg .t-gas { --c: var(--c-gas); } .reg .t-aho { --c: var(--c-aho); } .reg .t-inv { --c: var(--c-inv); } .reg .t-gen { --c: var(--c-gen); }
+.reg-ic { width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; color: var(--c, var(--tinta-suave)); background: color-mix(in srgb, var(--c, var(--tinta-suave)) 13%, transparent); }
+.reg-ic .i, .reg-ic svg { width: 17px; height: 17px; }
+.reg-cab { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: var(--tinta-suave); padding: 0 2px; }
+.reg-dia { background: var(--hoja); border: 1px solid var(--linea); border-radius: 16px; overflow: hidden; }
+.reg-dia + .reg-dia { margin-top: 10px; }
+.reg-dia > header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 10px 14px 6px; font-size: 13px; color: var(--tinta-suave); }
+.reg-dia > header b { color: var(--tinta); font-size: 15px; }
+.reg-dia > header em { font-style: normal; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--oro) 18%, transparent); color: var(--tinta); }
+.reg-dia > header small { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--tinta-suave); }
+.reg-dia.hoy { border-color: color-mix(in srgb, var(--oro) 45%, var(--linea)); }
+.reg-dia ul { list-style: none; margin: 0; padding: 0 6px 6px; }
+.reg-mov { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px; min-height: 52px; border: 0; border-radius: 12px; background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .reg-mov:hover { background: color-mix(in srgb, var(--c) 7%, transparent); } }
+.reg-mov:focus-visible { outline: 2px solid var(--c); outline-offset: -2px; }
+.reg-mov.prog { opacity: .6; }
+.reg-txt { flex: 1; min-width: 0; display: grid; }
+.reg-txt b { font-weight: 500; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reg-txt small { font-size: 12px; color: var(--tinta-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reg-monto { flex: none; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 14.5px; white-space: nowrap; color: var(--tinta); }
+.reg-mov.t-ing .reg-monto, .reg-mov.t-aho .reg-monto, .reg-mov.t-inv .reg-monto { color: var(--c); }
+.reg-mes { border: 1px solid var(--linea); border-radius: 16px; background: color-mix(in srgb, var(--hoja) 60%, transparent); }
+.reg-mes + .reg-mes { margin-top: 10px; }
+.reg-mes > summary { display: flex; align-items: baseline; gap: 10px; padding: 12px 16px; cursor: pointer; list-style: none; }
+.reg-mes > summary::-webkit-details-marker { display: none; }
+.reg-mes > summary b { font-family: var(--font-titulo); font-size: 16px; }
+.reg-mes > summary span { flex: 1; font-size: 12.5px; color: var(--tinta-suave); }
+.reg-mes > summary small { font-variant-numeric: tabular-nums; font-size: 13.5px; font-weight: 600; }
+.reg-mes[open] > summary { border-bottom: 1px solid var(--linea); }
+.reg-mes .reg-dia { margin: 10px; }
+.reg-mes .reg-dia + .reg-dia { margin-top: 0; }
+.reg .neg { color: #B3261E; }
+.reg-vacio { display: grid; justify-items: center; gap: 10px; padding: 32px 16px; text-align: center; color: var(--tinta-suave); border: 1px dashed var(--linea); border-radius: 16px; }
+.reg-vacio > .i, .reg-vacio > svg { width: 28px; height: 28px; opacity: .6; }
+.reg-vacio p { margin: 0; }
+@media (max-width: 560px) { .reg-sumas { grid-template-columns: 1fr 1fr; gap: 6px; } .reg-suma { min-height: 48px; padding: 7px 10px; column-gap: 8px; border-radius: 12px; }
+  .reg-suma .reg-ic { width: 26px; height: 26px; } .reg-suma .reg-ic svg { width: 14px; height: 14px; } .reg-suma small { font-size: 11.5px; } .reg-suma b { font-size: 14px; }
+  .reg-suma.total b { font-size: 17px; } .reg-periodo { font-size: 15px; } .reg-mov { gap: 10px; padding: 7px 6px; } .reg-dia > header { padding: 9px 12px 4px; } }
+@media (prefers-reduced-motion: reduce) { .reg-suma { transition: none; } }
