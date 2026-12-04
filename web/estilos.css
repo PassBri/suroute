@@ -6466,3 +6466,54 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .cp-mes-nav .rb[disabled] { opacity: .35; pointer-events: none; }
 .cp-meses { display: grid; gap: 6px; margin-top: 10px; }
 .cp-meses small { color: var(--tinta-suave); }
+
+/* ---------- Mis frases: bitácora con estilo de mapa de orientación ---------- */
+.bt-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 12px 8px; }
+.bt-cab div { text-align: center; display: grid; gap: 2px; }
+.bt-cab b { font: 600 17px/1.2 var(--font-titulo); color: var(--tinta); }
+.bt-cab small { font-size: 12px; color: var(--tinta-suave); }
+.bt-cab .rb[disabled] { opacity: .35; pointer-events: none; }
+.bt-mapa { margin: 0 12px; aspect-ratio: 3 / 2; background: #FBF8EF; border-radius: 16px; overflow: hidden; border: 1px solid var(--linea); box-shadow: 0 6px 18px -10px rgb(var(--sombra) / .35); }
+.bitacora .bt-ruta path:first-child { fill: none; stroke: #B5307E; stroke-width: 5; opacity: .85; }
+.bitacora .bt-ctrl { cursor: pointer; outline: none; }
+.bitacora .bt-ctrl circle, .bitacora .bt-ctrl path { fill: rgb(251 248 239 / .6); stroke: #B5307E; stroke-width: 6; transition: fill .2s; }
+.bitacora .bt-ctrl text { fill: #B5307E; font: 700 44px/1 var(--font-ui, system-ui); paint-order: stroke; stroke: rgb(251 248 239 / .9); stroke-width: 8px; }
+.bitacora .bt-ctrl.abierta circle, .bitacora .bt-ctrl.abierta path { fill: #B5307E; }
+.bitacora .bt-ctrl.abierta circle + circle { fill: none; }
+.bitacora .bt-ctrl.futuro { cursor: default; opacity: .5; }
+.bitacora .bt-ctrl.futuro circle, .bitacora .bt-ctrl.futuro path { stroke-dasharray: 10 9; }
+.bitacora .bt-ctrl.hoy circle:first-of-type, .bitacora .bt-ctrl.hoy path { stroke-width: 10; }
+@media (hover: hover) and (pointer: fine) { .bitacora .bt-ctrl:not(.futuro):hover circle, .bitacora .bt-ctrl:not(.futuro):hover path { fill: rgb(181 48 126 / .35); } }
+.bitacora .bt-ctrl:focus-visible circle, .bitacora .bt-ctrl:focus-visible path { stroke-width: 7; }
+@media (prefers-reduced-motion: no-preference) { .bitacora .bt-ctrl.hoy:not(.abierta) circle:first-of-type, .bitacora .bt-ctrl.hoy:not(.abierta) path { animation: bt-latido 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; } }
+@keyframes bt-latido { 50% { transform: scale(1.14); } }
+.bt-ayuda { margin: 8px 16px 4px; font-size: 12.5px; color: var(--tinta-suave); }
+:root[data-theme="dark"] .bitacora .bt-ctrl circle, :root[data-theme="dark"] .bitacora .bt-ctrl path { fill: rgb(20 25 28 / .55); stroke: #E07AB8; }
+:root[data-theme="dark"] .bitacora .bt-ctrl text { fill: #E07AB8; } :root[data-theme="dark"] .bitacora .bt-ruta path:first-child { stroke: #E07AB8; }
+:root[data-theme="dark"] .bitacora .bt-ctrl.abierta circle, :root[data-theme="dark"] .bitacora .bt-ctrl.abierta path { fill: #E07AB8; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bitacora .bt-ctrl circle, :root:not([data-theme="light"]) .bitacora .bt-ctrl path { fill: rgb(20 25 28 / .55); stroke: #E07AB8; }
+  :root:not([data-theme="light"]) .bitacora .bt-ctrl text { fill: #E07AB8; } :root:not([data-theme="light"]) .bitacora .bt-ruta path:first-child { stroke: #E07AB8; }
+  :root:not([data-theme="light"]) .bitacora .bt-ctrl.abierta circle, :root:not([data-theme="light"]) .bitacora .bt-ctrl.abierta path { fill: #E07AB8; } }
+
+/* El sobre de la frase del camino: la solapa se levanta y la frase sale */
+.sobre-frase, .moneda-frase { text-align: center; padding: 30px 24px 28px; }
+.sobre { position: relative; display: block; width: 168px; height: 108px; margin: 6px auto 0; }
+.sobre-cuerpo { position: absolute; inset: 0; border-radius: 10px; background: linear-gradient(160deg, #F7EFDD, #EADBBC); box-shadow: 0 8px 18px -8px rgb(var(--sombra) / .45), inset 0 0 0 1px rgb(134 104 58 / .25); }
+.sobre-cuerpo::before, .sobre-cuerpo::after { content: ""; position: absolute; bottom: 0; width: 50%; height: 64%; background: linear-gradient(0deg, #E6D4B0, #F0E3C8); }
+.sobre-cuerpo::before { left: 0; clip-path: polygon(0 0, 100% 100%, 0 100%); border-bottom-left-radius: 10px; }
+.sobre-cuerpo::after { right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); border-bottom-right-radius: 10px; }
+.sobre-solapa { position: absolute; left: 0; right: 0; top: 0; height: 64%; z-index: 2; background: linear-gradient(180deg, #EFE2C6, #E2CFA8); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .6s cubic-bezier(.2,0,0,1); border-radius: 10px 10px 0 0; }
+.sobre-solapa::after { content: ""; position: absolute; left: 50%; top: 58%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #A3412B, #6B2A1A 70%); box-shadow: 0 2px 4px rgb(0 0 0 / .3); }
+.sobre-frase.abriendo .sobre-solapa, .sobre-frase.abierto .sobre-solapa { transform: rotateX(180deg); }
+.sobre-frase.abierto .sobre { height: 54px; opacity: .55; }
+/* La moneda de la frase financiera: gira y cae de cara */
+.moneda { display: grid; place-items: center; width: 104px; height: 104px; margin: 6px auto 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F0D9A6, #C9973B 60%, #8F6A27); box-shadow: 0 8px 18px -8px rgb(var(--sombra) / .5), inset 0 0 0 6px rgb(255 255 255 / .18), inset 0 0 0 9px rgb(143 106 39 / .5); }
+.moneda .cara { font: 700 46px/1 var(--font-titulo); color: #5A3F12; text-shadow: 0 1px 0 rgb(255 255 255 / .4); }
+@media (prefers-reduced-motion: no-preference) { .moneda-frase.girando .moneda { animation: moneda-gira .7s cubic-bezier(.2,0,0,1); } }
+@keyframes moneda-gira { 0% { transform: translateY(0) rotateY(0); } 50% { transform: translateY(-46px) rotateY(540deg); } 100% { transform: translateY(0) rotateY(1080deg); } }
+.moneda-frase.abierta .moneda { width: 56px; height: 56px; } .moneda-frase.abierta .moneda .cara { font-size: 26px; }
+.fb-moneda { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 8px; padding: 8px 10px; border: 1px dashed var(--linea); border-radius: 12px; background: none; color: var(--tinta); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.moneda.mini { width: 34px; height: 34px; margin: 0; flex: none; } .moneda.mini .cara { font-size: 17px; }
+.bt-chips { padding: 0 12px 6px; }
+.moneda-frase .btn.lleno { background: #1D4535; border-color: #1D4535; }

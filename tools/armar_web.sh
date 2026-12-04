@@ -32,6 +32,7 @@ fi
 # Las 24 guías y las 365 frases (las mismas de la app)
 cp -r app/src/main/assets/content "$DESTINO/assets/content"
 cp -r app/src/main/assets/frases "$DESTINO/assets/frases"
+cp -r app/src/main/assets/frases-fin "$DESTINO/assets/frases-fin"
 # Grabaciones del autor incluidas en la app (assets/audios/{guía}/{capítulo}.mp3), si las hay
 if [ -d app/src/main/assets/audios ]; then
   cp -r app/src/main/assets/audios "$DESTINO/assets/audios"

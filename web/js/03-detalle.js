@@ -674,7 +674,7 @@ function detDia(fecha) {
     `<nav class="dia-indice" aria-label="Secciones del día">${[["plan", "bandera", "Plan"], ["acts", "lista", "Actividades"], ["habitos", "check", "Hábitos"], ["bienestar", "bienestar", "Bienestar"], ["cierre", "tema", "Cierre"]]
       .map(([k, i, n]) => `<button type="button" class="chip" data-acc="irSecDia" data-arg="${k}">${ic(i)}${n}</button>`).join("")}</nav>` +
     (esHoy && window.hitosRecuerdoHoy ? hitosRecuerdoHoy() : "") +
-    (sellada ? `<div class="aviso">${ic("frases")} Tu frase del día te espera sellada. <button class="btn" data-ir="frases" data-arg="f:${fecha}" style="margin-left:auto">Abrir</button></div>` : "") +
+    (sellada ? `<div class="aviso">${ic("frases")} Tu frase del día te espera en su sobre. <button class="btn" data-ir="frases" data-arg="f:${fecha}" style="margin-left:auto">Abrir el sobre</button></div>` : "") +
     // Dos columnas en pantallas anchas: a la izquierda el plan (las 3 cumbres y las actividades por hora); a la derecha lo demás
     `<div class="dia-cont"><div class="dia-cols"><div class="dia-col dia-izq">` +
     planDelDia(fecha, ag, ms) +

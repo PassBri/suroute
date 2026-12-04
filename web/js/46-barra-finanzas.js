@@ -97,6 +97,15 @@ function fbRacha(porDia) {
   return n;
 }
 
+/** La frase financiera de hoy (de las 365 de Mis frases): se lee lanzando la moneda; mientras cargan, la de siempre. */
+function fbFraseHoy(respaldo) {
+  const hoy = hoyFecha(), i = fraseIndice(hoy);
+  if (!window.FF365?.lista) { window.cargarFrasesFin?.(); return `<p class="rv-rec-frase">${respaldo}</p>`; }
+  const fr = FF365.lista[i];
+  if (fr && abiertasFin(hoy.getFullYear()).has(i)) return `<p class="rv-rec-frase">${esc(fr.t)}</p>`;
+  return `<button class="fb-moneda" data-acc="irFraseFin"><span class="moneda mini" aria-hidden="true"><span class="cara">$</span></span><span>Tu frase financiera de hoy te espera: lanza la moneda</span></button>`;
+}
+ACC.irFraseFin = () => { estado.fraseTipo = "fin"; ir("frases", "f:" + iso(hoyFecha())); };
 /** Tarjeta viva: así va el mes y la frase financiera del día. */
 function fbTarjeta(datos) {
   const hoy = hoyFecha(), ym = iso(hoy).slice(0, 7), t = datos.porMes[ym] || { ing: 0, gas: 0, disp: 0, n: 0 };
@@ -109,7 +118,7 @@ function fbTarjeta(datos) {
       <small class="rv-rec-pct">${Math.round(uso * 100)} % del presupuesto gastado</small>`
       : `<button class="fb-sin-pres" data-sel="m:${ym}">Ponle un presupuesto al mes</button>`}
     <small class="fb-racha">${ic("ruta")} ${racha ? (racha === 1 ? "1 día anotando" : `${racha} días seguidos anotando`) : "Anota hoy y empieza tu racha"}</small>
-    <p class="rv-rec-frase">${frase}</p></section>`;
+    ${fbFraseHoy(frase)}</section>`;
 }
 
 /** Resumen ampliado del mes: las cinco cifras frente al mes pasado, el ritmo de gasto, cuánto construyes y a dónde se fue. */
