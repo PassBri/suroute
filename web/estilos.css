@@ -6205,3 +6205,23 @@ form:not(.pap-on) > .pap-editor { display: none; }
   .reg-suma .reg-ic { width: 26px; height: 26px; } .reg-suma .reg-ic svg { width: 14px; height: 14px; } .reg-suma small { font-size: 11.5px; } .reg-suma b { font-size: 14px; }
   .reg-suma.total b { font-size: 17px; } .reg-periodo { font-size: 15px; } .reg-mov { gap: 10px; padding: 7px 6px; } .reg-dia > header { padding: 9px 12px 4px; } }
 @media (prefers-reduced-motion: reduce) { .reg-suma { transition: none; } }
+
+/* Tus tres mochilas: el botón «¿Qué es cada mochila?» y su explicación */
+.moch-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.moch-info > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--linea); background: var(--hoja); color: var(--tinta-suave); font-size: 13px; cursor: pointer; user-select: none; }
+.moch-info > summary::-webkit-details-marker { display: none; }
+.moch-info > summary .i, .moch-info > summary svg { width: 18px; height: 18px; color: var(--oro); }
+@media (hover: hover) and (pointer: fine) { .moch-info > summary:hover { color: var(--tinta); border-color: var(--oro); } }
+.moch-info[open] { flex-basis: 100%; order: 3; }
+.moch-info[open] > summary { color: var(--tinta); border-color: var(--oro); background: color-mix(in srgb, var(--oro) 10%, var(--hoja)); }
+.moch-expl { margin-top: 10px; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--oro) 6%, var(--hoja)); border: 1px solid var(--linea); display: grid; gap: 14px; }
+.moch-x { display: grid; grid-template-columns: 14px 1fr; gap: 12px; }
+.moch-x > i { width: 14px; height: 14px; border-radius: 50%; margin-top: 4px; }
+.moch-x h4 { margin: 0 0 4px; font-size: 15px; }
+.moch-x h4 small { font-weight: 400; color: var(--tinta-suave); font-size: 12.5px; margin-left: 6px; }
+.moch-x p { margin: 0 0 6px; font-size: 14px; line-height: 1.55; color: var(--tinta); max-width: 70ch; }
+.moch-x .consejo { display: flex; gap: 6px; align-items: flex-start; color: var(--tinta-suave); font-size: 13px; }
+.moch-x .consejo .i, .moch-x .consejo svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--oro); }
+.moch-x .cats { font-size: 12.5px; color: var(--tinta-suave); margin: 0; }
+.moch-nota { margin: 0; font-size: 12.5px; }
