@@ -248,8 +248,6 @@ enum InformeFin {
                         y += 6; t(L("cu_informe_plan", f.formatted(.dateTime.month(.wide).year()), Plata.texto(p.interes)), tx)
                     }
                 }
-                y += 16
-                t(L("cu_informe_pie"), UIFont.italicSystemFont(ofSize: 9.5), .gray)
             }
             return url
         } catch { return nil }

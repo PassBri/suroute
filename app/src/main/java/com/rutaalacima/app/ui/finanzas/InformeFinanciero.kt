@@ -116,7 +116,7 @@ object InformeFinanciero {
                 sb.append("</tbody></table></div>")
             }
         }
-        sb.append("<p class=\"pie\">${esc(ctx.getString(R.string.cu_informe_pie))}</p></body></html>")
+        sb.append("</body></html>")
         return sb.toString()
     }
 

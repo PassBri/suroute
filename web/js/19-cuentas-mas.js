@@ -1201,12 +1201,12 @@ function informeFinanciero(opc = {}) {
     const mm = meses.map(ym => { const t = totalesDe(ym + "-"); saldo += t.disp; return { ym, ing: t.ing, gas: t.gas, aho: t.aho, inv: t.inv, gen: t.gen || 0, egr: t.gas + t.aho + t.inv + (t.gen || 0), disp: t.disp, saldo }; });
     // Gráfica del balance: barras de lo que entró y salió (escala de la izquierda) y el saldo acumulado (línea, su propia franja abajo)
     const corto = v => { const a = Math.abs(v), n = (x, d) => x.toLocaleString("es", { maximumFractionDigits: d }); return (v < 0 ? "−" : "") + (a >= 1e6 ? n(a / 1e6, 1) + " M" : a >= 1e3 ? n(a / 1e3, 0) + " k" : n(a, 0)); };
-    const tope = Math.max(1, ...mm.map(x => Math.max(x.ing, x.egr))), W = 680, H = 150, T = 18, bw = Math.min(20, (W - 60) / Math.max(1, mm.length) / 2.6), colX = i => 40 + (i + .5) * (W - 60) / mm.length;
+    const tope = Math.max(1, ...mm.map(x => Math.max(x.ing, x.egr))), W = 680, H = 150, T = 30, bw = Math.min(20, (W - 60) / Math.max(1, mm.length) / 2.6), colX = i => 40 + (i + .5) * (W - 60) / mm.length;
     const sLo = Math.min(0, ...mm.map(x => x.saldo)), sHi = Math.max(1, ...mm.map(x => x.saldo)), SH = 70, sy = v => T + H + 40 + (sHi - v) / (sHi - sLo || 1) * SH;
     const barras = mm.length ? `<svg viewBox="0 0 ${W} ${T + H + 40 + SH + 26}" class="graf">${[0, .5, 1].map(f => `<line x1="40" x2="${W - 20}" y1="${T + (1 - f) * H}" y2="${T + (1 - f) * H}" stroke="#EEF1F2"/><text x="34" y="${T + (1 - f) * H + 4}" text-anchor="end" class="eje">${corto(tope * f)}</text>`).join("")}
       ${mm.map((x, i) => { const cx = colX(i), h1 = x.ing / tope * H, h2 = x.egr / tope * H;
         return `<rect x="${cx - bw - 1}" y="${T + H - h1}" width="${bw}" height="${h1}" rx="3" fill="#3E5868"/><rect x="${cx + 1}" y="${T + H - h2}" width="${bw}" height="${h2}" rx="3" fill="#C9AE84"/>
-          ${mm.length <= 12 && x.ing ? `<text x="${cx - bw / 2 - 1}" y="${T + H - h1 - 4}" text-anchor="middle" class="val">${corto(x.ing)}</text>` : ""}${mm.length <= 12 && x.egr ? `<text x="${cx + bw / 2 + 1}" y="${T + H - h2 - 4}" text-anchor="middle" class="val">${corto(x.egr)}</text>` : ""}
+          ${mm.length <= 12 && (x.ing || x.egr) ? `<text x="${cx}" y="${T + H - Math.max(h1, h2) - 16}" text-anchor="middle" class="val">${corto(x.ing)}</text><text x="${cx}" y="${T + H - Math.max(h1, h2) - 5}" text-anchor="middle" class="val sal">${corto(x.egr)}</text>` : ""}
           <text x="${cx}" y="${T + H + 16}" text-anchor="middle" class="eje">${MES_C[Number(x.ym.slice(5, 7)) - 1]}</text>`; }).join("")}
       <text x="40" y="${T + H + 34}" class="eje" style="font-weight:600">Saldo acumulado</text>
       ${sLo < 0 ? `<line x1="40" x2="${W - 20}" y1="${sy(0)}" y2="${sy(0)}" stroke="#DCE2E4" stroke-dasharray="3 3"/>` : ""}
@@ -1244,7 +1244,7 @@ function informeFinanciero(opc = {}) {
       .neg{color:#B3261E}.acciones-lista{counter-reset:a;display:grid;gap:8px;padding:0;margin:0;list-style:none}
       .acciones-lista li{counter-increment:a;display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 12px;border:1px solid #EEF1F2;border-radius:10px;break-inside:avoid}
       .acciones-lista li::before{content:counter(a);width:28px;height:28px;border-radius:50%;background:#6B2A1A;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
-      .graf{width:100%;height:auto}.eje{font:11px Roboto,sans-serif;fill:#5A666B}.val{font:600 9.5px Roboto,sans-serif;fill:#1D2427}
+      .graf{width:100%;height:auto}.eje{font:11px Roboto,sans-serif;fill:#5A666B}.val{font:600 8.5px Roboto,sans-serif;fill:#3E5868}.val.sal{fill:#8A6D3B;font-weight:500}
       .tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 4px}.tj{border:1px solid #DCE2E4;border-radius:12px;padding:10px 12px;break-inside:avoid;display:grid;gap:4px;align-content:start}
       .tj header{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.tj header b{font-size:12.5px;font-weight:600}.tj .v{font:600 20px "Roboto Serif",Georgia,serif}
       .tj .riel{position:relative;height:7px;border-radius:4px;background:#EEF1F2}.tj .riel i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.tj .riel em{position:absolute;top:-3px;bottom:-3px;width:2px;background:#1D2427}
@@ -1318,7 +1318,6 @@ function informeFinanciero(opc = {}) {
               <div class="kpis"><div class="kpi"><span>Ventas</span><b>${plata(s.ven)}</b></div><div class="kpi"><span>Utilidad bruta</span><b>${plata(s.bruta)}</b></div><div class="kpi"><span>Utilidad operativa</span><b class="${s.util < 0 ? "neg" : ""}">${plata(s.util)}</b></div><div class="kpi"><span>Margen</span><b>${margen == null ? "—" : Math.round(margen * 100) + " %"}</b></div></div>
               ${tabla(["Concepto", "Periodo"], [tr(["Ventas", plata(s.ven)]), tr(["Costos de lo vendido", plata(s.cos)]), tr(["Gastos de operación", plata(s.gas)]), tr(["Inversión", plata(s.inv)]), tr(["Pago a ti", plata(s.pag)]), tr(["Flujo de caja", `<span class="${s.caja < 0 ? "neg" : ""}">${plata(s.caja)}</span>`], "total"),
                 tr(["Activos del negocio", plata(n.activos)]), tr(["Pasivos del negocio", plata(n.pasivos)]), tr(["Patrimonio del negocio", plata(n.activos - n.pasivos)], "total")])}</div>`; }).join(""); })() : ""}
-        <div class="nota"><img src="${simbolo}" alt="">Generado por SuRoute con los datos de tu libro de cuentas · método Ruta a la Cima. Este análisis es una guía para decidir; no reemplaza la asesoría de un profesional financiero.</div>
       </div>
       ${window.htmlContra ? htmlContra({ logo, sobre: "Sigue subiendo", lema: "Cada peso es un paso.<br>Tu libertad financiera<br>es una cumbre.",
         msj: "Estos números no te definen: te orientan. Revísalos cada mes, paga primero a tu futuro, sal de las deudas que solo cuestan y deja que tu dinero trabaje para tus sueños. La libertad financiera no llega de un salto; se construye con decisiones pequeñas, repetidas con constancia.",

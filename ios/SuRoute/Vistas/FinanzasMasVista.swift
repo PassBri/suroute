@@ -452,7 +452,6 @@ struct InformeVista: View {
                 Image(systemName: "doc.richtext").font(.system(size: 54)).foregroundStyle(Tema.burdeos)
                 Text(L("cu_informe_titulo")).font(Tema.serif(.title3, .semibold))
                 ShareLink(item: url) { Label(L("lb_pdf_ok"), systemImage: "square.and.arrow.up") }.buttonStyle(.borderedProminent).foregroundStyle(Tema.sobreColor)
-                Text(L("cu_informe_pie")).font(.caption).foregroundStyle(Tema.tintaSuave).multilineTextAlignment(.center)
             } else { ProgressView() }
         }
         .padding(24).frame(maxWidth: .infinity, maxHeight: .infinity)
