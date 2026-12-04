@@ -103,7 +103,7 @@ function fbFraseHoy(respaldo) {
   if (!window.FF365?.lista) { window.cargarFrasesFin?.(); return `<p class="rv-rec-frase">${respaldo}</p>`; }
   const fr = FF365.lista[i];
   if (fr && abiertasFin(hoy.getFullYear()).has(i)) return `<p class="rv-rec-frase">${esc(fr.t)}</p>`;
-  return `<button class="fb-moneda" data-acc="irFraseFin"><span class="moneda mini" aria-hidden="true"><span class="cara">$</span></span><span>Tu frase financiera de hoy te espera: lanza la moneda</span></button>`;
+  return `<button class="fb-moneda" data-acc="irFraseFin"><span class="moneda mini" aria-hidden="true">${window.monedaSvg ? monedaSvg() : ""}</span><span>Tu frase financiera de hoy te espera: lanza la moneda</span></button>`;
 }
 ACC.irFraseFin = () => { estado.fraseTipo = "fin"; ir("frases", "f:" + iso(hoyFecha())); };
 /** Tarjeta viva: así va el mes y la frase financiera del día. */

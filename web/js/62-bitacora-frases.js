@@ -10,6 +10,28 @@
  * Abiertas: las del camino en Store «frases» (como siempre); las financieras en la respuesta
  * «frasefin#<año>» (días 0–364 separados por coma), así viajan igual que en las apps.
  * ====================================================================== */
+/** La moneda de SuRoute: oro viejo con canto estriado, una corona de puntos y la cordillera con su sendero
+ *  que sube a la cumbre, donde ondea la bandera burdeos (igual en Android y iPhone). */
+const monedaSvg = () => `<svg viewBox="0 0 100 100" aria-hidden="true">
+  <defs><radialGradient id="mnO" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#F6E3B4"/><stop offset=".55" stop-color="#D2A24A"/><stop offset="1" stop-color="#8F6A27"/></radialGradient>
+    <radialGradient id="mnC" cx=".4" cy=".32" r=".75"><stop offset="0" stop-color="#EBCB86"/><stop offset=".7" stop-color="#C08F38"/><stop offset="1" stop-color="#A27629"/></radialGradient>
+    <linearGradient id="mnM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DDA6"/><stop offset=".45" stop-color="#B98632"/><stop offset="1" stop-color="#7A5719"/></linearGradient></defs>
+  <circle cx="50" cy="50" r="49" fill="url(#mnO)"/>
+  <circle cx="50" cy="50" r="46.4" fill="none" stroke="#7A5719" stroke-opacity=".55" stroke-width="3" stroke-dasharray=".9 1.5"/>
+  <circle cx="50" cy="50" r="42" fill="url(#mnC)" stroke="#FFF3D1" stroke-opacity=".55" stroke-width=".8"/>
+  <circle cx="50" cy="50" r="42.8" fill="none" stroke="#6E4E16" stroke-opacity=".45" stroke-width=".8"/>
+  <circle cx="50" cy="50" r="37.5" fill="none" stroke="#7A5719" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 4.2"/>
+  <path d="M20 68 L36 47 L43 54 L55 33 L80 68 Z" fill="#6E4E16" opacity=".35" transform="translate(.8 1.2)"/>
+  <path d="M20 68 L36 47 L43 54 L55 33 L80 68 Z" fill="url(#mnM)"/>
+  <path d="M55 33 L49.5 42.5 L53 41 L55 44 L57.5 40.5 L61 43 Z" fill="#FFF3D1" opacity=".75"/>
+  <path d="M30 66 Q42 63 40 58 T50 51 T54 41" fill="none" stroke="#FFF3D1" stroke-opacity=".8" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.6 2.2"/>
+  <path d="M55 33 V21.5" stroke="#5A3F12" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M55.6 21.6 L64.5 24.6 L55.6 27.8 Z" fill="#8A2E1D"/>
+  <path d="M20 68 H80" stroke="#6E4E16" stroke-opacity=".5" stroke-width=".9"/>
+  <text x="50" y="79.5" text-anchor="middle" font-family="Roboto Serif, Georgia, serif" font-size="11" font-weight="700" fill="#5A3F12">$</text>
+  <ellipse cx="38" cy="26" rx="16" ry="7" fill="#fff" opacity=".1" transform="rotate(-28 38 26)"/>
+</svg>`;
+window.monedaSvg = monedaSvg;
 const FF365 = { lista: null, cargando: false };
 async function cargarFrasesFin() {
   if (FF365.lista || FF365.cargando) return; FF365.cargando = true;
@@ -93,7 +115,7 @@ DET["frases.f"] = fecha => {
   const texto = `<p class="cita aparece">“${esc(fr.t)}”</p><p class="cita-libro aparece">${esc(fr.libro)}</p>`;
   const tarjeta = tipo === "fin"
     ? `<div class="hoja moneda-frase ${abierta ? "abierta" : ""}" id="tarjetaFrase"><div class="etiqueta">Frase financiera</div>
-        <div class="moneda" aria-hidden="true"><span class="cara">$</span></div>
+        <div class="moneda" aria-hidden="true">${monedaSvg()}</div>
         <div id="contenidoFrase">${abierta ? texto : futuro ? `<p class="suave" style="margin-top:16px">Esta moneda se lanza el ${fechaLarga(d)}.</p>`
           : `<p class="suave" style="margin:16px auto;max-width:36ch">Cada día una frase de la serie Ascenso financiero. Lanza la moneda y léela.</p><button class="btn lleno" data-acc="lanzarMoneda" data-arg="${fecha}">${ic("finanzas")} Lanzar la moneda</button>`}</div></div>`
     : `<div class="hoja sobre-frase ${abierta ? "abierto" : ""}" id="tarjetaFrase"><div class="etiqueta">Frase del día</div>

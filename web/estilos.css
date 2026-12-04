@@ -6560,12 +6560,12 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .sobre-frase.abriendo .sobre-solapa, .sobre-frase.abierto .sobre-solapa { transform: rotateX(180deg); }
 .sobre-frase.abierto .sobre { height: 54px; opacity: .55; }
 /* La moneda de la frase financiera: gira y cae de cara */
-.moneda { display: grid; place-items: center; width: 104px; height: 104px; margin: 6px auto 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F0D9A6, #C9973B 60%, #8F6A27); box-shadow: 0 8px 18px -8px rgb(var(--sombra) / .5), inset 0 0 0 6px rgb(255 255 255 / .18), inset 0 0 0 9px rgb(143 106 39 / .5); }
-.moneda .cara { font: 700 46px/1 var(--font-titulo); color: #5A3F12; text-shadow: 0 1px 0 rgb(255 255 255 / .4); }
+.moneda { display: block; width: 125px; height: 125px; margin: 6px auto 0; border-radius: 50%; filter: drop-shadow(0 8px 10px rgb(var(--sombra) / .32)); }
+.moneda svg { display: block; width: 100%; height: 100%; }
 @media (prefers-reduced-motion: no-preference) { .moneda-frase.girando .moneda { animation: moneda-gira .7s cubic-bezier(.2,0,0,1); } }
 @keyframes moneda-gira { 0% { transform: translateY(0) rotateY(0); } 50% { transform: translateY(-46px) rotateY(540deg); } 100% { transform: translateY(0) rotateY(1080deg); } }
-.moneda-frase.abierta .moneda { width: 56px; height: 56px; } .moneda-frase.abierta .moneda .cara { font-size: 26px; }
+.moneda-frase.abierta .moneda { width: 67px; height: 67px; }
 .fb-moneda { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 8px; padding: 8px 10px; border: 1px dashed var(--linea); border-radius: 12px; background: none; color: var(--tinta); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
-.moneda.mini { width: 34px; height: 34px; margin: 0; flex: none; } .moneda.mini .cara { font-size: 17px; }
+.moneda.mini { width: 41px; height: 41px; margin: 0; flex: none; filter: drop-shadow(0 2px 3px rgb(var(--sombra) / .3)); }
 .bt-chips { padding: 0 12px 6px; }
-.moneda-frase .btn.lleno { background: #1D4535; border-color: #1D4535; }
+.moneda-frase .btn.lleno { background: #1D4535; border-color: #1D4535; color: #fff; }

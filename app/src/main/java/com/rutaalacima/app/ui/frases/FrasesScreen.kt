@@ -307,14 +307,49 @@ private fun Sobre(p: Float) {
     }
 }
 
-/** La moneda dorada con el signo de pesos; gira sobre sí misma al lanzarla (p: 0 → 1). */
+/** La moneda de SuRoute (igual que la web y el iPhone): oro viejo con canto estriado, corona de puntos y la cordillera
+ *  con su sendero hasta la cumbre, donde ondea la bandera burdeos. Gira sobre sí misma al lanzarla (p: 0 → 1). */
 @Composable
 private fun Moneda(p: Float) {
-    Box(Modifier.size(104.dp).graphicsLayer { rotationY = p * 1080f; translationY = -46.dp.toPx() * (4 * p * (1 - p)); cameraDistance = 12 * density }
-        .clip(CircleShape).background(Brush.radialGradient(listOf(Color(0xFFF0D9A6), Color(0xFFC9973B), Color(0xFF8F6A27)), center = Offset(110f, 90f), radius = 260f)),
-        contentAlignment = Alignment.Center) {
-        Text("$", fontSize = 46.sp, fontWeight = FontWeight.Bold, color = Color(0xFF5A3F12))
+    Canvas(Modifier.size(125.dp).graphicsLayer { rotationY = p * 1080f; translationY = -46.dp.toPx() * (4 * p * (1 - p)); cameraDistance = 12 * density }) {
+        dibujarMoneda()
     }
+}
+
+/** Dibuja la moneda en un espacio de 100 × 100 (como el SVG de la web), escalado al tamaño del lienzo. */
+internal fun androidx.compose.ui.graphics.drawscope.DrawScope.dibujarMoneda() {
+    val k = size.minDimension / 100f
+    fun o(x: Float, y: Float) = Offset(x * k, y * k)
+    fun ruta(vararg xy: Float) = Path().apply { moveTo(xy[0] * k, xy[1] * k); var i = 2; while (i < xy.size) { lineTo(xy[i] * k, xy[i + 1] * k); i += 2 }; close() }
+    val c = o(50f, 50f)
+    // Sombra suave, como una moneda sobre la mesa
+    drawCircle(Color(0x33000000), 48.5f * k, o(50f, 53f))
+    drawCircle(Brush.radialGradient(listOf(Color(0xFFF6E3B4), Color(0xFFD2A24A), Color(0xFF8F6A27)), center = o(36f, 30f), radius = 80f * k), 49f * k, c)
+    // El canto estriado
+    drawCircle(Color(0x8C7A5719), 46.4f * k, c, style = Stroke(3f * k, pathEffect = PathEffect.dashPathEffect(floatArrayOf(.9f * k, 1.5f * k))))
+    drawCircle(Brush.radialGradient(listOf(Color(0xFFEBCB86), Color(0xFFC08F38), Color(0xFFA27629)), center = o(40f, 32f), radius = 75f * k), 42f * k, c)
+    drawCircle(Color(0x8CFFF3D1), 42f * k, c, style = Stroke(.8f * k))
+    drawCircle(Color(0x736E4E16), 42.8f * k, c, style = Stroke(.8f * k))
+    // La corona de puntos
+    drawCircle(Color(0x997A5719), 37.5f * k, c, style = Stroke(1.6f * k, cap = androidx.compose.ui.graphics.StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(0f, 4.2f * k))))
+    // La cordillera en relieve, con nieve en la cumbre
+    val monte = floatArrayOf(20f, 68f, 36f, 47f, 43f, 54f, 55f, 33f, 80f, 68f)
+    drawPath(ruta(*monte.mapIndexed { i, v -> v + if (i % 2 == 0) .8f else 1.2f }.toFloatArray()), Color(0x596E4E16))
+    drawPath(ruta(*monte), Brush.linearGradient(listOf(Color(0xFFF3DDA6), Color(0xFFB98632), Color(0xFF7A5719)), start = o(20f, 33f), end = o(80f, 68f)))
+    drawPath(ruta(55f, 33f, 49.5f, 42.5f, 53f, 41f, 55f, 44f, 57.5f, 40.5f, 61f, 43f), Color(0xBFFFF3D1))
+    // El sendero punteado que sube
+    drawPath(Path().apply { moveTo(30f * k, 66f * k); quadraticTo(42f * k, 63f * k, 40f * k, 58f * k); quadraticTo(38f * k, 53f * k, 50f * k, 51f * k); quadraticTo(62f * k, 49f * k, 54f * k, 41f * k) },
+        Color(0xCCFFF3D1), style = Stroke(1.3f * k, cap = androidx.compose.ui.graphics.StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(1.6f * k, 2.2f * k))))
+    // La bandera burdeos en la cumbre
+    drawLine(Color(0xFF5A3F12), o(55f, 33f), o(55f, 21.5f), 1.3f * k, androidx.compose.ui.graphics.StrokeCap.Round)
+    drawPath(ruta(55.6f, 21.6f, 64.5f, 24.6f, 55.6f, 27.8f), Color(0xFF8A2E1D))
+    drawLine(Color(0x806E4E16), o(20f, 68f), o(80f, 68f), .9f * k)
+    // El signo de pesos, acuñado debajo
+    val ps = 11f * k
+    drawContext.canvas.nativeCanvas.drawText("$", 50f * k, 79.5f * k, android.graphics.Paint().apply {
+        isAntiAlias = true; textSize = ps; color = 0xFF5A3F12.toInt(); textAlign = android.graphics.Paint.Align.CENTER
+        typeface = android.graphics.Typeface.create(android.graphics.Typeface.SERIF, android.graphics.Typeface.BOLD)
+    })
 }
 
 /** En «Así va el mes» de Ascenso financiero: la frase financiera de hoy; si aún no la lee, la moneda para lanzarla. */
@@ -328,9 +363,7 @@ fun FraseFinancieraHoy() {
     if (leida && f != null) Text(f.t, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Serif))
     else Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
         .pointerInput(Unit) { detectTapGestures { hoja = true } }.padding(8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Box(Modifier.size(34.dp).clip(CircleShape).background(Brush.radialGradient(listOf(Color(0xFFF0D9A6), Color(0xFFC9973B), Color(0xFF8F6A27)))), contentAlignment = Alignment.Center) {
-            Text("$", fontWeight = FontWeight.Bold, color = Color(0xFF5A3F12))
-        }
+        Canvas(Modifier.size(41.dp)) { dibujarMoneda() }
         Text(stringResource(R.string.fr_fin_hoy), style = MaterialTheme.typography.bodySmall)
     }
     if (hoja) HojaFrase(true, hoy, f, leida, onAbrir = { vm.abrir(true, hoy) }) { hoja = false }

@@ -283,16 +283,51 @@ struct SobreFrase: View, Animatable {
     }
 }
 
-/// La moneda dorada; gira sobre sí misma al lanzarla (p: 0 → 1).
+/// La moneda de SuRoute (igual que la web y Android): oro viejo con canto estriado, corona de puntos y la cordillera
+/// con su sendero hasta la cumbre, donde ondea la bandera burdeos. Gira sobre sí misma al lanzarla (p: 0 → 1).
 struct MonedaFrase: View {
     var p: CGFloat
+    var lado: CGFloat = 125
     var body: some View {
-        Text("$").font(.system(size: 46, weight: .bold, design: .serif)).foregroundStyle(Color(red: 0.35, green: 0.25, blue: 0.07))
-            .frame(width: 104, height: 104)
-            .background(RadialGradient(colors: [Color(red: 0.94, green: 0.85, blue: 0.65), Color(red: 0.79, green: 0.59, blue: 0.23), Color(red: 0.56, green: 0.42, blue: 0.15)], center: UnitPoint(x: 0.35, y: 0.3), startRadius: 2, endRadius: 70), in: Circle())
+        MonedaSuRoute()
+            .frame(width: lado, height: lado)
             .rotation3DEffect(.degrees(Double(min(1, p)) * 1080), axis: (x: 0, y: 1, z: 0))
             .offset(y: -46 * 4 * min(1, p) * (1 - min(1, p)))
-            .shadow(color: .black.opacity(0.2), radius: 8, y: 6)
+            .shadow(color: .black.opacity(0.22), radius: 8, y: 6)
             .accessibilityHidden(true)
+    }
+}
+
+/// Dibuja la moneda en un espacio de 100 × 100 (como el SVG de la web), escalado al tamaño que tenga.
+struct MonedaSuRoute: View {
+    private static func c(_ h: UInt32, _ a: Double = 1) -> Color { Color(red: Double(h >> 16 & 255) / 255, green: Double(h >> 8 & 255) / 255, blue: Double(h & 255) / 255).opacity(a) }
+    var body: some View {
+        Canvas { ctx, s in
+            let k = min(s.width, s.height) / 100
+            func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x * k, y: y * k) }
+            func circulo(_ r: CGFloat, _ cx: CGFloat = 50, _ cy: CGFloat = 50) -> Path { Path(ellipseIn: CGRect(x: (cx - r) * k, y: (cy - r) * k, width: 2 * r * k, height: 2 * r * k)) }
+            func ruta(_ xy: [CGFloat], dx: CGFloat = 0, dy: CGFloat = 0) -> Path { var p = Path(); p.move(to: pt(xy[0] + dx, xy[1] + dy)); var i = 2; while i < xy.count { p.addLine(to: pt(xy[i] + dx, xy[i + 1] + dy)); i += 2 }; p.closeSubpath(); return p }
+            func C(_ h: UInt32, _ a: Double = 1) -> Color { MonedaSuRoute.c(h, a) }
+            ctx.fill(circulo(49), with: .radialGradient(Gradient(colors: [C(0xF6E3B4), C(0xD2A24A), C(0x8F6A27)]), center: pt(36, 30), startRadius: 0, endRadius: 80 * k))
+            ctx.stroke(circulo(46.4), with: .color(C(0x7A5719, 0.55)), style: StrokeStyle(lineWidth: 3 * k, dash: [0.9 * k, 1.5 * k]))
+            ctx.fill(circulo(42), with: .radialGradient(Gradient(colors: [C(0xEBCB86), C(0xC08F38), C(0xA27629)]), center: pt(40, 32), startRadius: 0, endRadius: 75 * k))
+            ctx.stroke(circulo(42), with: .color(C(0xFFF3D1, 0.55)), lineWidth: 0.8 * k)
+            ctx.stroke(circulo(42.8), with: .color(C(0x6E4E16, 0.45)), lineWidth: 0.8 * k)
+            ctx.stroke(circulo(37.5), with: .color(C(0x7A5719, 0.6)), style: StrokeStyle(lineWidth: 1.6 * k, lineCap: .round, dash: [0, 4.2 * k]))
+            let monte: [CGFloat] = [20, 68, 36, 47, 43, 54, 55, 33, 80, 68]
+            ctx.fill(ruta(monte, dx: 0.8, dy: 1.2), with: .color(C(0x6E4E16, 0.35)))
+            ctx.fill(ruta(monte), with: .linearGradient(Gradient(colors: [C(0xF3DDA6), C(0xB98632), C(0x7A5719)]), startPoint: pt(20, 33), endPoint: pt(80, 68)))
+            ctx.fill(ruta([55, 33, 49.5, 42.5, 53, 41, 55, 44, 57.5, 40.5, 61, 43]), with: .color(C(0xFFF3D1, 0.75)))
+            var senda = Path(); senda.move(to: pt(30, 66)); senda.addQuadCurve(to: pt(40, 58), control: pt(42, 63))
+            senda.addQuadCurve(to: pt(50, 51), control: pt(38, 53)); senda.addQuadCurve(to: pt(54, 41), control: pt(62, 49))
+            ctx.stroke(senda, with: .color(C(0xFFF3D1, 0.8)), style: StrokeStyle(lineWidth: 1.3 * k, lineCap: .round, dash: [1.6 * k, 2.2 * k]))
+            var asta = Path(); asta.move(to: pt(55, 33)); asta.addLine(to: pt(55, 21.5))
+            ctx.stroke(asta, with: .color(C(0x5A3F12)), style: StrokeStyle(lineWidth: 1.3 * k, lineCap: .round))
+            ctx.fill(ruta([55.6, 21.6, 64.5, 24.6, 55.6, 27.8]), with: .color(C(0x8A2E1D)))
+            var base = Path(); base.move(to: pt(20, 68)); base.addLine(to: pt(80, 68))
+            ctx.stroke(base, with: .color(C(0x6E4E16, 0.5)), lineWidth: 0.9 * k)
+            ctx.draw(Text("$").font(.system(size: 11 * k, weight: .bold, design: .serif)).foregroundColor(C(0x5A3F12)), at: pt(50, 75.8))
+        }
+        .accessibilityHidden(true)
     }
 }
