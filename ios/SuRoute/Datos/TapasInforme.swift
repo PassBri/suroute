@@ -87,7 +87,7 @@ enum TapasInforme {
         // El nombre completo del titular va en su propia línea, elegante, sobre la ficha
         let dueno = nombreInforme
         if !dueno.isEmpty { h += "<div class=\"tapa-dueno\"><small>\(esc(grupo("fir", "titularInforme")))</small><b>\(esc(dueno))</b><i></i></div>" }
-        let ficha = p.ficha.filter { $0.0 != t("titular") }
+        let ficha = p.ficha.filter { $0.0 != TapasInforme.t("titular") }
         h += "<dl class=\"tapa-ficha\" style=\"grid-template-columns:repeat(\(max(1, ficha.count)),1fr)\">"
         for (a, b) in ficha { h += "<div><dt>\(esc(a))</dt><dd>\(esc(b))</dd></div>" }
         h += "</dl></div></section>"
