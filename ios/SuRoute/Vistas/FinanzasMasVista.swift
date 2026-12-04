@@ -10,7 +10,7 @@ struct EntradasFinanzas: View {
         Hoja {
             NavigationLink { GraficaVista() } label: { Entrada(icono: "chart.xyaxis.line", titulo: L("gr_titulo"), sub: L("gr_acceso_sub")) }
             Divider()
-            NavigationLink { InformeVista() } label: { Entrada(icono: "doc.text.magnifyingglass", titulo: L("cu_informe_titulo"), sub: L("cu_informe_estado_cuentas") + " · PDF") }
+            NavigationLink { InformeVista() } label: { Entrada(icono: "arrow.down.circle", titulo: L("cu_informe_titulo"), sub: InformeFin.t("dlgAyuda")) }
             Divider()
             NavigationLink { SaludFinVista() } label: {
                 let s = SaludFin.de(a, anio: nil)
@@ -442,21 +442,3 @@ private struct EditarActivo: View {
     }
 }
 
-/// El análisis financiero completo, listo para guardar como PDF o compartir.
-struct InformeVista: View {
-    @Environment(Almacen.self) private var a
-    @State private var url: URL?
-    var body: some View {
-        VStack(spacing: 16) {
-            if let url {
-                Image(systemName: "doc.richtext").font(.system(size: 54)).foregroundStyle(Tema.burdeos)
-                Text(L("cu_informe_titulo")).font(Tema.serif(.title3, .semibold))
-                ShareLink(item: url) { Label(L("lb_pdf_ok"), systemImage: "square.and.arrow.up") }.buttonStyle(.borderedProminent).foregroundStyle(Tema.sobreColor)
-            } else { ProgressView() }
-        }
-        .padding(24).frame(maxWidth: .infinity, maxHeight: .infinity)
-        .fondoPapel()
-        .navigationTitle(L("cu_informe_titulo")).navigationBarTitleDisplayMode(.inline)
-        .task { url = InformeFin.pdf(a) }
-    }
-}

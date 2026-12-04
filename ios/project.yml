@@ -39,6 +39,10 @@ targets:
       - path: ../app/src/main/assets/diagnostico
         type: folder
         buildPhase: resources
+      # El PDF del análisis financiero: textos en 12 idiomas y estilo (los mismos de Android)
+      - path: ../app/src/main/assets/informe
+        type: folder
+        buildPhase: resources
     configFiles:
       Debug: Config/SuRoute.xcconfig
       Release: Config/SuRoute.xcconfig

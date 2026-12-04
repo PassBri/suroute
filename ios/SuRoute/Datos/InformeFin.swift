@@ -1,0 +1,464 @@
+import SwiftUI
+import WebKit
+
+/// Análisis financiero en PDF (igual que la web y Android): se elige el periodo (últimos 12 meses o un año) y las
+/// secciones; se arma como página HTML con el mismo estilo (informe/estilo.css) y se convierte en PDF paginado A4.
+/// Los textos están en informe/<idioma>.json (los mismos archivos de Android).
+@MainActor
+enum InformeFin {
+    static let secciones = ["resumen", "balance", "meses", "grafica", "salud", "fijos", "metas", "hitos", "deudas", "patrimonio", "negocio", "diagnostico"]
+    private static let claveSecs = "informe_fin_secs"
+    static var elegidas: Set<String> {
+        get { let v = (UserDefaults.standard.string(forKey: claveSecs) ?? "").split(separator: ",").map(String.init).filter { secciones.contains($0) }; return v.isEmpty ? Set(secciones) : Set(v) }
+        set { UserDefaults.standard.set(newValue.sorted().joined(separator: ","), forKey: claveSecs) }
+    }
+
+    // MARK: Textos
+    static let textos: [String: Any] = {
+        let idiomas = ["es", "en", "pt", "fr", "de", "it", "zh", "ja", "ko", "ar", "hi", "ru"]
+        let id = Locale.current.language.languageCode?.identifier ?? "es"
+        for i in [idiomas.contains(id) ? id : "es", "es"] {
+            if let u = Bundle.main.url(forResource: i, withExtension: "json", subdirectory: "informe"), let d = try? Data(contentsOf: u),
+               let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any] { return o }
+        }
+        return [:]
+    }()
+    static func t(_ k: String, _ v: [String: Any] = [:]) -> String {
+        var s = textos[k] as? String ?? k
+        for (a, b) in v { s = s.replacingOccurrences(of: "{\(a)}", with: "\(b)") }
+        return s
+    }
+    static func sec(_ k: String) -> (String, String) {
+        let a = (textos["secs"] as? [String: Any])?[k] as? [String] ?? []
+        return (a.first ?? k, a.count > 1 ? a[1] : "")
+    }
+
+    // MARK: Formatos
+    private static func esc(_ s: String) -> String {
+        s.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;").replacingOccurrences(of: "\"", with: "&quot;")
+    }
+    private static func pct(_ v: Double) -> String { "\(Int((v * 100).rounded())) %" }
+    private static func n1(_ v: Double) -> String { String(format: "%.1f", locale: .current, v) }
+    private static func f1(_ v: Double) -> String { String(format: "%.1f", locale: Locale(identifier: "en_US_POSIX"), v) }
+    private static func fecha(_ d: Date, _ plantilla: String) -> String { let f = DateFormatter(); f.locale = .current; f.setLocalizedDateFormatFromTemplate(plantilla); return f.string(from: d) }
+    private static func mayus(_ s: String) -> String { s.prefix(1).uppercased() + s.dropFirst() }
+    private static func ymDate(_ ym: String) -> Date? { let p = ym.split(separator: "-").compactMap { Int($0) }; return p.count >= 2 ? Fecha.cal.date(from: DateComponents(year: p[0], month: p[1], day: 1)) : nil }
+    private static func nomMes(_ ym: String) -> String { ymDate(ym).map { mayus(fecha($0, "MMMM yyyy")) } ?? ym }
+    private static func mesCorto(_ ym: String) -> String { ymDate(ym).map { mayus(fecha($0, "MMM").replacingOccurrences(of: ".", with: "")) } ?? ym }
+    private static func mesesDespues(_ k: Int) -> String { fecha(Fecha.cal.date(byAdding: .month, value: k, to: Date()) ?? Date(), "MMMM yyyy") }
+    private static func corto(_ v: Double) -> String {
+        let a = abs(v); func nf(_ x: Double, _ d: Int) -> String { let f = NumberFormatter(); f.maximumFractionDigits = d; f.numberStyle = .decimal; return f.string(from: x as NSNumber) ?? "\(x)" }
+        return (v < 0 ? "−" : "") + (a >= 1e6 ? nf(a / 1e6, 1) + " M" : a >= 1e3 ? nf(a / 1e3, 0) + " k" : nf(a, 0))
+    }
+    private static func meta(_ k: String) -> String {
+        switch k {
+        case "flujo", "construye", "pasivos": return "20 %"; case "ahorro": return "10 %"; case "dti", "endeuda": return "30 %"; case "gasto": return "70 %"; case "buenas": return "50 %"; case "rendact": return "4 %"
+        case "liquidez": return n1(1.2); case "libertad", "liqcorr": return "1"; case "fondo": return "3–6 " + L("ios_meses"); case "netoing": return L("cu_meta_anio"); default: return ""
+        }
+    }
+    static func calc(_ k: String, _ r: SaludFin.Resultado) -> String? {
+        guard let d = r.det else { return nil }
+        func m(_ v: Double) -> String { Plata.texto(v / max(1, d.meses)) }
+        let fondo = r.indicadores.first { $0.clave == "fondo" }?.valor
+        switch k {
+        case "flujo": return "(\(m(r.ing)) − \(m(r.egresos))) ÷ \(m(r.ing))"
+        case "liquidez": return "\(m(r.ing)) ÷ \(m(r.egresos))"
+        case "ahorro": return "\(m(d.aho)) ÷ \(m(r.ing))"
+        case "construye": return "(\(m(d.aho)) + \(m(d.inv))) ÷ \(m(r.ing))"
+        case "gasto": return "\(m(d.gas)) ÷ \(m(r.ing))"
+        case "dti": return "\(Plata.texto(d.deudaMes)) ÷ \(m(r.ing))"
+        case "fondo": return fondo.map { "\(Plata.texto($0 * d.fijos / max(1, d.meses))) ÷ \(m(d.fijos))" }
+        case "endeuda": return r.activos > 0 ? "\(Plata.texto(r.pasivos)) ÷ \(Plata.texto(r.activos))" : nil
+        case "pasivos": return "\(m(d.pasivoIng)) ÷ \(m(r.ing))"
+        case "libertad": return "\(m(d.pasivoIng)) ÷ \(m(d.gas))"
+        case "netoing": return "(\(Plata.texto(r.activos)) − \(Plata.texto(r.pasivos))) ÷ (\(m(r.ing)) × 12)"
+        default: return nil
+        }
+    }
+
+    // MARK: HTML
+    static func html(anio: Int?, secs: Set<String>) -> String {
+        func si(_ k: String) -> Bool { secs.contains(k) }
+        let r = SaludFin.de(Almacen.shared, anio: anio), det = r.det
+        let todos = Libro.todos(), lista = Deudas.hoy(todos), vivas = lista.filter { $0.actual > 0 }
+        let plan = Deudas.planFin(lista, metodo: Deudas.metodo, extra: Deudas.extra)
+        let hoy = Fecha.iso(), ymHoy = String(hoy.prefix(7))
+        let conMovs = Movs.dias("").filter { $0 <= hoy }
+        let meses: [String] = anio.map { a in (1...12).map { String(format: "%d-%02d", a, $0) }.filter { $0 <= ymHoy } } ?? Array(Array(Set(conMovs.map { String($0.prefix(7)) })).sorted().suffix(12))
+        let periodo = anio.map { t("anio", ["a": $0]) } ?? (meses.isEmpty ? t("sinMovs") : "\(nomMes(meses.first!)) – \(nomMes(meses.last!)) · " + (meses.count == 1 ? t("mes1") : t("mesesN", ["n": meses.count])))
+        let hoyTxt = Date().formatted(date: .long, time: .omitted)
+        let est: [SaludFin.Estado: (String, String, String)] = [.ok: (L("cu_est_ok"), "#1E7B4A", "#E3F2E9"), .medio: (L("cu_est_medio"), "#8A5A00", "#FBEFD8"), .bajo: (L("cu_est_bajo"), "#B3261E", "#FBE4E2"), .na: ("—", "#5A666B", "#EEF1F2")]
+        func pill(_ e: SaludFin.Estado, _ txt: String? = nil) -> String { let x = est[e]!; return "<span class=\"pill\" style=\"color:\(x.1);background:\(x.2)\">\(esc(txt ?? x.0))</span>" }
+        let nivelColor = r.isf.map { $0 >= 80 ? "#1E7B4A" : $0 >= 50 ? "#2E7D52" : $0 >= 20 ? "#B7791F" : "#B3261E" } ?? "#5A666B"
+        let nivel = r.isf.map { $0 >= 80 ? "cu_nivel_excelente" : $0 >= 50 ? "cu_nivel_buena" : $0 >= 20 ? "cu_nivel_moderada" : "cu_nivel_riesgo" }
+        func nomInd(_ k: String) -> String { L("cu_ind_" + k) }
+        let buenos = r.indicadores.filter { $0.estado == .ok }
+        let malos = r.indicadores.filter { $0.estado == .bajo || $0.estado == .medio }.sorted { ($0.estado == .bajo ? 0 : 1) < ($1.estado == .bajo ? 0 : 1) }
+        func nomCat(_ t: String, _ c: String) -> String {
+            if c.hasPrefix("u_"), let tm = TipoMov(rawValue: t), let p = Propias.de(tm).first(where: { $0.c == c }) { return p.n }
+            return DiagnosticoFin.nombreCat(t, c)
+        }
+        var sec = 0
+        func h2(_ s: String) -> String { sec += 1; return "<h2><span>\(String(format: "%02d", sec))</span>\(esc(s))</h2>" }
+        func tabla(_ cab: [String], _ filas: [String], _ cls: String = "") -> String {
+            "<table class=\"\(cls)\"><thead><tr>" + cab.enumerated().map { "<th\($0.offset > 0 ? " class=\"n\"" : "")>\(esc($0.element))</th>" }.joined() + "</tr></thead><tbody>" + filas.joined() + "</tbody></table>"
+        }
+        func tr(_ c: [String], _ cls: String = "") -> String { "<tr class=\"\(cls)\">" + c.enumerated().map { $0.offset > 0 ? "<td class=\"n\">\($0.element)</td>" : "<th>\($0.element)</th>" }.joined() + "</tr>" }
+        func neg(_ v: Double) -> String { "<span class=\"\(v < 0 ? "neg" : "")\">\(Plata.texto(v))</span>" }
+
+        var s = ""
+        let css = Bundle.main.url(forResource: "estilo", withExtension: "css", subdirectory: "informe").flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
+        let idioma = Locale.current.language.languageCode?.identifier ?? "es"
+        s += "<!doctype html><html lang=\"\(idioma)\"\(idioma == "ar" ? " dir=\"rtl\"" : "")><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>\(css)</style></head><body><div class=\"doc\">"
+        s += "<div class=\"banda\"><b style=\"font:600 22px Georgia,serif;letter-spacing:.04em\">SuRoute</b><div class=\"meta\">\(esc(t("titulo")))<br>\(esc(hoyTxt))</div></div>"
+        s += "<div class=\"portada\"><div><h1>\(esc(t("titulo")))</h1><p class=\"sub\">\(esc(periodo))</p></div></div><div class=\"cuerpo\">"
+
+        if si("resumen") {
+            let Lg = 2 * Double.pi * 52
+            s += "<div class=\"resumen\"><svg viewBox=\"0 0 120 120\" class=\"anillo\"><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#EEF1F2\" stroke-width=\"12\"/>"
+            s += "<circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"\(nivelColor)\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-dasharray=\"\(f1(Lg * Double(r.isf ?? 0) / 100)) \(f1(Lg))\" transform=\"rotate(-90 60 60)\"/>"
+            s += "<text x=\"60\" y=\"62\" text-anchor=\"middle\" class=\"anillo-n\">\(r.isf.map(String.init) ?? "—")</text><text x=\"60\" y=\"82\" text-anchor=\"middle\" class=\"anillo-t\">ISF %</text></svg><div>"
+            if let nivel { s += "<span class=\"nivel\" style=\"background:\(nivelColor)\">\(esc(L(nivel)))</span><p style=\"margin:8px 0 0\">\(esc(L(nivel + "_d")))</p>" } else { s += "<p class=\"sub\">\(esc(t("anota")))</p>" }
+            s += "<div class=\"kpis\"><div class=\"kpi\"><span>\(esc(t("ingresos")))</span><b>\(Plata.texto(r.ing))</b></div><div class=\"kpi\"><span>\(esc(t("egresos")))</span><b>\(Plata.texto(r.egresos))</b></div>"
+            s += "<div class=\"kpi\"><span>\(esc(t("flujo")))</span><b>\(neg(r.ing - r.egresos))</b></div><div class=\"kpi\"><span>\(esc(t("neto")))</span><b>\(neg(r.neto))</b></div></div></div></div>"
+            var claves: [String] = []
+            if !buenos.isEmpty { claves.append("<b>\(esc(t("fortaleza")))</b> " + buenos.prefix(2).map { "\(esc(nomInd($0.clave).lowercased())) (\(esc(SaludFin.valor($0))))" }.joined(separator: t("y")) + ".") }
+            if let m = malos.first { claves.append("<b>\(esc(t("prioridad")))</b> \(esc(nomInd(m.clave).lowercased())) (\(esc(SaludFin.valor(m))), \(esc(t("metaDe", ["m": meta(m.clave)]))).") }
+            else { claves.append("<b>\(esc(t("todoMeta")))</b> \(esc(t("todoMetaTxt")))") }
+            claves.append("<b>\(esc(t("deudasLbl")))</b> " + esc(vivas.isEmpty ? t("deudasSin") : plan.meses.map { t("deudasLibre", ["v": Plata.texto(r.pasivos), "f": mesesDespues($0)]) } ?? t("deudasNoBaja")))
+            s += "<div class=\"claves\">" + claves.map { "<p>\($0)</p>" }.joined() + "</div>"
+        }
+
+        if si("balance"), let d = det {
+            let m = max(1, d.meses), nm = Int(d.meses)
+            s += h2(anio.map { t("balanceDe", ["a": $0]) } ?? t("balance"))
+            let filas: [(String, Double, Bool)] = [(L("cu_c_ing_act"), r.ing - d.pasivoIng, false), (L("cu_c_ing_pas"), d.pasivoIng, false), (L("cu_c_ing_tot"), r.ing, true),
+                (L("cu_c_fijos"), d.fijos, false), (L("cu_c_variables"), d.gas - d.fijos, false), (L("cu_aho"), d.aho, false), (L("cu_inv"), d.inv, false),
+                (L("cu_c_egresos"), r.egresos, true), (L("cu_c_flujo"), r.ing - r.egresos, true)]
+            s += tabla([t("concepto"), t("promMes"), t("totalN", ["n": nm == 1 ? t("mes1") : t("mesesN", ["n": nm])])],
+                       filas.map { tr([esc($0.0), Plata.texto(($0.1 / m).rounded()), Plata.texto($0.1)], $0.2 ? "total" : "") } + [tr([esc(t("cuotasMes")), Plata.texto(d.deudaMes.rounded()), ""])])
+            let gastos = d.cats.filter { $0.key.hasPrefix("gas:") }.sorted { $0.value > $1.value }, totGas = max(1, gastos.reduce(0) { $0 + $1.value })
+            if !gastos.isEmpty {
+                s += h2(t("enQue"))
+                s += tabla([t("categoria"), t("total"), t("pctGasto"), ""], gastos.prefix(12).map { kv in let c = String(kv.key.dropFirst(4)), p = kv.value / totGas * 100
+                    return tr([esc(nomCat("gas", c)), Plata.texto(kv.value), "\(Int(p.rounded())) %", "<div class=\"barra\"><i style=\"width:\(f1(max(2, p)))%\"></i></div>"]) })
+            }
+        }
+
+        struct MM { let ym: String; let ing, gas, aho, inv, gen, disp, saldo: Double; var egr: Double { gas + aho + inv + gen } }
+        var saldo = 0.0
+        if let p = meses.first { for f in conMovs where f < p + "-01" { for m in Movs.del(f) { saldo += m.t == "ing" ? m.m : -m.m } } }
+        let mm: [MM] = meses.map { ym in let x = Movs.totales(ym + "-"); saldo += x.disp; return MM(ym: ym, ing: x.ing, gas: x.gas, aho: x.aho, inv: x.inv, gen: x.gen, disp: x.disp, saldo: saldo) }
+        if si("meses"), !mm.isEmpty {
+            s += h2(t("mesAMes"))
+            func sum(_ f: (MM) -> Double) -> String { Plata.texto(mm.reduce(0) { $0 + f($1) }) }
+            s += tabla([t("cMes"), t("ingresos"), t("cGastos"), t("cAhorro"), t("cInversion"), t("cDar"), t("cLibre"), t("cSaldo")],
+                       mm.map { tr([esc(nomMes($0.ym)), Plata.texto($0.ing), Plata.texto($0.gas), Plata.texto($0.aho), Plata.texto($0.inv), Plata.texto($0.gen), neg($0.disp), neg($0.saldo)]) } +
+                       [tr([esc(t("total")), sum(\.ing), sum(\.gas), sum(\.aho), sum(\.inv), sum(\.gen), sum(\.disp), ""], "total")], "meses")
+        }
+        if si("grafica"), !mm.isEmpty {
+            s += h2(t("grafica"))
+            let tope = max(1, mm.map { max($0.ing, $0.egr) }.max() ?? 1), W = 680.0, H = 150.0, T = 30.0
+            let bw = min(20, (W - 60) / Double(mm.count) / 2.6)
+            func colX(_ i: Int) -> Double { 40 + (Double(i) + 0.5) * (W - 60) / Double(mm.count) }
+            let sLo = min(0, mm.map(\.saldo).min() ?? 0), sHi = max(1, mm.map(\.saldo).max() ?? 1), SH = 70.0
+            func sy(_ v: Double) -> Double { T + H + 40 + (sHi - v) / (sHi - sLo == 0 ? 1 : sHi - sLo) * SH }
+            var g = "<svg viewBox=\"0 0 \(f1(W)) \(f1(T + H + 40 + SH + 26))\" class=\"graf\">"
+            for k in [0.0, 0.5, 1.0] { g += "<line x1=\"40\" x2=\"\(f1(W - 20))\" y1=\"\(f1(T + (1 - k) * H))\" y2=\"\(f1(T + (1 - k) * H))\" stroke=\"#EEF1F2\"/><text x=\"34\" y=\"\(f1(T + (1 - k) * H + 4))\" text-anchor=\"end\" class=\"eje\">\(corto(tope * k))</text>" }
+            for (i, x) in mm.enumerated() {
+                let cx = colX(i), h1 = x.ing / tope * H, h2v = x.egr / tope * H
+                g += "<rect x=\"\(f1(cx - bw - 1))\" y=\"\(f1(T + H - h1))\" width=\"\(f1(bw))\" height=\"\(f1(h1))\" rx=\"3\" fill=\"#3E5868\"/><rect x=\"\(f1(cx + 1))\" y=\"\(f1(T + H - h2v))\" width=\"\(f1(bw))\" height=\"\(f1(h2v))\" rx=\"3\" fill=\"#C9AE84\"/>"
+                if mm.count <= 12 && (x.ing != 0 || x.egr != 0) { g += "<text x=\"\(f1(cx))\" y=\"\(f1(T + H - max(h1, h2v) - 16))\" text-anchor=\"middle\" class=\"val\">\(corto(x.ing))</text><text x=\"\(f1(cx))\" y=\"\(f1(T + H - max(h1, h2v) - 5))\" text-anchor=\"middle\" class=\"val sal\">\(corto(x.egr))</text>" }
+                g += "<text x=\"\(f1(cx))\" y=\"\(f1(T + H + 16))\" text-anchor=\"middle\" class=\"eje\">\(esc(mesCorto(x.ym)))</text>"
+            }
+            g += "<text x=\"40\" y=\"\(f1(T + H + 34))\" class=\"eje\" style=\"font-weight:600\">\(esc(t("saldoAcum")))</text>"
+            if sLo < 0 { g += "<line x1=\"40\" x2=\"\(f1(W - 20))\" y1=\"\(f1(sy(0)))\" y2=\"\(f1(sy(0)))\" stroke=\"#DCE2E4\" stroke-dasharray=\"3 3\"/>" }
+            g += "<polyline fill=\"none\" stroke=\"#6B2A1A\" stroke-width=\"2.2\" stroke-linejoin=\"round\" points=\"" + mm.indices.map { "\(f1(colX($0))),\(f1(sy(mm[$0].saldo)))" }.joined(separator: " ") + "\"/>"
+            for (i, x) in mm.enumerated() {
+                g += "<circle cx=\"\(f1(colX(i)))\" cy=\"\(f1(sy(x.saldo)))\" r=\"3\" fill=\"#6B2A1A\"/>"
+                if mm.count <= 12 { g += "<text x=\"\(f1(colX(i)))\" y=\"\(f1(sy(x.saldo) - 7))\" text-anchor=\"middle\" class=\"val\">\(corto(x.saldo))</text>" }
+            }
+            g += "</svg><div class=\"leyenda\"><span><i style=\"background:#3E5868\"></i>\(esc(t("legEntro")))</span><span><i style=\"background:#C9AE84\"></i>\(esc(t("legSalio")))</span><span><i style=\"background:#6B2A1A\"></i>\(esc(t("saldoAcum")))</span></div>"
+            s += g
+        }
+
+        if si("salud") {
+            s += h2(t("salud"))
+            let col: [SaludFin.Estado: String] = [.ok: "#1E7B4A", .medio: "#B7791F", .bajo: "#B3261E", .na: "#5A666B"]
+            let ind = Dictionary(uniqueKeysWithValues: r.indicadores.map { ($0.clave, $0) })
+            for (g, ks) in [("cu_g_flujo", ["flujo", "liquidez", "gasto"]), ("cu_g_futuro", ["ahorro", "construye", "fondo"]), ("cu_g_deudas", ["dti", "endeuda", "liqcorr", "buenas"]), ("cu_g_libertad", ["pasivos", "libertad", "rendact", "netoing"])] {
+                let xs = ks.compactMap { ind[$0] }; if xs.isEmpty { continue }
+                s += "<div class=\"grupo\">\(esc(L(g)))</div><div class=\"tarjetas\">"
+                for x in xs {
+                    let v = SaludFin.valor(x)
+                    s += "<div class=\"tj\"><header><b>\(esc(nomInd(x.clave)))</b>\(x.estado != .na ? pill(x.estado) : "")</header><div class=\"v\" style=\"color:\(col[x.estado]!)\">\(esc(v))</div><p>\(esc(L("cu_ind_\(x.clave)_d")))</p>"
+                    let mt = meta(x.clave); if !mt.isEmpty { s += "<small><b>\(esc(t("meta")))</b> \(esc(mt))</small>" }
+                    if let c = calc(x.clave, r) { s += "<p><small>\(esc(c)) = \(esc(v))</small></p>" }
+                    s += "</div>"
+                }
+                s += "</div>"
+            }
+            s += h2(t("queHacer"))
+            if malos.isEmpty { s += "<p>\(esc(t("todosMeta")))</p>" }
+            else { s += "<ol class=\"acciones-lista\">" + malos.map { x in let rec = L("cu_rec_" + x.clave)
+                return "<li><div><b>\(esc(nomInd(x.clave)))</b> · \(esc(SaludFin.valor(x))) \(pill(x.estado))<br>\(esc(rec.hasPrefix("cu_rec_") ? L("cu_ind_\(x.clave)_d") : rec))</div></li>" }.joined() + "</ol>" }
+        }
+
+        if si("fijos") {
+            s += h2(t("fijos"))
+            let fx = Fijos.lista().filter { $0.hasta.isEmpty || $0.hasta >= ymHoy }
+            if fx.isEmpty { s += "<p class=\"vacio\">\(esc(t("fijosVacio")))</p>" }
+            else {
+                func nT(_ x: String) -> String { L("cu_\(x)1").hasPrefix("cu_") ? L("cu_" + x) : L("cu_\(x)1") }
+                let filas = fx.sorted { ($0.t, $0.dia) < ($1.t, $1.dia) }.map { x in let cat = nomCat(x.t, x.c)
+                    return tr(["\(esc(x.n.isEmpty ? cat : x.n))<br><small>\(esc(cat))</small>", esc(nT(x.t)), esc(t("diaN", ["n": x.dia])), esc(nomMes(x.desde)), Plata.texto(x.m)]) }
+                let tots = Array(Set(fx.map(\.t))).sorted().map { tp in tr([esc(t("totalFijos", ["t": nT(tp).lowercased()])), "", "", "", Plata.texto(fx.filter { $0.t == tp }.reduce(0) { $0 + $1.m })], "total") }
+                s += tabla([t("cCuenta"), t("cTipo"), t("cDia"), t("cDesde"), t("cMontoMes")], filas + tots)
+            }
+        }
+
+        let metas = MetasFin.hoy(todos)
+        if si("metas"), !metas.isEmpty {
+            let me = DiagnosticoFin.textos["metasEstado"] as? [String: String] ?? [:]
+            func eM(_ e: MetasFin.Estado) -> SaludFin.Estado { switch e { case .lograda, .aTiempo: return .ok; case .atrasada: return .medio; case .vencida: return .bajo; case .sinFecha: return .na } }
+            s += h2(t("metas"))
+            s += tabla([t("cMeta"), t("cLlevas"), t("cMeta"), t("cParaCuando"), t("cAporta"), t("cEstado")], metas.map { x in
+                tr(["\(esc(x.meta.nombre))<div class=\"barra\" style=\"margin-top:6px\"><i style=\"width:\(f1(max(2, x.pct * 100)))%;background:#1E7B4A\"></i></div>", "\(Plata.texto(x.ahorrado))<br><small>\(Int((x.pct * 100).rounded())) %</small>",
+                    Plata.texto(x.meta.objetivo), x.meta.fecha.count >= 7 ? esc(nomMes(String(x.meta.fecha.prefix(7)))) : "—", x.aporteMes > 0 ? Plata.texto(x.aporteMes.rounded(.up)) : "—",
+                    pill(eM(x.estado), me[DiagnosticoFin.claveEstado(x.estado)] ?? x.estado.texto)]) })
+        }
+
+        if si("hitos") {
+            s += h2(t("hitos"))
+            // Los hitos financieros aún se llevan en Android y la web: aquí se muestran si están en el libro
+            let hs = (Fin.shared.json("fin#hitos", [Doc].self) ?? []).compactMap { d -> (String, String, Bool, Double?, String)? in
+                let f = d.t("f"), tt = d.t("t"); guard !f.isEmpty, !tt.isEmpty else { return nil }
+                let ok: Bool = { if case .bool(let b)? = d["ok"] { return b }; return true }()
+                return (f, tt, ok, d["m"]?.numero, d.t("n")) }
+                .filter { h in anio.map { h.0.hasPrefix("\($0)") } ?? (h.0 >= (meses.first ?? "0000") + "-01" || !h.2) }.sorted { $0.0 < $1.0 }
+            if hs.isEmpty { s += "<p class=\"vacio\">\(esc(t("hitosVacio")))</p>" }
+            for h in hs {
+                let fl = Fecha.de(h.0).map { $0.formatted(date: .long, time: .omitted) } ?? h.0
+                s += "<div class=\"hit\"><i style=\"background:\(h.2 ? "#1E7B4A" : "#86683A")\">\(h.2 ? "✓" : "◷")</i><div><b>\(esc(h.1))</b><br><small>\(esc(t(h.2 ? "logrado" : "planeado", ["f": fl])))\(h.4.isEmpty ? "" : " · " + esc(h.4))</small></div><span class=\"n\">\(h.3.map { Plata.texto($0) } ?? "")</span></div>"
+            }
+        }
+
+        if si("deudas") {
+            s += h2(t("deudas"))
+            if lista.isEmpty { s += "<p>\(esc(t("sinDeudasReg")))</p>" }
+            else {
+                let metodo = (DiagnosticoFin.textos["metodos"] as? [String: String])?[Deudas.metodo] ?? Deudas.metodo
+                s += "<p>\(esc(t("metodo", ["m": metodo])))\(Deudas.extra > 0 ? esc(t("conExtra", ["v": Plata.texto(Deudas.extra)])) : ""). "
+                s += esc(vivas.isEmpty ? t("sinDeudas") : plan.meses.map { t("planLibre", ["f": mesesDespues($0), "v": Plata.texto(plan.interes.rounded())]) } ?? t("noBaja")) + "</p>"
+                for h in lista {
+                    let x = h.deuda
+                    s += "<div class=\"deuda\"><header><b>\(esc(x.nombre))</b><small>\(esc(t(x.buena ? "buena" : "mala"))) · \(esc(t("interes", ["t": n1(x.tasa)])))</small></header><div class=\"mini\">"
+                    s += "<div><span>\(esc(t("debesHoy")))</span><b>\(Plata.texto(h.actual))</b></div><div><span>\(esc(t("cuota")))</span><b>\(Plata.texto(x.minimo))</b></div><div><span>\(esc(t("cuotas")))</span><b>—</b></div>"
+                    s += "<div><span>\(esc(t(h.actual > 0 ? "libreEn" : "estado")))</span><b>\(esc(h.actual > 0 ? (plan.fin[x.id].map { mesesDespues($0) } ?? t("sinFecha")) : t("pagada")))</b></div></div></div>"
+                }
+            }
+        }
+
+        if si("patrimonio") {
+            let act = Patrimonio.lista()
+            s += h2(t("patrimonio"))
+            s += "<div class=\"kpis\" style=\"margin:0 0 12px\"><div class=\"kpi\"><span>\(esc(t("activos")))</span><b>\(Plata.texto(r.activos))</b></div><div class=\"kpi\"><span>\(esc(t("pasivos")))</span><b>\(Plata.texto(r.pasivos))</b></div>"
+            s += "<div class=\"kpi\"><span>\(esc(t("neto")))</span><b>\(neg(r.neto))</b></div><div class=\"kpi\"><span>\(esc(t("debesDe")))</span><b>\(r.activos > 0 ? "\(Int((r.pasivos / r.activos * 100).rounded())) %" : "—")</b></div></div><div class=\"dos\"><div>"
+            s += tabla([t("loTienes"), t("valorHoy")], act.map { tr(["\(esc($0.nombre))<br><small>\(esc(L("cu_act_" + $0.tipo)))</small>", Plata.texto($0.valor)]) } +
+                       [tr(["\(esc(t("libro")))<br><small>\(esc(t("seSuma")))</small>", Plata.texto(Movs.construido())]), tr([esc(t("activosTot")), Plata.texto(r.activos)], "total")])
+            s += "</div><div>"
+            s += tabla([t("loDebes"), t("saldoHoy")], (lista.isEmpty ? [tr([esc(t("sinDeudasFila")), ""])] : lista.map { tr(["\(esc($0.deuda.nombre))<br><small>\(esc(t($0.deuda.buena ? "buena" : "mala")))</small>", Plata.texto($0.actual)]) }) +
+                       [tr([esc(t("pasivosTot")), Plata.texto(r.pasivos)], "total"), tr([esc(t("neto")), neg(r.neto)], "total")])
+            s += "</div></div>"
+        }
+
+        if si("negocio") {
+            s += h2(t("negocio"))
+            let ns = Negocios.lista()
+            if ns.isEmpty { s += "<p class=\"vacio\">\(esc(t("negVacio")))</p>" }
+            for n in ns {
+                let c = Negocios.cifras(meses.flatMap { Negocios.movs(n.id, $0) }), margen: Double? = c.ven > 0 ? c.util / c.ven : nil
+                s += "<div class=\"neg-c\"><h3>\(esc(n.n))</h3>\((n.g ?? "").isEmpty ? "" : "<small>\(esc(n.g!))</small>")<div class=\"kpis\">"
+                s += "<div class=\"kpi\"><span>\(esc(t("ventas")))</span><b>\(Plata.texto(c.ven))</b></div><div class=\"kpi\"><span>\(esc(t("utilBruta")))</span><b>\(Plata.texto(c.bruta))</b></div>"
+                s += "<div class=\"kpi\"><span>\(esc(t("utilOper")))</span><b>\(neg(c.util))</b></div><div class=\"kpi\"><span>\(esc(t("margen")))</span><b>\(margen.map { "\(Int(($0 * 100).rounded())) %" } ?? "—")</b></div></div>"
+                s += tabla([t("concepto"), t("cPeriodo")], [tr([esc(t("ventas")), Plata.texto(c.ven)]), tr([esc(t("costos")), Plata.texto(c.cos)]), tr([esc(t("gastosOp")), Plata.texto(c.gas)]),
+                                                            tr([esc(t("inversion")), Plata.texto(c.inv)]), tr([esc(t("pagoTi")), Plata.texto(c.pag)]), tr([esc(t("caja")), neg(c.caja)], "total")])
+                s += "</div>"
+            }
+        }
+
+        if si("diagnostico"), let d = DiagnosticoFin.de(r) { s += "<div class=\"dx-salto\"></div>" + h2(t("analisis")) + diagnosticoHtml(d, r) }
+        s += "<p class=\"nota\">\(esc(t("pie")))</p></div></div></body></html>"
+        return s
+    }
+
+    /// El diagnóstico en HTML (las mismas clases dx-* de la web).
+    private static func diagnosticoHtml(_ d: DiagnosticoFin.Resultado, _ r: SaludFin.Resultado) -> String {
+        let niv = ["solida", "estable", "fragil", "vulnerable"], niveles = DiagnosticoFin.lista("niveles")
+        func u(_ k: String) -> String { esc(DiagnosticoFin.ui(k)) }
+        func nv(_ i: Int) -> String { i < niveles.count ? niveles[i] : "" }
+        func sem(_ e: SaludFin.Estado) -> String { e == .ok ? "<span class=\"dx-sem dx-s-ok\">✓</span>" : e == .medio ? "<span class=\"dx-sem dx-s-medio\">!</span>" : "<span class=\"dx-sem dx-s-bajo\">✕</span>" }
+        let h = "h3"; var s = "<div class=\"dx dx-pdf\">"
+        s += "<div class=\"dx-resumen\"><div class=\"dx-isf dx-\(niv[d.nivel])\"><b>\(d.isf)</b><small>\(u("de100"))</small><span>\(esc(nv(d.nivel)))</span></div><p>\(esc(d.resumen))</p></div>"
+        s += "<\(h)>\(u("hDims"))</\(h)><div class=\"dx-dims\">"
+        for x in d.dims { s += "<div class=\"dx-dim\"><div><b>\(esc(x.t))</b><span class=\"dx-nv dx-\(niv[x.idx])\">\(esc(nv(x.idx)))</span></div><div class=\"dx-riel\"><i class=\"dx-\(niv[x.idx])\" style=\"width:\(x.p)%\"></i></div><small>\(x.p) / 100</small></div>" }
+        s += "</div><\(h)>\(u("hRubrica"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaRubrica"))</p><div class=\"dx-rub\"><div class=\"dx-rub-f dx-rub-cab\"><span></span>"
+        for (i, rg) in ["80–100", "60–79", "40–59", "0–39"].enumerated() { s += "<span>\(esc(nv(i)))<small>\(rg)</small></span>" }
+        s += "</div>"
+        for x in d.dims {
+            s += "<div class=\"dx-rub-f\"><span><b>\(esc(x.t))</b><small>\(esc(x.q))</small><em>\(x.p) / 100</em></span>"
+            for (i, tx) in x.desc.enumerated() { s += "<span class=\"\(i == x.idx ? "aqui dx-\(niv[i])" : "")\">\(esc(tx))\(i == x.idx ? "<i>\(u("estasAqui"))</i>" : "")</span>" }
+            s += "</div>"
+        }
+        s += "</div><\(h)>\(u("hEtapa"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaEtapa"))</p><ol class=\"dx-etapas\">"
+        for (i, e) in d.etapas.enumerated() { s += "<li class=\"\(e.hecha ? "hecha" : "")\(e.ahora ? " ahora" : "")\"><span>\(e.hecha ? "✓" : "\(i + 1)")</span><div><b>\(esc(e.t))</b><small>\(esc(e.a))</small></div>\(e.ahora ? "<em>\(u("estasAqui"))</em>" : "")</li>" }
+        s += "</ol><\(h)>\(u("hPorDim"))</\(h)>"
+        for (t, x) in d.porDim { s += "<div class=\"dx-par\"><b>\(esc(t)).</b> \(esc(x))</div>" }
+        let ind = Dictionary(uniqueKeysWithValues: r.indicadores.map { ($0.clave, $0) })
+        let fort = d.fortalezas.compactMap { k in ind[k].map { "\(esc(L("cu_ind_" + k))): \(esc(SaludFin.valor($0)))" } }
+        s += "<div class=\"dx-dos\">"
+        if !fort.isEmpty { s += "<div class=\"dx-lista ok\"><h5>\(u("hBien"))</h5><ul>" + fort.map { "<li>\($0)</li>" }.joined() + "</ul></div>" }
+        if !d.alertas.isEmpty { s += "<div class=\"dx-lista bajo\"><h5>\(u("hAlertas"))</h5><ul>" + d.alertas.map { "<li>\(esc($0))</li>" }.joined() + "</ul></div>" }
+        s += "</div><\(h)>\(u("hMochilas"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaMochilas"))</p><div class=\"dx-moch\">"
+        for m in d.mochilas { s += "<div class=\"dx-m\"><div><b>\(esc(m.nombre))</b>\(sem(m.ok ? .ok : .medio))</div><div class=\"dx-m-riel\"><i class=\"m-\(m.k)\" style=\"width:\(f1(min(100, m.v * 100)))%\"></i><em style=\"left:\(f1(m.ideal * 100))%\"></em></div><small>\(esc(m.txt))</small></div>" }
+        s += "</div>"
+        if !d.cats.isEmpty {
+            s += "<\(h)>\(u("hCats"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaCats"))</p><div class=\"dx-tabla\"><table><thead><tr><th>\(u("colCategoria"))</th><th class=\"n\">\(u("colMes"))</th><th class=\"n\">\(u("colPctIng"))</th><th>\(u("colLectura"))</th></tr></thead><tbody>"
+            for c in d.cats { s += "<tr class=\"\(c.alto ? "alto" : "")\"><th>\(esc(c.nombre))</th><td class=\"n\">\(Plata.texto(c.mes.rounded()))</td><td class=\"n\">\(pct(c.pctIng))\(c.tope.map { "<small>\(esc(DiagnosticoFin.ui("tope").replacingOccurrences(of: "{v}", with: pct($0))))</small>" } ?? "")</td><td>\(sem(c.alto ? .medio : .ok)) \(esc(c.txt))</td></tr>" }
+            s += "</tbody></table></div>"
+        }
+        s += "<\(h)>\(u("hTendencia"))</\(h)>"
+        if let tend = d.tendencia {
+            s += "<div class=\"dx-kpis\">"
+            for x in tend { let cls = x.v.map { ($0 >= 0) == x.subeBien ? "dx-up" : "dx-down" } ?? ""
+                s += "<div><span>\(esc(x.nombre))</span><b class=\"\(cls)\">\(x.v.map { ($0 >= 0 ? "+" : "−") + pct(abs($0)) } ?? "—")</b><small>\(u("tendSub"))</small></div>" }
+            s += "</div>"
+        } else { s += "<p class=\"dx-ayuda\">\(u("tendFalta"))</p>" }
+        if !d.estabilidad.isEmpty { s += "<div class=\"dx-par\">\(esc(d.estabilidad))</div>" }
+        s += "<\(h)>\(u("hEstres"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaEstres"))</p><div class=\"dx-estres\">"
+        for e in d.estres { s += "<div>\(sem(e.estado))<span><b>\(esc(e.titulo))</b><small>\(esc(e.txt))</small></span></div>" }
+        s += "</div>"
+        if let di = d.deudas {
+            s += "<\(h)>\(u("hDeudas"))</\(h)><div class=\"dx-kpis\"><div><span>\(u("deudaTotal"))</span><b>\(Plata.texto(di.total.rounded()))</b></div><div><span>\(u("deudaInt"))</span><b>\(Plata.texto(di.intMes.rounded()))</b></div></div>"
+            s += "<div class=\"dx-tabla\"><table><thead><tr><th>\(u("colDeuda"))</th><th>\(u("colTipo"))</th><th class=\"n\">\(u("colDebes"))</th><th class=\"n\">\(u("colTasa"))</th><th class=\"n\">\(u("colCuota"))</th><th class=\"n\">\(u("colIntMes"))</th><th class=\"n\">\(u("colLibre"))</th></tr></thead><tbody>"
+            for x in di.filas { s += "<tr><th>\(esc(x.nombre))</th><td>\(u(x.buena ? "buena" : "consumo"))</td><td class=\"n\">\(Plata.texto(x.saldo.rounded()))</td><td class=\"n\">\(x.tasa > 0 ? n1(x.tasa) + " %" : u("sinDato"))</td><td class=\"n\">\(x.cuota > 0 ? Plata.texto(x.cuota.rounded()) : "—")</td><td class=\"n\">\(x.tasa > 0 ? Plata.texto(x.intMes.rounded()) : "—")</td><td class=\"n\">\(esc(x.libreEn ?? "—"))</td></tr>" }
+            s += "</tbody></table></div><p class=\"dx-ayuda\">\(esc(di.nota))</p>"
+        }
+        if !d.metas.isEmpty {
+            s += "<\(h)>\(u("hMetas"))</\(h)><div class=\"dx-tabla\"><table><thead><tr><th>\(u("colMeta"))</th><th class=\"n\">\(u("colAvance"))</th><th class=\"n\">\(u("colAporte"))</th><th>\(u("colEstado"))</th></tr></thead><tbody>"
+            for m in d.metas { s += "<tr><th>\(esc(m.nombre))</th><td class=\"n\">\(pct(m.avance))</td><td class=\"n\">\(esc(m.aporte))</td><td>\(esc(m.estado))</td></tr>" }
+            s += "</tbody></table></div>"; if !d.metasNota.isEmpty { s += "<p class=\"dx-ayuda\">\(esc(d.metasNota))</p>" }
+        }
+        s += "<\(h)>\(u("hPlan"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaPlan"))</p>"
+        for (hz, xs) in d.plan {
+            s += "<div class=\"dx-hz\"><h5>\(esc(hz))</h5>"
+            for x in xs { s += "<article class=\"dx-est\"><header><b>\(esc(x.titulo))</b><span class=\"dx-dimchip\">\(esc(x.dim))</span></header><p class=\"dx-por\">\(esc(x.por))</p><ol class=\"dx-pasos\">" + x.pasos.map { "<li><span class=\"dx-caja\"></span>\(esc($0))</li>" }.joined() + "</ol><p class=\"dx-mide\"><b>\(u("funciona"))</b> \(esc(x.mide))</p><p class=\"dx-fuente\">\(u("fuente")) \(esc(x.fuente))</p></article>" }
+            s += "</div>"
+        }
+        s += "<\(h)>\(u("hRuta"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaRuta"))</p>"
+        s += d.hitos.isEmpty ? "<p class=\"dx-ayuda\">\(u("rutaVacia"))</p>" : "<ol class=\"dx-ruta\">" + d.hitos.map { "<li><time>\(esc(mayus($0.fecha)))</time><span>\(esc($0.txt))</span><small>\(esc($0.cuando))</small></li>" }.joined() + "</ol>"
+        s += "<h5 class=\"dx-sub\">\(u("hEscenarios"))</h5><div class=\"dx-tabla\"><table><thead><tr><th>\(u("colDentro"))</th><th class=\"n\">\(u("colIgual"))</th><th class=\"n\">\(u("colPlan"))</th><th class=\"n\">\(u("colDif"))</th></tr></thead><tbody>"
+        s += "<tr><th>\(u("hoy"))</th><td class=\"n\">\(Plata.texto(d.netoHoy.rounded()))</td><td class=\"n\">\(Plata.texto(d.netoHoy.rounded()))</td><td class=\"n\">—</td></tr>"
+        for x in d.escenarios { s += "<tr><th>\(esc(x.nombre))</th><td class=\"n\">\(Plata.texto(x.igual.rounded()))</td><td class=\"n\"><b>\(Plata.texto(x.plan.rounded()))</b></td><td class=\"n dx-up\">+ \(Plata.texto((x.plan - x.igual).rounded()))</td></tr>" }
+        s += "</tbody></table></div><p class=\"dx-ayuda\">\(u("ayudaEscenarios"))</p><h5 class=\"dx-sub\">\(u("hEscalones"))</h5><p class=\"dx-ayuda\">\(esc(d.escalonesAyuda))</p><div class=\"dx-escalones\">"
+        for x in d.escalones { s += "<div class=\"\(x.ok ? "ok" : "")\"><b>\(esc(x.t))</b><span>\(esc(x.mes))</span><small>\(esc(x.cap))</small>\(x.ok ? "<em>\(u("logrado"))</em>" : "")</div>" }
+        s += "</div><\(h)>\(u("hComp"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaComp"))</p><div class=\"dx-tabla\"><table><thead><tr><th>#</th><th>\(u("colComp"))</th><th>\(u("colFrec"))</th><th>\(u("colMetaC"))</th><th>\(u("colOk"))</th></tr></thead><tbody>"
+        for (i, c) in d.compromisos.enumerated() { s += "<tr><td>\(i + 1)</td><td>\(esc(c.texto))</td><td>\(esc(c.frec))</td><td>\(esc(c.meta))</td><td><span class=\"dx-caja\"></span></td></tr>" }
+        s += "</tbody></table></div><div class=\"dx-firmas\"><div><span></span><small>\(u("firma"))</small></div><div><span></span><small>\(u("fecha"))</small></div><div><span>\(esc(d.revision))</span><small>\(u("revision"))</small></div></div>"
+        s += "<div class=\"dx-conf\">\(esc(d.confianza))</div><\(h)>\(u("hGlosario"))</\(h)><dl class=\"dx-glos\">" + d.glosario.map { "<div><dt>\(esc($0.0))</dt><dd>\(esc($0.1))</dd></div>" }.joined() + "</dl>"
+        s += "<p class=\"dx-metodo\">\(esc(d.metodo))</p></div>"
+        return s
+    }
+
+    // MARK: PDF
+    /// Convierte el HTML en un PDF A4 paginado (WebKit + UIPrintPageRenderer).
+    static func pdf(anio: Int?, secs: Set<String>) async -> URL? {
+        await PdfDeHtml().crear(html(anio: anio, secs: secs), nombre: "SuRoute-analisis-financiero.pdf")
+    }
+}
+
+@MainActor
+private final class PdfDeHtml: NSObject, WKNavigationDelegate {
+    private static var vivos: [PdfDeHtml] = []   // se guarda mientras carga
+    private var web: WKWebView?; private var cont: CheckedContinuation<URL?, Never>?; private var url: URL?
+    func crear(_ html: String, nombre: String) async -> URL? {
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent(nombre); url = u
+        PdfDeHtml.vivos.append(self)
+        defer { PdfDeHtml.vivos.removeAll { $0 === self } }
+        return await withCheckedContinuation { c in
+            cont = c
+            let w = WKWebView(frame: CGRect(x: 0, y: 0, width: 595, height: 842)); w.navigationDelegate = self; web = w
+            w.loadHTMLString(html, baseURL: nil)
+        }
+    }
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [self] in
+            let r = UIPrintPageRenderer(); r.addPrintFormatter(webView.viewPrintFormatter(), startingAtPageAt: 0)
+            let papel = CGRect(x: 0, y: 0, width: 595.2, height: 841.8)
+            r.setValue(NSValue(cgRect: papel), forKey: "paperRect"); r.setValue(NSValue(cgRect: papel.insetBy(dx: 28, dy: 34)), forKey: "printableRect")
+            let datos = NSMutableData()
+            UIGraphicsBeginPDFContextToData(datos, papel, nil)
+            for i in 0..<r.numberOfPages { UIGraphicsBeginPDFPage(); r.drawPage(at: i, in: UIGraphicsGetPDFContextBounds()) }
+            UIGraphicsEndPDFContext()
+            var ok: URL? = nil
+            if let url, (try? datos.write(to: url, options: .atomic)) != nil { ok = url }
+            cont?.resume(returning: ok); cont = nil; web = nil
+        }
+    }
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { cont?.resume(returning: nil); cont = nil }
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { cont?.resume(returning: nil); cont = nil }
+}
+
+/// La tarjeta para descargar el análisis: periodo, secciones y el PDF listo para guardar o compartir.
+struct InformeVista: View {
+    @Environment(Almacen.self) private var a
+    @State private var anio: Int? = nil
+    @State private var secs: Set<String> = InformeFin.elegidas
+    @State private var url: URL?
+    @State private var armando = false
+    var body: some View {
+        let _ = a.version
+        List {
+            Section { Text(InformeFin.t("dlgAyuda")).font(.subheadline).foregroundStyle(Tema.tintaSuave) }
+            Section(InformeFin.t("periodo")) {
+                Picker(InformeFin.t("periodo"), selection: $anio) {
+                    Text(InformeFin.t("ultimos12")).tag(Int?.none)
+                    ForEach((Fecha.anio - 4...Fecha.anio).reversed(), id: \.self) { y in Text(InformeFin.t("anio", ["a": y])).tag(Int?.some(y)) }
+                }
+                .pickerStyle(.menu)
+            }
+            Section {
+                ForEach(InformeFin.secciones, id: \.self) { k in
+                    let (t, ay) = InformeFin.sec(k)
+                    Toggle(isOn: Binding(get: { secs.contains(k) }, set: { if $0 { secs.insert(k) } else { secs.remove(k) }; url = nil })) {
+                        VStack(alignment: .leading, spacing: 2) { Text(t).font(.subheadline.weight(.medium)); Text(ay).font(.caption).foregroundStyle(Tema.tintaSuave) }
+                    }
+                }
+            } header: {
+                HStack { Text(InformeFin.t("contenido")); Spacer()
+                    Button(InformeFin.t("todo")) { secs = Set(InformeFin.secciones); url = nil }.font(.caption)
+                    Text("·").foregroundStyle(Tema.tintaSuave)
+                    Button(InformeFin.t("nada")) { secs = []; url = nil }.font(.caption) }
+            } footer: { if secs.isEmpty { Text(InformeFin.t("eligeUna")).foregroundStyle(.red) } }
+            Section {
+                if let url {
+                    ShareLink(item: url) { Label(L("lb_pdf_ok"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
+                        .buttonStyle(.borderedProminent).foregroundStyle(Tema.sobreColor)
+                } else {
+                    Button {
+                        armando = true; InformeFin.elegidas = secs
+                        Task { url = await InformeFin.pdf(anio: anio, secs: secs); armando = false }
+                    } label: {
+                        HStack { if armando { ProgressView() } else { Image(systemName: "arrow.down.circle") }
+                            Text(InformeFin.t("descargar") + " (" + InformeFin.t("nDeM", ["n": secs.count, "m": InformeFin.secciones.count]) + ")") }
+                        .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent).disabled(secs.isEmpty || armando)
+                }
+            }
+        }
+        .onChange(of: anio) { url = nil }
+        .fondoPapel()
+        .navigationTitle(InformeFin.t("dlgTitulo")).navigationBarTitleDisplayMode(.inline)
+    }
+}
