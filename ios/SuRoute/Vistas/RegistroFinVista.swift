@@ -173,7 +173,7 @@ struct RegistroFinVista: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
-                    Task { pdf = await InformesPdf.pdf(InformesPdf.registroHtml(escala, fecha, cat: cat), "SuRoute-registro-\(Fecha.iso(fecha))") }
+                    Task { pdf = await InformesPdf.registroPdf(escala, fecha, cat: cat) }
                 } label: { Image(systemName: "arrow.down.circle") }.accessibilityLabel((InformeFin.textos["reg"] as? [String: String])?["descargar"] ?? InformeFin.t("descargar"))
             }
         }

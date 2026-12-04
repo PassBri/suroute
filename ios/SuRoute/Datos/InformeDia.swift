@@ -122,7 +122,7 @@ enum InformesPdf {
         } else { s += porDia.map { bloqueDia($0.0, $0.1) }.joined() }
         s += "<p class=\"pie\">\(esc(tx("reg", "generado", ["f": Date().formatted(date: .long, time: .omitted)])))</p>"
         let css = "*{box-sizing:border-box}body{font:13px/1.5 -apple-system,sans-serif;color:#1D2427;margin:0}.banda{background:#1D4535;color:#EEF5F0;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}.banda b{font:600 20px Georgia,serif}.banda span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.85;text-align:right}" +
-            ".cuerpo{padding:16px 24px}h1{font:600 26px Georgia,serif;margin:0 0 2px;color:#1D4535}.sub{color:#5A666B;margin:0 0 12px}h2{font:600 18px/1.3 Georgia,serif;color:#1D4535;margin:22px 0 10px;padding-bottom:6px;border-bottom:.5px solid #CFE0D6;display:flex;align-items:baseline;gap:12px}h2 span{margin-left:auto;font:400 12px sans-serif;color:#5A666B}" +
+            ".cuerpo{padding:0}h1{font:600 26px Georgia,serif;margin:0 0 2px;color:#1D4535}.sub{color:#5A666B;margin:0 0 12px}h2{font:600 18px/1.3 Georgia,serif;color:#1D4535;margin:22px 0 10px;padding-bottom:6px;border-bottom:.5px solid #CFE0D6;display:flex;align-items:baseline;gap:12px}h2 span{margin-left:auto;font:400 12px sans-serif;color:#5A666B}" +
             ".sumas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sumas div{border:.5px solid #D9E3DD;border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}.sumas i{grid-row:span 2;width:10px;height:10px;border-radius:50%;background:var(--c)}.sumas span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5A666B}.sumas b{font:600 16px Georgia,serif}" +
             ".sumas .total{grid-column:1/-1;background:#EEF5F0;border-color:#BFD7C8;grid-template-columns:1fr auto}.sumas .total span{font-size:12px;color:#1D4535;font-weight:600}.sumas .total b{font-size:20px;color:#1D4535;grid-row:1}" +
             ".cats{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}.cat{break-inside:avoid}.cat h3{display:flex;align-items:center;gap:8px;font:600 14px sans-serif;margin:10px 0 4px}.cat h3 i{width:9px;height:9px;border-radius:50%;background:var(--c)}.cat h3 span{margin-left:auto}" +
@@ -131,11 +131,31 @@ enum InformesPdf {
             ".dia{break-inside:avoid;margin:0 0 12px}.dia h3{display:flex;justify-content:space-between;font:600 13.5px sans-serif;margin:0 0 4px;padding:6px 8px;background:#F4F8F5;border-radius:8px}.dia h3 span{color:#1D4535}.dia h3 span.neg{color:#B3261E}.vacio{color:#5A666B;font-style:italic}.pie{margin-top:28px;color:#5A666B;font-size:11.5px}"
         let tituloTapa = tx("reg", e == .anio ? "anio" : e == .mes ? "mes" : e == .semana ? "semana" : e == .dia ? "dia" : "todo")
         let titulo = (e == .todo ? tx("reg", "todo") : RegistroFin.titulo(e, f)) + (cat.map { c in let p = c.split(separator: ":", maxSplits: 1).map(String.init); return " · " + (TipoMov(rawValue: p[0]) ?? .gas).nombreCat(p.count > 1 ? p[1] : "otro") } ?? "")
-        return "<!doctype html><html><head><meta charset=\"utf-8\"><style>\(css)</style></head><body><div class=\"banda\"><b>SuRoute</b><span>\(esc(tx("reg", "titulo")))<br>\(esc(Date().formatted(date: .long, time: .omitted)))</span></div>" +
+        return "<!doctype html><html><head><meta charset=\"utf-8\"><style>\(css)</style></head><body>" +
             "<div class=\"cuerpo\"><h1>\(esc(tituloTapa))</h1><p class=\"sub\">\(esc(titulo)) · \(esc(tx("reg", "nMovs", ["n": todos.count])))</p>\(s)</div></body></html>"
     }
 
-    static func pdf(_ html: String, _ nombre: String) async -> URL? { await PdfDeHtml().crear(html, nombre: nombre) }
+    /// El día con las portadas de Mi ruta.
+    static func diaPdf(_ a: Almacen, _ f: String, h24: Bool) async -> URL? {
+        let fl = Fecha.de(f).map { mayus($0.formatted(date: .complete, time: .omitted)) } ?? f
+        return await TapasInforme.ruta(diaHtml(a, f, h24: h24), nombre: "SuRoute-\(f)", titulo: TapasInforme.t("miDia"), periodo: fl)
+    }
+    /// El Registro con las portadas de Ascenso financiero.
+    static func registroPdf(_ e: EscalaReg, _ f: Date, cat: String?) async -> URL? {
+        let (ini, fin) = RegistroFin.rango(e, f), iniS = Fecha.iso(ini), finS = Fecha.iso(fin), hoy = Fecha.iso()
+        let xs = Movs.dias(e == .anio ? String(iniS.prefix(4)) : "").filter { $0 >= iniS && $0 <= finS && $0 <= hoy }
+            .flatMap { Movs.del($0).filter { m in cat.map { "\(m.t):\(m.c)" == $0 } ?? true } }
+        func suma(_ t: String) -> Double { xs.filter { $0.t == t }.reduce(0) { $0 + $1.m } }
+        let disp = suma("ing") - suma("gas") - suma("aho") - suma("inv") - suma("gen")
+        let T = TapasInforme.self, pf = Perfil(Almacen.shared)
+        let titulo = e == .todo ? tx("reg", "todo") : RegistroFin.titulo(e, f)
+        let tt = T.t(e == .todo ? "regTodo" : e == .anio ? "regAnio" : e == .mes ? "regMes" : e == .semana ? "regSemana" : "regDia")
+        let p = TapasInforme.Portada(lado: T.t("ascenso"), sobre: T.t("regMov"), titulo: tt, anio: titulo, citaTit: T.t("dispPeriodo"),
+            cita: esc("\(Plata.texto(disp)) · \(tx("reg", "nMovs", ["n": xs.count]))"),
+            ficha: [(T.t("titular"), pf.nombre.isEmpty ? "—" : pf.nombre), (T.t("ingresos"), Plata.texto(suma("ing"))), (T.t("gastos"), Plata.texto(suma("gas"))), (T.t("ahoInv"), Plata.texto(suma("aho") + suma("inv")))])
+        return await T.pdf(registroHtml(e, f, cat: cat), nombre: "SuRoute-registro-\(Fecha.iso(f))", tema: .verde,
+                           cab: ("SuRoute · \(T.t("ascenso")) · \(titulo)", T.t("regMov")), portada: p, contra: T.contraFin("msjReg"))
+    }
 }
 
 /// La hoja del sistema para guardar o compartir un archivo (el PDF recién hecho).

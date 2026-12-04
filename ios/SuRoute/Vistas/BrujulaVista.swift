@@ -8,6 +8,8 @@ struct BrujulaVista: View {
     @State private var capa = 9
     @State private var campamento = 0
     @State private var editando: EditarPaso?
+    @State private var pdf: URL?
+    @State private var armando = false
     init(abrir81: Bool = false) { _capa = State(initialValue: abrir81 ? 81 : 9) }
 
     var body: some View {
@@ -56,9 +58,18 @@ struct BrujulaVista: View {
                         }
                     } label: { Label(L("bj_tus_brujulas"), systemImage: "calendar") }
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        armando = true
+                        Task { pdf = await InformeBrujula.pdf(a, anio: anio); armando = false }
+                    } label: { if armando { ProgressView() } else { Image(systemName: "arrow.down.circle") } }
+                    .disabled(armando)
+                    .accessibilityLabel(TapasInforme.grupo("bru", "descargar"))
+                }
                 ToolbarItem(placement: .topBarTrailing) { BotonPerfil() }
             }
             .sheet(item: $editando) { e in EditorPaso(b: b, e: e).presentationDetents([.medium]) }
+            .sheet(item: $pdf) { HojaCompartir(url: $0) }
         }
     }
 }

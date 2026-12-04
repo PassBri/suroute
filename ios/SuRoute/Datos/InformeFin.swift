@@ -86,7 +86,6 @@ enum InformeFin {
         let conMovs = Movs.dias("").filter { $0 <= hoy }
         let meses: [String] = anio.map { a in (1...12).map { String(format: "%d-%02d", a, $0) }.filter { $0 <= ymHoy } } ?? Array(Array(Set(conMovs.map { String($0.prefix(7)) })).sorted().suffix(12))
         let periodo = anio.map { t("anio", ["a": $0]) } ?? (meses.isEmpty ? t("sinMovs") : "\(nomMes(meses.first!)) – \(nomMes(meses.last!)) · " + (meses.count == 1 ? t("mes1") : t("mesesN", ["n": meses.count])))
-        let hoyTxt = Date().formatted(date: .long, time: .omitted)
         let est: [SaludFin.Estado: (String, String, String)] = [.ok: (L("cu_est_ok"), "#1E7B4A", "#E3F2E9"), .medio: (L("cu_est_medio"), "#8A5A00", "#FBEFD8"), .bajo: (L("cu_est_bajo"), "#B3261E", "#FBE4E2"), .na: ("—", "#5A666B", "#EEF1F2")]
         func pill(_ e: SaludFin.Estado, _ txt: String? = nil) -> String { let x = est[e]!; return "<span class=\"pill\" style=\"color:\(x.1);background:\(x.2)\">\(esc(txt ?? x.0))</span>" }
         let nivelColor = r.isf.map { $0 >= 80 ? "#1E7B4A" : $0 >= 50 ? "#2E7D52" : $0 >= 20 ? "#B7791F" : "#B3261E" } ?? "#5A666B"
@@ -110,8 +109,7 @@ enum InformeFin {
         let css = Bundle.main.url(forResource: "estilo", withExtension: "css", subdirectory: "informe").flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
         let idioma = Locale.current.language.languageCode?.identifier ?? "es"
         s += "<!doctype html><html lang=\"\(idioma)\"\(idioma == "ar" ? " dir=\"rtl\"" : "")><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>\(css)</style></head><body><div class=\"doc\">"
-        s += "<div class=\"banda\"><b style=\"font:600 22px Georgia,serif;letter-spacing:.04em\">SuRoute</b><div class=\"meta\">\(esc(t("titulo")))<br>\(esc(hoyTxt))</div></div>"
-        s += "<div class=\"portada\"><div><h1>\(esc(t("titulo")))</h1><p class=\"sub\">\(esc(periodo))</p></div></div><div class=\"cuerpo\">"
+        s += "<div class=\"cuerpo\">"
 
         if si("resumen") {
             let Lg = 2 * Double.pi * 52
@@ -373,40 +371,16 @@ enum InformeFin {
     // MARK: PDF
     /// Convierte el HTML en un PDF A4 paginado (WebKit + UIPrintPageRenderer).
     static func pdf(anio: Int?, secs: Set<String>) async -> URL? {
-        await PdfDeHtml().crear(html(anio: anio, secs: secs), nombre: "SuRoute-analisis-financiero.pdf")
+        let r = SaludFin.de(Almacen.shared, anio: anio), pf = Perfil(Almacen.shared)
+        let nivel = r.isf.map { $0 >= 80 ? "cu_nivel_excelente" : $0 >= 50 ? "cu_nivel_buena" : $0 >= 20 ? "cu_nivel_moderada" : "cu_nivel_riesgo" }
+        let periodo = anio.map { t("anio", ["a": $0]) } ?? t("ultimos12")
+        let T = TapasInforme.self
+        let p = TapasInforme.Portada(lado: T.t("ascenso"), sobre: T.t("infFin"), titulo: T.t("tituloFin"), anio: periodo,
+            citaTit: nivel.map { T.t("tuNivel", ["n": L($0)]) } ?? T.t("partida"), cita: esc(nivel.map { L($0 + "_d") } ?? T.t("partidaTxt")),
+            ficha: [(T.t("titular"), pf.nombre.isEmpty ? "—" : pf.nombre), (T.t("emitido"), T.hoyLargo), (T.t("isf"), r.isf.map { "\($0) %" } ?? "—"), (T.t("patrimonio"), Plata.texto(r.neto))])
+        return await T.pdf(html(anio: anio, secs: secs), nombre: "SuRoute-analisis-financiero.pdf", tema: .verde,
+                           cab: ("SuRoute · \(T.t("ascenso")) · \(periodo)", t("titulo")), portada: p, contra: T.contraFin("msjFin"))
     }
-}
-
-@MainActor
-final class PdfDeHtml: NSObject, WKNavigationDelegate {
-    private static var vivos: [PdfDeHtml] = []   // se guarda mientras carga
-    private var web: WKWebView?; private var cont: CheckedContinuation<URL?, Never>?; private var url: URL?
-    func crear(_ html: String, nombre: String) async -> URL? {
-        let u = FileManager.default.temporaryDirectory.appendingPathComponent(nombre); url = u
-        PdfDeHtml.vivos.append(self)
-        defer { PdfDeHtml.vivos.removeAll { $0 === self } }
-        return await withCheckedContinuation { c in
-            cont = c
-            let w = WKWebView(frame: CGRect(x: 0, y: 0, width: 595, height: 842)); w.navigationDelegate = self; web = w
-            w.loadHTMLString(html, baseURL: nil)
-        }
-    }
-    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [self] in
-            let r = UIPrintPageRenderer(); r.addPrintFormatter(webView.viewPrintFormatter(), startingAtPageAt: 0)
-            let papel = CGRect(x: 0, y: 0, width: 595.2, height: 841.8)
-            r.setValue(NSValue(cgRect: papel), forKey: "paperRect"); r.setValue(NSValue(cgRect: papel.insetBy(dx: 28, dy: 34)), forKey: "printableRect")
-            let datos = NSMutableData()
-            UIGraphicsBeginPDFContextToData(datos, papel, nil)
-            for i in 0..<r.numberOfPages { UIGraphicsBeginPDFPage(); r.drawPage(at: i, in: UIGraphicsGetPDFContextBounds()) }
-            UIGraphicsEndPDFContext()
-            var ok: URL? = nil
-            if let url, (try? datos.write(to: url, options: .atomic)) != nil { ok = url }
-            cont?.resume(returning: ok); cont = nil; web = nil
-        }
-    }
-    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { cont?.resume(returning: nil); cont = nil }
-    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { cont?.resume(returning: nil); cont = nil }
 }
 
 /// La tarjeta para descargar el análisis: periodo, secciones y el PDF listo para guardar o compartir.

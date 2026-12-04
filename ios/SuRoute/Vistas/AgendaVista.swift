@@ -142,7 +142,7 @@ struct AgendaVista: View {
                 if !esHoy { Button(L("ir_a_hoy")) { fecha = Fecha.cal.startOfDay(for: Date()) } }
                 Button { mover(1) } label: { Image(systemName: "chevron.right") }.accessibilityLabel(L("dia_siguiente"))
                 Button {
-                    Task { pdf = await InformesPdf.pdf(InformesPdf.diaHtml(a, f, h24: h24), "SuRoute-\(f)") }
+                    Task { pdf = await InformesPdf.diaPdf(a, f, h24: h24) }
                 } label: { Image(systemName: "arrow.down.circle") }.accessibilityLabel(InformeFin.t("descargar"))
             }
         }
