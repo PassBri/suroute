@@ -481,6 +481,14 @@ async function hashPin(pin, sal) {
 /** Minutos sin uso tras los que el módulo se vuelve a cerrar (1, 5 o 15; por defecto 5). */
 const finMinutos = () => [1, 5, 15].includes(Number(respuesta("fin#cierre"))) ? Number(respuesta("fin#cierre")) : 5;
 const finBloqueado = () => (window.FINC?.activo() && !FINC.dek) || (bloqueoFin() && !(estado.ascAbierto && Date.now() - estado.ascAbierto < finMinutos() * 60 * 1000));
+/* El momento del último uso del módulo se guarda en la sesión de esta pestaña: así sobrevive a que el teléfono
+   recargue la página al volver de otra app, y el módulo solo se cierra cuando de verdad pasaron los minutos elegidos. */
+(() => {
+  const K = "suroute-fin-abierto"; let v = 0;
+  try { v = Number(sessionStorage.getItem(K)) || 0; } catch {}
+  Object.defineProperty(estado, "ascAbierto", { configurable: true, enumerable: true, get: () => v,
+    set: x => { v = Number(x) || 0; try { v ? sessionStorage.setItem(K, String(v)) : sessionStorage.removeItem(K); } catch {} } });
+})();
 /** Cerrar el módulo también olvida la llave del cifrado. */
 const finCerrar = () => { estado.ascAbierto = 0; window.FINC?.cerrar(); };
 /* Cada toque o tecla dentro del módulo cuenta como uso; al pasar el tiempo sin uso, se cierra solo */
@@ -508,7 +516,9 @@ async function usarPasskey() {
   await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), userVerification: "required", timeout: 60000,
     allowCredentials: [{ type: "public-key", id: desdeB64u(passkeyId()) }] } });
 }
-document.addEventListener("visibilitychange", () => { if (document.hidden) { if (bloqueoFin()) { finCerrar(); if (estado.sec === "finanzas") { pintarLista(); pintarDetalle(); } } } });
+// Al salir de la pestaña o de la app ya no se cierra al instante: al volver, se cierra solo si pasaron los minutos elegidos sin uso
+document.addEventListener("visibilitychange", () => { if (!document.hidden && bloqueoFin() && estado.ascAbierto && Date.now() - estado.ascAbierto >= finMinutos() * 60 * 1000) {
+  finCerrar(); if (estado.sec === "finanzas") { pintarLista(); pintarDetalle(); } } });
 function pantallaBloqueo() {
   if (estado.finPideCodigo && window.pantallaCodigo) return pantallaCodigo();
   // En pantallas táctiles se usa el teclado de la pantalla (no sale el del sistema encima); en computador se escribe directo
@@ -559,9 +569,9 @@ function privacidadHoja() {
     <div class="seg" role="radiogroup" aria-label="Privacidad" style="grid-template-columns:1fr 1fr;max-width:420px"><button type="button" role="radio" aria-checked="${!pub}" class="seg-b t-gas" data-acc="ascVisibilidad" data-arg="privada">Privada</button><button type="button" role="radio" aria-checked="${pub}" class="seg-b t-ing" data-acc="ascVisibilidad" data-arg="publica">Pública</button></div>
     ${pub ? `<p class="suave" style="margin:12px 0 0">Puedes compartir tu salud financiera y tu avance contra las deudas en la comunidad. Los montos, los recibos y los movimientos siguen siendo privados.</p>`
       : `<div class="capas"><div class="capa">${ic("check")}<span><b>Solo tu cuenta</b><small>Nadie más puede leer tus movimientos: la base de datos solo los entrega a tu sesión.</small></span></div>
-        <div class="capa">${ic("candado")}<span><b>Bloqueo con PIN</b><small>${bloqueoFin() ? `Activo: el módulo pide tu PIN y se cierra tras ${finMinutos()} ${finMinutos() === 1 ? "minuto" : "minutos"} sin uso o al salir. En la app se abre con tu huella o rostro.` : "Pide un PIN para abrir este módulo en la web (en la app, tu huella o rostro)."}</small></span>
+        <div class="capa">${ic("candado")}<span><b>Bloqueo con PIN</b><small>${bloqueoFin() ? `Activo: el módulo pide tu PIN y se cierra tras ${finMinutos()} ${finMinutos() === 1 ? "minuto" : "minutos"} sin uso, o cuando lo bloqueas tú. En la app se abre con tu huella o rostro.` : "Pide un PIN para abrir este módulo en la web (en la app, tu huella o rostro)."}</small></span>
           ${bloqueoFin() ? `<button class="btn mini" data-acc="ascQuitarPin">Quitar</button>` : `<button class="btn mini lleno" data-acc="ascPonerPin">Activar</button>`}</div>
-        ${bloqueoFin() ? `<div class="capa">${ic("reloj")}<span><b>Se cierra solo</b><small>Tras estos minutos sin uso, o al cambiar de pestaña.</small></span>
+        ${bloqueoFin() ? `<div class="capa">${ic("reloj")}<span><b>Se cierra solo</b><small>Tras estos minutos sin usar el módulo, aunque salgas a otra pestaña o app y vuelvas.</small></span>
           <span class="seg cierre-min" role="radiogroup" aria-label="Minutos sin uso">${[1, 5, 15].map(m => `<button type="button" role="radio" class="seg-b" aria-checked="${finMinutos() === m}" data-acc="ascCierre" data-arg="${m}">${m} min</button>`).join("")}</span></div>
         ${passkeyPosible() ? `<div class="capa">${ic("huella")}<span><b>Huella, rostro o Windows Hello</b><small>${passkeyId() ? "Activo en este aparato: abres sin escribir el PIN." : "Abre el módulo con el desbloqueo de este aparato, sin escribir el PIN. El PIN queda de respaldo."}</small></span>
           ${passkeyId() ? `<button class="btn mini" data-acc="ascPasskeyQuitar">Quitar</button>` : `<button class="btn mini lleno" data-acc="ascPasskeyCrear">Activar</button>`}</div>` : ""}` : ""}
