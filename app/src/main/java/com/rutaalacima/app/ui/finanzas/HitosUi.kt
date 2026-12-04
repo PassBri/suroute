@@ -38,7 +38,7 @@ import androidx.compose.material.icons.filled.Flight
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Hiking
 import androidx.compose.material.icons.filled.People
-import androidx.compose.material.icons.filled.Print
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Savings
 import androidx.compose.material.icons.filled.Storefront
@@ -318,7 +318,7 @@ private class TextosHitosPdf(val titulo: String, val sub: String, val marca: Str
 @Composable
 private fun BotonImprimirHitos(libro: Libro, plata: (Double) -> String) {
     val imprimir = rememberImprimirHitos(libro, plata)
-    IconButton(onClick = imprimir) { Icon(Icons.Filled.Print, stringResource(R.string.hi_imprimir)) }
+    IconButton(onClick = imprimir) { Icon(Icons.Filled.Download, stringResource(R.string.hi_imprimir)) }
 }
 
 /** La acción de imprimir «Mis hitos» (abre el selector para guardar el PDF); la usan la tarjeta y la barra lateral. */

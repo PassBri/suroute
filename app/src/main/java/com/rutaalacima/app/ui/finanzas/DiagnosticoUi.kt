@@ -69,11 +69,31 @@ private val IDIOMAS_DX = setOf("es", "en", "pt", "fr", "de", "it", "zh", "ja", "
 @Composable
 fun rememberTextosDx(): DiagnosticoFin.Textos? {
     val ctx = LocalContext.current
+    val idioma = Locale.getDefault().language
+    return remember(idioma) { textosDx(ctx) }
+}
+
+/** Los textos del diagnóstico fuera de Compose (para el PDF). */
+fun textosDx(ctx: android.content.Context): DiagnosticoFin.Textos? {
     val idioma = Locale.getDefault().language.let { if (it in IDIOMAS_DX) it else "es" }
-    return remember(idioma) {
-        runCatching { DiagnosticoFin.Textos.de(ctx.assets.open("diagnostico/$idioma.json").bufferedReader().use { it.readText() }) }
-            .recoverCatching { DiagnosticoFin.Textos.de(ctx.assets.open("diagnostico/es.json").bufferedReader().use { it.readText() }) }.getOrNull()
+    return runCatching { DiagnosticoFin.Textos.de(ctx.assets.open("diagnostico/$idioma.json").bufferedReader().use { it.readText() }) }
+        .recoverCatching { DiagnosticoFin.Textos.de(ctx.assets.open("diagnostico/es.json").bufferedReader().use { it.readText() }) }.getOrNull()
+}
+
+/** El diagnóstico del periodo (año o últimos 12 meses), igual para la pantalla y el PDF. */
+fun diagnosticoDe(ctx: android.content.Context, tx: DiagnosticoFin.Textos, r: Salud.Resultado, libro: Libro, anio: Int?, plata: (Double) -> String): DiagnosticoFin.Resultado? {
+    val fechas = libro.dias.keys.sorted()
+    val rango = if (anio != null) fechas.filter { it.startsWith("$anio-") } else { val ms = fechas.map { it.take(7) }.distinct().takeLast(12).toSet(); fechas.filter { it.take(7) in ms } }
+    val meses = rango.map { it.take(7) }.distinct().sorted().map { ym -> ym to Cuentas.sumar(rango.filter { it.startsWith(ym) }.flatMap { libro.dias[it].orEmpty() }, libro.propias) }
+    val diasPeriodo = meses.sumOf { runCatching { YearMonth.parse(it.first).lengthOfMonth() }.getOrDefault(30) }
+    val conAlgo = rango.count { libro.dias[it].orEmpty().isNotEmpty() }
+    val fmtMes = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.getDefault()); val fmtDia = DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)
+    fun nombreCat(t: Cuentas.Tipo, c: String): String {
+        if (c.startsWith("u_")) libro.propias[t.codigo]?.firstOrNull { it.c == c }?.let { return it.n }
+        val id = ctx.resources.getIdentifier("cu_cat_${t.codigo}_$c", "string", ctx.packageName); return if (id != 0) ctx.getString(id) else c
     }
+    return DiagnosticoFin.de(tx, r, meses, conAlgo, diasPeriodo, libro.deudas, libro.deudasDatos, if (r.actual) libro.metas else emptyList(), plata,
+        mesTxt = { k -> fmtMes.format(YearMonth.now().plusMonths(k.toLong())) }, fechaTxt = { n -> fmtDia.format(LocalDate.now().plusDays(n.toLong())) }, nombreCat = ::nombreCat)
 }
 
 private fun colorNivel(i: Int) = when (i) { 0 -> ST_OK; 1 -> Color(0xFF5E9C6E); 2 -> ST_MEDIO; else -> ST_BAJO }
@@ -81,7 +101,7 @@ private fun colorEst(e: Salud.Estado) = when (e) { Salud.Estado.OK -> ST_OK; Sal
 private fun pct(v: Double) = "${Math.round(v * 100)} %"
 
 /** La fórmula de un indicador con las cifras de la persona (promedio al mes), cuando se puede armar con lo que hay. */
-private fun calcIndicador(k: String, r: Salud.Resultado, plata: (Double) -> String): String? {
+internal fun calcIndicador(k: String, r: Salud.Resultado, plata: (Double) -> String): String? {
     val s = r.suma; fun m(v: Double) = plata(r.mensual(v))
     val fondo = r.indicadores.firstOrNull { it.clave == "fondo" }?.valor
     return when (k) {
@@ -177,20 +197,7 @@ fun FichaIndicador(i: Salud.Indicador, valor: String, r: Salud.Resultado, plata:
 fun DiagnosticoCard(r: Salud.Resultado, libro: Libro, anio: Int?, plata: (Double) -> String) {
     val tx = rememberTextosDx() ?: return
     val ctx = LocalContext.current
-    val d = remember(libro, anio, tx) {
-        val fechas = libro.dias.keys.sorted()
-        val rango = if (anio != null) fechas.filter { it.startsWith("$anio-") } else { val ms = fechas.map { it.take(7) }.distinct().takeLast(12).toSet(); fechas.filter { it.take(7) in ms } }
-        val meses = rango.map { it.take(7) }.distinct().sorted().map { ym -> ym to Cuentas.sumar(rango.filter { it.startsWith(ym) }.flatMap { libro.dias[it].orEmpty() }, libro.propias) }
-        val diasPeriodo = meses.sumOf { runCatching { YearMonth.parse(it.first).lengthOfMonth() }.getOrDefault(30) }
-        val conAlgo = rango.count { libro.dias[it].orEmpty().isNotEmpty() }
-        val fmtMes = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.getDefault()); val fmtDia = DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)
-        fun nombreCat(t: Cuentas.Tipo, c: String): String {
-            if (c.startsWith("u_")) libro.propias[t.codigo]?.firstOrNull { it.c == c }?.let { return it.n }
-            val id = ctx.resources.getIdentifier("cu_cat_${t.codigo}_$c", "string", ctx.packageName); return if (id != 0) ctx.getString(id) else c
-        }
-        DiagnosticoFin.de(tx, r, meses, conAlgo, diasPeriodo, libro.deudas, libro.deudasDatos, if (r.actual) libro.metas else emptyList(), plata,
-            mesTxt = { k -> fmtMes.format(YearMonth.now().plusMonths(k.toLong())) }, fechaTxt = { n -> fmtDia.format(LocalDate.now().plusDays(n.toLong())) }, nombreCat = ::nombreCat)
-    } ?: return
+    val d = remember(libro, anio, tx) { diagnosticoDe(ctx, tx, r, libro, anio, plata) } ?: return
     val niveles = tx.lista("niveles")
     Column(Modifier.padding(start = 4.dp, top = 14.dp, bottom = 2.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {

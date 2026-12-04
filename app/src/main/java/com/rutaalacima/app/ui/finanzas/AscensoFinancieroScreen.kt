@@ -45,7 +45,6 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Print
 import androidx.compose.material.icons.automirrored.filled.Redo
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.ContentCopy
@@ -706,7 +705,9 @@ fun AscensoFinancieroScreen(inicial: String?, onBack: () -> Unit, onAprende: () 
             // La barra del Ascenso (igual que Mi ruta y la web): año, meses, días, atajos y «así va el mes», plegable
             val ctxB = androidx.compose.ui.platform.LocalContext.current; val listoB = stringResource(R.string.cu_informe_pdf)
             val perfilB by vm.perfil.collectAsStateWithLifecycle(initialValue = com.rutaalacima.app.data.local.PerfilEntity())
-            BarraFinanzas(nivel, libro, plata, ir, nacimiento = perfilB.anioNacimiento, vida = perfilB.esperanzaVida ?: 100, onInforme = { InformeFinanciero.imprimir(ctxB, libro); com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(listoB) }) { verdeR ->
+            var dlgInforme by remember { mutableStateOf(false) }
+            if (dlgInforme) DialogoInforme(libro, onCerrar = { dlgInforme = false }) { com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(listoB) }
+            BarraFinanzas(nivel, libro, plata, ir, nacimiento = perfilB.anioNacimiento, vida = perfilB.esperanzaVida ?: 100, onInforme = { dlgInforme = true }) { verdeR ->
                 // Herramientas (antes en la barra de arriba): deshacer, rehacer, ocultar montos, candado y descargar el análisis
                 BotonRiel(ICONO_REGISTRO, stringResource(R.string.reg_abrir), nivel is NivelCuentas.RegistroN, verdeR) { ir(registroDesde(nivel)) }
                 val deshecho = stringResource(R.string.cu_deshecho); val rehecho = stringResource(R.string.cu_rehecho)
@@ -736,9 +737,8 @@ fun AscensoFinancieroScreen(inicial: String?, onBack: () -> Unit, onAprende: () 
                 // En «Mis hitos» la barra imprime los hitos (ícono de impresora); en lo demás, descarga el análisis
                 val imprimirHitos = rememberImprimirHitos(libro, plata)
                 if (nivel == NivelCuentas.HitosN && libro.hitos.isNotEmpty())
-                    BotonRiel(Icons.Filled.Print, stringResource(R.string.hi_imprimir), false, verdeR) { imprimirHitos() }
-                else BotonRiel(Icons.Filled.Download, stringResource(R.string.cu_informe), false, verdeR) {
-                    InformeFinanciero.imprimir(ctxB, libro); com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(listoB) }
+                    BotonRiel(Icons.Filled.Download, stringResource(R.string.hi_imprimir), false, verdeR) { imprimirHitos() }
+                else BotonRiel(Icons.Filled.Download, stringResource(R.string.cu_informe), false, verdeR) { dlgInforme = true }
             }
             Migas(nivel, ir)
             AnimatedContent(nivel, label = "nivel", transitionSpec = { fadeIn() togetherWith fadeOut() }) { n ->

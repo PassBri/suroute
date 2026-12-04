@@ -5,124 +5,422 @@ import android.print.PrintAttributes
 import android.print.PrintManager
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import com.rutaalacima.app.R
 import com.rutaalacima.app.domain.model.Cuentas
+import com.rutaalacima.app.domain.model.DiagnosticoFin
 import com.rutaalacima.app.domain.model.Deudas
+import com.rutaalacima.app.domain.model.MetasFin
+import com.rutaalacima.app.domain.model.Negocio
 import com.rutaalacima.app.domain.model.Salud
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import java.time.format.TextStyle
 import java.util.Locale
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
 
 /**
- * Análisis financiero completo (igual que informeFinanciero en la web): resumen, Índice de Salud Financiera con
- * cada indicador y su meta, qué hacer ahora, estado de cuentas, en qué se va el dinero, activos y pasivos, cada
- * deuda (cuotas, capital e intereses) y el plan para salir de deudas. Se arma como página y se abre el diálogo
- * de impresión del sistema, donde se elige «Guardar como PDF».
+ * Análisis financiero en PDF (igual que informeFinanciero en la web): se elige el periodo (últimos 12 meses o
+ * un año) y las secciones; se arma como página con el mismo estilo de la web y se abre el diálogo de impresión
+ * del sistema, donde se elige «Guardar como PDF». Los textos están en assets/informe/<idioma>.json y el estilo
+ * en assets/informe/estilo.css (los usa también el iPhone).
  */
 object InformeFinanciero {
+    val SECCIONES = listOf("resumen", "balance", "meses", "grafica", "salud", "fijos", "metas", "hitos", "deudas", "patrimonio", "negocio", "diagnostico")
+    private val IDIOMAS = setOf("es", "en", "pt", "fr", "de", "it", "zh", "ja", "ko", "ar", "hi", "ru")
+    private const val PREFS = "informe_fin"
+
+    /** Textos del informe en el idioma del teléfono (español si no hay). */
+    class Tx(private val o: JsonObject) {
+        fun t(k: String, vararg v: Pair<String, Any>): String {
+            var s = o[k]?.jsonPrimitive?.content ?: k
+            v.forEach { (a, b) -> s = s.replace("{$a}", b.toString()) }
+            return s
+        }
+        fun sec(k: String): Pair<String, String> = o["secs"]?.jsonObject?.get(k)?.jsonArray?.let { it[0].jsonPrimitive.content to it[1].jsonPrimitive.content } ?: (k to "")
+    }
+    fun textos(ctx: Context): Tx {
+        val idioma = Locale.getDefault().language.let { if (it in IDIOMAS) it else "es" }
+        fun leer(l: String) = Json.parseToJsonElement(ctx.assets.open("informe/$l.json").bufferedReader().use { it.readText() }).jsonObject
+        return Tx(runCatching { leer(idioma) }.getOrElse { leer("es") })
+    }
+
+    /** Las secciones de la última descarga (todas la primera vez). */
+    fun elegidas(ctx: Context): Set<String> = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("secs", null)
+        ?.split(",")?.filter { it in SECCIONES }?.toSet()?.takeIf { it.isNotEmpty() } ?: SECCIONES.toSet()
+    fun recordar(ctx: Context, s: Set<String>) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("secs", s.joinToString(",")).apply()
+
     private fun esc(t: String) = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
     private fun pct(v: Double) = NumberFormat.getNumberInstance(Locale.getDefault()).apply { maximumFractionDigits = 1 }.format(v * 100) + " %"
     private fun num(v: Double) = NumberFormat.getNumberInstance(Locale.getDefault()).apply { maximumFractionDigits = 2 }.format(v)
     private fun s(ctx: Context, n: String) = ctx.resources.getIdentifier(n, "string", ctx.packageName).let { if (it != 0) ctx.getString(it) else n }
-    private fun mesesDespues(n: Int): String { val ym = YearMonth.now().plusMonths(n.toLong()); return com.rutaalacima.app.ui.ruta.mesEnFrase(ym.monthValue) + " " + ym.year }
+    private fun mayus(t: String) = t.replaceFirstChar { it.titlecase(Locale.getDefault()) }
+    private fun nomMes(ym: String) = runCatching { YearMonth.parse(ym).let { mayus(it.month.getDisplayName(TextStyle.FULL_STANDALONE, Locale.getDefault())) + " " + it.year } }.getOrDefault(ym)
+    private fun mesCorto(ym: String) = runCatching { mayus(YearMonth.parse(ym).month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.getDefault()).trimEnd('.')) }.getOrDefault(ym)
+    private fun mesesDespues(n: Int): String = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.getDefault()).format(YearMonth.now().plusMonths(n.toLong()))
+    private fun fechaLarga(f: String) = runCatching { LocalDate.parse(f).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)) }.getOrDefault(f)
+    private fun corto(v: Double): String {
+        val a = abs(v); val nf = { x: Double, d: Int -> NumberFormat.getNumberInstance(Locale.getDefault()).apply { maximumFractionDigits = d }.format(x) }
+        return (if (v < 0) "−" else "") + when { a >= 1e6 -> nf(a / 1e6, 1) + " M"; a >= 1e3 -> nf(a / 1e3, 0) + " k"; else -> nf(a, 0) }
+    }
 
     private fun valor(ctx: Context, i: Salud.Indicador) = when (i.clave) {
-        "liquidez", "libertad", "netoing" -> num(i.valor)
+        "liquidez", "libertad", "netoing", "liqcorr", "rotneg" -> num(i.valor)
         "fondo" -> ctx.getString(R.string.cu_meses_x, num(i.valor))
         "endeuda" -> if (i.valor.isInfinite()) ctx.getString(R.string.cu_sin_activos) else pct(i.valor)
         else -> pct(i.valor)
     }
     private fun meta(ctx: Context, k: String) = when (k) {
-        "flujo", "construye", "pasivos" -> "20 %"; "ahorro" -> "10 %"; "dti" -> "30 %"; "gasto" -> "70 %"; "endeuda" -> "30 %"; "buenas" -> "50 %"
-        "liquidez" -> num(1.2); "libertad" -> num(1.0); "fondo" -> ctx.getString(R.string.cu_meses_x, "3–6"); "netoing" -> ctx.getString(R.string.cu_meta_anio); else -> ""
+        "flujo", "construye", "pasivos" -> "20 %"; "ahorro" -> "10 %"; "dti" -> "30 %"; "gasto" -> "70 %"; "endeuda" -> "30 %"; "buenas" -> "50 %"; "rendact" -> "4 %"
+        "liquidez" -> num(1.2); "libertad", "liqcorr", "rotneg" -> num(1.0); "fondo" -> ctx.getString(R.string.cu_meses_x, "3–6"); "netoing" -> ctx.getString(R.string.cu_meta_anio); else -> ""
     }
 
-    fun html(ctx: Context, libro: Libro): String {
+    fun html(ctx: Context, libro: Libro, anio: Int?, secs: Set<String>): String {
+        val tx = textos(ctx); val si = { k: String -> k in secs }
         val plata: (Double) -> String = { Cuentas.formato(it, libro.moneda) }
-        val r = libro.salud(null)
+        val r = libro.salud(anio)
         val d = libro.deudasDatos; val lista = libro.deudas; val plan = Deudas.plan(lista, d.metodo, d.extra)
-        val hoy = LocalDate.now()
-        val meses = libro.dias.keys.filter { it <= hoy.toString() }.map { it.take(7) }.distinct().sorted().takeLast(12)
-        val nomMes = { ym: String -> com.rutaalacima.app.ui.ruta.mesEnFrase(ym.takeLast(2).toInt()) + " " + ym.take(4) }
-        val periodo = if (meses.isEmpty()) "—" else "${nomMes(meses.first())} – ${nomMes(meses.last())} (${ctx.getString(R.string.cu_meses_x, "${r.meses}")})"
-        val est = mapOf(Salud.Estado.OK to ctx.getString(R.string.cu_est_ok), Salud.Estado.MEDIO to ctx.getString(R.string.cu_est_medio), Salud.Estado.BAJO to ctx.getString(R.string.cu_est_bajo), Salud.Estado.NA to "—")
-        val cls = mapOf(Salud.Estado.OK to "e-ok", Salud.Estado.MEDIO to "e-medio", Salud.Estado.BAJO to "e-bajo", Salud.Estado.NA to "")
-        fun fila(a: String, b: String, c: String? = "", total: Boolean = false) = "<tr${if (total) " class=\"total\"" else ""}><th>$a</th><td>$b</td>${if (c != null) "<td>$c</td>" else ""}</tr>"
+        val hoy = LocalDate.now(); val ymHoy = YearMonth.from(hoy).toString()
+        val conMovs = libro.dias.keys.filter { libro.dias[it].orEmpty().isNotEmpty() && it <= hoy.toString() }.sorted()
+        val meses = if (anio != null) (1..12).map { "%d-%02d".format(anio, it) }.filter { it <= ymHoy }
+            else conMovs.map { it.take(7) }.distinct().takeLast(12)
+        val periodo = when { anio != null -> tx.t("anio", "a" to anio); meses.isEmpty() -> tx.t("sinMovs")
+            else -> "${nomMes(meses.first())} – ${nomMes(meses.last())} · " + if (meses.size == 1) tx.t("mes1") else tx.t("mesesN", "n" to meses.size) }
+        val fecha = hoy.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG))
+        val est = mapOf(Salud.Estado.OK to Triple(ctx.getString(R.string.cu_est_ok), "#1E7B4A", "#E3F2E9"), Salud.Estado.MEDIO to Triple(ctx.getString(R.string.cu_est_medio), "#8A5A00", "#FBEFD8"),
+            Salud.Estado.BAJO to Triple(ctx.getString(R.string.cu_est_bajo), "#B3261E", "#FBE4E2"), Salud.Estado.NA to Triple("—", "#5A666B", "#EEF1F2"))
+        fun pill(e: Salud.Estado, txt: String? = null) = est.getValue(e).let { "<span class=\"pill\" style=\"color:${it.second};background:${it.third}\">${esc(txt ?: it.first)}</span>" }
+        val nivelColor = r.isf?.let { if (it >= 80) "#1E7B4A" else if (it >= 50) "#2E7D52" else if (it >= 20) "#B7791F" else "#B3261E" } ?: "#5A666B"
         val nivel = r.nivel?.let {
             when (it) { Salud.Nivel.EXCELENTE -> R.string.cu_nivel_excelente to R.string.cu_nivel_excelente_d; Salud.Nivel.BUENA -> R.string.cu_nivel_buena to R.string.cu_nivel_buena_d
                 Salud.Nivel.MODERADA -> R.string.cu_nivel_moderada to R.string.cu_nivel_moderada_d; Salud.Nivel.RIESGO -> R.string.cu_nivel_riesgo to R.string.cu_nivel_riesgo_d }
         }
-        val malos = r.indicadores.filter { it.estado == Salud.Estado.BAJO || it.estado == Salud.Estado.MEDIO }
-        val gastos = r.suma.categorias.filterKeys { it.first == Cuentas.Tipo.GAS }.entries.sortedByDescending { it.value }
-        val totGas = gastos.sumOf { it.value }.takeIf { it > 0 } ?: 1.0
+        val nomInd = { k: String -> s(ctx, "cu_ind_$k") }
+        val buenos = r.indicadores.filter { it.estado == Salud.Estado.OK }
+        val malos = r.indicadores.filter { it.estado == Salud.Estado.BAJO || it.estado == Salud.Estado.MEDIO }.sortedBy { if (it.estado == Salud.Estado.BAJO) 0 else 1 }
+        val vivas = lista.filter { it.actual > 0 }
         fun nomCat(t: Cuentas.Tipo, c: String) = if (c.startsWith("u_")) libro.propias[t.codigo]?.firstOrNull { it.c == c }?.n ?: c else s(ctx, "cu_cat_${t.codigo}_$c").let { if (it.startsWith("cu_cat_")) c else it }
-        val led = libro.total.construido
-        val css = """*{box-sizing:border-box}body{font:13px/1.5 Roboto,sans-serif;color:#1D2427;margin:0}
-            header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #6B2A1A;padding-bottom:12px}
-            h1{font:600 24px Georgia,serif;margin:0;color:#6B2A1A}h2{font:600 17px Georgia,serif;color:#6B2A1A;margin:24px 0 6px}
-            .suave{color:#5A666B}.marca{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#86683A}
-            .kpis{display:flex;gap:8px;margin:14px 0}.kpi{flex:1;border:1px solid #DCE2E4;border-radius:8px;padding:8px 10px}.kpi span{display:block;font-size:11px;color:#5A666B}.kpi b{font-size:16px}
-            table{width:100%;border-collapse:collapse;margin:4px 0}th,td{padding:5px 6px;border-bottom:1px solid #EEF1F2;text-align:left;vertical-align:top}td{text-align:right}
-            thead th{font-size:11px;color:#5A666B;font-weight:500}tr.total th,tr.total td{font-weight:700}.neg{color:#B3261E}.e-ok{color:#0C7A0C}.e-medio{color:#9A6A00}.e-bajo{color:#B3261E}
-            .isf{display:flex;gap:16px;align-items:center;padding:12px 14px;border-radius:10px;background:#F3E3DC}.isf b{font:600 34px Georgia,serif;color:#6B2A1A}
-            .deuda{border:1px solid #DCE2E4;border-radius:8px;padding:8px 12px;margin:8px 0;page-break-inside:avoid}.pie{margin-top:24px;font-size:11px;color:#5A666B;border-top:1px solid #DCE2E4;padding-top:8px}
-            @page{margin:14mm 12mm}"""
+        var sec = 0
+        fun h2(t: String) = "<h2><span>${"%02d".format(++sec)}</span>${esc(t)}</h2>"
+        fun tabla(cab: List<String>, filas: List<String>, cls: String = "") =
+            "<table class=\"$cls\"><thead><tr>${cab.mapIndexed { i, c -> "<th${if (i > 0) " class=\"n\"" else ""}>${esc(c)}</th>" }.joinToString("")}</tr></thead><tbody>${filas.joinToString("")}</tbody></table>"
+        fun tr(cels: List<String>, cls: String = "") = "<tr class=\"$cls\">${cels.mapIndexed { i, c -> if (i > 0) "<td class=\"n\">$c</td>" else "<th>$c</th>" }.joinToString("")}</tr>"
+        fun neg(v: Double) = "<span class=\"${if (v < 0) "neg" else ""}\">${plata(v)}</span>"
+
         val sb = StringBuilder()
-        sb.append("<!doctype html><html><head><meta charset=\"utf-8\"><style>$css</style></head><body>")
-        sb.append("<header><div><div class=\"marca\">SuRoute</div><h1>${esc(ctx.getString(R.string.cu_informe_titulo))}</h1><div class=\"suave\">${esc(ctx.getString(R.string.cu_informe_periodo, periodo))}</div></div>")
-        sb.append("<div class=\"suave\">${hoy.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG))}</div></header>")
-        sb.append("<div class=\"kpis\"><div class=\"kpi\"><span>${esc(ctx.getString(R.string.cu_c_ing_tot))}</span><b>${plata(r.suma.ing)}</b></div><div class=\"kpi\"><span>${esc(ctx.getString(R.string.cu_c_egresos))}</span><b>${plata(r.egresos)}</b></div>")
-        sb.append("<div class=\"kpi\"><span>${esc(ctx.getString(R.string.cu_c_flujo))}</span><b class=\"${if (r.flujoNeto < 0) "neg" else ""}\">${plata(r.flujoNeto)}</b></div><div class=\"kpi\"><span>${esc(ctx.getString(R.string.cu_c_neto))}</span><b class=\"${if (r.neto < 0) "neg" else ""}\">${plata(r.neto)}</b></div></div>")
-        sb.append("<h2>${esc(ctx.getString(R.string.cu_salud))}</h2>")
-        if (r.isf != null && nivel != null) sb.append("<div class=\"isf\"><b>${r.isf} %</b><div><strong>${esc(ctx.getString(nivel.first))}</strong><br><span class=\"suave\">${esc(ctx.getString(nivel.second))}</span></div></div>")
-        sb.append("<table><thead><tr><th></th><th style=\"text-align:right\">${esc(ctx.getString(R.string.cu_informe_valor))}</th><th style=\"text-align:right\">${esc(ctx.getString(R.string.cu_informe_meta))}</th><th style=\"text-align:right\">${esc(ctx.getString(R.string.cu_informe_estado))}</th></tr></thead><tbody>")
-        r.indicadores.forEach { i -> sb.append("<tr><th>${esc(s(ctx, "cu_ind_${i.clave}"))}<br><small class=\"suave\">${esc(s(ctx, "cu_ind_${i.clave}_d"))}</small></th><td>${esc(valor(ctx, i))}</td><td>${esc(meta(ctx, i.clave))}</td><td class=\"${cls[i.estado]}\">${esc(est[i.estado] ?: "")}</td></tr>") }
-        sb.append("</tbody></table><h2>${esc(ctx.getString(R.string.cu_informe_que_hacer))}</h2>")
-        if (malos.isEmpty()) sb.append("<p>${esc(ctx.getString(R.string.cu_informe_todo_bien))}</p>")
-        else sb.append("<ul>" + malos.joinToString("") { "<li><b>${esc(s(ctx, "cu_ind_${it.clave}"))}</b> (${esc(valor(ctx, it))}): ${esc(s(ctx, "cu_rec_${it.clave}"))}</li>" } + "</ul>")
-        val m = r.meses.coerceAtLeast(1)
-        sb.append("<h2>${esc(ctx.getString(R.string.cu_informe_estado_cuentas))}</h2><table><thead><tr><th>${esc(ctx.getString(R.string.cu_c_concepto))}</th><th style=\"text-align:right\">${esc(ctx.getString(R.string.cu_c_promedio_n, r.meses))}</th><th style=\"text-align:right\">${esc(ctx.getString(R.string.cu_c_total_n, r.meses))}</th></tr></thead><tbody>")
-        listOf(Triple(R.string.cu_c_ing_act, r.ingActivos, false), Triple(R.string.cu_c_ing_pas, r.ingPasivos, false), Triple(R.string.cu_c_ing_tot, r.suma.ing, true),
-            Triple(R.string.cu_c_fijos, r.fijos, false), Triple(R.string.cu_c_variables, r.variables, false), Triple(R.string.cu_aho, r.suma.aho, false), Triple(R.string.cu_inv, r.suma.inv, false),
-            Triple(R.string.cu_c_egresos, r.egresos, true), Triple(R.string.cu_c_flujo, r.flujoNeto, true)).forEach { (t, v, tot) -> sb.append(fila(esc(ctx.getString(t)), plata(Math.round(v / m).toDouble()), plata(v), tot)) }
-        sb.append(fila(esc(ctx.getString(R.string.cu_c_cuotas)), plata(Math.round(r.deudaMes).toDouble()), "")).append("</tbody></table>")
-        if (gastos.isNotEmpty()) {
-            sb.append("<h2>${esc(ctx.getString(R.string.cu_informe_en_que))}</h2><table><tbody>")
-            gastos.take(12).forEach { (k, v) -> sb.append(fila(esc(nomCat(k.first, k.second)), plata(v), "${Math.round(v / totGas * 100)} %")) }
-            sb.append("</tbody></table>")
+        val css = runCatching { ctx.assets.open("informe/estilo.css").bufferedReader().use { it.readText() } }.getOrDefault("")
+        val rtl = Locale.getDefault().language == "ar"
+        sb.append("<!doctype html><html lang=\"${Locale.getDefault().language}\"${if (rtl) " dir=\"rtl\"" else ""}><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>$css</style></head><body><div class=\"doc\">")
+        sb.append("<div class=\"banda\"><b style=\"font:600 22px Georgia,serif;letter-spacing:.04em\">SuRoute</b><div class=\"meta\">${esc(tx.t("titulo"))}<br>${esc(fecha)}</div></div>")
+        sb.append("<div class=\"portada\"><div><h1>${esc(tx.t("titulo"))}</h1><p class=\"sub\">${esc(periodo)}</p></div></div><div class=\"cuerpo\">")
+
+        // Resumen
+        if (si("resumen")) {
+            val L = 2 * Math.PI * 52
+            sb.append("<div class=\"resumen\"><svg viewBox=\"0 0 120 120\" class=\"anillo\"><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#EEF1F2\" stroke-width=\"12\"/>")
+            sb.append("<circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"$nivelColor\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-dasharray=\"${L * (r.isf ?: 0) / 100} $L\" transform=\"rotate(-90 60 60)\"/>")
+            sb.append("<text x=\"60\" y=\"62\" text-anchor=\"middle\" class=\"anillo-n\">${r.isf ?: "—"}</text><text x=\"60\" y=\"82\" text-anchor=\"middle\" class=\"anillo-t\">ISF %</text></svg><div>")
+            if (nivel != null) sb.append("<span class=\"nivel\" style=\"background:$nivelColor\">${esc(ctx.getString(nivel.first))}</span><p style=\"margin:8px 0 0\">${esc(ctx.getString(nivel.second))}</p>")
+            else sb.append("<p class=\"sub\">${esc(tx.t("anota"))}</p>")
+            sb.append("<div class=\"kpis\"><div class=\"kpi\"><span>${esc(tx.t("ingresos"))}</span><b>${plata(r.suma.ing)}</b></div><div class=\"kpi\"><span>${esc(tx.t("egresos"))}</span><b>${plata(r.egresos)}</b></div>")
+            sb.append("<div class=\"kpi\"><span>${esc(tx.t("flujo"))}</span><b>${neg(r.flujoNeto)}</b></div><div class=\"kpi\"><span>${esc(tx.t("neto"))}</span><b>${neg(r.neto)}</b></div></div></div></div>")
+            val claves = listOfNotNull(
+                buenos.takeIf { it.isNotEmpty() }?.let { b -> "<b>${esc(tx.t("fortaleza"))}</b> " + b.take(2).joinToString(tx.t("y")) { "${esc(nomInd(it.clave).lowercase())} (${esc(valor(ctx, it))})" } + "." },
+                malos.firstOrNull()?.let { "<b>${esc(tx.t("prioridad"))}</b> ${esc(nomInd(it.clave).lowercase())} (${esc(valor(ctx, it))}, ${esc(tx.t("metaDe", "m" to meta(ctx, it.clave)))})." }
+                    ?: "<b>${esc(tx.t("todoMeta"))}</b> ${esc(tx.t("todoMetaTxt"))}",
+                "<b>${esc(tx.t("deudasLbl"))}</b> " + esc(if (vivas.isEmpty()) tx.t("deudasSin") else plan.meses?.let { tx.t("deudasLibre", "v" to plata(r.pasivos), "f" to mesesDespues(it)) } ?: tx.t("deudasNoBaja")),
+            )
+            sb.append("<div class=\"claves\">${claves.joinToString("") { "<p>$it</p>" }}</div>")
         }
-        sb.append("<h2>${esc(ctx.getString(R.string.cu_lo_que_tienes))}</h2><table><tbody>")
-        libro.activos.forEach { a -> sb.append(fila(esc(a.nombre), esc(s(ctx, "cu_act_${a.tipo}")), plata(a.valor))) }
-        sb.append(fila(esc(ctx.getString(R.string.cu_activo_libro)), esc(ctx.getString(R.string.cu_se_suma_solo)), plata(led)))
-        sb.append(fila(esc(ctx.getString(R.string.cu_c_activos)), "", plata(r.activos), true)).append("</tbody></table>")
-        sb.append("<h2>${esc(ctx.getString(R.string.cu_lo_que_debes))}</h2><table><tbody>")
-        lista.forEach { h -> sb.append(fila(esc(h.deuda.nombre), esc(ctx.getString(if (h.deuda.tipo == "buena") R.string.cu_buena_d else R.string.cu_mala_d)), plata(h.actual))) }
-        sb.append(fila(esc(ctx.getString(R.string.cu_c_pasivos)), "", plata(r.pasivos), true)).append(fila(esc(ctx.getString(R.string.cu_c_neto)), "", "<span class=\"${if (r.neto < 0) "neg" else ""}\">${plata(r.neto)}</span>", true)).append("</tbody></table>")
-        if (lista.isNotEmpty()) {
-            sb.append("<h2>${esc(ctx.getString(R.string.cu_tus_deudas))}</h2>")
-            if (plan.meses != null && lista.any { it.actual > 0 }) sb.append("<p>${esc(ctx.getString(R.string.cu_informe_plan, mesesDespues(plan.meses), plata(Math.round(plan.interes).toDouble())))}</p>")
-            lista.forEach { h ->
-                val x = h.deuda; val av = h.avance; val fin = plan.fin[x.id]
-                sb.append("<div class=\"deuda\"><strong>${esc(x.nombre)}</strong> <span class=\"suave\">· ${esc(ctx.getString(R.string.cu_deuda_det, num(x.tasa), plata(x.minimo)))}</span><table><tbody>")
-                sb.append(fila(esc(ctx.getString(R.string.cu_debes_hoy)), plata(h.actual), null))
-                if (av != null) {
-                    sb.append(fila(esc(ctx.getString(R.string.cu_cuota_k_n, av.k, av.n)), esc(if (av.faltan > 0) ctx.getString(R.string.cu_faltan_cuotas, av.faltan, mesesDespues(av.faltan)) else ctx.getString(R.string.cu_todas_pagadas)), null))
-                    if (x.minimo > 0) sb.append("<tr><td colspan=\"2\" style=\"text-align:left\">${esc(ctx.getString(R.string.cu_has_pagado, plata(Math.round(av.pagadoTotal).toDouble()), plata(Math.round(av.capital).toDouble()), plata(Math.round(av.intereses).toDouble()), plata(h.actual)))}</td></tr>")
-                }
-                if (h.actual > 0) sb.append(fila(esc(ctx.getString(R.string.cu_la_eliminas)), fin?.let { mesesDespues(it) } ?: "—", null))
-                sb.append("</tbody></table></div>")
+
+        // Balance general y en qué se va el dinero
+        if (si("balance")) {
+            val m = r.meses.coerceAtLeast(1)
+            sb.append(h2(if (anio != null) tx.t("balanceDe", "a" to anio) else tx.t("balance")))
+            val filas = listOf(Triple(R.string.cu_c_ing_act, r.ingActivos, false), Triple(R.string.cu_c_ing_pas, r.ingPasivos, false), Triple(R.string.cu_c_ing_tot, r.suma.ing, true),
+                Triple(R.string.cu_c_fijos, r.fijos, false), Triple(R.string.cu_c_variables, r.variables, false), Triple(R.string.cu_aho, r.suma.aho, false), Triple(R.string.cu_inv, r.suma.inv, false),
+                Triple(R.string.cu_c_egresos, r.egresos, true), Triple(R.string.cu_c_flujo, r.flujoNeto, true))
+                .map { (t, v, tot) -> tr(listOf(esc(ctx.getString(t)), plata(Math.round(v / m).toDouble()), plata(v)), if (tot) "total" else "") } +
+                tr(listOf(esc(tx.t("cuotasMes")), plata(Math.round(r.deudaMes).toDouble()), ""))
+            sb.append(tabla(listOf(tx.t("concepto"), tx.t("promMes"), tx.t("totalN", "n" to if (r.meses == 1) tx.t("mes1") else tx.t("mesesN", "n" to r.meses))), filas))
+            val gastos = r.suma.categorias.filterKeys { it.first == Cuentas.Tipo.GAS }.entries.sortedByDescending { it.value }
+            val totGas = gastos.sumOf { it.value }.takeIf { it > 0 } ?: 1.0
+            if (gastos.isNotEmpty()) {
+                sb.append(h2(tx.t("enQue")))
+                sb.append(tabla(listOf(tx.t("categoria"), tx.t("total"), tx.t("pctGasto"), ""), gastos.take(12).map { (k, v) -> val p = v / totGas * 100
+                    tr(listOf(esc(nomCat(k.first, k.second)), plata(v), "${Math.round(p)} %", "<div class=\"barra\"><i style=\"width:${max(2.0, p)}%\"></i></div>")) }))
             }
         }
-        sb.append("</body></html>")
+
+        // Mes a mes y gráfica
+        data class MM(val ym: String, val ing: Double, val gas: Double, val aho: Double, val inv: Double, val gen: Double, val disp: Double, val saldo: Double) { val egr get() = gas + aho + inv + gen }
+        var saldo = if (meses.isEmpty()) 0.0 else Cuentas.sumar(conMovs.filter { it < meses.first() + "-01" }.flatMap { libro.dias[it].orEmpty() }, libro.propias).disponible
+        val mm = meses.map { ym -> val t = libro.suma("$ym-"); saldo += t.disponible; MM(ym, t.ing, t.gas, t.aho, t.inv, t.gen, t.disponible, saldo) }
+        if (si("meses") && mm.isNotEmpty()) {
+            sb.append(h2(tx.t("mesAMes")))
+            val filas = mm.map { x -> tr(listOf(esc(nomMes(x.ym)), plata(x.ing), plata(x.gas), plata(x.aho), plata(x.inv), plata(x.gen), neg(x.disp), neg(x.saldo))) } +
+                tr(listOf(esc(tx.t("total")), plata(mm.sumOf { it.ing }), plata(mm.sumOf { it.gas }), plata(mm.sumOf { it.aho }), plata(mm.sumOf { it.inv }), plata(mm.sumOf { it.gen }), plata(mm.sumOf { it.disp }), ""), "total")
+            sb.append(tabla(listOf(tx.t("cMes"), tx.t("ingresos"), tx.t("cGastos"), tx.t("cAhorro"), tx.t("cInversion"), tx.t("cDar"), tx.t("cLibre"), tx.t("cSaldo")), filas, "meses"))
+        }
+        if (si("grafica") && mm.isNotEmpty()) {
+            sb.append(h2(tx.t("grafica")))
+            val tope = max(1.0, mm.maxOf { max(it.ing, it.egr) }); val W = 680.0; val H = 150.0; val T = 30.0
+            val bw = min(20.0, (W - 60) / mm.size / 2.6); fun colX(i: Int) = 40 + (i + .5) * (W - 60) / mm.size
+            val sLo = min(0.0, mm.minOf { it.saldo }); val sHi = max(1.0, mm.maxOf { it.saldo }); val SH = 70.0
+            fun sy(v: Double) = T + H + 40 + (sHi - v) / (if (sHi - sLo == 0.0) 1.0 else sHi - sLo) * SH
+            fun f(v: Double) = "%.1f".format(Locale.US, v)
+            val g = StringBuilder("<svg viewBox=\"0 0 ${f(W)} ${f(T + H + 40 + SH + 26)}\" class=\"graf\">")
+            listOf(0.0, .5, 1.0).forEach { k -> g.append("<line x1=\"40\" x2=\"${f(W - 20)}\" y1=\"${f(T + (1 - k) * H)}\" y2=\"${f(T + (1 - k) * H)}\" stroke=\"#EEF1F2\"/><text x=\"34\" y=\"${f(T + (1 - k) * H + 4)}\" text-anchor=\"end\" class=\"eje\">${corto(tope * k)}</text>") }
+            mm.forEachIndexed { i, x -> val cx = colX(i); val h1 = x.ing / tope * H; val h2v = x.egr / tope * H
+                g.append("<rect x=\"${f(cx - bw - 1)}\" y=\"${f(T + H - h1)}\" width=\"${f(bw)}\" height=\"${f(h1)}\" rx=\"3\" fill=\"#3E5868\"/><rect x=\"${f(cx + 1)}\" y=\"${f(T + H - h2v)}\" width=\"${f(bw)}\" height=\"${f(h2v)}\" rx=\"3\" fill=\"#C9AE84\"/>")
+                if (mm.size <= 12 && (x.ing != 0.0 || x.egr != 0.0)) g.append("<text x=\"${f(cx)}\" y=\"${f(T + H - max(h1, h2v) - 16)}\" text-anchor=\"middle\" class=\"val\">${corto(x.ing)}</text><text x=\"${f(cx)}\" y=\"${f(T + H - max(h1, h2v) - 5)}\" text-anchor=\"middle\" class=\"val sal\">${corto(x.egr)}</text>")
+                g.append("<text x=\"${f(cx)}\" y=\"${f(T + H + 16)}\" text-anchor=\"middle\" class=\"eje\">${esc(mesCorto(x.ym))}</text>") }
+            g.append("<text x=\"40\" y=\"${f(T + H + 34)}\" class=\"eje\" style=\"font-weight:600\">${esc(tx.t("saldoAcum"))}</text>")
+            if (sLo < 0) g.append("<line x1=\"40\" x2=\"${f(W - 20)}\" y1=\"${f(sy(0.0))}\" y2=\"${f(sy(0.0))}\" stroke=\"#DCE2E4\" stroke-dasharray=\"3 3\"/>")
+            g.append("<polyline fill=\"none\" stroke=\"#6B2A1A\" stroke-width=\"2.2\" stroke-linejoin=\"round\" points=\"${mm.indices.joinToString(" ") { "${f(colX(it))},${f(sy(mm[it].saldo))}" }}\"/>")
+            mm.forEachIndexed { i, x -> g.append("<circle cx=\"${f(colX(i))}\" cy=\"${f(sy(x.saldo))}\" r=\"3\" fill=\"#6B2A1A\"/>")
+                if (mm.size <= 12) g.append("<text x=\"${f(colX(i))}\" y=\"${f(sy(x.saldo) - 7)}\" text-anchor=\"middle\" class=\"val\">${corto(x.saldo)}</text>") }
+            g.append("</svg><div class=\"leyenda\"><span><i style=\"background:#3E5868\"></i>${esc(tx.t("legEntro"))}</span><span><i style=\"background:#C9AE84\"></i>${esc(tx.t("legSalio"))}</span><span><i style=\"background:#6B2A1A\"></i>${esc(tx.t("saldoAcum"))}</span></div>")
+            sb.append(g)
+        }
+
+        // Tarjetas de salud y qué hacer
+        if (si("salud")) {
+            sb.append(h2(tx.t("salud")))
+            val col = mapOf(Salud.Estado.OK to "#1E7B4A", Salud.Estado.MEDIO to "#B7791F", Salud.Estado.BAJO to "#B3261E", Salud.Estado.NA to "#5A666B")
+            val ind = r.indicadores.associateBy { it.clave }
+            listOf(R.string.cu_g_flujo to listOf("flujo", "liquidez", "gasto"), R.string.cu_g_futuro to listOf("ahorro", "construye", "fondo"),
+                R.string.cu_g_deudas to listOf("dti", "endeuda", "liqcorr", "buenas"), R.string.cu_g_libertad to listOf("pasivos", "libertad", "rendact", "netoing")).forEach { (g, ks) ->
+                val xs = ks.mapNotNull { ind[it] }; if (xs.isEmpty()) return@forEach
+                sb.append("<div class=\"grupo\">${esc(ctx.getString(g))}</div><div class=\"tarjetas\">")
+                xs.forEach { x -> val v = valor(ctx, x); val calc = calcIndicador(x.clave, r, plata)
+                    sb.append("<div class=\"tj\"><header><b>${esc(nomInd(x.clave))}</b>${if (x.estado != Salud.Estado.NA) pill(x.estado) else ""}</header><div class=\"v\" style=\"color:${col[x.estado]}\">${esc(v)}</div>")
+                    sb.append("<p>${esc(s(ctx, "cu_ind_${x.clave}_d"))}</p>")
+                    meta(ctx, x.clave).takeIf { it.isNotEmpty() }?.let { sb.append("<small><b>${esc(tx.t("meta"))}</b> ${esc(it)}</small>") }
+                    calc?.let { sb.append("<p><small>${esc(it)} = ${esc(v)}</small></p>") }
+                    sb.append("</div>") }
+                sb.append("</div>")
+            }
+            sb.append(h2(tx.t("queHacer")))
+            if (malos.isEmpty()) sb.append("<p>${esc(tx.t("todosMeta"))}</p>")
+            else sb.append("<ol class=\"acciones-lista\">" + malos.joinToString("") { x -> "<li><div><b>${esc(nomInd(x.clave))}</b> · ${esc(valor(ctx, x))} ${pill(x.estado)}<br>${esc(s(ctx, "cu_rec_${x.clave}").let { if (it.startsWith("cu_rec_")) s(ctx, "cu_ind_${x.clave}_d") else it })}</div></li>" } + "</ol>")
+        }
+
+        // Cuentas fijas
+        if (si("fijos")) {
+            sb.append(h2(tx.t("fijos")))
+            val fx = libro.fijos.filter { it.hasta.isEmpty() || it.hasta >= ymHoy }
+            if (fx.isEmpty()) sb.append("<p class=\"vacio\">${esc(tx.t("fijosVacio"))}</p>")
+            else {
+                val nT = { t: String -> s(ctx, "cu_${t}1").let { if (it.startsWith("cu_")) s(ctx, "cu_$t") else it } }
+                val filas = fx.sortedWith(compareBy({ it.t }, { it.dia })).map { x -> val cat = nomCat(Cuentas.Tipo.de(x.t), x.c)
+                    tr(listOf("${esc(x.n.ifBlank { cat })}<br><small>${esc(cat)}</small>", esc(nT(x.t)), esc(tx.t("diaN", "n" to x.dia)), esc(nomMes(x.desde)), plata(x.m))) } +
+                    fx.map { it.t }.distinct().map { t -> tr(listOf(esc(tx.t("totalFijos", "t" to nT(t).lowercase())), "", "", "", plata(fx.filter { it.t == t }.sumOf { it.m })), "total") }
+                sb.append(tabla(listOf(tx.t("cCuenta"), tx.t("cTipo"), tx.t("cDia"), tx.t("cDesde"), tx.t("cMontoMes")), filas))
+            }
+        }
+
+        // Metas
+        if (si("metas") && libro.metas.isNotEmpty()) {
+            val dtx = textosDx(ctx)
+            fun estadoMeta(e: MetasFin.Estado) = dtx?.obj("metasEstado")?.get(when (e) { MetasFin.Estado.LOGRADA -> "lograda"; MetasFin.Estado.A_TIEMPO -> "atiempo"; MetasFin.Estado.ATRASADA -> "atrasada"; MetasFin.Estado.VENCIDA -> "vencida"; MetasFin.Estado.SIN_FECHA -> "sinfecha" })?.jsonPrimitive?.content ?: e.name
+            fun estMeta(e: MetasFin.Estado) = when (e) { MetasFin.Estado.LOGRADA, MetasFin.Estado.A_TIEMPO -> Salud.Estado.OK; MetasFin.Estado.ATRASADA -> Salud.Estado.MEDIO; MetasFin.Estado.VENCIDA -> Salud.Estado.BAJO; else -> Salud.Estado.NA }
+            sb.append(h2(tx.t("metas")))
+            sb.append(tabla(listOf(tx.t("cMeta"), tx.t("cLlevas"), tx.t("cMeta"), tx.t("cParaCuando"), tx.t("cAporta"), tx.t("cEstado")), libro.metas.map { x ->
+                tr(listOf("${esc(x.meta.nombre)}<div class=\"barra\" style=\"margin-top:6px\"><i style=\"width:${max(2.0, x.pct * 100)}%;background:#1E7B4A\"></i></div>",
+                    "${plata(x.ahorrado)}<br><small>${Math.round(x.pct * 100)} %</small>", plata(x.meta.objetivo), x.meta.fecha.takeIf { it.length >= 7 }?.let { esc(nomMes(it.take(7))) } ?: "—",
+                    if (x.aporteMes > 0) plata(Math.ceil(x.aporteMes)) else "—", pill(estMeta(x.estado), estadoMeta(x.estado)))) }))
+        }
+
+        // Hitos
+        if (si("hitos")) {
+            sb.append(h2(tx.t("hitos")))
+            val desde = meses.firstOrNull()?.let { "$it-01" } ?: "0000"
+            val hs = libro.hitos.filter { if (anio != null) it.f.startsWith("$anio") else it.f >= desde || !it.ok }.sortedBy { it.f }
+            if (hs.isEmpty()) sb.append("<p class=\"vacio\">${esc(tx.t("hitosVacio"))}</p>")
+            else hs.forEach { h -> sb.append("<div class=\"hit\"><i style=\"background:${if (h.ok) "#1E7B4A" else "#86683A"}\">${if (h.ok) "✓" else "◷"}</i><div><b>${esc(h.t)}</b><br><small>${esc(tx.t(if (h.ok) "logrado" else "planeado", "f" to fechaLarga(h.f)))}${h.n?.takeIf { it.isNotBlank() }?.let { " · " + esc(it) } ?: ""}</small></div><span class=\"n\">${h.m?.let { plata(it) } ?: ""}</span></div>") }
+        }
+
+        // Deudas
+        if (si("deudas")) {
+            sb.append(h2(tx.t("deudas")))
+            if (lista.isEmpty()) sb.append("<p>${esc(tx.t("sinDeudasReg"))}</p>")
+            else {
+                val metodo = textosDx(ctx)?.obj("metodos")?.get(d.metodo)?.jsonPrimitive?.content ?: d.metodo
+                sb.append("<p>${esc(tx.t("metodo", "m" to metodo))}${if (d.extra > 0) esc(tx.t("conExtra", "v" to plata(d.extra))) else ""}. ")
+                sb.append(esc(if (vivas.isEmpty()) tx.t("sinDeudas") else plan.meses?.let { tx.t("planLibre", "f" to mesesDespues(it), "v" to plata(Math.round(plan.interes).toDouble())) } ?: tx.t("noBaja")) + "</p>")
+                lista.forEach { h -> val x = h.deuda; val a = h.avance; val fin = plan.fin[x.id]
+                    sb.append("<div class=\"deuda\"><header><b>${esc(x.nombre)}</b><small>${esc(tx.t(if (x.tipo == "buena") "buena" else "mala"))} · ${esc(tx.t("interes", "t" to num(x.tasa)))}</small></header><div class=\"mini\">")
+                    sb.append("<div><span>${esc(tx.t("debesHoy"))}</span><b>${plata(h.actual)}</b></div><div><span>${esc(tx.t("cuota"))}</span><b>${plata(x.minimo)}</b></div>")
+                    sb.append("<div><span>${esc(tx.t("cuotas"))}</span><b>${a?.let { esc(tx.t("kDeN", "k" to it.k, "n" to it.n)) } ?: "—"}</b></div>")
+                    sb.append("<div><span>${esc(tx.t(if (h.actual > 0) "libreEn" else "estado"))}</span><b>${esc(if (h.actual > 0) (fin?.let { mesesDespues(it) } ?: tx.t("sinFecha")) else tx.t("pagada"))}</b></div></div>")
+                    if (a != null) { sb.append("<div class=\"barra\"><i style=\"width:${if (a.n > 0) a.k * 100.0 / a.n else 0.0}%;background:#1E7B4A\"></i></div>")
+                        if (x.minimo > 0) sb.append("<p>${esc(tx.t("hasPagado", "t" to plata(Math.round(a.pagadoTotal).toDouble()), "c" to plata(Math.round(a.capital).toDouble()), "i" to plata(Math.round(a.intereses).toDouble())))}${if (a.faltan > 0) esc(tx.t("faltan", "n" to a.faltan, "f" to mesesDespues(a.faltan))) else ""}</p>") }
+                    sb.append("</div>") }
+            }
+        }
+
+        // Activos, pasivos y patrimonio
+        if (si("patrimonio")) {
+            val led = libro.total.construido
+            sb.append(h2(tx.t("patrimonio")))
+            sb.append("<div class=\"kpis\" style=\"margin:0 0 12px\"><div class=\"kpi\"><span>${esc(tx.t("activos"))}</span><b>${plata(r.activos)}</b></div><div class=\"kpi\"><span>${esc(tx.t("pasivos"))}</span><b>${plata(r.pasivos)}</b></div>")
+            sb.append("<div class=\"kpi\"><span>${esc(tx.t("neto"))}</span><b>${neg(r.neto)}</b></div><div class=\"kpi\"><span>${esc(tx.t("debesDe"))}</span><b>${if (r.activos > 0) "${Math.round(r.pasivos / r.activos * 100)} %" else "—"}</b></div></div><div class=\"dos\"><div>")
+            sb.append(tabla(listOf(tx.t("loTienes"), tx.t("valorHoy")), libro.activos.map { a -> tr(listOf("${esc(a.nombre)}<br><small>${esc(s(ctx, "cu_act_${a.tipo}"))}</small>", plata(a.valor))) } +
+                tr(listOf("${esc(tx.t("libro"))}<br><small>${esc(tx.t("seSuma"))}</small>", plata(led))) + tr(listOf(esc(tx.t("activosTot")), plata(r.activos)), "total")))
+            sb.append("</div><div>")
+            sb.append(tabla(listOf(tx.t("loDebes"), tx.t("saldoHoy")), (if (lista.isEmpty()) listOf(tr(listOf(esc(tx.t("sinDeudasFila")), ""))) else lista.map { h -> tr(listOf("${esc(h.deuda.nombre)}<br><small>${esc(tx.t(if (h.deuda.tipo == "buena") "buena" else "mala"))}</small>", plata(h.actual))) }) +
+                tr(listOf(esc(tx.t("pasivosTot")), plata(r.pasivos)), "total") + tr(listOf(esc(tx.t("neto")), neg(r.neto)), "total")))
+            sb.append("</div></div>")
+        }
+
+        // Negocio
+        if (si("negocio")) {
+            sb.append(h2(tx.t("negocio")))
+            val ns = Negocio.lista(libro.respuestas)
+            if (ns.isEmpty()) sb.append("<p class=\"vacio\">${esc(tx.t("negVacio"))}</p>")
+            ns.forEach { n ->
+                val c = Negocio.cifras(meses.flatMap { Negocio.movs(libro.respuestas, n.id, it) }); val b = Negocio.bal(libro.respuestas, n.id)
+                val act = b.a.sumOf { it.m }; val pas = b.p.sumOf { it.m }; val margen = if (c.ven > 0) c.util / c.ven else null
+                sb.append("<div class=\"neg-c\"><h3>${esc(n.n)}</h3>${n.g?.takeIf { it.isNotBlank() }?.let { "<small>${esc(it)}</small>" } ?: ""}<div class=\"kpis\">")
+                sb.append("<div class=\"kpi\"><span>${esc(tx.t("ventas"))}</span><b>${plata(c.ven)}</b></div><div class=\"kpi\"><span>${esc(tx.t("utilBruta"))}</span><b>${plata(c.bruta)}</b></div>")
+                sb.append("<div class=\"kpi\"><span>${esc(tx.t("utilOper"))}</span><b>${neg(c.util)}</b></div><div class=\"kpi\"><span>${esc(tx.t("margen"))}</span><b>${margen?.let { "${Math.round(it * 100)} %" } ?: "—"}</b></div></div>")
+                sb.append(tabla(listOf(tx.t("concepto"), tx.t("cPeriodo")), listOf(tr(listOf(esc(tx.t("ventas")), plata(c.ven))), tr(listOf(esc(tx.t("costos")), plata(c.cos))), tr(listOf(esc(tx.t("gastosOp")), plata(c.gas))),
+                    tr(listOf(esc(tx.t("inversion")), plata(c.inv))), tr(listOf(esc(tx.t("pagoTi")), plata(c.pag))), tr(listOf(esc(tx.t("caja")), neg(c.caja)), "total"),
+                    tr(listOf(esc(tx.t("actNeg")), plata(act))), tr(listOf(esc(tx.t("pasNeg")), plata(pas))), tr(listOf(esc(tx.t("patNeg")), plata(act - pas)), "total"))))
+                sb.append("</div>")
+            }
+        }
+
+        // Diagnóstico
+        if (si("diagnostico")) {
+            val dtx = textosDx(ctx)
+            val dx = dtx?.let { diagnosticoDe(ctx, it, r, libro, anio, plata) }
+            if (dtx != null && dx != null) sb.append("<div class=\"dx-salto\"></div>").append(h2(tx.t("analisis"))).append(diagnosticoHtml(ctx, dtx, dx, r, plata))
+        }
+        sb.append("<p class=\"nota\">${esc(tx.t("pie"))}</p></div></div></body></html>")
+        return sb.toString()
+    }
+
+    /** El diagnóstico en HTML para el PDF (las mismas clases dx-* de la web). */
+    private fun diagnosticoHtml(ctx: Context, tx: DiagnosticoFin.Textos, d: DiagnosticoFin.Resultado, r: Salud.Resultado, plata: (Double) -> String): String {
+        val niv = listOf("solida", "estable", "fragil", "vulnerable"); val niveles = tx.lista("niveles")
+        fun u(k: String) = esc(tx.ui(k))
+        fun sem(e: Salud.Estado) = when (e) { Salud.Estado.OK -> "<span class=\"dx-sem dx-s-ok\">✓</span>"; Salud.Estado.MEDIO -> "<span class=\"dx-sem dx-s-medio\">!</span>"; else -> "<span class=\"dx-sem dx-s-bajo\">✕</span>" }
+        fun pc(v: Double) = "${Math.round(v * 100)} %"
+        val h = "h3"; val sb = StringBuilder("<div class=\"dx dx-pdf\">")
+        sb.append("<div class=\"dx-resumen\"><div class=\"dx-isf dx-${niv[d.nivel]}\"><b>${d.isf}</b><small>${u("de100")}</small><span>${esc(niveles[d.nivel])}</span></div><p>${esc(d.resumen)}</p></div>")
+        sb.append("<$h>${u("hDims")}</$h><div class=\"dx-dims\">")
+        d.dims.forEach { x -> sb.append("<div class=\"dx-dim\"><div><b>${esc(x.t)}</b><span class=\"dx-nv dx-${niv[x.idx]}\">${esc(niveles[x.idx])}</span></div><div class=\"dx-riel\"><i class=\"dx-${niv[x.idx]}\" style=\"width:${x.p}%\"></i></div><small>${x.p} / 100</small></div>") }
+        sb.append("</div><$h>${u("hRubrica")}</$h><p class=\"dx-ayuda\">${u("ayudaRubrica")}</p><div class=\"dx-rub\"><div class=\"dx-rub-f dx-rub-cab\"><span></span>")
+        listOf("80–100", "60–79", "40–59", "0–39").forEachIndexed { i, rg -> sb.append("<span>${esc(niveles[i])}<small>$rg</small></span>") }
+        sb.append("</div>")
+        d.dims.forEach { x -> sb.append("<div class=\"dx-rub-f\"><span><b>${esc(x.t)}</b><small>${esc(x.q)}</small><em>${x.p} / 100</em></span>")
+            x.desc.forEachIndexed { i, t -> sb.append("<span class=\"${if (i == x.idx) "aqui dx-${niv[i]}" else ""}\">${esc(t)}${if (i == x.idx) "<i>${u("estasAqui")}</i>" else ""}</span>") }
+            sb.append("</div>") }
+        sb.append("</div><$h>${u("hEtapa")}</$h><p class=\"dx-ayuda\">${u("ayudaEtapa")}</p><ol class=\"dx-etapas\">")
+        d.etapas.forEachIndexed { i, e -> sb.append("<li class=\"${if (e.hecha) "hecha" else ""}${if (e.ahora) " ahora" else ""}\"><span>${if (e.hecha) "✓" else "${i + 1}"}</span><div><b>${esc(e.t)}</b><small>${esc(e.a)}</small></div>${if (e.ahora) "<em>${u("estasAqui")}</em>" else ""}</li>") }
+        sb.append("</ol><$h>${u("hPorDim")}</$h>")
+        d.porDim.forEach { (t, x) -> sb.append("<div class=\"dx-par\"><b>${esc(t)}.</b> ${esc(x)}</div>") }
+        val ind = r.indicadores.associateBy { it.clave }
+        val fort = d.fortalezas.mapNotNull { k -> ind[k]?.let { "${esc(s(ctx, "cu_ind_$k"))}: ${esc(valor(ctx, it))}" } }
+        sb.append("<div class=\"dx-dos\">")
+        if (fort.isNotEmpty()) sb.append("<div class=\"dx-lista ok\"><h5>${u("hBien")}</h5><ul>${fort.joinToString("") { "<li>$it</li>" }}</ul></div>")
+        if (d.alertas.isNotEmpty()) sb.append("<div class=\"dx-lista bajo\"><h5>${u("hAlertas")}</h5><ul>${d.alertas.joinToString("") { "<li>${esc(it)}</li>" }}</ul></div>")
+        sb.append("</div><$h>${u("hMochilas")}</$h><p class=\"dx-ayuda\">${u("ayudaMochilas")}</p><div class=\"dx-moch\">")
+        d.mochilas.forEach { m -> sb.append("<div class=\"dx-m\"><div><b>${esc(m.nombre)}</b>${sem(if (m.ok) Salud.Estado.OK else Salud.Estado.MEDIO)}</div><div class=\"dx-m-riel\"><i class=\"m-${m.k}\" style=\"width:${"%.1f".format(Locale.US, min(100.0, m.v * 100))}%\"></i><em style=\"left:${m.ideal * 100}%\"></em></div><small>${esc(m.txt)}</small></div>") }
+        sb.append("</div>")
+        if (d.cats.isNotEmpty()) {
+            sb.append("<$h>${u("hCats")}</$h><p class=\"dx-ayuda\">${u("ayudaCats")}</p><div class=\"dx-tabla\"><table><thead><tr><th>${u("colCategoria")}</th><th class=\"n\">${u("colMes")}</th><th class=\"n\">${u("colPctIng")}</th><th>${u("colLectura")}</th></tr></thead><tbody>")
+            d.cats.forEach { c -> sb.append("<tr class=\"${if (c.alto) "alto" else ""}\"><th>${esc(c.nombre)}</th><td class=\"n\">${plata(Math.round(c.mes).toDouble())}</td><td class=\"n\">${pc(c.pctIng)}${c.tope?.let { "<small>${esc(tx.ui("tope").replace("{v}", pc(it)))}</small>" } ?: ""}</td><td>${sem(if (c.alto) Salud.Estado.MEDIO else Salud.Estado.OK)} ${esc(c.txt)}</td></tr>") }
+            sb.append("</tbody></table></div>")
+        }
+        sb.append("<$h>${u("hTendencia")}</$h>")
+        if (d.tendencia != null) { sb.append("<div class=\"dx-kpis\">")
+            d.tendencia.forEach { t -> val v = t.v; sb.append("<div><span>${esc(t.nombre)}</span><b class=\"${if (v == null) "" else if ((v >= 0) == t.subeBien) "dx-up" else "dx-down"}\">${if (v == null) "—" else (if (v >= 0) "+" else "−") + pc(abs(v))}</b><small>${u("tendSub")}</small></div>") }
+            sb.append("</div>") } else sb.append("<p class=\"dx-ayuda\">${u("tendFalta")}</p>")
+        if (d.estabilidad.isNotBlank()) sb.append("<div class=\"dx-par\">${esc(d.estabilidad)}</div>")
+        sb.append("<$h>${u("hEstres")}</$h><p class=\"dx-ayuda\">${u("ayudaEstres")}</p><div class=\"dx-estres\">")
+        d.estres.forEach { e -> sb.append("<div>${sem(e.estado)}<span><b>${esc(e.titulo)}</b><small>${esc(e.txt)}</small></span></div>") }
+        sb.append("</div>")
+        d.deudas?.let { di ->
+            sb.append("<$h>${u("hDeudas")}</$h><div class=\"dx-kpis\"><div><span>${u("deudaTotal")}</span><b>${plata(Math.round(di.total).toDouble())}</b></div><div><span>${u("deudaInt")}</span><b>${plata(Math.round(di.intMes).toDouble())}</b><small>${esc(tx.ui("deudaIntPct").replace("{v}", pc(di.intPct)))}</small></div>")
+            sb.append("<div><span>${u("deudaCara")}</span><b>${esc(di.cara ?: "—")}</b><small>${if (di.cara != null) esc(tx.ui("anual").replace("{v}", num(di.caraTasa))) else ""}</small></div></div>")
+            sb.append("<div class=\"dx-tabla\"><table><thead><tr><th>${u("colDeuda")}</th><th>${u("colTipo")}</th><th class=\"n\">${u("colDebes")}</th><th class=\"n\">${u("colTasa")}</th><th class=\"n\">${u("colCuota")}</th><th class=\"n\">${u("colIntMes")}</th><th class=\"n\">${u("colLibre")}</th></tr></thead><tbody>")
+            di.filas.forEach { x -> sb.append("<tr><th>${esc(x.nombre)}</th><td>${u(if (x.buena) "buena" else "consumo")}</td><td class=\"n\">${plata(Math.round(x.saldo).toDouble())}</td><td class=\"n\">${if (x.tasa > 0) "${num(x.tasa)} %" else u("sinDato")}</td><td class=\"n\">${if (x.cuota > 0) plata(Math.round(x.cuota).toDouble()) else "—"}</td><td class=\"n\">${if (x.tasa > 0) plata(Math.round(x.intMes).toDouble()) else "—"}</td><td class=\"n\">${esc(x.libreEn ?: "—")}</td></tr>") }
+            sb.append("</tbody></table></div><p class=\"dx-ayuda\">${esc(di.nota)}</p>")
+        }
+        if (d.metas.isNotEmpty()) {
+            sb.append("<$h>${u("hMetas")}</$h><div class=\"dx-tabla\"><table><thead><tr><th>${u("colMeta")}</th><th class=\"n\">${u("colAvance")}</th><th class=\"n\">${u("colAporte")}</th><th>${u("colEstado")}</th></tr></thead><tbody>")
+            d.metas.forEach { m -> sb.append("<tr><th>${esc(m.nombre)}</th><td class=\"n\">${pc(m.avance)}</td><td class=\"n\">${esc(m.aporte)}</td><td>${esc(m.estado)}</td></tr>") }
+            sb.append("</tbody></table></div>"); if (d.metasNota.isNotBlank()) sb.append("<p class=\"dx-ayuda\">${esc(d.metasNota)}</p>")
+        }
+        sb.append("<$h>${u("hPlan")}</$h><p class=\"dx-ayuda\">${u("ayudaPlan")}</p>")
+        d.plan.forEach { (hz, xs) -> sb.append("<div class=\"dx-hz\"><h5>${esc(hz)}</h5>")
+            xs.forEach { x -> sb.append("<article class=\"dx-est\"><header><b>${esc(x.titulo)}</b><span class=\"dx-dimchip\">${esc(x.dim)}</span></header><p class=\"dx-por\">${esc(x.por)}</p><ol class=\"dx-pasos\">${x.pasos.joinToString("") { "<li><span class=\"dx-caja\"></span>${esc(it)}</li>" }}</ol>")
+                sb.append("<p class=\"dx-mide\"><b>${u("funciona")}</b> ${esc(x.mide)}</p><p class=\"dx-fuente\">${u("fuente")} ${esc(x.fuente)}</p></article>") }
+            sb.append("</div>") }
+        sb.append("<$h>${u("hRuta")}</$h><p class=\"dx-ayuda\">${u("ayudaRuta")}</p>")
+        if (d.hitos.isEmpty()) sb.append("<p class=\"dx-ayuda\">${u("rutaVacia")}</p>")
+        else sb.append("<ol class=\"dx-ruta\">${d.hitos.joinToString("") { "<li><time>${esc(mayus(it.fecha))}</time><span>${esc(it.txt)}</span><small>${esc(it.cuando)}</small></li>" }}</ol>")
+        sb.append("<h5 class=\"dx-sub\">${u("hEscenarios")}</h5><div class=\"dx-tabla\"><table><thead><tr><th>${u("colDentro")}</th><th class=\"n\">${u("colIgual")}</th><th class=\"n\">${u("colPlan")}</th><th class=\"n\">${u("colDif")}</th></tr></thead><tbody>")
+        sb.append("<tr><th>${u("hoy")}</th><td class=\"n\">${plata(Math.round(d.netoHoy).toDouble())}</td><td class=\"n\">${plata(Math.round(d.netoHoy).toDouble())}</td><td class=\"n\">—</td></tr>")
+        d.escenarios.forEach { x -> sb.append("<tr><th>${esc(x.nombre)}</th><td class=\"n\">${plata(Math.round(x.igual).toDouble())}</td><td class=\"n\"><b>${plata(Math.round(x.plan).toDouble())}</b></td><td class=\"n dx-up\">+ ${plata(Math.round(x.plan - x.igual).toDouble())}</td></tr>") }
+        sb.append("</tbody></table></div><p class=\"dx-ayuda\">${u("ayudaEscenarios")}</p><h5 class=\"dx-sub\">${u("hEscalones")}</h5><p class=\"dx-ayuda\">${esc(d.escalonesAyuda)}</p><div class=\"dx-escalones\">")
+        d.escalones.forEach { x -> sb.append("<div class=\"${if (x.ok) "ok" else ""}\"><b>${esc(x.t)}</b><span>${esc(x.mes)}</span><small>${esc(x.cap)}</small>${if (x.ok) "<em>${u("logrado")}</em>" else ""}</div>") }
+        sb.append("</div><$h>${u("hComp")}</$h><p class=\"dx-ayuda\">${u("ayudaComp")}</p><div class=\"dx-tabla\"><table><thead><tr><th>#</th><th>${u("colComp")}</th><th>${u("colFrec")}</th><th>${u("colMetaC")}</th><th>${u("colOk")}</th></tr></thead><tbody>")
+        d.compromisos.forEachIndexed { i, c -> sb.append("<tr><td>${i + 1}</td><td>${esc(c.texto)}</td><td>${esc(c.frec)}</td><td>${esc(c.meta)}</td><td><span class=\"dx-caja\"></span></td></tr>") }
+        sb.append("</tbody></table></div><div class=\"dx-firmas\"><div><span></span><small>${u("firma")}</small></div><div><span></span><small>${u("fecha")}</small></div><div><span>${esc(d.revision)}</span><small>${u("revision")}</small></div></div>")
+        sb.append("<div class=\"dx-conf\">${esc(d.confianza)}</div><$h>${u("hGlosario")}</$h><dl class=\"dx-glos\">${d.glosario.joinToString("") { (t, x) -> "<div><dt>${esc(t)}</dt><dd>${esc(x)}</dd></div>" }}</dl>")
+        sb.append("<p class=\"dx-metodo\">${esc(d.metodo)}</p></div>")
         return sb.toString()
     }
 
     private var vista: WebView? = null   // se guarda mientras imprime
     /** Abre el diálogo de impresión del sistema con el análisis (ahí se elige «Guardar como PDF»). */
-    fun imprimir(ctx: Context, libro: Libro) {
+    fun imprimir(ctx: Context, libro: Libro, anio: Int? = null, secs: Set<String> = SECCIONES.toSet()) {
         val w = WebView(ctx); vista = w
         w.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView, url: String?) {
@@ -131,6 +429,52 @@ object InformeFinanciero {
                 pm.print(nombre, view.createPrintDocumentAdapter(nombre), PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build())
             }
         }
-        w.loadDataWithBaseURL(null, html(ctx, libro), "text/html", "utf-8", null)
+        w.loadDataWithBaseURL(null, html(ctx, libro, anio, secs), "text/html", "utf-8", null)
     }
+}
+
+/** Tarjeta flotante al descargar: el periodo y qué secciones lleva el análisis (se recuerda la última elección). */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun DialogoInforme(libro: Libro, onCerrar: () -> Unit, onListo: () -> Unit) {
+    val ctx = LocalContext.current
+    val tx = remember { InformeFinanciero.textos(ctx) }
+    var anio by remember { mutableStateOf<Int?>(null) }
+    var secs by remember { mutableStateOf(InformeFinanciero.elegidas(ctx)) }
+    val anios = remember(libro) { libro.anios.sortedDescending() }
+    AlertDialog(onDismissRequest = onCerrar,
+        title = { Text(tx.t("dlgTitulo")) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(tx.t("dlgAyuda"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(tx.t("periodo"), Modifier.padding(top = 12.dp, bottom = 4.dp), style = MaterialTheme.typography.labelLarge)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(anio == null, { anio = null }, { Text(tx.t("ultimos12")) })
+                    anios.forEach { a -> FilterChip(anio == a, { anio = a }, { Text(tx.t("anio", "a" to a)) }) }
+                }
+                Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(tx.t("contenido"), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
+                    TextButton({ secs = InformeFinanciero.SECCIONES.toSet() }) { Text(tx.t("todo")) }
+                    TextButton({ secs = emptySet() }) { Text(tx.t("nada")) }
+                }
+                InformeFinanciero.SECCIONES.forEach { k ->
+                    val (t, ay) = tx.sec(k); val on = k in secs
+                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Checkbox) { secs = if (on) secs - k else secs + k }, verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(on, null)
+                        Column(Modifier.padding(start = 8.dp).weight(1f)) {
+                            Text(t, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                            Text(ay, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+                if (secs.isEmpty()) Text(tx.t("eligeUna"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            }
+        },
+        confirmButton = {
+            Button(enabled = secs.isNotEmpty(), onClick = {
+                InformeFinanciero.recordar(ctx, secs)
+                InformeFinanciero.imprimir(ctx, libro, anio, secs); onListo(); onCerrar()
+            }) { Icon(Icons.Filled.Download, null, Modifier.size(18.dp)); Text(" " + tx.t("descargar") + " (" + tx.t("nDeM", "n" to secs.size, "m" to InformeFinanciero.SECCIONES.size) + ")") }
+        },
+        dismissButton = { TextButton(onCerrar) { Text(tx.t("cancelar")) } })
 }
