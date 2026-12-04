@@ -587,7 +587,7 @@ fun VisionScreen(onBack: () -> Unit, onGuia: (String) -> Unit = {}, compartir: B
                         }.orEmpty()
                         InformeBrujula.imprimir(ctx, datos, anioActivo, perfilVida.nombre, cumbre?.let { porcentajes[it.casilla.id] } ?: 0,
                             nombresC, ejesC, fasesC, (0 until Mandala.CAMPAMENTOS).map { i -> campamentos.getOrNull(i)?.let { porcentajes[it.casilla.id] } ?: 0 },
-                            metasC, textos)
+                            metasC, textos, (0 until Mandala.CAMPAMENTOS).map { i -> campamentos.getOrNull(i)?.let { com.rutaalacima.app.ui.ruta.manoCamp(it.casilla.id, estados) } })
                         com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(listo)
                     }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                         Icon(Icons.Filled.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.ib_boton))

@@ -31,8 +31,10 @@ import androidx.compose.material.icons.filled.ShoppingBag
 import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -139,6 +141,10 @@ internal fun LazyListScope.registro(n: NivelCuentas.RegistroN, libro: Libro, pla
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(tituloReg(e, f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).semantics { heading() })
                 if (hoyF < ini || hoyF > fin) TextButton(onClick = { ir(NivelCuentas.RegistroN(e.codigo, hoyF, n.cat)) }) { Text(stringResource(R.string.hoy)) }
+                val ctxR = LocalContext.current
+                IconButton(onClick = { InformeFinanciero.imprimirRegistro(ctxR, libro, e, f, n.cat); com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(InformeFinanciero.textos(ctxR).t("listo")) }) {
+                    Icon(androidx.compose.material.icons.Icons.Filled.Download, txR.reg("descargar"))
+                }
             }
             if (cat != null) androidx.compose.material3.InputChip(selected = true, onClick = { ir(NivelCuentas.RegistroN(e.codigo, f)) },
                 label = { Text(txR.asc("soloCat", "c" to nombreCategoria(Tipo.de(cat[0]), cat[1]))) },

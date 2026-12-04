@@ -1,5 +1,6 @@
 package com.rutaalacima.app.ui.finanzas
 
+import com.rutaalacima.app.ui.components.TapasInforme
 import android.content.Context
 import android.print.PrintAttributes
 import android.print.PrintManager
@@ -88,6 +89,14 @@ object InformeFinanciero {
         fun gr(k: String, vararg v: Pair<String, Any>) = de("gr", k, v)
         /** Textos del balance: mochilas y «¿A dónde fue tu dinero?». */
         fun asc(k: String, vararg v: Pair<String, Any>) = de("asc", k, v)
+        /** Textos del día impreso (Mi ruta). */
+        fun dia(k: String, vararg v: Pair<String, Any>) = de("dia", k, v)
+        /** Textos del Registro impreso. */
+        fun reg(k: String, vararg v: Pair<String, Any>) = de("reg", k, v)
+        /** Textos de las portadas y contraportadas de los informes. */
+        fun tapa(k: String, vararg v: Pair<String, Any>) = de("tapa", k, v)
+        /** Textos del informe de la Brújula. */
+        fun bru(k: String, vararg v: Pair<String, Any>) = de("bru", k, v)
         fun sec(k: String): Pair<String, String> = o["secs"]?.jsonObject?.get(k)?.jsonArray?.let { it[0].jsonPrimitive.content to it[1].jsonPrimitive.content } ?: (k to "")
     }
     fun textos(ctx: Context): Tx {
@@ -126,7 +135,7 @@ object InformeFinanciero {
         "liquidez" -> num(1.2); "libertad", "liqcorr", "rotneg" -> num(1.0); "fondo" -> ctx.getString(R.string.cu_meses_x, "3–6"); "netoing" -> ctx.getString(R.string.cu_meta_anio); else -> ""
     }
 
-    fun html(ctx: Context, libro: Libro, anio: Int?, secs: Set<String>): String {
+    fun html(ctx: Context, libro: Libro, anio: Int?, secs: Set<String>, titular: String = ""): String {
         val tx = textos(ctx); val si = { k: String -> k in secs }
         val plata: (Double) -> String = { Cuentas.formato(it, libro.moneda) }
         val r = libro.salud(anio)
@@ -162,8 +171,7 @@ object InformeFinanciero {
         val css = runCatching { ctx.assets.open("informe/estilo.css").bufferedReader().use { it.readText() } }.getOrDefault("")
         val rtl = Locale.getDefault().language == "ar"
         sb.append("<!doctype html><html lang=\"${Locale.getDefault().language}\"${if (rtl) " dir=\"rtl\"" else ""}><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>$css</style></head><body><div class=\"doc\">")
-        sb.append("<div class=\"banda\"><b style=\"font:600 22px Georgia,serif;letter-spacing:.04em\">SuRoute</b><div class=\"meta\">${esc(tx.t("titulo"))}<br>${esc(fecha)}</div></div>")
-        sb.append("<div class=\"portada\"><div><h1>${esc(tx.t("titulo"))}</h1><p class=\"sub\">${esc(periodo)}</p></div></div><div class=\"cuerpo\">")
+        sb.append("<div class=\"cuerpo\">")
 
         // Resumen
         if (si("resumen")) {
@@ -350,7 +358,11 @@ object InformeFinanciero {
             if (dtx != null && dx != null) sb.append("<div class=\"dx-salto\"></div>").append(h2(tx.t("analisis"))).append(diagnosticoHtml(ctx, dtx, dx, r, plata))
         }
         sb.append("<p class=\"nota\">${esc(tx.t("pie"))}</p></div></div></body></html>")
-        return sb.toString()
+        val nivelTxt = nivel?.let { ctx.getString(it.first) to ctx.getString(it.second) }
+        val por = TapasInforme.Portada(tx.tapa("ascenso"), tx.tapa("infFin"), tx.tapa("tituloFin"), periodo,
+            nivelTxt?.let { tx.tapa("tuNivel", "n" to it.first) } ?: tx.tapa("partida"), esc(nivelTxt?.second ?: tx.tapa("partidaTxt")),
+            listOf(tx.tapa("titular") to titular.ifBlank { "—" }, tx.tapa("emitido") to fecha, tx.tapa("isf") to (r.isf?.let { "$it %" } ?: "—"), tx.tapa("patrimonio") to plata(r.neto)))
+        return TapasInforme.envolver(ctx, sb.toString(), TapasInforme.Tema.VERDE, "SuRoute · ${tx.tapa("ascenso")} · $periodo", tx.t("titulo"), por, TapasInforme.contraFin(tx, tx.tapa("msjFin")))
     }
 
     /** El diagnóstico en HTML para el PDF (las mismas clases dx-* de la web). */
@@ -427,19 +439,76 @@ object InformeFinanciero {
         return sb.toString()
     }
 
-    private var vista: WebView? = null   // se guarda mientras imprime
-    /** Abre el diálogo de impresión del sistema con el análisis (ahí se elige «Guardar como PDF»). */
-    fun imprimir(ctx: Context, libro: Libro, anio: Int? = null, secs: Set<String> = SECCIONES.toSet()) {
-        val w = WebView(ctx); vista = w
-        w.webViewClient = object : WebViewClient() {
-            override fun onPageFinished(view: WebView, url: String?) {
-                val pm = ctx.getSystemService(Context.PRINT_SERVICE) as PrintManager
-                val nombre = "SuRoute-analisis-${LocalDate.now()}"
-                pm.print(nombre, view.createPrintDocumentAdapter(nombre), PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build())
-            }
+    /** El Registro del periodo (año, mes, semana, día o todo) listo para «Guardar como PDF»: resumen por tipo,
+     *  en qué se fue por categoría y cada movimiento día por día (en el año y en «Todo», agrupado por mes). Igual que la web. */
+    fun registroHtml(ctx: Context, libro: Libro, e: EscalaReg, f: LocalDate, cat: String? = null, titular: String = ""): String {
+        val tx = textos(ctx); val plata: (Double) -> String = { Cuentas.formato(it, libro.moneda) }
+        val (ini, fin) = rangoReg(e, f)
+        val filtro = cat?.split(":")?.takeIf { it.size == 2 }
+        val fechas = (libro.dias.keys + libro.programados.keys).filter { it >= ini.toString() && it <= fin.toString() }.distinct().sorted()
+        val porDia = fechas.map { d -> d to libro.movs(d).filter { filtro == null || (it.t == filtro[0] && it.c == filtro[1]) } }.filter { it.second.isNotEmpty() }
+        val todos = porDia.flatMap { it.second }; val sm = Cuentas.sumar(todos.filter { !it.prog }, libro.propias)
+        val col = mapOf("ing" to "#2F6B4A", "gas" to "#6B2A1A", "aho" to "#2F5D7C", "inv" to "#6A4A7E", "gen" to "#A0522D")
+        val tipos = Cuentas.Tipo.entries.filter { it != Cuentas.Tipo.GEN || sm.gen > 0 }
+        fun nTipo(t: Cuentas.Tipo) = s(ctx, "cu_${t.codigo}")
+        fun nTipo1(t: Cuentas.Tipo) = s(ctx, "cu_${t.codigo}1").let { if (it.startsWith("cu_")) nTipo(t) else it }
+        fun nomCat(t: Cuentas.Tipo, c: String) = if (c.startsWith("u_")) libro.propias[t.codigo]?.firstOrNull { it.c == c }?.n ?: c else s(ctx, "cu_cat_${t.codigo}_$c").let { if (it.startsWith("cu_cat_")) c else it }
+        val titulo = when (e) {
+            EscalaReg.TODO -> tx.reg("todo"); EscalaReg.ANIO -> "${f.year}"; EscalaReg.MES -> nomMes(YearMonth.from(f).toString())
+            EscalaReg.SEMANA -> "${ini.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))} – ${fin.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))}"
+            EscalaReg.DIA -> mayus(f.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)))
+        } + (filtro?.let { " · " + nomCat(Cuentas.Tipo.de(it[0]), it[1]) } ?: "")
+        val sb = StringBuilder()
+        sb.append("<h2>${esc(tx.reg("resumen"))}</h2><div class=\"sumas\">")
+        tipos.forEach { t -> sb.append("<div style=\"--c:${col[t.codigo]}\"><i></i><span>${esc(nTipo(t))}</span><b>${plata(sm.de(t))}</b></div>") }
+        sb.append("<div class=\"total\"><span>${esc(tx.reg("totalDisp"))}</span><b>${plata(sm.disponible)}</b></div></div>")
+        val porCat = tipos.mapNotNull { t ->
+            val m = todos.filter { it.t == t.codigo && !it.prog }.groupBy { nomCat(t, it.c) }.mapValues { (_, v) -> v.sumOf { it.m } }.entries.sortedByDescending { it.value }
+            if (m.isEmpty()) null else { val tot = sm.de(t)
+                "<div class=\"cat\" style=\"--c:${col[t.codigo]}\"><h3><i></i>${esc(nTipo(t))} <span>${plata(tot)}</span></h3><table>" + m.joinToString("") { (c, v) -> val p = if (tot > 0) Math.round(v / tot * 100) else 0
+                    "<tr><td>${esc(c)}</td><td class=\"b\"><span class=\"bar\"><i style=\"width:$p%\"></i></span></td><td class=\"n\">${plata(v)}</td><td class=\"n p\">$p %</td></tr>" } + "</table></div>" }
         }
-        w.loadDataWithBaseURL(null, html(ctx, libro, anio, secs), "text/html", "utf-8", null)
+        if (porCat.isNotEmpty()) sb.append("<h2>${esc(tx.reg("enQue"))}</h2><div class=\"cats\">${porCat.joinToString("")}</div>")
+        fun filaMov(y: Cuentas.Mov): String { val t = Cuentas.Tipo.de(y.t); val catN = nomCat(t, y.c); val nota = y.n.trim(); val tit = if (nota.isNotEmpty()) nota else catN
+            val signo = when (t) { Cuentas.Tipo.ING -> "+ "; Cuentas.Tipo.GAS, Cuentas.Tipo.GEN -> "− "; else -> "" }
+            return "<tr class=\"${if (y.prog) "prog" else ""}\"><td class=\"t\"><i style=\"background:${col[t.codigo]}\"></i>${esc(nTipo1(t))}</td><td>${esc(tit)}${if (tit != catN) "<small>${esc(catN)}</small>" else ""}${if (y.fx != null) "<small>${esc(tx.reg("cadaMes"))}</small>" else ""}</td><td class=\"n\" style=\"color:${if (t == Cuentas.Tipo.GAS || t == Cuentas.Tipo.GEN) "#1D2427" else col[t.codigo]}\">$signo${plata(y.m)}</td></tr>" }
+        fun bloqueDia(d: String, xs: List<Cuentas.Mov>): String { val sd = Cuentas.sumar(xs.filter { !it.prog }, libro.propias)
+            return "<section class=\"dia\"><h3>${esc(mayus(LocalDate.parse(d).format(DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.getDefault()))))}<span class=\"${if (sd.disponible < 0) "neg" else ""}\">${if (sd.disponible >= 0) "+ " else "− "}${plata(abs(sd.disponible))}</span></h3><table>${xs.joinToString("") { filaMov(it) }}</table></section>" }
+        sb.append("<h2>${esc(tx.reg("movXmov"))}</h2>")
+        if (porDia.isEmpty()) sb.append("<p class=\"vacio\">${esc(tx.reg("vacio"))}</p>")
+        else if (e == EscalaReg.ANIO || e == EscalaReg.TODO) porDia.groupBy { it.first.take(7) }.forEach { (ym, ds) -> val s2 = Cuentas.sumar(ds.flatMap { it.second }.filter { !it.prog }, libro.propias)
+            sb.append("<h2 class=\"mes\">${esc(nomMes(ym))}<span>${esc(tx.reg("entroSalio", "i" to plata(s2.ing), "s" to plata(s2.gas + s2.aho + s2.inv + s2.gen), "q" to plata(s2.disponible)))}</span></h2>")
+            ds.forEach { (d, xs) -> sb.append(bloqueDia(d, xs)) } }
+        else porDia.forEach { (d, xs) -> sb.append(bloqueDia(d, xs)) }
+        sb.append("<p class=\"pie\">${esc(tx.reg("generado", "f" to LocalDate.now().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG))))}</p>")
+        val css = "*{box-sizing:border-box}body{font:13px/1.5 Roboto,system-ui,sans-serif;color:#1D2427;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
+            ".banda{background:#1D4535;color:#EEF5F0;padding:18px 28px;display:flex;justify-content:space-between;align-items:center}.banda b{font:600 20px Georgia,serif}.banda span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.85;text-align:right}" +
+            ".cuerpo{padding:18px 28px}h1{font:600 26px Georgia,serif;margin:0 0 2px;color:#1D4535}.sub{color:#5A666B;margin:0 0 12px}" +
+            "h2{font:600 18px/1.3 Georgia,serif;color:#1D4535;margin:22px 0 10px;padding-bottom:6px;border-bottom:.5px solid #CFE0D6;display:flex;align-items:baseline;gap:12px}h2 span{margin-left:auto;font:400 12px Roboto,sans-serif;color:#5A666B}" +
+            ".sumas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sumas div{border:.5px solid #D9E3DD;border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}" +
+            ".sumas i{grid-row:span 2;width:10px;height:10px;border-radius:50%;background:var(--c)}.sumas span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5A666B}.sumas b{font:600 16px Georgia,serif}" +
+            ".sumas .total{grid-column:1/-1;background:#EEF5F0;border-color:#BFD7C8;grid-template-columns:1fr auto}.sumas .total span{font-size:12px;color:#1D4535;font-weight:600}.sumas .total b{font-size:20px;color:#1D4535;grid-row:1}" +
+            ".cats{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}.cat{break-inside:avoid}.cat h3{display:flex;align-items:center;gap:8px;font:600 14px Roboto,sans-serif;margin:10px 0 4px}.cat h3 i{width:9px;height:9px;border-radius:50%;background:var(--c)}.cat h3 span{margin-left:auto}" +
+            "table{width:100%;border-collapse:collapse}td{padding:5px 6px;border-bottom:.5px solid #EEF1F0;vertical-align:top;font-size:12.5px}td.n{text-align:right;white-space:nowrap;font-weight:600}td.p{color:#5A666B;font-weight:400;width:44px}" +
+            "td.b{width:34%}.bar{display:block;height:5px;border-radius:3px;background:#EEF1F0;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--c)}" +
+            "td small{display:block;color:#5A666B;font-size:11px}td.t{width:96px;color:#5A666B;font-size:11.5px;white-space:nowrap}td.t i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}" +
+            "tr.prog td{opacity:.55}.dia{break-inside:avoid;margin:0 0 12px}.dia h3{display:flex;justify-content:space-between;font:600 13.5px Roboto,sans-serif;margin:0 0 4px;padding:6px 8px;background:#F4F8F5;border-radius:8px}" +
+            ".dia h3 span{color:#1D4535}.dia h3 span.neg{color:#B3261E}h2.mes{break-after:avoid}.vacio{color:#5A666B;font-style:italic}.pie{margin-top:28px;color:#5A666B;font-size:11.5px}@page{size:A4;margin:12mm 10mm 14mm}"
+        val tituloTapa = tx.reg(when (e) { EscalaReg.ANIO -> "anio"; EscalaReg.MES -> "mes"; EscalaReg.SEMANA -> "semana"; EscalaReg.DIA -> "dia"; EscalaReg.TODO -> "todo" })
+        val rtl = Locale.getDefault().language == "ar"
+        val html = "<!doctype html><html lang=\"${Locale.getDefault().language}\"${if (rtl) " dir=\"rtl\"" else ""}><head><meta charset=\"utf-8\"><style>$css</style></head><body>" +
+            "<div class=\"cuerpo\"><h1>${esc(tituloTapa)}</h1><p class=\"sub\">${esc(titulo)} · ${esc(tx.reg("nMovs", "n" to todos.size))}</p>$sb</div></body></html>"
+        val tituloT = tx.tapa(when (e) { EscalaReg.TODO -> "regTodo"; EscalaReg.ANIO -> "regAnio"; EscalaReg.MES -> "regMes"; EscalaReg.SEMANA -> "regSemana"; else -> "regDia" })
+        val por = TapasInforme.Portada(tx.tapa("ascenso"), tx.tapa("regMov"), tituloT, titulo, tx.tapa("dispPeriodo"), esc("${plata(sm.disponible)} · ${tx.reg("nMovs", "n" to todos.size)}"),
+            listOf(tx.tapa("titular") to titular.ifBlank { "—" }, tx.tapa("ingresos") to plata(sm.ing), tx.tapa("gastos") to plata(sm.gas), tx.tapa("ahoInv") to plata(sm.aho + sm.inv)))
+        return TapasInforme.envolver(ctx, html, TapasInforme.Tema.VERDE, "SuRoute · ${tx.tapa("ascenso")} · $titulo", tx.tapa("regMov"), por, TapasInforme.contraFin(tx, tx.tapa("msjReg")))
     }
+    fun imprimirRegistro(ctx: Context, libro: Libro, e: EscalaReg, f: LocalDate, cat: String? = null) =
+        TapasInforme.imprimir(ctx, "SuRoute-registro-$f") { p -> registroHtml(ctx, libro, e, f, cat, p.nombre) }
+
+    /** Abre el diálogo de impresión del sistema con el análisis (ahí se elige «Guardar como PDF»). */
+    fun imprimir(ctx: Context, libro: Libro, anio: Int? = null, secs: Set<String> = SECCIONES.toSet()) =
+        TapasInforme.imprimir(ctx, "SuRoute-analisis-${LocalDate.now()}") { p -> html(ctx, libro, anio, secs, p.nombre) }
 }
 
 /** Tarjeta flotante al descargar: el periodo y qué secciones lleva el análisis (se recuerda la última elección). */

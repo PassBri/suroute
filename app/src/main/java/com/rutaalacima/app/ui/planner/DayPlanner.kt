@@ -82,6 +82,7 @@ import com.rutaalacima.app.util.hoy
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
@@ -347,15 +348,29 @@ fun DayPlannerTab(vm: AgendaViewModel, bottom: Dp) {
                         TextButton(onClick = { vm.abrir(hoy()) }) { Text(stringResource(R.string.ir_a_hoy)) }
                     }
                 }
-                // Informe PDF del día (Imprimir › Guardar como PDF), igual que el botón de la web
+                // Informe PDF del día con el formato completo (aunque esté vacío y también en días futuros), igual que la web
+                val alcancePdf = androidx.compose.runtime.rememberCoroutineScope()
                 IconButton(onClick = {
-                    val dd = d ?: return@IconButton
-                    val hor = dd.horarioMapa()
-                    val html = com.rutaalacima.app.ui.evaluacion.InformeRuta.dia(ctx, f, dd.intencion, vm.tops(f, r).map { it.t to it.hecho },
-                        HORAS_DEL_DIA.mapNotNull { h -> hor[h]?.takeIf { it.isNotBlank() }?.let { Triple(h, it, r["dia#$f#$h#hecho"] == "1") } },
-                        listOf(ctx.getString(R.string.victorias_dia) to dd.victorias, ctx.getString(R.string.aprendizaje) to dd.aprendizaje,
-                            ctx.getString(R.string.gratitud) to dd.gratitud, ctx.getString(R.string.notas_importantes) to dd.notas), dd.energia, dd.agua)
-                    com.rutaalacima.app.ui.evaluacion.InformeRuta.imprimir(ctx, html, "SuRoute-$f")
+                    val app = ctx.applicationContext as com.rutaalacima.app.RutaApp; val c = app.container
+                    alcancePdf.launch {
+                        val marc = c.checklist.dia(f).first()
+                        val rb = c.respuestas.cargar(com.rutaalacima.app.domain.model.Bienestar.WB)
+                        val bien = com.rutaalacima.app.domain.model.Bienestar.leer(rb[com.rutaalacima.app.domain.model.Bienestar.clave(f)])
+                        val ag = runCatching { c.agenda.dia(f) }.getOrNull()
+                        fun nombreMeta(v: String): String { val partes = v.split("|"); val m = todas.firstOrNull { it.id.toString() == partes[0] } ?: return ""
+                            return m.texto + (partes.getOrNull(1)?.toIntOrNull()?.let { " · " + com.rutaalacima.app.ui.finanzas.InformeFinanciero.textos(ctx).dia("subMeta", "n" to it + 1) } ?: "") }
+                        val hor = d?.horarioMapa().orEmpty()
+                        val horas = (0 until 24).associateWith { h -> Triple(hor[h].orEmpty(), if (hor[h].isNullOrBlank()) "" else nombreMeta(r["dia#$f#$h#meta"].orEmpty()), r["dia#$f#$h#hecho"] == "1") }
+                        val datos = com.rutaalacima.app.ui.evaluacion.InformeRuta.DatosDia(f, d?.intencion.orEmpty(),
+                            vm.tops(f, r).map { Triple(it.t, nombreMeta(it.meta), it.hecho) }, horas,
+                            com.rutaalacima.app.domain.model.ChecklistDiario.habitos.map { h -> Triple(h.eje, h.texto.ifBlank { ctx.getString(com.rutaalacima.app.ui.i18n.Textos.habito(h.id)) }, h.id in marc) },
+                            bien, ag?.agua ?: d?.agua ?: 0, d?.energia ?: 0,
+                            listOf(ctx.getString(R.string.victorias_dia) to d?.victorias.orEmpty(), ctx.getString(R.string.aprendizaje) to d?.aprendizaje.orEmpty(),
+                                ctx.getString(R.string.gratitud) to d?.gratitud.orEmpty(), ctx.getString(R.string.notas_importantes) to d?.notas.orEmpty()),
+                            vm.tops(f.plusDays(1), r).map { Triple(it.t, "", it.hecho) })
+                        com.rutaalacima.app.ui.evaluacion.InformeRuta.imprimir(ctx, com.rutaalacima.app.ui.evaluacion.InformeRuta.diaFormato(ctx, datos, formato24), "SuRoute-$f",
+                            com.rutaalacima.app.ui.finanzas.InformeFinanciero.textos(ctx).tapa("miDia"), f.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.FULL)).replaceFirstChar { it.uppercase() })
+                    }
                 }) { Icon(Icons.Filled.Download, stringResource(R.string.ev_pdf)) }
                 IconButton(onClick = { vm.abrir(f.plusDays(1)) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.dia_siguiente)) }
             }

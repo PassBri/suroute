@@ -1,126 +1,183 @@
 package com.rutaalacima.app.ui.vision
 
 import android.content.Context
-import android.print.PrintAttributes
-import android.print.PrintManager
-import android.util.Base64
-import android.webkit.WebView
-import android.webkit.WebViewClient
-import com.rutaalacima.app.R
-import com.rutaalacima.app.domain.model.Mandala
 import androidx.compose.ui.graphics.toArgb
+import com.rutaalacima.app.RutaApp
+import com.rutaalacima.app.domain.model.Mandala
+import com.rutaalacima.app.domain.model.MetodoCima
+import com.rutaalacima.app.domain.model.Travesia
+import com.rutaalacima.app.ui.components.TapasInforme
+import com.rutaalacima.app.ui.finanzas.InformeFinanciero
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import java.util.Locale
 
 /**
- * Informe de la Brújula 1·9·81 (igual que informeBrujula en la web): la cumbre, el avance, el ritmo del
- * Método Cima 9×52, la imagen del 9×9 y cada campamento con sus 8 pasos y las metas que lo sostienen.
- * Se arma como página y se abre el diálogo de impresión, donde se elige «Guardar como PDF».
+ * Informe de la Brújula 1·9·81 (igual que informeBrujula en la web): portada en burdeos con el mapa de orientación,
+ * cómo voy, Mis 9, el 9×9, cada campamento con sus 8 sub-metas (estado y avance), la carta del año, el control de
+ * firmas y la contraportada. Los textos están en assets/informe/<idioma>.json («bru» y «tapa»), los mismos del iPhone.
  */
 object InformeBrujula {
     private fun esc(t: String) = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
-    private var vista: WebView? = null
 
-    /** [nombres]: nombre de cada campamento; [porcentajes]: avance por campamento; [metas]: títulos de metas del año por código. */
+    /** [nombres]: nombre de cada campamento; [porcentajes]: avance por campamento; [metas]: títulos de metas del año por código;
+     *  [mano]: el % puesto a mano de cada campamento (null = manda el de sus sub-metas). */
+    @Suppress("UNUSED_PARAMETER")
     fun imprimir(
         ctx: Context, datos: DatosMandala, anio: Int?, nombre: String, porcentajeCumbre: Int,
         nombres: List<String>, ejes: List<String>, fases: List<String>, porcentajes: List<Int>, metas: Map<String, List<String>>,
-        textos: MandalaImagen.Textos,
+        textos: MandalaImagen.Textos, mano: List<Int?> = emptyList(),
     ) {
-        val html = html(ctx, datos, anio, nombre, porcentajeCumbre, nombres, ejes, fases, porcentajes, metas, "")
-        val w = WebView(ctx); vista = w
-        w.webViewClient = object : WebViewClient() {
-            override fun onPageFinished(view: WebView, url: String?) {
-                val pm = ctx.getSystemService(Context.PRINT_SERVICE) as PrintManager
-                val n = "SuRoute-brujula-${LocalDate.now()}"
-                pm.print(n, view.createPrintDocumentAdapter(n), PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build())
-            }
+        TapasInforme.imprimir(ctx, "SuRoute-brujula-${LocalDate.now()}") { p ->
+            val a = anio ?: LocalDate.now().year
+            val vida = runCatching { (ctx.applicationContext as RutaApp).container.respuestas.cargar("vida") }.getOrDefault(emptyMap())
+            html(ctx, datos, anio, nombre.ifBlank { p.nombre }, porcentajeCumbre, nombres, ejes, porcentajes, metas, mano,
+                vida["vida#$a#carta"].orEmpty(), vida["vida#$a#palabra"].orEmpty(), vida["vida#$a#anhelos"].orEmpty())
         }
-        w.loadDataWithBaseURL("file:///android_asset/", html, "text/html", "utf-8", null)
     }
 
-    /** El 9×9 en texto: sin colores ni imágenes, con líneas más gruesas entre los bloques de 3×3. */
-    private fun grilla(d: DatosMandala, nombres: List<String>): String = "<table class=\"g9\">" + (0 until 9).joinToString("") { f ->
-        "<tr>" + (0 until 9).joinToString("") { c ->
-            val cel = Mandala.celda(f, c)
-            val cls = listOfNotNull("bi".takeIf { c % 3 == 0 }, "bt".takeIf { f % 3 == 0 }, "bd".takeIf { c == 8 }, "bb".takeIf { f == 8 }).joinToString(" ")
+    /** El 9×9 en texto: 9 bloques de 3×3 con casillas cuadradas y una línea más gruesa entre bloques. */
+    private fun grilla(d: DatosMandala, nombres: List<String>): String = "<div class=\"g9\">" + (0 until 9).joinToString("") { bq ->
+        "<div class=\"g9b\">" + (0 until 9).joinToString("") { k ->
+            val f = bq / 3 * 3 + k / 3; val c = bq % 3 * 3 + k % 3; val cel = Mandala.celda(f, c)
             val t = when (cel.tipo) {
                 Mandala.Tipo.CUMBRE -> "<b>${esc(d.tituloCumbre)}</b>"
                 Mandala.Tipo.CAMPAMENTO -> "<b>${esc(nombres[cel.campamento])}</b>"
                 else -> d.paso(cel.campamento, cel.paso).trim().let { if (it.isEmpty()) "" else esc(it) + if (d.estado(cel.campamento, cel.paso) == Mandala.EstadoPaso.HECHO) " ✓" else "" }
             }
-            "<td class=\"$cls\">$t</td>"
-        } + "</tr>"
-    } + "</table>"
+            val cls = when (cel.tipo) { Mandala.Tipo.CUMBRE -> " cum"; Mandala.Tipo.CAMPAMENTO -> " cab"; else -> "" }
+            "<div class=\"g9c$cls\"><span>$t</span></div>"
+        } + "</div>"
+    } + "</div>"
 
-    private fun html(
+    private fun col(d: DatosMandala, i: Int) = String.format("#%06X", 0xFFFFFF and d.color(i).toArgb())
+
+    fun html(
         ctx: Context, d: DatosMandala, anio: Int?, nombre: String, pctC: Int, nombres: List<String>, ejes: List<String>,
-        fases: List<String>, pcts: List<Int>, metas: Map<String, List<String>>, img: String,
+        pcts: List<Int>, metas: Map<String, List<String>>, mano: List<Int?>, carta: String, palabra: String, anhelos: String,
     ): String {
-        fun s(id: Int, vararg a: Any) = esc(ctx.getString(id, *a))
-        val nf = NumberFormat.getNumberInstance()
-        val fecha = LocalDate.now().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG))
+        val tx = InformeFinanciero.textos(ctx)
+        fun b(k: String, vararg v: Pair<String, Any>) = esc(tx.bru(k, *v))
+        val nf = NumberFormat.getNumberInstance().apply { maximumFractionDigits = 1 }
+        val fecha = TapasInforme.hoyLargo()
         val r = d.ritmo; val pr = d.progreso
+        val anioMetas = anio ?: LocalDate.now().year
+        val periodo = if (anio != null) tx.bru("anio", "a" to anio) else tx.bru("general")
         var sec = 0
         fun h2(t: String) = "<h2><span>${"%02d".format(++sec)}</span>$t</h2>"
+        fun barra(v: Int, c: String) = "<span class=\"bar\"><i style=\"width:${v.coerceIn(0, 100)}%;background:$c\"></i></span>"
         val est = mapOf(
-            Mandala.EstadoPaso.VACIO to Triple(s(R.string.ib_por_escribir), "#5A666B", "#EEF1F2"),
-            Mandala.EstadoPaso.ESCRITO to Triple(s(R.string.ib_en_camino), "#8A5A00", "#FBEFD8"),
-            Mandala.EstadoPaso.HECHO to Triple(s(R.string.ib_ganado), "#1E7B4A", "#E3F2E9"),
+            "VACIO" to Triple(b("porEscribir"), "#5A666B", "#EEF1F2"), "INICIO" to Triple(b("porEmpezar"), "#5A666B", "#EEF1F2"),
+            "ESCRITO" to Triple(b("enCamino"), "#8A5A00", "#FBEFD8"), "HECHO" to Triple(b("ganado"), "#1E7B4A", "#E3F2E9"),
         )
-        val anioMetas = anio ?: LocalDate.now().year
+        // Mis 9: la cumbre al centro y los 8 campamentos con su color y su avance
+        val vista9 = "<div class=\"v9\">" + (0 until 9).joinToString("") { k ->
+            val cel = Mandala.celda(3 + k / 3, 3 + k % 3); val cum = cel.tipo == Mandala.Tipo.CUMBRE
+            val i = cel.campamento; val c = if (cum) "#6B2A1A" else col(d, i)
+            val nom = if (cum) d.tituloCumbre else nombres[i]; val pc = if (cum) pctC else pcts.getOrElse(i) { 0 }
+            "<div class=\"t9${if (cum) " cum" else ""}\" style=\"--c:$c\">" + (if (cum) "<span class=\"t9-chip\">${b("chip")}</span>" else "<span class=\"t9-rumbo\">${Mandala.RUMBOS[i]}</span>") +
+                "<span class=\"t9-pct\">$pc %</span><div class=\"t9-pie\"><b>${esc(nom)}</b>${if (cum) "" else "<small>${esc(ejes[i])}</small>"}<span class=\"t9-bar\"><i style=\"width:$pc%\"></i></span></div></div>"
+        } + "</div>"
         val camps = (0 until Mandala.CAMPAMENTOS).joinToString("") { i ->
-            val cv = d.casilla(i)
-            val col = String.format("#%06X", 0xFFFFFF and d.color(i).toArgb())
-            val cab = "<header><span class=\"rumbo\" style=\"background:$col\">${Mandala.RUMBOS[i]}</span><div><b>${esc(nombres[i])}</b><small>${esc(ejes[i])}</small></div><span class=\"pct\">${pcts[i]} %</span></header>"
-            if (cv == null) return@joinToString "<section class=\"camp\">$cab<p class=\"vacio\">${s(R.string.ib_libre)}</p></section>"
+            val cv = d.casilla(i); val c = col(d, i); val pc = pcts.getOrElse(i) { 0 }
+            val ganadas = if (cv == null) 0 else (0 until Mandala.PASOS).count { d.pasoCima(i, it).cumplido }
+            val sub = Math.round((0 until Mandala.PASOS).sumOf { MetodoCima.avance(d.pasoCima(i, it), r.dificultad).toDouble() } / Mandala.PASOS * 100).toInt()
+            val cab = "<header><span class=\"rumbo\" style=\"background:$c\">${Mandala.RUMBOS[i]}</span><div><b>${if (cv != null) esc(nombres[i]) else b("libreN")}</b><small>${esc(ejes[i])}" +
+                (if (cv != null) " · ${b("ganadas", "n" to ganadas)}" else "") + "</small></div><span class=\"pct\">$pc %</span></header>" +
+                (if (cv != null) "<div class=\"camp-bar\">${barra(pc, c)}${if (mano.getOrNull(i) != null) "<small>${b("mano", "n" to sub)}</small>" else ""}</div>" else "")
+            if (cv == null) return@joinToString "<section class=\"camp\">$cab<p class=\"vacio\">${b("libre")}</p></section>"
             val filas = (0 until Mandala.PASOS).joinToString("") { p ->
-                val t = d.paso(i, p).trim(); val e = d.estado(i, p); val x = d.pasoCima(i, p); val req = x.requeridas ?: r.dificultad
+                val t = d.paso(i, p).trim(); val x = d.pasoCima(i, p)
+                val v = if (x.cumplido) 100 else Math.round(MetodoCima.avance(x, r.dificultad) * 100)
+                val e = when { t.isEmpty() -> "VACIO"; x.cumplido -> "HECHO"; v > 0 -> "ESCRITO"; else -> "INICIO" }
                 val (et, fg, bg) = est.getValue(e)
-                val jor = when (e) {
-                    Mandala.EstadoPaso.HECHO -> x.cumplidoEn?.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)) ?: "✓"
-                    Mandala.EstadoPaso.ESCRITO -> s(R.string.ib_n_de_m, x.jornadas.size, req)
-                    else -> "—"
+                val nota = when {
+                    x.cumplido && x.cumplidoEn != null -> "<small class=\"cuando\">${b("ganadoEl", "f" to x.cumplidoEn.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)))}</small>"
+                    x.jornadas.isNotEmpty() -> "<small class=\"cuando\">${b("jornadas", "n" to x.jornadas.size, "m" to (x.requeridas ?: r.dificultad))}</small>"
+                    else -> ""
                 }
-                "<tr><td class=\"num\">${p + 1}</td><td>${if (t.isNotEmpty()) esc(t) else "<span class=\"suave\">—</span>"}</td>" +
-                    "<td class=\"n\"><span class=\"pill\" style=\"color:$fg;background:$bg\">$et</span></td><td class=\"n\">$jor</td></tr>"
+                "<tr><td class=\"num\">${p + 1}</td><td>${if (t.isNotEmpty()) esc(t) else "<span class=\"suave\">—</span>"}$nota</td>" +
+                    "<td class=\"n\"><span class=\"pill\" style=\"color:$fg;background:$bg\">$et</span></td><td class=\"av\">${if (t.isNotEmpty()) "${barra(v, c)}<b>$v %</b>" else ""}</td></tr>"
             }
-            val ms = metas[d.codigo(i)].orEmpty()
-            "<section class=\"camp\">$cab<table><thead><tr><th>#</th><th>${s(R.string.ib_paso)}</th><th class=\"n\">${s(R.string.ib_estado)}</th><th class=\"n\">${s(R.string.ib_jornadas)}</th></tr></thead><tbody>$filas</tbody></table>" +
-                (if (ms.isNotEmpty()) "<p class=\"metas\"><b>${s(R.string.ib_metas, anioMetas)}</b> ${ms.joinToString(" · ") { esc(it) }}</p>" else "") + "</section>"
+            val ms = if (d.codigo(i) == "CAM") emptyList() else metas[d.codigo(i)].orEmpty()
+            "<section class=\"camp\">$cab<table><thead><tr><th>#</th><th>${b("subMeta")}</th><th class=\"n\">${b("estado")}</th><th class=\"av\">${b("avanceCol")}</th></tr></thead><tbody>$filas</tbody></table>" +
+                (if (ms.isNotEmpty()) "<p class=\"metas\"><b>${b("metas", "a" to anioMetas)}</b> ${ms.joinToString(" · ") { esc(it) }}</p>" else "") + "</section>"
         }
-        val css = """*{box-sizing:border-box}body{font:13.5px/1.55 sans-serif;color:#1D2427;margin:0;background:#fff;-webkit-print-color-adjust:exact}
-            .banda{background:#6B2A1A;color:#F3EDE0;padding:18px 28px;display:flex;justify-content:space-between;align-items:center}.banda b{font:600 20px serif;letter-spacing:.08em}
-            .banda .meta{text-align:right;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-            .portada{padding:22px 28px 14px;border-bottom:1px solid #DCE2E4}h1{font:600 26px/1.15 serif;margin:0}.sub{color:#5A666B;margin:6px 0 0}
-            .cumbre{margin:14px 0 0;padding:14px 18px;border-radius:12px;background:#FBF8F2;border:1px solid #E8DCC4;font:600 17px/1.4 serif;color:#6B2A1A}
-            .cumbre small{display:block;font:500 10.5px sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#86683A;margin-bottom:4px}
-            .cuerpo{padding:4px 28px 28px}h2{display:flex;align-items:baseline;gap:10px;font:600 18px serif;color:#6B2A1A;margin:24px 0 10px}h2 span{font:500 11px sans-serif;color:#86683A;letter-spacing:.1em}
-            .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kpi{border-radius:10px;background:#F5F7F8;padding:9px 11px}.kpi span{display:block;font-size:11px;color:#5A666B}.kpi b{font-size:16px}
-            .barra{height:8px;border-radius:4px;background:#EEF1F2;overflow:hidden;margin:10px 0 4px}.barra i{display:block;height:100%;background:#C9973B}
-            .ritmo{margin:10px 0 0;padding:10px 14px;border-left:3px solid #86683A;background:#FBF8F2}.ritmo p{margin:3px 0}
-            table.g9{table-layout:fixed;border-collapse:collapse;width:100%;page-break-inside:avoid}table.g9 td{border:1px solid #9AA3A7;padding:3px;height:58px;text-align:center;vertical-align:middle;font-size:8.5px;line-height:1.25;word-break:break-word}
-            table.g9 td.bi{border-left:2.5px solid #1D2427}table.g9 td.bt{border-top:2.5px solid #1D2427}table.g9 td.bd{border-right:2.5px solid #1D2427}table.g9 td.bb{border-bottom:2.5px solid #1D2427}
-            .camp{border:1px solid #DCE2E4;border-radius:12px;padding:12px 14px;margin:10px 0;page-break-inside:avoid}
-            .camp header{display:flex;gap:10px;align-items:center;margin-bottom:6px}.camp header div{flex:1}.camp header b{display:block;font:600 15px serif}.camp header small{color:#5A666B}
-            .rumbo{min-width:32px;height:32px;padding:0 6px;border-radius:9px;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}.pct{font:600 17px serif}
-            table{width:100%;border-collapse:collapse}th,td{padding:5px 7px;border-bottom:1px solid #EEF1F2;text-align:left;vertical-align:top}thead th{font:500 10.5px sans-serif;color:#5A666B;text-transform:uppercase}
-            td small{display:block;font-size:10px;color:#86683A;font-weight:700;text-transform:uppercase}.num{width:22px;color:#5A666B}.n{text-align:right;white-space:nowrap}
-            .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700}.suave,.vacio{color:#5A666B}.metas{margin:6px 0 0;font-size:12px}
-            .nota{margin-top:22px;padding-top:10px;border-top:1px solid #DCE2E4;font-size:11px;color:#5A666B}"""
-        return """<!doctype html><html><head><meta charset="utf-8"><style>$css</style></head><body>
-            <div class="banda"><b>SUROUTE</b><div class="meta">Brújula 1·9·81<br>${if (anio != null) s(R.string.ib_anio, anio) else s(R.string.ib_general)}</div></div>
-            <div class="portada"><h1>${s(R.string.ib_titulo)}</h1><p class="sub">${if (nombre.isNotBlank()) esc(nombre) + " · " else ""}$fecha</p>
-              <div class="cumbre"><small>${s(R.string.ib_mi_cumbre)}</small>${esc(d.tituloCumbre)}</div></div>
-            <div class="cuerpo">${h2(s(R.string.ib_como_voy))}
-              <div class="kpis"><div class="kpi"><span>${s(R.string.ib_avance)}</span><b>$pctC %</b></div><div class="kpi"><span>${s(R.string.ib_escritos)}</span><b>${s(R.string.ib_de_64, pr.escritos)}</b></div>
-                <div class="kpi"><span>${s(R.string.ib_ganados)}</span><b>${s(R.string.ib_de_64, pr.hechos)}</b></div><div class="kpi"><span>${s(R.string.ib_evidencias)}</span><b>${d.evidencias}</b></div></div>
-              <div class="barra"><i style="width:$pctC%"></i></div>
-              <div class="ritmo"><p><b>${s(R.string.metodo_altura, nf.format(r.mm))}</b></p><p>${s(R.string.ib_ritmo, r.tramo + 1, r.dificultad)}</p></div>
-              ${h2(s(R.string.ib_imagen))}${grilla(d, nombres)}
-              ${h2(s(R.string.ib_campamentos))}$camps
-              <div class="nota">${s(R.string.ib_nota)}</div></div></body></html>"""
+        val parrafos = carta.split(Regex("\n+")).map { it.trim() }.filter { it.isNotEmpty() }.joinToString("") { "<p>${esc(it)}</p>" }
+        val listaAnhelos = anhelos.lines().map { it.trim() }.filter { it.isNotEmpty() }
+        val cartaHtml = "<section class=\"carta\">" + (if (palabra.isNotBlank()) "<p class=\"palabra\"><small>${b("palabra", "a" to anioMetas)}</small>${esc(palabra.trim())}</p>" else "") +
+            (if (listaAnhelos.isNotEmpty()) "<div class=\"anhelos\"><small>${b("anhelos")}</small><ul>${listaAnhelos.joinToString("") { "<li>${esc(it)}</li>" }}</ul></div>" else "") +
+            "<div class=\"carta-papel\"><small>${b("carta", "a" to anioMetas)}</small>" +
+            (if (parrafos.isNotEmpty()) parrafos else "<p class=\"suave\">${b("sinCarta", "a" to anioMetas)}</p><div class=\"renglones\">${"<i></i>".repeat(6)}</div>") + "</div></section>"
+        fun fila(rol: String, det: String) = "<tr><th><b>$rol</b><small>$det</small></th><td></td><td></td><td></td></tr>"
+        val firma = "<section class=\"firma\"><p class=\"compromiso\">${b("compromiso")} <b>${esc(d.tituloCumbre)}</b></p>" +
+            "<div class=\"control\"><div class=\"control-cab\"><span>${b("control")}</span><span>Brújula 1·9·81 · ${esc(periodo)} · ${b("emitidoEl", "f" to fecha)}</span></div>" +
+            "<table><thead><tr><th>${b("rol")}</th><th>${b("nombre")}</th><th>${b("firmaCol")}</th><th class=\"fe\">${b("fecha")}</th></tr></thead><tbody>" +
+            fila(b("elaboro"), b("elaboroD")) + fila(b("reviso"), b("revisoD")) + "</tbody></table></div></section>"
+        val ritmoTxt = if (r.adelanto >= 0) b("adelante", "n" to nf.format(r.adelanto)) else b("atras", "n" to nf.format(-r.adelanto))
+        val css = """*{box-sizing:border-box}body{font:13.5px/1.55 sans-serif;color:#1D2427;margin:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+            .cuerpo{padding:0}h2{display:flex;align-items:center;gap:12px;font:600 17px Georgia,serif;color:#6B2A1A;margin:16px 0 8px;break-after:avoid}
+            h2 span{font:500 12px sans-serif;color:#86683A;letter-spacing:.1em}h2::after{content:"";flex:1;border-top:.5px solid #D9CBB0;margin-left:6px}
+            .kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:.5px solid #D9CBB0;border-bottom:.5px solid #D9CBB0}
+            .kpi{padding:6px 10px;border-left:.5px solid #E8DCC4}.kpi:first-child{border-left:0;padding-left:0}
+            .kpi span{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#86683A}.kpi b{display:block;margin-top:2px;font:600 18px Georgia,serif;color:#1D2427}
+            .barra{height:4px;border-radius:4px;background:#EEF1F2;overflow:hidden;margin:8px 0 4px}.barra i{display:block;height:100%;background:#C9973B}
+            .ritmo{margin:8px 0 0;padding:6px 12px;border:.5px solid #E8DCC4;border-radius:8px;background:#FDFBF7;font-size:11.5px}.ritmo p{margin:1px 0}
+            .g9{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5px;background:#1D2427;border:2.5px solid #1D2427;break-inside:avoid;margin:0 auto}
+            .g9b{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#9AA3A7}
+            .g9c{aspect-ratio:1;background:#fff;display:flex;align-items:center;justify-content:center;padding:4px;overflow:hidden;text-align:center}
+            .g9c span{font-size:8.5px;line-height:1.2;word-break:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+            .g9c.cab{background:#FBF8F2}.g9c.cum{background:#F4E9DC}.g9c.cum span{font-size:7.5px;-webkit-line-clamp:9}
+            .v9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;break-inside:avoid;max-width:150mm;margin:0 auto}
+            .t9{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--c) 12%,#fff);border:1px solid color-mix(in srgb,var(--c) 30%,#DCE2E4)}
+            .t9.cum{box-shadow:0 0 0 3px #C9973B;border-color:#C9973B}
+            .t9-rumbo,.t9-chip{position:absolute;top:8px;left:8px;min-width:26px;height:22px;padding:0 7px;border-radius:11px;background:var(--c);color:#fff;font:700 10.5px/22px sans-serif;text-align:center}
+            .t9-chip{background:#6B2A1A;letter-spacing:.06em;text-transform:uppercase}
+            .t9-pct{position:absolute;top:8px;right:8px;height:22px;padding:0 8px;border-radius:11px;background:#fff;color:#1D2427;font:700 11px/22px sans-serif;box-shadow:0 1px 3px rgb(0 0 0/.2)}
+            .t9-pie{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 9px;display:grid;gap:2px}
+            .t9-pie b{font:600 11px/1.25 Georgia,serif;color:var(--c);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.t9.cum .t9-pie b{font-size:9.5px;-webkit-line-clamp:5}
+            .t9-pie small{font-size:10px;color:#5A666B}.t9-bar{display:block;height:4px;border-radius:2px;background:color-mix(in srgb,var(--c) 18%,#fff);overflow:hidden;margin-top:4px}.t9-bar i{display:block;height:100%;background:var(--c)}
+            .camp{border:1px solid #E8DCC4;border-radius:10px;padding:12px 14px;margin:10px 0;break-inside:avoid}
+            .camp header{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-bottom:8px}.camp header b{display:block;font:600 15px Georgia,serif}.camp header small{display:block;color:#5A666B;font-size:11.5px}
+            .rumbo{min-width:34px;height:34px;padding:0 6px;border-radius:10px;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}.pct{font:600 18px Georgia,serif}
+            .camp-bar{margin:-2px 0 10px}.camp-bar small{display:block;margin-top:4px;font-size:11.5px;color:#5A666B}
+            table{width:100%;border-collapse:collapse}th,td{padding:5px 7px;border-bottom:1px solid #EEF1F2;text-align:left;vertical-align:top}thead th{font:500 10.5px sans-serif;color:#5A666B;text-transform:uppercase;letter-spacing:.05em}
+            tr{break-inside:avoid}.num{width:24px;color:#5A666B}.n{text-align:right;white-space:nowrap}.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600}
+            .cuando{display:block;font-size:10.5px;color:#5A666B}.suave,.vacio{color:#5A666B}.metas{margin:8px 0 0;font-size:12px}
+            .bar{display:inline-block;width:100%;height:6px;border-radius:3px;background:#EEF1F2;overflow:hidden;vertical-align:middle}.bar i{display:block;height:100%;border-radius:3px}
+            td.av,th.av{width:140px;white-space:nowrap}td.av .bar{width:86px;margin-right:8px}td.av b{font-size:12px;display:inline-block;min-width:36px;text-align:right}
+            .carta{break-inside:avoid}.carta small{display:block;font:500 11px sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#86683A;margin-bottom:6px}
+            .palabra{margin:0 0 14px;font:600 22px Georgia,serif;color:#6B2A1A}.anhelos{margin:0 0 14px}.anhelos ul{margin:0;padding-left:18px}
+            .carta-papel{padding:20px 24px;border-radius:12px;background:#FBF8F2;border:1px solid #E8DCC4;font:400 14px/1.7 Georgia,serif}.carta-papel p{margin:0 0 10px}
+            .renglones i{display:block;height:30px;border-bottom:1px solid #D9CBB0}
+            .firma{margin-top:18px;break-inside:avoid}.compromiso{margin:0 0 18px;font-size:14px}.compromiso b{font-family:Georgia,serif;color:#6B2A1A}
+            .control{border:1px solid #6B2A1A;border-radius:12px;overflow:hidden}
+            .control-cab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;background:#FBF8F2;color:#6B2A1A;border-bottom:1px solid #6B2A1A;font-size:11px;letter-spacing:.06em;text-transform:uppercase}.control-cab span:first-child{font-weight:700}
+            .control table{table-layout:fixed}.control th,.control td{border-bottom:1px solid #E8DCC4;border-right:1px solid #E8DCC4;padding:8px 12px}
+            .control th:last-child,.control td:last-child{border-right:0}.control tbody tr:last-child th,.control tbody tr:last-child td{border-bottom:0}
+            .control thead th{background:#FBF8F2;color:#86683A}.control thead th:first-child{width:28%}.control thead th.fe{width:18%}
+            .control tbody th{background:#FBF8F2;font-weight:400}.control tbody th b{display:block;font:600 14px Georgia,serif;color:#6B2A1A}.control tbody th small{display:block;margin-top:2px;font-size:11px;color:#5A666B}
+            .control tbody td{height:70px}.nota{margin-top:16px;padding-top:10px;border-top:1px solid #DCE2E4;font-size:11px;color:#5A666B}
+            .salto{break-before:page}"""
+        val rtl = Locale.getDefault().language == "ar"
+        val cuerpo = "<div class=\"cuerpo\">" + h2(b("comoVoy")) +
+            "<div class=\"kpis\"><div class=\"kpi\"><span>${b("avance")}</span><b>$pctC %</b></div><div class=\"kpi\"><span>${b("escritos")}</span><b>${b("de64", "n" to pr.escritos)}</b></div>" +
+            "<div class=\"kpi\"><span>${b("ganados")}</span><b>${b("de64", "n" to pr.hechos)}</b></div><div class=\"kpi\"><span>${b("evidencias")}</span><b>${d.evidencias}</b></div></div>" +
+            "<div class=\"barra\"><i style=\"width:$pctC%\"></i></div>" +
+            "<div class=\"ritmo\"><p><b>${b("altura", "mm" to NumberFormat.getNumberInstance().format(r.mm))}</b></p><p>${b("ritmo", "t" to r.tramo + 1, "d" to r.dificultad)} · $ritmoTxt</p>" +
+            (if (d.confluencias > 0) "<p>${b("confluencias", "n" to d.confluencias)}</p>" else "") +
+            (if (d.enNiebla > 0) "<p>${b("niebla", "n" to d.enNiebla, "d" to Travesia.NIEBLA_DIAS)}</p>" else "") + "</div>" +
+            "<section>${h2(b("mis9"))}$vista9</section>" +
+            "<div class=\"salto\"></div>${h2(b("imagen"))}${grilla(d, nombres)}" +
+            "<div class=\"salto\"></div>${h2(b("campamentos"))}$camps" +
+            "<div class=\"salto\"></div>${h2(b("carta", "a" to anioMetas))}$cartaHtml${h2(b("miFirma"))}$firma<div class=\"nota\">${b("nota")}</div></div>"
+        val html = "<!doctype html><html lang=\"${Locale.getDefault().language}\"${if (rtl) " dir=\"rtl\"" else ""}><head><meta charset=\"utf-8\"><style>$css</style></head><body>$cuerpo</body></html>"
+        val por = TapasInforme.Portada(tx.tapa("metodo"), tx.bru("sobre"), "${esc(tx.bru("titulo"))}<br>1·9·81", if (anio != null) "$anio" else tx.bru("general"),
+            tx.tapa("miCumbre"), esc(d.tituloCumbre),
+            listOf(tx.tapa("titular") to nombre.ifBlank { "—" }, tx.tapa("periodo") to periodo, tx.tapa("emitido") to fecha, tx.bru("pctGeneral") to "$pctC %"))
+        return TapasInforme.envolver(ctx, html, TapasInforme.Tema.BURDEOS, "SuRoute · Brújula 1·9·81 · $periodo", tx.bru("titulo"), por,
+            TapasInforme.contraRuta(tx, tx.tapa("msjBrujula")))
     }
 }

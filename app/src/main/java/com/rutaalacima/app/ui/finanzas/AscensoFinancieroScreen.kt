@@ -44,6 +44,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ArrowDropDown
@@ -755,6 +756,12 @@ fun AscensoFinancieroScreen(inicial: String?, onBack: () -> Unit, onAprende: () 
                 if (nivel == NivelCuentas.HitosN && libro.hitos.isNotEmpty())
                     BotonRiel(Icons.Filled.Download, stringResource(R.string.hi_imprimir), false, verdeR) { imprimirHitos() }
                 else BotonRiel(Icons.Filled.Download, stringResource(R.string.cu_informe), false, verdeR) { dlgInforme = true }
+                // En el año, el mes y el día: descargar el Registro de ese periodo (resumen, en qué se fue y cada movimiento)
+                if (nivel is NivelCuentas.Anio || nivel is NivelCuentas.Mes || nivel is NivelCuentas.Dia) {
+                    val r0 = registroDesde(nivel); val txB = InformeFinanciero.textos(ctxB)
+                    BotonRiel(Icons.AutoMirrored.Filled.ReceiptLong, txB.reg("descargar"), false, verdeR) {
+                        InformeFinanciero.imprimirRegistro(ctxB, libro, EscalaReg.de(r0.escala), r0.f); com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(txB.t("listo")) }
+                }
             }
             Migas(nivel, ir)
             AnimatedContent(nivel, label = "nivel", transitionSpec = { fadeIn() togetherWith fadeOut() }) { n ->

@@ -228,7 +228,9 @@ fun EvaluacionScreen(inicial: String?, onBack: () -> Unit, onRuta: (String) -> U
                         val html = if (tab == 1) InformeRuta.mes(ctx, ym, metasEval(ym, anuales, mensuales, casillas, mandala), habitosEval(fechasHasta(ym), checks), bienDe(fechasHasta(ym)))
                         else InformeRuta.anio(ctx, anio, campsEval(anio, anuales, mensuales, casillas, mandala),
                             (1..12).map { m -> YearMonth.of(anio, m) }.filter { !it.atDay(1).isAfter(hoy) }.map { y -> y to puntajeMes(y, anuales, mensuales, casillas, mandala, checks, bienDe) })
-                        InformeRuta.imprimir(ctx, html, if (tab == 1) "SuRoute-$ym" else "SuRoute-$anio")
+                        val tit = if (tab == 1) "${InformeRuta.nombreMes(ym.monthValue)} ${ym.year}" else "$anio"
+                        InformeRuta.imprimir(ctx, html, if (tab == 1) "SuRoute-$ym" else "SuRoute-$anio", tit,
+                            ctx.getString(R.string.ev_titulo))
                     }) { Icon(Icons.Filled.Download, stringResource(R.string.ev_pdf)) }
                 })
         },
@@ -660,18 +662,70 @@ object InformeRuta {
             "<p>${esc(ctx.getString(R.string.energia))}: $energia/5 · ${esc(ctx.getString(R.string.agua_vasos))}: $agua/8</p>"
         return doc(ctx, fecha.replaceFirstChar { it.uppercase() }, c)
     }
+    /** Todo lo que lleva el día impreso (aunque esté vacío). */
+    class DatosDia(
+        val f: LocalDate, val intencion: String, val tops: List<Triple<String, String, Boolean>>, val horas: Map<Int, Triple<String, String, Boolean>>,
+        val habitos: List<Triple<com.rutaalacima.app.domain.model.Eje, String, Boolean>>, val bien: com.rutaalacima.app.domain.model.Bienestar.Dia,
+        val agua: Int, val energia: Int, val cierre: List<Pair<String, String>>, val topsManana: List<Triple<String, String, Boolean>>,
+    )
+    /** El día con el formato completo del planificador (igual que la web): lo escrito va sobre su línea y lo vacío queda
+     *  en blanco para llenarlo a mano. Al frente, el plan, las 24 horas y los hábitos; atrás, el bienestar y el cierre. */
+    fun diaFormato(ctx: Context, d: DatosDia, hora24: Boolean): String {
+        val tx = com.rutaalacima.app.ui.finanzas.InformeFinanciero.textos(ctx)
+        fun r(n: String) = ctx.resources.getIdentifier(n, "string", ctx.packageName).let { if (it != 0) ctx.getString(it) else n }
+        fun ck(si: Boolean) = "<span class=\"ck${if (si) " si" else ""}\"></span>"
+        fun oc(si: Boolean, c: String? = null) = "<span class=\"oc${if (si) " si" else ""}\"${c?.let { " style=\"--c:$it\"" } ?: ""}></span>"
+        fun lin(et: String, t: String, md: String = "") = "<div class=\"lin\">${if (et.isNotEmpty()) "<span class=\"et\">${esc(et)}</span>" else ""}<span class=\"tx\">${esc(t)}</span>${if (md.isNotEmpty()) "<span class=\"md\">$md</span>" else ""}</div>"
+        fun renglones(et: String, v: String, n: Int): String { val ls = v.trim().takeIf { it.isNotEmpty() }?.split(Regex("\n+")).orEmpty()
+            return "<h3>${esc(et)}</h3>" + (ls + List(maxOf(0, n - ls.size)) { "" }).joinToString("") { lin("", it) } }
+        fun hora(h: Int) = if (hora24) "%02d:00".format(h) else "${if (h % 12 == 0) 12 else h % 12} ${if (h < 12) "a. m." else "p. m."}"
+        fun tops(xs: List<Triple<String, String, Boolean>>, conMeta: Boolean) = (0..2).joinToString("") { i -> val x = xs.getOrNull(i)
+            "<div class=\"lin\"><span class=\"num\">${i + 1}</span>${ck(x?.third == true)}<span class=\"tx\">${esc(x?.first.orEmpty())}</span>${if (conMeta && !x?.second.isNullOrBlank()) "<span class=\"md\">${esc(x!!.second)}</span>" else ""}</div>" }
+        val horas = (0 until 24).map { (it + 4) % 24 }
+        fun tabla(hs: List<Int>) = "<table class=\"fd-act\">" + hs.joinToString("") { h -> val x = d.horas[h]
+            "<tr><td class=\"h\">${hora(h)}</td><td class=\"c\">${ck(x?.third == true)}</td><td>${esc(x?.first.orEmpty())}</td><td class=\"m\">${esc(x?.second.orEmpty())}</td></tr>" } + "</table>"
+        val colEje = mapOf("VOLUNTAD" to "#6B2A1A", "MAESTRIA" to "#2F5D7C", "VOZ" to "#86683A", "VALOR" to "#2F6B4A", "EVOLUCION" to "#6A4A7E", "TRASCENDENCIA" to "#A0522D")
+        val ejes = com.rutaalacima.app.domain.model.Eje.entries.joinToString("") { e -> val hs = d.habitos.filter { it.first == e }; if (hs.isEmpty()) "" else
+            "<div class=\"fd-eje\"><b><i style=\"background:${colEje[e.name] ?: "#6B2A1A"}\"></i>${esc(ctx.getString(com.rutaalacima.app.ui.i18n.Textos.nombre(e)))}<small>${hs.count { it.third }} / ${hs.size}</small></b>" +
+                hs.joinToString("") { "<div class=\"lin\">${ck(it.third)}<span class=\"tx\">${esc(it.second)}</span></div>" } + "</div>" }
+        val climaCol = mapOf("sol" to "#E8A317", "tormenta" to "#E0662A", "niebla" to "#7A8896", "valle" to "#3E8A5A")
+        val b = d.bien; val cl = b.clima?.let { climaCol[it] }
+        fun valor(v: Any?, suf: String) = if (v == null) "" else "$v $suf"
+        val emoTxt = b.emo?.let { e -> com.rutaalacima.app.domain.model.Bienestar.EMOCIONES.entries.firstNotNullOfOrNull { (c, l) -> l.indexOf(e).takeIf { it >= 0 }?.let { r("bi_e_${c}_$it").let { t -> if (t.startsWith("bi_e_")) e else t } } } ?: e }.orEmpty()
+        val bien = "<div class=\"fd-cl\"><span class=\"fd-p\">${esc(tx.dia("climaInt"))}</span>" + com.rutaalacima.app.domain.model.Bienestar.CLIMAS.joinToString("") { k -> "<span>${oc(b.clima == k, climaCol[k])}${esc(r("bi_clima_$k"))}</span>" } + "</div>" +
+            lin(tx.dia("emocion"), emoTxt, esc(tx.dia("intensidad")) + " " + (1..5).joinToString("") { oc((b.int ?: 0) >= it, cl) }) +
+            "<div class=\"fd-2\">" + lin(tx.dia("sueno"), valor(b.sueno, "h"), esc(tx.dia("metaSueno"))) + lin(tx.dia("actividad"), valor(b.mov, "min"), esc(tx.dia("metaAct"))) +
+            lin(tx.dia("aire"), valor(b.aire, "min"), esc(tx.dia("metaAire"))) + "<div class=\"lin\"><span class=\"et\">${esc(tx.dia("pantallas"))}</span><span class=\"tx\"></span>${ck(b.pant == true)}</div>" +
+            "<div class=\"lin\"><span class=\"et\">${esc(tx.dia("fyv"))}</span><span class=\"tx\">${(1..5).joinToString("") { oc((b.fyv ?: 0) >= it, "#3E8A5A") }}</span><span class=\"md\">${esc(tx.dia("porciones"))}</span></div>" +
+            "<div class=\"lin\"><span class=\"et\">${esc(tx.dia("agua"))}</span><span class=\"tx\">${(0 until 8).joinToString("") { oc(d.agua > it, "#2F5D7C") }}</span><span class=\"md\">${esc(tx.dia("cantimploras"))}</span></div></div>" +
+            "<div class=\"lin\"><span class=\"et\">${esc(tx.dia("energia"))}</span><span class=\"tx\">${(1..5).joinToString("") { "<span style=\"display:inline-flex;align-items:center;gap:3px;margin-right:10px\">${oc(d.energia == it)}$it</span>" }}</span></div>"
+        val fl = d.f.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.FULL)).replaceFirstChar { it.uppercase() }
+        val css = "<style>*{box-sizing:border-box}body{font:13px/1.45 sans-serif;color:#2B2522;margin:0}@page{size:A4;margin:10mm 11mm 12mm}" +
+            "h2{font:600 19px/1.2 Georgia,serif;color:#6B2A1A;margin:0}.fd-cab{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #6B2A1A;padding-bottom:6px;margin-bottom:4px}.fd-cab span{color:#7A6E66;font-size:12px}" +
+            ".fd h3{font:600 12.5px/1.2 Georgia,serif;color:#6B2A1A;margin:9px 0 3px;letter-spacing:.02em;text-transform:uppercase}.fd-2{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}" +
+            ".lin{display:flex;align-items:flex-end;gap:8px;min-height:19px;border-bottom:.6px solid #CDBFB2;padding:2px 0;font-size:12.5px;break-inside:avoid}.lin .et{color:#7A6E66;font-size:11px;white-space:nowrap}.lin .tx{flex:1;min-width:0}.lin .md{color:#7A6E66;font-size:10.5px;white-space:nowrap}" +
+            ".ck{display:inline-block;width:12px;height:12px;border:1px solid #8C7F75;border-radius:3px;flex:none;font-size:10px;line-height:11px;text-align:center;color:#fff;margin-bottom:3px}.ck.si{background:#2F6B4A;border-color:#2F6B4A}.ck.si::after{content:'✓'}" +
+            ".oc{display:inline-block;width:11px;height:11px;border:1px solid #8C7F75;border-radius:50%;flex:none;margin:0 1px 3px}.oc.si{background:var(--c,#6B2A1A);border-color:var(--c,#6B2A1A)}" +
+            ".num{display:inline-block;width:16px;height:16px;border-radius:50%;background:#6B2A1A;color:#fff;font-size:10px;font-weight:700;flex:none;margin-bottom:2px;text-align:center;line-height:16px}" +
+            "table.fd-act{width:100%;border-collapse:collapse;font-size:11.5px}table.fd-act td{padding:2px 6px;border-bottom:.6px solid #E0D5CA;height:17px}table.fd-act td.h{width:58px;color:#7A6E66;white-space:nowrap}table.fd-act td.c{width:18px}table.fd-act td.m{width:30%;color:#7A6E66;font-size:10.5px}" +
+            ".fd-ejes{columns:2;column-gap:22px}.fd-eje{break-inside:avoid;margin-bottom:4px}.fd-eje b{display:flex;gap:6px;align-items:center;font-size:11.5px;margin-bottom:1px}.fd-eje b i{width:8px;height:8px;border-radius:50%}.fd-eje b small{margin-left:auto;color:#7A6E66;font-weight:400}" +
+            ".fd-eje .lin{min-height:18px;font-size:11.5px;align-items:flex-start}.fd-cl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin:2px 0 4px}.fd-cl span{display:inline-flex;align-items:center;gap:4px}.fd-p{font-size:11px;color:#7A6E66}" +
+            ".fd-dorso{page-break-before:always;break-before:page}.fd-dorso .lin{min-height:24px}</style>"
+        val cuerpo = "<section class=\"fd\"><div class=\"fd-cab\"><h2>${esc(fl)}</h2><span>${esc(tx.dia("miDia"))}</span></div>" +
+            "<h3>${esc(tx.dia("planDia"))}</h3>${lin(tx.dia("intencion"), d.intencion)}<p class=\"fd-p\" style=\"margin:6px 0 0\">${esc(tx.dia("tresCumbres"))}</p>${tops(d.tops, true)}" +
+            "<h3>${esc(r("actividades_dia"))}</h3><div class=\"fd-2\">${tabla(horas.take(12))}${tabla(horas.drop(12))}</div>" +
+            "<h3>${esc(tx.dia("checklist", "n" to d.habitos.count { it.third }, "m" to d.habitos.size))}</h3><div class=\"fd-ejes\">$ejes</div>" +
+            "<div class=\"fd-dorso\"><div class=\"fd-cab\"><h2>${esc(fl)}</h2><span>${esc(tx.dia("bienCierre"))}</span></div>" +
+            "<h3>${esc(tx.dia("bienestar"))}</h3>$bien<h3>${esc(tx.dia("cierre"))}</h3><div class=\"fd-2\">" + d.cierre.joinToString("") { (k, v) -> "<div>${renglones(k, v, 4)}</div>" } + "</div>" +
+            "<h3>${esc(tx.dia("manana"))}</h3>${tops(d.topsManana, false)}</div></section>"
+        return "<!doctype html><html><head><meta charset=\"utf-8\">$css</head><body>$cuerpo</body></html>"
+    }
+    fun nombreMes(m: Int) = nombreMesTxt(m)
     private fun nombreMesTxt(m: Int) = java.time.Month.of(m).getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, java.util.Locale.getDefault()).replaceFirstChar { it.uppercase() }
 
-    fun imprimir(ctx: Context, html: String, nombre: String) {
-        val w = WebView(ctx); vista = w
-        w.webViewClient = object : WebViewClient() {
-            override fun onPageFinished(view: WebView, url: String?) {
-                val pm = ctx.getSystemService(Context.PRINT_SERVICE) as PrintManager
-                pm.print(nombre, view.createPrintDocumentAdapter(nombre), PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build())
-            }
-        }
-        w.loadDataWithBaseURL(null, html, "text/html", "utf-8", null)
-    }
+    /** Imprime con las portadas de Mi ruta: [titulo] va en la portada («Noviembre 2026», «2026», «Mi día») y [periodo] debajo. */
+    fun imprimir(ctx: Context, html: String, nombre: String, titulo: String, periodo: String) =
+        com.rutaalacima.app.ui.components.TapasInforme.imprimir(ctx, nombre) { p -> com.rutaalacima.app.ui.components.TapasInforme.ruta(ctx, html, p, titulo, periodo) }
 }
 
 
