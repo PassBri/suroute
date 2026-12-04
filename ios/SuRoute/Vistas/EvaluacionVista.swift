@@ -43,6 +43,8 @@ struct EvaluacionVista: View {
     @State private var tab = 0
     @State private var anio = Fecha.anio
     @State private var mes = Fecha.mes
+    @State private var pdf: URL?
+    @State private var armando = false
     var body: some View {
         let _ = a.version
         List {
@@ -60,8 +62,49 @@ struct EvaluacionVista: View {
                 Button { mover(-1) } label: { Image(systemName: "chevron.left") }
                 Text(tab == 0 ? Fecha.nombreMes(mes) + " \(anio)" : String(anio)).font(.subheadline.weight(.semibold))
                 Button { mover(1) } label: { Image(systemName: "chevron.right") }
+                Button {
+                    armando = true
+                    Task { pdf = await informe(); armando = false }
+                } label: { if armando { ProgressView() } else { Image(systemName: "arrow.down.circle") } }
+                .disabled(armando)
+                .accessibilityLabel(L("ev_pdf"))
             }
         }
+        .sheet(item: $pdf) { HojaCompartir(url: $0) }
+    }
+
+    /// El informe del mes o del año en PDF, con las portadas de Mi ruta (igual que Android).
+    private func informe() async -> URL? {
+        let esc = TapasInforme.esc
+        func pct(_ p: Double?) -> String { p.map { "\(Int(($0 * 100).rounded())) %" } ?? "—" }
+        func barra(_ p: Double?) -> String { "<div class=\"barra\"><i style=\"width:\(Int(min(1, max(0, p ?? 0)) * 100))%\"></i></div>" }
+        func fila(_ t: String, _ p: Double?) -> String { "<tr><td>\(esc(t))</td><td>\(barra(p))</td><td class=\"n\">\(pct(p))</td></tr>" }
+        let css = "*{box-sizing:border-box}body{font:12px/1.5 -apple-system,sans-serif;color:#2B2522;margin:0}h2{font:600 15px/1.3 Georgia,serif;color:#6B2A1A;margin:18px 0 8px;padding-bottom:5px;border-bottom:1px solid #E6DDD3}" +
+            ".kpis{display:flex;gap:8px;margin:10px 0}.kpis div{flex:1;border:1px solid #E6DDD3;border-radius:10px;padding:8px}.kpis span{display:block;color:#7A6E66;font-size:10.5px}.kpis b{font-size:17px}" +
+            "table{width:100%;border-collapse:collapse}td{padding:6px;border-bottom:1px solid #EFE8E0}td.n{text-align:right;width:56px}td:nth-child(2){width:38%}" +
+            ".barra{height:6px;background:#EFE8E0;border-radius:6px;overflow:hidden}.barra i{display:block;height:100%;background:#6B2A1A}.pie{margin-top:24px;color:#9A8F87;font-size:10.5px}"
+        var c = ""
+        let titulo: String
+        if tab == 0 {
+            let fs = Evaluar.fechas(anio, mes), metas = MetaMes.delMes(a, anio: anio, mes: mes)
+            let hab = Evaluar.habitos(a, fs), bien = Evaluar.bienestar(a, fs), pMetas = Evaluar.prom(metas.map(\.avance))
+            titulo = Fecha.nombreMes(mes) + " \(anio)"
+            c += "<div class=\"kpis\"><div><span>\(esc(L("ev_puntaje_mes")))</span><b>\(pct(Evaluar.prom([pMetas, hab.p, bien])))</b></div>"
+            c += "<div><span>\(esc(L("ev_metas")))</span><b>\(pct(pMetas))</b></div><div><span>\(esc(L("ev_habitos")))</span><b>\(pct(hab.p))</b></div><div><span>\(esc(L("ev_bienestar")))</span><b>\(pct(bien))</b></div></div>"
+            c += "<h2>\(esc(L("ev_metas_mes_como", Fecha.nombreMes(mes))))</h2><table>" + metas.map { fila($0.texto, $0.avance) }.joined() + "</table>"
+            c += "<h2>\(esc(L("ev_habitos_eje")))</h2><table>" + hab.porEje.filter { $0.2 > 0 }.map { fila($0.0.nombre, Double($0.1) / Double($0.2)) }.joined() + "</table>"
+        } else {
+            let cas = Cascada(a), metas = cas.anuales.filter { $0.anio == anio }
+            let meses = (1...12).filter { anio < Fecha.anio || (anio == Fecha.anio && $0 <= Fecha.mes) }
+            let puntos = meses.map { ($0, Evaluar.mes(a, anio, $0)) }
+            titulo = String(anio)
+            c += "<div class=\"kpis\"><div><span>\(esc(L("ev_puntaje_anio", anio)))</span><b>\(pct(Evaluar.prom(puntos.map(\.1))))</b></div></div>"
+            c += "<h2>\(esc(L("ev_mes_a_mes")))</h2><table>" + puntos.map { fila(Fecha.nombreMes($0.0), $0.1) }.joined() + "</table>"
+            c += "<h2>\(esc(L("ev_tu_anio", anio)))</h2><table>" + metas.map { fila($0.titulo, cas.avance($0)) }.joined() + "</table>"
+        }
+        c += "<p class=\"pie\">SuRoute · \(esc(TapasInforme.hoyLargo))</p>"
+        let html = "<!doctype html><html><head><meta charset=\"utf-8\"><style>\(css)</style></head><body>\(c)</body></html>"
+        return await TapasInforme.ruta(html, nombre: "SuRoute-\(tab == 0 ? String(format: "%d-%02d", anio, mes) : String(anio))", titulo: titulo, periodo: L("ev_titulo"))
     }
 
     private func mover(_ n: Int) {
