@@ -3455,4 +3455,23 @@
     <string name="cp_mis_revisiones">Eure Rückblicke</string>
     <string name="cp_mes_ant">Vorheriger Monat</string>
     <string name="cp_mes_sig">Nächster Monat</string>
+    <string name="fr_camino">Vom Weg</string>
+    <string name="fr_fin">Finanzen</string>
+    <string name="fr_bit_camino">Wegbuch · %1$d von %2$d geöffnet</string>
+    <string name="fr_bit_fin">Finanzbuch · %1$d von %2$d geöffnet</string>
+    <string name="fr_ayuda_camino">Jeder Posten ist ein Tag: Öffne seinen Umschlag, um den Satz zu lesen. Gefüllte hast du gelesen; gepunktete kommen noch.</string>
+    <string name="fr_ayuda_fin">Jeder Posten ist ein Tag: Wirf seine Münze, um den Finanzsatz zu lesen. Gefüllte hast du gelesen; gepunktete kommen noch.</string>
+    <string name="fr_abrir_sobre">Umschlag öffnen</string>
+    <string name="fr_lanzar">Münze werfen</string>
+    <string name="fr_llega">Dieser Umschlag kommt am %1$s.</string>
+    <string name="fr_llega_fin">Diese Münze wird am %1$s geworfen.</string>
+    <string name="fr_sobre_txt">Jeden Tag wartet ein Satz aus den Büchern in seinem Umschlag. Öffne ihn und lies.</string>
+    <string name="fr_moneda_txt">Jeden Tag ein Satz aus der Reihe Finanzieller Aufstieg. Wirf die Münze und lies.</string>
+    <string name="fr_frase_dia">Satz des Tages</string>
+    <string name="fr_frase_fin">Finanzsatz</string>
+    <string name="fr_dia_n">Tag %1$d</string>
+    <string name="fr_hoy">Heute</string>
+    <string name="fr_mes_ant">Vorheriger Monat</string>
+    <string name="fr_mes_sig">Nächster Monat</string>
+    <string name="fr_fin_hoy">Dein Finanzsatz von heute wartet: Wirf die Münze</string>
 </resources>

@@ -141116,6 +141116,83 @@
     }
    }
   },
+  "fr_abrir_sobre": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "افتح الظرف"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Umschlag öffnen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Open the envelope"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abrir el sobre"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ouvrir l'enveloppe"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "लिफ़ाफ़ा खोलो"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apri la busta"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "封筒を開ける"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "봉투 열기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abrir o envelope"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Открыть конверт"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "打开信封"
+     }
+    }
+   }
+  },
   "fr_anotado": {
    "extractionState": "manual",
    "localizations": {
@@ -141270,6 +141347,468 @@
     }
    }
   },
+  "fr_ayuda_camino": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كل نقطة تفتيش يوم: افتح ظرفها لتقرأ العبارة. الممتلئة قرأتها؛ والمنقّطة لم تصل بعد."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jeder Posten ist ein Tag: Öffne seinen Umschlag, um den Satz zu lesen. Gefüllte hast du gelesen; gepunktete kommen noch."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Each checkpoint is a day: open its envelope to read the phrase. Filled ones you already read; dotted ones haven't arrived yet."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cada punto de control es un día: abre su sobre para leer la frase. Los rellenos ya los leíste; los punteados aún no llegan."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chaque balise est un jour : ouvre son enveloppe pour lire la phrase. Les pleines sont déjà lues ; les pointillées ne sont pas encore arrivées."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हर चेकपॉइंट एक दिन है: वचन पढ़ने के लिए उसका लिफ़ाफ़ा खोलो। भरे हुए पढ़ लिए; बिंदीदार अभी आए नहीं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ogni punto di controllo è un giorno: apri la sua busta per leggere la frase. Quelli pieni li hai già letti; quelli tratteggiati non sono ancora arrivati."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "チェックポイントは一日ずつ。封筒を開けてことばを読もう。塗りつぶしは読んだ日、点線はまだ来ていない日。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "체크포인트 하나가 하루다. 봉투를 열어 문장을 읽어라. 채워진 것은 읽은 날, 점선은 아직 오지 않은 날."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cada ponto de controle é um dia: abra o envelope para ler a frase. Os preenchidos você já leu; os pontilhados ainda não chegaram."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Каждый контрольный пункт — день: открой его конверт, чтобы прочитать фразу. Закрашенные ты уже прочитал; пунктирные ещё не наступили."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每个检查点是一天：打开它的信封阅读语句。实心的已读，虚线的还未到来。"
+     }
+    }
+   }
+  },
+  "fr_ayuda_fin": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كل نقطة تفتيش يوم: ارمِ عملتها لتقرأ العبارة المالية. الممتلئة قرأتها؛ والمنقّطة لم تصل بعد."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jeder Posten ist ein Tag: Wirf seine Münze, um den Finanzsatz zu lesen. Gefüllte hast du gelesen; gepunktete kommen noch."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Each checkpoint is a day: toss its coin to read the financial phrase. Filled ones you already read; dotted ones haven't arrived yet."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cada punto de control es un día: lanza su moneda para leer la frase financiera. Los rellenos ya los leíste; los punteados aún no llegan."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chaque balise est un jour : lance sa pièce pour lire la phrase financière. Les pleines sont déjà lues ; les pointillées ne sont pas encore arrivées."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हर चेकपॉइंट एक दिन है: वित्तीय वचन पढ़ने के लिए उसका सिक्का उछालो। भरे हुए पढ़ लिए; बिंदीदार अभी आए नहीं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ogni punto di controllo è un giorno: lancia la sua moneta per leggere la frase finanziaria. Quelli pieni li hai già letti; quelli tratteggiati non sono ancora arrivati."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "チェックポイントは一日ずつ。コインを投げてお金のことばを読もう。塗りつぶしは読んだ日、点線はまだ来ていない日。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "체크포인트 하나가 하루다. 동전을 던져 재정 문장을 읽어라. 채워진 것은 읽은 날, 점선은 아직 오지 않은 날."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cada ponto de controle é um dia: lance a moeda para ler a frase financeira. Os preenchidos você já leu; os pontilhados ainda não chegaram."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Каждый контрольный пункт — день: подбрось его монету, чтобы прочитать финансовую фразу. Закрашенные ты уже прочитал; пунктирные ещё не наступили."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每个检查点是一天：抛出它的硬币阅读财务语句。实心的已读，虚线的还未到来。"
+     }
+    }
+   }
+  },
+  "fr_bit_camino": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سجل الطريق · %1$ld من %2$ld مفتوحة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wegbuch · %1$ld von %2$ld geöffnet"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trail logbook · %1$ld of %2$ld opened"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bitácora del camino · %1$ld de %2$ld abiertas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carnet du chemin · %1$ld sur %2$ld ouvertes"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "राह की डायरी · %2$ld में से %1$ld खुले"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diario del cammino · %1$ld di %2$ld aperte"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "道の日誌 · %2$ld 日中 %1$ld 日を開封"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "길의 일지 · %2$ld개 중 %1$ld개 열림"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diário do caminho · %1$ld de %2$ld abertas"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Журнал пути · открыто %1$ld из %2$ld"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "路途日志 · 已打开 %1$ld / %2$ld"
+     }
+    }
+   }
+  },
+  "fr_bit_fin": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "السجل المالي · %1$ld من %2$ld مفتوحة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Finanzbuch · %1$ld von %2$ld geöffnet"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Financial logbook · %1$ld of %2$ld opened"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bitácora financiera · %1$ld de %2$ld abiertas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carnet financier · %1$ld sur %2$ld ouvertes"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "वित्तीय डायरी · %2$ld में से %1$ld खुले"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diario finanziario · %1$ld di %2$ld aperte"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "お金の日誌 · %2$ld 日中 %1$ld 日を開封"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "재정 일지 · %2$ld개 중 %1$ld개 열림"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diário financeiro · %1$ld de %2$ld abertas"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Финансовый журнал · открыто %1$ld из %2$ld"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "财务日志 · 已打开 %1$ld / %2$ld"
+     }
+    }
+   }
+  },
+  "fr_camino": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "من الطريق"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vom Weg"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "From the trail"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Del camino"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du chemin"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "राह के वचन"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Del cammino"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "道のことば"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "길의 문장"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Do caminho"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "С пути"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "路途之言"
+     }
+    }
+   }
+  },
+  "fr_dia_n": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اليوم %1$ld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tag %1$ld"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Day %1$ld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Día %1$ld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jour %1$ld"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "दिन %1$ld"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Giorno %1$ld"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld 日目"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld일째"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dia %1$ld"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "День %1$ld"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "第 %1$ld 天"
+     }
+    }
+   }
+  },
   "fr_entra": {
    "extractionState": "manual",
    "localizations": {
@@ -141420,6 +141959,853 @@
      "stringUnit": {
       "state": "translated",
       "value": "缺口"
+     }
+    }
+   }
+  },
+  "fr_fin": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مالية"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Finanzen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Financial"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Financieras"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Financières"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "वित्तीय वचन"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Finanziarie"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "お金のことば"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "재정의 문장"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Financeiras"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Финансовые"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "财务之言"
+     }
+    }
+   }
+  },
+  "fr_fin_hoy": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عبارتك المالية لليوم تنتظرك: ارمِ العملة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Finanzsatz von heute wartet: Wirf die Münze"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Today's financial phrase is waiting: toss the coin"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu frase financiera de hoy te espera: lanza la moneda"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ta phrase financière du jour t'attend : lance la pièce"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आज का वित्तीय वचन इंतज़ार कर रहा है: सिक्का उछालो"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La tua frase finanziaria di oggi ti aspetta: lancia la moneta"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今日のお金のことばが待っています：コインを投げよう"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "오늘의 재정 문장이 기다린다: 동전을 던져라"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sua frase financeira de hoje espera: lance a moeda"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Твоя финансовая фраза дня ждёт: подбрось монету"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今天的财务之言在等你：抛出硬币"
+     }
+    }
+   }
+  },
+  "fr_frase_dia": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عبارة اليوم"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Satz des Tages"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Phrase of the day"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Frase del día"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Phrase du jour"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आज का वचन"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Frase del giorno"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今日のことば"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "오늘의 문장"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Frase do dia"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Фраза дня"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每日一句"
+     }
+    }
+   }
+  },
+  "fr_frase_fin": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عبارة مالية"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Finanzsatz"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Financial phrase"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Frase financiera"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Phrase financière"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "वित्तीय वचन"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Frase finanziaria"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "お金のことば"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "재정 문장"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Frase financeira"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Финансовая фраза"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "财务之言"
+     }
+    }
+   }
+  },
+  "fr_hoy": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اليوم"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Heute"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Today"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hoy"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aujourd'hui"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आज"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Oggi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今日"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "오늘"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hoje"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сегодня"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今天"
+     }
+    }
+   }
+  },
+  "fr_lanzar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ارمِ العملة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Münze werfen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toss the coin"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lanzar la moneda"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lancer la pièce"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सिक्का उछालो"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lancia la moneta"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "コインを投げる"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "동전 던지기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lançar a moeda"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Подбросить монету"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "抛硬币"
+     }
+    }
+   }
+  },
+  "fr_llega": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يصل هذا الظرف في %1$@."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dieser Umschlag kommt am %1$@."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "This envelope arrives on %1$@."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este sobre llega el %1$@."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cette enveloppe arrive le %1$@."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "यह लिफ़ाफ़ा %1$@ को आएगा।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Questa busta arriva il %1$@."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "この封筒は %1$@ に届きます。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이 봉투는 %1$@에 도착합니다."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este envelope chega em %1$@."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Этот конверт придёт %1$@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "这封信将于 %1$@ 到达。"
+     }
+    }
+   }
+  },
+  "fr_llega_fin": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تُرمى هذه العملة في %1$@."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diese Münze wird am %1$@ geworfen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "This coin is tossed on %1$@."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta moneda se lanza el %1$@."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cette pièce se lance le %1$@."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "यह सिक्का %1$@ को उछाला जाएगा।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Questa moneta si lancia il %1$@."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このコインは %1$@ に投げられます。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이 동전은 %1$@에 던집니다."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta moeda é lançada em %1$@."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Эту монету подбросят %1$@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "这枚硬币将于 %1$@ 抛出。"
+     }
+    }
+   }
+  },
+  "fr_mes_ant": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الشهر السابق"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vorheriger Monat"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Previous month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mes anterior"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mois précédent"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "पिछला महीना"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mese precedente"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "前の月"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이전 달"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mês anterior"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Предыдущий месяц"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上个月"
+     }
+    }
+   }
+  },
+  "fr_mes_sig": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الشهر التالي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nächster Monat"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Next month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mes siguiente"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mois suivant"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अगला महीना"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mese successivo"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "次の月"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "다음 달"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Próximo mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Следующий месяц"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "下个月"
+     }
+    }
+   }
+  },
+  "fr_moneda_txt": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كل يوم عبارة من سلسلة الصعود المالي. ارمِ العملة واقرأها."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jeden Tag ein Satz aus der Reihe Finanzieller Aufstieg. Wirf die Münze und lies."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Every day a phrase from the Financial Ascent series. Toss the coin and read it."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cada día una frase de la serie Ascenso financiero. Lanza la moneda y léela."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chaque jour, une phrase de la série Ascension financière. Lance la pièce et lis-la."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हर दिन «वित्तीय चढ़ाई» शृंखला का एक वचन। सिक्का उछालो और पढ़ो।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ogni giorno una frase della serie Ascesa finanziaria. Lancia la moneta e leggila."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "毎日、「ファイナンシャル登頂」シリーズからひとこと。コインを投げて読んでみよう。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "매일 «재정 등반» 시리즈의 문장 하나. 동전을 던지고 읽어 보라."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Todo dia uma frase da série Ascensão financeira. Lance a moeda e leia."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Каждый день — фраза из серии «Финансовое восхождение». Подбрось монету и прочитай."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每天一句来自《财务攀登》系列的话。抛出硬币，读一读。"
      }
     }
    }
@@ -141795,6 +143181,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "每月支出"
+     }
+    }
+   }
+  },
+  "fr_sobre_txt": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كل يوم تنتظرك عبارة من الكتب في ظرفها. افتحه واقرأها."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jeden Tag wartet ein Satz aus den Büchern in seinem Umschlag. Öffne ihn und lies."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Every day a phrase from the books waits for you in its envelope. Open it and read it."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cada día te espera una frase de los libros en su sobre. Ábrelo y léela."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chaque jour, une phrase des livres t'attend dans son enveloppe. Ouvre-la et lis-la."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हर दिन किताबों का एक वचन लिफ़ाफ़े में तुम्हारा इंतज़ार करता है। उसे खोलो और पढ़ो।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ogni giorno ti aspetta una frase dei libri nella sua busta. Aprila e leggila."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "毎日、本からのことばが封筒の中で待っています。開けて読んでみよう。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "매일 책에서 고른 문장이 봉투 속에서 기다린다. 열어서 읽어 보라."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Todo dia uma frase dos livros espera por você no envelope. Abra e leia."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Каждый день тебя ждёт фраза из книг в своём конверте. Открой и прочитай."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每天都有一句书中的话在信封里等你。打开它，读一读。"
      }
     }
    }

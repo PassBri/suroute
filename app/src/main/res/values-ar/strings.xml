@@ -3459,4 +3459,23 @@
     <string name="cp_mis_revisiones">مراجعاتكما</string>
     <string name="cp_mes_ant">الشهر السابق</string>
     <string name="cp_mes_sig">الشهر التالي</string>
+    <string name="fr_camino">من الطريق</string>
+    <string name="fr_fin">مالية</string>
+    <string name="fr_bit_camino">سجل الطريق · %1$d من %2$d مفتوحة</string>
+    <string name="fr_bit_fin">السجل المالي · %1$d من %2$d مفتوحة</string>
+    <string name="fr_ayuda_camino">كل نقطة تفتيش يوم: افتح ظرفها لتقرأ العبارة. الممتلئة قرأتها؛ والمنقّطة لم تصل بعد.</string>
+    <string name="fr_ayuda_fin">كل نقطة تفتيش يوم: ارمِ عملتها لتقرأ العبارة المالية. الممتلئة قرأتها؛ والمنقّطة لم تصل بعد.</string>
+    <string name="fr_abrir_sobre">افتح الظرف</string>
+    <string name="fr_lanzar">ارمِ العملة</string>
+    <string name="fr_llega">يصل هذا الظرف في %1$s.</string>
+    <string name="fr_llega_fin">تُرمى هذه العملة في %1$s.</string>
+    <string name="fr_sobre_txt">كل يوم تنتظرك عبارة من الكتب في ظرفها. افتحه واقرأها.</string>
+    <string name="fr_moneda_txt">كل يوم عبارة من سلسلة الصعود المالي. ارمِ العملة واقرأها.</string>
+    <string name="fr_frase_dia">عبارة اليوم</string>
+    <string name="fr_frase_fin">عبارة مالية</string>
+    <string name="fr_dia_n">اليوم %1$d</string>
+    <string name="fr_hoy">اليوم</string>
+    <string name="fr_mes_ant">الشهر السابق</string>
+    <string name="fr_mes_sig">الشهر التالي</string>
+    <string name="fr_fin_hoy">عبارتك المالية لليوم تنتظرك: ارمِ العملة</string>
 </resources>

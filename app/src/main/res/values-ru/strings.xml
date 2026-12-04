@@ -3457,4 +3457,23 @@
     <string name="cp_mis_revisiones">Ваши обзоры</string>
     <string name="cp_mes_ant">Предыдущий месяц</string>
     <string name="cp_mes_sig">Следующий месяц</string>
+    <string name="fr_camino">С пути</string>
+    <string name="fr_fin">Финансовые</string>
+    <string name="fr_bit_camino">Журнал пути · открыто %1$d из %2$d</string>
+    <string name="fr_bit_fin">Финансовый журнал · открыто %1$d из %2$d</string>
+    <string name="fr_ayuda_camino">Каждый контрольный пункт — день: открой его конверт, чтобы прочитать фразу. Закрашенные ты уже прочитал; пунктирные ещё не наступили.</string>
+    <string name="fr_ayuda_fin">Каждый контрольный пункт — день: подбрось его монету, чтобы прочитать финансовую фразу. Закрашенные ты уже прочитал; пунктирные ещё не наступили.</string>
+    <string name="fr_abrir_sobre">Открыть конверт</string>
+    <string name="fr_lanzar">Подбросить монету</string>
+    <string name="fr_llega">Этот конверт придёт %1$s.</string>
+    <string name="fr_llega_fin">Эту монету подбросят %1$s.</string>
+    <string name="fr_sobre_txt">Каждый день тебя ждёт фраза из книг в своём конверте. Открой и прочитай.</string>
+    <string name="fr_moneda_txt">Каждый день — фраза из серии «Финансовое восхождение». Подбрось монету и прочитай.</string>
+    <string name="fr_frase_dia">Фраза дня</string>
+    <string name="fr_frase_fin">Финансовая фраза</string>
+    <string name="fr_dia_n">День %1$d</string>
+    <string name="fr_hoy">Сегодня</string>
+    <string name="fr_mes_ant">Предыдущий месяц</string>
+    <string name="fr_mes_sig">Следующий месяц</string>
+    <string name="fr_fin_hoy">Твоя финансовая фраза дня ждёт: подбрось монету</string>
 </resources>

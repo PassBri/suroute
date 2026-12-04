@@ -3455,4 +3455,23 @@
     <string name="cp_mis_revisiones">आपकी समीक्षाएँ</string>
     <string name="cp_mes_ant">पिछला महीना</string>
     <string name="cp_mes_sig">अगला महीना</string>
+    <string name="fr_camino">राह के वचन</string>
+    <string name="fr_fin">वित्तीय वचन</string>
+    <string name="fr_bit_camino">राह की डायरी · %2$d में से %1$d खुले</string>
+    <string name="fr_bit_fin">वित्तीय डायरी · %2$d में से %1$d खुले</string>
+    <string name="fr_ayuda_camino">हर चेकपॉइंट एक दिन है: वचन पढ़ने के लिए उसका लिफ़ाफ़ा खोलो। भरे हुए पढ़ लिए; बिंदीदार अभी आए नहीं।</string>
+    <string name="fr_ayuda_fin">हर चेकपॉइंट एक दिन है: वित्तीय वचन पढ़ने के लिए उसका सिक्का उछालो। भरे हुए पढ़ लिए; बिंदीदार अभी आए नहीं।</string>
+    <string name="fr_abrir_sobre">लिफ़ाफ़ा खोलो</string>
+    <string name="fr_lanzar">सिक्का उछालो</string>
+    <string name="fr_llega">यह लिफ़ाफ़ा %1$s को आएगा।</string>
+    <string name="fr_llega_fin">यह सिक्का %1$s को उछाला जाएगा।</string>
+    <string name="fr_sobre_txt">हर दिन किताबों का एक वचन लिफ़ाफ़े में तुम्हारा इंतज़ार करता है। उसे खोलो और पढ़ो।</string>
+    <string name="fr_moneda_txt">हर दिन «वित्तीय चढ़ाई» शृंखला का एक वचन। सिक्का उछालो और पढ़ो।</string>
+    <string name="fr_frase_dia">आज का वचन</string>
+    <string name="fr_frase_fin">वित्तीय वचन</string>
+    <string name="fr_dia_n">दिन %1$d</string>
+    <string name="fr_hoy">आज</string>
+    <string name="fr_mes_ant">पिछला महीना</string>
+    <string name="fr_mes_sig">अगला महीना</string>
+    <string name="fr_fin_hoy">आज का वित्तीय वचन इंतज़ार कर रहा है: सिक्का उछालो</string>
 </resources>

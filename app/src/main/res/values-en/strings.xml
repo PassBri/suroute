@@ -3455,4 +3455,23 @@
     <string name="cp_mis_revisiones">Your reviews</string>
     <string name="cp_mes_ant">Previous month</string>
     <string name="cp_mes_sig">Next month</string>
+    <string name="fr_camino">From the trail</string>
+    <string name="fr_fin">Financial</string>
+    <string name="fr_bit_camino">Trail logbook · %1$d of %2$d opened</string>
+    <string name="fr_bit_fin">Financial logbook · %1$d of %2$d opened</string>
+    <string name="fr_ayuda_camino">Each checkpoint is a day: open its envelope to read the phrase. Filled ones you already read; dotted ones haven\'t arrived yet.</string>
+    <string name="fr_ayuda_fin">Each checkpoint is a day: toss its coin to read the financial phrase. Filled ones you already read; dotted ones haven\'t arrived yet.</string>
+    <string name="fr_abrir_sobre">Open the envelope</string>
+    <string name="fr_lanzar">Toss the coin</string>
+    <string name="fr_llega">This envelope arrives on %1$s.</string>
+    <string name="fr_llega_fin">This coin is tossed on %1$s.</string>
+    <string name="fr_sobre_txt">Every day a phrase from the books waits for you in its envelope. Open it and read it.</string>
+    <string name="fr_moneda_txt">Every day a phrase from the Financial Ascent series. Toss the coin and read it.</string>
+    <string name="fr_frase_dia">Phrase of the day</string>
+    <string name="fr_frase_fin">Financial phrase</string>
+    <string name="fr_dia_n">Day %1$d</string>
+    <string name="fr_hoy">Today</string>
+    <string name="fr_mes_ant">Previous month</string>
+    <string name="fr_mes_sig">Next month</string>
+    <string name="fr_fin_hoy">Today\'s financial phrase is waiting: toss the coin</string>
 </resources>

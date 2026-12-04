@@ -3455,4 +3455,23 @@
     <string name="cp_mis_revisiones">두 사람의 점검</string>
     <string name="cp_mes_ant">이전 달</string>
     <string name="cp_mes_sig">다음 달</string>
+    <string name="fr_camino">길의 문장</string>
+    <string name="fr_fin">재정의 문장</string>
+    <string name="fr_bit_camino">길의 일지 · %2$d개 중 %1$d개 열림</string>
+    <string name="fr_bit_fin">재정 일지 · %2$d개 중 %1$d개 열림</string>
+    <string name="fr_ayuda_camino">체크포인트 하나가 하루다. 봉투를 열어 문장을 읽어라. 채워진 것은 읽은 날, 점선은 아직 오지 않은 날.</string>
+    <string name="fr_ayuda_fin">체크포인트 하나가 하루다. 동전을 던져 재정 문장을 읽어라. 채워진 것은 읽은 날, 점선은 아직 오지 않은 날.</string>
+    <string name="fr_abrir_sobre">봉투 열기</string>
+    <string name="fr_lanzar">동전 던지기</string>
+    <string name="fr_llega">이 봉투는 %1$s에 도착합니다.</string>
+    <string name="fr_llega_fin">이 동전은 %1$s에 던집니다.</string>
+    <string name="fr_sobre_txt">매일 책에서 고른 문장이 봉투 속에서 기다린다. 열어서 읽어 보라.</string>
+    <string name="fr_moneda_txt">매일 «재정 등반» 시리즈의 문장 하나. 동전을 던지고 읽어 보라.</string>
+    <string name="fr_frase_dia">오늘의 문장</string>
+    <string name="fr_frase_fin">재정 문장</string>
+    <string name="fr_dia_n">%1$d일째</string>
+    <string name="fr_hoy">오늘</string>
+    <string name="fr_mes_ant">이전 달</string>
+    <string name="fr_mes_sig">다음 달</string>
+    <string name="fr_fin_hoy">오늘의 재정 문장이 기다린다: 동전을 던져라</string>
 </resources>

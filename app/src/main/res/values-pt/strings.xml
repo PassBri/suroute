@@ -3455,4 +3455,23 @@
     <string name="cp_mis_revisiones">Suas revisões</string>
     <string name="cp_mes_ant">Mês anterior</string>
     <string name="cp_mes_sig">Próximo mês</string>
+    <string name="fr_camino">Do caminho</string>
+    <string name="fr_fin">Financeiras</string>
+    <string name="fr_bit_camino">Diário do caminho · %1$d de %2$d abertas</string>
+    <string name="fr_bit_fin">Diário financeiro · %1$d de %2$d abertas</string>
+    <string name="fr_ayuda_camino">Cada ponto de controle é um dia: abra o envelope para ler a frase. Os preenchidos você já leu; os pontilhados ainda não chegaram.</string>
+    <string name="fr_ayuda_fin">Cada ponto de controle é um dia: lance a moeda para ler a frase financeira. Os preenchidos você já leu; os pontilhados ainda não chegaram.</string>
+    <string name="fr_abrir_sobre">Abrir o envelope</string>
+    <string name="fr_lanzar">Lançar a moeda</string>
+    <string name="fr_llega">Este envelope chega em %1$s.</string>
+    <string name="fr_llega_fin">Esta moeda é lançada em %1$s.</string>
+    <string name="fr_sobre_txt">Todo dia uma frase dos livros espera por você no envelope. Abra e leia.</string>
+    <string name="fr_moneda_txt">Todo dia uma frase da série Ascensão financeira. Lance a moeda e leia.</string>
+    <string name="fr_frase_dia">Frase do dia</string>
+    <string name="fr_frase_fin">Frase financeira</string>
+    <string name="fr_dia_n">Dia %1$d</string>
+    <string name="fr_hoy">Hoje</string>
+    <string name="fr_mes_ant">Mês anterior</string>
+    <string name="fr_mes_sig">Próximo mês</string>
+    <string name="fr_fin_hoy">Sua frase financeira de hoje espera: lance a moeda</string>
 </resources>

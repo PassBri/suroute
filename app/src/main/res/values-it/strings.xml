@@ -3455,4 +3455,23 @@
     <string name="cp_mis_revisiones">Le vostre revisioni</string>
     <string name="cp_mes_ant">Mese precedente</string>
     <string name="cp_mes_sig">Mese successivo</string>
+    <string name="fr_camino">Del cammino</string>
+    <string name="fr_fin">Finanziarie</string>
+    <string name="fr_bit_camino">Diario del cammino · %1$d di %2$d aperte</string>
+    <string name="fr_bit_fin">Diario finanziario · %1$d di %2$d aperte</string>
+    <string name="fr_ayuda_camino">Ogni punto di controllo è un giorno: apri la sua busta per leggere la frase. Quelli pieni li hai già letti; quelli tratteggiati non sono ancora arrivati.</string>
+    <string name="fr_ayuda_fin">Ogni punto di controllo è un giorno: lancia la sua moneta per leggere la frase finanziaria. Quelli pieni li hai già letti; quelli tratteggiati non sono ancora arrivati.</string>
+    <string name="fr_abrir_sobre">Apri la busta</string>
+    <string name="fr_lanzar">Lancia la moneta</string>
+    <string name="fr_llega">Questa busta arriva il %1$s.</string>
+    <string name="fr_llega_fin">Questa moneta si lancia il %1$s.</string>
+    <string name="fr_sobre_txt">Ogni giorno ti aspetta una frase dei libri nella sua busta. Aprila e leggila.</string>
+    <string name="fr_moneda_txt">Ogni giorno una frase della serie Ascesa finanziaria. Lancia la moneta e leggila.</string>
+    <string name="fr_frase_dia">Frase del giorno</string>
+    <string name="fr_frase_fin">Frase finanziaria</string>
+    <string name="fr_dia_n">Giorno %1$d</string>
+    <string name="fr_hoy">Oggi</string>
+    <string name="fr_mes_ant">Mese precedente</string>
+    <string name="fr_mes_sig">Mese successivo</string>
+    <string name="fr_fin_hoy">La tua frase finanziaria di oggi ti aspetta: lancia la moneta</string>
 </resources>

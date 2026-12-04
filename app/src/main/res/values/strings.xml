@@ -3464,4 +3464,23 @@
     <string name="cp_mis_revisiones">Sus revisiones</string>
     <string name="cp_mes_ant">Mes anterior</string>
     <string name="cp_mes_sig">Mes siguiente</string>
+    <string name="fr_camino">Del camino</string>
+    <string name="fr_fin">Financieras</string>
+    <string name="fr_bit_camino">Bitácora del camino · %1$d de %2$d abiertas</string>
+    <string name="fr_bit_fin">Bitácora financiera · %1$d de %2$d abiertas</string>
+    <string name="fr_ayuda_camino">Cada punto de control es un día: abre su sobre para leer la frase. Los rellenos ya los leíste; los punteados aún no llegan.</string>
+    <string name="fr_ayuda_fin">Cada punto de control es un día: lanza su moneda para leer la frase financiera. Los rellenos ya los leíste; los punteados aún no llegan.</string>
+    <string name="fr_abrir_sobre">Abrir el sobre</string>
+    <string name="fr_lanzar">Lanzar la moneda</string>
+    <string name="fr_llega">Este sobre llega el %1$s.</string>
+    <string name="fr_llega_fin">Esta moneda se lanza el %1$s.</string>
+    <string name="fr_sobre_txt">Cada día te espera una frase de los libros en su sobre. Ábrelo y léela.</string>
+    <string name="fr_moneda_txt">Cada día una frase de la serie Ascenso financiero. Lanza la moneda y léela.</string>
+    <string name="fr_frase_dia">Frase del día</string>
+    <string name="fr_frase_fin">Frase financiera</string>
+    <string name="fr_dia_n">Día %1$d</string>
+    <string name="fr_hoy">Hoy</string>
+    <string name="fr_mes_ant">Mes anterior</string>
+    <string name="fr_mes_sig">Mes siguiente</string>
+    <string name="fr_fin_hoy">Tu frase financiera de hoy te espera: lanza la moneda</string>
 </resources>

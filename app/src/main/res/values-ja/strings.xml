@@ -3455,4 +3455,23 @@
     <string name="cp_mis_revisiones">ふたりの振り返り</string>
     <string name="cp_mes_ant">前の月</string>
     <string name="cp_mes_sig">次の月</string>
+    <string name="fr_camino">道のことば</string>
+    <string name="fr_fin">お金のことば</string>
+    <string name="fr_bit_camino">道の日誌 · %2$d 日中 %1$d 日を開封</string>
+    <string name="fr_bit_fin">お金の日誌 · %2$d 日中 %1$d 日を開封</string>
+    <string name="fr_ayuda_camino">チェックポイントは一日ずつ。封筒を開けてことばを読もう。塗りつぶしは読んだ日、点線はまだ来ていない日。</string>
+    <string name="fr_ayuda_fin">チェックポイントは一日ずつ。コインを投げてお金のことばを読もう。塗りつぶしは読んだ日、点線はまだ来ていない日。</string>
+    <string name="fr_abrir_sobre">封筒を開ける</string>
+    <string name="fr_lanzar">コインを投げる</string>
+    <string name="fr_llega">この封筒は %1$s に届きます。</string>
+    <string name="fr_llega_fin">このコインは %1$s に投げられます。</string>
+    <string name="fr_sobre_txt">毎日、本からのことばが封筒の中で待っています。開けて読んでみよう。</string>
+    <string name="fr_moneda_txt">毎日、「ファイナンシャル登頂」シリーズからひとこと。コインを投げて読んでみよう。</string>
+    <string name="fr_frase_dia">今日のことば</string>
+    <string name="fr_frase_fin">お金のことば</string>
+    <string name="fr_dia_n">%1$d 日目</string>
+    <string name="fr_hoy">今日</string>
+    <string name="fr_mes_ant">前の月</string>
+    <string name="fr_mes_sig">次の月</string>
+    <string name="fr_fin_hoy">今日のお金のことばが待っています：コインを投げよう</string>
 </resources>

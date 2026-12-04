@@ -3455,4 +3455,23 @@
     <string name="cp_mis_revisiones">Vos revues</string>
     <string name="cp_mes_ant">Mois précédent</string>
     <string name="cp_mes_sig">Mois suivant</string>
+    <string name="fr_camino">Du chemin</string>
+    <string name="fr_fin">Financières</string>
+    <string name="fr_bit_camino">Carnet du chemin · %1$d sur %2$d ouvertes</string>
+    <string name="fr_bit_fin">Carnet financier · %1$d sur %2$d ouvertes</string>
+    <string name="fr_ayuda_camino">Chaque balise est un jour : ouvre son enveloppe pour lire la phrase. Les pleines sont déjà lues ; les pointillées ne sont pas encore arrivées.</string>
+    <string name="fr_ayuda_fin">Chaque balise est un jour : lance sa pièce pour lire la phrase financière. Les pleines sont déjà lues ; les pointillées ne sont pas encore arrivées.</string>
+    <string name="fr_abrir_sobre">Ouvrir l\'enveloppe</string>
+    <string name="fr_lanzar">Lancer la pièce</string>
+    <string name="fr_llega">Cette enveloppe arrive le %1$s.</string>
+    <string name="fr_llega_fin">Cette pièce se lance le %1$s.</string>
+    <string name="fr_sobre_txt">Chaque jour, une phrase des livres t\'attend dans son enveloppe. Ouvre-la et lis-la.</string>
+    <string name="fr_moneda_txt">Chaque jour, une phrase de la série Ascension financière. Lance la pièce et lis-la.</string>
+    <string name="fr_frase_dia">Phrase du jour</string>
+    <string name="fr_frase_fin">Phrase financière</string>
+    <string name="fr_dia_n">Jour %1$d</string>
+    <string name="fr_hoy">Aujourd\'hui</string>
+    <string name="fr_mes_ant">Mois précédent</string>
+    <string name="fr_mes_sig">Mois suivant</string>
+    <string name="fr_fin_hoy">Ta phrase financière du jour t\'attend : lance la pièce</string>
 </resources>

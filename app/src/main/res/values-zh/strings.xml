@@ -3455,4 +3455,23 @@
     <string name="cp_mis_revisiones">你们的回顾</string>
     <string name="cp_mes_ant">上个月</string>
     <string name="cp_mes_sig">下个月</string>
+    <string name="fr_camino">路途之言</string>
+    <string name="fr_fin">财务之言</string>
+    <string name="fr_bit_camino">路途日志 · 已打开 %1$d / %2$d</string>
+    <string name="fr_bit_fin">财务日志 · 已打开 %1$d / %2$d</string>
+    <string name="fr_ayuda_camino">每个检查点是一天：打开它的信封阅读语句。实心的已读，虚线的还未到来。</string>
+    <string name="fr_ayuda_fin">每个检查点是一天：抛出它的硬币阅读财务语句。实心的已读，虚线的还未到来。</string>
+    <string name="fr_abrir_sobre">打开信封</string>
+    <string name="fr_lanzar">抛硬币</string>
+    <string name="fr_llega">这封信将于 %1$s 到达。</string>
+    <string name="fr_llega_fin">这枚硬币将于 %1$s 抛出。</string>
+    <string name="fr_sobre_txt">每天都有一句书中的话在信封里等你。打开它，读一读。</string>
+    <string name="fr_moneda_txt">每天一句来自《财务攀登》系列的话。抛出硬币，读一读。</string>
+    <string name="fr_frase_dia">每日一句</string>
+    <string name="fr_frase_fin">财务之言</string>
+    <string name="fr_dia_n">第 %1$d 天</string>
+    <string name="fr_hoy">今天</string>
+    <string name="fr_mes_ant">上个月</string>
+    <string name="fr_mes_sig">下个月</string>
+    <string name="fr_fin_hoy">今天的财务之言在等你：抛出硬币</string>
 </resources>

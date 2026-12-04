@@ -381,7 +381,6 @@ private fun AsiVaElMes(libro: Libro, porMes: Map<String, Cuentas.Suma>, diasCon:
     val faltan = ym.lengthOfMonth() - h.dayOfMonth
     var d = if (h.toString() in diasCon) h else h.minusDays(1); var racha = 0
     while (d.toString() in diasCon && racha < 3650) { racha++; d = d.minusDays(1) }
-    val frases = androidx.compose.ui.res.stringArrayResource(R.array.fb_frases)
     Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(R.string.fb_asi_va, nombreMesLargo(h.monthValue).lowercase()), style = MaterialTheme.typography.labelLarge)
@@ -403,7 +402,8 @@ private fun AsiVaElMes(libro: Libro, porMes: Map<String, Cuentas.Suma>, diasCon:
                 Icon(Icons.Filled.Terrain, null, tint = burdeos, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(6.dp))
                 Text(if (racha > 0) stringResource(R.string.fb_racha, racha) else stringResource(R.string.fb_sin_racha), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            if (frases.isNotEmpty()) Text(frases[(h.toEpochDay() % frases.size).toInt()], style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Serif), textAlign = TextAlign.Start)
+            // La frase financiera de hoy (de las 365 de Mis frases): se lee lanzando la moneda
+            com.rutaalacima.app.ui.frases.FraseFinancieraHoy()
         }
     }
 }
