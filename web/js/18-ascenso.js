@@ -49,6 +49,13 @@ function plata(v, { signo = false } = {}) {
   catch { s = fmtFin(v); }
   return signo && v > 0 ? "+" + s : s;
 }
+/** Cifra corta para rotular gráficas: "3,2 M", "850 k", "12 k", "900"; sin símbolo, con el separador del idioma. */
+function plataCorta(v) {
+  if (estado.ascOculto) return "•••";
+  const a = Math.abs(v), n = (x, d) => new Intl.NumberFormat(ascLocale, { maximumFractionDigits: d }).format(x);
+  const t = a >= 1e9 ? n(a / 1e9, a >= 1e10 ? 0 : 1) + " B" : a >= 1e6 ? n(a / 1e6, a >= 1e7 ? 0 : 1) + " M" : a >= 1e3 ? n(a / 1e3, a >= 1e4 ? 0 : 1) + " k" : n(a, 0);
+  return (v < 0 ? "−" : "") + t;
+}
 /** El número sin símbolo, con los separadores de tu idioma (para editar en la tabla). */
 const numAsc = v => estado.ascOculto ? "•••••" : new Intl.NumberFormat(ascLocale, { maximumFractionDigits: 2 }).format(v);
 /* Con los montos ocultos (el ojo), los campos de cifras se ven con puntos y no se pueden cambiar hasta mostrarlos */
@@ -179,11 +186,20 @@ function porCategoria(s) {
     <ul class="dona-ley">${top.map(([k, n, v, t]) => `<li><i class="d-${k}"></i><span>${esc(n)}${t && t !== "gas" ? ` <small class="pildora t-${t}">${ASC.TIPOS.find(y => y[0] === t)?.[2] || ""}</small>` : ""}</span><b>${plata(v)}</b><small>${Math.round(v / total * 100)} %</small></li>`).join("")}</ul></div></div>`);
 }
 /** La dona (SVG): porciones [clase, nombre, valor] sobre [total], con el texto del centro. Abre .dona-caja; quien la usa pone la leyenda y cierra. */
+/** El porcentaje de cada porción escrito sobre el anillo (solo si cabe: 7 % o más). */
+function donaRotulos(partes, total, R) {
+  let ac = 0;
+  return partes.filter(x => x[2] > 0).map(([k, , v]) => {
+    const f = v / total, med = (ac + f / 2) * 2 * Math.PI - Math.PI / 2; ac += f;
+    if (f < 0.07) return "";
+    return `<text class="dona-rot r-${k}" x="${(60 + R * Math.cos(med)).toFixed(1)}" y="${(60 + R * Math.sin(med)).toFixed(1)}" text-anchor="middle" dominant-baseline="central">${Math.round(f * 100)}%</text>`;
+  }).join("");
+}
 function donaSvg(partes, total, centro) {
   const R = 46, C = 2 * Math.PI * R, vis = partes.filter(x => x[2] > 0), hueco = vis.length > 1 ? 1.2 : 0; let ac = 0;
   const arcos = vis.map(([k, n, v]) => { const largo = v / total * C, d = `<circle class="dona-p d-${k}" cx="60" cy="60" r="${R}" stroke-dasharray="${Math.max(0.1, largo - hueco).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-ac).toFixed(2)}"><title>${esc(n)}: ${plata(v)} (${Math.round(v / total * 100)} %)</title></circle>`; ac += largo; return d; }).join("");
   return `<div class="dona-caja"><figure class="dona" role="img" aria-label="${esc(vis.map(([, n, v]) => `${n} ${Math.round(v / total * 100)} %`).join(", "))}">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="dona-fondo" cx="60" cy="60" r="${R}"></circle><g transform="rotate(-90 60 60)">${arcos}</g></svg>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="dona-fondo" cx="60" cy="60" r="${R}"></circle><g transform="rotate(-90 60 60)">${arcos}</g>${donaRotulos(vis, total, R)}</svg>
       <figcaption>${centro}</figcaption></figure>`;
 }
 /* ---------- Balance general en gráficas ----------
@@ -199,7 +215,7 @@ function donaDestino(t, titulo = "¿Qué hiciste con lo que entró?") {
   const pct = t.ing ? Math.round(t.construido / t.ing * 100) : null, base = t.ing || total;
   return hoja(`<div class="dona-marco"><h3 style="margin:0">${titulo}</h3><p class="suave" style="margin:2px 0 0;font-size:13px">De ${plata(t.ing)} que entraron</p>
     <div class="dona-caja"><figure class="dona" role="img" aria-label="${partes.map(([, n, v]) => `${n} ${Math.round(v / base * 100)} %`).join(", ")}">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="dona-fondo" cx="60" cy="60" r="${R}"></circle><g transform="rotate(-90 60 60)">${arcos}</g></svg>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="dona-fondo" cx="60" cy="60" r="${R}"></circle><g transform="rotate(-90 60 60)">${arcos}</g>${donaRotulos(partes, total, R)}</svg>
       <figcaption>${pct != null ? `<b>${pct} %</b><span>construido</span>` : `<b>—</b><span>sin ingresos</span>`}</figcaption></figure>
       <ul class="dona-ley">${partes.map(([k, n, v]) => `<li><i class="d-${k}"></i><span>${n}</span><b>${plata(v)}</b><small>${Math.round(v / base * 100)} %</small></li>`).join("")}
         ${t.disp < 0 ? `<li class="falta"><i></i><span>Te faltó</span><b>${plata(-t.disp)}</b><small>salió más de lo que entró</small></li>` : ""}</ul></div>
@@ -286,9 +302,13 @@ function fijosResumen() {
 function grafica(filas) {
   const max = Math.max(1, ...filas.flatMap(x => [x.s.ing, x.s.gas + x.s.aho + x.s.inv + x.s.gen]));
   if (!filas.some(x => x.s.n)) return "";
-  const W = 100 / filas.length;
-  return `<div class="asc-graf" role="img" aria-label="Ingresos y salidas por periodo">${filas.map(x => `<button class="asc-col" data-sel="${x.sel}" style="width:${W}%" title="${esc(x.etq)}: entró ${plata(x.s.ing)}, salió ${plata(x.s.gas + x.s.aho + x.s.inv + x.s.gen)}">
-      <span class="pila"><i class="b-ing" style="height:${(x.s.ing / max * 100).toFixed(1)}%"></i><i class="b-gas" style="height:${((x.s.gas + x.s.aho + x.s.inv + x.s.gen) / max * 100).toFixed(1)}%"></i></span><small>${esc(x.corto)}</small></button>`).join("")}</div>
+  const W = 100 / filas.length, rotula = filas.length <= 12 && !estado.ascOculto;
+  return `<div class="asc-graf${rotula ? " con-datos" : ""}" role="img" aria-label="Ingresos y salidas por periodo">${filas.map(x => {
+    const sal = x.s.gas + x.s.aho + x.s.inv + x.s.gen, hi = x.s.ing / max * 100, hs = sal / max * 100;
+    const datos = rotula && (x.s.ing || sal) ? `<span class="asc-val" style="bottom:${Math.max(hi, hs).toFixed(1)}%">${x.s.ing ? `<b class="v-ing">${plataCorta(x.s.ing)}</b>` : ""}${sal ? `<b class="v-gas">${plataCorta(sal)}</b>` : ""}</span>` : "";
+    return `<button class="asc-col" data-sel="${x.sel}" style="width:${W}%" title="${esc(x.etq)}: entró ${plata(x.s.ing)}, salió ${plata(sal)}">
+      <span class="pila">${datos}<i class="b-ing" style="height:${hi.toFixed(1)}%"></i><i class="b-gas" style="height:${hs.toFixed(1)}%"></i></span><small>${esc(x.corto)}</small></button>`;
+  }).join("")}</div>
     <p class="asc-ley"><span><i class="b-ing"></i>Entró</span><span><i class="b-gas"></i>Salió (gastos, ahorro e inversión)</span></p>`;
 }
 /** Migas de pan: siempre se puede subir al balance o bajar al día. */

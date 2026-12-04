@@ -1491,6 +1491,14 @@ body:has(.md-visor) { overflow: hidden; }
 @media (hover: hover) and (pointer: fine) { .asc-col:hover .pila i { filter: brightness(1.15); } }
 .asc-col .pila { flex: 1; width: 100%; max-width: 46px; display: flex; align-items: flex-end; justify-content: center; gap: 2px; }
 .asc-col .pila i { width: 45%; border-radius: 3px 3px 0 0; min-height: 0; }
+.asc-graf.con-datos { height: 190px; padding-top: 30px; }
+.asc-col .pila { position: relative; }
+.asc-val { position: absolute; left: 50%; transform: translateX(-50%); padding-bottom: 3px; display: flex; flex-direction: column; align-items: center; gap: 1px; pointer-events: none; }
+.asc-val b { font-size: 10px; line-height: 1.15; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -.01em; display: inline-flex; align-items: center; gap: 3px; }
+.asc-val b::before { content: ""; width: 5px; height: 5px; border-radius: 50%; flex: none; }
+.asc-val .v-ing { color: var(--tinta); } .asc-val .v-ing::before { background: var(--c-ing); }
+.asc-val .v-gas { color: var(--tinta-suave); font-weight: 500; } .asc-val .v-gas::before { background: var(--c-gas); }
+@media (max-width: 520px) { .asc-val b { font-size: 8.5px; gap: 2px; } .asc-val b::before { width: 4px; height: 4px; } }
 .asc-col small { font-size: 10.5px; padding-top: 4px; white-space: nowrap; overflow: hidden; max-width: 100%; }
 .b-ing { background: var(--c-ing); } .b-gas { background: var(--c-gas); } .b-aho { background: var(--c-aho); } .b-inv { background: var(--c-inv); }
 .asc-ley { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: var(--tinta-suave); margin: 8px 0 0; }
@@ -5736,6 +5744,8 @@ html.con-fogata, html.con-fogata body { overflow: hidden; }
 .dona .dona-fondo { stroke: var(--hoja-2); }
 .dona .dona-p { transition: stroke-width .15s var(--m3-curva, ease); cursor: default; }
 @media (hover: hover) and (pointer: fine) { .dona .dona-p:hover { stroke-width: 19; } }
+.dona .dona-rot { font: 600 5.4px var(--font-ui, system-ui, sans-serif); letter-spacing: -.02em; fill: var(--hoja); pointer-events: none; font-variant-numeric: tabular-nums; }
+.dona .dona-rot.r-libre { fill: var(--tinta); }
 .dona figcaption { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
 .dona figcaption b { font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--tinta); }
 .dona figcaption span { font-size: 12px; color: var(--tinta-suave); margin-top: 4px; }
