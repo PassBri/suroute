@@ -3451,4 +3451,8 @@
         <item quantity="one">%d 件</item>
         <item quantity="other">%d 件</item>
     </plurals>
+    <string name="cp_mes_viendo">%1$s の振り返りを表示しています。追記や修正ができます。</string>
+    <string name="cp_mis_revisiones">ふたりの振り返り</string>
+    <string name="cp_mes_ant">前の月</string>
+    <string name="cp_mes_sig">次の月</string>
 </resources>

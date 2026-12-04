@@ -3451,4 +3451,8 @@
         <item quantity="one">%d 笔</item>
         <item quantity="other">%d 笔</item>
     </plurals>
+    <string name="cp_mes_viendo">你们正在查看 %1$s 的回顾，可以补充或修改。</string>
+    <string name="cp_mis_revisiones">你们的回顾</string>
+    <string name="cp_mes_ant">上个月</string>
+    <string name="cp_mes_sig">下个月</string>
 </resources>

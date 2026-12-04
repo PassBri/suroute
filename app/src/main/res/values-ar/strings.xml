@@ -3455,4 +3455,8 @@
         <item quantity="many">%d حركة</item>
         <item quantity="other">%d حركات</item>
     </plurals>
+    <string name="cp_mes_viendo">أنتما تشاهدان مراجعة %1$s. يمكنكما إكمالها أو تصحيحها.</string>
+    <string name="cp_mis_revisiones">مراجعاتكما</string>
+    <string name="cp_mes_ant">الشهر السابق</string>
+    <string name="cp_mes_sig">الشهر التالي</string>
 </resources>

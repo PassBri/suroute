@@ -11,6 +11,7 @@ struct BrujulaVista: View {
     @State private var pdf: URL?
     @State private var armando = false
     @State private var firmas = false
+    @State private var companero = false
     init(abrir81: Bool = false) { _capa = State(initialValue: abrir81 ? 81 : 9) }
 
     var body: some View {
@@ -68,13 +69,17 @@ struct BrujulaVista: View {
                     .accessibilityLabel(TapasInforme.grupo("bru", "descargar"))
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button { firmas = true } label: { Image(systemName: "signature") }.accessibilityLabel(TapasInforme.grupo("fir", "boton"))
+                    Menu {
+                        Button { companero = true } label: { Label(L("cp_titulo"), systemImage: "heart") }
+                        Button { firmas = true } label: { Label(TapasInforme.grupo("fir", "boton"), systemImage: "signature") }
+                    } label: { Image(systemName: "ellipsis.circle") }
                 }
                 ToolbarItem(placement: .topBarTrailing) { BotonPerfil() }
             }
             .sheet(item: $editando) { e in EditorPaso(b: b, e: e).presentationDetents([.medium]) }
             .sheet(item: $pdf) { HojaCompartir(url: $0) }
             .sheet(isPresented: $firmas) { FirmasVista(sec: "brujula") }
+            .sheet(isPresented: $companero) { CompaneroVista(cumbre: b.cumbre.map { $0.afirmacion.isEmpty ? $0.titulo : $0.afirmacion } ?? Perfil(a).cumbre) }
         }
     }
 }

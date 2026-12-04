@@ -16,7 +16,7 @@ function cssTapas(tema) {
   return `.tapa{--tf:${t.tf};--ta:${t.ta};--tv:${t.tv};--tg:${t.tg};--trgb:${t.trgb}}
     .tapa{position:relative;overflow:hidden;background:var(--tf);color:#F3EDE0;min-height:1120px;display:flex}
     .tapa-mapa{position:absolute;inset:0}.tapa-mapa svg{width:100%;height:100%;display:block}
-    .tapa-mapa::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 48%,rgb(var(--trgb)/.88) 0,rgb(var(--trgb)/.55) 55%,rgb(var(--trgb)/.15) 100%)}
+    .tapa-mapa::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 48%,rgba(${t.trgb.split(" ").join(",")},.88) 0,rgba(${t.trgb.split(" ").join(",")},.55) 55%,rgba(${t.trgb.split(" ").join(",")},.15) 100%)}
     .tapa .om-fondo{fill:var(--tf)}.tapa .om-abierto{fill:var(--ta);opacity:.9}.tapa .om-veg{fill:var(--tv);opacity:.9}.tapa .om-agua{fill:var(--tg);stroke:#C9973B;stroke-width:1.6;stroke-opacity:.5}
     .tapa .om-curva{fill:none;stroke:#C9973B;stroke-width:1.3;opacity:.42;stroke-linecap:round}.tapa .om-indice{stroke-width:2.4;opacity:.6}
     .tapa .om-ruta{fill:none;stroke:#F0D9A6;stroke-width:3;opacity:.55}.tapa .om-ruta text{fill:#F0D9A6;stroke:none;font:600 26px/1 Roboto,sans-serif}
@@ -54,7 +54,7 @@ function paginaInforme(izq, der, acento = "#6B2A1A") {
       @bottom-left{content:"Método Ruta a la Cima";font:400 7.5pt Roboto,sans-serif;color:#5A666B;vertical-align:top;padding-top:3mm;border-top:.5pt solid #E8DCC4}
       @bottom-right{content:counter(page) " / " counter(pages);font:600 8pt Roboto,sans-serif;color:${acento};vertical-align:top;padding-top:3mm;border-top:.5pt solid #E8DCC4}}
     @page tapa{margin:0;@top-left{content:none;border:0}@top-right{content:none;border:0}@bottom-left{content:none;border:0}@bottom-right{content:none;border:0}}
-    .tapa{page:tapa;width:210mm;height:297mm;min-height:0;break-after:page}.tapa.contra{break-after:auto;break-before:page}.tapa-in{padding:22mm 20mm 20mm}`;
+    .tapa{page:tapa;width:100%;height:296mm;min-height:0;break-after:page}.tapa.contra{break-after:auto;break-before:page}.tapa-in{padding:22mm 20mm 20mm}`;
 }
 const MAPA_TAPA = () => window.mapaOrientacion ? mapaOrientacion() : "";
 /** La portada: logo, título, una línea de apoyo, una cita y la ficha del documento. */

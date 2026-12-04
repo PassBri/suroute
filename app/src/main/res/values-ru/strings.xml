@@ -3453,4 +3453,8 @@
         <item quantity="many">%d операций</item>
         <item quantity="other">%d операций</item>
     </plurals>
+    <string name="cp_mes_viendo">Вы смотрите обзор за %1$s. Его можно дополнить или исправить.</string>
+    <string name="cp_mis_revisiones">Ваши обзоры</string>
+    <string name="cp_mes_ant">Предыдущий месяц</string>
+    <string name="cp_mes_sig">Следующий месяц</string>
 </resources>

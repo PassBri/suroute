@@ -3451,4 +3451,8 @@
         <item quantity="one">%d movimento</item>
         <item quantity="other">%d movimenti</item>
     </plurals>
+    <string name="cp_mes_viendo">State vedendo la revisione di %1$s. Potete completarla o correggerla.</string>
+    <string name="cp_mis_revisiones">Le vostre revisioni</string>
+    <string name="cp_mes_ant">Mese precedente</string>
+    <string name="cp_mes_sig">Mese successivo</string>
 </resources>

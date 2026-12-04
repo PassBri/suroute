@@ -21,6 +21,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.runtime.key
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
@@ -119,6 +123,7 @@ internal fun CompaneroHoja(cumbre: String, onCerrar: () -> Unit, onGuia: () -> U
     val estado = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val cs = MaterialTheme.colorScheme; val ty = MaterialTheme.typography
     var abierta by rememberSaveable { mutableStateOf(0) }
+    var mesVer by remember { mutableStateOf(java.time.YearMonth.now()) }
 
     @Composable fun Opcion(k: String, valor: String, texto: String) {
         val sel = v(k) == valor
@@ -216,10 +221,23 @@ internal fun CompaneroHoja(cumbre: String, onCerrar: () -> Unit, onGuia: () -> U
             }
             // 4 · Revisión mensual de pareja
             Seccion(3, stringResource(R.string.cp_s4)) {
+                // Un mes a la vez (‹ mes ›) y la lista de los meses que ya tienen revisión
                 val hoy = java.time.YearMonth.now()
-                val nombreMes = hoy.atDay(1).format(java.time.format.DateTimeFormatter.ofPattern("LLLL yyyy"))
-                Nota(stringResource(R.string.cp_mes_nota, nombreMes))
-                MES.forEach { (k, p) -> Campo("mes#$hoy#$k", stringResource(p)) }
+                fun nom(y: java.time.YearMonth) = y.atDay(1).format(java.time.format.DateTimeFormatter.ofPattern("LLLL yyyy")).replaceFirstChar { it.uppercase() }
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = { mesVer = mesVer.minusMonths(1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.cp_mes_ant)) }
+                    Text(nom(mesVer), Modifier.weight(1f), style = ty.titleMedium, color = cs.primary, textAlign = TextAlign.Center)
+                    IconButton(onClick = { mesVer = mesVer.plusMonths(1) }, enabled = mesVer < hoy) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.cp_mes_sig)) }
+                }
+                Nota(if (mesVer == hoy) stringResource(R.string.cp_mes_nota, nom(hoy).lowercase()) else stringResource(R.string.cp_mes_viendo, nom(mesVer).lowercase()))
+                MES.forEach { (k, p) -> key("$mesVer$k") { Campo("mes#$mesVer#$k", stringResource(p)) } }
+                val conRev = r.filter { (k, x) -> Regex("^comp#mes#\\d{4}-\\d{2}#").containsMatchIn(k) && x.isNotBlank() }.keys.map { it.substring(9, 16) }.distinct().sortedDescending()
+                if (conRev.isNotEmpty()) {
+                    Text(stringResource(R.string.cp_mis_revisiones), style = ty.labelMedium, color = cs.onSurfaceVariant)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        conRev.forEach { ym -> val y = java.time.YearMonth.parse(ym); FilterChip(selected = y == mesVer, onClick = { mesVer = y }, label = { Text(nom(y)) }) }
+                    }
+                }
             }
             HorizontalDivider(color = cs.outlineVariant)
             Spacer(Modifier.height(16.dp))

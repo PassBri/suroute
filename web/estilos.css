@@ -6459,3 +6459,10 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .fir-acc { display: flex; gap: 8px; flex-wrap: wrap; }
 .fir-acc label { cursor: pointer; }
 .dif-firmas { margin: 6px 0 0; }
+
+/* Revisión mensual de pareja: un mes a la vez */
+.cp-mes-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
+.cp-mes-nav b { font: 600 15px/1.2 var(--font-titulo); color: var(--burdeos); }
+.cp-mes-nav .rb[disabled] { opacity: .35; pointer-events: none; }
+.cp-meses { display: grid; gap: 6px; margin-top: 10px; }
+.cp-meses small { color: var(--tinta-suave); }

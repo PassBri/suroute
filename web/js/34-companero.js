@@ -64,10 +64,16 @@ function companeroHtml() {
       <div><b class="cp-verde">Green flags · ${verdes}</b>${COMP.GREEN.map((t, i) => marca("green#" + i, t)).join("")}</div></div>
     <label class="cp-campo"><small>Pregunta crucial: ¿esta relación me acerca o me aleja de mi cumbre?</small><textarea rows="2" data-resp="${COMP.WB}|${compK("crucial")}">${esc(compV("crucial"))}</textarea></label>
     ${rojas >= 3 ? `<p class="cp-veredicto aun"><b>Marcaste ${rojas} red flags.</b> Si además la relación te aleja de tu cumbre, toca una conversación honesta, con tu pareja y contigo mismo/a.</p>` : ""}`;
-  // 4 · Revisión mensual de pareja
-  const ahora = new Date(), mes = `${ahora.getFullYear()}-${String(ahora.getMonth() + 1).padStart(2, "0")}`;
-  const revision = `<p class="suave cp-nota">Cada mes, compártanlo en voz alta. Esta es la de ${new Date().toLocaleDateString("es", { month: "long", year: "numeric" })}.</p>
-    ${COMP.MES.map(([k, t]) => `<label class="cp-campo"><small>${t}</small><textarea rows="2" data-resp="${COMP.WB}|${compK("mes#" + mes + "#" + k)}">${esc(compV("mes#" + mes + "#" + k))}</textarea></label>`).join("")}`;
+  // 4 · Revisión mensual de pareja: un mes a la vez (‹ mes ›) y la lista de los meses que ya tienen revisión
+  const ymDe = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`, ymHoy = ymDe(new Date());
+  const mes = estado.cpMes && estado.cpMes <= ymHoy ? estado.cpMes : ymHoy;
+  const nomYm = ym => { const [a, m] = ym.split("-").map(Number); return new Date(a, m - 1, 1).toLocaleDateString("es", { month: "long", year: "numeric" }); };
+  const conRev = [...new Set(Store.lista("respuesta").map(r => r.clave).filter(k => /^comp#mes#\d{4}-\d{2}#/.test(k) && respuesta(k).trim()).map(k => k.slice(9, 16)))].sort().reverse();
+  const revision = `<div class="cp-mes-nav"><button type="button" class="rb" data-acc="compMes" data-arg="-1" aria-label="Mes anterior">${ic("izq")}</button>
+      <b>${mayus(nomYm(mes))}</b><button type="button" class="rb" data-acc="compMes" data-arg="1" aria-label="Mes siguiente" ${mes >= ymHoy ? "disabled" : ""}>${ic("der")}</button></div>
+    <p class="suave cp-nota">${mes === ymHoy ? `Cada mes, compártanlo en voz alta. Esta es la de ${nomYm(mes)}.` : `Están viendo la revisión de ${nomYm(mes)}. Pueden completarla o corregirla.`}</p>
+    ${COMP.MES.map(([k, t]) => `<label class="cp-campo"><small>${t}</small><textarea rows="2" data-resp="${COMP.WB}|${compK("mes#" + mes + "#" + k)}">${esc(compV("mes#" + mes + "#" + k))}</textarea></label>`).join("")}
+    ${conRev.length ? `<div class="cp-meses"><small>Sus revisiones</small><span class="cp-ops">${conRev.map(ym => `<button type="button" class="chip" data-acc="compIrMes" data-arg="${ym}" aria-pressed="${ym === mes}">${mayus(nomYm(ym))}</button>`).join("")}</span></div>` : ""}`;
   const ab = estado.cpAbiertos ||= [true, false, false, false];
   const sec = (n, t, html) => `<details class="cp-sec" data-cp="${n - 1}"${ab[n - 1] ? " open" : ""}><summary><span class="cp-n">${n}</span><b>${t}</b>${ic("abajo")}</summary><div class="cp-cuerpo">${html}</div></details>`;
   return `<div class="cp">
@@ -83,6 +89,13 @@ ACC.compElegir = (el, a) => {
 };
 ACC.compSel = el => { responder(COMP.WB, compK(el.dataset.arg), el.value); repintarCompanero(); };
 ACC.compFlag = el => { responder(COMP.WB, compK(el.dataset.arg), el.checked ? "1" : ""); repintarCompanero(); };
+ACC.compMes = (_, n) => {
+  const hoy = new Date(), [a, m] = (estado.cpMes || `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}`).split("-").map(Number);
+  const d = new Date(a, m - 1 + Number(n), 1), ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  const ymHoy = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}`;
+  estado.cpMes = ym > ymHoy ? ymHoy : ym; repintarCompanero();
+};
+ACC.compIrMes = (_, ym) => { estado.cpMes = ym; repintarCompanero(); };
 ACC.compGuia = () => ir("aprende", "wb:" + COMP.WB);
 /** Abre el espacio desde Aprende, el Modelo o el Campamento Base. */
 ACC.abrirCompanero = () => {

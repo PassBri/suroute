@@ -3451,4 +3451,8 @@
         <item quantity="one">%d लेन-देन</item>
         <item quantity="other">%d लेन-देन</item>
     </plurals>
+    <string name="cp_mes_viendo">आप %1$s की समीक्षा देख रहे हैं। इसे पूरा या ठीक कर सकते हैं।</string>
+    <string name="cp_mis_revisiones">आपकी समीक्षाएँ</string>
+    <string name="cp_mes_ant">पिछला महीना</string>
+    <string name="cp_mes_sig">अगला महीना</string>
 </resources>

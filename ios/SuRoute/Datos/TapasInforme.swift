@@ -42,7 +42,7 @@ enum TapasInforme {
         *{box-sizing:border-box}html,body{margin:0;padding:0;background:\(c.tf)}
         .tapa{--tf:\(c.tf);--ta:\(c.ta);--tv:\(c.tv);--tg:\(c.tg);--trgb:\(c.trgb);position:relative;overflow:hidden;background:var(--tf);color:#F3EDE0;display:flex;width:595px;height:841px;font-family:-apple-system,sans-serif}
         .tapa-mapa{position:absolute;inset:0}.tapa-mapa svg{width:100%;height:100%;display:block}
-        .tapa-mapa::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 48%,rgb(var(--trgb)/.88) 0,rgb(var(--trgb)/.55) 55%,rgb(var(--trgb)/.15) 100%)}
+        .tapa-mapa::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 48%,rgba(\(c.trgb.replacingOccurrences(of: " ", with: ",")),.88) 0,rgba(\(c.trgb.replacingOccurrences(of: " ", with: ",")),.55) 55%,rgba(\(c.trgb.replacingOccurrences(of: " ", with: ",")),.15) 100%)}
         .tapa .om-fondo{fill:var(--tf)}.tapa .om-abierto{fill:var(--ta);opacity:.9}.tapa .om-veg{fill:var(--tv);opacity:.9}.tapa .om-agua{fill:var(--tg);stroke:#C9973B;stroke-width:1.6;stroke-opacity:.5}
         .tapa .om-curva{fill:none;stroke:#C9973B;stroke-width:1.3;opacity:.42;stroke-linecap:round}.tapa .om-indice{stroke-width:2.4;opacity:.6}
         .tapa .om-ruta{fill:none;stroke:#F0D9A6;stroke-width:3;opacity:.55}.tapa .om-ruta text{fill:#F0D9A6;stroke:none;font:600 26px/1 sans-serif}

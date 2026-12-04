@@ -3451,4 +3451,8 @@
         <item quantity="one">%d Buchung</item>
         <item quantity="other">%d Buchungen</item>
     </plurals>
+    <string name="cp_mes_viendo">Ihr seht den Rückblick für %1$s. Ihr könnt ihn ergänzen oder korrigieren.</string>
+    <string name="cp_mis_revisiones">Eure Rückblicke</string>
+    <string name="cp_mes_ant">Vorheriger Monat</string>
+    <string name="cp_mes_sig">Nächster Monat</string>
 </resources>
