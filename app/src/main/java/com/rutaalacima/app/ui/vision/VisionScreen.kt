@@ -592,6 +592,8 @@ fun VisionScreen(onBack: () -> Unit, onGuia: (String) -> Unit = {}, compartir: B
                     }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                         Icon(Icons.Filled.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.ib_boton))
                     }
+                    Spacer(Modifier.height(8.dp))
+                    com.rutaalacima.app.ui.components.BotonFirmas("brujula", conTexto = true)
                 }
             }
             if (casillas.isNotEmpty()) {

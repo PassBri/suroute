@@ -376,5 +376,31 @@
 "revisoD": "Coach de vida · Método Ruta a la Cima",
 "nota": "Generado por SuRoute · Brújula 1·9·81 del Método Ruta a la Cima, inspirada en la Mandala Chart de Yasuo Matsumura (1979).",
 "descargar": "Descargar informe PDF"
+},
+"fir": {
+"titulo": "Firmas y nombre · {s}",
+"ayuda": "Salen en la portada y en el «Control de firmas» de los PDF de {s}. Suba una foto de su firma en papel blanco: el blanco se vuelve transparente.",
+"nombre": "Su nombre completo (para todos los informes)",
+"nombrePh": "Nombres y apellidos",
+"elaboroRuta": "El senderista, dueño de Mi ruta",
+"elaboroBru": "El senderista, dueño de la Brújula",
+"elaboroFin": "El titular de las cuentas",
+"reviso": "Revisó y acompañó (coach de vida)",
+"revisoPh": "Nombre del coach (opcional)",
+"firmaReviso": "Firma de quien revisa",
+"subir": "Subir firma",
+"cambiar": "Cambiar",
+"quitar": "Quitar",
+"sinFirma": "Sin firma",
+"listo": "Listo",
+"guardada": "Firma guardada",
+"error": "No se pudo leer la imagen",
+"misFirmas": "Mis firmas",
+"titularInforme": "Titular del informe",
+"mensajeDia": "Mensaje del día",
+"boton": "Firmas y nombre",
+"secRuta": "Mi ruta",
+"secBru": "Brújula 1·9·81",
+"secFin": "Ascenso financiero"
 }
 }

@@ -8,6 +8,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import com.rutaalacima.app.RutaApp
 import com.rutaalacima.app.data.local.PerfilEntity
+import com.rutaalacima.app.domain.model.FraseLibro
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -57,7 +58,19 @@ object TapasInforme {
         .contra-msj{margin:0;max-width:500px;font:400 15px/1.7 Georgia,serif;color:#F3EDE0}
         .contra-firma{margin:26px 0 0;font:italic 600 19px Georgia,serif;color:#E8C98A}
         .contra-pie{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;border-top:.75px solid rgb(201 151 59/.6)}
-        .contra-pie img{height:30px}.contra-pie span{font:500 10px sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#E8C98A}"""
+        .contra-pie img{height:30px}.contra-pie span{font:500 10px sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#E8C98A}
+        .tapa-dueno{margin:0 0 18px;text-align:center}.tapa-dueno small{display:block;font:600 9.5px sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#E8C98A}
+        .tapa-dueno b{display:block;margin-top:6px;font:italic 500 26px/1.2 Georgia,serif;color:#FBF4E6}.tapa-dueno i{display:block;width:40px;height:1px;background:#C9973B;margin:12px auto 0}
+        .contra-frase{margin:0;max-width:520px}.contra-frase small{display:block;margin-bottom:10px;font:600 10px sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#E8C98A}
+        .contra-frase p{margin:0;font:italic 500 19px/1.55 Georgia,serif;color:#FBF4E6}.contra-frase cite{display:block;margin-top:10px;font:500 12px sans-serif;font-style:normal;color:#E8C98A}
+        .control{border:1px solid var(--ac,#6B2A1A);border-radius:12px;overflow:hidden;break-inside:avoid;margin-top:8px}
+        .control-cab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;background:#FBF8F2;color:var(--ac,#6B2A1A);border-bottom:1px solid var(--ac,#6B2A1A);font:500 11px sans-serif;letter-spacing:.06em;text-transform:uppercase}.control-cab span:first-child{font-weight:700}
+        .control table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0}.control th,.control td{border-bottom:1px solid #E8DCC4;border-right:1px solid #E8DCC4;padding:8px 12px;text-align:left;vertical-align:middle}
+        .control th:last-child,.control td:last-child{border-right:0}.control tbody tr:last-child th,.control tbody tr:last-child td{border-bottom:0}
+        .control thead th{background:#FBF8F2;font:500 11px sans-serif;color:#86683A;text-transform:uppercase;letter-spacing:.08em}.control thead th:first-child{width:28%}.control thead th.fe{width:18%}
+        .control tbody th{background:#FBF8F2;font-weight:400}.control tbody th b{display:block;font:600 14px Georgia,serif;color:var(--ac,#6B2A1A)}.control tbody th small{display:block;margin-top:2px;font-size:11px;color:#5A666B;text-transform:none;letter-spacing:0}
+        .control tbody td{height:74px;font:500 13px Georgia,serif;color:#1D2427}.control td.fi img{display:block;max-height:58px;max-width:100%;margin:0 auto}
+        .firmas-sec{break-inside:avoid;margin-top:26px}.firmas-sec h2{margin-top:0}"""
 
     /** Encabezado y pie de cada hoja (cajas de margen de @page) y las tapas sin márgenes. */
     private fun pagina(izq: String, der: String, acento: String): String {
@@ -75,21 +88,50 @@ object TapasInforme {
 
     /** [titulo], [lema] y [cita] pueden llevar <br>; lo demás se escapa. */
     fun portada(ctx: Context, p: Portada): String {
-        val mapa = asset(ctx, "mapa.svg")
+        val mapa = asset(ctx, "mapa.svg"); val tx = InformeFinanciero.textos(ctx)
+        // El nombre completo del titular va en su propia línea, elegante, sobre la ficha (no como una celda más)
+        val dueno = p.ficha.firstOrNull { it.first == tx.tapa("titular") }?.second?.takeIf { it != "—" }.orEmpty()
+        val ficha = p.ficha.filter { it.first != tx.tapa("titular") }
         return "<section class=\"tapa\"><div class=\"tapa-mapa\">$mapa</div><div class=\"tapa-in\">" +
             "<header><img src=\"${logo(ctx)}\" alt=\"SuRoute\"><span>${esc(p.lado)}</span></header>" +
             "<div class=\"tapa-centro\"><p class=\"tapa-sobre\">${esc(p.sobre)}</p><h1>${p.titulo}</h1>" +
             (if (p.anio.isNotBlank()) "<p class=\"tapa-anio\">${esc(p.anio)}</p>" else "") + "<i class=\"tapa-regla\"></i>" +
             (if (p.cita.isNotBlank()) "<blockquote><small>${esc(p.citaTit)}</small>${p.cita}</blockquote>" else "") + "</div>" +
-            "<dl class=\"tapa-ficha\">" + p.ficha.joinToString("") { (a, b) -> "<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>" } + "</dl></div></section>"
+            (if (dueno.isNotBlank()) "<div class=\"tapa-dueno\"><small>${esc(tx.fir("titularInforme"))}</small><b>${esc(dueno)}</b><i></i></div>" else "") +
+            "<dl class=\"tapa-ficha\" style=\"grid-template-columns:repeat(${ficha.size.coerceAtLeast(1)},1fr)\">" + ficha.joinToString("") { (a, b) -> "<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>" } + "</dl></div></section>"
     }
     fun contra(ctx: Context, c: Contra): String = "<section class=\"tapa contra\"><div class=\"tapa-mapa\">${asset(ctx, "mapa.svg")}</div><div class=\"tapa-in\"><div class=\"tapa-centro\">" +
         "<svg class=\"contra-sello\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"30\" r=\"24\" fill=\"none\" stroke=\"#F0D9A6\" stroke-width=\"2.4\" stroke-dasharray=\"140 12\" transform=\"rotate(100 32 30)\"/><circle cx=\"32\" cy=\"57\" r=\"3.2\" fill=\"#C9973B\"/></svg>" +
-        "<p class=\"tapa-sobre\">${esc(c.sobre)}</p><p class=\"contra-lema\">${c.lema}</p><i class=\"tapa-regla\"></i><p class=\"contra-msj\">${esc(c.msj)}</p><p class=\"contra-firma\">${esc(c.firma)}</p></div>" +
+        "<p class=\"tapa-sobre\">${esc(c.sobre)}</p><p class=\"contra-lema\">${c.lema}</p><i class=\"tapa-regla\"></i>${fraseHtml(ctx) ?: "<p class=\"contra-msj\">${esc(c.msj)}</p>"}<p class=\"contra-firma\">${esc(c.firma)}</p></div>" +
         "<footer class=\"contra-pie\"><img src=\"${logo(ctx)}\" alt=\"SuRoute\"><span>suroute.com · Método Ruta a la Cima</span></footer></div></section>"
 
+    /** El mensaje del día (la frase de hoy) para la contraportada. */
+    private fun fraseHtml(ctx: Context): String? {
+        val f = frase ?: return null
+        val tx = InformeFinanciero.textos(ctx)
+        val dia = LocalDate.now().format(DateTimeFormatter.ofPattern("d MMMM"))
+        return "<div class=\"contra-frase\"><small>${esc(tx.fir("mensajeDia"))} · ${esc(dia)}</small><p>«${esc(f.t)}»</p>" +
+            (if (f.libro.isNotBlank()) "<cite>— ${esc(f.libro)}</cite>" else "") + "</div>"
+    }
+
+    /** El cuadro «Control de firmas» de una sección (ruta, brujula o fin): nombre completo, firmas subidas y la fecha
+     *  de emisión cuando hay firma. Las firmas y el nombre se ponen en «Firmas y nombre» (FirmasInforme). */
+    fun controlFirmas(ctx: Context, sec: String, doc: String, fecha: String, acento: String): String {
+        val tx = InformeFinanciero.textos(ctx)
+        val det = tx.fir(when (sec) { "brujula" -> "elaboroBru"; "fin" -> "elaboroFin"; else -> "elaboroRuta" })
+        fun img(rol: String) = informe["informe#firma#$sec#$rol"].orEmpty().takeIf { it.startsWith("data:image/") }?.let { "<img src=\"$it\" alt=\"\">" }.orEmpty()
+        fun fila(rol: String, d: String, n: String, f: String) = "<tr><th><b>${esc(rol)}</b><small>${esc(d)}</small></th><td>${esc(n)}</td><td class=\"fi\">$f</td><td>${if (f.isNotEmpty()) esc(fecha) else ""}</td></tr>"
+        return "<div class=\"control\" style=\"--ac:$acento\"><div class=\"control-cab\"><span>${esc(tx.bru("control"))}</span><span>${esc(doc)} · ${esc(tx.bru("emitidoEl", "f" to fecha))}</span></div>" +
+            "<table><thead><tr><th>${esc(tx.bru("rol"))}</th><th>${esc(tx.bru("nombre"))}</th><th>${esc(tx.bru("firmaCol"))}</th><th class=\"fe\">${esc(tx.bru("fecha"))}</th></tr></thead><tbody>" +
+            fila(tx.bru("elaboro"), det, nombreActual, img("elaboro")) + fila(tx.bru("reviso"), tx.bru("revisoD"), informe["informe#reviso#$sec"].orEmpty().trim(), img("reviso")) + "</tbody></table></div>"
+    }
+    /** La sección «Mis firmas» lista para poner al final del cuerpo. */
+    fun seccionFirmas(ctx: Context, sec: String, doc: String, fecha: String, acento: String) =
+        "<section class=\"firmas-sec\"><h2>${esc(InformeFinanciero.textos(ctx).fir("misFirmas"))}</h2>${controlFirmas(ctx, sec, doc, fecha, acento)}</section>"
+
     /** Pone la portada al comienzo del documento, la contraportada al final, y el encabezado y pie en cada hoja. */
-    fun envolver(ctx: Context, html: String, tema: Tema, cabIzq: String, cabDer: String, p: Portada, c: Contra?): String {
+    fun envolver(ctx: Context, html0: String, tema: Tema, cabIzq: String, cabDer: String, p: Portada, c: Contra?, firmas: String? = null): String {
+        val html = if (firmas == null) html0 else html0.replace("</body>", "$firmas</body>").let { if (it == html0) it + firmas else it }
         val estilo = "<style>${css(tema)}@media print{${pagina(cabIzq, cabDer, tema.tf)}body{margin:0!important;background:#fff!important}}</style>"
         val conEstilo = if (html.contains("</head>")) html.replaceFirst("</head>", "$estilo</head>") else estilo + html
         val i = conEstilo.indexOf("<body").let { b -> if (b < 0) -1 else conEstilo.indexOf('>', b) + 1 }
@@ -105,10 +147,19 @@ object TapasInforme {
     fun hoyLargo(): String = LocalDate.now().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG))
 
     private var vista: WebView? = null   // se guarda mientras imprime
+    private var informe: Map<String, String> = emptyMap()
+    private var frase: FraseLibro? = null
+    private var nombreActual = ""
     /** Lee el perfil (el titular y su cumbre), arma el HTML y abre el diálogo de impresión («Guardar como PDF»). */
     fun imprimir(ctx: Context, nombre: String, armar: suspend (PerfilEntity) -> String) {
         CoroutineScope(Dispatchers.Main).launch {
-            val p = runCatching { (ctx.applicationContext as RutaApp).container.perfil.perfil.first() }.getOrNull() ?: PerfilEntity()
+            val c = (ctx.applicationContext as RutaApp).container
+            val p0 = runCatching { c.perfil.perfil.first() }.getOrNull() ?: PerfilEntity()
+            informe = runCatching { c.respuestas.cargar("informe") }.getOrDefault(emptyMap())
+            frase = runCatching { c.frases.delDia() }.getOrNull()
+            // El nombre completo de «Firmas y nombre» manda sobre el nombre del perfil en todos los informes
+            nombreActual = informe["informe#nombre"]?.trim()?.takeIf { it.isNotEmpty() } ?: p0.nombre.trim()
+            val p = p0.copy(nombre = nombreActual)
             val html = armar(p)
             val w = WebView(ctx); vista = w
             w.webViewClient = object : WebViewClient() {
@@ -126,6 +177,7 @@ object TapasInforme {
         val tx = InformeFinanciero.textos(ctx)
         val por = Portada(tx.tapa("metodo"), tx.tapa("infRuta"), esc(titulo), periodo, tx.tapa("miCumbre"), esc(p.cumbreFrase),
             listOf(tx.tapa("titular") to p.nombre.ifBlank { "—" }, tx.tapa("periodo") to titulo, tx.tapa("emitido") to hoyLargo(), tx.tapa("documento") to tx.tapa("infRuta")))
-        return envolver(ctx, html, Tema.BURDEOS, "SuRoute · ${tx.tapa("infRuta")} · $periodo", titulo, por, contraRuta(tx, tx.tapa("msjRuta")))
+        return envolver(ctx, html, Tema.BURDEOS, "SuRoute · ${tx.tapa("infRuta")} · $periodo", titulo, por, contraRuta(tx, tx.tapa("msjRuta")),
+            seccionFirmas(ctx, "ruta", "${tx.fir("secRuta")} · $titulo", hoyLargo(), Tema.BURDEOS.tf))
     }
 }

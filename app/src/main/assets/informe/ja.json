@@ -376,5 +376,31 @@
 "revisoD": "ライフコーチ · Ruta a la Cima メソッド",
 "nota": "SuRoute により生成 · Ruta a la Cima メソッドのコンパス 1·9·81。松村寧雄のマンダラチャート（1979）に着想を得ています。",
 "descargar": "PDF レポートをダウンロード"
+},
+"fir": {
+"titulo": "署名と氏名 · {s}",
+"ayuda": "{s}の PDF の表紙と「署名管理」に表示されます。白い紙に書いた署名の写真をアップロードしてください。白い部分は透明になります。",
+"nombre": "あなたのフルネーム（すべてのレポート用）",
+"nombrePh": "氏名",
+"elaboroRuta": "ハイカー、マイルートの持ち主",
+"elaboroBru": "ハイカー、コンパスの持ち主",
+"elaboroFin": "口座の名義人",
+"reviso": "確認・伴走（ライフコーチ）",
+"revisoPh": "コーチの名前（任意）",
+"firmaReviso": "確認者の署名",
+"subir": "署名をアップロード",
+"cambiar": "変更",
+"quitar": "削除",
+"sinFirma": "署名なし",
+"listo": "完了",
+"guardada": "署名を保存しました",
+"error": "画像を読み込めませんでした",
+"misFirmas": "わたしの署名",
+"titularInforme": "レポートの名義人",
+"mensajeDia": "今日のメッセージ",
+"boton": "署名と氏名",
+"secRuta": "マイルート",
+"secBru": "コンパス 1·9·81",
+"secFin": "ファイナンシャル登頂"
 }
 }

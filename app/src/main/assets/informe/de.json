@@ -376,5 +376,31 @@
 "revisoD": "Lebenscoach · Methode Ruta a la Cima",
 "nota": "Erstellt mit SuRoute · Kompass 1·9·81 der Methode Ruta a la Cima, inspiriert von Yasuo Matsumuras Mandala Chart (1979).",
 "descargar": "PDF-Bericht herunterladen"
+},
+"fir": {
+"titulo": "Unterschriften und Name · {s}",
+"ayuda": "Sie erscheinen auf dem Deckblatt und in der «Unterschriftenkontrolle» der PDFs von {s}. Lade ein Foto deiner Unterschrift auf weißem Papier hoch: Das Weiß wird transparent.",
+"nombre": "Dein vollständiger Name (für alle Berichte)",
+"nombrePh": "Vor- und Nachnamen",
+"elaboroRuta": "Der Wanderer, Inhaber von Meine Route",
+"elaboroBru": "Der Wanderer, Inhaber des Kompasses",
+"elaboroFin": "Der Kontoinhaber",
+"reviso": "Geprüft und begleitet von (Lebenscoach)",
+"revisoPh": "Name des Coaches (optional)",
+"firmaReviso": "Unterschrift des Prüfers",
+"subir": "Unterschrift hochladen",
+"cambiar": "Ändern",
+"quitar": "Entfernen",
+"sinFirma": "Keine Unterschrift",
+"listo": "Fertig",
+"guardada": "Unterschrift gespeichert",
+"error": "Das Bild konnte nicht gelesen werden",
+"misFirmas": "Meine Unterschriften",
+"titularInforme": "Inhaber des Berichts",
+"mensajeDia": "Botschaft des Tages",
+"boton": "Unterschriften und Name",
+"secRuta": "Meine Route",
+"secBru": "Kompass 1·9·81",
+"secFin": "Finanzieller Aufstieg"
 }
 }

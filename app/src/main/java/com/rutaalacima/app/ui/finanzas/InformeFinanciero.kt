@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -97,6 +99,8 @@ object InformeFinanciero {
         fun tapa(k: String, vararg v: Pair<String, Any>) = de("tapa", k, v)
         /** Textos del informe de la Brújula. */
         fun bru(k: String, vararg v: Pair<String, Any>) = de("bru", k, v)
+        /** Textos de «Firmas y nombre» de los informes. */
+        fun fir(k: String, vararg v: Pair<String, Any>) = de("fir", k, v)
         fun sec(k: String): Pair<String, String> = o["secs"]?.jsonObject?.get(k)?.jsonArray?.let { it[0].jsonPrimitive.content to it[1].jsonPrimitive.content } ?: (k to "")
     }
     fun textos(ctx: Context): Tx {
@@ -362,7 +366,8 @@ object InformeFinanciero {
         val por = TapasInforme.Portada(tx.tapa("ascenso"), tx.tapa("infFin"), tx.tapa("tituloFin"), periodo,
             nivelTxt?.let { tx.tapa("tuNivel", "n" to it.first) } ?: tx.tapa("partida"), esc(nivelTxt?.second ?: tx.tapa("partidaTxt")),
             listOf(tx.tapa("titular") to titular.ifBlank { "—" }, tx.tapa("emitido") to fecha, tx.tapa("isf") to (r.isf?.let { "$it %" } ?: "—"), tx.tapa("patrimonio") to plata(r.neto)))
-        return TapasInforme.envolver(ctx, sb.toString(), TapasInforme.Tema.VERDE, "SuRoute · ${tx.tapa("ascenso")} · $periodo", tx.t("titulo"), por, TapasInforme.contraFin(tx, tx.tapa("msjFin")))
+        return TapasInforme.envolver(ctx, sb.toString(), TapasInforme.Tema.VERDE, "SuRoute · ${tx.tapa("ascenso")} · $periodo", tx.t("titulo"), por, TapasInforme.contraFin(tx, tx.tapa("msjFin")),
+            TapasInforme.seccionFirmas(ctx, "fin", "${tx.t("titulo")} · $periodo", fecha, TapasInforme.Tema.VERDE.tf))
     }
 
     /** El diagnóstico en HTML para el PDF (las mismas clases dx-* de la web). */
@@ -500,8 +505,9 @@ object InformeFinanciero {
             "<div class=\"cuerpo\"><h1>${esc(tituloTapa)}</h1><p class=\"sub\">${esc(titulo)} · ${esc(tx.reg("nMovs", "n" to todos.size))}</p>$sb</div></body></html>"
         val tituloT = tx.tapa(when (e) { EscalaReg.TODO -> "regTodo"; EscalaReg.ANIO -> "regAnio"; EscalaReg.MES -> "regMes"; EscalaReg.SEMANA -> "regSemana"; else -> "regDia" })
         val por = TapasInforme.Portada(tx.tapa("ascenso"), tx.tapa("regMov"), tituloT, titulo, tx.tapa("dispPeriodo"), esc("${plata(sm.disponible)} · ${tx.reg("nMovs", "n" to todos.size)}"),
-            listOf(tx.tapa("titular") to titular.ifBlank { "—" }, tx.tapa("ingresos") to plata(sm.ing), tx.tapa("gastos") to plata(sm.gas), tx.tapa("ahoInv") to plata(sm.aho + sm.inv)))
-        return TapasInforme.envolver(ctx, html, TapasInforme.Tema.VERDE, "SuRoute · ${tx.tapa("ascenso")} · $titulo", tx.tapa("regMov"), por, TapasInforme.contraFin(tx, tx.tapa("msjReg")))
+            listOf(tx.tapa("titular") to titular.ifBlank { "—" }, tx.tapa("periodo") to titulo, tx.tapa("ingresos") to plata(sm.ing), tx.tapa("gastos") to plata(sm.gas), tx.tapa("ahoInv") to plata(sm.aho + sm.inv)))
+        return TapasInforme.envolver(ctx, html, TapasInforme.Tema.VERDE, "SuRoute · ${tx.tapa("ascenso")} · $titulo", tx.tapa("regMov"), por, TapasInforme.contraFin(tx, tx.tapa("msjReg")),
+            TapasInforme.seccionFirmas(ctx, "fin", "${tx.tapa("regMov")} · $titulo", TapasInforme.hoyLargo(), TapasInforme.Tema.VERDE.tf))
     }
     fun imprimirRegistro(ctx: Context, libro: Libro, e: EscalaReg, f: LocalDate, cat: String? = null) =
         TapasInforme.imprimir(ctx, "SuRoute-registro-$f") { p -> registroHtml(ctx, libro, e, f, cat, p.nombre) }
@@ -546,6 +552,8 @@ fun DialogoInforme(libro: Libro, onCerrar: () -> Unit, onListo: () -> Unit) {
                     }
                 }
                 if (secs.isEmpty()) Text(tx.t("eligeUna"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                Spacer(Modifier.height(8.dp))
+                com.rutaalacima.app.ui.components.BotonFirmas("fin", conTexto = true)
             }
         },
         confirmButton = {

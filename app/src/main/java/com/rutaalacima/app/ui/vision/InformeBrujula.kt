@@ -33,7 +33,7 @@ object InformeBrujula {
         TapasInforme.imprimir(ctx, "SuRoute-brujula-${LocalDate.now()}") { p ->
             val a = anio ?: LocalDate.now().year
             val vida = runCatching { (ctx.applicationContext as RutaApp).container.respuestas.cargar("vida") }.getOrDefault(emptyMap())
-            html(ctx, datos, anio, nombre.ifBlank { p.nombre }, porcentajeCumbre, nombres, ejes, porcentajes, metas, mano,
+            html(ctx, datos, anio, p.nombre.ifBlank { nombre }, porcentajeCumbre, nombres, ejes, porcentajes, metas, mano,
                 vida["vida#$a#carta"].orEmpty(), vida["vida#$a#palabra"].orEmpty(), vida["vida#$a#anhelos"].orEmpty())
         }
     }
@@ -111,11 +111,8 @@ object InformeBrujula {
             (if (listaAnhelos.isNotEmpty()) "<div class=\"anhelos\"><small>${b("anhelos")}</small><ul>${listaAnhelos.joinToString("") { "<li>${esc(it)}</li>" }}</ul></div>" else "") +
             "<div class=\"carta-papel\"><small>${b("carta", "a" to anioMetas)}</small>" +
             (if (parrafos.isNotEmpty()) parrafos else "<p class=\"suave\">${b("sinCarta", "a" to anioMetas)}</p><div class=\"renglones\">${"<i></i>".repeat(6)}</div>") + "</div></section>"
-        fun fila(rol: String, det: String) = "<tr><th><b>$rol</b><small>$det</small></th><td></td><td></td><td></td></tr>"
         val firma = "<section class=\"firma\"><p class=\"compromiso\">${b("compromiso")} <b>${esc(d.tituloCumbre)}</b></p>" +
-            "<div class=\"control\"><div class=\"control-cab\"><span>${b("control")}</span><span>Brújula 1·9·81 · ${esc(periodo)} · ${b("emitidoEl", "f" to fecha)}</span></div>" +
-            "<table><thead><tr><th>${b("rol")}</th><th>${b("nombre")}</th><th>${b("firmaCol")}</th><th class=\"fe\">${b("fecha")}</th></tr></thead><tbody>" +
-            fila(b("elaboro"), b("elaboroD")) + fila(b("reviso"), b("revisoD")) + "</tbody></table></div></section>"
+            TapasInforme.controlFirmas(ctx, "brujula", "Brújula 1·9·81 · $periodo", fecha, "#6B2A1A") + "</section>"
         val ritmoTxt = if (r.adelanto >= 0) b("adelante", "n" to nf.format(r.adelanto)) else b("atras", "n" to nf.format(-r.adelanto))
         val css = """*{box-sizing:border-box}body{font:13.5px/1.55 sans-serif;color:#1D2427;margin:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
             .cuerpo{padding:0}h2{display:flex;align-items:center;gap:12px;font:600 17px Georgia,serif;color:#6B2A1A;margin:16px 0 8px;break-after:avoid}

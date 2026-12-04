@@ -232,6 +232,7 @@ fun EvaluacionScreen(inicial: String?, onBack: () -> Unit, onRuta: (String) -> U
                         InformeRuta.imprimir(ctx, html, if (tab == 1) "SuRoute-$ym" else "SuRoute-$anio", tit,
                             ctx.getString(R.string.ev_titulo))
                     }) { Icon(Icons.Filled.Download, stringResource(R.string.ev_pdf)) }
+                    if (tab == 1 || tab == 2) com.rutaalacima.app.ui.components.BotonFirmas("ruta")
                 })
         },
     ) { padding ->

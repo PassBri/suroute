@@ -376,5 +376,31 @@
 "revisoD": "Life coach · Metodo Ruta a la Cima",
 "nota": "Generato da SuRoute · Bussola 1·9·81 del Metodo Ruta a la Cima, ispirata al Mandala Chart di Yasuo Matsumura (1979).",
 "descargar": "Scarica il rapporto PDF"
+},
+"fir": {
+"titulo": "Firme e nome · {s}",
+"ayuda": "Compaiono in copertina e nel «Controllo delle firme» dei PDF di {s}. Carica una foto della tua firma su carta bianca: il bianco diventa trasparente.",
+"nombre": "Il tuo nome completo (per tutti i rapporti)",
+"nombrePh": "Nomi e cognomi",
+"elaboroRuta": "L'escursionista, proprietario di Il mio percorso",
+"elaboroBru": "L'escursionista, proprietario della Bussola",
+"elaboroFin": "Il titolare dei conti",
+"reviso": "Rivisto e accompagnato da (life coach)",
+"revisoPh": "Nome del coach (facoltativo)",
+"firmaReviso": "Firma di chi rivede",
+"subir": "Carica la firma",
+"cambiar": "Cambia",
+"quitar": "Rimuovi",
+"sinFirma": "Senza firma",
+"listo": "Fatto",
+"guardada": "Firma salvata",
+"error": "Impossibile leggere l'immagine",
+"misFirmas": "Le mie firme",
+"titularInforme": "Titolare del rapporto",
+"mensajeDia": "Messaggio del giorno",
+"boton": "Firme e nome",
+"secRuta": "Il mio percorso",
+"secBru": "Bussola 1·9·81",
+"secFin": "Ascesa finanziaria"
 }
 }

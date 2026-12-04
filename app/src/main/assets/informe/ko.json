@@ -376,5 +376,31 @@
 "revisoD": "라이프 코치 · Ruta a la Cima 방법",
 "nota": "SuRoute에서 생성 · Ruta a la Cima 방법의 나침반 1·9·81, 마쓰무라 야스오의 만다라 차트(1979)에서 영감을 받았습니다.",
 "descargar": "PDF 보고서 다운로드"
+},
+"fir": {
+"titulo": "서명과 이름 · {s}",
+"ayuda": "{s} PDF의 표지와 '서명 관리'에 나옵니다. 흰 종이에 한 서명 사진을 올리세요. 흰색은 투명해집니다.",
+"nombre": "당신의 전체 이름(모든 보고서용)",
+"nombrePh": "이름과 성",
+"elaboroRuta": "등반자, 나의 경로의 주인",
+"elaboroBru": "등반자, 나침반의 주인",
+"elaboroFin": "계정 명의자",
+"reviso": "검토 및 동행(라이프 코치)",
+"revisoPh": "코치 이름(선택)",
+"firmaReviso": "검토자 서명",
+"subir": "서명 올리기",
+"cambiar": "바꾸기",
+"quitar": "삭제",
+"sinFirma": "서명 없음",
+"listo": "완료",
+"guardada": "서명을 저장했습니다",
+"error": "이미지를 읽을 수 없습니다",
+"misFirmas": "나의 서명",
+"titularInforme": "보고서 명의자",
+"mensajeDia": "오늘의 메시지",
+"boton": "서명과 이름",
+"secRuta": "나의 경로",
+"secBru": "나침반 1·9·81",
+"secFin": "재정 등반"
 }
 }

@@ -376,5 +376,31 @@
 "revisoD": "人生教练 · Ruta a la Cima 方法",
 "nota": "由 SuRoute 生成 · Ruta a la Cima 方法的罗盘 1·9·81，灵感来自松村宁雄的曼陀罗图（1979）。",
 "descargar": "下载 PDF 报告"
+},
+"fir": {
+"titulo": "签名与姓名 · {s}",
+"ayuda": "它们会出现在{s}PDF 的封面和“签名控制”中。上传一张写在白纸上的签名照片：白色会变成透明。",
+"nombre": "你的全名（用于所有报告）",
+"nombrePh": "姓名",
+"elaboroRuta": "徒步者，我的路线的主人",
+"elaboroBru": "徒步者，罗盘的主人",
+"elaboroFin": "账户持有人",
+"reviso": "审核与陪伴（人生教练）",
+"revisoPh": "教练姓名（可选）",
+"firmaReviso": "审核人签名",
+"subir": "上传签名",
+"cambiar": "更换",
+"quitar": "移除",
+"sinFirma": "未签名",
+"listo": "完成",
+"guardada": "签名已保存",
+"error": "无法读取图片",
+"misFirmas": "我的签名",
+"titularInforme": "报告持有人",
+"mensajeDia": "今日寄语",
+"boton": "签名与姓名",
+"secRuta": "我的路线",
+"secBru": "罗盘 1·9·81",
+"secFin": "财务攀登"
 }
 }
