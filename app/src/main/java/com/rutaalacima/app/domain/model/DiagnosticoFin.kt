@@ -1,0 +1,332 @@
+package com.rutaalacima.app.domain.model
+
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.doubleOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.roundToInt
+import kotlin.math.sqrt
+
+/**
+ * Diagnóstico de salud financiera automático (igual que web/js/59-diagnostico.js y 60-estrategias.js).
+ * Con los datos de la persona arma: rúbrica de 4 dimensiones × 4 niveles, etapa del ascenso (8 campamentos),
+ * diagnóstico escrito por dimensión, alertas, las tres mochilas frente al 50/30/20, categorías con topes, tendencia
+ * y estabilidad, pruebas de resistencia, costo de las deudas, metas, plan de acción con estrategias, ruta en el
+ * tiempo (hitos, patrimonio en dos escenarios, escalones de libertad), compromisos, confiabilidad y glosario.
+ * Los textos vienen de assets/diagnostico/<idioma>.json (los mismos para iPhone); {variables} se llenan aquí.
+ */
+object DiagnosticoFin {
+    /** Textos del diagnóstico en un idioma. [lib] reemplaza estrategias/compromisos/estres si la moderación los editó. */
+    class Textos(private val o: JsonObject) {
+        fun s(vararg ruta: String): String { var e: JsonElement? = o; ruta.forEach { k -> e = (e as? JsonObject)?.get(k) }; return (e as? JsonPrimitive)?.contentOrNull ?: ruta.last() }
+        fun ui(k: String) = s("ui", k)
+        fun lista(k: String): List<String> = (o[k] as? JsonArray)?.map { it.jsonPrimitive.content }.orEmpty()
+        fun obj(k: String): JsonObject? = o[k] as? JsonObject
+        fun arr(k: String): JsonArray = (o[k] as? JsonArray) ?: JsonArray(emptyList())
+        fun con(k: String, v: JsonArray) = Textos(JsonObject(o + (k to v)))
+        companion object { fun de(texto: String) = Textos(Json.parseToJsonElement(texto).jsonObject) }
+    }
+
+    data class Dim(val k: String, val t: String, val q: String, val desc: List<String>, val p: Int, val idx: Int)
+    data class Etapa(val t: String, val a: String, val hecha: Boolean, val ahora: Boolean)
+    data class Moch(val k: String, val nombre: String, val v: Double, val ideal: Double, val ok: Boolean, val txt: String)
+    data class Cat(val nombre: String, val mes: Double, val pctIng: Double, val tope: Double?, val alto: Boolean, val txt: String)
+    data class Tend(val nombre: String, val v: Double?, val subeBien: Boolean)
+    data class Estres(val titulo: String, val txt: String, val estado: Salud.Estado)
+    data class FilaDeuda(val nombre: String, val buena: Boolean, val saldo: Double, val tasa: Double, val cuota: Double, val intMes: Double, val libreEn: String?)
+    data class InfoDeudas(val total: Double, val intMes: Double, val intPct: Double, val cara: String?, val caraTasa: Double, val filas: List<FilaDeuda>, val nota: String)
+    data class FilaMeta(val nombre: String, val avance: Double, val aporte: String, val estado: String)
+    data class Estrategia(val titulo: String, val dim: String, val por: String, val pasos: List<String>, val mide: String, val fuente: String)
+    data class Hito(val fecha: String, val txt: String, val cuando: String)
+    data class Escenario(val nombre: String, val igual: Double, val plan: Double)
+    data class Escalon(val t: String, val mes: String, val cap: String, val ok: Boolean)
+    data class Compromiso(val texto: String, val frec: String, val meta: String)
+    data class Resultado(
+        val isf: Int, val nivel: Int, val resumen: String, val dims: List<Dim>, val etapas: List<Etapa>, val porDim: List<Pair<String, String>>,
+        /** Claves de los indicadores en meta (la pantalla pone su nombre). */
+        val fortalezas: List<String>, val alertas: List<String>, val mochilas: List<Moch>, val cats: List<Cat>, val tendencia: List<Tend>?, val estabilidad: String,
+        val estres: List<Estres>, val deudas: InfoDeudas?, val metas: List<FilaMeta>, val metasNota: String, val plan: List<Pair<String, List<Estrategia>>>,
+        val hitos: List<Hito>, val netoHoy: Double, val escenarios: List<Escenario>, val escalonesAyuda: String, val escalones: List<Escalon>,
+        val compromisos: List<Compromiso>, val revision: String, val confianza: String, val glosario: List<Pair<String, String>>, val metodo: String,
+    )
+
+    private fun lin(v: Double?, malo: Double, bueno: Double): Double? = when {
+        v == null || v.isNaN() -> null
+        v.isInfinite() -> if (bueno > malo) 1.0 else 0.0
+        else -> ((v - malo) / (bueno - malo)).coerceIn(0.0, 1.0)
+    }
+    private fun prom(xs: List<Double?>): Double? = xs.filterNotNull().takeIf { it.isNotEmpty() }?.average()
+    private fun llenar(t: String, vars: Map<String, String>) = Regex("\\{(\\w+)\\}").replace(t) { vars[it.groupValues[1]] ?: it.value }
+
+    /**
+     * @param r la salud del periodo; @param meses los meses del periodo ("aaaa-mm") con su suma; @param todos todas las sumas por día
+     * (para saber qué días tienen algo anotado); @param plata da formato a la plata; @param mesTxt "marzo de 2028" dentro de k meses;
+     * @param fechaTxt la fecha dentro de n días; @param nombreCat nombre de una categoría (tipo, código).
+     */
+    fun de(
+        tx: Textos, r: Salud.Resultado, meses: List<Pair<String, Cuentas.Suma>>, diasConAlgo: Int, diasPeriodo: Int,
+        deudas: List<com.rutaalacima.app.domain.model.Deudas.Hoy>, deudasDatos: com.rutaalacima.app.domain.model.Deudas.Datos, metas: List<MetasFin.Hoy>,
+        plata: (Double) -> String, mesTxt: (Int) -> String, fechaTxt: (Int) -> String, nombreCat: (Cuentas.Tipo, String) -> String,
+    ): Resultado? {
+        val s = r.suma; val isf = r.isf ?: return null; if (s.n == 0 || s.ing <= 0) return null
+        val n = r.meses.coerceAtLeast(1).toDouble(); fun M(v: Double) = v / n
+        fun P(v: Double?) = "${((v ?: 0.0) * 100).roundToInt()} %"
+        fun N1(v: Double) = if (abs(v - v.roundToInt()) < 0.05) "${v.roundToInt()}" else String.format(java.util.Locale.getDefault(), "%.1f", v)
+        fun ind(k: String) = r.indicadores.firstOrNull { it.clave == k }?.valor
+        val ingM = M(s.ing); val gasM = M(s.gas); val ahoM = M(s.aho); val invM = M(s.inv); val genM = M(s.gen); val construyeM = ahoM + invM
+        val verde = (s.mochilas[Cuentas.Mochila.VERDE] ?: 0.0) / s.ing; val amarilla = (s.mochilas[Cuentas.Mochila.AMARILLA] ?: 0.0) / s.ing; val roja = (s.aho + s.inv) / s.ing
+        val fijosM = M(r.fijos); val fondo = ind("fondo"); val emergencia = (fondo ?: 0.0) * fijosM
+        val flujo = ind("flujo"); val liquidez = ind("liquidez"); val gastoIng = ind("gasto"); val tasaAhorro = ind("ahorro"); val cons = ind("construye") ?: 0.0
+        val dti = ind("dti") ?: 0.0; val endeuda = ind("endeuda"); val liqCorr = ind("liqcorr"); val buenas = ind("buenas"); val pasivos = ind("pasivos") ?: 0.0
+        val libertad = ind("libertad"); val netoIng = ind("netoing")
+        val vivas = deudas.filter { it.actual > 0 }; val malas = vivas.filter { it.deuda.tipo != "buena" }
+        val estados = metas.map { it.estado }
+        val penal = maxOf(0.0, verde - 0.5) + maxOf(0.0, amarilla - 0.3) + maxOf(0.0, 0.2 - roja)
+        val pMetas = if (metas.isNotEmpty()) estados.count { it == MetasFin.Estado.LOGRADA || it == MetasFin.Estado.A_TIEMPO }.toDouble() / metas.size else null
+        val pts = mapOf(
+            "gastar" to prom(listOf(lin(flujo, 0.0, 0.2), lin(liquidez, 1.0, 1.2), lin(gastoIng, 1.0, 0.7), lin(penal, 0.3, 0.0))),
+            "ahorrar" to prom(listOf(lin(tasaAhorro, 0.0, 0.1), lin(cons, 0.0, 0.2), lin(fondo ?: 0.0, 0.0, 3.0))),
+            "deber" to prom(listOf(if (vivas.isNotEmpty()) lin(dti, 0.5, 0.2) else 1.0, endeuda?.let { lin(it, 1.0, 0.3) }, liqCorr?.let { lin(it, 0.5, 1.0) }, buenas?.let { lin(it, 0.0, 0.5) })),
+            "crecer" to prom(listOf(lin(pasivos, 0.0, 0.2), lin(libertad, 0.0, 1.0), netoIng?.let { lin(it, 0.0, 1.0) }, pMetas)),
+        )
+        // El nivel de cada dimensión: los mismos criterios que describe su casilla de la rúbrica (0 Sólida … 3 Vulnerable)
+        val fl = flujo ?: 0.0; val gi = gastoIng ?: 1.0; val fo = fondo ?: 0.0; val en = endeuda?.takeIf { it.isFinite() } ?: if (endeuda?.isInfinite() == true) 2.0 else 0.0
+        val metasBien = estados.count { it == MetasFin.Estado.LOGRADA || it == MetasFin.Estado.A_TIEMPO }
+        val nivelK = mapOf(
+            "gastar" to when { fl < 0 -> 3; gi > 0.85 || fl < 0.05 -> 2; gi <= 0.7 && fl >= 0.1 && penal <= 0.05 -> 0; else -> 1 },
+            "ahorrar" to when { cons >= 0.2 && fo >= 3 -> 0; cons >= 0.1 && fo >= 1 -> 1; cons > 0.005 || fo >= 1 -> 2; else -> 3 },
+            "deber" to when { vivas.isEmpty() -> 0; dti > 0.4 || en > 1 -> 3; dti > 0.3 || en > 0.5 -> 2; malas.isNotEmpty() || en > 0.3 -> 1; else -> 0 },
+            "crecer" to when { netoIng == null -> if (r.neto > 0) 2 else 3; netoIng >= 1 && pasivos >= 0.1 -> 0
+                netoIng >= 0.5 && (pasivos > 0 || (metas.isNotEmpty() && metasBien * 2 >= metas.size)) -> 1; r.neto > 0 || metas.isNotEmpty() -> 2; else -> 3 },
+        )
+        val banda = listOf(80 to 100, 60 to 79, 40 to 59, 0 to 39)
+        val dims = listOf("gastar", "ahorrar", "deber", "crecer").map { k ->
+            val idx = nivelK.getValue(k); val (lo, hi) = banda[idx]; val f = (pts[k] ?: 0.5).coerceIn(0.0, 1.0)
+            val d = tx.obj("dims")!![k]!!.jsonObject
+            Dim(k, d["t"]!!.jsonPrimitive.content, d["q"]!!.jsonPrimitive.content, d["desc"]!!.jsonArray.map { it.jsonPrimitive.content }, (lo + f * (hi - lo)).roundToInt(), idx)
+        }
+        // Etapa: el primer campamento que no se cumple
+        val cumple = listOf(flujo != null && flujo >= 0, fo >= 1, malas.isEmpty(), fo >= 3, cons >= 0.2, (netoIng ?: 0.0) >= 1 && en <= 0.3, pasivos >= 0.2, (libertad ?: 0.0) >= 1)
+        val etapa = cumple.indexOfFirst { !it }
+        val etapasTx = tx.arr("etapas").map { it.jsonArray.map { x -> x.jsonPrimitive.content } }
+        val etapas = etapasTx.mapIndexed { i, (t, a) -> Etapa(t, a, cumple[i], i == etapa) }
+
+        val faltaConstr = maxOf(0.0, 0.2 * ingM - construyeM); val deficitM = maxOf(0.0, -(ingM - gasM - ahoM - invM - genM))
+        val falta1 = maxOf(0.0, fijosM - emergencia); val falta3 = maxOf(0.0, 3 * fijosM - emergencia)
+        val excesoAm = maxOf(0.0, amarilla - 0.3) * ingM; val excesoVe = maxOf(0.0, verde - 0.5) * ingM
+        fun cat(t: Cuentas.Tipo, c: String) = s.categorias[t to c] ?: 0.0
+        val hormiga = cat(Cuentas.Tipo.GAS, "hormiga") / (if (s.gas > 0) s.gas else 1.0)
+        val gastosCat = s.categorias.filter { it.key.first == Cuentas.Tipo.GAS && it.value > 0 }.entries.sortedByDescending { it.value }
+        val mesesDef = meses.count { it.second.disponible < 0 }
+        val plan = if (vivas.isNotEmpty()) com.rutaalacima.app.domain.model.Deudas.plan(vivas, deudasDatos.metodo, deudasDatos.extra) else null
+        val metodoTx = tx.s("metodos", deudasDatos.metodo)
+
+        // Lo que va bien y las alertas
+        val fortalezas = r.indicadores.filter { it.estado == Salud.Estado.OK && it.clave !in Salud.NEGOCIO }.map { it.clave }
+        val alertas = buildList {
+            if (deficitM > 0) add(llenar(tx.ui("alDeficit"), mapOf("v" to plata(deficitM))))
+            if (mesesDef > 1) add(llenar(tx.ui("alMesesRojo"), mapOf("n" to "$mesesDef", "total" to "${meses.size}")))
+            if (fo < 1) add(tx.ui("alFondo"))
+            if (dti > 0.4) add(llenar(tx.ui("alDti"), mapOf("v" to P(dti))))
+            if (malas.isNotEmpty()) add(llenar(tx.ui("alConsumo"), mapOf("n" to "${malas.size}", "v" to plata(malas.sumOf { it.actual }))))
+            if (amarilla > 0.35) add(llenar(tx.ui("alAmarilla"), mapOf("v" to P(amarilla))))
+            if (hormiga > 0.08) add(llenar(tx.ui("alHormiga"), mapOf("v" to P(hormiga))))
+            if (endeuda != null && endeuda > 0.5) add(llenar(tx.ui("alEndeuda"), mapOf("v" to if (endeuda.isFinite()) P(endeuda) else "100 %")))
+        }
+        // Un párrafo por dimensión
+        val top = gastosCat.firstOrNull()
+        val txt = mapOf(
+            "gastar" to listOfNotNull(
+                if (deficitM > 0) llenar(tx.ui("gastarDeficit"), mapOf("v" to plata(deficitM))) else llenar(tx.ui("gastarLibre"), mapOf("v" to P(maxOf(0.0, fl)))),
+                llenar(tx.ui("gastar"), mapOf("gasto" to P(gastoIng), "verde" to P(verde), "amarilla" to P(amarilla), "roja" to P(roja))),
+                top?.let { llenar(tx.ui("gastarTop"), mapOf("cat" to nombreCat(Cuentas.Tipo.GAS, it.key.second), "v" to P(it.value / s.gas))) }).joinToString(" "),
+            "ahorrar" to llenar(tx.ui("ahorrar"), mapOf("ahorro" to P(tasaAhorro), "construye" to P(cons))) + " " +
+                (fondo?.let { llenar(tx.ui("ahorrarFondo"), mapOf("v" to N1(it))) } ?: tx.ui("ahorrarSinFondo")),
+            "deber" to if (vivas.isNotEmpty()) llenar(tx.ui("deber"), mapOf("total" to plata(r.pasivos), "n" to "${vivas.size}",
+                    "consumo" to if (malas.isNotEmpty()) llenar(tx.ui("deberConsumo"), mapOf("n" to "${malas.size}")) else "",
+                    "dti" to P(dti), "endeuda" to if (endeuda?.isFinite() == true) P(endeuda) else "100 %")) + " " +
+                (plan?.meses?.let { llenar(tx.ui("deberPlan"), mapOf("metodo" to metodoTx, "fecha" to mesTxt(it))) } ?: tx.ui("deberNoPlan"))
+                else tx.ui("deberSin"),
+            "crecer" to llenar(tx.ui("crecer"), mapOf("neto" to plata(r.neto), "anios" to N1(netoIng ?: 0.0), "pasivos" to P(pasivos), "libertad" to P(minOf(1.0, libertad ?: 0.0)))) + " " +
+                (if (metas.isNotEmpty()) llenar(tx.ui("crecerMetas"), mapOf("n" to "${metas.size}", "ok" to "$metasBien")) else tx.ui("crecerSinMetas")),
+        )
+        val niveles = tx.lista("niveles"); val plural = tx.lista("nivelesPlural")
+        val nivelG = when { isf >= 80 -> 0; isf >= 60 -> 1; isf >= 40 -> 2; else -> 3 }
+        val fuerte = dims.maxBy { it.p }; val debil = dims.minBy { it.p }
+        val resumen = llenar(tx.ui("resumen"), mapOf("isf" to "$isf", "nivel" to plural[nivelG], "texto" to tx.lista("resumenNivel")[nivelG],
+            "fuerte" to fuerte.t, "debil" to debil.t, "etapa" to if (etapa < 0) tx.ui("cumbreTxt") else llenar(tx.ui("etapaTxt"), mapOf("n" to "${etapa + 1}", "nombre" to etapas[etapa].t.lowercase()))))
+        val porDim = dims.map { "${it.t} · ${niveles[it.idx]}." to txt.getValue(it.k) }
+
+        // Análisis a fondo: tendencia, estabilidad, fuentes
+        fun tramo(xs: List<Cuentas.Suma>) = if (xs.isEmpty()) null else Triple(xs.sumOf { it.ing } / xs.size, xs.sumOf { it.gas } / xs.size, xs.sumOf { it.construido } / xs.size)
+        val lm = meses.filter { it.second.n > 0 }
+        val rec = tramo(lm.takeLast(3).map { it.second }); val ant = if (lm.size >= 6) tramo(lm.dropLast(3).takeLast(3).map { it.second }) else null
+        fun cambio(a: Double, b: Double) = if (b != 0.0) (a - b) / b else null
+        val tendencia = if (rec != null && ant != null) listOf(Tend(tx.ui("tendIng"), cambio(rec.first, ant.first), true), Tend(tx.ui("tendGas"), cambio(rec.second, ant.second), false),
+            Tend(tx.ui("tendCon"), cambio(rec.third, ant.third), true)) else null
+        fun cv(vs: List<Double>): Double? { if (vs.size < 2) return null; val m = vs.average(); return if (m != 0.0) sqrt(vs.sumOf { (it - m) * (it - m) } / vs.size) / m else null }
+        val cvIng = cv(lm.map { it.second.ing }); val cvGas = cv(lm.map { it.second.gas })
+        val fuentes = s.categorias.filter { it.key.first == Cuentas.Tipo.ING && it.value > 0 }.entries.sortedByDescending { it.value }.map { nombreCat(Cuentas.Tipo.ING, it.key.second) to it.value / s.ing }
+        fun nomMes(ym: String) = runCatching { java.time.YearMonth.parse(ym).let { y -> java.time.format.DateTimeFormatter.ofPattern("MMMM yyyy", java.util.Locale.getDefault()).format(y) } }.getOrDefault(ym)
+        val mejor = lm.maxByOrNull { it.second.disponible }; val peor = lm.minByOrNull { it.second.disponible }
+        val estabilidad = buildList {
+            if (mejor != null && peor != null && mejor != peor) add(llenar(tx.ui("mejorPeor"), mapOf("mejor" to nomMes(mejor.first), "v1" to plata(mejor.second.disponible), "peor" to nomMes(peor.first),
+                "v2" to if (peor.second.disponible < 0) llenar(tx.ui("faltaron"), mapOf("v" to plata(-peor.second.disponible))) else llenar(tx.ui("quedaron"), mapOf("v" to plata(peor.second.disponible))))))
+            cvIng?.let { add(llenar(tx.ui("ingTxt"), mapOf("e" to tx.ui(if (it < 0.1) "ingMuyEstables" else if (it < 0.25) "ingAlgoVariables" else "ingMuyVariables"), "v" to P(it))) + if (it >= 0.25) " " + tx.ui("ingConsejo") else "") }
+            cvGas?.let { add(llenar(tx.ui("gasTxt"), mapOf("e" to tx.ui(if (it < 0.1) "gasParejos" else if (it < 0.25) "gasPoco" else "gasMucho"), "v" to P(it)))) }
+            if (fuentes.size == 1) add(llenar(tx.ui("fuenteUna"), mapOf("f" to fuentes[0].first)))
+            else if (fuentes.size > 1) add(llenar(tx.ui("fuenteVarias"), mapOf("n" to "${fuentes.size}", "f" to fuentes[0].first, "v" to P(fuentes[0].second))) + if (fuentes[0].second > 0.8) " " + tx.ui("fuenteDepende") else "")
+        }.joinToString(" ")
+        // Mochilas frente al 50/30/20
+        val mochilas = listOf(Triple("verde", verde, 0.5), Triple("amarilla", amarilla, 0.3), Triple("roja", roja, 0.2)).map { (k, v, ideal) ->
+            val tope = k != "roja"; val ok = if (tope) v <= ideal + 0.02 else v >= ideal - 0.02; val ajuste = (if (tope) maxOf(0.0, v - ideal) else maxOf(0.0, ideal - v)) * ingM
+            Moch(k, tx.ui(when (k) { "verde" -> "mochVerde"; "amarilla" -> "mochAmarilla"; else -> "mochRoja" }), v, ideal, ok,
+                llenar(tx.ui(if (tope) "mochTxtHasta" else "mochTxtDesde"), mapOf("v" to P(v), "ideal" to P(ideal))) + if (!ok && ajuste > 1) llenar(tx.ui(if (tope) "mochBaja" else "mochSube"), mapOf("v" to plata(ajuste))) else "")
+        }
+        val topes = mapOf("vivienda" to 0.3, "alimentacion" to 0.15, "transporte" to 0.15, "servicios" to 0.1, "salud" to 0.1, "deudas" to 0.3, "entretenimiento" to 0.05,
+            "restaurantes" to 0.05, "ropa" to 0.05, "suscripciones" to 0.03, "hormiga" to 0.03, "otro" to 0.1)
+        val cats = gastosCat.take(8).map { (k, v) -> val c = k.second; val pi = v / s.ing; val tp = topes[c]
+            Cat(nombreCat(Cuentas.Tipo.GAS, c), M(v), pi, tp, tp != null && pi > tp, if (tp != null && pi > tp) tx.s("topes", c) else tx.ui("sano")) }
+
+        // Deudas
+        val intMes = vivas.sumOf { it.actual * it.deuda.tasa / 100 / 12 }; val cara = vivas.filter { it.deuda.tasa > 0 }.maxByOrNull { it.deuda.tasa }
+        val filas = vivas.map { FilaDeuda(it.deuda.nombre, it.deuda.tipo == "buena", it.actual, it.deuda.tasa, it.deuda.minimo, it.actual * it.deuda.tasa / 1200, plan?.fin?.get(it.deuda.id)?.let(mesTxt)) }
+            .sortedWith(compareByDescending<FilaDeuda> { it.tasa }.thenByDescending { it.saldo })
+        val sinTasa = filas.filter { it.tasa == 0.0 }.map { "«${it.nombre}»" }
+        val deudasInfo = if (vivas.isNotEmpty()) InfoDeudas(r.pasivos, intMes, intMes / ingM, cara?.deuda?.nombre, cara?.deuda?.tasa ?: 0.0, filas,
+            listOfNotNull(llenar(tx.ui("deudaTxt"), mapOf("v" to plata(intMes))), cara?.let { llenar(tx.ui("deudaCaraTxt"), mapOf("d" to it.deuda.nombre, "t" to N1(it.deuda.tasa))) },
+                if (sinTasa.isNotEmpty()) llenar(tx.ui("deudaSinTasa"), mapOf("d" to sinTasa.joinToString(", "))) else null).joinToString(" ")) else null
+        // Metas: las de fecha irreal no se suman
+        val margen = maxOf(0.0, ingM - gasM - genM - ahoM - invM) + ahoM
+        val irreal = metas.associateWith { it.estado != MetasFin.Estado.LOGRADA && (it.estado == MetasFin.Estado.VENCIDA || it.aporteMes > maxOf(margen, ingM * 0.3)) }
+        val aporteMetas = metas.filter { it.estado != MetasFin.Estado.LOGRADA && irreal[it] != true }.sumOf { it.aporteMes }
+        val estadoMeta = { m: MetasFin.Hoy -> tx.s("metasEstado", if (irreal[m] == true) "irreal" else when (m.estado) { MetasFin.Estado.LOGRADA -> "lograda"; MetasFin.Estado.A_TIEMPO -> "atiempo"
+            MetasFin.Estado.ATRASADA -> "atrasada"; MetasFin.Estado.VENCIDA -> "vencida"; MetasFin.Estado.SIN_FECHA -> "sinfecha" }) }
+        val filasMeta = metas.map { FilaMeta(it.meta.nombre, it.pct, if (irreal[it] == true || it.aporteMes <= 0) "—" else llenar(tx.ui("porMes"), mapOf("v" to plata(ceil(it.aporteMes)))), estadoMeta(it)) }
+        val metasNota = listOfNotNull(if (irreal.values.any { it }) tx.ui("metasIrreal") else null,
+            if (aporteMetas > 0) llenar(tx.ui(if (aporteMetas <= margen) "metasCaben" else "metasNoCaben"), mapOf("a" to plata(aporteMetas), "m" to plata(margen))) else null).joinToString(" ")
+
+        // Cifras para la biblioteca de estrategias, compromisos y pruebas de resistencia
+        val ordenPlan = vivas.filter { plan?.fin?.get(it.deuda.id) != null }.sortedBy { plan!!.fin[it.deuda.id]!! }
+        val objetivo = objetivoDeuda(vivas, deudasDatos)
+        val vidaM = gasM + genM
+        val metasMal = estados.count { it == MetasFin.Estado.ATRASADA || it == MetasFin.Estado.VENCIDA }
+        val c = mapOf<String, Double>("ingM" to ingM, "gastoIng" to (gastoIng ?: 0.0), "deficitM" to deficitM, "amarilla" to amarilla, "excesoAm" to excesoAm, "excesoVe" to excesoVe,
+            "vivienda" to cat(Cuentas.Tipo.GAS, "vivienda") / s.ing, "hormiga" to hormiga, "hormigaM" to M(cat(Cuentas.Tipo.GAS, "hormiga")), "suscM" to M(cat(Cuentas.Tipo.GAS, "suscripciones")),
+            "cons" to cons, "construyeM" to construyeM, "fondo" to fo, "fijosM" to fijosM, "emergencia" to emergencia, "falta1" to falta1, "falta3" to falta3,
+            "malas" to malas.size.toDouble(), "nDeudas" to vivas.size.toDouble(), "deudaTotal" to r.pasivos, "extra" to deudasDatos.extra, "dti" to dti,
+            "endeuda" to (endeuda?.takeIf { it.isFinite() } ?: 1.0), "tasaCara" to (cara?.deuda?.tasa ?: 0.0), "cuotaLibre" to (ordenPlan.firstOrNull()?.deuda?.minimo ?: 0.0),
+            "nMetas" to metas.size.toDouble(), "metasMal" to metasMal.toDouble(), "metasIrreales" to if (irreal.values.any { it }) 1.0 else 0.0, "aporteMetas" to aporteMetas, "margen" to margen,
+            "pasivos" to pasivos, "vidaM" to vidaM, "nFuentes" to fuentes.size.toDouble(), "cvIng" to (cvIng ?: 0.0),
+            "nivGastar" to nivelK.getValue("gastar").toDouble(), "nivAhorrar" to nivelK.getValue("ahorrar").toDouble(), "nivDeber" to nivelK.getValue("deber").toDouble(), "libreEn" to (plan?.meses?.toDouble() ?: -1.0),
+            "primeraLibre" to if (ordenPlan.isNotEmpty()) 1.0 else 0.0)
+        val revision = fechaTxt(30)
+        val vars = variables(c, plata, N1 = ::n1, P = { P(it) }, textos = mapOf("libreEn" to (plan?.meses?.let(mesTxt) ?: "—"), "metodo" to metodoLargo(deudasDatos.metodo, tx),
+            "objetivo" to (objetivo?.deuda?.nombre ?: "—"), "cara" to (cara?.deuda?.nombre ?: "—"), "primeraLibre" to (ordenPlan.firstOrNull()?.deuda?.nombre ?: "—"),
+            "revision" to revision, "en15" to fechaTxt(15)))
+        val estrategias = tx.arr("estrategias").map { it.jsonObject }.filter { it.bool("activo") != false && aplica(it.str("cuando"), c) }
+            .sortedByDescending { it.num("prio") }
+        val hz = mapOf(1 to tx.ui("hz1"), 3 to tx.ui("hz3"), 12 to tx.ui("hz12"))
+        val planAccion = listOf(1, 3, 12).map { h -> hz.getValue(h) to estrategias.filter { it.num("h").toInt() == h }.take(3).map { e ->
+            Estrategia(e.str("titulo"), tx.s("dimsCorto", e.str("dim")), llenar(e.str("por"), vars), (e["pasos"] as? JsonArray)?.map { llenar(it.jsonPrimitive.content, vars) }.orEmpty(),
+                llenar(e.str("mide"), vars), e.str("fuente")) } }.filter { it.second.isNotEmpty() }
+        val compromisos = tx.arr("compromisos").map { it.jsonObject }.filter { it.bool("activo") != false && aplica(it.str("cuando"), c) }.sortedByDescending { it.num("prio") }.take(5)
+            .map { Compromiso(llenar(it.str("texto"), vars), it.str("frec"), llenar(it.str("meta"), vars)) }
+        val estres = tx.arr("estres").map { it.jsonObject }.filter { it.bool("activo") != false && (it.str("tipo") != "sube_tasa" || vivas.isNotEmpty()) }.map { e ->
+            val v = e.num("valor"); val t = e.str("titulo")
+            when (e.str("tipo")) {
+                "sin_ingreso" -> { val m = if (vidaM > 0) emergencia / vidaM else 0.0; Estres(t, llenar(tx.ui("esSin"), mapOf("v" to plata(emergencia), "m" to N1(m))), if (m >= 3) Salud.Estado.OK else if (m >= 1) Salud.Estado.MEDIO else Salud.Estado.BAJO) }
+                "baja_ingreso" -> { val f = (1 - v / 100) * ingM - vidaM - construyeM; Estres(t, if (f >= 0) llenar(tx.ui("esBajaOk"), mapOf("v" to plata(f))) else llenar(tx.ui("esBajaMal"), mapOf("v" to plata(-f))),
+                    if (f >= 0) Salud.Estado.OK else if ((1 - v / 100) * ingM - vidaM >= 0) Salud.Estado.MEDIO else Salud.Estado.BAJO) }
+                "sube_gasto" -> { val f = ingM - vidaM * (1 + v / 100) - construyeM; Estres(t, if (f >= 0) llenar(tx.ui("esSubeOk"), mapOf("v" to plata(f))) else llenar(tx.ui("esSubeMal"), mapOf("v" to plata(-f))), if (f >= 0) Salud.Estado.OK else Salud.Estado.BAJO) }
+                "sube_tasa" -> { val m = r.pasivos * v / 100 / 12; Estres(t, llenar(tx.ui("esTasa"), mapOf("v" to plata(m), "p" to P(m / ingM))), if (m / ingM < 0.03) Salud.Estado.OK else Salud.Estado.MEDIO) }
+                else -> { val g = fijosM * (if (v > 0) v else 1.0); Estres(t, if (emergencia >= g) llenar(tx.ui("esImpreOk"), mapOf("v" to plata(g))) else llenar(tx.ui("esImpreMal"), mapOf("v" to plata(g - emergencia))), if (emergencia >= g) Salud.Estado.OK else Salud.Estado.BAJO) }
+            }
+        }
+        // Ruta en el tiempo
+        fun cuando(k: Int) = when { k <= 1 -> tx.ui("enEsteMes"); k < 24 -> llenar(tx.ui("enMeses"), mapOf("n" to "$k")); else -> llenar(tx.ui("enAnios"), mapOf("n" to N1(k / 12.0))) }
+        val hitosL = buildList {
+            if (falta1 > 0 && ahoM > 0) add(ceil(falta1 / ahoM).toInt() to tx.ui("hitoColchon"))
+            if (falta3 > 0 && ahoM > 0) add(ceil(falta3 / ahoM).toInt() to tx.ui("hitoFondo3"))
+            ordenPlan.forEach { x -> add(plan!!.fin[x.deuda.id]!! to llenar(tx.ui("hitoDeuda"), mapOf("d" to x.deuda.nombre)) + if (x.deuda.minimo > 0) llenar(tx.ui("hitoLibera"), mapOf("v" to plata(x.deuda.minimo))) else "") }
+            if (plan?.meses != null && vivas.size > 1) add(plan.meses to tx.ui("hitoLibre"))
+            metas.filter { it.estado != MetasFin.Estado.LOGRADA && it.llegaEn != null }.forEach { add(it.llegaEn!! to llenar(tx.ui("hitoMeta"), mapOf("m" to it.meta.nombre))) }
+            if (cons < 0.2) add(ceil((0.2 - cons) * 100).toInt() to tx.ui("hito20"))
+        }.sortedBy { it.first }.take(10).map { (k, t) -> Hito(mesTxt(k), t, cuando(k)) }
+        fun amort(a: Int) = vivas.sumOf { x -> val cap = maxOf(0.0, x.deuda.minimo - x.actual * x.deuda.tasa / 1200); minOf(x.actual, cap * 12 * a) }
+        fun igual(a: Int) = r.neto + construyeM * 12 * a + amort(a)
+        fun conPlan(a: Int): Double { var ex = 0.0; for (m in 1..12 * a) ex += minOf(faltaConstr, ingM * 0.01 * m)
+            val lib = ordenPlan.sumOf { it.deuda.minimo * maxOf(0, 12 * a - plan!!.fin[it.deuda.id]!!) }; return igual(a) + ex + lib }
+        val escenarios = listOf(1, 3, 5).map { a -> Escenario(if (a == 1) tx.ui("unAnio") else llenar(tx.ui("nAnios"), mapOf("n" to "$a")), igual(a), conPlan(a)) }
+        val pasivoM = M(cat(Cuentas.Tipo.ING, "pasivo"))
+        val escalones = listOf(0.1, 0.25, 0.5, 1.0).map { p -> Escalon(llenar(tx.ui("escT"), mapOf("p" to P(p))), llenar(tx.ui("escMes"), mapOf("v" to plata(vidaM * p))),
+            llenar(tx.ui("escCap"), mapOf("v" to plata(vidaM * p * 12 / 0.04))), vidaM > 0 && pasivoM >= vidaM * p) }
+        val escAyuda = llenar(tx.ui("ayudaEscalones"), mapOf("v" to plata(pasivoM), "p" to P(if (vidaM > 0) minOf(1.0, pasivoM / vidaM) else 0.0)))
+        // Confiabilidad
+        val pct = diasConAlgo.toDouble() / diasPeriodo.coerceAtLeast(1)
+        val conf = when { lm.size >= 6 && pct >= 0.3 -> "confAlta"; lm.size >= 3 -> "confMedia"; else -> "confBaja" }
+        val confianza = llenar(tx.ui("conf"), mapOf("n" to tx.ui(conf))) + " " + llenar(tx.ui("confTxt"), mapOf("m" to "${lm.size}", "d" to "$diasConAlgo", "p" to P(pct))) + " " + tx.ui(if (conf == "confAlta") "confBien" else "confMas")
+        val glosario = tx.arr("glosario").map { it.jsonArray.let { a -> a[0].jsonPrimitive.content to a[1].jsonPrimitive.content } }
+        return Resultado(isf, nivelG, resumen, dims, etapas, porDim, fortalezas, alertas, mochilas, cats, tendencia, estabilidad, estres, deudasInfo, filasMeta, metasNota, planAccion,
+            hitosL, r.neto, escenarios, escAyuda, escalones, compromisos, revision, confianza, glosario, tx.ui("metodo"))
+    }
+
+    private fun n1(v: Double) = if (abs(v - v.roundToInt()) < 0.05) "${v.roundToInt()}" else String.format(java.util.Locale.getDefault(), "%.1f", v)
+    private fun metodoLargo(m: String, tx: Textos) = tx.s("metodosLargo", m).takeIf { it != m } ?: tx.s("metodos", m)
+    private fun JsonObject.str(k: String) = (this[k] as? JsonPrimitive)?.contentOrNull.orEmpty()
+    private fun JsonObject.num(k: String) = (this[k] as? JsonPrimitive)?.doubleOrNull ?: 0.0
+    private fun JsonObject.bool(k: String) = (this[k] as? JsonPrimitive)?.contentOrNull?.toBooleanStrictOrNull()
+
+    /** La deuda que recibe el dinero extra: la primera según el método, entre todas (igual que el plan de pagos). */
+    fun objetivoDeuda(vivas: List<com.rutaalacima.app.domain.model.Deudas.Hoy>, d: com.rutaalacima.app.domain.model.Deudas.Datos): com.rutaalacima.app.domain.model.Deudas.Hoy? {
+        if (vivas.isEmpty()) return null
+        val ex = maxOf(0.0, d.extra); fun rapida(x: com.rutaalacima.app.domain.model.Deudas.Hoy) = x.actual <= 3 * (x.deuda.minimo + ex)
+        val orden: Comparator<com.rutaalacima.app.domain.model.Deudas.Hoy> = when (d.metodo) {
+            "bola" -> compareBy { it.actual }
+            "flujo" -> compareBy<com.rutaalacima.app.domain.model.Deudas.Hoy> { if (it.deuda.minimo > 0) it.actual / it.deuda.minimo else Double.MAX_VALUE }.thenByDescending { it.deuda.tasa }
+            "hibrido" -> compareByDescending<com.rutaalacima.app.domain.model.Deudas.Hoy> { rapida(it) }.thenBy { if (rapida(it)) it.actual else 0.0 }.thenByDescending { if (rapida(it)) 0.0 else it.deuda.tasa }.thenBy { it.actual }
+            "propio" -> compareBy { vivas.indexOf(it) }
+            else -> compareByDescending<com.rutaalacima.app.domain.model.Deudas.Hoy> { it.deuda.tasa }.thenBy { it.actual }
+        }
+        return vivas.sortedWith(orden).first()
+    }
+
+    /** Las condiciones «cuándo aplica» (las mismas claves que la web). */
+    fun aplica(k: String, c: Map<String, Double>): Boolean { fun v(x: String) = c[x] ?: 0.0
+        return when (k) {
+            "siempre" -> true; "deficit" -> v("deficitM") > 0; "gastar_fragil" -> v("nivGastar") >= 2; "gastar_no_solida" -> v("nivGastar") >= 1; "gastar_bien" -> v("nivGastar") <= 1
+            "amarilla_alta" -> v("excesoAm") > 0; "hormiga" -> v("hormiga") > 0.03 || v("suscM") > 0; "fijos_altos" -> v("excesoVe") > 0 || v("vivienda") > 0.3
+            "ahorro_bajo" -> v("cons") < 0.2; "ahorro_en_camino" -> v("cons") > 0 && v("cons") < 0.2; "fondo_bajo" -> v("fondo") < 3; "fondo_sobra" -> v("fondo") > 6
+            "ahorrar_fragil" -> v("nivAhorrar") >= 2; "ahorrar_o_gastar" -> v("nivAhorrar") >= 1 || v("nivGastar") >= 1; "deudas_consumo" -> v("malas") > 0
+            "deber_fragil" -> v("nivDeber") >= 2 || v("malas") > 0; "deuda_cara" -> v("dti") > 0.3 || v("tasaCara") > 20; "tiene_deudas" -> v("nDeudas") > 0
+            "deuda_liberada" -> v("primeraLibre") > 0; "deuda_grande" -> v("deudaTotal") > v("ingM") * 12
+            "metas_revisar" -> v("nMetas") == 0.0 || v("metasMal") > 0 || v("metasIrreales") > 0; "sin_pasivos" -> v("pasivos") < 0.05
+            "listo_invertir" -> v("fondo") >= 3 && v("cons") >= 0.1; "una_fuente" -> v("nFuentes") <= 1 || v("cvIng") > 0.25
+            else -> false
+        }
+    }
+
+    /** Las {variables} de los textos de la biblioteca (las mismas de la web). */
+    private fun variables(c: Map<String, Double>, plata: (Double) -> String, N1: (Double) -> String, P: (Double) -> String, textos: Map<String, String>): Map<String, String> {
+        fun v(x: String) = c[x] ?: 0.0
+        return mapOf("ingreso" to plata(v("ingM")), "gasto_pct" to P(v("gastoIng")), "deficit" to plata(v("deficitM")), "verde_ideal" to plata(v("ingM") * 0.5), "amarilla_ideal" to plata(v("ingM") * 0.3),
+            "roja_ideal" to plata(v("ingM") * 0.2), "amarilla_pct" to P(v("amarilla")), "exceso_amarilla" to plata(v("excesoAm")), "tope_semanal" to plata(v("ingM") * 0.3 / 4.3),
+            "exceso_verde" to plata(v("excesoVe")), "vivienda_pct" to P(v("vivienda")), "hormiga_mes" to plata(v("hormigaM")), "suscripciones_mes" to plata(v("suscM")), "tope_hormiga" to plata(v("ingM") * 0.03),
+            "valor_hora" to plata(v("ingM") / 192), "ahorro_pct" to P(v("cons")), "aporte_inicial" to plata(maxOf(v("construyeM"), v("ingM") * 0.1)), "aporte_10" to plata(v("ingM") * 0.1),
+            "meses_al_20" to "${maxOf(0, ceil((0.2 - v("cons")) * 100).toInt())}", "fondo_meses" to N1(v("fondo")), "gasto_fijo_mes" to plata(v("fijosM")), "fondo_3" to plata(v("fijosM") * 3),
+            "fondo_6" to plata(v("fijosM") * 6), "falta_1mes" to plata(v("falta1")), "falta_3meses" to plata(v("falta3")), "aporte_fondo" to plata(maxOf(v("falta3") / 12, v("ingM") * 0.05)),
+            "excedente_fondo" to plata(v("emergencia") - v("fijosM") * 6), "deudas_consumo" to "${v("malas").toInt()}", "deuda_total" to plata(v("deudaTotal")), "libre_en" to textos.getValue("libreEn"),
+            "metodo" to textos.getValue("metodo"), "deuda_objetivo" to textos.getValue("objetivo"), "abono_extra" to plata(if (v("extra") > 0) v("extra") else v("ingM") * 0.05),
+            "dti_pct" to P(v("dti")), "endeuda_pct" to P(v("endeuda")), "deuda_cara" to textos.getValue("cara"), "tasa_cara" to "${N1(v("tasaCara"))} %",
+            "deuda_liberada" to textos.getValue("primeraLibre"), "cuota_liberada" to plata(v("cuotaLibre")), "metas_atrasadas" to "${v("metasMal").toInt()}", "aporte_metas" to plata(v("aporteMetas")),
+            "margen" to plata(v("margen")), "pasivo_10" to plata(v("vidaM") * 0.1), "revision" to textos.getValue("revision"), "fecha_15" to textos.getValue("en15"))
+    }
+}

@@ -212,7 +212,7 @@ fun BarraPeso(r: Salud.Resultado, plata: (Double) -> String) {
 
 /** Un indicador: nombre, valor y estado; el riel con la zona buena, la meta y el avance. */
 @Composable
-fun Medidor(i: Salud.Indicador, nombre: String, ayuda: String, valor: String) {
+fun Medidor(i: Salud.Indicador, nombre: String, ayuda: String, valor: String, ficha: (@Composable () -> Unit)? = null) {
     val e = ESCALAS[i.clave]
     val colorValor = when (i.estado) { Salud.Estado.OK -> ST_OK; Salud.Estado.BAJO -> ST_BAJO; else -> MaterialTheme.colorScheme.onSurface }
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerLowest)
@@ -246,6 +246,7 @@ fun Medidor(i: Salud.Indicador, nombre: String, ayuda: String, valor: String) {
                 withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)) { append(stringResource(R.string.cu_meta, meta)) }
             }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else Text(ayuda, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+        ficha?.invoke()
     }
 }
 

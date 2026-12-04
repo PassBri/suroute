@@ -1,0 +1,1236 @@
+{
+ "niveles": [
+  "Sólida",
+  "Estable",
+  "Frágil",
+  "Vulnerable"
+ ],
+ "nivelesPlural": [
+  "sólidas",
+  "estables",
+  "frágiles",
+  "vulnerables"
+ ],
+ "dims": {
+  "gastar": {
+   "t": "Gastar con equilibrio",
+   "q": "¿Tu estilo de vida cabe en tus ingresos?",
+   "desc": [
+    "Entra más de lo que sale con margen: tus gastos se quedan cerca del 70 % de tus ingresos y respetas el 50/30/20.",
+    "Cubres todo lo que sale y te queda algo libre, aunque alguna mochila se pasa de su ideal.",
+    "Llegas justo a fin de mes: casi todo lo que entra se va en gastos.",
+    "Sale más de lo que entra: estás en déficit y cubres la diferencia con ahorro o con deuda."
+   ]
+  },
+  "ahorrar": {
+   "t": "Ahorrar y protegerte",
+   "q": "¿Te pagas primero y tienes un colchón?",
+   "desc": [
+    "Separas el 20 % o más para tu futuro y tu fondo de emergencia cubre 3 meses o más.",
+    "Ahorras con constancia y tienes un colchón, pero aún no llegas al 20 % o a los 3 meses.",
+    "Ahorras poco o de vez en cuando; un imprevisto te pondría en aprietos.",
+    "No queda nada para tu futuro ni para emergencias."
+   ]
+  },
+  "deber": {
+   "t": "Deber con inteligencia",
+   "q": "¿Tus deudas están bajo control?",
+   "desc": [
+    "No tienes deudas, o son pocas, productivas y cuestan menos del 30 % de tu ingreso.",
+    "Tus cuotas son manejables, aunque hay deudas de consumo que conviene cerrar.",
+    "Tus deudas aprietan: cuotas altas o deudas grandes frente a lo que tienes.",
+    "Sobreendeudamiento: las cuotas pasan del 40 % del ingreso o debes más de lo que tienes."
+   ]
+  },
+  "crecer": {
+   "t": "Planear y crecer",
+   "q": "¿Tu patrimonio crece y trabaja para ti?",
+   "desc": [
+    "Tu patrimonio supera un año de ingresos y tienes ingresos que no dependen de tu tiempo.",
+    "Tu patrimonio crece y tienes metas en marcha; los ingresos pasivos apenas empiezan.",
+    "Has construido poco patrimonio y casi todo depende de tu trabajo.",
+    "Aún no hay patrimonio ni un plan para hacerlo crecer."
+   ]
+  }
+ },
+ "etapas": [
+  [
+   "Equilibrio",
+   "Que no salga más de lo que entra."
+  ],
+  [
+   "Primer colchón",
+   "Un mes de gastos fijos guardado para emergencias."
+  ],
+  [
+   "Fuera de deudas malas",
+   "Cerrar las deudas de consumo que solo cuestan."
+  ],
+  [
+   "Fondo completo",
+   "De 3 a 6 meses de gastos fijos a la mano."
+  ],
+  [
+   "Pagarte primero",
+   "El 20 % de lo que entra va a ahorro e inversión."
+  ],
+  [
+   "Patrimonio sólido",
+   "Un año de ingresos construido y poca deuda."
+  ],
+  [
+   "Dinero que trabaja",
+   "El 20 % de tus ingresos llega sin tu tiempo."
+  ],
+  [
+   "Cumbre: libertad financiera",
+   "Tus ingresos pasivos pagan tu vida."
+  ]
+ ],
+ "resumenNivel": [
+  "Tienes una base firme: gastas con medida, te pagas primero y tu patrimonio crece. El reto ahora es que tu dinero trabaje más que tú.",
+  "Vas bien encaminado: cubres tus gastos y construyes algo cada mes, pero hay puntos que, si se descuidan, pueden frenar tu ascenso.",
+  "Te sostienes, pero con poco margen: un imprevisto podría desbalancearte. Con unos pocos ajustes puedes pasar a una base estable.",
+  "Tus finanzas necesitan atención ahora: hoy es más fácil retroceder que avanzar. La buena noticia es que el primer paso es claro y está a tu alcance."
+ ],
+ "topes": {
+  "vivienda": "La vivienda no debería pasar del 30 % de tus ingresos. Si se pasa, revisa arriendo, administración o compartir gastos.",
+  "alimentacion": "La comida de la casa suele quedar entre el 10 y el 15 %. Planear el menú y hacer lista de mercado baja este rubro.",
+  "transporte": "El transporte sano está por debajo del 15 %. Mira seguros, combustible, parqueaderos o alternativas como compartir viaje.",
+  "servicios": "Los servicios básicos suelen estar cerca del 5 al 10 %. Revisa planes de internet y celular que no uses completos.",
+  "salud": "La salud es prioridad; si pesa mucho, revisa si te conviene un seguro o plan complementario.",
+  "deudas": "Los pagos de deuda por encima del 30 % de tu ingreso frenan todo lo demás. Prioriza cerrar las de consumo.",
+  "entretenimiento": "El entretenimiento por encima del 5 % merece un tope mensual: diviértete con un presupuesto fijo.",
+  "restaurantes": "Comer fuera por encima del 5 % es de los gastos más fáciles de bajar sin sacrificar mucho.",
+  "ropa": "La ropa por encima del 5 % sugiere compras impulsivas: espera 72 horas antes de comprar.",
+  "suscripciones": "Revisa cada suscripción: cancela las que no usaste el último mes.",
+  "hormiga": "Los gastos hormiga parecen pequeños pero suman: anótalos una semana y ponles tope.",
+  "otro": "Mucho dinero en «Otro gasto» impide analizar: clasifica mejor esos movimientos."
+ },
+ "glosario": [
+  [
+   "Flujo neto",
+   "Lo que queda libre de lo que entra después de todo lo que sale."
+  ],
+  [
+   "Patrimonio neto",
+   "Lo que tienes menos lo que debes."
+  ],
+  [
+   "Fondo de emergencia",
+   "Dinero a la mano solo para imprevistos: de 3 a 6 meses de gastos fijos."
+  ],
+  [
+   "Ingreso pasivo",
+   "El que llega sin cambiar tu tiempo por él: rentas, intereses, dividendos."
+  ],
+  [
+   "Deuda buena y mala",
+   "Buena: produce o te hace crecer (negocio, estudio, vivienda). Mala: consumo que solo cuesta intereses."
+  ],
+  [
+   "Regla 50/30/20",
+   "50 % para lo esencial, 30 % para gastos variables y 20 % para tu futuro."
+  ],
+  [
+   "Pagarse primero",
+   "Apartar el ahorro el día que te pagan, antes de gastar."
+  ],
+  [
+   "Regla del 4 %",
+   "Si retiras cada año el 4 % de tu dinero invertido, en la mayoría de escenarios históricos alcanza para toda la vida."
+  ]
+ ],
+ "metodos": {
+  "avalancha": "avalancha",
+  "bola": "bola de nieve",
+  "flujo": "flujo de caja",
+  "hibrido": "híbrido",
+  "propio": "tu propio orden"
+ },
+ "estados": {
+  "ok": "Bien",
+  "medio": "Atención",
+  "bajo": "Por mejorar"
+ },
+ "metasEstado": {
+  "lograda": "¡Lograda!",
+  "atiempo": "Vas a tiempo",
+  "atrasada": "Atrasada",
+  "vencida": "Se pasó la fecha",
+  "sinfecha": "Sin fecha",
+  "irreal": "Fecha irreal: ponle una nueva"
+ },
+ "ui": {
+  "titulo": "Diagnóstico de tu salud financiera",
+  "subtitulo": "Se escribe solo con tus datos · cambia cuando cambian tus cifras",
+  "resumen": "Tu Índice de Salud Financiera es {isf} de 100: finanzas {nivel}. {texto} Tu punto más fuerte es «{fuerte}» y el que más te frena es «{debil}». {etapa}",
+  "etapaTxt": "Estás en el campamento {n} de 8: {nombre}.",
+  "cumbreTxt": "Ya llegaste a la cumbre: tus ingresos pasivos pagan tu vida.",
+  "de100": "de 100",
+  "hDims": "Tus cuatro dimensiones",
+  "hRubrica": "Rúbrica de evaluación",
+  "ayudaRubrica": "Cada fila es una dimensión de tus finanzas y cada columna un nivel. La casilla marcada es donde estás hoy según tus datos.",
+  "estasAqui": "Estás aquí",
+  "hEtapa": "Tu etapa del ascenso",
+  "ayudaEtapa": "Ocho campamentos en orden. Se sube uno a la vez: saltarse uno suele hacer resbalar.",
+  "hPorDim": "Diagnóstico por dimensión",
+  "gastarDeficit": "Cada mes salen en promedio {v} más de lo que entra.",
+  "gastarLibre": "De cada peso que entra te quedan {v} libres después de todo lo que sale.",
+  "gastar": "Tus gastos son el {gasto} de tus ingresos (sano: 70 % o menos). En tus tres mochilas: verde {verde} (ideal 50 %), amarilla {amarilla} (ideal 30 %) y roja {roja} (ideal 20 % o más).",
+  "gastarTop": "Tu mayor gasto es {cat}: el {v} de lo que gastas.",
+  "ahorrar": "Ahorras el {ahorro} y, sumando la inversión, el {construye} de lo que entra (meta: 20 %).",
+  "ahorrarFondo": "Tu fondo de emergencia cubre {v} meses de gastos fijos (meta: de 3 a 6).",
+  "ahorrarSinFondo": "Aún no se puede medir tu fondo de emergencia: anota tus gastos fijos (mochila verde).",
+  "deber": "Debes {total} en {n} deudas{consumo}. Tus cuotas son el {dti} de tu ingreso y debes el {endeuda} de lo que tienes.",
+  "deberConsumo": ", {n} de consumo",
+  "deberPlan": "Con tu plan ({metodo}) quedas libre en {fecha}.",
+  "deberNoPlan": "Con los pagos de hoy la deuda no baja: hay que subir el pago o renegociar.",
+  "deberSin": "No tienes deudas activas: es una de las mejores bases para crecer. Si algún día te endeudas, que sea para algo que produzca (negocio, estudio, vivienda).",
+  "crecer": "Tu patrimonio neto es de {neto}, el equivalente a {anios} años de ingresos. Tus ingresos pasivos son el {pasivos} de lo que entra y pagan el {libertad} de tu costo de vida.",
+  "crecerMetas": "Tienes {n} metas financieras; {ok} van a tiempo o están logradas.",
+  "crecerSinMetas": "Aún no tienes metas financieras con fecha: escribir una es el primer paso para que el ahorro tenga destino.",
+  "hBien": "Lo que va bien",
+  "hAlertas": "Alertas",
+  "alDeficit": "Sale más de lo que entra: en promedio te faltan {v} al mes.",
+  "alMesesRojo": "{n} de {total} meses cerraron en rojo.",
+  "alFondo": "No tienes ni un mes de gastos fijos guardado para emergencias.",
+  "alDti": "Tus cuotas de deuda se llevan el {v} de tu ingreso (el límite sano es 30 %).",
+  "alConsumo": "Tienes {n} deudas de consumo por {v}.",
+  "alAmarilla": "Los gastos variables (mochila amarilla) llegan al {v} de tus ingresos; el ideal es 30 %.",
+  "alHormiga": "Los gastos hormiga son el {v} de tus gastos.",
+  "alEndeuda": "Debes el {v} de lo que tienes.",
+  "hMochilas": "Tus tres mochilas frente al 50/30/20",
+  "ayudaMochilas": "La regla 50/30/20: la mitad para lo esencial, un 30 % para gustos y gastos variables y al menos un 20 % para tu futuro.",
+  "mochVerde": "Mochila verde · lo esencial",
+  "mochAmarilla": "Mochila amarilla · gastos variables",
+  "mochRoja": "Mochila roja · tu futuro",
+  "mochTxtHasta": "{v} de tus ingresos · ideal hasta {ideal}",
+  "mochTxtDesde": "{v} de tus ingresos · ideal desde {ideal}",
+  "mochBaja": " · baja {v} al mes",
+  "mochSube": " · sube {v} al mes",
+  "hCats": "En qué se va tu dinero",
+  "ayudaCats": "Tus mayores gastos, cuánto pesan sobre tus ingresos y qué conviene revisar.",
+  "colCategoria": "Categoría",
+  "colMes": "Al mes",
+  "colPctIng": "% del ingreso",
+  "colLectura": "Lectura",
+  "tope": "tope {v}",
+  "sano": "Dentro de lo sano.",
+  "hTendencia": "Tendencia y estabilidad",
+  "tendIng": "Ingresos",
+  "tendGas": "Gastos",
+  "tendCon": "Ahorro + inversión",
+  "tendSub": "últimos 3 meses frente a los 3 anteriores",
+  "tendFalta": "Con 6 meses o más de registro verás aquí si tus ingresos, gastos y ahorro van subiendo o bajando.",
+  "mejorPeor": "Tu mejor mes fue {mejor} (te quedaron {v1}) y el más difícil {peor} ({v2}).",
+  "faltaron": "faltaron {v}",
+  "quedaron": "te quedaron {v}",
+  "ingMuyEstables": "muy estables",
+  "ingAlgoVariables": "algo variables",
+  "ingMuyVariables": "muy variables",
+  "ingTxt": "Tus ingresos son {e} (cambian {v} de un mes a otro).",
+  "ingConsejo": "Con ingresos así, conviene un fondo de emergencia de 6 meses y presupuestar con tu mes más bajo.",
+  "gasParejos": "se mantienen parejos",
+  "gasPoco": "varían un poco",
+  "gasMucho": "cambian mucho",
+  "gasTxt": "Tus gastos {e} de mes a mes ({v}).",
+  "fuenteUna": "Todo tu ingreso viene de una sola fuente ({f}): si falla, se detiene todo.",
+  "fuenteVarias": "Tu ingreso viene de {n} fuentes; la principal ({f}) aporta el {v}.",
+  "fuenteDepende": "Aún dependes mucho de ella.",
+  "hEstres": "Pruebas de resistencia",
+  "ayudaEstres": "Qué pasaría con tus finanzas si algo cambia. Así se ve qué tan preparado estás.",
+  "esSin": "Con lo que tienes a la mano ({v}) cubrirías {m} meses de todos tus gastos.",
+  "esBajaOk": "Seguirías cubriendo todo y te quedarían {v} al mes.",
+  "esBajaMal": "Te faltarían {v} al mes: tendrías que recortar ahorro o gastos.",
+  "esSubeOk": "Lo absorberías: te quedarían {v} libres al mes.",
+  "esSubeMal": "Entrarías en déficit de {v} al mes.",
+  "esTasa": "Tus intereses subirían cerca de {v} al mes ({p} de tu ingreso).",
+  "esImpreOk": "Lo pagarías con tu fondo ({v}) sin endeudarte.",
+  "esImpreMal": "Te faltarían {v}: tendrías que endeudarte.",
+  "hDeudas": "Lo que te cuestan tus deudas",
+  "deudaTotal": "Debes en total",
+  "deudaInt": "Intereses al mes (aprox.)",
+  "deudaIntPct": "{v} de tu ingreso",
+  "deudaCara": "Tu deuda más cara",
+  "anual": "{v} % anual",
+  "colDeuda": "Deuda",
+  "colTipo": "Tipo",
+  "colDebes": "Debes hoy",
+  "colTasa": "Interés anual",
+  "colCuota": "Cuota",
+  "colIntMes": "Intereses al mes",
+  "colLibre": "Libre en",
+  "buena": "Buena · produce",
+  "consumo": "Consumo",
+  "sinDato": "sin dato",
+  "deudaTxt": "Cada mes pagas unos {v} solo en intereses: dinero que no construye nada.",
+  "deudaCaraTxt": "Cada peso extra que abones a «{d}» te ahorra el {t} % anual.",
+  "deudaSinTasa": "Para calcular bien los intereses, anota la tasa de {d} en Salir de deudas.",
+  "hMetas": "Tus metas financieras",
+  "colMeta": "Meta",
+  "colAvance": "Avance",
+  "colAporte": "Aporte que pide",
+  "colEstado": "Estado",
+  "porMes": "{v}/mes",
+  "metasIrreal": "Las metas con fecha irreal piden todo de una vez y no se cuentan: muévelas a una fecha alcanzable.",
+  "metasCaben": "Tus metas piden {a} al mes y tu margen (ahorro + lo libre) es de {m}: caben.",
+  "metasNoCaben": "Tus metas piden {a} al mes, pero tu margen es de {m}: ajusta fechas o prioriza una.",
+  "hPlan": "Plan de acción: tus estrategias",
+  "ayudaPlan": "Estrategias elegidas para tu caso, de la más urgente a la menos. Cada una trae los pasos para hacerla y cómo saber que funciona.",
+  "hz1": "Este mes",
+  "hz3": "En los próximos 3 meses",
+  "hz12": "En los próximos 12 meses",
+  "funciona": "Sabrás que funciona cuando:",
+  "fuente": "Fuente:",
+  "hRuta": "Tu ruta en el tiempo",
+  "ayudaRuta": "Lo que vas a ir logrando y cuándo, si sigues a tu ritmo actual.",
+  "rutaVacia": "Aún no hay hitos con fecha: anota tu ahorro, tus deudas y tus metas para verlos aquí.",
+  "hitoColchon": "Primer colchón: un mes de gastos fijos guardado",
+  "hitoFondo3": "Fondo de emergencia de 3 meses completo",
+  "hitoDeuda": "Terminas de pagar «{d}»",
+  "hitoLibera": ": se liberan {v} al mes",
+  "hitoLibre": "Libre de todas tus deudas",
+  "hitoMeta": "Logras tu meta «{m}» a tu ritmo actual",
+  "hito20": "Llegas al 20 % para tu futuro, subiendo un punto de ahorro cada mes",
+  "enEsteMes": "este mes",
+  "enMeses": "en {n} meses",
+  "enAnios": "en {n} años",
+  "hEscenarios": "Tu patrimonio neto: si sigues igual o si sigues el plan",
+  "colDentro": "Dentro de",
+  "colIgual": "Si sigues igual",
+  "colPlan": "Si sigues el plan",
+  "colDif": "Diferencia",
+  "hoy": "Hoy",
+  "unAnio": "1 año",
+  "nAnios": "{n} años",
+  "ayudaEscenarios": "«Si sigues igual»: lo que ya ahorras e inviertes más lo que bajan tus deudas con cada cuota. «Si sigues el plan»: además subes un punto de ahorro cada mes hasta el 20 % y, al terminar cada deuda, llevas su cuota al ahorro. No cuenta rendimientos ni inflación.",
+  "hEscalones": "Escalones hacia la libertad financiera",
+  "ayudaEscalones": "Hoy tus ingresos pasivos son {v} al mes ({p} de tu costo de vida). La libertad no es un salto: se sube por escalones.",
+  "escT": "{p} de tu vida",
+  "escMes": "Ingreso pasivo de {v} al mes",
+  "escCap": "Requiere unos {v} invertidos (regla del 4 %)",
+  "logrado": "✓ Logrado",
+  "hComp": "Mis compromisos",
+  "ayudaComp": "Compromisos elegidos según tu evaluación: concretos, medibles y con fecha. Lo que se escribe y se firma, se cumple más.",
+  "colComp": "Me comprometo a…",
+  "colFrec": "Cada cuánto",
+  "colMetaC": "Meta",
+  "colOk": "Cumplido",
+  "firma": "Mi firma",
+  "fecha": "Fecha",
+  "revision": "Próxima revisión",
+  "conf": "Confiabilidad del análisis: {n}.",
+  "confAlta": "alta",
+  "confMedia": "media",
+  "confBaja": "baja",
+  "confTxt": "Se basa en {m} meses con movimientos y en {d} días con algo anotado ({p} de los días).",
+  "confBien": "Tus datos alcanzan para un diagnóstico sólido.",
+  "confMas": "Mientras más días registres, más exacto será este análisis.",
+  "hGlosario": "Glosario",
+  "metodo": "Cómo se calcula. Cada dimensión se ubica en la rúbrica con los mismos criterios que describe su casilla (por ejemplo, gastos sobre ingresos, déficit, meses de fondo, cuotas de deuda, patrimonio frente a ingresos). El puntaje de 0 a 100 indica dónde estás dentro de ese nivel. Los niveles siguen los cortes de la FinHealth Network (80 y 40) con un nivel intermedio en 60. Referentes: regla 50/30/20 (Elizabeth Warren), fondo de emergencia de 3 a 6 meses, deuda ÷ ingreso por debajo del 36 % (CFPB), regla del 4 % (William Bengen) y el método Ruta a la Cima del libro Cima financiera.",
+  "fichaBtn": "Qué es, fórmula y rúbrica",
+  "fQue": "Qué es.",
+  "fPara": "Para qué sirve.",
+  "fFormula": "Fórmula",
+  "fCifras": "Con tus cifras",
+  "fRubrica": "Rúbrica"
+ },
+ "estrategias": [
+  {
+   "id": "deficit",
+   "dim": "gastar",
+   "h": 1,
+   "prio": 100,
+   "cuando": "deficit",
+   "titulo": "Plan de choque contra el déficit",
+   "fuente": "CFPB · Your Money, Your Goals",
+   "por": "Cada mes salen {deficit} más de lo que entra. Mientras eso siga, cualquier ahorro se pierde y la deuda crece.",
+   "pasos": [
+    "Haz la lista de todo lo que gastaste el último mes y marca lo que no era esencial.",
+    "Recorta al menos {deficit} al mes, empezando por la mochila amarilla.",
+    "Pausa 30 días las compras que no sean comida, vivienda, salud o transporte.",
+    "Busca un ingreso extra temporal: horas adicionales, vender lo que no usas o un servicio que sepas hacer."
+   ],
+   "mide": "Ningún mes en rojo durante los próximos 3 meses."
+  },
+  {
+   "id": "base-cero",
+   "dim": "gastar",
+   "h": 1,
+   "prio": 90,
+   "cuando": "gastar_fragil",
+   "titulo": "Presupuesto base cero",
+   "fuente": "Dave Ramsey · presupuesto base cero",
+   "por": "Hoy tus gastos son el {gasto_pct} de lo que entra. Si cada peso tiene destino antes de que empiece el mes, deja de «desaparecer».",
+   "pasos": [
+    "Antes del día 1, reparte tu ingreso ({ingreso}): verde {verde_ideal}, amarilla {amarilla_ideal} y roja {roja_ideal}.",
+    "Ingreso menos todo lo asignado debe dar cero: si sobra, va a la mochila roja.",
+    "Anota cada gasto el mismo día en SuRoute.",
+    "Cada domingo compara lo gastado con lo asignado y ajusta la semana siguiente."
+   ],
+   "mide": "Gasto ÷ ingreso por debajo del 85 % en 3 meses y del 70 % en un año."
+  },
+  {
+   "id": "kakebo",
+   "dim": "gastar",
+   "h": 1,
+   "prio": 55,
+   "cuando": "gastar_no_solida",
+   "titulo": "Método Kakebo: cuatro preguntas cada mes",
+   "fuente": "Hani Motoko · Kakebo (1904)",
+   "por": "Tus gastos variables son el {amarilla_pct} de tus ingresos. El Kakebo funciona porque obliga a decidir antes de gastar.",
+   "pasos": [
+    "Al empezar el mes responde: ¿cuánto dinero tengo?, ¿cuánto quiero ahorrar?, ¿cuánto voy a gastar? y ¿cómo puedo mejorar?",
+    "Separa tus gastos en cuatro grupos: supervivencia, ocio, cultura y extras.",
+    "Al cerrar el mes, compara y escribe una sola mejora para el siguiente."
+   ],
+   "mide": "La mochila amarilla baja hacia el 30 %."
+  },
+  {
+   "id": "amarilla",
+   "dim": "gastar",
+   "h": 3,
+   "prio": 80,
+   "cuando": "amarilla_alta",
+   "titulo": "Lleva la mochila amarilla al 30 %",
+   "fuente": "Elizabeth Warren · regla 50/30/20",
+   "por": "Tus gastos variables llegan al {amarilla_pct}; bajarlos al 30 % libera {exceso_amarilla} al mes para tu futuro.",
+   "pasos": [
+    "Ponte un tope semanal de {tope_semanal} para gastos variables.",
+    "Pásalo a una cuenta o tarjeta débito aparte: cuando se acaba, se acaba.",
+    "Regla de las 72 horas: si una compra no estaba planeada, espera tres días.",
+    "Lleva lo liberado ({exceso_amarilla}) directo a ahorro o a tu deuda más cara."
+   ],
+   "mide": "Mochila amarilla en 30 % o menos."
+  },
+  {
+   "id": "hormiga",
+   "dim": "gastar",
+   "h": 1,
+   "prio": 50,
+   "cuando": "hormiga",
+   "titulo": "Caza de gastos hormiga y suscripciones",
+   "fuente": "Guías de educación financiera de la banca colombiana",
+   "por": "Los gastos pequeños suman: {hormiga_mes} al mes en gastos hormiga y {suscripciones_mes} en suscripciones.",
+   "pasos": [
+    "Revisa tu extracto y haz la lista de todas tus suscripciones.",
+    "Cancela las que no usaste el último mes.",
+    "Ponle un tope diario a cafés, domicilios y antojos.",
+    "Anota los gastos hormiga una semana completa: verlos es la mitad del cambio."
+   ],
+   "mide": "Gastos hormiga por debajo del 3 % de tus ingresos."
+  },
+  {
+   "id": "fijos",
+   "dim": "gastar",
+   "h": 3,
+   "prio": 60,
+   "cuando": "fijos_altos",
+   "titulo": "Renegocia tus gastos fijos",
+   "fuente": "CFPB · Your Money, Your Goals",
+   "por": "Tus gastos fijos pasan del 50 % en {exceso_verde} y la vivienda se lleva el {vivienda_pct} de tus ingresos (sano: hasta 30 %).",
+   "pasos": [
+    "Pide tres cotizaciones de tus seguros y de tus planes de celular e internet.",
+    "Llama a cada proveedor y pide un mejor precio o un plan menor.",
+    "Si la vivienda pasa del 30 %, evalúa compartir gastos o mudarte al terminar el contrato.",
+    "Lo que ahorres, prográmalo de inmediato a la mochila roja."
+   ],
+   "mide": "Mochila verde en 50 % o menos."
+  },
+  {
+   "id": "horas",
+   "dim": "gastar",
+   "h": 3,
+   "prio": 35,
+   "cuando": "gastar_no_solida",
+   "titulo": "Mide tus compras en horas de vida",
+   "fuente": "Vicki Robin · La bolsa o la vida",
+   "por": "Cada compra cuesta horas de tu vida. Con tus ingresos, una hora de trabajo vale cerca de {valor_hora}.",
+   "pasos": [
+    "Calcula tu valor hora real: lo que ganas al mes ({ingreso}) entre las horas que trabajas y te desplazas.",
+    "Antes de cada compra mayor, tradúcela a horas: ¿vale tantas horas de tu vida?",
+    "Al final del mes, mira qué gastos te dieron alegría y cuáles no."
+   ],
+   "mide": "Menos compras impulsivas y gasto ÷ ingreso a la baja."
+  },
+  {
+   "id": "consciente",
+   "dim": "gastar",
+   "h": 12,
+   "prio": 30,
+   "cuando": "gastar_bien",
+   "titulo": "Gasto consciente",
+   "fuente": "Ramit Sethi · I Will Teach You to Be Rich",
+   "por": "Ya cubres tus gastos con margen. El siguiente nivel es gastar sin culpa en lo que amas y recortar sin piedad lo que no te importa.",
+   "pasos": [
+    "Elige dos o tres cosas en las que te encanta gastar y dales presupuesto propio.",
+    "Recorta a fondo lo que no te da alegría.",
+    "Automatiza: pago de cuentas, ahorro e inversión el mismo día del sueldo."
+   ],
+   "mide": "Sigues por debajo del 70 % de gasto ÷ ingreso."
+  },
+  {
+   "id": "pagate",
+   "dim": "ahorrar",
+   "h": 1,
+   "prio": 85,
+   "cuando": "ahorro_bajo",
+   "titulo": "Págate primero",
+   "fuente": "George S. Clason · El hombre más rico de Babilonia",
+   "por": "Hoy apartas el {ahorro_pct} de lo que entra. El ahorro que depende de «lo que sobre» casi nunca llega.",
+   "pasos": [
+    "Programa una transferencia automática el mismo día que te pagan: empieza con {aporte_inicial}.",
+    "Llévala a una cuenta separada, sin tarjeta, para que no sea fácil gastarla.",
+    "Vive con lo que queda; ajusta la mochila amarilla, no tu ahorro."
+   ],
+   "mide": "Ahorro + inversión: primero 10 %, luego 20 % de tus ingresos."
+  },
+  {
+   "id": "fondo",
+   "dim": "ahorrar",
+   "h": 3,
+   "prio": 88,
+   "cuando": "fondo_bajo",
+   "titulo": "Fondo de emergencia por escalones",
+   "fuente": "CFPB · estrategias para el ahorro de emergencia",
+   "por": "Tu fondo cubre {fondo_meses} meses de gastos fijos; para llegar a 3 te faltan {falta_3meses}.",
+   "pasos": [
+    "Escalón 1: un mes de gastos fijos ({gasto_fijo_mes}). Escalón 2: tres meses ({fondo_3}). Escalón 3: seis meses ({fondo_6}).",
+    "Guárdalo en una cuenta de ahorro aparte, que puedas sacar en un día pero no con la tarjeta del diario.",
+    "Úsalo solo para emergencias reales: salud, pérdida de ingreso, daños urgentes. Si lo usas, repónlo primero.",
+    "Lleva ahí primas, bonificaciones y devoluciones de impuestos."
+   ],
+   "mide": "Fondo de emergencia de 3 meses o más."
+  },
+  {
+   "id": "escalonado",
+   "dim": "ahorrar",
+   "h": 12,
+   "prio": 60,
+   "cuando": "ahorro_en_camino",
+   "titulo": "Ahorro escalonado: sube un punto cada mes",
+   "fuente": "Richard Thaler y Shlomo Benartzi · Ahorra más mañana",
+   "por": "Pasar de {ahorro_pct} a 20 % de golpe es difícil; subir un punto por mes casi no se siente. Llegarías en {meses_al_20} meses.",
+   "pasos": [
+    "Cada mes sube en un 1 % de tu ingreso la transferencia automática de ahorro.",
+    "Cada vez que recibas un aumento, la mitad va a ahorro e inversión.",
+    "Meta: {roja_ideal} al mes (20 %)."
+   ],
+   "mide": "Ahorro + inversión sube un punto por mes."
+  },
+  {
+   "id": "previsibles",
+   "dim": "ahorrar",
+   "h": 3,
+   "prio": 40,
+   "cuando": "ahorrar_o_gastar",
+   "titulo": "Bolsillos para los gastos que sí sabes que vienen",
+   "fuente": "Fondos por objetivo (sinking funds)",
+   "por": "Muchas «emergencias» no lo son: matrícula, SOAT, impuestos, vacaciones, regalos de diciembre. Si los ahorras de a poco, no rompen el mes.",
+   "pasos": [
+    "Haz la lista de los gastos grandes del año y cuánto cuesta cada uno.",
+    "Divide cada valor entre los meses que faltan y apártalo cada mes.",
+    "Crea una meta financiera por cada uno en SuRoute para ver su avance."
+   ],
+   "mide": "Ningún gasto previsible pagado con deuda o con el fondo de emergencia."
+  },
+  {
+   "id": "52semanas",
+   "dim": "ahorrar",
+   "h": 12,
+   "prio": 30,
+   "cuando": "ahorrar_fragil",
+   "titulo": "Reto de las 52 semanas",
+   "fuente": "Reto popular de ahorro",
+   "por": "Un reto sencillo para crear el hábito: cada semana ahorras un poco más que la anterior.",
+   "pasos": [
+    "Elige un valor base pequeño y ahórralo la semana 1; la semana 2 el doble, y así hasta la 52.",
+    "Si una semana no puedes, hazla al revés: empieza por las cifras grandes cuando tengas prima.",
+    "Lleva el dinero a una meta financiera para ver cómo crece."
+   ],
+   "mide": "52 semanas sin saltarte ninguna."
+  },
+  {
+   "id": "excedente",
+   "dim": "ahorrar",
+   "h": 3,
+   "prio": 50,
+   "cuando": "fondo_sobra",
+   "titulo": "Pon a trabajar el excedente del fondo",
+   "fuente": "Ramit Sethi · automatizar e invertir",
+   "por": "Tu fondo cubre {fondo_meses} meses: lo que pasa de 6 ({excedente_fondo}) pierde valor quieto.",
+   "pasos": [
+    "Deja 6 meses de gastos fijos a la mano.",
+    "El resto llévalo a una inversión acorde a tu plazo: CDT, fondo de inversión colectiva o acciones diversificadas.",
+    "Si tienes deudas caras, abónalo primero a la de mayor interés."
+   ],
+   "mide": "Ingreso pasivo y rendimiento de tus activos al alza."
+  },
+  {
+   "id": "metodo-deuda",
+   "dim": "deber",
+   "h": 3,
+   "prio": 90,
+   "cuando": "deudas_consumo",
+   "titulo": "Sal de deudas con método",
+   "fuente": "Dave Ramsey · bola de nieve / método avalancha",
+   "por": "Tienes {deudas_consumo} deudas de consumo. Con tu plan actual quedas libre en {libre_en}.",
+   "pasos": [
+    "Paga la cuota mínima de todas y pon todo el dinero extra en una sola con el método {metodo}: hoy es «{deuda_objetivo}».",
+    "Cuando termines una, suma su cuota a la siguiente: así la bola crece sola.",
+    "Define un abono extra fijo al mes en «Salir de deudas» ({abono_extra}): cada peso extra acorta el camino."
+   ],
+   "mide": "Deudas de consumo en cero y la fecha de libertad cada vez más cerca."
+  },
+  {
+   "id": "congela",
+   "dim": "deber",
+   "h": 1,
+   "prio": 80,
+   "cuando": "deber_fragil",
+   "titulo": "Congela las deudas nuevas",
+   "fuente": "CFPB · Your Money, Your Goals",
+   "por": "Tus cuotas son el {dti_pct} de tu ingreso y debes el {endeuda_pct} de lo que tienes. Ninguna salida funciona si siguen entrando deudas.",
+   "pasos": [
+    "Guarda las tarjetas de crédito y quítalas de las apps de compra.",
+    "Nada a cuotas que no produzca ingresos o valor (negocio, estudio, vivienda).",
+    "Si te ofrecen un crédito, espera 30 días antes de decidir."
+   ],
+   "mide": "Cero deudas nuevas de consumo en 90 días."
+  },
+  {
+   "id": "renegocia",
+   "dim": "deber",
+   "h": 1,
+   "prio": 78,
+   "cuando": "deuda_cara",
+   "titulo": "Renegocia tasa o plazo",
+   "fuente": "Superintendencia Financiera de Colombia · derechos del consumidor financiero",
+   "por": "Tu deuda más cara («{deuda_cara}») cobra {tasa_cara} anual y tus cuotas se llevan el {dti_pct} de tu ingreso.",
+   "pasos": [
+    "Llama a tu banco y pide una tasa menor: menciona tu buen historial de pagos.",
+    "Cotiza una compra de cartera en otras dos entidades y compara el costo total, no solo la cuota.",
+    "Si no alcanzas a pagar, pide un acuerdo de pago antes de atrasarte."
+   ],
+   "mide": "Cuotas de deuda por debajo del 30 % de tu ingreso."
+  },
+  {
+   "id": "capital",
+   "dim": "deber",
+   "h": 12,
+   "prio": 45,
+   "cuando": "tiene_deudas",
+   "titulo": "Abonos a capital que acortan el plazo",
+   "fuente": "Amortización de créditos (sistema francés)",
+   "por": "Cada abono extra a capital ahorra todos los intereses que ese dinero habría generado hasta el final del crédito.",
+   "pasos": [
+    "Cuando hagas un abono extra, pide que reduzca el plazo, no la cuota: ahorras más intereses.",
+    "Lleva primas, bonificaciones y devoluciones de impuestos a capital.",
+    "Anota cada abono en «Salir de deudas» para ver cómo se mueve tu fecha de libertad."
+   ],
+   "mide": "Fecha de fin de cada crédito cada vez más cerca."
+  },
+  {
+   "id": "cuota-liberada",
+   "dim": "deber",
+   "h": 12,
+   "prio": 40,
+   "cuando": "deuda_liberada",
+   "titulo": "Que la cuota liberada no desaparezca",
+   "fuente": "Dave Ramsey · bola de nieve",
+   "por": "Cuando termines de pagar «{deuda_liberada}», se liberan {cuota_liberada} al mes. Si no le das destino, se gastan sin darte cuenta.",
+   "pasos": [
+    "Ese mismo mes, programa la cuota liberada a la siguiente deuda o a tu ahorro.",
+    "Celébralo con algo pequeño: es un campamento ganado.",
+    "Actualiza tu presupuesto para que esa plata ya tenga dueño."
+   ],
+   "mide": "La cuota liberada pasa completa a deuda o ahorro."
+  },
+  {
+   "id": "smart",
+   "dim": "crecer",
+   "h": 1,
+   "prio": 65,
+   "cuando": "metas_revisar",
+   "titulo": "Metas con número y fecha",
+   "fuente": "Metas SMART · método Ruta a la Cima",
+   "por": "Tus metas piden {aporte_metas} al mes y tu margen es de {margen}; {metas_atrasadas} van atrasadas. Sin metas realistas, el ahorro no tiene destino.",
+   "pasos": [
+    "Escribe cada meta con monto, fecha y aporte mensual en «Metas financieras».",
+    "Ordénalas: primero emergencia, luego deudas, luego sueños.",
+    "Si el aporte no cabe en tu margen, mueve la fecha o divide la meta en etapas."
+   ],
+   "mide": "Todas tus metas «a tiempo»."
+  },
+  {
+   "id": "pasivo",
+   "dim": "crecer",
+   "h": 12,
+   "prio": 45,
+   "cuando": "sin_pasivos",
+   "titulo": "Tu primer ingreso pasivo",
+   "fuente": "Robert Kiyosaki · Padre rico, padre pobre",
+   "por": "Hoy casi todo tu ingreso depende de tu tiempo. Que tus rentas paguen el 10 % de tu vida significa {pasivo_10} al mes.",
+   "pasos": [
+    "Elige una fuente: intereses de un CDT o fondo, arriendo de un espacio, dividendos o un producto que se venda sin ti.",
+    "Empieza pequeño y anota ese ingreso en la categoría «Ingreso pasivo».",
+    "Reinvierte lo que te dé hasta que crezca."
+   ],
+   "mide": "Ingresos pasivos ÷ ingresos por encima del 5 %, luego del 20 %."
+  },
+  {
+   "id": "invierte",
+   "dim": "crecer",
+   "h": 12,
+   "prio": 50,
+   "cuando": "listo_invertir",
+   "titulo": "Invierte con constancia",
+   "fuente": "Inversión periódica (costo promedio) · Ramit Sethi",
+   "por": "Ya tienes colchón y hábito de ahorro: el paso siguiente es que el tiempo trabaje a tu favor.",
+   "pasos": [
+    "Programa un aporte mensual fijo a inversión (por ejemplo {aporte_10}).",
+    "Elige instrumentos diversificados y de bajo costo, acordes a tu plazo.",
+    "Revisa una vez por trimestre y no vendas por miedo."
+   ],
+   "mide": "Rendimiento de tus activos e ingreso pasivo al alza."
+  },
+  {
+   "id": "fuentes",
+   "dim": "crecer",
+   "h": 12,
+   "prio": 40,
+   "cuando": "una_fuente",
+   "titulo": "Diversifica tus fuentes de ingreso",
+   "fuente": "Educación financiera · gestión del riesgo",
+   "por": "Depender de una sola fuente, o de ingresos que cambian mucho, hace frágil todo lo demás.",
+   "pasos": [
+    "Identifica una habilidad que otros pagarían: clases, asesorías, un oficio.",
+    "Prueba una segunda fuente pequeña durante 3 meses.",
+    "Con ingresos variables, presupuesta con tu mes más bajo y ahorra lo de los meses altos."
+   ],
+   "mide": "Dos o más fuentes de ingreso."
+  },
+  {
+   "id": "seguros",
+   "dim": "crecer",
+   "h": 12,
+   "prio": 35,
+   "cuando": "deuda_grande",
+   "titulo": "Protege lo que construyes",
+   "fuente": "Planeación financiera · gestión de riesgos",
+   "por": "Tus deudas ({deuda_total}) superan un año de ingresos: si algo te pasa, tu familia quedaría con ellas.",
+   "pasos": [
+    "Revisa que tus créditos tengan seguro de vida deudor.",
+    "Evalúa un seguro de vida si alguien depende de tus ingresos.",
+    "Deja claro quién y cómo accede a tus cuentas en una emergencia."
+   ],
+   "mide": "Deudas grandes cubiertas por un seguro."
+  },
+  {
+   "id": "revision",
+   "dim": "crecer",
+   "h": 1,
+   "prio": 20,
+   "cuando": "siempre",
+   "titulo": "Cita mensual con tu dinero",
+   "fuente": "Método Ruta a la Cima · revisión mensual",
+   "por": "Lo que se revisa, mejora. Treinta minutos al mes bastan para no perder el rumbo.",
+   "pasos": [
+    "Elige un día fijo al mes (por ejemplo, el primer domingo).",
+    "Descarga este análisis y compáralo con el anterior.",
+    "Escribe un logro y un ajuste para el mes siguiente."
+   ],
+   "mide": "Un análisis revisado cada mes."
+  }
+ ],
+ "compromisos": [
+  {
+   "id": "c-deficit",
+   "prio": 100,
+   "cuando": "deficit",
+   "texto": "Recortaré {deficit} al mes hasta que ningún mes cierre en rojo.",
+   "frec": "Cada mes",
+   "meta": "0 meses en rojo"
+  },
+  {
+   "id": "c-deudas-nuevas",
+   "prio": 90,
+   "cuando": "deudas_consumo",
+   "texto": "No usaré tarjetas de crédito ni compraré a cuotas durante los próximos 90 días.",
+   "frec": "90 días",
+   "meta": "0 deudas nuevas"
+  },
+  {
+   "id": "c-fondo",
+   "prio": 88,
+   "cuando": "fondo_bajo",
+   "texto": "Aportaré {aporte_fondo} al mes a mi fondo de emergencia hasta completar 3 meses ({fondo_3}).",
+   "frec": "Cada mes",
+   "meta": "Fondo ≥ 3 meses"
+  },
+  {
+   "id": "c-abono",
+   "prio": 86,
+   "cuando": "deudas_consumo",
+   "texto": "Abonaré {abono_extra} extra al mes a «{deuda_objetivo}».",
+   "frec": "Cada mes",
+   "meta": "Fecha de libertad más cerca"
+  },
+  {
+   "id": "c-pagate",
+   "prio": 85,
+   "cuando": "ahorro_bajo",
+   "texto": "Programaré una transferencia automática de {aporte_inicial} el día que me paguen.",
+   "frec": "Cada mes",
+   "meta": "Ahorro + inversión ≥ 20 %"
+  },
+  {
+   "id": "c-amarilla",
+   "prio": 80,
+   "cuando": "amarilla_alta",
+   "texto": "No gastaré más de {tope_semanal} por semana en gastos variables.",
+   "frec": "Cada semana",
+   "meta": "Mochila amarilla ≤ 30 %"
+  },
+  {
+   "id": "c-banco",
+   "prio": 75,
+   "cuando": "deuda_cara",
+   "texto": "Llamaré a mi banco antes del {fecha_15} para pedir mejor tasa o plazo.",
+   "frec": "Una vez",
+   "meta": "Cuota o tasa menor"
+  },
+  {
+   "id": "c-registro",
+   "prio": 70,
+   "cuando": "gastar_no_solida",
+   "texto": "Anotaré todos mis movimientos el mismo día, durante 30 días seguidos.",
+   "frec": "Cada día",
+   "meta": "30 de 30 días"
+  },
+  {
+   "id": "c-metas",
+   "prio": 65,
+   "cuando": "metas_revisar",
+   "texto": "Revisaré mis metas y les pondré monto y fecha realistas antes del {fecha_15}.",
+   "frec": "Una vez",
+   "meta": "Metas a tiempo"
+  },
+  {
+   "id": "c-hormiga",
+   "prio": 50,
+   "cuando": "hormiga",
+   "texto": "Pondré un tope de {tope_hormiga} al mes a los gastos hormiga y cancelaré las suscripciones que no use.",
+   "frec": "Cada mes",
+   "meta": "Hormiga ≤ 3 %"
+  },
+  {
+   "id": "c-aprender",
+   "prio": 40,
+   "cuando": "sin_pasivos",
+   "texto": "Dedicaré una hora a la semana a aprender a invertir (un libro, un curso, un asesor).",
+   "frec": "Cada semana",
+   "meta": "Primer ingreso pasivo"
+  },
+  {
+   "id": "c-revision",
+   "prio": 30,
+   "cuando": "siempre",
+   "texto": "Revisaré este análisis el {revision} y compararé mis cifras.",
+   "frec": "Cada mes",
+   "meta": "Un análisis al mes"
+  }
+ ],
+ "estres": [
+  {
+   "id": "e1",
+   "tipo": "sin_ingreso",
+   "valor": 0,
+   "titulo": "Si dejaras de recibir ingresos"
+  },
+  {
+   "id": "e2",
+   "tipo": "baja_ingreso",
+   "valor": 20,
+   "titulo": "Si tus ingresos bajaran un 20 %"
+  },
+  {
+   "id": "e3",
+   "tipo": "sube_gasto",
+   "valor": 10,
+   "titulo": "Si tus gastos subieran un 10 %"
+  },
+  {
+   "id": "e4",
+   "tipo": "sube_tasa",
+   "valor": 5,
+   "titulo": "Si las tasas de interés subieran 5 puntos"
+  },
+  {
+   "id": "e5",
+   "tipo": "gasto_imprevisto",
+   "valor": 1,
+   "titulo": "Si te llegara un gasto imprevisto de un mes de gastos fijos"
+  }
+ ],
+ "dimsCorto": {
+  "gastar": "Gastar con equilibrio",
+  "ahorrar": "Ahorrar y protegerte",
+  "deber": "Deber con inteligencia",
+  "crecer": "Planear y crecer"
+ },
+ "fichas": {
+  "flujo": {
+   "que": "La parte de cada peso que entra que queda libre después de todo lo que sale: gastos, ahorro, inversión y lo que das.",
+   "para": "Es tu colchón del mes: el dinero sin asignar que te protege de un imprevisto o te deja adelantar una meta.",
+   "formula": "(Ingresos − Egresos totales) ÷ Ingresos × 100",
+   "rub": [
+    [
+     "ok",
+     "20 % o más",
+     "Te queda un buen margen libre cada mes."
+    ],
+    [
+     "medio",
+     "De 0 a 20 %",
+     "Alcanzas, pero con poco margen libre."
+    ],
+    [
+     "bajo",
+     "Menos de 0 %",
+     "Sale más de lo que entra: estás en déficit."
+    ]
+   ],
+   "nota": "Egresos totales = gastos + ahorro + inversión + dar. Lo que ya pasaste a ahorro e inversión se mide aparte en «Ahorro + inversión ÷ ingresos»."
+  },
+  "liquidez": {
+   "que": "Cuántas veces tus ingresos cubren todo lo que sale en el mes.",
+   "para": "Es el flujo neto visto como «veces»: 1,2 significa que entra un 20 % más de lo que sale.",
+   "formula": "Ingresos ÷ Egresos totales",
+   "rub": [
+    [
+     "ok",
+     "1,2 o más",
+     "Cubres todo lo que sale y te sobra."
+    ],
+    [
+     "medio",
+     "De 1 a 1,2",
+     "Cubres lo justo; cualquier imprevisto te desbalancea."
+    ],
+    [
+     "bajo",
+     "Menos de 1",
+     "Sale más de lo que entra."
+    ]
+   ]
+  },
+  "gasto": {
+   "que": "Qué parte de tus ingresos se va en gastos (fijos, variables y pagos de deudas).",
+   "para": "Muestra cuánto pesa tu estilo de vida. Bajarla es la forma más rápida de liberar dinero para tu futuro.",
+   "formula": "Gastos ÷ Ingresos × 100",
+   "rub": [
+    [
+     "ok",
+     "70 % o menos",
+     "Tu estilo de vida deja espacio para ahorrar e invertir."
+    ],
+    [
+     "medio",
+     "Del 70 al 90 %",
+     "Gastas casi todo lo que entra."
+    ],
+    [
+     "bajo",
+     "Más del 90 %",
+     "Tus gastos se comen tus ingresos."
+    ]
+   ]
+  },
+  "ahorro": {
+   "que": "Qué parte de tus ingresos guardas como ahorro (sin contar la inversión).",
+   "para": "El ahorro es tu colchón y la base para tus metas. Mide el hábito de pagarte primero.",
+   "formula": "Ahorro ÷ Ingresos × 100",
+   "rub": [
+    [
+     "ok",
+     "10 % o más",
+     "Tienes el hábito de ahorro instalado."
+    ],
+    [
+     "medio",
+     "Del 5 al 10 %",
+     "Ahorras, pero aún poco."
+    ],
+    [
+     "bajo",
+     "Menos del 5 %",
+     "Casi no queda nada guardado."
+    ]
+   ]
+  },
+  "construye": {
+   "que": "Qué parte de tus ingresos se vuelve patrimonio: lo que ahorras más lo que inviertes (tu mochila roja).",
+   "para": "Es el indicador central del libro Cima financiera: la regla 50/30/20 pide al menos el 20 % para tu futuro.",
+   "formula": "(Ahorro + Inversión) ÷ Ingresos × 100",
+   "rub": [
+    [
+     "ok",
+     "20 % o más",
+     "Cumples la regla 50/30/20: tu patrimonio crece."
+    ],
+    [
+     "medio",
+     "Del 10 al 20 %",
+     "Vas en camino; sube un poco cada mes."
+    ],
+    [
+     "bajo",
+     "Menos del 10 %",
+     "Tu futuro recibe muy poco de lo que ganas."
+    ]
+   ]
+  },
+  "fondo": {
+   "que": "Cuántos meses de gastos fijos podrías cubrir con tu dinero a la mano si dejaras de recibir ingresos.",
+   "para": "Te protege de un despido, una enfermedad o un daño sin tener que endeudarte.",
+   "formula": "(Ahorro en «Fondo de emergencia» + Efectivo y cuentas en Activos) ÷ Gastos fijos al mes (mochila verde)",
+   "rub": [
+    [
+     "ok",
+     "3 meses o más",
+     "Estás protegido; lo ideal es de 3 a 6 meses. Si pasas de 6, considera invertir el excedente."
+    ],
+    [
+     "medio",
+     "De 1 a 3 meses",
+     "Tienes un colchón, pero corto."
+    ],
+    [
+     "bajo",
+     "Menos de 1 mes",
+     "Un imprevisto te obligaría a endeudarte."
+    ]
+   ],
+   "nota": "Cuenta lo que has anotado como ahorro de «Fondo de emergencia». Si sacaste dinero de ese fondo, actualiza el valor en Activos."
+  },
+  "dti": {
+   "que": "Qué parte de tu ingreso mensual se va en cuotas de deudas.",
+   "para": "Es lo primero que mira un banco antes de prestarte. Mide cuánto de tu mes ya está comprometido.",
+   "formula": "Cuotas de deuda al mes ÷ Ingreso mensual × 100",
+   "rub": [
+    [
+     "ok",
+     "30 % o menos",
+     "Tus deudas están bajo control."
+    ],
+    [
+     "medio",
+     "Del 30 al 40 %",
+     "Tus deudas empiezan a apretar."
+    ],
+    [
+     "bajo",
+     "Más del 40 %",
+     "Sobreendeudamiento: la mayoría de bancos no te prestaría más."
+    ]
+   ],
+   "nota": "La cuota es lo mayor entre la suma de cuotas mínimas de tus deudas y lo que de verdad pagas en «Pago de deudas»."
+  },
+  "endeuda": {
+   "que": "Qué parte de lo que tienes se debe.",
+   "para": "Muestra cuánto de tu patrimonio es realmente tuyo y cuánto es del banco.",
+   "formula": "Pasivos ÷ Activos × 100",
+   "rub": [
+    [
+     "ok",
+     "30 % o menos",
+     "Óptimo: casi todo lo que tienes es tuyo."
+    ],
+    [
+     "medio",
+     "Del 30 al 50 %",
+     "Cuidado: una parte grande de lo que tienes se debe."
+    ],
+    [
+     "bajo",
+     "Más del 50 %",
+     "Riesgo alto: debes más de la mitad de lo que tienes."
+    ]
+   ],
+   "nota": "Activos = lo que declaraste en Activos y pasivos + todo lo que has ahorrado e invertido aquí. Si ya declaraste esos ahorros en Activos, se cuentan dos veces: deja solo uno."
+  },
+  "liqcorr": {
+   "que": "Si con el dinero que tienes a la mano alcanzas a pagar lo que debes en los próximos 12 meses.",
+   "para": "Mide tu capacidad de responder por tus deudas de corto plazo sin vender nada ni pedir otro préstamo.",
+   "formula": "(Fondo de emergencia + Efectivo y cuentas) ÷ Deudas a pagar en 12 meses",
+   "rub": [
+    [
+     "ok",
+     "1 o más",
+     "Cubres tus deudas del año con lo que tienes a mano."
+    ],
+    [
+     "medio",
+     "De 0,5 a 1",
+     "Cubres parte; dependes de tus ingresos para el resto."
+    ],
+    [
+     "bajo",
+     "Menos de 0,5",
+     "Tus deudas cortas superan con mucho tu liquidez."
+    ]
+   ],
+   "nota": "Deudas a pagar en 12 meses = cuota mínima × 12 de cada deuda, sin pasar de su saldo."
+  },
+  "buenas": {
+   "que": "Qué parte de tus deudas es «buena»: la que produce o te hace crecer (negocio, estudio, vivienda).",
+   "para": "No toda deuda es igual. Las buenas generan valor; las malas (consumo, tarjetas) solo cuestan intereses.",
+   "formula": "Deudas buenas ÷ Total de deudas × 100",
+   "rub": [
+    [
+     "ok",
+     "50 % o más",
+     "La mayoría de tus deudas trabaja para ti."
+    ],
+    [
+     "medio",
+     "Del 25 al 50 %",
+     "Pesan más las deudas de consumo: págalas primero."
+    ],
+    [
+     "bajo",
+     "Menos del 25 %",
+     "Casi todas tus deudas son de consumo."
+    ]
+   ],
+   "nota": "El tipo de cada deuda (buena o mala) lo eliges en Salir de deudas."
+  },
+  "pasivos": {
+   "que": "Qué parte de tu dinero llega sin que cambies tu tiempo por él (rentas, intereses, dividendos, regalías).",
+   "para": "Mide cuánto has avanzado hacia ingresos que no dependen de que trabajes cada día.",
+   "formula": "Ingresos de la categoría «Ingreso pasivo» ÷ Ingresos × 100",
+   "rub": [
+    [
+     "ok",
+     "20 % o más",
+     "Tu dinero ya trabaja para ti en buena parte."
+    ],
+    [
+     "medio",
+     "Del 5 al 20 %",
+     "Tienes una fuente pasiva en marcha."
+    ],
+    [
+     "bajo",
+     "Menos del 5 %",
+     "Todo depende de tu trabajo. Es normal al empezar."
+    ]
+   ],
+   "nota": "Solo cuentan los ingresos anotados en la categoría «Ingreso pasivo»."
+  },
+  "libertad": {
+   "que": "Cuánto de tu costo de vida pagan tus ingresos pasivos.",
+   "para": "Es la cumbre de las finanzas personales: en 1, podrías vivir sin trabajar.",
+   "formula": "Ingresos pasivos ÷ Gastos",
+   "rub": [
+    [
+     "ok",
+     "1 o más",
+     "Libertad financiera: tus rentas pagan tu vida."
+    ],
+    [
+     "medio",
+     "De 0,25 a 1",
+     "Tus rentas ya pagan una parte importante de tu vida."
+    ],
+    [
+     "bajo",
+     "Menos de 0,25",
+     "Aún dependes casi del todo de tu trabajo."
+    ]
+   ]
+  },
+  "rendact": {
+   "que": "Cuánto te producen al año tus activos en ingresos pasivos, frente a lo que valen.",
+   "para": "Muestra si tu patrimonio trabaja o está quieto (el ROA de tus finanzas personales).",
+   "formula": "Ingresos pasivos del año ÷ Activos × 100",
+   "rub": [
+    [
+     "ok",
+     "4 % o más",
+     "Tu patrimonio trabaja: rinde por encima de la tasa de retiro segura."
+    ],
+    [
+     "medio",
+     "Del 2 al 4 %",
+     "Rinde, pero poco."
+    ],
+    [
+     "bajo",
+     "Menos del 2 %",
+     "Tu patrimonio está quieto."
+    ]
+   ],
+   "nota": "No incluye la valorización (que una casa o una acción suba de precio), solo lo que te paga."
+  },
+  "netoing": {
+   "que": "Cuántos años de ingresos tienes construidos como patrimonio.",
+   "para": "Mide lo acumulado, no el mes a mes: lo que queda de todo lo que has ganado.",
+   "formula": "(Activos − Pasivos) ÷ Ingresos de un año",
+   "rub": [
+    [
+     "ok",
+     "1 o más",
+     "Has construido al menos un año de ingresos."
+    ],
+    [
+     "medio",
+     "De 0,3 a 1",
+     "Tienes una base que va creciendo."
+    ],
+    [
+     "bajo",
+     "Menos de 0,3",
+     "Todavía has construido poco frente a lo que ganas."
+    ]
+   ]
+  },
+  "rotneg": {
+   "que": "Cuánto vende tu negocio al año por cada peso que vale.",
+   "para": "Mide si tu negocio aprovecha lo que tiene para vender.",
+   "formula": "Ventas del año ÷ Valor del negocio (Activos de tipo «Negocio»)",
+   "rub": [
+    [
+     "ok",
+     "1 o más",
+     "Tu negocio vende al menos lo que vale cada año."
+    ],
+    [
+     "medio",
+     "De 0,5 a 1",
+     "Vende, pero tiene capacidad sin usar."
+    ],
+    [
+     "bajo",
+     "Menos de 0,5",
+     "Mucho capital para lo que vende."
+    ]
+   ]
+  },
+  "pesoneg": {
+   "que": "Qué parte de lo que entra viene de tu negocio o tus ventas.",
+   "para": "Muestra cuánto depende tu vida de tu negocio. Es informativo: no se califica.",
+   "formula": "Ingresos de «Negocio» y «Ventas» ÷ Ingresos × 100",
+   "rub": []
+  }
+ },
+ "metodosLargo": {
+  "avalancha": "avalancha (primero la de mayor interés)",
+  "bola": "bola de nieve (primero la más pequeña)",
+  "flujo": "flujo de caja (primero la que libera más cuota)",
+  "hibrido": "híbrido (primero las que cierras en 3 meses, luego avalancha)",
+  "propio": "tu propio orden"
+ }
+}

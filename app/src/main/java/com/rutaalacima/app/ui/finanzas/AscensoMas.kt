@@ -224,7 +224,7 @@ private fun nombreIndicador(k: String): Pair<String, String> {
 }
 
 @Composable
-private fun valorIndicador(i: Salud.Indicador): String = when (i.clave) {
+internal fun valorIndicador(i: Salud.Indicador): String = when (i.clave) {
     "liquidez", "libertad", "netoing", "liqcorr", "rotneg" -> num(i.valor)
     "fondo" -> stringResource(R.string.cu_meses_x, num(i.valor))
     "endeuda" -> if (i.valor.isInfinite()) stringResource(R.string.cu_sin_activos) else if (i.valor == 0.0) stringResource(R.string.cu_sin_deudas) else pct(i.valor)
@@ -320,9 +320,11 @@ fun SaludCard(r: Salud.Resultado, anio: Int?, libro: Libro, plata: (Double) -> S
         val xs = claves.mapNotNull { k -> r.indicadores.firstOrNull { it.clave == k } }
         if (xs.isNotEmpty()) {
             Text(stringResource(titulo), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp, top = 4.dp))
-            xs.forEach { i -> val (n, d) = nombreIndicador(i.clave); Medidor(i, n, d, valorIndicador(i)) }
+            xs.forEach { i -> val (n, d) = nombreIndicador(i.clave); val v = valorIndicador(i); Medidor(i, n, d, v) { FichaIndicador(i, v, r, plata) } }
         }
     }
+    // El diagnóstico automático: rúbrica, etapa, plan de acción, ruta en el tiempo y compromisos (igual que la web)
+    DiagnosticoCard(r, libro, anio, plata)
     val negocio = r.indicadores.filter { it.clave in Salud.NEGOCIO }
     if (negocio.isNotEmpty()) {
         TituloAmbito(Icons.Filled.Storefront, stringResource(R.string.sal_negocio), stringResource(R.string.sal_negocio_sub))
