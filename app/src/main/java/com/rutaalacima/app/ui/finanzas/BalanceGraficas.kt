@@ -40,6 +40,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.rutaalacima.app.R
@@ -155,6 +157,8 @@ private fun Cifra(etq: String, valor: String, color: Color, modifier: Modifier) 
 @Composable
 fun DonaGrafica(partes: List<Triple<String, Double, Color>>, total: Double, desc: String, centro: String, centroSub: String, grande: Boolean = false) {
     val fondo = MaterialTheme.colorScheme.surfaceContainerHigh
+    val medidor = androidx.compose.ui.text.rememberTextMeasurer()
+    val estiloPct = androidx.compose.ui.text.TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color.White)
     Box(Modifier.fillMaxWidth().padding(vertical = 14.dp), contentAlignment = Alignment.Center) {
         Canvas(Modifier.size(232.dp).semantics { contentDescription = desc }) {
             val grosor = 22.dp.toPx(); val r = (size.minDimension - grosor) / 2
@@ -166,6 +170,18 @@ fun DonaGrafica(partes: List<Triple<String, Double, Color>>, total: Double, desc
             visibles.forEach { (_, v, c) ->
                 val barrido = (v / total * 360).toFloat()
                 drawArc(c, ang + hueco / 2, (barrido - hueco).coerceAtLeast(0.5f), false, tl, sz, style = Stroke(grosor))
+                ang += barrido
+            }
+            // El % de cada parte sobre el anillo, cuando cabe (6 % o más)
+            ang = -90f
+            visibles.forEach { (_, v, c) ->
+                val barrido = (v / total * 360).toFloat(); val p = Math.round(v / total * 100)
+                if (p >= 6) {
+                    val a = Math.toRadians((ang + barrido / 2).toDouble())
+                    val claro = 0.299f * c.red + 0.587f * c.green + 0.114f * c.blue > 0.62f
+                    val t = medidor.measure("$p %", estiloPct.copy(color = if (claro) Color(0xFF1D2427) else Color.White))
+                    drawText(t, topLeft = Offset((center.x + r * kotlin.math.cos(a)).toFloat() - t.size.width / 2f, (center.y + r * kotlin.math.sin(a)).toFloat() - t.size.height / 2f))
+                }
                 ang += barrido
             }
         }

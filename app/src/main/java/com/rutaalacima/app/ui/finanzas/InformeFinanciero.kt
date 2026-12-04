@@ -79,6 +79,12 @@ object InformeFinanciero {
             v.forEach { (a, b) -> s = s.replace("{$a}", b.toString()) }
             return s
         }
+        /** Textos de la gráfica del ascenso (indicadores y cifras de analista). */
+        fun gr(k: String, vararg v: Pair<String, Any>): String {
+            var s = o["gr"]?.jsonObject?.get(k)?.jsonPrimitive?.content ?: k
+            v.forEach { (a, b) -> s = s.replace("{$a}", b.toString()) }
+            return s
+        }
         fun sec(k: String): Pair<String, String> = o["secs"]?.jsonObject?.get(k)?.jsonArray?.let { it[0].jsonPrimitive.content to it[1].jsonPrimitive.content } ?: (k to "")
     }
     fun textos(ctx: Context): Tx {

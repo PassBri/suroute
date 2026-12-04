@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -148,7 +149,9 @@ fun GraficaAscensoCard(libro: Libro, plata: (Double) -> String, enPantalla: Bool
     var tipo by rememberSaveable { mutableIntStateOf(0) }            // 0 línea, 1 área, 2 barras, 3 velas
     var rango by rememberSaveable { mutableIntStateOf(3) }           // índice en RANGOS; -1 = ventana propia
     var activas by rememberSaveable { mutableStateOf(listOf("saldo", "ing", "gas")) }
-    var media by rememberSaveable { mutableStateOf(false) }
+    var inds by rememberSaveable { mutableStateOf(listOf<String>()) }   // sma3, sma6, boll, tend, equi
+    val ctxG = androidx.compose.ui.platform.LocalContext.current
+    val txG = remember { InformeFinanciero.textos(ctxG) }
     var salud by rememberSaveable { mutableStateOf(true) }
     var tabla by rememberSaveable { mutableStateOf(false) }
     val datos = remember(libro, gran) { GraficaAscenso.de(libro.dias, gran, hoy(), libro.propias) }
@@ -178,10 +181,23 @@ fun GraficaAscensoCard(libro: Libro, plata: (Double) -> String, enPantalla: Bool
     val tinta = MaterialTheme.colorScheme.onSurface; val suave = MaterialTheme.colorScheme.onSurfaceVariant
     val linea = MaterialTheme.colorScheme.outlineVariant; val fondo = MaterialTheme.colorScheme.surface
     val pctColores = listOf("flujo" to vc(V_FIJOS), "constr" to vc(V_AHORRO), "gastoP" to vc(V_VARIABLES))
+    val cBoll = vc(V_AHORRO)
     val medidor = rememberTextMeasurer()
     val estiloEje = TextStyle(fontSize = 10.sp, color = suave)
     val oculto = plata(1.0) == "•••••"
     val selP = datos[sel.coerceIn(0, n - 1)]
+    // La serie base de los indicadores: en velas el saldo; si no, la primera acumulada o de flujo que se ve
+    val kBase = if (velas) "saldo" else (visibles.firstOrNull { it.k in setOf("saldo", "patr") } ?: visibles.firstOrNull())?.k
+    fun sma(j: Int, k: String, m: Int): Double? = if (j < m - 1) null else (0 until m).sumOf { datos[j - it].serie(k) } / m
+    fun desv(j: Int, k: String, m: Int): Double? = sma(j, k, m)?.let { mu -> kotlin.math.sqrt((0 until m).sumOf { val d = datos[j - it].serie(k) - mu; d * d } / m) }
+    fun recta(vs: List<Double>): Pair<Double, Double> {
+        val nn = vs.size; if (nn < 2) return 0.0 to (vs.firstOrNull() ?: 0.0)
+        var sx = 0.0; var sy = 0.0; var sxy = 0.0; var sxx = 0.0
+        vs.forEachIndexed { i, v -> sx += i; sy += v; sxy += i * v; sxx += i.toDouble() * i }
+        val den = nn * sxx - sx * sx; val m = if (den == 0.0) 0.0 else (nn * sxy - sx * sy) / den
+        return m to (sy - m * sx) / nn
+    }
+    val porTxt = txG.gr(when (gran) { Gran.D -> "porD"; Gran.S -> "porS"; Gran.M -> "porM"; else -> "porA" })
 
     RutaCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -230,8 +246,51 @@ fun GraficaAscensoCard(libro: Libro, plata: (Double) -> String, enPantalla: Bool
                     enabled = !(velas && s.k == "saldo"),
                     leadingIcon = { Box(Modifier.size(10.dp).clip(RoundedCornerShape(2.dp)).background(s.color().copy(alpha = if (on) 1f else 0.35f))) })
             }
-            FilterChip(media, { media = !media }, { Text(stringResource(R.string.gr_media)) }, leadingIcon = if (media) { { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Check, null, androidx.compose.ui.Modifier.size(androidx.compose.material3.FilterChipDefaults.IconSize)) } } else null)
             FilterChip(salud, { salud = !salud }, { Text(stringResource(R.string.gr_salud)) }, leadingIcon = if (salud) { { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Check, null, androidx.compose.ui.Modifier.size(androidx.compose.material3.FilterChipDefaults.IconSize)) } } else null)
+        }
+        // Indicadores de analista sobre la serie base (la primera elegida; en velas, el cierre del saldo)
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(txG.gr("grInd"), style = MaterialTheme.typography.labelMedium, color = suave)
+            listOf("sma3", "sma6", "boll", "tend", "equi").forEach { k ->
+                val on = k in inds
+                FilterChip(on, { inds = if (on) inds - k else inds + k }, { Text(txG.gr(k)) },
+                    leadingIcon = if (on) { { Icon(androidx.compose.material.icons.Icons.Filled.Check, null, Modifier.size(androidx.compose.material3.FilterChipDefaults.IconSize)) } } else null,
+                    modifier = Modifier.semantics { contentDescription = txG.gr(k) + ": " + txG.gr(k + "d") })
+            }
+        }
+        // Lo que mira un analista de finanzas personales, sobre el rango visible
+        run {
+            val ini = vis.first().o; val fin = vis.last().saldo; val dif = fin - ini; val cumbre = vis.maxBy { it.h }
+            val ing = vis.sumOf { it.ing }; val gas = vis.sumOf { it.gas }; val constr = vis.sumOf { it.aho + it.inv }
+            val conMov = vis.filter { it.ing != 0.0 || it.gas != 0.0 }; val gasProm = if (conMov.isEmpty()) 0.0 else conMov.sumOf { it.gas } / conMov.size
+            val cvG = if (conMov.size > 1 && gasProm > 0) kotlin.math.sqrt(conMov.sumOf { (it.gas - gasProm) * (it.gas - gasProm) } / conMov.size) / gasProm else null
+            val gasMes = gasProm * when (gran) { Gran.D -> 30.4; Gran.S -> 4.35; Gran.M -> 1.0; else -> 1.0 / 12 }
+            val colchon = if (gasMes > 0) fin / gasMes else null
+            var pico = Double.NEGATIVE_INFINITY; var caida = 0.0; var caidaP = 0.0
+            vis.forEach { b -> pico = maxOf(pico, b.h); if (pico - b.l > caida) { caida = pico - b.l; caidaP = if (pico > 0) minOf(1.0, caida / pico) else 0.0 } }
+            val deficit = vis.count { it.disp < 0 }
+            val nf = java.text.NumberFormat.getNumberInstance().apply { maximumFractionDigits = 1 }
+            data class K(val t: String, val v: String, val sub: String = "", val bien: Boolean? = null)
+            val ks = listOf(
+                K(txG.gr("kSaldo"), plata(fin)),
+                K(txG.gr("kCambio"), (if (dif >= 0) "▲ " else "▼ ") + plata(kotlin.math.abs(dif)), if (ini > 0) (if (dif >= 0) "+" else "−") + "${Math.round(kotlin.math.abs(dif / ini) * 100)} %" else "", dif >= 0),
+                K(txG.gr("kCumbre"), plata(cumbre.h), etqLarga(cumbre, gran)),
+                K(txG.gr("kAhorro"), if (ing > 0) "${Math.round(constr / ing * 100)} %" else "—", txG.gr("kAhorroSub"), if (ing > 0) constr / ing >= 0.2 else null),
+                K(txG.gr("kGasto"), if (ing > 0) "${Math.round(gas / ing * 100)} %" else "—", txG.gr("kGastoSub"), if (ing > 0) (if (gas / ing > 0.9) false else null) else null),
+                K(txG.gr("kColchon"), colchon?.let { txG.gr("kColchonV", "n" to nf.format(maxOf(0.0, it))) } ?: "—", txG.gr("kColchonSub"), colchon?.let { if (it >= 3) true else if (it < 1) false else null }),
+                K(txG.gr("kGasProm", "p" to porTxt), plata(gasProm), cvG?.let { txG.gr("kVar", "v" to "${Math.round(it * 100)} %") + " · " + txG.gr(if (it < 0.15) "estable" else if (it < 0.35) "moderada" else "alta") } ?: ""),
+                K(txG.gr("kCaida"), if (caida > 0) "−" + plata(caida) + (if (caidaP > 0) "  −${Math.round(caidaP * 100)} %" else "") else txG.gr("sinCaidas"), txG.gr("deficitN", "n" to deficit), if (caidaP > 0.2) false else null),
+            )
+            FlowRow(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                ks.forEach { k ->
+                    Column(Modifier.widthIn(min = 140.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainer).padding(horizontal = 10.dp, vertical = 8.dp)) {
+                        Text(k.t, style = MaterialTheme.typography.labelSmall, color = suave)
+                        Text(k.v, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold,
+                            color = when (k.bien) { true -> ST_OK; false -> ST_BAJO; null -> tinta })
+                        if (k.sub.isNotEmpty()) Text(k.sub, style = MaterialTheme.typography.labelSmall, color = suave)
+                    }
+                }
+            }
         }
         // Lectura del periodo tocado
         Column(Modifier.fillMaxWidth().padding(top = 8.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainer).padding(horizontal = 12.dp, vertical = 8.dp)) {
@@ -241,6 +300,13 @@ fun GraficaAscensoCard(libro: Libro, plata: (Double) -> String, enPantalla: Bool
                     if (velas) listOf(R.string.gr_abrio to selP.o, R.string.gr_maximo to selP.h, R.string.gr_minimo to selP.l, R.string.gr_cerro to selP.c)
                         .forEach { (t, v) -> add(Triple(stringResource(t), plata(v), if (selP.c >= selP.o) cSaldoArriba else cSaldoAbajo)) }
                     visibles.forEach { s -> add(Triple(stringResource(s.nombre), plata(selP.serie(s.k)), colores.getValue(s.k))) }
+                    if (kBase != null) {
+                        val j = sel.coerceIn(0, n - 1)
+                        if ("sma3" in inds) sma(j, kBase, 3)?.let { add(Triple(txG.gr("sma3"), plata(Math.round(it).toDouble()), suave)) }
+                        if ("sma6" in inds || "boll" in inds) sma(j, kBase, 6)?.let { add(Triple(txG.gr("sma6"), plata(Math.round(it).toDouble()), Marca.Oro)) }
+                        if ("boll" in inds) { val m6 = sma(j, kBase, 6); val d6 = desv(j, kBase, 6)
+                            if (m6 != null && d6 != null) { add(Triple(txG.gr("bandaSup"), plata(Math.round(m6 + 2 * d6).toDouble()), vc(V_AHORRO))); add(Triple(txG.gr("bandaInf"), plata(Math.round(m6 - 2 * d6).toDouble()), vc(V_AHORRO))) } }
+                    }
                     if (salud) listOf(R.string.cu_c_flujo to "flujo", R.string.cu_ind_construye to "constr", R.string.cu_ind_gasto to "gastoP").forEachIndexed { i, (t, k) ->
                         add(Triple(stringResource(t), pctTxt(selP.pct(k)), pctColores[i].second)) }
                 }
@@ -300,6 +366,14 @@ fun GraficaAscensoCard(libro: Libro, plata: (Double) -> String, enPantalla: Bool
                     val v = p.serie(s.k); val ya = y(maxOf(0.0, v)); val yb = y(minOf(0.0, v)); val x0 = cx(i) - gw / 2 + j * (bw + gapB)
                     barra(colores.getValue(s.k), x0, ya, bw, (yb - ya).coerceAtLeast(1f), v >= 0)
                 } }
+                // El valor de cada barra cuando caben (pocas barras y sin ocultar montos)
+                if (!oculto && nv * flujos.size <= 16) vis.forEachIndexed { i, p -> flujos.forEachIndexed { j, s ->
+                    val v = p.serie(s.k); if (v == 0.0) return@forEachIndexed
+                    val t = medidor.measure(compacto(v), estiloEje.copy(fontSize = 9.sp, fontWeight = FontWeight.SemiBold, color = colores.getValue(s.k)))
+                    val x0 = cx(i) - gw / 2 + j * (bw + gapB) + bw / 2
+                    val yy = if (v >= 0) y(v) - t.size.height - 2.dp.toPx() else y(v) + 2.dp.toPx()
+                    drawText(t, topLeft = Offset(x0 - t.size.width / 2f, yy.coerceIn(pt, pb - t.size.height)))
+                } }
             } else flujos.forEach { trazo(it.k, tipo == 1) }
             acum.forEach { trazo(it.k, tipo != 2 && it.k == "saldo") }
             // La cumbre del periodo (bandera en el saldo más alto) y el punto de hoy con su halo
@@ -323,15 +397,34 @@ fun GraficaAscensoCard(libro: Libro, plata: (Double) -> String, enPantalla: Bool
                     else drawRect(c, Offset(cx(i) - bw / 2, ya), Size(bw, h))
                 }
             }
-            if (media) {
-                val k = if (velas) "saldo" else (acum.firstOrNull() ?: flujos.firstOrNull())?.k
-                if (k != null) {
-                    val path = Path(); var empezo = false
-                    vis.forEachIndexed { i, _ -> val j = i0 + i; if (j >= 2) { val m = (datos[j].serie(k) + datos[j - 1].serie(k) + datos[j - 2].serie(k)) / 3
-                        if (!empezo) { path.moveTo(cx(i), y(m)); empezo = true } else path.lineTo(cx(i), y(m)) } }
-                    drawPath(path, suave, style = Stroke(1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx()))))
+            // Indicadores de analista
+            if (kBase != null) {
+                fun traza(fn: (Int) -> Double?, c: Color, w: Float, guion: FloatArray?) {
+                    val path = Path(); var abierto = false
+                    vis.indices.forEach { i -> val v = fn(i0 + i); if (v == null) abierto = false else { if (abierto) path.lineTo(cx(i), y(v)) else path.moveTo(cx(i), y(v)); abierto = true } }
+                    drawPath(path, c, style = Stroke(w, pathEffect = guion?.let { PathEffect.dashPathEffect(it) }))
+                }
+                if ("boll" in inds) {
+                    val cb = cBoll
+                    val sup = { j: Int -> sma(j, kBase, 6)?.let { it + 2 * (desv(j, kBase, 6) ?: 0.0) } }; val inf = { j: Int -> sma(j, kBase, 6)?.let { it - 2 * (desv(j, kBase, 6) ?: 0.0) } }
+                    val pts = vis.indices.mapNotNull { i -> val a = sup(i0 + i); val b = inf(i0 + i); if (a != null && b != null) Triple(i, a, b) else null }
+                    if (pts.size > 1) { val banda = Path(); pts.forEachIndexed { t, (i, a, _) -> if (t == 0) banda.moveTo(cx(i), y(a)) else banda.lineTo(cx(i), y(a)) }
+                        pts.asReversed().forEach { (i, _, b) -> banda.lineTo(cx(i), y(b)) }; banda.close(); drawPath(banda, cb.copy(alpha = 0.09f)) }
+                    traza(sup, cb, 1.dp.toPx(), null); traza(inf, cb, 1.dp.toPx(), null); traza({ sma(it, kBase, 6) }, cb, 1.dp.toPx(), floatArrayOf(2.dp.toPx(), 3.dp.toPx()))
+                }
+                if ("sma3" in inds) traza({ sma(it, kBase, 3) }, suave, 1.5.dp.toPx(), floatArrayOf(6.dp.toPx(), 4.dp.toPx()))
+                if ("sma6" in inds) traza({ sma(it, kBase, 6) }, Marca.Oro, 2.dp.toPx(), floatArrayOf(10.dp.toPx(), 4.dp.toPx()))
+                if ("tend" in inds && nv > 1) {
+                    val (m, c0) = recta(vis.map { it.serie(kBase) })
+                    drawLine(tinta, Offset(cx(0), y(c0)), Offset(cx(nv - 1), y(c0 + m * (nv - 1))), 2.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round,
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(1.dp.toPx(), 4.dp.toPx())))
+                    val txt = txG.gr("tendTxt", "s" to (if (m >= 0) "▲ +" else "▼ −"), "v" to (if (oculto) "•••" else compacto(kotlin.math.abs(m))), "p" to porTxt)
+                    val t = medidor.measure(txt, estiloEje.copy(color = tinta, fontWeight = FontWeight.SemiBold))
+                    drawText(t, topLeft = Offset(L + 6.dp.toPx(), (y(c0) - 8.dp.toPx() - t.size.height).coerceIn(pt, pb - t.size.height)))
                 }
             }
+            // Punto de equilibrio: los periodos en que salió más de lo que entró, sombreados
+            if ("equi" in inds) vis.forEachIndexed { i, p -> if (p.disp < 0) drawRect(cSaldoAbajo.copy(alpha = 0.08f), Offset(cx(i) - paso / 2, pt), Size(paso, pb - pt)) }
             // panel de salud en %
             if (salud) {
                 val qt = size.height - xAlto - pctAlto; val qb = size.height - xAlto
