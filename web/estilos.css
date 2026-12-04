@@ -6391,3 +6391,23 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
   .dx-rub-f > span:not(:first-child):not(.aqui) { display: none; }
   .dx-resumen { grid-template-columns: 1fr; justify-items: center; text-align: left; }
 }
+/* Diagnóstico a fondo: mochilas, categorías, tendencia, pruebas de resistencia, compromisos y glosario */
+.dx-sem { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: 11px; font-weight: 700; color: #fff; flex: none; vertical-align: -4px; }
+.dx-s-ok { background: var(--st-ok); } .dx-s-medio { background: var(--st-medio); } .dx-s-bajo { background: var(--st-bajo); }
+.dx-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+.dx-kpis > div { background: var(--hoja-2); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; } .dx-kpis span, .dx-kpis small { font-size: 12px; color: var(--tinta-suave); } .dx-kpis b { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 16px; }
+.dx-up { color: var(--st-ok); } .dx-down { color: var(--st-bajo); }
+.dx-moch { display: grid; gap: 10px; }
+.dx-m { display: grid; gap: 4px; } .dx-m > div:first-child { display: flex; justify-content: space-between; align-items: center; } .dx-m b { font-weight: 500; } .dx-m small { color: var(--tinta-suave); font-size: 12.5px; }
+.dx-m-riel { position: relative; height: 10px; border-radius: 5px; background: var(--hoja-2); } .dx-m-riel i { display: block; height: 100%; border-radius: 5px; } .dx-m-riel em { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--tinta); }
+.dx-tabla { overflow-x: auto; } .dx-tabla table { width: 100%; border-collapse: collapse; font-size: 13px; } .dx-tabla th, .dx-tabla td { padding: 8px 6px; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; }
+.dx-tabla thead th { font-size: 11.5px; font-weight: 600; color: var(--tinta-suave); } .dx-tabla tbody th { font-weight: 500; white-space: nowrap; } .dx-tabla .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; } .dx-tabla .n small { display: block; color: var(--tinta-suave); font-size: 11px; }
+.dx-tabla tr.alto { background: color-mix(in srgb, var(--st-medio) 7%, transparent); }
+.dx-estres { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .dx-estres > div { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--linea); border-radius: 12px; }
+.dx-estres span { display: grid; gap: 2px; } .dx-estres b { font-weight: 500; } .dx-estres small { color: var(--tinta-suave); font-size: 13px; }
+.dx-comp { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .dx-comp li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px dashed var(--linea); border-radius: 12px; }
+.dx-caja { width: 18px; height: 18px; border: 2px solid var(--tinta-suave); border-radius: 4px; flex: none; margin-top: 2px; }
+.dx-rev { margin: 10px 0; }
+.dx-conf { padding: 10px 14px; border-radius: 12px; font-size: 13px; background: var(--hoja-2); } .dx-conf.dx-c-baja { background: color-mix(in srgb, var(--st-medio) 10%, transparent); }
+.dx-glos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; margin: 0; } .dx-glos dt { font-weight: 600; font-size: 13.5px; } .dx-glos dd { margin: 0; color: var(--tinta-suave); font-size: 13px; }
+@media (max-width: 760px) { .dx-kpis, .dx-estres, .dx-glos { grid-template-columns: 1fr; } }
