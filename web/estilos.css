@@ -6268,3 +6268,24 @@ button.moch > .i, button.moch > svg { width: 18px; height: 18px; color: var(--ti
 .cat-vacias { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--hoja-2); font-size: 13px; color: var(--tinta-suave); }
 .cat-vacias svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
 .cat-vacias b { color: var(--tinta); font-weight: 600; }
+
+/* Gráfica del ascenso: indicadores de analista y botón Ampliar en el balance */
+.gr-cab-der { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.gr-ampliar svg { width: 18px; height: 18px; }
+@media (max-width: 520px) { .gr-cab-der > .suave { display: none; } }
+.gr-et { font-size: 12px; color: var(--tinta-suave); margin-right: 2px; }
+.gr-i-sma3 { background: none !important; border-top: 2px dashed var(--tinta-suave); height: 0 !important; width: 14px !important; border-radius: 0 !important; }
+.gr-i-sma6 { background: none !important; border-top: 2px dashed var(--oro); height: 0 !important; width: 14px !important; border-radius: 0 !important; }
+.gr-i-boll { background: color-mix(in srgb, var(--v-ahorro) 30%, transparent) !important; border-block: 1px solid var(--v-ahorro); }
+.gr-i-tend { background: none !important; border-top: 2px dotted var(--tinta); height: 0 !important; width: 14px !important; border-radius: 0 !important; transform: rotate(-20deg); }
+.gr-i-equi { background: color-mix(in srgb, var(--st-bajo) 35%, transparent) !important; }
+.gr-kpis, .gr-grande .gr-kpis { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.gr-kpis > div[title] { cursor: help; }
+body.gr-pantalla .fb-barra { display: none; }
+/* En el teléfono los indicadores van en una tira que se desliza: la gráfica queda a la vista */
+@media (max-width: 700px) {
+  .gr-kpis, .gr-grande .gr-kpis { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -4px; padding-inline: 4px; overscroll-behavior-x: contain; }
+  .gr-kpis::-webkit-scrollbar { display: none; }
+  .gr-kpis > div { flex: none; width: 46%; scroll-snap-align: start; padding: 8px 10px; }
+  .gr-kpis b { font-size: 15px; }
+}

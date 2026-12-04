@@ -11,7 +11,20 @@
  *    doble toque restablece. Crucero con lectura de cada periodo y vista de tabla.
  * Un solo eje de dinero (a la derecha, como en bolsa); los porcentajes van en su propio panel.
  * ====================================================================== */
-const GR = { gran: "m", tipo: "linea", rango: "1A", series: ["saldo", "ing", "gas"], sma: false, salud: true, tabla: false, grande: false };
+const GR = { gran: "m", tipo: "linea", rango: "1A", series: ["saldo", "ing", "gas"], ind: [], salud: true, tabla: false, grande: false };
+/* Indicadores de analista sobre la serie base (la primera elegida; en velas, el cierre del saldo) */
+const GR_IND = [
+  ["sma3", "Media móvil 3", "Promedio de los últimos 3 periodos: suaviza los altibajos"],
+  ["sma6", "Media móvil 6", "Promedio de los últimos 6 periodos: la tendencia de fondo"],
+  ["boll", "Bandas de Bollinger", "Media de 6 ± 2 desviaciones: lo que se sale de las bandas es inusual"],
+  ["tend", "Línea de tendencia", "Recta de mínimos cuadrados del rango visible: cuánto sube o baja por periodo"],
+  ["equi", "Punto de equilibrio", "Marca los periodos en que salió más de lo que entró"],
+];
+const grSma = (datos, j, k, n) => { if (j < n - 1) return null; let a = 0; for (let t = 0; t < n; t++) a += datos[j - t][k]; return a / n; };
+const grDesv = (datos, j, k, n) => { const m = grSma(datos, j, k, n); if (m == null) return null; let a = 0; for (let t = 0; t < n; t++) a += (datos[j - t][k] - m) ** 2; return Math.sqrt(a / n); };
+/** Recta de mínimos cuadrados de los valores: [pendiente, intercepto]. */
+const grRecta = vs => { const n = vs.length; if (n < 2) return [0, vs[0] || 0]; let sx = 0, sy = 0, sxy = 0, sxx = 0;
+  vs.forEach((v, i) => { sx += i; sy += v; sxy += i * v; sxx += i * i; }); const m = (n * sxy - sx * sy) / (n * sxx - sx * sx || 1); return [m, (sy - m * sx) / n]; };
 const GR_SERIES = [
   ["saldo", "Saldo acumulado", "--burdeos"], ["patr", "Patrimonio construido", "--oro"], ["ing", "Ingresos", "--v-fijos"],
   ["gas", "Gastos", "--v-variables"], ["aho", "Ahorro", "--v-ahorro"], ["inv", "Inversión", "--v-inversion"], ["gen", "Dar", "--v-generosidad"], ["disp", "Disponible", "--tinta"],
@@ -57,8 +70,8 @@ function graficaAscenso() {
     </div>
     <div class="gr-series" aria-label="Series">${GR_SERIES.map(([k, t, c]) => `<button class="gr-chip" data-acc="grSerie" data-arg="${k}" aria-pressed="${GR.series.includes(k)}" ${GR.tipo === "velas" && k === "saldo" ? "disabled" : ""}><i style="background:var(${c})"></i>${t}</button>`).join("")}
       <span class="gr-sep" aria-hidden="true"></span>
-      <button class="gr-chip" data-acc="grSma" aria-pressed="${GR.sma}"><i class="gr-i-sma"></i>Media móvil</button>
       <button class="gr-chip" data-acc="grSalud" aria-pressed="${GR.salud}"><i class="gr-i-salud"></i>Salud financiera %</button></div>
+    <div class="gr-series gr-inds" aria-label="Indicadores"><span class="gr-et">Indicadores</span>${GR_IND.map(([k, t, d]) => `<button class="gr-chip" data-acc="grInd" data-arg="${k}" aria-pressed="${GR.ind.includes(k)}" title="${d}"><i class="gr-i-${k}"></i>${t}</button>`).join("")}</div>
     <div class="gr-kpis" id="grKpis" aria-live="polite"></div>
     <div class="gr-caja" id="grCaja"><canvas id="grLienzo" tabindex="0" role="img" aria-label="Gráfica del ascenso financiero"></canvas><div class="gr-tip" hidden></div></div>
     <div class="gr-pie"><span id="grRangoTxt" class="suave"></span><button class="enlace" data-acc="grTabla">${GR.tabla ? "Ocultar la tabla" : "Ver en tabla"}</button></div>
@@ -206,14 +219,29 @@ function grDibujar() {
       if (up) { x.fillStyle = fondo; x.fillRect(cx(i) - bw / 2, ya, bw, alto); x.lineWidth = 1.5; x.strokeRect(cx(i) - bw / 2 + 0.75, ya + 0.75, Math.max(0, bw - 1.5), Math.max(0, alto - 1.5)); }
       else { x.fillStyle = c; x.fillRect(cx(i) - bw / 2, ya, bw, alto); } });
   }
-  // media móvil (3 periodos) de la serie principal
-  if (GR.sma) {
-    const k = velas ? "c" : (acumulados[0] || flujos[0]); if (k) {
-      x.beginPath(); let empezo = false;
-      vis.forEach((b, i) => { const j = i0 + i; if (j < 2) return; const m = (datos[j][k] + datos[j - 1][k] + datos[j - 2][k]) / 3; if (!empezo) { x.moveTo(cx(i), y(m)); empezo = true; } else x.lineTo(cx(i), y(m)); });
-      x.setLineDash([6, 4]); x.strokeStyle = suave; x.lineWidth = 1.5; x.stroke(); x.setLineDash([]);
+  // Indicadores de analista sobre la serie base
+  const kBase = velas ? "c" : (acumulados[0] || flujos[0]);
+  if (kBase) {
+    const traza = (fn, estilo, ancho = 1.5, guion = []) => { x.beginPath(); let abierto = false;
+      vis.forEach((b, i) => { const v = fn(i0 + i); if (v == null) { abierto = false; return; } abierto ? x.lineTo(cx(i), y(v)) : x.moveTo(cx(i), y(v)); abierto = true; });
+      x.setLineDash(guion); x.strokeStyle = estilo; x.lineWidth = ancho; x.stroke(); x.setLineDash([]); };
+    if (GR.ind.includes("boll")) {
+      const sup = j => { const m = grSma(datos, j, kBase, 6); return m == null ? null : m + 2 * grDesv(datos, j, kBase, 6); }, inf = j => { const m = grSma(datos, j, kBase, 6); return m == null ? null : m - 2 * grDesv(datos, j, kBase, 6); };
+      const pts = vis.map((b, i) => [i, sup(i0 + i), inf(i0 + i)]).filter(p => p[1] != null);
+      if (pts.length > 1) { x.beginPath(); pts.forEach(([i, a], t) => t ? x.lineTo(cx(i), y(a)) : x.moveTo(cx(i), y(a))); [...pts].reverse().forEach(([i, , b]) => x.lineTo(cx(i), y(b))); x.closePath();
+        x.fillStyle = grColor("--v-ahorro"); x.globalAlpha = 0.09; x.fill(); x.globalAlpha = 1; }
+      traza(sup, grColor("--v-ahorro"), 1); traza(inf, grColor("--v-ahorro"), 1); traza(j => grSma(datos, j, kBase, 6), grColor("--v-ahorro"), 1, [2, 3]);
     }
+    if (GR.ind.includes("sma3")) traza(j => grSma(datos, j, kBase, 3), suave, 1.5, [6, 4]);
+    if (GR.ind.includes("sma6")) traza(j => grSma(datos, j, kBase, 6), grColor("--oro"), 2, [10, 4]);
+    if (GR.ind.includes("tend") && n > 1) { const [m, c0] = grRecta(vis.map(b => b[kBase]));
+      x.beginPath(); x.moveTo(cx(0), y(c0)); x.lineTo(cx(n - 1), y(c0 + m * (n - 1))); x.setLineDash([1, 4]); x.lineCap = "round"; x.strokeStyle = tinta; x.lineWidth = 2; x.stroke(); x.setLineDash([]); x.lineCap = "butt";
+      x.font = "600 11px Roboto, system-ui, sans-serif"; x.fillStyle = tinta; x.textAlign = "left"; x.textBaseline = "bottom";   // al inicio de la recta, lejos de la bandera de la cumbre
+      x.fillText(`Tendencia ${m >= 0 ? "▲ +" : "▼ −"}${grCompacto(Math.abs(m))} por ${({ d: "día", s: "semana", m: "mes", a: "año" })[GR.gran]}`, g.L + 6, Math.max(pt + 14, Math.min(pb - 4, y(c0) - 8))); x.font = fuente; x.textBaseline = "middle"; }
   }
+  // Punto de equilibrio: los periodos en que salió más de lo que entró, sombreados
+  if (GR.ind.includes("equi")) { x.fillStyle = grColor("--st-bajo"); x.globalAlpha = 0.08;
+    vis.forEach((b, i) => { if (b.ing - b.gas - b.aho - b.inv - b.gen < 0) x.fillRect(cx(i) - paso / 2, pt, paso, pb - pt); }); x.globalAlpha = 1; }
   // panel de salud financiera en %
   if (g.pct) {
     const [qt, qb] = g.pct, pv = vis.flatMap(b => GR_PCT.map(([k]) => b[k]).filter(v => v != null));
@@ -242,7 +270,10 @@ function grDibujar() {
     if (tip) {
       const filas = [...(velas ? [["Abrió", b.o], ["Máximo", b.h], ["Mínimo", b.l], ["Cerró", b.c]].map(([t, v]) => [t, plata(v), b.c >= b.o ? "--st-ok" : "--st-bajo"]) : []),
         ...series.map(k => { const s = GR_SERIES.find(z => z[0] === k); return [s[1], plata(b[k]), s[2]]; }),
-        ...(GR.salud ? GR_PCT.map(([k, t, c]) => [t, grPct(b[k]), c]) : [])];
+        ...(GR.salud ? GR_PCT.map(([k, t, c]) => [t, grPct(b[k]), c]) : []),
+        ...(kBase && GR.ind.includes("sma3") && grSma(datos, h, kBase, 3) != null ? [["Media móvil 3", plata(Math.round(grSma(datos, h, kBase, 3))), "--tinta-suave"]] : []),
+        ...(kBase && (GR.ind.includes("sma6") || GR.ind.includes("boll")) && grSma(datos, h, kBase, 6) != null ? [["Media móvil 6", plata(Math.round(grSma(datos, h, kBase, 6))), "--oro"]] : []),
+        ...(kBase && GR.ind.includes("boll") && grSma(datos, h, kBase, 6) != null ? [["Banda superior", plata(Math.round(grSma(datos, h, kBase, 6) + 2 * grDesv(datos, h, kBase, 6))), "--v-ahorro"], ["Banda inferior", plata(Math.round(grSma(datos, h, kBase, 6) - 2 * grDesv(datos, h, kBase, 6))), "--v-ahorro"]] : [])];
       tip.replaceChildren(Object.assign(document.createElement("b"), { textContent: b.largo }), ...filas.map(([t, v, c]) => {
         const d = document.createElement("div"), i = document.createElement("i"); i.style.background = `var(${c})`;
         d.append(i, Object.assign(document.createElement("span"), { textContent: t }), Object.assign(document.createElement("strong"), { textContent: v })); return d; }));
@@ -251,9 +282,22 @@ function grDibujar() {
   } else if (tip) tip.hidden = true;
   const kp = document.getElementById("grKpis");
   if (kp) { const ini = vis[0].o, fin = vis[n - 1].saldo, dif = fin - ini, cumbre = vis.reduce((m, b) => b.h > m.h ? b : m, vis[0]);
-    kp.innerHTML = `<div><span>Saldo al cierre</span><b>${plata(fin)}</b></div>
-      <div class="${dif >= 0 ? "sube" : "baja"}"><span>Cambio en el periodo</span><b>${dif >= 0 ? "▲" : "▼"} ${plata(Math.abs(dif))}${ini > 0 ? ` <small>${dif >= 0 ? "+" : "−"}${Math.abs(Math.round(dif / ini * 100))} %</small>` : ""}</b></div>
-      <div><span>Cumbre</span><b>${plata(cumbre.h)}</b><small>${esc(cumbre.largo)}</small></div>`; }
+    // Lo que mira un analista de finanzas personales, calculado sobre el rango visible
+    const suma = k => vis.reduce((a, b) => a + b[k], 0), ing = suma("ing"), gas = suma("gas"), constr = suma("aho") + suma("inv");
+    const conMov = vis.filter(b => b.ing || b.gas), gasProm = conMov.length ? conMov.reduce((a, b) => a + b.gas, 0) / conMov.length : 0;
+    const media = gasProm, cv = conMov.length > 1 && media ? Math.sqrt(conMov.reduce((a, b) => a + (b.gas - media) ** 2, 0) / conMov.length) / media : null;
+    const gasMes = gasProm * ({ d: 30.4, s: 4.35, m: 1, a: 1 / 12 })[GR.gran], colchon = gasMes > 0 ? fin / gasMes : null;
+    let pico = -Infinity, caida = 0, caidaP = 0; vis.forEach(b => { pico = Math.max(pico, b.h); if (pico - b.l > caida) { caida = pico - b.l; caidaP = pico > 0 ? Math.min(1, caida / pico) : 0; } });
+    const deficit = vis.filter(b => b.ing - b.gas - b.aho - b.inv - b.gen < 0).length;
+    const caja = (t, v, sub = "", cls = "", ayuda = "") => `<div class="${cls}"${ayuda ? ` title="${ayuda}"` : ""}><span>${t}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
+    kp.innerHTML = caja("Saldo al cierre", plata(fin)) +
+      caja("Cambio en el periodo", `${dif >= 0 ? "▲" : "▼"} ${plata(Math.abs(dif))}${ini > 0 ? ` <small>${dif >= 0 ? "+" : "−"}${Math.abs(Math.round(dif / ini * 100))} %</small>` : ""}`, "", dif >= 0 ? "sube" : "baja") +
+      caja("Cumbre", plata(cumbre.h), esc(cumbre.largo)) +
+      caja("Tasa de ahorro", ing ? Math.round(constr / ing * 100) + " %" : "—", "meta 20 % o más", ing && constr / ing >= 0.2 ? "sube" : ing ? "baja" : "", "Ahorro + inversión ÷ ingresos: qué parte de lo que entró se volvió patrimonio") +
+      caja("Gasto ÷ ingreso", ing ? Math.round(gas / ing * 100) + " %" : "—", "sano por debajo del 70 %", ing && gas / ing > 0.9 ? "baja" : "") +
+      caja("Colchón", colchon != null ? `${colchon < 0 ? "0" : colchon.toLocaleString("es", { maximumFractionDigits: 1 })} meses` : "—", "meta 3 a 6 meses", colchon != null && colchon >= 3 ? "sube" : colchon != null && colchon < 1 ? "baja" : "", "Saldo ÷ gasto mensual promedio: cuántos meses podrías vivir con lo que tienes si dejara de entrar dinero") +
+      caja(`Gasto promedio por ${({ d: "día", s: "semana", m: "mes", a: "año" })[GR.gran]}`, plata(gasProm), cv != null ? `variación ${Math.round(cv * 100)} % ${cv < 0.15 ? "· estable" : cv < 0.35 ? "· moderada" : "· alta"}` : "", "", "Coeficiente de variación: qué tanto cambia el gasto de un periodo a otro") +
+      caja("Máxima caída", caida > 0 ? `−${plata(caida)}${caidaP ? ` <small>−${Math.round(caidaP * 100)} %</small>` : ""}` : "Sin caídas", `${deficit} ${deficit === 1 ? "periodo" : "periodos"} en déficit`, caidaP > 0.2 ? "baja" : "", "La mayor bajada del saldo desde su punto más alto (drawdown)"); }
   const t = document.getElementById("grRangoTxt"); if (t) t.textContent = `${vis[0].largo} — ${vis[n - 1].largo} · ${n} ${({ d: "días", s: "semanas", m: "meses", a: "años" })[GR.gran]}`;
   cv.setAttribute("aria-label", `Gráfica del ascenso de ${vis[0].largo} a ${vis[n - 1].largo}. Saldo acumulado al final: ${plata(vis[n - 1].saldo)}. Usa las flechas para moverte y más o menos para ampliar.`);
 }
@@ -288,7 +332,13 @@ Object.assign(ACC, {
   },
   grTipo(_, k) { GR.tipo = k; if (k === "velas" && !GR.series.includes("saldo")) GR.series.push("saldo"); grRepintar(); },
   grSerie(_, k) { GR.series = GR.series.includes(k) ? GR.series.filter(x => x !== k) : [...GR.series, k]; if (!GR.series.length) GR.series = ["saldo"]; grRepintar(); },
-  grSma() { GR.sma = !GR.sma; grRepintar(); },
+  grInd(_, k) { GR.ind = GR.ind.includes(k) ? GR.ind.filter(x => x !== k) : [...GR.ind, k]; grRepintar(); },
+  /** Ampliar desde el balance: abre la gráfica a pantalla completa ya armada como la que estabas mirando. */
+  grAmpliar(_, k) {
+    if (k === "meses") Object.assign(GR, { gran: "m", rango: "1A", tipo: "barras", series: ["ing", "gas"], salud: true });
+    if (k === "anios") Object.assign(GR, { gran: "a", rango: "todo", tipo: "barras", series: ["ing", "gas", "aho", "inv"], salud: true });
+    GR.grande = true; document.body.classList.add("gr-pantalla"); elegir("grafica");
+  },
   grSalud() { GR.salud = !GR.salud; grRepintar(); },
   grTabla() { GR.tabla = !GR.tabla; grRepintar(); },
   grZoom(_, k) { if (k === "0") { GR.rango = "1A"; GR.gran = "m"; grRepintar(); } else grZoom(k === "1" ? 1.5 : 1 / 1.5); },

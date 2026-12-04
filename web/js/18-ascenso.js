@@ -396,9 +396,9 @@ DET["finanzas.b"] = () => {
       ["registro", "Registro", `<button class="hoja asc-sube reg-entrada" data-sel="r:mes,${iso(hoyFecha())}"><span>Registro</span><b>Todo lo que anotaste, movimiento por movimiento</b><small>Por año, mes, semana o día · con las sumas de ingresos, gastos, ahorro e inversión</small>${ic("der")}</button>`],
       ["cifras", "Las cifras", cifras(t)],
       ["dona", "¿Qué hiciste con lo que entró?", donaDestino(t)],
-      ["meses", "Tus últimos 12 meses", hoja(`<div class="cab-lista-btn"><h3 style="margin:0">Tus últimos 12 meses</h3><span class="suave" style="font-size:13px">Toca un mes para abrirlo</span></div>${grafica(ultimos12()) || `<p class="suave">Cuando anotes movimientos verás aquí cada mes.</p>`}`)],
+      ["meses", "Tus últimos 12 meses", hoja(`<div class="cab-lista-btn"><h3 style="margin:0">Tus últimos 12 meses</h3><span class="gr-cab-der"><span class="suave" style="font-size:13px">Toca un mes para abrirlo</span><button class="btn mini gr-ampliar" data-acc="grAmpliar" data-arg="meses" title="Ampliar la gráfica con indicadores de analista">${ic("pantallaCompleta")} Ampliar</button></span></div>${grafica(ultimos12()) || `<p class="suave">Cuando anotes movimientos verás aquí cada mes.</p>`}`)],
       ["grafica", "Gráfica del ascenso", window.graficaAcceso?.() || ""],
-      ["anios", "Año por año", hoja(`<div class="cab-lista-btn"><h3 style="margin:0">Año por año</h3><span class="suave" style="font-size:13px">Toca un año para ver sus meses</span></div>${anios.length > 1 ? grafica(filas) : ""}${tablaPeriodos(filas, "Año", t)}
+      ["anios", "Año por año", hoja(`<div class="cab-lista-btn"><h3 style="margin:0">Año por año</h3><span class="gr-cab-der"><span class="suave" style="font-size:13px">Toca un año para ver sus meses</span><button class="btn mini gr-ampliar" data-acc="grAmpliar" data-arg="anios" title="Ampliar la gráfica con indicadores de analista">${ic("pantallaCompleta")} Ampliar</button></span></div>${anios.length > 1 ? grafica(filas) : ""}${tablaPeriodos(filas, "Año", t)}
       <p class="asc-pie">Patrimonio construido: <b>${plata(t.construido)}</b> en ahorro e inversión${t.tasa != null ? ` · ${Math.round(t.tasa * 100)} % de todo lo que entró` : ""}.</p>`)],
       ["salud", "Salud financiera", saludResumen("")],
       ["endeuda", "Nivel de endeudamiento", endeudamientoResumen()],
