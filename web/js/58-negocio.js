@@ -53,6 +53,11 @@
     s.bruta = s.ven - s.cos; s.util = s.bruta - s.gas; s.caja = s.util - s.inv - s.pag;
     return s;
   }
+  /** Para el informe financiero: las cifras de cada negocio en esos meses ("aaaa-mm") y su balance de hoy. */
+  window.negociosInforme = meses => negocios().map(x => {
+    const s = cifras(meses.flatMap(m => movsMes(x.id, m))), b = bal(x.id), suma = l => l.reduce((a, y) => a + (Number(y.m) || 0), 0);
+    return { nombre: x.n, giro: x.g || "", s, activos: suma(b.a), pasivos: suma(b.p), meses: meses.filter(m => movsMes(x.id, m).length).length };
+  });
   /** Los últimos 12 meses (hasta el mes que se ve), para los indicadores. */
   function anio(id, ym) {
     const meses = Array.from({ length: 12 }, (_, i) => ymMas(ym, i - 11)), conDatos = meses.filter(m => movsMes(id, m).length);

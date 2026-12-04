@@ -6314,3 +6314,29 @@ body.gr-pantalla .fb-barra { display: none; }
 .med-rub li.aqui span { color: var(--tinta); }
 .med-rub em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 99px; background: var(--burdeos); color: var(--sobre-burdeos); }
 .med-nota { font-size: 12px; color: var(--tinta-suave) !important; }
+
+/* Tarjeta flotante del análisis financiero: periodo y secciones a elegir */
+.dlg-inf-fin { max-width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain; padding: 20px 22px; }
+.dif-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dlg-inf-fin .suave { margin: 0 0 12px; font-size: 13.5px; }
+.dlg-inf-fin fieldset { border: 0; margin: 0 0 12px; padding: 0; }
+.dlg-inf-fin legend { display: flex; justify-content: space-between; width: 100%; padding: 0; margin-bottom: 8px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-suave); }
+.dlg-inf-fin legend span { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.dif-periodo { display: flex; flex-wrap: wrap; gap: 6px; }
+.dif-periodo legend { flex-basis: 100%; }
+.dif-periodo .dif-chip { position: relative; cursor: pointer; }
+.dif-periodo .dif-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.dif-periodo .dif-chip span { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--linea); font-size: 13.5px; }
+.dif-periodo .dif-chip input:checked + span { background: var(--burdeos); border-color: var(--burdeos); color: var(--sobre-burdeos); }
+.dif-periodo .dif-chip input:focus-visible + span { outline: 2px solid var(--burdeos); outline-offset: 2px; }
+.dif-secs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.dif-secs legend { grid-column: 1 / -1; }
+.dif-sec { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--linea); border-radius: 12px; cursor: pointer; min-height: 44px; }
+.dif-sec:has(input:checked) { border-color: color-mix(in srgb, var(--burdeos) 45%, transparent); background: var(--burdeos-suave, var(--hoja-2)); }
+.dif-sec input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--burdeos); flex: none; }
+.dif-sec span { display: grid; gap: 1px; }
+.dif-sec b { font-size: 13.5px; font-weight: 600; }
+.dif-sec small { font-size: 12px; color: var(--tinta-suave); line-height: 1.35; }
+.dif-aviso { margin: 0; color: var(--st-bajo, #B3261E); font-size: 13px; }
+.dlg-inf-fin .botones { position: sticky; bottom: -20px; background: var(--hoja); padding: 10px 0 4px; margin-top: 4px; }
+@media (max-width: 520px) { .dif-secs { grid-template-columns: 1fr; } }
