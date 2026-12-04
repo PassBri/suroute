@@ -172,19 +172,36 @@ function mochilas(s) {
           : `<p class="suave" style="margin:0">Aún no hay categorías en esta mochila.</p>`}
           <p class="suave moch-tip">${k === "roja" ? "El ahorro y la inversión siempre van aquí: es lo que le pagas a tu futuro." : "¿Una categoría no es lo que dice? Cámbiala de mochila con el selector: tus cifras se recalculan al instante."}</p></div>` : ""}</div>`; }).join("")}</div>`);
 }
-/** En qué se fue el dinero: categorías de mayor a menor, con barras a escala. */
+/** En qué se fue el dinero: todas las categorías de mayor a menor. Sale de lo que anotas cada día (el Registro):
+ * cada fila abre sus movimientos. Las 7 mayores llevan color propio en la dona; el resto se ve al abrir «Otras».
+ * Las categorías que creaste y aún no tienen movimientos aparecen al final, para que sepas que existen. */
 function porCategoria(s) {
-  const l = Object.entries(s.cat).filter(([k, v]) => !k.startsWith("ing:") && v > 0).sort((a, b) => b[1] - a[1]);
+  // Por la categoría real: un movimiento con una categoría que ya no existe cae en «Otro» de su tipo
+  const m = {};
+  Object.entries(s.cat).forEach(([k, v]) => { const [t, c] = k.split(":"); if (t === "ing" || !(v > 0)) return; const kk = t + ":" + (catDe(t, c)?.[0] || c); m[kk] = (m[kk] || 0) + v; });
+  const l = Object.entries(m).sort((a, b) => b[1] - a[1]);
+  const hoyI = iso(hoyFecha()), [escR, fR] = estado.sel === "b" ? ["todo", hoyI] : regDesdeSel();
   const cab = `<div class="cab-lista-btn"><h3 style="margin:0">¿A dónde fue tu dinero?</h3><button class="btn mini" data-acc="ascCrearCat" data-arg="gas">${ic("mas")} Crear categoría</button></div>`;
-  if (!l.length) return hoja(cab + `<p class="suave" style="margin:8px 0 0">Cuando anotes gastos verás aquí en qué se van. Crea tus propias categorías: Mascotas, Gimnasio, Regalos…</p>`);
+  const usadas = new Set(l.map(([k]) => k));
+  const sinMovs = ["gas", "aho", "inv", "gen"].flatMap(t => (catsPropias()[t] || []).map(x => [t + ":" + x.c, x.n])).filter(([k]) => !usadas.has(k));
+  const pieVacias = sinMovs.length ? `<p class="cat-vacias">${ic("info")}<span>Sin movimientos todavía: <b>${sinMovs.map(([, n]) => esc(n)).join(", ")}</b>. Anota un gasto con esa categoría y aparecerá aquí. <button class="enlace" data-sel="d:${hoyI}">Anotar hoy</button></span></p>` : "";
+  if (!l.length) return hoja(cab + `<p class="suave" style="margin:8px 0 0">Cuando anotes gastos verás aquí en qué se van. Crea tus propias categorías: Mamá, Mascotas, Gimnasio, Regalos…</p>` + pieVacias);
+  const total = l.reduce((a, x) => a + x[1], 0), pct = v => Math.round(v / total * 100);
+  const nom = k => { const [t, c] = k.split(":"); return catDe(t, c)?.[1] || c; };
+  const pildora = k => { const t = k.split(":")[0]; return t !== "gas" ? ` <small class="pildora t-${t}">${ASC.TIPOS.find(y => y[0] === t)?.[2] || ""}</small>` : ""; };
+  const fila = ([k, v], color) => `<li><button type="button" class="cat-fila" data-sel="r:${escR},${fR},${k}" title="Ver los movimientos de ${esc(nom(k))}"><i class="d-${color}"></i><span>${esc(nom(k))}${pildora(k)}</span><b>${plata(v)}</b><small>${pct(v)} %</small></button></li>`;
   // Hasta 7 categorías con color propio (siempre en el mismo orden de colores); el resto suma en «Otras»
-  const top = l.slice(0, 7).map(([k, v], i) => { const [t, c] = k.split(":"); return [`c${i + 1}`, catDe(t, c)?.[1] || c, v, t]; });
-  const resto = l.slice(7).reduce((a, x) => a + x[1], 0); if (resto > 0) top.push(["c8", `Otras (${l.length - 7})`, resto, ""]);
-  const total = top.reduce((a, x) => a + x[2], 0);
-  return hoja(`<div class="dona-marco">${cab}<p class="suave" style="margin:2px 0 0;font-size:13px">Salieron ${plata(total)} entre gastos, ahorro, inversión y dar</p>
-    ${donaSvg(top.map(([k, n, v]) => [k, n, v]), total, `<b class="dona-monto">${plata(total)}</b><span>salió</span>`)}
-    <ul class="dona-ley">${top.map(([k, n, v, t]) => `<li><i class="d-${k}"></i><span>${esc(n)}${t && t !== "gas" ? ` <small class="pildora t-${t}">${ASC.TIPOS.find(y => y[0] === t)?.[2] || ""}</small>` : ""}</span><b>${plata(v)}</b><small>${Math.round(v / total * 100)} %</small></li>`).join("")}</ul></div></div>`);
+  const top = l.length > 8 ? l.slice(0, 7) : l, resto = l.length > 8 ? l.slice(7) : [], vResto = resto.reduce((a, x) => a + x[1], 0);
+  const partes = [...top.map(([k, v], i) => [`c${i + 1}`, nom(k), v]), ...(resto.length ? [["c8", `Otras (${resto.length})`, vResto]] : [])];
+  const abierta = !!estado.catOtrasAbierta;
+  return hoja(`<div class="dona-marco">${cab}<p class="suave" style="margin:2px 0 0;font-size:13px">Salieron ${plata(total)} entre gastos, ahorro, inversión y dar. Sale de lo que anotas cada día: toca una categoría para ver sus movimientos.</p>
+    ${donaSvg(partes, total, `<b class="dona-monto">${plata(total)}</b><span>salió</span>`)}
+    <ul class="dona-ley cat-ley">${top.map((x, i) => fila(x, `c${i + 1}`)).join("")}
+      ${resto.length ? `<li><button type="button" class="cat-fila cat-otras" data-acc="ascCatOtras" aria-expanded="${abierta}"><i class="d-c8"></i><span>Otras (${resto.length}) ${ic(abierta ? "arriba" : "abajo")}</span><b>${plata(vResto)}</b><small>${pct(vResto)} %</small></button></li>
+        ${abierta ? resto.map(x => fila(x, "c8").replace("<li>", `<li class="cat-sub">`)).join("") : ""}` : ""}</ul></div>
+    ${pieVacias}</div>`);
 }
+ACC.ascCatOtras = () => { estado.catOtrasAbierta = !estado.catOtrasAbierta; pintarDetalle(); };
 /** La dona (SVG): porciones [clase, nombre, valor] sobre [total], con el texto del centro. Abre .dona-caja; quien la usa pone la leyenda y cierra. */
 /** El porcentaje de cada porción escrito sobre el anillo (solo si cabe: 7 % o más). */
 function donaRotulos(partes, total, R) {

@@ -1196,11 +1196,12 @@ ACC.ascProteger = el => {
 /* ---------- Registro: todo lo anotado, movimiento por movimiento, por año, mes, semana o día ----------
  * Cada tipo se distingue con su ícono y un color suave; arriba van las sumas de cada tipo y el total.
  * Tocar un movimiento abre su día para corregirlo. Dirección "r:<escala>,<aaaa-mm-dd>". */
-const REG_ESC = [["anio", "Año"], ["mes", "Mes"], ["semana", "Semana"], ["dia", "Día"]];
+const REG_ESC = [["todo", "Todo"], ["anio", "Año"], ["mes", "Mes"], ["semana", "Semana"], ["dia", "Día"]];
 const REG_IC = { ing: "plata", gas: "bolsa", aho: "alcancia", inv: "crecer", gen: "bienestar" };
 function regRango(esc, f) {
   const d = deIso(f), a = d.getFullYear(), m = d.getMonth();
   if (esc === "dia") return [f, f];
+  if (esc === "todo") { const ds = diasConMovs(true); return [ds[0] || f, ds.at(-1) || f]; }
   if (esc === "semana") { const lun = sumarDias(f, -((d.getDay() + 6) % 7)); return [lun, sumarDias(lun, 6)]; }
   if (esc === "anio") return [`${a}-01-01`, `${a}-12-31`];
   return [iso(new Date(a, m, 1)), iso(new Date(a, m + 1, 0))];
@@ -1208,6 +1209,7 @@ function regRango(esc, f) {
 function regMover(esc, f, n) {
   const d = deIso(f);
   if (esc === "dia") return sumarDias(f, n);
+  if (esc === "todo") return f;
   if (esc === "semana") return sumarDias(f, 7 * n);
   if (esc === "anio") return `${d.getFullYear() + n}-01-01`;
   return iso(new Date(d.getFullYear(), d.getMonth() + n, 1));
@@ -1215,6 +1217,7 @@ function regMover(esc, f, n) {
 function regTitulo(esc, f) {
   const d = deIso(f), [ini, fin] = regRango(esc, f);
   if (esc === "anio") return String(d.getFullYear());
+  if (esc === "todo") return "Todo tu registro";
   if (esc === "mes") return `${mayus(MESES[d.getMonth()])} ${d.getFullYear()}`;
   if (esc === "dia") return mayus(d.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" })) + ` ${d.getFullYear()}`;
   const a = deIso(ini), b = deIso(fin);
@@ -1223,15 +1226,20 @@ function regTitulo(esc, f) {
 const regSigno = t => t === "ing" ? "+ " : t === "gas" || t === "gen" ? "− " : "";   // ahorro e inversión no se pierden: van a tu patrimonio
 DET["finanzas.r"] = arg => {
   if (window.finBloqueado?.()) return pantallaBloqueo();
-  const [e0, f0] = String(arg || "").split(","), escala = REG_ESC.some(x => x[0] === e0) ? e0 : "mes", f = /^\d{4}-\d{2}-\d{2}$/.test(f0 || "") ? f0 : iso(hoyFecha());
+  const [e0, f0, cat0] = String(arg || "").split(","), escala = REG_ESC.some(x => x[0] === e0) ? e0 : "mes", f = /^\d{4}-\d{2}-\d{2}$/.test(f0 || "") ? f0 : iso(hoyFecha());
   const [ini, fin] = regRango(escala, f), hoyI = iso(hoyFecha());
   // Los días del periodo con algo anotado (los del año salen de la lista de días con movimientos)
-  const dias = escala === "anio" ? diasConMovs(true).filter(x => x >= ini && x <= fin)
+  const dias = escala === "anio" || escala === "todo" ? diasConMovs(true).filter(x => x >= ini && x <= fin)
     : (() => { const xs = []; for (let x = ini; x <= fin; x = sumarDias(x, 1)) xs.push(x); return xs; })();
   const porDia = dias.map(x => [x, movsDe(x)]).filter(([, xs]) => xs.length);
   const todos = porDia.flatMap(([, xs]) => xs), s = sumar(todos);
-  const filtro = estado.regTipo && ASC.CAT[estado.regTipo] ? estado.regTipo : null, viejos = !!estado.regViejos;
-  const visibles = porDia.map(([x, xs]) => [x, filtro ? xs.filter(y => y.t === filtro) : xs]).filter(([, xs]) => xs.length);
+  // Filtro por categoría (viene de «¿A dónde fue tu dinero?»): "r:<escala>,<fecha>,<tipo>:<categoría>"
+  const [ct, cc] = /^[a-z]+:[^,]+$/.test(cat0 || "") ? cat0.split(":") : [], conCat = !!(ct && ASC.CAT[ct]), cs = conCat ? "," + cat0 : "";
+  const nomCat = conCat ? (catDe(ct, cc)?.[1] || cc) : "";
+  const filtro = !conCat && estado.regTipo && ASC.CAT[estado.regTipo] ? estado.regTipo : null, viejos = !!estado.regViejos;
+  const pasa = y => conCat ? y.t === ct && (catDe(y.t, y.c)?.[0] || y.c) === cc : filtro ? y.t === filtro : true;
+  const sumaVis = xs => xs.filter(y => !y.prog).reduce((a, y) => a + (Number(y.m) || 0), 0);
+  const visibles = porDia.map(([x, xs]) => [x, xs.filter(pasa)]).filter(([, xs]) => xs.length);
   if (!viejos) visibles.reverse();
   const tipos = ASC.TIPOS.filter(([k]) => k !== "gen" || s.gen);   // «Dar» solo si se usó
   const tarjeta = ([k, n]) => `<button class="reg-suma t-${k}${filtro === k ? " activa" : ""}" data-acc="regTipo" data-arg="${k}" aria-pressed="${filtro === k}" title="Mostrar solo ${n.toLowerCase()}">
@@ -1246,33 +1254,37 @@ DET["finanzas.r"] = arg => {
   const grupoDia = ([x, xs]) => {
     const d = deIso(x), sd = sumar(xs.filter(y => !y.prog));
     return `<section class="reg-dia${x === hoyI ? " hoy" : ""}"><header><span>${mayus(d.toLocaleDateString("es", { weekday: "long" }))} <b>${d.getDate()}</b>${escala !== "dia" && escala !== "mes" ? ` de ${MESES[d.getMonth()]}` : ""}${x === hoyI ? ` <em>Hoy</em>` : ""}</span>
-      <small class="${sd.disp < 0 ? "neg" : ""}">${filtro ? plata(sd[filtro]) : (sd.disp >= 0 ? "+ " : "− ") + plata(Math.abs(sd.disp))}</small></header><ul>${xs.map(y => fila(x, y)).join("")}</ul></section>`;
+      <small class="${!filtro && !conCat && sd.disp < 0 ? "neg" : ""}">${conCat ? plata(sumaVis(xs)) : filtro ? plata(sd[filtro]) : (sd.disp >= 0 ? "+ " : "− ") + plata(Math.abs(sd.disp))}</small></header><ul>${xs.map(y => fila(x, y)).join("")}</ul></section>`;
   };
   // En el año, los días van dentro de su mes (con el total del mes)
   let lista = "";
-  if (escala === "anio") {
+  if (escala === "anio" || escala === "todo") {
     const meses = [...new Set(visibles.map(([x]) => x.slice(0, 7)))];
     lista = meses.map(ym => { const ds = visibles.filter(([x]) => x.startsWith(ym)), sm = sumar(ds.flatMap(([, xs]) => xs));
-      return `<details class="reg-mes" ${ym === hoyI.slice(0, 7) || meses.length <= 2 ? "open" : ""}><summary><b>${mayus(MESES[Number(ym.slice(5)) - 1])}</b><span>${ds.reduce((n, [, xs]) => n + xs.length, 0)} movimientos</span>
-        <small class="${!filtro && sm.disp < 0 ? "neg" : ""}">${filtro ? plata(sm[filtro]) : (sm.disp >= 0 ? "+ " : "− ") + plata(Math.abs(sm.disp))}</small></summary>${ds.map(grupoDia).join("")}</details>`; }).join("");
+      return `<details class="reg-mes" ${ym === hoyI.slice(0, 7) || meses.length <= 2 ? "open" : ""}><summary><b>${mayus(MESES[Number(ym.slice(5)) - 1])}${escala === "todo" ? " " + ym.slice(0, 4) : ""}</b><span>${ds.reduce((n, [, xs]) => n + xs.length, 0)} movimientos</span>
+        <small class="${!filtro && !conCat && sm.disp < 0 ? "neg" : ""}">${conCat ? plata(sumaVis(ds.flatMap(([, xs]) => xs))) : filtro ? plata(sm[filtro]) : (sm.disp >= 0 ? "+ " : "− ") + plata(Math.abs(sm.disp))}</small></summary>${ds.map(grupoDia).join("")}</details>`; }).join("");
   } else lista = visibles.map(grupoDia).join("");
   const n = visibles.reduce((k, [, xs]) => k + xs.length, 0);
-  const vacio = `<div class="reg-vacio">${ic("lista")}<p>${filtro ? `No hay ${ASC.TIPOS.find(t => t[0] === filtro)[1].toLowerCase()} en este periodo.` : "Aún no hay nada anotado en este periodo."}</p>
+  const vacio = `<div class="reg-vacio">${ic("lista")}<p>${conCat ? `No hay movimientos de ${esc(nomCat)} en este periodo.` : filtro ? `No hay ${ASC.TIPOS.find(t => t[0] === filtro)[1].toLowerCase()} en este periodo.` : "Aún no hay nada anotado en este periodo."}</p>
     ${escala === "dia" || (hoyI >= ini && hoyI <= fin) ? `<button class="btn lleno" data-sel="d:${escala === "dia" ? f : hoyI}">${ic("mas")} Anotar un movimiento</button>` : ""}</div>`;
-  return cab(avAsc(), "Registro", "Ascenso financiero · todo lo que anotaste", navPeriodo(`r:${escala},${regMover(escala, f, -1)}`, `r:${escala},${regMover(escala, f, 1)}`, regTitulo(escala, f)) + ojoAsc()) + cuerpo(
+  return cab(avAsc(), "Registro", "Ascenso financiero · todo lo que anotaste", (escala === "todo" ? "" : navPeriodo(`r:${escala},${regMover(escala, f, -1)}${cs}`, `r:${escala},${regMover(escala, f, 1)}${cs}`, regTitulo(escala, f))) + ojoAsc()) + cuerpo(
     migasAsc([["Balance general", "b"], ["Registro", ""]]) +
     `<div class="reg">
-      <div class="reg-barra"><div class="seg reg-escala" role="radiogroup" aria-label="Ver por">${REG_ESC.map(([k, t]) => `<button type="button" role="radio" aria-checked="${escala === k}" class="seg-b" data-sel="r:${k},${f}">${t}</button>`).join("")}</div>
-        <div class="reg-periodo"><b>${regTitulo(escala, f)}</b>${hoyI < ini || hoyI > fin ? `<button class="btn mini" data-sel="r:${escala},${hoyI}">Hoy</button>` : ""}
+      <div class="reg-barra"><div class="seg reg-escala" role="radiogroup" aria-label="Ver por">${REG_ESC.map(([k, t]) => `<button type="button" role="radio" aria-checked="${escala === k}" class="seg-b" data-sel="r:${k},${f}${cs}">${t}</button>`).join("")}</div>
+        <div class="reg-periodo"><b>${regTitulo(escala, f)}</b>${hoyI < ini || hoyI > fin ? `<button class="btn mini" data-sel="r:${escala},${hoyI}${cs}">Hoy</button>` : ""}
           <button class="btn mini" data-acc="regImprimir" data-arg="${escala},${f}" title="Imprimir este periodo (PDF)">${ic("imprimir")} Imprimir</button></div></div>
       <div class="reg-sumas">${tipos.map(tarjeta).join("")}
         <div class="reg-suma total${!filtro && s.disp < 0 ? " neg" : ""}"><span class="reg-ic">${ic("balanza")}</span><small>Total disponible</small><b>${plata(s.disp)}</b></div></div>
-      <div class="reg-cab"><span>${filtro ? `Solo ${ASC.TIPOS.find(t => t[0] === filtro)[1].toLowerCase()} · <button class="enlace" data-acc="regTipo" data-arg="">ver todo</button>` : `${n} ${n === 1 ? "movimiento" : "movimientos"}`}</span>
+      <div class="reg-cab"><span>${conCat ? `Solo ${esc(nomCat)}: <b>${plata(sumaVis(visibles.flatMap(([, xs]) => xs)))}</b> en ${n} ${n === 1 ? "movimiento" : "movimientos"} · <button class="enlace" data-sel="r:${escala},${f}">ver todo</button>` : filtro ? `Solo ${ASC.TIPOS.find(t => t[0] === filtro)[1].toLowerCase()} · <button class="enlace" data-acc="regTipo" data-arg="">ver todo</button>` : `${n} ${n === 1 ? "movimiento" : "movimientos"}`}</span>
         <button class="enlace" data-acc="regOrden">${viejos ? "Primero lo más antiguo" : "Primero lo más reciente"}</button></div>
       ${lista || vacio}
     </div>`, "max-width:760px");
 };
-ACC.regTipo = (_, k) => { estado.regTipo = estado.regTipo === k || !k ? null : k; pintarDetalle(); };
+ACC.regTipo = (_, k) => {
+  estado.regTipo = estado.regTipo === k || !k ? null : k;
+  const [e, f, c] = String(estado.sel || "").slice(2).split(",");     // con una categoría abierta, la tarjeta del tipo la cambia por el tipo entero
+  if (c) { estado.regTipo = k || null; elegir(`r:${e},${f}`); } else pintarDetalle();
+};
 ACC.regOrden = () => { estado.regViejos = !estado.regViejos; pintarDetalle(); };
 /** El botón que abre el registro desde cualquier vista de Ascenso financiero. */
 window.regBoton = (esc = "mes", f = iso(hoyFecha())) => `<button class="rb" data-sel="r:${esc},${f}" aria-label="Registro: todo lo anotado" title="Registro: todo lo anotado">${ic("lista")}</button>`;
@@ -1280,7 +1292,7 @@ window.regBoton = (esc = "mes", f = iso(hoyFecha())) => `<button class="rb" data
 /* ---------- Imprimir el registro del periodo (año, mes, semana o día) con las portadas verdes ---------- */
 function registroImprimible(escala, f) {
   const [ini, fin] = regRango(escala, f), titulo = regTitulo(escala, f);
-  const dias = escala === "anio" ? diasConMovs(true).filter(x => x >= ini && x <= fin)
+  const dias = escala === "anio" || escala === "todo" ? diasConMovs(true).filter(x => x >= ini && x <= fin)
     : (() => { const xs = []; for (let x = ini; x <= fin; x = sumarDias(x, 1)) xs.push(x); return xs; })();
   const porDia = dias.map(x => [x, movsDe(x)]).filter(([, xs]) => xs.length), todos = porDia.flatMap(([, xs]) => xs), s = sumar(todos);
   const p = perfil(), hoyT = hoyFecha().toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
@@ -1298,8 +1310,8 @@ function registroImprimible(escala, f) {
   const bloqueDia = ([x, xs]) => { const d = deIso(x), sd = sumar(xs.filter(y => !y.prog));
     return `<section class="dia"><h3>${mayus(d.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" }))}<span class="${sd.disp < 0 ? "neg" : ""}">${sd.disp >= 0 ? "+ " : "− "}${plata(Math.abs(sd.disp))}</span></h3><table>${xs.map(filaMov).join("")}</table></section>`; };
   let lista = "";
-  if (escala === "anio") lista = [...new Set(porDia.map(([x]) => x.slice(0, 7)))].map(ym => { const ds = porDia.filter(([x]) => x.startsWith(ym)), sm = sumar(ds.flatMap(([, xs]) => xs));
-    return `<h2 class="mes">${mayus(MESES[Number(ym.slice(5)) - 1])}<span>Entró ${plata(sm.ing)} · salió ${plata(sm.gas + sm.aho + sm.inv + sm.gen)} · quedó ${plata(sm.disp)}</span></h2>${ds.map(bloqueDia).join("")}`; }).join("");
+  if (escala === "anio" || escala === "todo") lista = [...new Set(porDia.map(([x]) => x.slice(0, 7)))].map(ym => { const ds = porDia.filter(([x]) => x.startsWith(ym)), sm = sumar(ds.flatMap(([, xs]) => xs));
+    return `<h2 class="mes">${mayus(MESES[Number(ym.slice(5)) - 1])}${escala === "todo" ? " " + ym.slice(0, 4) : ""}<span>Entró ${plata(sm.ing)} · salió ${plata(sm.gas + sm.aho + sm.inv + sm.gen)} · quedó ${plata(sm.disp)}</span></h2>${ds.map(bloqueDia).join("")}`; }).join("");
   else lista = porDia.map(bloqueDia).join("");
   const css = `h2{font:600 19px/1.3 "Roboto Serif",Georgia,serif;color:#1D4535;margin:26px 0 10px;padding-bottom:6px;border-bottom:.5px solid #CFE0D6;display:flex;align-items:baseline;gap:12px}
     h2 span{margin-left:auto;font:400 12px Roboto,sans-serif;color:#5A666B}h2:first-child{margin-top:0}
@@ -1314,7 +1326,7 @@ function registroImprimible(escala, f) {
     .dia h3 span{font-variant-numeric:tabular-nums;color:#1D4535}.dia h3 span.neg{color:#B3261E}h2.mes{break-after:avoid}.vacio{color:#5A666B;font-style:italic}
     .pie{margin-top:28px;color:#5A666B;font-size:11.5px}`;
   return docConTapas({ tema: "verde", titulo: `Registro · ${titulo}`, cabIzq: `SuRoute · Ascenso financiero · ${titulo}`, cabDer: "Registro de movimientos",
-    tapa: { lado: "Ascenso financiero", sobre: "Registro de movimientos", titulo: escala === "anio" ? "Mi año<br>financiero" : escala === "mes" ? "Mi mes<br>financiero" : escala === "semana" ? "Mi semana<br>financiera" : "Mi día<br>financiero",
+    tapa: { lado: "Ascenso financiero", sobre: "Registro de movimientos", titulo: escala === "todo" ? "Todo mi<br>registro" : escala === "anio" ? "Mi año<br>financiero" : escala === "mes" ? "Mi mes<br>financiero" : escala === "semana" ? "Mi semana<br>financiera" : "Mi día<br>financiero",
       anio: esc(titulo), citaTit: "Total disponible del periodo", cita: `${plata(s.disp)} · ${todos.length} ${todos.length === 1 ? "movimiento" : "movimientos"}`,
       ficha: [["Titular", esc(p.nombre || "—")], ["Ingresos", plata(s.ing)], ["Gastos", plata(s.gas)], ["Ahorro e inversión", plata(s.aho + s.inv)]] },
     contra: { sobre: "Sigue subiendo", lema: "Cada peso es un paso.<br>Tu libertad financiera<br>es una cumbre.",

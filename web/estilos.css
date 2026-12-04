@@ -5745,7 +5745,7 @@ html.con-fogata, html.con-fogata body { overflow: hidden; }
 .dona .dona-p { transition: stroke-width .15s var(--m3-curva, ease); cursor: default; }
 @media (hover: hover) and (pointer: fine) { .dona .dona-p:hover { stroke-width: 19; } }
 .dona .dona-rot { font: 600 5.4px var(--font-ui, system-ui, sans-serif); letter-spacing: -.02em; fill: var(--hoja); pointer-events: none; font-variant-numeric: tabular-nums; }
-.dona .dona-rot.r-libre { fill: var(--tinta); }
+.dona .dona-rot.r-libre, .dona .dona-rot.r-c8 { fill: var(--tinta); }
 .dona figcaption { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
 .dona figcaption b { font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--tinta); }
 .dona figcaption span { font-size: 12px; color: var(--tinta-suave); margin-top: 4px; }
@@ -6253,3 +6253,18 @@ button.moch > .i, button.moch > svg { width: 18px; height: 18px; color: var(--ti
 .moch-tip { margin: 8px 0 0; font-size: 12.5px; }
 .moch-expl .cats b { color: var(--tinta); font-weight: 600; font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { .moch-cats { padding-left: 4px; } .moch-cat { grid-template-columns: 1fr auto 92px; row-gap: 2px; } .moch-cat .bar { grid-column: 1 / -1; grid-row: 2; } .moch-cat .num.p { display: none; } }
+
+/* ¿A dónde fue tu dinero?: cada categoría es una fila que abre sus movimientos en el Registro */
+.cat-ley li { display: block; min-height: 0; }
+.cat-ley .cat-fila { display: grid; grid-template-columns: 10px 1fr auto 44px; gap: 10px; align-items: center; min-height: 44px; padding: 0 6px; margin: 0 -6px; width: calc(100% + 12px);
+  background: none; border: 0; border-radius: 8px; font: inherit; font-size: 14px; color: var(--tinta); text-align: left; cursor: pointer; touch-action: manipulation; }
+.cat-ley .cat-fila:active { background: var(--hoja-2); }
+@media (hover: hover) and (pointer: fine) { .cat-ley .cat-fila:hover { background: var(--hoja-2); } }
+.cat-ley .cat-fila:focus-visible { outline: 2px solid var(--burdeos); outline-offset: -2px; }
+.cat-ley .cat-fila span { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.cat-ley .cat-fila span svg { width: 18px; height: 18px; color: var(--tinta-suave); }
+.cat-ley li.cat-sub .cat-fila { padding-left: 22px; font-size: 13.5px; }
+.cat-ley li.cat-sub .cat-fila i { opacity: .55; }
+.cat-vacias { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--hoja-2); font-size: 13px; color: var(--tinta-suave); }
+.cat-vacias svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+.cat-vacias b { color: var(--tinta); font-weight: 600; }
