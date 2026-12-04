@@ -1216,7 +1216,7 @@ function informeFinanciero(opc = {}) {
       <div class="leyenda"><span><i style="background:#3E5868"></i>Entró</span><span><i style="background:#C9AE84"></i>Salió (gastos, ahorro, inversión y dar)</span><span><i style="background:#6B2A1A"></i>Saldo acumulado</span></div>` : "";
     const cats = Object.entries(r.s.cat).filter(([k]) => k.startsWith("gas:")).sort((a, b) => b[1] - a[1]), totGas = cats.reduce((a, [, v]) => a + v, 0) || 1;
     const metodo = (METODOS_DEUDA.find(m => m[0] === dd.metodo) || [])[1] || dd.metodo;
-    const nombre = esc(perfil()?.nombre || "");
+    const nombre = esc(window.nombreInforme ? nombreInforme() : perfil()?.nombre || "");
     const logo = new URL("iconos/logo-horizontal-crema.svg", location.href).href, simbolo = new URL("iconos/simbolo.svg", location.href).href;
     let sec = 0; const h2 = t => `<h2><span>${String(++sec).padStart(2, "0")}</span>${t}</h2>`;
     const tabla = (cab, filas, cls = "") => `<table class="${cls}"><thead><tr>${cab.map((c, i) => `<th${i ? ' class="n"' : ""}>${c}</th>`).join("")}</tr></thead><tbody>${filas.join("")}</tbody></table>`;
@@ -1300,7 +1300,7 @@ function informeFinanciero(opc = {}) {
       .nota{margin-top:30px;padding-top:12px;border-top:1px solid #DCE2E4;font-size:11.5px;color:#5A666B;display:flex;gap:10px;align-items:center}.nota img{width:20px;height:20px;opacity:.7}
       .barra-acc{position:sticky;top:0;z-index:2;display:flex;gap:8px;justify-content:center;padding:12px;background:#E6EAEC}
       .barra-acc button{font:500 14px Roboto,sans-serif;padding:10px 20px;border-radius:999px;border:0;background:#6B2A1A;color:#fff;cursor:pointer}.barra-acc button.sec{background:#fff;color:#6B2A1A}
-      ${window.cssTapas ? cssTapas("verde") : ""}.tapa h1{font-size:58px}.cuerpo{padding-top:24px}
+      ${window.cssTapas ? cssTapas("verde") : ""}${window.cssFirmas ? cssFirmas("#1D4535") : ""}.tapa h1{font-size:58px}.cuerpo{padding-top:24px}
       @media (max-width:700px){.tarjetas{grid-template-columns:1fr 1fr}.banda,.portada,.cuerpo{padding-left:18px;padding-right:18px}.resumen{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.dos{grid-template-columns:1fr}.deuda .mini{grid-template-columns:1fr 1fr}}
       @media print{${window.paginaInforme ? paginaInforme("SuRoute · Ascenso financiero · " + fecha, "Análisis financiero", "#1D4535") : "@page{size:A4;margin:12mm 0 14mm}"}
         body{background:#fff}.doc{margin:0;max-width:none;border-radius:0;box-shadow:none;overflow:visible}.barra-acc{display:none}
@@ -1360,6 +1360,7 @@ function informeFinanciero(opc = {}) {
               ${tabla(["Concepto", "Periodo"], [tr(["Ventas", plata(s.ven)]), tr(["Costos de lo vendido", plata(s.cos)]), tr(["Gastos de operación", plata(s.gas)]), tr(["Inversión", plata(s.inv)]), tr(["Pago a ti", plata(s.pag)]), tr(["Flujo de caja", `<span class="${s.caja < 0 ? "neg" : ""}">${plata(s.caja)}</span>`], "total"),
                 tr(["Activos del negocio", plata(n.activos)]), tr(["Pasivos del negocio", plata(n.pasivos)]), tr(["Patrimonio del negocio", plata(n.activos - n.pasivos)], "total")])}</div>`; }).join(""); })() : ""}
         ${si("diagnostico") ? (() => { const dx = window.diagnosticoHtml?.(pref, { pdf: true }); return dx ? `<div class="dx-salto"></div>${h2("Análisis de tu salud financiera")}${dx}` : ""; })() : ""}
+        ${window.controlFirmas ? `<section class="firmas-sec">${h2("Mis firmas")}${controlFirmas("fin", "Análisis financiero · " + periodo, fecha, "#1D4535")}</section>` : ""}
       </div>
       ${window.htmlContra ? htmlContra({ logo, sobre: "Sigue subiendo", lema: "Cada peso es un paso.<br>Tu libertad financiera<br>es una cumbre.",
         msj: "Estos números no te definen: te orientan. Revísalos cada mes, paga primero a tu futuro, sal de las deudas que solo cuestan y deja que tu dinero trabaje para tus sueños. La libertad financiera no llega de un salto; se construye con decisiones pequeñas, repetidas con constancia.",
@@ -1392,6 +1393,7 @@ Object.assign(ACC, {
       <fieldset class="dif-secs"><legend>Contenido <span><button type="button" class="enlace" data-todas="1">Todo</button> · <button type="button" class="enlace" data-todas="0">Nada</button></span></legend>
         ${SECCIONES_INFORME.map(([k, t, ay]) => `<label class="dif-sec"><input type="checkbox" name="sec" value="${k}" ${elegidas.includes(k) ? "checked" : ""}><span><b>${t}</b><small>${ay}</small></span></label>`).join("")}</fieldset>
       <p class="dif-aviso" hidden>Elige al menos una sección.</p>
+      <p class="dif-firmas"><button type="button" class="enlace" data-firmas>${ic("editar")} Firmas y nombre del titular</button></p>
       <div class="botones"><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit" autofocus>${ic("descargar")} Descargar <span class="dif-n"></span></button></div></form>`;
     document.body.append(d); d.showModal();
     const cajas = [...d.querySelectorAll("[name=sec]")], n = d.querySelector(".dif-n"), aviso = d.querySelector(".dif-aviso");
@@ -1399,6 +1401,7 @@ Object.assign(ACC, {
     contar(); cajas.forEach(c => c.addEventListener("change", contar));
     d.querySelectorAll("[data-todas]").forEach(b => b.onclick = () => { cajas.forEach(c => { c.checked = b.dataset.todas === "1"; }); contar(); });
     d.querySelector("[data-cerrar]").onclick = () => d.close("cancelar");
+    d.querySelector("[data-firmas]").onclick = () => { d.close("cancelar"); ACC.firmasInforme(null, "fin"); };
     d.querySelector("form").addEventListener("submit", e => {
       if (e.submitter?.value !== "ok") return;
       const sec = cajas.filter(c => c.checked).map(c => c.value); if (!sec.length) { e.preventDefault(); aviso.hidden = false; return; }
@@ -1551,12 +1554,13 @@ function registroImprimible(escala, f) {
   return docConTapas({ tema: "verde", titulo: `Registro · ${titulo}`, cabIzq: `SuRoute · Ascenso financiero · ${titulo}`, cabDer: "Registro de movimientos",
     tapa: { lado: "Ascenso financiero", sobre: "Registro de movimientos", titulo: escala === "todo" ? "Todo mi<br>registro" : escala === "anio" ? "Mi año<br>financiero" : escala === "mes" ? "Mi mes<br>financiero" : escala === "semana" ? "Mi semana<br>financiera" : "Mi día<br>financiero",
       anio: esc(titulo), citaTit: "Total disponible del periodo", cita: `${plata(s.disp)} · ${todos.length} ${todos.length === 1 ? "movimiento" : "movimientos"}`,
-      ficha: [["Titular", esc(p.nombre || "—")], ["Ingresos", plata(s.ing)], ["Gastos", plata(s.gas)], ["Ahorro e inversión", plata(s.aho + s.inv)]] },
+      ficha: [["Titular", esc(p.nombre || "—")], ["Periodo", esc(titulo)], ["Ingresos", plata(s.ing)], ["Gastos", plata(s.gas)], ["Ahorro e inversión", plata(s.aho + s.inv)]] },
     contra: { sobre: "Sigue subiendo", lema: "Cada peso es un paso.<br>Tu libertad financiera<br>es una cumbre.",
       msj: "Lo que se anota se puede mirar, y lo que se mira se puede cambiar. Revisa en qué se fue tu dinero, celebra lo que ahorraste e invertiste y elige un solo ajuste para el próximo periodo.",
       firma: "Nos vemos en la cumbre." },
-    css, cuerpo: `<h2>Resumen</h2>${resumen}${porCat ? `<h2>En qué se fue</h2><div class="cats">${porCat}</div>` : ""}
+    css: css + (window.cssFirmas ? cssFirmas("#1D4535") : ""), cuerpo: `<h2>Resumen</h2>${resumen}${porCat ? `<h2>En qué se fue</h2><div class="cats">${porCat}</div>` : ""}
       <h2>Movimiento por movimiento</h2>${lista || `<p class="vacio">No hay nada anotado en este periodo.</p>`}
+      ${window.controlFirmas ? `<section class="firmas-sec"><h2>Mis firmas</h2>${controlFirmas("fin", "Registro · " + titulo, hoyT, "#1D4535")}</section>` : ""}
       <p class="pie">Generado el ${hoyT} con tus datos de SuRoute. Es privado: compártelo solo si quieres.</p>` });
 }
 window.registroImprimible = registroImprimible;

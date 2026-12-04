@@ -306,8 +306,8 @@
       contra: { sobre: "Sigue subiendo", lema: "Tu vida es la montaña.<br>Cada día es un paso.<br>La cumbre es tu propósito.",
         msj: "Este informe es una foto de tu camino, no un juicio. Mira lo que funcionó y repítelo; mira lo que costó y ajusta el paso. Lo que se registra se puede mejorar, y lo que se mejora un poco cada día se vuelve cumbre.",
         firma: "Nos vemos en la cumbre." },
-      css: CSS_INF.replace("*{box-sizing:border-box}body{font:14px/1.5 Roboto,system-ui,sans-serif;color:#2B2522;margin:0;background:#fff}", "").replace("@media print{.pag{padding:0}@page{margin:16mm}}", "") + `.pag h1{display:none}`,
-      cuerpo: cuerpoH + pie });
+      css: (window.cssFirmas ? cssFirmas("#6B2A1A") : "") + CSS_INF.replace("*{box-sizing:border-box}body{font:14px/1.5 Roboto,system-ui,sans-serif;color:#2B2522;margin:0;background:#fff}", "").replace("@media print{.pag{padding:0}@page{margin:16mm}}", "") + `.pag h1{display:none}`,
+      cuerpo: cuerpoH + (window.controlFirmas ? `<section class="firmas-sec"><h2>Mis firmas</h2>${controlFirmas("ruta", "Mi ruta · " + mayus(titulo.replace(/^Informe (de|del) /, "")), hoyT, "#6B2A1A")}</section>` : "") + pie });
   };
   function abrirInforme(html, nombre) {
     const w = window.open("", "_blank");

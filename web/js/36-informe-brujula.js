@@ -38,7 +38,12 @@ function cssTapas(tema) {
     .contra-msj{margin:0;max-width:500px;font:400 15.5px/1.7 "Roboto Serif",Georgia,serif;color:#F3EDE0}
     .contra-firma{margin:26px 0 0;font:italic 600 19px "Roboto Serif",Georgia,serif;color:#E8C98A}
     .contra-pie{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;border-top:.75px solid rgb(201 151 59/.6)}
-    .contra-pie img{height:30px}.contra-pie span{font:500 10px Roboto,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#E8C98A}`;
+    .contra-pie img{height:30px}.contra-pie span{font:500 10px Roboto,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#E8C98A}
+    .tapa-dueno{margin:0 0 18px;text-align:center}.tapa-dueno small{display:block;font:600 9.5px Roboto,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#E8C98A}
+    .tapa-dueno b{display:block;margin-top:6px;font:italic 500 26px/1.2 "Roboto Serif",Georgia,serif;color:#FBF4E6;letter-spacing:.01em}
+    .tapa-dueno i{display:block;width:40px;height:1px;background:#C9973B;margin:12px auto 0}
+    .contra-frase{margin:0;max-width:520px}.contra-frase small{display:block;margin-bottom:10px;font:600 10px Roboto,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#E8C98A}
+    .contra-frase p{margin:0;font:italic 500 19px/1.55 "Roboto Serif",Georgia,serif;color:#FBF4E6}.contra-frase cite{display:block;margin-top:10px;font:500 12px Roboto,sans-serif;font-style:normal;letter-spacing:.06em;color:#E8C98A}`;
 }
 /** Encabezado y pie de cada hoja (recuadros de margen de la página) y la hoja sin márgenes de las tapas. */
 function paginaInforme(izq, der, acento = "#6B2A1A") {
@@ -53,18 +58,25 @@ function paginaInforme(izq, der, acento = "#6B2A1A") {
 }
 const MAPA_TAPA = () => window.mapaOrientacion ? mapaOrientacion() : "";
 /** La portada: logo, título, una línea de apoyo, una cita y la ficha del documento. */
-function htmlTapa({ logo, lado, sobre, titulo, anio, citaTit, cita, ficha }) {
+function htmlTapa({ logo, lado, sobre, titulo, anio, citaTit, cita, ficha, dueno }) {
+  // El nombre completo de la persona dueña del informe va en su propia línea, elegante, sobre la ficha
+  const nom = dueno ?? nombreInforme();
+  ficha = ficha.filter(([a]) => a !== "Titular");
   return `<section class="tapa"><div class="tapa-mapa">${MAPA_TAPA()}</div><div class="tapa-in">
       <header><img src="${logo}" alt="SuRoute"><span>${lado}</span></header>
       <div class="tapa-centro"><p class="tapa-sobre">${sobre}</p><h1>${titulo}</h1>${anio ? `<p class="tapa-anio">${anio}</p>` : ""}<i class="tapa-regla"></i>
         ${cita ? `<blockquote><small>${citaTit}</small>${cita}</blockquote>` : ""}</div>
-      <dl class="tapa-ficha">${ficha.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div></section>`;
+      ${nom ? `<div class="tapa-dueno"><small>Titular del informe</small><b>${esc(nom)}</b><i></i></div>` : ""}
+      <dl class="tapa-ficha" style="grid-template-columns:repeat(${ficha.length},1fr)">${ficha.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div></section>`;
 }
 /** La contraportada: el símbolo, un lema, un mensaje y el cierre. */
 function htmlContra({ logo, sobre, lema, msj, firma }) {
+  // Al final, el mensaje del día (la frase de hoy); si aún no cargan las frases, el mensaje del informe
+  const fr = fraseHoy();
+  if (fr) msj = null;
   return `<section class="tapa contra"><div class="tapa-mapa">${MAPA_TAPA()}</div><div class="tapa-in"><div class="tapa-centro">
       <svg class="contra-sello" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="30" r="24" fill="none" stroke="#F0D9A6" stroke-width="2.4" stroke-dasharray="140 12" transform="rotate(100 32 30)"/><circle cx="32" cy="57" r="3.2" fill="#C9973B"/></svg>
-      <p class="tapa-sobre">${sobre}</p><p class="contra-lema">${lema}</p><i class="tapa-regla"></i><p class="contra-msj">${msj}</p><p class="contra-firma">${firma}</p></div>
+      <p class="tapa-sobre">${sobre}</p><p class="contra-lema">${lema}</p><i class="tapa-regla"></i>${fr ? `<div class="contra-frase"><small>Mensaje del día · ${hoyFecha().toLocaleDateString("es", { day: "numeric", month: "long" })}</small><p>«${esc(fr.t)}»</p>${fr.libro ? `<cite>— ${esc(fr.libro)}</cite>` : ""}</div>` : `<p class="contra-msj">${msj}</p>`}<p class="contra-firma">${firma}</p></div>
       <footer class="contra-pie"><img src="${logo}" alt="SuRoute"><span>suroute.com · Método Ruta a la Cima</span></footer></div></section>`;
 }
 /** Un documento para imprimir con las portadas de la marca: portada y contraportada a hoja completa (burdeos para
@@ -88,10 +100,80 @@ function docConTapas({ tema = "burdeos", titulo, cabIzq, cabDer, tapa, contra, c
 window.docConTapas = docConTapas;
 window.cssTapas = cssTapas; window.paginaInforme = paginaInforme; window.htmlTapa = htmlTapa; window.htmlContra = htmlContra;
 
+/* ---------- Firmas y nombre de los informes (igual en Android y iPhone) ----------
+ * Se guardan como respuestas del cuaderno «informe» y viajan con la cuenta:
+ *   informe#nombre                 el nombre completo que va en las portadas y en el control de firmas
+ *   informe#reviso#<sec>           quién revisa y acompaña (coach) en esa sección
+ *   informe#firma#<sec>#elaboro    la firma de la persona (imagen PNG, fondo transparente)
+ *   informe#firma#<sec>#reviso     la firma de quien revisa
+ * <sec>: ruta (Mi ruta), brujula (Brújula 1·9·81), fin (Ascenso financiero). */
+const SECS_FIRMA = { ruta: ["Mi ruta", "El senderista, dueño de Mi ruta"], brujula: ["Brújula 1·9·81", "El senderista, dueño de la Brújula"], fin: ["Ascenso financiero", "El titular de las cuentas"] };
+function nombreInforme() { return (respuesta("informe#nombre") || "").trim() || (perfil()?.nombre || "").trim(); }
+function fraseHoy() { const l = typeof Contenido !== "undefined" ? Contenido.frases : null; if (!Array.isArray(l) || !l.length) return null; const f = l[fraseIndice(hoyFecha())]; return f && f.t ? f : null; }
+function cssFirmas(acento = "#6B2A1A") {
+  return `.control{border:1px solid ${acento};border-radius:12px;overflow:hidden;break-inside:avoid;margin-top:8px}
+    .control-cab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;background:#FBF8F2;color:${acento};border-bottom:1px solid ${acento};font:500 11px Roboto,sans-serif;letter-spacing:.06em;text-transform:uppercase}.control-cab span:first-child{font-weight:700}
+    .control table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0}.control th,.control td{border-bottom:1px solid #E8DCC4;border-right:1px solid #E8DCC4;padding:8px 12px;text-align:left;vertical-align:middle}
+    .control th:last-child,.control td:last-child{border-right:0}.control tbody tr:last-child th,.control tbody tr:last-child td{border-bottom:0}
+    .control thead th{background:#FBF8F2;font:500 11px Roboto,sans-serif;color:#86683A;text-transform:uppercase;letter-spacing:.08em}.control thead th:first-child{width:28%}.control thead th.fe{width:18%}
+    .control tbody th{background:#FBF8F2;font-weight:400}.control tbody th b{display:block;font:600 14px "Roboto Serif",Georgia,serif;color:${acento}}.control tbody th small{display:block;margin-top:2px;font-size:11px;color:#5A666B;text-transform:none;letter-spacing:0;font-weight:400}
+    .control tbody td{height:74px;font:500 13px "Roboto Serif",Georgia,serif;color:#1D2427}.control td.fi img{display:block;max-height:58px;max-width:100%;margin:0 auto}
+    .firmas-sec{break-inside:avoid;margin-top:26px}.firmas-sec h2{margin-top:0}`;
+}
+/** El cuadro «Control de firmas» de una sección: nombre completo, firmas subidas y la fecha de emisión cuando hay firma. */
+function controlFirmas(sec, doc, fecha, acento = "#6B2A1A") {
+  const [, det] = SECS_FIRMA[sec] || ["", ""], nom = nombreInforme(), rev = (respuesta(`informe#reviso#${sec}`) || "").trim();
+  const img = rol => { const v = respuesta(`informe#firma#${sec}#${rol}`); return v && v.startsWith("data:image/") ? `<img src="${v}" alt="Firma">` : ""; };
+  const fila = (rol, d, n, f) => `<tr><th><b>${rol}</b><small>${d}</small></th><td>${esc(n)}</td><td class="fi">${f}</td><td>${f ? fecha : ""}</td></tr>`;
+  return `<div class="control"><div class="control-cab"><span>Control de firmas</span><span>${doc} · Emitido el ${fecha}</span></div>
+    <table><thead><tr><th>Rol</th><th>Nombre</th><th>Firma</th><th class="fe">Fecha</th></tr></thead><tbody>
+      ${fila("Elaboró", det, nom, img("elaboro"))}${fila("Revisó y acompañó", "Coach de vida · Método Ruta a la Cima", rev, img("reviso"))}</tbody></table></div>`;
+}
+/** Una firma subida: se reduce, se pasa a PNG y el papel blanco se vuelve transparente para que se vea como tinta. */
+function prepararFirma(archivo) {
+  return new Promise((ok, mal) => {
+    const url = URL.createObjectURL(archivo), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 600 / im.width, 220 / im.height), w = Math.max(1, Math.round(im.width * k)), h = Math.max(1, Math.round(im.height * k));
+      const c = Object.assign(document.createElement("canvas"), { width: w, height: h }), x = c.getContext("2d");
+      x.drawImage(im, 0, 0, w, h);
+      const d = x.getImageData(0, 0, w, h), p = d.data;
+      for (let i = 0; i < p.length; i += 4) { const l = (p[i] * 299 + p[i + 1] * 587 + p[i + 2] * 114) / 1000; if (l > 200) p[i + 3] = 0; else if (l > 150) p[i + 3] = Math.round(p[i + 3] * (200 - l) / 50); }
+      x.putImageData(d, 0, 0); URL.revokeObjectURL(url); ok(c.toDataURL("image/png"));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); mal(new Error("imagen")); };
+    im.src = url;
+  });
+}
+/** La hoja «Firmas y nombre» de una sección: el nombre completo (uno para todos los informes), quién revisa y las dos firmas. */
+ACC.firmasInforme = (_, sec = "ruta") => {
+  const [nomSec] = SECS_FIRMA[sec] || SECS_FIRMA.ruta;
+  const slot = rol => { const v = respuesta(`informe#firma#${sec}#${rol}`);
+    return `<div class="fir-slot">${v ? `<img src="${v}" alt="Firma">` : `<span class="suave">Sin firma</span>`}
+      <div class="fir-acc"><label class="btn mini">${ic("editar")} ${v ? "Cambiar" : "Subir firma"}<input type="file" accept="image/*" data-firma="${rol}" hidden></label>${v ? `<button type="button" class="btn mini" data-quitar="${rol}">Quitar</button>` : ""}</div></div>`; };
+  const h = abrirHoja(`<h3 class="hoja-titulo">Firmas y nombre · ${nomSec}</h3>
+    <p class="suave">Salen en la portada y en el «Control de firmas» de los PDF de ${nomSec}. Suba una foto de su firma en papel blanco: el blanco se vuelve transparente.</p>
+    <label class="campo"><span>Su nombre completo (para todos los informes)</span><input id="firNombre" autocomplete="name" value="${esc(respuesta("informe#nombre") || perfil()?.nombre || "")}" placeholder="Nombres y apellidos"></label>
+    <div class="fir-rol"><b>Elaboró</b><small>${SECS_FIRMA[sec][1]}</small>${slot("elaboro")}</div>
+    <label class="campo"><span>Revisó y acompañó (coach de vida)</span><input id="firReviso" value="${esc(respuesta(`informe#reviso#${sec}`) || "")}" placeholder="Nombre del coach (opcional)"></label>
+    <div class="fir-rol"><b>Firma de quien revisa</b>${slot("reviso")}</div>
+    <div class="botones"><button type="button" class="btn lleno" data-cerrar-hoja>Listo</button></div>`);
+  const nom = h.querySelector("#firNombre"), rev = h.querySelector("#firReviso");
+  nom.onchange = () => { responder("informe", "informe#nombre", nom.value.trim()); toast("Nombre guardado para los informes"); };
+  rev.onchange = () => responder("informe", `informe#reviso#${sec}`, rev.value.trim());
+  h.querySelectorAll("[data-firma]").forEach(inp => inp.onchange = async () => {
+    const f = inp.files?.[0]; if (!f) return;
+    try { responder("informe", `informe#firma#${sec}#${inp.dataset.firma}`, await prepararFirma(f)); toast("Firma guardada"); ACC.firmasInforme(null, sec); }
+    catch { toast("No se pudo leer la imagen"); }
+  });
+  h.querySelectorAll("[data-quitar]").forEach(b => b.onclick = () => { responder("informe", `informe#firma#${sec}#${b.dataset.quitar}`, ""); ACC.firmasInforme(null, sec); });
+};
+Object.assign(window, { nombreInforme, fraseHoy, cssFirmas, controlFirmas });
+
 async function informeBrujula() {
   const d = Mandala.datos(), anio = estado.brujulaAnio || null, hoyD = new Date();
   const fecha = hoyD.toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
-  const nombre = esc(perfil()?.nombre || ""), r = d.ritmo, pctC = Math.round(mdPct(d, -1));
+  const nombre = esc(nombreInforme()), r = d.ritmo, pctC = Math.round(mdPct(d, -1));
   // El 9×9 en texto: sin colores ni imágenes, con líneas más gruesas entre los bloques de 3×3
   const celdaTxt = cel => cel.tipo === "CUMBRE" ? `<b>${esc(d.titulo)}</b>` : cel.tipo === "CAMPAMENTO"
     ? `<b>${d.camps[cel.camp] ? esc(mdNombre(d.camps[cel.camp])) : esc(Mandala.nombre(Mandala.CAMPAMENTOS_FIJOS[cel.camp]))}</b>`
@@ -143,14 +225,9 @@ async function informeBrujula() {
   const cartaHtml = `<section class="carta">${palabra ? `<p class="palabra"><small>Mi palabra de ${aCarta}</small>${esc(palabra)}</p>` : ""}
       ${anhelos.length ? `<div class="anhelos"><small>Mis anhelos</small><ul>${anhelos.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
       <div class="carta-papel"><small>Mi carta de ${aCarta}</small>${carta ? parrafos(carta) : `<p class="suave">Aún no escribe su carta de ${aCarta}. Puede escribirla en Mi vida en años, o aquí a mano:</p><div class="renglones">${"<i></i>".repeat(6)}</div>`}</div></section>`;
-  /* Cuadro de firmas al estilo de los documentos de calidad (ISO 9000): quién elabora y quién revisa, con nombre, firma y fecha.
-     Los nombres van en blanco para escribirlos a mano. */
-  const fila = (rol, det) => `<tr><th><b>${rol}</b><small>${det}</small></th><td></td><td></td><td></td></tr>`;
+  // Cuadro de firmas (ISO 9000): con el nombre completo y las firmas subidas en «Firmas y nombre»
   const firma = `<section class="firma"><p class="compromiso">Me comprometo con mi cumbre: <b>${esc(d.titulo)}</b></p>
-      <div class="control"><div class="control-cab"><span>Control de firmas</span><span>Brújula 1·9·81 · ${anio ? "Año " + anio : "General"} · Emitido el ${fecha}</span></div>
-        <table><thead><tr><th>Rol</th><th>Nombre</th><th>Firma</th><th class="fe">Fecha</th></tr></thead><tbody>
-          ${fila("Elaboró", "El senderista, dueño de la Brújula")}${fila("Revisó y acompañó", "Coach de vida · Método Ruta a la Cima")}
-        </tbody></table></div></section>`;
+      ${controlFirmas("brujula", `Brújula 1·9·81 · ${anio ? "Año " + anio : "General"}`, fecha, "#6B2A1A")}</section>`;
   const pagina = paginaInforme(`SuRoute · Brújula 1·9·81 · ${anio ? "Año " + anio : "General"}`, "Informe de mi Brújula");
   const css = `@import url("https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,500;8..144,600&family=Roboto:wght@400;500;700&display=swap");
     *{box-sizing:border-box}body{font:13.5px/1.55 Roboto,system-ui,sans-serif;color:#1D2427;margin:0;background:#E6EAEC;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -226,7 +303,7 @@ async function informeBrujula() {
     .barra{height:4px;margin:12px 0 6px}.ritmo{border-left:0;border:.5px solid #E8DCC4;border-radius:8px;background:#FDFBF7;padding:10px 14px}
     .camp{border-color:#E8DCC4;border-radius:10px}.pill{font-weight:600}
     .control{border-width:1px}.control-cab{background:#FBF8F2;color:#6B2A1A;border-bottom:1px solid #6B2A1A;border-radius:11px 11px 0 0}
-    ${cssTapas("burdeos")}
+    ${cssTapas("burdeos")}${cssFirmas("#6B2A1A")}
     .cuerpo{padding-top:20px}
     @media (max-width:700px){.banda,.portada,.cuerpo{padding-left:18px;padding-right:18px}.kpis{grid-template-columns:1fr 1fr}}
     @media print{${pagina}.cuerpo{padding-top:0}body{background:#fff}.doc{margin:0;max-width:none;border-radius:0;box-shadow:none;overflow:visible}.control{overflow:visible}.barra-acc{display:none}.salto{break-before:page}.final{break-before:page;display:flex;flex-direction:column;min-height:246mm}.final .al-pie{margin-top:auto;padding-top:18px;break-inside:avoid}.final .al-pie .nota{margin-top:16px}.portada{padding-top:16px;padding-bottom:12px}h1{font-size:25px}.cumbre{margin-top:10px;padding:10px 16px;font-size:15.5px}h2{margin:16px 0 8px;font-size:17px}.kpi{padding:7px 10px}.ritmo{margin-top:8px;padding:8px 14px;font-size:12px}.ritmo p{margin:1px 0}.v9{max-width:150mm}.tapa h1{font-size:60px!important;line-height:1.02}.tapa blockquote{font-size:17px}.t9-pie b{font-size:11px}.t9.cum .t9-pie b{font-size:9.5px}

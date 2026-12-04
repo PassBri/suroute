@@ -6450,3 +6450,12 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .edf-fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .edf-activo { display: flex; gap: 8px; align-items: center; font-size: 14px; min-height: 36px; } .edf-activo input { width: 18px; height: 18px; accent-color: var(--burdeos); }
 @media (max-width: 640px) { .edf-fila, .edf-vars ul { grid-template-columns: 1fr; } }
+
+/* Firmas y nombre de los informes (hoja inferior) */
+.fir-rol { display: grid; gap: 4px; margin: 14px 0 6px; }
+.fir-rol small { color: var(--tinta-suave); }
+.fir-slot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px dashed var(--linea); border-radius: 12px; background: var(--hoja-2); min-height: 72px; }
+.fir-slot img { max-height: 56px; max-width: 60%; }
+.fir-acc { display: flex; gap: 8px; flex-wrap: wrap; }
+.fir-acc label { cursor: pointer; }
+.dif-firmas { margin: 6px 0 0; }

@@ -9,3 +9,7 @@ Para mirar sin tocar nada, /codex:review. Para que además lo arregle, /codex:re
 Nada de lo que vuelve de Codex se da por bueno sin revisión. Claude me cuenta qué le pidió y qué volvió.
 
 Si Codex falla dos veces en la misma tarea, la tarea vuelve a Claude. No hay tercer intento.
+
+## Web, Android y iPhone siempre juntos
+
+Todo lo que se cambie en la web (`web/`) se lleva en el mismo trabajo a la app Android (`app/`) y a la de iPhone (`ios/`), sin esperar a que Brian lo pida. Lo mismo al revés: un cambio en una app va también a la otra y a la web. Los textos compartidos de los informes viven en `app/src/main/assets/informe/` (12 idiomas) y los leen las dos apps.

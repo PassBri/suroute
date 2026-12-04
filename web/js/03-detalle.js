@@ -501,7 +501,7 @@ const DET = {
     const metas = c.anuales.filter(x => x.anio === a);
     return cab(av(edad ?? "·", a < hoy.getFullYear() ? "var(--burdeos)" : a === hoy.getFullYear() ? "var(--oro)" : "#B8A99C"),
       `${a}${edad !== null ? ` · ${edad} años` : ""}`, a < hoy.getFullYear() ? "Año vivido" : a === hoy.getFullYear() ? "Año en curso" : "Por vivir",
-      `<button class="rb" data-acc="informeRuta" data-arg="a:${a}" aria-label="Descargar el año" title="Descargar el año (PDF)">${ic("descargar")}</button>`) + cuerpo(
+      `<button class="rb" data-acc="informeRuta" data-arg="a:${a}" aria-label="Descargar el año" title="Descargar el año (PDF)">${ic("descargar")}</button><button class="rb" data-acc="firmasInforme" data-arg="ruta" aria-label="Firmas y nombre de los informes" title="Firmas y nombre de los informes">${ic("editar")}</button>`) + cuerpo(
       `<div class="migas"><button data-sel="puntos">Mi vida en años</button> › <span>${a}</span></div>` +
       // La cinta de años y ‹ año › ya están en la barra de vida (a la derecha)
 
@@ -620,7 +620,7 @@ function detMes(arg) {
     cal += `<button class="dia btn-dia ${ok ? "hecho" : ""} ${pasado && !esHoy ? "pasado" : ""} ${esHoy ? "hoy" : ""}" data-sel="d:${iso(f)}" aria-label="${d} de ${MESES[m - 1]}" style="font-size:11px">${d}</button>`;
   }
   const campoMes = (n, etq) => campo(etq, `<textarea ${bind("mes", clave, n, "", `mes`)}>${esc(b[n] || "")}</textarea>`);
-  return cab(av(MES_C[m - 1], "var(--burdeos)"), `${mayus(MESES[m - 1])} ${a}`, `${ms.length} metas este mes`, `<button class="rb" data-acc="informeRuta" data-arg="m:${arg}" aria-label="Descargar el mes" title="Descargar el mes (PDF)">${ic("descargar")}</button>`) + cuerpo(
+  return cab(av(MES_C[m - 1], "var(--burdeos)"), `${mayus(MESES[m - 1])} ${a}`, `${ms.length} metas este mes`, `<button class="rb" data-acc="informeRuta" data-arg="m:${arg}" aria-label="Descargar el mes" title="Descargar el mes (PDF)">${ic("descargar")}</button><button class="rb" data-acc="firmasInforme" data-arg="ruta" aria-label="Firmas y nombre de los informes" title="Firmas y nombre de los informes">${ic("editar")}</button>`) + cuerpo(
     `<div class="migas"><button data-sel="puntos">Mi vida en años</button> › <button data-sel="a:${a}">${a}</button> › <span>${mayus(MESES[m - 1])}</span></div>` +
     (window.focoMes ? focoMes(a, m) : hoja(`<div class="cab-lista-btn"><div class="etiqueta">Metas del mes</div><button class="btn mini oro" data-acc="nuevaMetaMes" data-arg="${clave}">${ic("mas")} Nueva meta</button></div>
       ${ms.map(x => `<div class="meta-fila"><div class="arriba"><button style="text-align:left" data-ir="metas" data-arg="m:${x.id}"><i class="eje-punto" style="background:${COLOR_EJE[ejeEfectivo("meta_mes", x)] || "#7A4A6B"}" title="${esc(NOMBRE_EJE[ejeEfectivo("meta_mes", x)] || "Confluencia")}"></i> ${esc(x.texto)}</button>${cadena("meta_mes", x)}<span class="pct">${pctTxt(avanceMetaMes(x))}</span></div>${tiraDias(x)}</div>`).join("") || `<p class="suave" style="margin:8px 0 0">Sin metas este mes.</p>`}${sinPasoEsteMes(a, m)}`)) +
