@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.automirrored.filled.List as IconoLista
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.runtime.getValue
@@ -74,6 +75,7 @@ internal fun BrujulaAnioCard(
     anio: Int, casillas: List<VisionCasillaEntity>, anuales: List<MetaAnualEntity>, mandala: Map<String, String>,
     onGanado: (Long, Int) -> Unit, onPct: (Long, Int, Int) -> Unit = { _, _, _ -> },
     vision: Map<String, String> = emptyMap(), onMano: (Long, Int?) -> Unit = { _, _ -> }, onAbrirBrujula: () -> Unit, onMeta: (MetaAnualEntity) -> Unit, onCopiar: () -> Unit = {},
+    planes: Map<String, String> = emptyMap(),
 ) {
     val delAnio = casillas.filter { Mandala.anioDeOrigen(it.origen) == anio }
     val hayGeneral = casillas.any { Mandala.anioDeOrigen(it.origen) == null }
@@ -217,9 +219,35 @@ internal fun BrujulaAnioCard(
                                 }
                             }
                         }
+                        // El plan de acción de la meta (el «cómo»): cuántas tareas van y cuál sigue; al tocarlo se abre la meta (igual que la web)
+                        if (meta != null) LineaPlanCamp(PlanMeta.leer(planes[PlanMeta.clave(meta.id)]), color, nombreCodigo(cod)) { onMeta(meta) }
                     }
                 }
             }
+        }
+    }
+}
+
+/** La línea discreta del plan de acción al pie de un campamento: «Plan de acción · 2 de 5» y la tarea que sigue. */
+@Composable
+private fun LineaPlanCamp(pasos: List<com.rutaalacima.app.ui.planner.PasoPlan>, color: Color, nombre: String, onClick: () -> Unit) {
+    val n = pasos.size; val h = pasos.count { it.h }; val listo = n > 0 && h == n
+    val desc = stringResource(R.string.bja_plan_abrir, nombre)
+    androidx.compose.material3.HorizontalDivider(Modifier.padding(top = 6.dp), color = color.copy(alpha = .25f))
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp)).clickable(onClick = onClick)
+        .semantics(mergeDescendants = true) { contentDescription = desc }.padding(horizontal = 4.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Icon(if (listo) Icons.Filled.Check else Icons.AutoMirrored.Filled.IconoLista, null, Modifier.size(18.dp), tint = color)
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(if (n == 0) stringResource(R.string.plan_accion) else stringResource(R.string.bja_plan, h, n),
+                style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"), color = color, fontWeight = FontWeight.Bold)
+            Text(when { n == 0 -> stringResource(R.string.bja_plan_vacio); listo -> stringResource(R.string.bja_plan_listo)
+                else -> stringResource(R.string.bja_plan_sig, pasos.first { !it.h }.t) },
+                style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                color = if (listo) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
+            if (n > 0) LinearProgressIndicator(progress = { h.toFloat() / n }, modifier = Modifier.padding(top = 4.dp).fillMaxWidth().height(3.dp),
+                color = color, trackColor = color.copy(alpha = .14f), drawStopIndicator = {}, gapSize = 0.dp)
         }
     }
 }

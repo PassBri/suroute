@@ -2541,6 +2541,10 @@
     <string name="bja_sin_brujula">%1$d年の目標はそのコンパスから生まれます。</string>
     <string name="bja_crear">作成</string>
     <string name="bja_abrir">コンパスを開く</string>
+    <string name="bja_plan_sig">次：%1$s</string>
+    <string name="bja_plan_vacio">最初のタスクを書く</string>
+    <string name="bja_plan_listo">計画完了</string>
+    <string name="bja_plan_abrir">%1$sの行動計画を開く</string>
     <string name="bja_plan">行動計画 · %2$d件中%1$d件</string>
     <string name="aporte_dia">今日は目標に %1$s %% 貢献しました</string>
     <string name="mes_completa">全体：すべてのサブ目標</string>

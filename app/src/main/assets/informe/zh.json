@@ -375,7 +375,15 @@
 "reviso": "审核与陪伴",
 "revisoD": "人生教练 · Ruta a la Cima 方法",
 "nota": "由 SuRoute 生成 · Ruta a la Cima 方法的罗盘 1·9·81，灵感来自松村宁雄的曼陀罗图（1979）。",
-"descargar": "下载 PDF 报告"
+"descargar": "下载 PDF 报告",
+"planTit": "行动计划",
+"planIntro": "为拿下每个营地，我要逐项完成的事。完成一项就打勾；空白行留给手写补充。",
+"planTareas": "任务",
+"planHechas": "已完成",
+"planPorHacer": "待完成",
+"planDe": "共 {n} 项",
+"planSig": "下一步",
+"planVacio": "还没有行动计划：在这里写下最初的任务。"
 },
 "fir": {
 "titulo": "签名与姓名 · {s}",

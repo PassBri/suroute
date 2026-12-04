@@ -2541,6 +2541,10 @@
     <string name="bja_sin_brujula">%1$d년 목표는 그해 나침반에서 생겨나요.</string>
     <string name="bja_crear">만들기</string>
     <string name="bja_abrir">나침반 열기</string>
+    <string name="bja_plan_sig">다음: %1$s</string>
+    <string name="bja_plan_vacio">첫 할 일 쓰기</string>
+    <string name="bja_plan_listo">계획 완료</string>
+    <string name="bja_plan_abrir">%1$s 실행 계획 열기</string>
     <string name="bja_plan">실행 계획 · %2$d개 중 %1$d개</string>
     <string name="aporte_dia">오늘 목표에 %1$s %% 기여했어요</string>
     <string name="mes_completa">전체: 모든 하위 목표</string>

@@ -375,7 +375,15 @@
 "reviso": "Revisó y acompañó",
 "revisoD": "Coach de vida · Método Ruta a la Cima",
 "nota": "Generado por SuRoute · Brújula 1·9·81 del Método Ruta a la Cima, inspirada en la Mandala Chart de Yasuo Matsumura (1979).",
-"descargar": "Descargar informe PDF"
+"descargar": "Descargar informe PDF",
+"planTit": "Plan de acción",
+"planIntro": "Lo que voy a hacer, tarea por tarea, para ganar cada campamento. Marque cada tarea al cumplirla; los renglones en blanco son para anotar a mano.",
+"planTareas": "Tareas",
+"planHechas": "Hechas",
+"planPorHacer": "Por hacer",
+"planDe": "de {n}",
+"planSig": "Siguiente",
+"planVacio": "Aún sin plan de acción: anote aquí sus primeras tareas."
 },
 "fir": {
 "titulo": "Firmas y nombre · {s}",

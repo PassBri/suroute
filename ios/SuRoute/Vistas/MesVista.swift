@@ -233,6 +233,15 @@ struct EditarMetaAnio: View {
                     TextField(L("obstaculo_principal"), text: $obstaculo, axis: .vertical)
                     TextField(L("proxima_accion"), text: $proxima, axis: .vertical)
                 }
+                // El plan de acción de la meta (igual que la web y Android): sus tareas con casilla
+                if let m, let r = PlanAccion.ref(meta: m) {
+                    Section {
+                        NavigationLink { PlanAccionLista(ref: r) } label: {
+                            let ps = PlanAccion.pasos(a, r)
+                            LabeledContent(L("plan_accion"), value: ps.isEmpty ? "—" : L("plan_hechos", ps.filter(\.h).count, ps.count))
+                        }
+                    }
+                }
                 if m != nil { Button(L("eliminar"), role: .destructive) { borrar = true } }
             }
             .navigationTitle(m == nil ? L("nueva_meta") : L("editar"))

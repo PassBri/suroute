@@ -2541,6 +2541,10 @@
     <string name="bja_sin_brujula">As metas de %1$d nascem da sua Bússola.</string>
     <string name="bja_crear">Criar</string>
     <string name="bja_abrir">Abrir a Bússola</string>
+    <string name="bja_plan_sig">Próxima: %1$s</string>
+    <string name="bja_plan_vacio">Escrever a primeira tarefa</string>
+    <string name="bja_plan_listo">Plano completo</string>
+    <string name="bja_plan_abrir">Abrir o plano de ação de %1$s</string>
     <string name="bja_plan">Plano de ação · %1$d de %2$d</string>
     <string name="aporte_dia">Hoje você somou %1$s %% às suas metas</string>
     <string name="mes_completa">Completa: todas as submetas</string>

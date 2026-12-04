@@ -375,7 +375,15 @@
 "reviso": "Geprüft und begleitet von",
 "revisoD": "Lebenscoach · Methode Ruta a la Cima",
 "nota": "Erstellt mit SuRoute · Kompass 1·9·81 der Methode Ruta a la Cima, inspiriert von Yasuo Matsumuras Mandala Chart (1979).",
-"descargar": "PDF-Bericht herunterladen"
+"descargar": "PDF-Bericht herunterladen",
+"planTit": "Aktionsplan",
+"planIntro": "Was ich Schritt für Schritt tun werde, um jedes Lager zu erreichen. Hake jede Aufgabe ab, wenn sie erledigt ist; die leeren Zeilen sind zum Schreiben von Hand.",
+"planTareas": "Aufgaben",
+"planHechas": "Erledigt",
+"planPorHacer": "Offen",
+"planDe": "von {n}",
+"planSig": "Als Nächstes",
+"planVacio": "Noch kein Aktionsplan: Schreibe hier deine ersten Aufgaben auf."
 },
 "fir": {
 "titulo": "Unterschriften und Name · {s}",

@@ -218,6 +218,20 @@ async function informeBrujula() {
     return `<section class="camp">${cab}<table><thead><tr><th>#</th><th>Sub-meta</th><th class="n">Estado</th><th class="av">Avance</th></tr></thead><tbody>${filas}</tbody></table>
       ${metas.length ? `<p class="metas"><b>Metas de ${anioMetas} que lo sostienen:</b> ${metas.map(m => esc(m.titulo)).join(" · ")}</p>` : ""}</section>`;
   }).join("");
+  // El plan de acción de cada campamento (el «cómo»): sus tareas con casilla, la siguiente resaltada y renglones para anotar a mano
+  const planes = d.camps.map((c, i) => c && window.planDeCampamento ? { i, c, pl: planDeCampamento(anio, d.cod(i)) } : null).filter(Boolean);
+  const paTot = planes.reduce((s, x) => s + (x.pl?.pasos.length || 0), 0), paHechas = planes.reduce((s, x) => s + (x.pl?.hechos || 0), 0);
+  const tarjetaPlan = ({ i, c, pl }) => {
+    const col = d.color(i), ps = pl?.pasos || [], n = ps.length, h = pl?.hechos || 0, sig = ps.findIndex(x => !x.h);
+    const items = ps.map((x, k) => `<li class="${x.h ? "hecha" : k === sig ? "sig" : ""}"><i class="pa-caja"></i><span>${esc(x.t)}</span>${k === sig ? `<em>Siguiente</em>` : ""}</li>`).join("");
+    return `<article class="pa" style="--c:${col}"><header><span class="rumbo" style="background:${col}">${Mandala.RUMBOS[i]}</span>
+        <div><small>${esc(Mandala.nombre(d.cod(i)))}</small><b>${esc(pl?.titulo || mdNombre(c))}</b></div><span class="pa-cuenta">${n ? `<b>${h}</b> de ${n}` : ""}</span></header>
+      ${n ? `<div class="pa-bar"><i style="width:${Math.round(h / n * 100)}%"></i></div>` : `<p class="pa-vacio">Aún sin plan de acción: anote aquí sus primeras tareas.</p>`}
+      <ol class="pa-lista">${items}${`<li class="mano"><i class="pa-caja"></i><span></span></li>`.repeat(n ? 2 : 3)}</ol></article>`;
+  };
+  const planHtml = planes.length ? `<p class="pa-intro">Lo que voy a hacer, tarea por tarea, para ganar cada campamento. Marque cada tarea al cumplirla; los renglones en blanco son para anotar a mano.</p>
+    <div class="pa-res"><div><span>Tareas</span><b>${paTot}</b></div><div><span>Hechas</span><b>${paHechas}</b></div><div><span>Por hacer</span><b>${paTot - paHechas}</b></div></div>
+    <div class="pa-grid">${planes.map(tarjetaPlan).join("")}</div>` : "";
   // Antes de la firma: la carta del año (Mi vida en años), su palabra y sus anhelos
   const aCarta = anioMetas, carta = respuesta(`vida#${aCarta}#carta`).trim(), palabra = respuesta(`vida#${aCarta}#palabra`).trim();
   const anhelos = respuesta(`vida#${aCarta}#anhelos`).split("\n").map(x => x.trim()).filter(Boolean);
@@ -303,9 +317,31 @@ async function informeBrujula() {
     .barra{height:4px;margin:12px 0 6px}.ritmo{border-left:0;border:.5px solid #E8DCC4;border-radius:8px;background:#FDFBF7;padding:10px 14px}
     .camp{border-color:#E8DCC4;border-radius:10px}.pill{font-weight:600}
     .control{border-width:1px}.control-cab{background:#FBF8F2;color:#6B2A1A;border-bottom:1px solid #6B2A1A;border-radius:11px 11px 0 0}
+    .pa-intro{margin:0 0 12px;color:#5A666B;font-size:12.5px;max-width:64ch}
+    .pa-res{display:grid;grid-template-columns:repeat(3,1fr);border-top:.5px solid #D9CBB0;border-bottom:.5px solid #D9CBB0;margin:0 0 14px}
+    .pa-res div{padding:8px 14px;border-left:.5px solid #E8DCC4}.pa-res div:first-child{border-left:0;padding-left:0}
+    .pa-res span{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#86683A}.pa-res b{display:block;margin-top:2px;font:600 20px "Roboto Serif",Georgia,serif;color:#1D2427;font-variant-numeric:tabular-nums}
+    .pa-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+    .pa{border:1px solid #E8DCC4;border-top:3px solid var(--c);border-radius:10px;padding:12px 14px 8px;break-inside:avoid;page-break-inside:avoid;background:#fff}
+    .pa header{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+    .pa header div small{display:block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);font-weight:700}
+    .pa header div b{display:block;font:600 14px/1.3 "Roboto Serif",Georgia,serif;color:#1D2427}
+    .pa .rumbo{min-width:28px;height:28px;font-size:11px;border-radius:8px}
+    .pa-cuenta{font-size:11px;color:#5A666B;white-space:nowrap;font-variant-numeric:tabular-nums}.pa-cuenta b{font:600 18px "Roboto Serif",Georgia,serif;color:var(--c)}
+    .pa-bar{height:3px;border-radius:3px;background:#EEF1F2;overflow:hidden;margin:10px 0 2px}.pa-bar i{display:block;height:100%;background:var(--c)}
+    .pa-vacio{margin:10px 0 0;font-size:11.5px;color:#5A666B;font-style:italic}
+    .pa-lista{list-style:none;margin:4px 0 0;padding:0}
+    .pa-lista li{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-bottom:1px solid #F0EBE1;font-size:12.5px;line-height:1.4;break-inside:avoid}
+    .pa-lista li:last-child{border-bottom:0}.pa-lista li span{flex:1;min-width:0}
+    .pa-caja{position:relative;flex:none;width:14px;height:14px;margin-top:2px;border:1.5px solid var(--c);border-radius:3px;background:#fff}
+    .pa-lista li.hecha .pa-caja{background:var(--c)}
+    .pa-lista li.hecha .pa-caja::after{content:"";position:absolute;left:3.5px;top:.5px;width:3.5px;height:7.5px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+    .pa-lista li.hecha span{color:#5A666B}.pa-lista li.sig span{font-weight:600;color:#1D2427}
+    .pa-lista em{flex:none;font-style:normal;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#86683A;background:#FBEFD8;border-radius:999px;padding:2px 8px;margin-top:1px}
+    .pa-lista li.mano{min-height:30px;border-bottom:1px dotted #CDBF9F}.pa-lista li.mano:last-child{border-bottom:1px dotted #CDBF9F}.pa-lista li.mano .pa-caja{margin-top:10px;border-color:#D9CBB0}
     ${cssTapas("burdeos")}${cssFirmas("#6B2A1A")}
     .cuerpo{padding-top:20px}
-    @media (max-width:700px){.banda,.portada,.cuerpo{padding-left:18px;padding-right:18px}.kpis{grid-template-columns:1fr 1fr}}
+    @media (max-width:700px){.banda,.portada,.cuerpo{padding-left:18px;padding-right:18px}.kpis{grid-template-columns:1fr 1fr}.pa-grid{grid-template-columns:1fr}}
     @media print{${pagina}.cuerpo{padding-top:0}body{background:#fff}.doc{margin:0;max-width:none;border-radius:0;box-shadow:none;overflow:visible}.control{overflow:visible}.barra-acc{display:none}.salto{break-before:page}.final{break-before:page;display:flex;flex-direction:column;min-height:246mm}.final .al-pie{margin-top:auto;padding-top:18px;break-inside:avoid}.final .al-pie .nota{margin-top:16px}.portada{padding-top:16px;padding-bottom:12px}h1{font-size:25px}.cumbre{margin-top:10px;padding:10px 16px;font-size:15.5px}h2{margin:16px 0 8px;font-size:17px}.kpi{padding:7px 10px}.ritmo{margin-top:8px;padding:8px 14px;font-size:12px}.ritmo p{margin:1px 0}.v9{max-width:150mm}.tapa h1{font-size:60px!important;line-height:1.02}.tapa blockquote{font-size:17px}.t9-pie b{font-size:11px}.t9.cum .t9-pie b{font-size:9.5px}
       .banda{padding:0 0 10px;border-radius:0}.banda img{height:34px}.portada{padding-top:12px!important;padding-bottom:0!important}h1{font-size:26px!important}.sobre{margin-bottom:2px}.ficha{margin-top:10px}.ficha div{padding:5px 10px}.cumbre{margin-top:10px!important;padding:2px 0 2px 14px!important;font-size:14.5px!important}.kpi{padding:6px 10px!important}.kpi b{font-size:18px!important}.barra{margin:8px 0 4px}.ritmo{padding:6px 12px!important;font-size:11.5px!important}.mis9 h2{margin-top:12px}.banda::after{left:0;right:0}.ficha div:first-child,.kpi:first-child{padding-left:0}.portada,.cuerpo{padding-left:0;padding-right:0}.portada{border-bottom:0}tr{break-inside:avoid}.kpis{grid-template-columns:repeat(4,1fr)}}`;
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brújula 1·9·81 · ${anio || "General"}</title><style>${css}</style></head><body>
@@ -325,6 +361,7 @@ async function informeBrujula() {
       <section class="mis9">${h2("Mis 9: la cumbre y sus campamentos")}${vista9}</section>
       <div class="salto"></div>${h2("Mi Brújula 9×9")}${grilla}
       <div class="salto"></div>${h2("Campamentos y sub-metas")}${camps}
+      ${planHtml ? `<div class="salto"></div>${h2("Plan de acción")}${planHtml}` : ""}
       <div class="final">${h2(`Mi carta de ${aCarta}`)}${cartaHtml}
       <div class="al-pie">${h2("Mi firma")}${firma}
       <div class="nota"><img src="${simbolo}" alt="">Generado por SuRoute · Brújula 1·9·81 del Método Ruta a la Cima, inspirada en la Mandala Chart de Yasuo Matsumura (1979).</div></div></div>

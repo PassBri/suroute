@@ -2541,6 +2541,10 @@
     <string name="bja_sin_brujula">Цели %1$d рождаются из его компаса.</string>
     <string name="bja_crear">Создать</string>
     <string name="bja_abrir">Открыть компас</string>
+    <string name="bja_plan_sig">Следующая: %1$s</string>
+    <string name="bja_plan_vacio">Записать первую задачу</string>
+    <string name="bja_plan_listo">План выполнен</string>
+    <string name="bja_plan_abrir">Открыть план действий: %1$s</string>
     <string name="bja_plan">План действий · %1$d из %2$d</string>
     <string name="aporte_dia">Сегодня ты добавил %1$s %% к своим целям</string>
     <string name="mes_completa">Целиком: все подцели</string>

@@ -169,7 +169,7 @@ private struct Campamentos: View {
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
-            .frame(height: 470)
+            .frame(height: 560)
             HStack(spacing: 6) {
                 ForEach(0..<8, id: \.self) { i in
                     Circle().fill(i == sel ? Tema.eje(Campamento.fijos[i]) : Tema.linea).frame(width: i == sel ? 8 : 6, height: i == sel ? 8 : 6)
@@ -184,6 +184,7 @@ private struct BloqueCampamento: View {
     @Environment(Almacen.self) private var a
     let b: Brujula, i: Int
     let editar: (Casilla, Int) -> Void
+    @State private var plan: PlanRef?
     var body: some View {
         let cod = Campamento.fijos[i], color = Tema.eje(cod)
         Hoja {
@@ -216,11 +217,16 @@ private struct BloqueCampamento: View {
                         }
                     }
                 }
+                // El plan de acción de su meta (el «cómo»): cuántas tareas van y cuál sigue (igual que la web y Android)
+                if let r = PlanAccion.ref(a, anio: b.anio, cod: cod) {
+                    LineaPlanCamp(ref: r, color: color, nombre: Campamento.nombre(cod)) { plan = r }
+                }
             } else {
                 Text(L("mandala_campamento_vacio")).font(.subheadline).foregroundStyle(Tema.tintaSuave)
                     .frame(maxWidth: .infinity, minHeight: 200)
             }
         }
+        .sheet(item: $plan) { r in PlanAccionHoja(ref: r, color: color).presentationDetents([.medium, .large]) }
     }
 }
 

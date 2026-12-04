@@ -2541,6 +2541,10 @@
     <string name="bja_sin_brujula">Les objectifs de %1$d naissent de sa Boussole.</string>
     <string name="bja_crear">Créer</string>
     <string name="bja_abrir">Ouvrir la Boussole</string>
+    <string name="bja_plan_sig">Suivante : %1$s</string>
+    <string name="bja_plan_vacio">Écrire la première tâche</string>
+    <string name="bja_plan_listo">Plan terminé</string>
+    <string name="bja_plan_abrir">Ouvrir le plan d\'action de %1$s</string>
     <string name="bja_plan">Plan d’action · %1$d sur %2$d</string>
     <string name="aporte_dia">Aujourd’hui tu as ajouté %1$s %% à tes objectifs</string>
     <string name="mes_completa">Complet : tous ses sous-objectifs</string>

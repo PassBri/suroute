@@ -375,7 +375,15 @@
 "reviso": "確認・伴走",
 "revisoD": "ライフコーチ · Ruta a la Cima メソッド",
 "nota": "SuRoute により生成 · Ruta a la Cima メソッドのコンパス 1·9·81。松村寧雄のマンダラチャート（1979）に着想を得ています。",
-"descargar": "PDF レポートをダウンロード"
+"descargar": "PDF レポートをダウンロード",
+"planTit": "行動計画",
+"planIntro": "各キャンプを制覇するために、一つずつ取り組むこと。終えたらチェックを入れましょう。空欄の行は手書き用です。",
+"planTareas": "タスク",
+"planHechas": "完了",
+"planPorHacer": "未完了",
+"planDe": "/ {n}",
+"planSig": "次",
+"planVacio": "まだ行動計画がありません。最初のタスクをここに書きましょう。"
 },
 "fir": {
 "titulo": "署名と氏名 · {s}",

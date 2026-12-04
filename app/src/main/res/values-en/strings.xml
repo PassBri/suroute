@@ -2541,6 +2541,10 @@
     <string name="bja_sin_brujula">Your %1$d goals come from its Compass.</string>
     <string name="bja_crear">Create</string>
     <string name="bja_abrir">Open the Compass</string>
+    <string name="bja_plan_sig">Next: %1$s</string>
+    <string name="bja_plan_vacio">Write the first task</string>
+    <string name="bja_plan_listo">Plan complete</string>
+    <string name="bja_plan_abrir">Open the action plan for %1$s</string>
     <string name="bja_plan">Action plan · %1$d of %2$d</string>
     <string name="aporte_dia">Today you added %1$s %% to your goals</string>
     <string name="mes_completa">Whole: all its sub-goals</string>

@@ -8,6 +8,8 @@ import com.rutaalacima.app.domain.model.MetodoCima
 import com.rutaalacima.app.domain.model.Travesia
 import com.rutaalacima.app.ui.components.TapasInforme
 import com.rutaalacima.app.ui.finanzas.InformeFinanciero
+import com.rutaalacima.app.ui.planner.PasoPlan
+import com.rutaalacima.app.ui.planner.PlanMeta
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -33,8 +35,28 @@ object InformeBrujula {
         TapasInforme.imprimir(ctx, "SuRoute-brujula-${LocalDate.now()}") { p ->
             val a = anio ?: LocalDate.now().year
             val vida = runCatching { (ctx.applicationContext as RutaApp).container.respuestas.cargar("vida") }.getOrDefault(emptyMap())
+            val planes = runCatching { planes(ctx, anio, datos) }.getOrDefault(emptyList())
             html(ctx, datos, anio, p.nombre.ifBlank { nombre }, porcentajeCumbre, nombres, ejes, porcentajes, metas, mano,
-                vida["vida#$a#carta"].orEmpty(), vida["vida#$a#palabra"].orEmpty(), vida["vida#$a#anhelos"].orEmpty())
+                vida["vida#$a#carta"].orEmpty(), vida["vida#$a#palabra"].orEmpty(), vida["vida#$a#anhelos"].orEmpty(), planes)
+        }
+    }
+
+    /** El plan de acción de cada campamento (igual que planDeCampamento en la web): el de su meta del año o, en la Brújula
+     *  general, las acciones de su propósito. null = campamento libre; título vacío = el campamento aún no tiene meta. */
+    private suspend fun planes(ctx: Context, anio: Int?, d: DatosMandala): List<Pair<String, List<PasoPlan>>?> {
+        val c = (ctx.applicationContext as RutaApp).container
+        val dao = c.db.sincroniaDao()
+        val res = c.respuestas.cargar(PlanMeta.WB)
+        val metas = if (anio != null) dao.metasAnuales().filter { it.anio == anio } else emptyList()
+        val props = if (anio == null) dao.propositos() else emptyList()
+        val acciones = if (anio == null) dao.acciones() else emptyList()
+        return (0 until Mandala.CAMPAMENTOS).map { i ->
+            if (d.casilla(i) == null) return@map null
+            val eje = d.codigo(i).takeIf { it != "CON" }
+            if (anio != null) metas.filter { it.eje == eje }.minByOrNull { it.id }?.let { it.titulo to PlanMeta.leer(res[PlanMeta.clave(it.id)]) } ?: ("" to emptyList())
+            else props.filter { it.eje == eje }.minByOrNull { it.id }?.let { p ->
+                p.titulo to acciones.filter { it.propositoId == p.id }.sortedWith(compareBy({ it.orden }, { it.id })).filter { it.texto.isNotBlank() }.map { PasoPlan(it.texto, it.hecha) }
+            } ?: ("" to emptyList())
         }
     }
 
@@ -54,9 +76,10 @@ object InformeBrujula {
 
     private fun col(d: DatosMandala, i: Int) = String.format("#%06X", 0xFFFFFF and d.color(i).toArgb())
 
-    fun html(
+    internal fun html(
         ctx: Context, d: DatosMandala, anio: Int?, nombre: String, pctC: Int, nombres: List<String>, ejes: List<String>,
         pcts: List<Int>, metas: Map<String, List<String>>, mano: List<Int?>, carta: String, palabra: String, anhelos: String,
+        planes: List<Pair<String, List<PasoPlan>>?> = emptyList(),
     ): String {
         val tx = InformeFinanciero.textos(ctx)
         fun b(k: String, vararg v: Pair<String, Any>) = esc(tx.bru(k, *v))
@@ -105,6 +128,21 @@ object InformeBrujula {
             "<section class=\"camp\">$cab<table><thead><tr><th>#</th><th>${b("subMeta")}</th><th class=\"n\">${b("estado")}</th><th class=\"av\">${b("avanceCol")}</th></tr></thead><tbody>$filas</tbody></table>" +
                 (if (ms.isNotEmpty()) "<p class=\"metas\"><b>${b("metas", "a" to anioMetas)}</b> ${ms.joinToString(" · ") { esc(it) }}</p>" else "") + "</section>"
         }
+        // El plan de acción de cada campamento (el «cómo»): sus tareas con casilla, la siguiente resaltada y renglones para anotar a mano
+        val conPlan = planes.withIndex().filter { it.value != null }
+        val paTot = conPlan.sumOf { it.value!!.second.size }; val paHechas = conPlan.sumOf { it.value!!.second.count { x -> x.h } }
+        val planHtml = if (conPlan.isEmpty()) "" else "<p class=\"pa-intro\">${b("planIntro")}</p>" +
+            "<div class=\"pa-res\"><div><span>${b("planTareas")}</span><b>$paTot</b></div><div><span>${b("planHechas")}</span><b>$paHechas</b></div><div><span>${b("planPorHacer")}</span><b>${paTot - paHechas}</b></div></div>" +
+            "<div class=\"pa-grid\">" + conPlan.joinToString("") { (i, pl) ->
+                val (titulo, ps) = pl!!; val c = col(d, i); val n = ps.size; val h = ps.count { it.h }; val sig = ps.indexOfFirst { !it.h }
+                val items = ps.withIndex().joinToString("") { (k, x) ->
+                    "<li class=\"${if (x.h) "hecha" else if (k == sig) "sig" else ""}\"><i class=\"pa-caja\"></i><span>${esc(x.t)}</span>${if (k == sig) "<em>${b("planSig")}</em>" else ""}</li>"
+                }
+                "<article class=\"pa\" style=\"--c:$c\"><header><span class=\"rumbo\" style=\"background:$c\">${Mandala.RUMBOS[i]}</span>" +
+                    "<div><small>${esc(ejes[i])}</small><b>${esc(titulo.ifBlank { nombres[i] })}</b></div><span class=\"pa-cuenta\">${if (n > 0) "<b>$h</b> ${b("planDe", "n" to n)}" else ""}</span></header>" +
+                    (if (n > 0) "<div class=\"pa-bar\"><i style=\"width:${Math.round(h * 100f / n)}%\"></i></div>" else "<p class=\"pa-vacio\">${b("planVacio")}</p>") +
+                    "<ol class=\"pa-lista\">$items${"<li class=\"mano\"><i class=\"pa-caja\"></i><span></span></li>".repeat(if (n > 0) 2 else 3)}</ol></article>"
+            } + "</div>"
         val parrafos = carta.split(Regex("\n+")).map { it.trim() }.filter { it.isNotEmpty() }.joinToString("") { "<p>${esc(it)}</p>" }
         val listaAnhelos = anhelos.lines().map { it.trim() }.filter { it.isNotEmpty() }
         val cartaHtml = "<section class=\"carta\">" + (if (palabra.isNotBlank()) "<p class=\"palabra\"><small>${b("palabra", "a" to anioMetas)}</small>${esc(palabra.trim())}</p>" else "") +
@@ -157,7 +195,7 @@ object InformeBrujula {
             .control thead th{background:#FBF8F2;color:#86683A}.control thead th:first-child{width:28%}.control thead th.fe{width:18%}
             .control tbody th{background:#FBF8F2;font-weight:400}.control tbody th b{display:block;font:600 14px Georgia,serif;color:#6B2A1A}.control tbody th small{display:block;margin-top:2px;font-size:11px;color:#5A666B}
             .control tbody td{height:70px}.nota{margin-top:16px;padding-top:10px;border-top:1px solid #DCE2E4;font-size:11px;color:#5A666B}
-            .salto{break-before:page}"""
+            .salto{break-before:page}""" + TapasInforme.CSS_PLAN
         val rtl = Locale.getDefault().language == "ar"
         val cuerpo = "<div class=\"cuerpo\">" + h2(b("comoVoy")) +
             "<div class=\"kpis\"><div class=\"kpi\"><span>${b("avance")}</span><b>$pctC %</b></div><div class=\"kpi\"><span>${b("escritos")}</span><b>${b("de64", "n" to pr.escritos)}</b></div>" +
@@ -169,6 +207,7 @@ object InformeBrujula {
             "<section>${h2(b("mis9"))}$vista9</section>" +
             "<div class=\"salto\"></div>${h2(b("imagen"))}${grilla(d, nombres)}" +
             "<div class=\"salto\"></div>${h2(b("campamentos"))}$camps" +
+            (if (planHtml.isNotEmpty()) "<div class=\"salto\"></div>${h2(b("planTit"))}$planHtml" else "") +
             "<div class=\"salto\"></div>${h2(b("carta", "a" to anioMetas))}$cartaHtml${h2(b("miFirma"))}$firma<div class=\"nota\">${b("nota")}</div></div>"
         val html = "<!doctype html><html lang=\"${Locale.getDefault().language}\"${if (rtl) " dir=\"rtl\"" else ""}><head><meta charset=\"utf-8\"><style>$css</style></head><body>$cuerpo</body></html>"
         val por = TapasInforme.Portada(tx.tapa("metodo"), tx.bru("sobre"), "${esc(tx.bru("titulo"))}<br>1·9·81", if (anio != null) "$anio" else tx.bru("general"),

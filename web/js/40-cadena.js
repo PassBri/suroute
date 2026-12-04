@@ -41,6 +41,26 @@ async function jornadaPaso(cid, p, fecha) {
 /** La casilla (campamento) de una meta del mes, a través de su meta del año. */
 const casillaDeMes = mm => { const a = mm && Store.get("meta_anio", mm.metaAnualId); return a ? Sincro.casillaDe("meta_anio", a) : null; };
 
+/** El plan de acción de un campamento: el de su meta del año o, en la Brújula general, las acciones de su propósito.
+ *  Lo usan la tarjeta del campamento y el informe de la Brújula (igual que Android y iPhone). */
+function planDeCampamento(anio, cod) {
+  const o = Sincro.objetivo(anio || null, cod); if (!o) return null;
+  const pasos = anio ? PlanMeta.leer(o.id)
+    : Store.lista("accion").filter(x => x.propositoId === o.id).sort((x, y) => (x.orden || 0) - (y.orden || 0) || x.id - y.id).map(x => ({ t: x.texto || "", h: !!x.hecha })).filter(x => x.t.trim());
+  return { tipo: anio ? "a" : "p", id: o.id, titulo: o.titulo || "", pasos, hechos: pasos.filter(x => x.h).length, siguiente: pasos.find(x => !x.h)?.t || "" };
+}
+window.planDeCampamento = planDeCampamento;
+/** La línea discreta del plan en la tarjeta: cuántas tareas van y cuál sigue; al tocarla se abre el plan de la meta. */
+function lineaPlanCamp(a, cod) {
+  const pl = planDeCampamento(a, cod); if (!pl) return "";
+  const n = pl.pasos.length, txt = !n ? `<b>Plan de acción</b><span>Escribir la primera tarea</span>`
+    : pl.hechos === n ? `<b>Plan de acción · ${n} de ${n}</b><span>Plan completo</span>`
+    : `<b>Plan de acción · ${pl.hechos} de ${n}</b><span>Siguiente: ${esc(pl.siguiente)}</span>`;
+  return `<button class="ba-plan${n && pl.hechos === n ? " listo" : ""}" data-acc="planCamp" data-arg="${pl.tipo}|${pl.id}" aria-label="Abrir el plan de acción de ${esc(Mandala.nombre(cod))}">
+    ${ic(n && pl.hechos === n ? "check" : "lista")}<span class="ba-plan-txt">${txt}</span>${n ? `<i class="ba-plan-bar" aria-hidden="true"><b style="width:${Math.round(pl.hechos / n * 100)}%"></b></i>` : ""}</button>`;
+}
+ACC.planCamp = (_, arg) => { const [t, id] = String(arg).split("|"); estado.metaTab = "plan"; ir("ruta", (t === "a" ? "ma:" : "p:") + id); };
+
 /** La tarjeta de un campamento con sus sub-metas (check, % y su barra). La usan Mi ruta y la Brújula (modo Edición);
  *  con [editable] el nombre y cada sub-meta se escriben ahí mismo, y salen las 8 filas para llenar las que falten. */
 function tarjetaCampamentoBA(c, i, a, dif, editable = false) {
@@ -68,6 +88,7 @@ function tarjetaCampamentoBA(c, i, a, dif, editable = false) {
           ${abierto ? `<div class="ba-desliza"><div class="ba-fila"><button type="button" class="ba-uno" data-acc="baPct" data-arg="${c.id}|${p}|${Math.max(0, v - 1)}" aria-label="Un punto menos">−</button><input type="range" min="0" max="100" step="1" value="${v}" data-acc-change="baPctFin" data-acc-input="baPctVer" data-arg="${c.id}|${p}" aria-label="Porcentaje de avance de ${esc(t)}"><button type="button" class="ba-uno" data-acc="baPct" data-arg="${c.id}|${p}|${Math.min(100, v + 1)}" aria-label="Un punto más">+</button></div></div>` : ""}</li>`;
       }).join("")
         || `<li class="suave">Sin sub-metas todavía: escríbelas en la Brújula o en la meta.</li>`}</ol>
+      ${lineaPlanCamp(a, cod)}
       ${editable ? `<button class="btn mini ba-mas-op" data-acc="editarTarjeta" data-arg="${c.id}">${ic("foto")} Foto, apodo y frase</button>` : ""}
     </article>`;
   }

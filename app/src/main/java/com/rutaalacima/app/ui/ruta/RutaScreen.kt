@@ -233,6 +233,8 @@ class RutaViewModel(private val c: AppContainer) : ViewModel() {
     fun alternarGanado(casillaId: Long, paso: Int) = viewModelScope.launch { com.rutaalacima.app.ui.planner.alternarGanadoPaso(c, casillaId, paso) }
     fun ponerPct(casillaId: Long, paso: Int, n: Int) = viewModelScope.launch { com.rutaalacima.app.ui.planner.pctPaso(c, casillaId, paso, n) }
     val vision: StateFlow<Map<String, String>> = e(c.respuestas.observar("vision"), emptyMap())
+    /** Los planes de acción de las metas del año ("plan:a:<id>"), para la línea del plan en cada campamento. */
+    val planes: StateFlow<Map<String, String>> = e(c.respuestas.observar(com.rutaalacima.app.ui.planner.PlanMeta.WB), emptyMap())
     /** El % del campamento puesto a mano (null lo quita: vuelve a mandar el de las sub-metas). Igual que la web. */
     fun ponerMano(casillaId: Long, n: Int?) = viewModelScope.launch { c.respuestas.guardar("vision", "vision:mano:$casillaId", n?.coerceIn(0, 100)?.toString() ?: "") }
     fun abrirBrujulaAnio(anio: Int) = c.vision.elegirAnio(anio)
@@ -358,11 +360,12 @@ fun RutaScreen(
                             val todas by vm.todasCasillas.collectAsStateWithLifecycle()
                             val mandala by vm.mandala.collectAsStateWithLifecycle()
                             val visionR by vm.vision.collectAsStateWithLifecycle()
+                            val planesR by vm.planes.collectAsStateWithLifecycle()
                             val ctxB = androidx.compose.ui.platform.LocalContext.current
                             BrujulaAnioCard(n.anio, todas, anuales, mandala, onGanado = vm::alternarGanado, onPct = vm::ponerPct, vision = visionR, onMano = vm::ponerMano,
                                 onCopiar = { vm.copiarGeneral(n.anio) { k -> android.widget.Toast.makeText(ctxB, ctxB.getString(R.string.bja_copiada, n.anio, k), android.widget.Toast.LENGTH_LONG).show() } },
                                 onAbrirBrujula = { vm.abrirBrujulaAnio(n.anio); onVision() },
-                                onMeta = { onPlanificador(3, LocalDate.of(n.anio, 1, 1)) })
+                                onMeta = { onPlanificador(3, LocalDate.of(n.anio, 1, 1)) }, planes = planesR)
                         }
                         nivelAnio(n.anio, perfil, anuales, mensuales, posts, ir, onNuevaMeta, onPlanificador, onAlbum, vm)
                         // "Cumplidos" ya se ve en la Brújula del año (los ganados se marcan ahí), igual que la web

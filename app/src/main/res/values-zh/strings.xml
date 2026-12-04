@@ -2541,6 +2541,10 @@
     <string name="bja_sin_brujula">%1$d 年的目标来自它的罗盘。</string>
     <string name="bja_crear">创建</string>
     <string name="bja_abrir">打开罗盘</string>
+    <string name="bja_plan_sig">下一步：%1$s</string>
+    <string name="bja_plan_vacio">写下第一项任务</string>
+    <string name="bja_plan_listo">计划已完成</string>
+    <string name="bja_plan_abrir">打开%1$s的行动计划</string>
     <string name="bja_plan">行动计划 · %1$d / %2$d</string>
     <string name="aporte_dia">今天你为目标贡献了 %1$s %%</string>
     <string name="mes_completa">完整：全部子目标</string>

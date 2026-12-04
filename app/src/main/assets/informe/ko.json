@@ -375,7 +375,15 @@
 "reviso": "검토 및 동행",
 "revisoD": "라이프 코치 · Ruta a la Cima 방법",
 "nota": "SuRoute에서 생성 · Ruta a la Cima 방법의 나침반 1·9·81, 마쓰무라 야스오의 만다라 차트(1979)에서 영감을 받았습니다.",
-"descargar": "PDF 보고서 다운로드"
+"descargar": "PDF 보고서 다운로드",
+"planTit": "실행 계획",
+"planIntro": "각 캠프를 정복하기 위해 하나씩 해 나갈 일들. 마친 일에는 체크하세요. 빈 줄은 손으로 적는 칸입니다.",
+"planTareas": "할 일",
+"planHechas": "완료",
+"planPorHacer": "남은 일",
+"planDe": "/ {n}",
+"planSig": "다음",
+"planVacio": "아직 실행 계획이 없습니다. 첫 할 일을 여기에 적어 보세요."
 },
 "fir": {
 "titulo": "서명과 이름 · {s}",

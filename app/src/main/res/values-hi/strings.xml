@@ -2541,6 +2541,10 @@
     <string name="bja_sin_brujula">%1$d के लक्ष्य उसके कम्पास से बनते हैं।</string>
     <string name="bja_crear">बनाएँ</string>
     <string name="bja_abrir">कम्पास खोलें</string>
+    <string name="bja_plan_sig">अगला: %1$s</string>
+    <string name="bja_plan_vacio">पहला काम लिखें</string>
+    <string name="bja_plan_listo">योजना पूरी</string>
+    <string name="bja_plan_abrir">%1$s की कार्य योजना खोलें</string>
     <string name="bja_plan">कार्य योजना · %2$d में से %1$d</string>
     <string name="aporte_dia">आज आपने लक्ष्यों में %1$s %% जोड़ा</string>
     <string name="mes_completa">पूरा: सभी उप-लक्ष्य</string>

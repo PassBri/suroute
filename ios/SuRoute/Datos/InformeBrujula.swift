@@ -72,6 +72,31 @@ enum InformeBrujula {
             h += "<table><thead><tr><th>#</th><th>\(b("subMeta"))</th><th class=\"n\">\(b("estado"))</th><th class=\"av\">\(b("avanceCol"))</th></tr></thead><tbody>\(filas)</tbody></table></section>"
             return h
         }.joined()
+        // El plan de acción de cada campamento (el «cómo»): sus tareas con casilla, la siguiente resaltada y renglones para anotar a mano
+        let planes: [(Int, String, [PasoPlan])] = (0..<8).compactMap { i in
+            guard br.campamentos[i] != nil else { return nil }
+            guard let r = PlanAccion.ref(a, anio: anio, cod: Campamento.fijos[i]) else { return (i, nombres[i], []) }
+            return (i, r.titulo.isEmpty ? nombres[i] : r.titulo, PlanAccion.pasos(a, r))
+        }
+        let paTot = planes.reduce(0) { $0 + $1.2.count }, paHechas = planes.reduce(0) { $0 + $1.2.filter(\.h).count }
+        var planH = ""
+        if !planes.isEmpty {
+            planH = "<p class=\"pa-intro\">\(b("planIntro"))</p><div class=\"pa-res\"><div><span>\(b("planTareas"))</span><b>\(paTot)</b></div>"
+            planH += "<div><span>\(b("planHechas"))</span><b>\(paHechas)</b></div><div><span>\(b("planPorHacer"))</span><b>\(paTot - paHechas)</b></div></div><div class=\"pa-grid\">"
+            for (i, titulo, ps) in planes {
+                let cod = Campamento.fijos[i], col = colores[cod] ?? "#6B2A1A", n = ps.count, h = ps.filter(\.h).count
+                let sig = ps.firstIndex { !$0.h }
+                let items = ps.enumerated().map { k, x -> String in
+                    let cls = x.h ? "hecha" : (k == sig ? "sig" : "")
+                    return "<li class=\"\(cls)\"><i class=\"pa-caja\"></i><span>\(esc(x.t))</span>" + (k == sig ? "<em>\(b("planSig"))</em>" : "") + "</li>"
+                }.joined()
+                planH += "<article class=\"pa\" style=\"--c:\(col)\"><header><span class=\"rumbo\" style=\"background:\(col)\">\(Campamento.rumbos[i])</span>"
+                planH += "<div><small>\(esc(Campamento.nombre(cod)))</small><b>\(esc(titulo))</b></div><span class=\"pa-cuenta\">" + (n > 0 ? "<b>\(h)</b> \(b("planDe", ["n": n]))" : "") + "</span></header>"
+                planH += n > 0 ? "<div class=\"pa-bar\"><i style=\"width:\(Int((Double(h) / Double(n) * 100).rounded()))%\"></i></div>" : "<p class=\"pa-vacio\">\(b("planVacio"))</p>"
+                planH += "<ol class=\"pa-lista\">\(items)" + String(repeating: "<li class=\"mano\"><i class=\"pa-caja\"></i><span></span></li>", count: n > 0 ? 2 : 3) + "</ol></article>"
+            }
+            planH += "</div>"
+        }
         // La carta del año, su palabra y sus anhelos (Mi vida en años)
         let carta = a.respuesta("vida#\(anioMetas)#carta"), palabra = a.respuesta("vida#\(anioMetas)#palabra").trimmingCharacters(in: .whitespacesAndNewlines)
         let anhelos = a.respuesta("vida#\(anioMetas)#anhelos").split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
@@ -92,6 +117,7 @@ enum InformeBrujula {
         cuerpo += "<div class=\"barra\"><i style=\"width:\(pctC)%\"></i></div>"
         cuerpo += "<section>" + h2(b("mis9")) + v9 + "</section><div class=\"salto\"></div>" + h2(b("imagen")) + g9
         cuerpo += "<div class=\"salto\"></div>" + h2(b("campamentos")) + camps
+        if !planH.isEmpty { cuerpo += "<div class=\"salto\"></div>" + h2(b("planTit")) + planH }
         cuerpo += "<div class=\"salto\"></div>" + h2(b("carta", ["a": anioMetas])) + cartaH
         cuerpo += h2(b("miFirma")) + firma + "<div class=\"nota\">\(b("nota"))</div>"
         let idioma = Locale.current.language.languageCode?.identifier ?? "es"
@@ -146,5 +172,5 @@ enum InformeBrujula {
     .control tbody th{background:#FBF8F2;font-weight:400}.control tbody th b{display:block;font:600 12px Georgia,serif;color:#6B2A1A}.control tbody th small{display:block;font-size:9.5px;color:#5A666B}
     .control tbody td{height:58px}.nota{margin-top:14px;padding-top:8px;border-top:1px solid #DCE2E4;font-size:9.5px;color:#5A666B}
     .salto{page-break-before:always}
-    """ + TapasInforme.cssFirmas
+    """ + TapasInforme.cssFirmas + TapasInforme.cssPlan
 }
