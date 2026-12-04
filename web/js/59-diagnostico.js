@@ -75,7 +75,19 @@
       deber: prom([deudas.length ? lin(r.dti, 0.5, 0.2) : 1, r.endeuda == null ? null : lin(r.endeuda, 1, 0.3), r.liqCorr == null ? null : lin(r.liqCorr, 0.5, 1), r.buenasRatio == null ? null : lin(r.buenasRatio, 0, 0.5)]),
       crecer: prom([lin(r.pasivosRatio, 0, 0.2), lin(r.libertad, 0, 1), r.netoIng == null ? null : lin(r.netoIng, 0, 1), pMetas]),
     };
-    const dims = DIMS.map(([k, t, q, desc]) => { const p = pts[k] == null ? null : Math.round(pts[k] * 100), nv = nivelDe(p); return { k, t, q, desc, p, nivel: nv, idx: nv ? NIVELES.indexOf(nv) : null }; });
+    /* El nivel de cada dimensión sale de los mismos criterios que describe su casilla en la rúbrica (0 Sólida … 3 Vulnerable),
+     * así lo que se lee coincide con los datos. El puntaje solo ubica a la persona dentro de la franja de su nivel. */
+    const fl = r.flujo ?? 0, gi = r.gastoIng ?? 1, cons = r.tasaConstruye ?? 0, fo = r.fondo ?? 0, dti = r.dti ?? 0, en = r.endeuda ?? 0, ni = r.netoIng, pa = r.pasivosRatio ?? 0;
+    const metasBien = metas.filter(m => m.estado === "lograda" || m.estado === "atiempo").length;
+    const nivelK = {
+      gastar: fl < 0 ? 3 : gi > 0.85 || fl < 0.05 ? 2 : gi <= 0.7 && fl >= 0.1 && penal <= 0.05 ? 0 : 1,
+      ahorrar: cons >= 0.2 && fo >= 3 ? 0 : cons >= 0.1 && fo >= 1 ? 1 : cons > 0.005 || fo >= 1 ? 2 : 3,
+      deber: !deudas.length ? 0 : dti > 0.4 || en > 1 ? 3 : dti > 0.3 || en > 0.5 ? 2 : malas.length || en > 0.3 ? 1 : 0,
+      crecer: ni == null ? (r.neto > 0 ? 2 : 3) : ni >= 1 && pa >= 0.1 ? 0 : ni >= 0.5 && (pa > 0 || (metas.length && metasBien * 2 >= metas.length)) ? 1 : r.neto > 0 || metas.length ? 2 : 3,
+    };
+    const BANDA = [[80, 100], [60, 79], [40, 59], [0, 39]];
+    const dims = DIMS.map(([k, t, q, desc]) => { const idx = nivelK[k], [lo, hi] = BANDA[idx], f = pts[k] ?? 0.5;
+      const p = Math.round(lo + Math.max(0, Math.min(1, f)) * (hi - lo)); return { k, t, q, desc, p, nivel: NIVELES[idx], idx }; });
     // La etapa: el primer campamento que no se cumple
     const cumple = [r.flujo != null && r.flujo >= 0, (r.fondo ?? 0) >= 1, malas.length === 0, (r.fondo ?? 0) >= 3, (r.tasaConstruye ?? 0) >= 0.2,
       (r.netoIng ?? 0) >= 1 && (r.endeuda ?? 0) <= 0.3, (r.pasivosRatio ?? 0) >= 0.2, (r.libertad ?? 0) >= 1];
@@ -252,7 +264,7 @@
       <${h}>Glosario</${h}><dl class="dx-glos">${[["Flujo neto", "Lo que queda libre de lo que entra después de todo lo que sale."], ["Patrimonio neto", "Lo que tienes menos lo que debes."], ["Fondo de emergencia", "Dinero a la mano solo para imprevistos: de 3 a 6 meses de gastos fijos."],
         ["Ingreso pasivo", "El que llega sin cambiar tu tiempo por él: rentas, intereses, dividendos."], ["Deuda buena y mala", "Buena: produce o te hace crecer (negocio, estudio, vivienda). Mala: consumo que solo cuesta intereses."], ["Regla 50/30/20", "50 % para lo esencial, 30 % para gastos variables y 20 % para tu futuro."],
         ["Pagarse primero", "Apartar el ahorro el día que te pagan, antes de gastar."], ["Número de libertad", "El capital que pagaría tus gastos retirando el 4 % al año sin agotarse."]].map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join("")}</dl>`; })()}
-      <p class="dx-metodo"><b>Cómo se calcula.</b> Cada dimensión promedia sus indicadores, llevados de 0 a 100 con las mismas metas del Índice de Salud Financiera. Los niveles siguen los cortes de la FinHealth Network (80 y 40) con un nivel intermedio en 60. Referentes: regla 50/30/20 (Elizabeth Warren), fondo de emergencia de 3 a 6 meses, deuda ÷ ingreso por debajo del 36 % (CFPB), regla del 4 % (William Bengen) y el método Ruta a la Cima del libro Cima financiera.</p>
+      <p class="dx-metodo"><b>Cómo se calcula.</b> Cada dimensión se ubica en la rúbrica con los mismos criterios que describe su casilla (por ejemplo, gastos sobre ingresos, déficit, meses de fondo, cuotas de deuda, patrimonio frente a ingresos). El puntaje de 0 a 100 indica dónde estás dentro de ese nivel, según qué tan cerca están tus indicadores de su meta. Los niveles siguen los cortes de la FinHealth Network (80 y 40) con un nivel intermedio en 60. Referentes: regla 50/30/20 (Elizabeth Warren), fondo de emergencia de 3 a 6 meses, deuda ÷ ingreso por debajo del 36 % (CFPB), regla del 4 % (William Bengen) y el método Ruta a la Cima del libro Cima financiera.</p>
     </div>`;
   };
 })();
