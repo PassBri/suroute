@@ -160,7 +160,7 @@ DET["perfil.moderacion"] = () => {
   if (MOD.casos === null) cargarModeracion();
   const n = MOD.casos?.length || 0, pest = MOD.pestana;
   const tab = (k, t) => `<button role="tab" aria-selected="${pest === k}" data-acc="pestanaMod" data-arg="${k}">${t}</button>`;
-  const tabs = `<div class="mod-tabs" role="tablist">${tab("pendientes", `Pendientes (${n})`)}${tab("historial", "Historial")}${tab("metricas", "Métricas")}${tab("errores", `Errores${MOD.errores?.length ? ` (${MOD.errores.length})` : ""}`)}${tab("planes", "Planes")}${tab("contenido", "Contenido financiero")}${tab("coach", `Coach IA${MOD.coach?.filter(x => !x.revisado).length ? ` (${MOD.coach.filter(x => !x.revisado).length})` : ""}`)}
+  const tabs = `<div class="mod-tabs" role="tablist">${tab("pendientes", `Pendientes (${n})`)}${tab("historial", "Historial")}${tab("metricas", "Métricas")}${tab("errores", `Errores${MOD.errores?.length ? ` (${MOD.errores.length})` : ""}`)}${tab("planes", "Planes")}${tab("coach", `Coach IA${MOD.coach?.filter(x => !x.revisado).length ? ` (${MOD.coach.filter(x => !x.revisado).length})` : ""}`)}
     <button class="btn mini" data-acc="recargarMod" style="margin-left:auto">Actualizar</button></div>`;
   let h;
   if (MOD.casos === null) h = `<p class="vacio-mini cargando-marca">Cargando…</p>`;
@@ -169,11 +169,10 @@ DET["perfil.moderacion"] = () => {
   else if (pest === "errores") h = vistaErrores();
   else if (pest === "planes") h = vistaPlanes();
   else if (pest === "coach") h = vistaCoachMod();
-  else if (pest === "contenido") h = window.vistaContenidoFin ? vistaContenidoFin() : "";
   else h = (MOD.hist || []).length ? hoja(MOD.hist.map(d => `<div class="mod-hist"><div>@${esc(d.moderador || "—")} · ${ACCION_MOD[d.accion] || d.accion}${!["suspender", "levantar"].includes(d.accion) && TIPO_MOD[d.tipo] ? ` · ${TIPO_MOD[d.tipo].toLowerCase()}` : ""}${d.usuario ? ` · @${esc(d.usuario)}` : ""}</div>
       ${d.nota ? `<div class="suave">${esc(d.nota)}</div>` : ""}<div class="suave" style="font-size:12px">${fechaMod(d.creado)}</div></div>`).join(""))
     : hoja(`<p class="vacio-mini">Todavía no hay decisiones.</p>`);
-  return cab(av(ic("mazo"), "var(--burdeos)"), "Moderación", "Reportes, métricas, errores y contenido") +
+  return cab(av(ic("mazo"), "var(--burdeos)"), "Moderación", "Reportes, métricas y errores") +
     cuerpo(tabs + (MOD.error ? `<p class="suave" style="color:#B3261E">No se pudo completar. Revisa tu conexión e inténtalo de nuevo.</p>` : "") + h, "max-width:760px");
 };
 

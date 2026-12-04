@@ -1,5 +1,5 @@
 -- SuRoute · Contenido financiero editable (estrategias, compromisos y pruebas de resistencia del diagnóstico)
--- Lo lee todo el mundo; solo la moderación lo cambia (Moderación › Contenido financiero).
+-- Lo lee todo el mundo; solo la moderación lo cambia (Ascenso financiero › Salud financiera › Estrategias y compromisos).
 -- Ejecutar en Supabase › SQL Editor. Se puede ejecutar más de una vez.
 
 create table if not exists public.fin_contenido (

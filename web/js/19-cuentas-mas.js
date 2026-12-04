@@ -438,7 +438,7 @@ function saludHoja(pref) {
     <section class="sal-card">${barraPeso(r)}</section>
     <h3 class="sal-ambito">${ic("perfil")} Tus finanzas personales</h3>
     ${grupos}${otros.length ? `<section class="sal-grupo"><h4>${ic("salud")}Otros</h4><div class="sal-inds">${otros.map(medidor).join("")}</div></section>` : ""}
-    ${(() => { const dx = window.diagnosticoHtml?.(pref); return dx ? `<h3 class="sal-ambito" id="diagnostico">${ic("evaluacion")} Diagnóstico de tu salud financiera <small>se escribe solo con tus datos · cambia cuando cambian tus cifras</small></h3><section class="sal-card">${dx}</section>` : ""; })()}
+    ${(() => { const dx = window.diagnosticoHtml?.(pref); return dx ? `<h3 class="sal-ambito" id="diagnostico">${ic("evaluacion")} Diagnóstico de tu salud financiera <small>se escribe solo con tus datos · cambia cuando cambian tus cifras</small>${window.botonEditarContenido?.() || ""}</h3><section class="sal-card">${dx}</section>` : ""; })()}
     ${negocio}
     ${actual && (r.activos || r.pasivos) ? `<section class="sal-card">${balanceBarras(r)}</section>` : ""}
     ${(() => { const l = lineaMeses(pref, r); return l ? `<section class="sal-card">${l}</section>` : ""; })()}

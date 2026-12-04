@@ -3,7 +3,7 @@
  * SuRoute · Biblioteca de estrategias, compromisos y pruebas de resistencia
  * Todo es contenido (datos), no código: textos con {variables} que se llenan con las cifras de cada persona,
  * y una condición «cuándo aplica» elegida de una lista. Así el equipo de moderación puede editarlo, agregar o
- * quitar desde el panel de Moderación › Contenido financiero, sin tocar la app. Lo editado se guarda en la tabla
+ * quitar desde el panel de Ascenso financiero › Salud financiera › Estrategias y compromisos, sin tocar la app. Lo editado se guarda en la tabla
  * pública fin_contenido (la lee todo el mundo, solo la moderación escribe); si no hay nada guardado, rige lo de aquí.
  * Fuentes de lo precargado: CFPB «Your Money, Your Goals», Dave Ramsey (presupuesto base cero, bola de nieve),
  * método avalancha, George S. Clason («El hombre más rico de Babilonia»), Hani Motoko (Kakebo), Vicki Robin

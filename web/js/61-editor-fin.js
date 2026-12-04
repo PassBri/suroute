@@ -1,6 +1,6 @@
 "use strict";
 /* =========================================================================
- * SuRoute · Moderación › Contenido financiero
+ * SuRoute · Ascenso financiero › Salud financiera › Estrategias y compromisos
  * Editor de la biblioteca del diagnóstico: estrategias (el plan de acción), compromisos y pruebas de resistencia.
  * Solo la moderación lo ve (la pestaña vive en el panel de Moderación). Se edita una copia de trabajo y se guarda
  * en la tabla fin_contenido; «Restaurar» vuelve a lo precargado en la app. Los textos admiten {variables}.
@@ -63,6 +63,17 @@
       <p class="suave" style="font-size:12.5px">Después de guardar, mira el resultado en Ascenso financiero › Salud financiera › Diagnóstico, o descarga el análisis en PDF.</p>`, "edf");
   };
 
+  /* Su propia pantalla dentro de Ascenso financiero (junto al diagnóstico que alimenta); solo la ve la moderación */
+  DET["finanzas.contenido"] = () => {
+    if (window.finBloqueado?.()) return pantallaBloqueo();
+    const ok = typeof MOD !== "undefined" && MOD.soy;
+    return cab(av(ic("editar"), "var(--burdeos)"), "Estrategias y compromisos", "Ascenso financiero · contenido del diagnóstico", ojoAsc()) + cuerpo(
+      migasAsc([["Balance general", "b"], ["Salud financiera", "salud"], ["Estrategias y compromisos", ""]]) +
+      (ok ? vistaContenidoFin() : hoja(`<p>Esta sección es solo para el equipo de SuRoute.</p>`)), "max-width:860px");
+  };
+  /** El botón que abre el editor, en el diagnóstico (solo para la moderación). */
+  window.botonEditarContenido = () => { if (typeof MOD !== "undefined" && MOD.soy === null && Store.nube) comprobarModeracion().then(() => { if (MOD.soy && estado.sel === "salud") pintarDetalle(); });
+    return typeof MOD !== "undefined" && MOD.soy ? `<button class="btn mini" data-sel="contenido">${ic("editar")} Editar estrategias y compromisos</button>` : ""; };
   // Cambios en los campos: van a la copia de trabajo sin repintar (para no perder el foco)
   const alCambiar = e => {
     const el = e.target.closest?.("[data-edf]"); if (!el || !EDF.lista) return;
