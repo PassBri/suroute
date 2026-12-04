@@ -213,5 +213,32 @@
 "deficitN": "{n} periods in deficit",
 "bandaSup": "Upper band",
 "bandaInf": "Lower band"
+},
+"asc": {
+"mochQue": "What is each backpack?",
+"explVerde": "What you need to live, even if you'd rather not pay it: housing, food, utilities, transport, health and your debt payments. If it takes more than half of what comes in, your life costs more than your income allows: look to lower a fixed cost (rent, plan, debt) before cutting the small things.",
+"consejoVerde": "Even though it's “essential”, review it every year: fixed costs can be negotiated.",
+"explAmarilla": "What you choose and could cut if needed: outings, restaurants, shopping, subscriptions, treats and small daily expenses. Using it isn't bad: it's the part of your money that brings you joy. What matters is that it doesn't eat the red backpack.",
+"consejoAmarilla": "If a month runs over, cut small daily expenses and unused subscriptions first.",
+"explRoja": "What you pay your future: saving, emergency fund, investments and whatever builds net worth. It's the only backpack where more is better: at least 20 % of what comes in. Pay yourself first: set it aside as soon as you're paid, not from what's left.",
+"consejoRoja": "Fill your emergency fund first (3 to 6 months of expenses), then invest.",
+"vaAqui": "Goes here:",
+"mochNota": "Each spending category belongs to a backpack. Tap a backpack to see its categories with their amounts and move a category to the other backpack if for you it's essential or variable. Income you don't spend or save stays free (the grey part of the bar).",
+"mochVacia": "No categories in this backpack yet.",
+"tipRoja": "Saving and investing always go here: it's what you pay your future.",
+"tipOtra": "Is a category not what it says? Move it to the other backpack with the selector: your numbers update instantly.",
+"fija": "Fixed",
+"verde": "Green",
+"amarilla": "Yellow",
+"pasarA": "Move to another backpack",
+"movidaA": "{c} now goes in the {m} backpack",
+"catVacias": "No transactions yet: {l}. Record an expense with that category and it will show up here.",
+"anotarHoy": "Record today",
+"verMovs": "See the transactions for {c}",
+"todoReg": "All",
+"tituloTodo": "The whole ledger",
+"soloCat": "Only {c}",
+"quitarFiltro": "Clear filter",
+"salieron": "{v} went out across expenses, saving, investing and giving. Tap a category to see its transactions."
 }
 }

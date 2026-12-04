@@ -213,5 +213,32 @@
 "deficitN": "{n} períodos em déficit",
 "bandaSup": "Banda superior",
 "bandaInf": "Banda inferior"
+},
+"asc": {
+"mochQue": "O que é cada mochila?",
+"explVerde": "O que você precisa para viver, mesmo que não queira pagar: moradia, comida, contas, transporte, saúde e as parcelas das dívidas. Se pesa mais da metade do que entra, sua vida custa mais do que sua renda permite: tente baixar um fixo (aluguel, plano, dívida) antes de cortar o pequeno.",
+"consejoVerde": "Mesmo sendo «essencial», revise-a todo ano: os fixos se negociam.",
+"explAmarilla": "O que você escolhe e poderia cortar se precisasse: saídas, restaurantes, compras, assinaturas, gostos e gastos formiga. Usá-la não é ruim: é a parte do seu dinheiro que te dá alegria. O que importa é que não coma a mochila vermelha.",
+"consejoAmarilla": "Se um mês passar, baixe primeiro os gastos formiga e as assinaturas que não usa.",
+"explRoja": "O que você paga ao seu futuro: poupança, fundo de emergência, investimentos e o que constrói patrimônio. É a única mochila em que mais é melhor: pelo menos 20 % do que entra. Pague-se primeiro: separe-a assim que receber, não com o que sobrar.",
+"consejoRoja": "Encha primeiro seu fundo de emergência (3 a 6 meses de gastos) e depois invista.",
+"vaAqui": "Vai aqui:",
+"mochNota": "Cada categoria de gasto pertence a uma mochila. Toque numa mochila para ver suas categorias com os valores e passar uma categoria para a outra mochila se para você é essencial ou variável. A renda que você não gasta nem poupa fica livre (a parte cinza da barra).",
+"mochVacia": "Ainda não há categorias nesta mochila.",
+"tipRoja": "Poupança e investimento sempre vão aqui: é o que você paga ao seu futuro.",
+"tipOtra": "Uma categoria não é o que diz? Mude-a de mochila com o seletor: seus números se recalculam na hora.",
+"fija": "Fixa",
+"verde": "Verde",
+"amarilla": "Amarela",
+"pasarA": "Passar para outra mochila",
+"movidaA": "{c} agora vai na mochila {m}",
+"catVacias": "Sem movimentos ainda: {l}. Registre um gasto com essa categoria e ela aparecerá aqui.",
+"anotarHoy": "Registrar hoje",
+"verMovs": "Ver os movimentos de {c}",
+"todoReg": "Tudo",
+"tituloTodo": "O livro inteiro",
+"soloCat": "Só {c}",
+"quitarFiltro": "Tirar o filtro",
+"salieron": "Saíram {v} entre gastos, poupança, investimento e doações. Toque numa categoria para ver seus movimentos."
 }
 }

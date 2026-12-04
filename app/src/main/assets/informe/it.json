@@ -213,5 +213,32 @@
 "deficitN": "{n} periodi in deficit",
 "bandaSup": "Banda superiore",
 "bandaInf": "Banda inferiore"
+},
+"asc": {
+"mochQue": "Cos'è ogni zaino?",
+"explVerde": "Ciò che ti serve per vivere, anche se preferiresti non pagarlo: casa, cibo, bollette, trasporti, salute e rate dei debiti. Se pesa più della metà di ciò che entra, la tua vita costa più di quanto il reddito consenta: cerca di abbassare una spesa fissa (affitto, piano, debito) prima di tagliare le piccole cose.",
+"consejoVerde": "Anche se si chiama «essenziale», rivedilo ogni anno: le spese fisse si negoziano.",
+"explAmarilla": "Ciò che scegli e potresti tagliare se servisse: uscite, ristoranti, acquisti, abbonamenti, sfizi e piccole spese. Usarlo non è male: è la parte del tuo denaro che ti dà gioia. L'importante è che non si mangi lo zaino rosso.",
+"consejoAmarilla": "Se un mese sfora, taglia prima le piccole spese e gli abbonamenti che non usi.",
+"explRoja": "Ciò che paghi al tuo futuro: risparmio, fondo di emergenza, investimenti e ciò che costruisce patrimonio. È l'unico zaino in cui di più è meglio: almeno il 20 % di ciò che entra. Pagati per primo: mettilo da parte appena ricevi lo stipendio, non con quello che avanza.",
+"consejoRoja": "Riempi prima il fondo di emergenza (da 3 a 6 mesi di spese), poi investi.",
+"vaAqui": "Va qui:",
+"mochNota": "Ogni categoria di spesa appartiene a uno zaino. Tocca uno zaino per vederne le categorie con gli importi e spostare una categoria nell'altro zaino se per te è essenziale o variabile. Il reddito che non spendi né risparmi resta libero (la parte grigia della barra).",
+"mochVacia": "Ancora nessuna categoria in questo zaino.",
+"tipRoja": "Risparmio e investimento vanno sempre qui: è ciò che paghi al tuo futuro.",
+"tipOtra": "Una categoria non è ciò che dice? Cambiala di zaino con il selettore: i tuoi numeri si ricalcolano subito.",
+"fija": "Fissa",
+"verde": "Verde",
+"amarilla": "Giallo",
+"pasarA": "Sposta in un altro zaino",
+"movidaA": "{c} ora va nello zaino {m}",
+"catVacias": "Ancora nessun movimento: {l}. Registra una spesa con quella categoria e apparirà qui.",
+"anotarHoy": "Registra oggi",
+"verMovs": "Vedi i movimenti di {c}",
+"todoReg": "Tutto",
+"tituloTodo": "Tutto il registro",
+"soloCat": "Solo {c}",
+"quitarFiltro": "Togli il filtro",
+"salieron": "Sono usciti {v} tra spese, risparmio, investimento e donazioni. Tocca una categoria per vederne i movimenti."
 }
 }

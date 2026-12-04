@@ -213,5 +213,32 @@
 "deficitN": "{n} Perioden im Defizit",
 "bandaSup": "Oberes Band",
 "bandaInf": "Unteres Band"
+},
+"asc": {
+"mochQue": "Was ist jeder Rucksack?",
+"explVerde": "Was Sie zum Leben brauchen, auch wenn Sie es lieber nicht zahlen würden: Wohnen, Essen, Nebenkosten, Mobilität, Gesundheit und Schuldenraten. Wenn er mehr als die Hälfte der Einnahmen ausmacht, kostet Ihr Leben mehr, als Ihr Einkommen erlaubt: Senken Sie lieber einen Fixposten (Miete, Tarif, Schuld), als bei Kleinigkeiten zu sparen.",
+"consejoVerde": "Auch wenn er „notwendig“ heißt: Prüfen Sie ihn jedes Jahr, Fixkosten sind verhandelbar.",
+"explAmarilla": "Was Sie wählen und bei Bedarf kürzen könnten: Ausgehen, Restaurants, Einkäufe, Abos, Vergnügen und Kleinausgaben. Ihn zu nutzen ist nicht schlecht: Es ist der Teil Ihres Geldes, der Freude macht. Wichtig ist, dass er den roten Rucksack nicht auffrisst.",
+"consejoAmarilla": "Wenn ein Monat überzieht, kürzen Sie zuerst Kleinausgaben und ungenutzte Abos.",
+"explRoja": "Was Sie Ihrer Zukunft zahlen: Sparen, Notgroschen, Investitionen und alles, was Vermögen aufbaut. Der einzige Rucksack, bei dem mehr besser ist: mindestens 20 % der Einnahmen. Bezahlen Sie sich zuerst: Legen Sie ihn am Zahltag zurück, nicht aus dem Rest.",
+"consejoRoja": "Füllen Sie zuerst den Notgroschen (3 bis 6 Monate Ausgaben), dann investieren Sie.",
+"vaAqui": "Gehört hierher:",
+"mochNota": "Jede Ausgabenkategorie gehört zu einem Rucksack. Tippen Sie auf einen Rucksack, um seine Kategorien mit Beträgen zu sehen und eine Kategorie in den anderen Rucksack zu verschieben, wenn sie für Sie notwendig oder variabel ist. Einkommen, das Sie weder ausgeben noch sparen, bleibt frei (der graue Teil der Leiste).",
+"mochVacia": "Noch keine Kategorien in diesem Rucksack.",
+"tipRoja": "Sparen und Investieren gehören immer hierher: Das zahlen Sie Ihrer Zukunft.",
+"tipOtra": "Passt eine Kategorie nicht? Verschieben Sie sie mit der Auswahl in den anderen Rucksack: Ihre Zahlen werden sofort neu berechnet.",
+"fija": "Fest",
+"verde": "Grün",
+"amarilla": "Gelb",
+"pasarA": "In anderen Rucksack verschieben",
+"movidaA": "{c} gehört jetzt in den Rucksack {m}",
+"catVacias": "Noch keine Buchungen: {l}. Erfassen Sie eine Ausgabe mit dieser Kategorie, dann erscheint sie hier.",
+"anotarHoy": "Heute erfassen",
+"verMovs": "Buchungen von {c} ansehen",
+"todoReg": "Alle",
+"tituloTodo": "Das ganze Buch",
+"soloCat": "Nur {c}",
+"quitarFiltro": "Filter entfernen",
+"salieron": "{v} gingen hinaus für Ausgaben, Sparen, Investieren und Spenden. Tippen Sie auf eine Kategorie, um ihre Buchungen zu sehen."
 }
 }

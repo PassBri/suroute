@@ -213,5 +213,32 @@
 "deficitN": "{n} périodes en déficit",
 "bandaSup": "Bande supérieure",
 "bandaInf": "Bande inférieure"
+},
+"asc": {
+"mochQue": "Qu'est-ce que chaque sac ?",
+"explVerde": "Ce dont vous avez besoin pour vivre, même si vous préféreriez ne pas le payer : logement, nourriture, factures, transport, santé et mensualités de dettes. S'il pèse plus de la moitié de ce qui entre, votre vie coûte plus que ce que vos revenus permettent : cherchez à baisser un poste fixe (loyer, forfait, dette) avant de rogner sur les petites choses.",
+"consejoVerde": "Même s'il est « essentiel », revoyez-le chaque année : les postes fixes se négocient.",
+"explAmarilla": "Ce que vous choisissez et pourriez réduire si besoin : sorties, restaurants, achats, abonnements, envies et petites dépenses. L'utiliser n'est pas mal : c'est la part de votre argent qui vous fait plaisir. L'important est qu'il ne mange pas le sac rouge.",
+"consejoAmarilla": "Si un mois dépasse, réduisez d'abord les petites dépenses et les abonnements inutilisés.",
+"explRoja": "Ce que vous payez à votre avenir : épargne, fonds d'urgence, investissements et tout ce qui construit le patrimoine. C'est le seul sac où plus c'est mieux : au moins 20 % de ce qui entre. Payez-vous en premier : mettez-le de côté dès la paie, pas avec le reste.",
+"consejoRoja": "Remplissez d'abord votre fonds d'urgence (3 à 6 mois de dépenses), puis investissez.",
+"vaAqui": "Va ici :",
+"mochNota": "Chaque catégorie de dépense appartient à un sac. Touchez un sac pour voir ses catégories et leurs montants, et passer une catégorie dans l'autre sac si pour vous elle est essentielle ou variable. Les revenus ni dépensés ni épargnés restent libres (la partie grise de la barre).",
+"mochVacia": "Aucune catégorie dans ce sac pour l'instant.",
+"tipRoja": "L'épargne et l'investissement vont toujours ici : c'est ce que vous payez à votre avenir.",
+"tipOtra": "Une catégorie n'est pas ce qu'elle dit ? Changez-la de sac avec le sélecteur : vos chiffres se recalculent aussitôt.",
+"fija": "Fixe",
+"verde": "Vert",
+"amarilla": "Jaune",
+"pasarA": "Passer dans un autre sac",
+"movidaA": "{c} va maintenant dans le sac {m}",
+"catVacias": "Aucune opération pour l'instant : {l}. Enregistrez une dépense avec cette catégorie et elle apparaîtra ici.",
+"anotarHoy": "Enregistrer aujourd'hui",
+"verMovs": "Voir les opérations de {c}",
+"todoReg": "Tout",
+"tituloTodo": "Tout le registre",
+"soloCat": "Seulement {c}",
+"quitarFiltro": "Retirer le filtre",
+"salieron": "{v} sont sortis entre dépenses, épargne, investissement et dons. Touchez une catégorie pour voir ses opérations."
 }
 }

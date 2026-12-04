@@ -43,6 +43,11 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.automirrored.filled.Redo
@@ -393,6 +398,16 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
     /** Guarda el orden de las tarjetas del balance (lista vacía: vuelve al de siempre). */
     fun ordenBalance(l: List<String>) = poner("fin#orden-balance", if (l.isEmpty()) "" else kotlinx.serialization.json.Json.encodeToString(kotlinx.serialization.serializer<List<String>>(), l))
 
+    /** Pasa una categoría de gasto a la mochila verde o amarilla (fin#mochilas, igual que la web). */
+    fun ponerMochila(cat: String, mo: String) {
+        val actual = libro.value.propias[Cuentas.MOCHILAS_PROPIAS].orEmpty().associate { it.c to (it.mo ?: "amarilla") }.toMutableMap()
+        val base = Cuentas.categorias(Tipo.GAS).firstOrNull { it.first == cat }?.second
+        val propia = libro.value.propias[Tipo.GAS.codigo]?.firstOrNull { it.c == cat }?.let { if (it.mo == "verde") Mochila.VERDE else Mochila.AMARILLA }
+        val porDefecto = (propia ?: base ?: Mochila.AMARILLA).let { if (it == Mochila.VERDE) "verde" else "amarilla" }
+        if (mo == porDefecto) actual.remove(cat) else actual[cat] = mo
+        poner("fin#mochilas", if (actual.isEmpty()) "" else kotlinx.serialization.json.Json.encodeToString(kotlinx.serialization.builtins.MapSerializer(kotlinx.serialization.builtins.serializer<String>(), kotlinx.serialization.builtins.serializer<String>()), actual))
+    }
+
     // ---------------------------------------------------------------- Categorías propias
     fun crearCategoria(t: Tipo, nombre: String, verde: Boolean): String? {
         val n = nombre.trim().take(40); if (n.isEmpty()) return null
@@ -580,15 +595,15 @@ sealed interface NivelCuentas {
     /** Mi negocio: las cuentas de cada negocio, aparte de las finanzas personales. */
     data object NegocioN : NivelCuentas
     /** Registro: todo lo anotado, por año, mes, semana o día (escala: anio|mes|semana|dia). */
-    data class RegistroN(val escala: String, val f: LocalDate) : NivelCuentas
+    data class RegistroN(val escala: String, val f: LocalDate, val cat: String? = null) : NivelCuentas
 
-    fun codigo(): String = when (this) { Balance -> "b"; is Anio -> "a:$a"; is Mes -> "m:$ym"; is Dia -> "d:$f"; DeudasN -> "deudas"; PatrimonioN -> "patrimonio"; is SaludN -> if (a == null) "salud" else "salud:$a"; GraficaN -> "grafica"; MetasN -> "metasfin"; FijosN -> "fijos"; HitosN -> "hitos"; NegocioN -> "negocio"; is RegistroN -> "r:$escala,$f" }
+    fun codigo(): String = when (this) { Balance -> "b"; is Anio -> "a:$a"; is Mes -> "m:$ym"; is Dia -> "d:$f"; DeudasN -> "deudas"; PatrimonioN -> "patrimonio"; is SaludN -> if (a == null) "salud" else "salud:$a"; GraficaN -> "grafica"; MetasN -> "metasfin"; FijosN -> "fijos"; HitosN -> "hitos"; NegocioN -> "negocio"; is RegistroN -> "r:$escala,$f" + (cat?.let { ",$it" } ?: "") }
     fun arriba(): NivelCuentas? = when (this) { Balance -> null; is Anio -> Balance; is Mes -> Anio(ym.year); is Dia -> Mes(YearMonth.from(f)); DeudasN, PatrimonioN, is SaludN, GraficaN, MetasN, FijosN, HitosN, NegocioN, is RegistroN -> Balance }
 
     companion object {
         fun de(c: String?): NivelCuentas = runCatching {
             val (t, v) = (c ?: "b").split(":", limit = 2).let { it[0] to it.getOrElse(1) { "" } }
-            when (t) { "a" -> Anio(v.toInt()); "m" -> Mes(YearMonth.parse(v)); "d" -> Dia(LocalDate.parse(v)); "deudas" -> DeudasN; "patrimonio" -> PatrimonioN; "salud" -> SaludN(v.toIntOrNull()); "grafica" -> GraficaN; "metasfin" -> MetasN; "fijos" -> FijosN; "hitos" -> HitosN; "negocio" -> NegocioN; "r" -> v.split(",").let { RegistroN(EscalaReg.de(it[0]).codigo, LocalDate.parse(it[1])) }; else -> Balance }
+            when (t) { "a" -> Anio(v.toInt()); "m" -> Mes(YearMonth.parse(v)); "d" -> Dia(LocalDate.parse(v)); "deudas" -> DeudasN; "patrimonio" -> PatrimonioN; "salud" -> SaludN(v.toIntOrNull()); "grafica" -> GraficaN; "metasfin" -> MetasN; "fijos" -> FijosN; "hitos" -> HitosN; "negocio" -> NegocioN; "r" -> v.split(",").let { RegistroN(EscalaReg.de(it[0]).codigo, LocalDate.parse(it[1]), it.getOrNull(2)) }; else -> Balance }
         }.getOrDefault(Balance)
     }
 }
@@ -795,7 +810,7 @@ private fun Migas(n: NivelCuentas, ir: (NivelCuentas) -> Unit) {
         is NivelCuentas.Anio -> NivelCuentas.Anio(n.a - 1) to NivelCuentas.Anio(n.a + 1)
         is NivelCuentas.Mes -> NivelCuentas.Mes(n.ym.minusMonths(1)) to NivelCuentas.Mes(n.ym.plusMonths(1))
         is NivelCuentas.Dia -> NivelCuentas.Dia(n.f.minusDays(1)) to NivelCuentas.Dia(n.f.plusDays(1))
-        is NivelCuentas.RegistroN -> EscalaReg.de(n.escala).let { e -> NivelCuentas.RegistroN(n.escala, moverReg(e, n.f, -1)) to NivelCuentas.RegistroN(n.escala, moverReg(e, n.f, 1)) }
+        is NivelCuentas.RegistroN -> EscalaReg.de(n.escala).let { e -> if (e == EscalaReg.TODO) null else (NivelCuentas.RegistroN(n.escala, moverReg(e, n.f, -1), n.cat) to NivelCuentas.RegistroN(n.escala, moverReg(e, n.f, 1), n.cat)) }
         else -> null
     }
     Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -946,13 +961,48 @@ private fun Leyenda(c: Color, t: String) = Row(verticalAlignment = Alignment.Cen
     Text(t, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
-/** Las tres mochilas del libro Cima financiera frente a lo que entró. */
+/** Las tres mochilas del libro Cima financiera frente a lo que entró (igual que la web): cada mochila se abre con
+ *  sus categorías y montos, y un gasto se puede pasar de la verde a la amarilla (o al revés); arriba, qué es cada una. */
 @Composable
 fun MochilasCard(s: Cuentas.Suma, plata: (Double) -> String) {
+    val vm = LocalCuentas.current
+    val propias = LocalPropias.current
+    val tx = InformeFinanciero.textos(LocalContext.current)
     val base = (if (s.ing > 0) s.ing else s.mochilas.values.sum()).coerceAtLeast(1.0)
+    var info by rememberSaveable { mutableStateOf(false) }
+    var abierta by rememberSaveable { mutableStateOf<String?>(null) }
+    // Las categorías de cada mochila con lo que suman en el periodo (las de gasto con su mochila; ahorro e inversión en la roja)
+    val gasCats = Cuentas.categorias(Tipo.GAS, propias)
+    fun cats(m: Mochila): List<Triple<Tipo, String, Double>> = if (m == Mochila.ROJA)
+        listOf(Tipo.AHO, Tipo.INV).flatMap { t -> Cuentas.categorias(t, propias).map { (c, _) -> Triple(t, c, s.categorias[t to c] ?: 0.0) } }.filter { it.third > 0 }.sortedByDescending { it.third }
+        else gasCats.filter { (it.second ?: Mochila.AMARILLA) == m }.map { (c, _) -> Triple(Tipo.GAS, c, s.categorias[Tipo.GAS to c] ?: 0.0) }.sortedByDescending { it.third }
     RutaCard {
-        Text(stringResource(R.string.cu_mochilas), style = MaterialTheme.typography.titleMedium)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.cu_mochilas), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            TextButton(onClick = { info = !info }) {
+                Icon(Icons.AutoMirrored.Filled.HelpOutline, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text(tx.asc("mochQue"), style = MaterialTheme.typography.labelMedium)
+            }
+        }
         Text(stringResource(R.string.cu_mochilas_ayuda, 50, 30, 20), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        androidx.compose.animation.AnimatedVisibility(info) {
+            Column(Modifier.padding(top = 8.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainer).padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Mochila.entries.forEach { m ->
+                    val (ex, co) = when (m) { Mochila.VERDE -> "explVerde" to "consejoVerde"; Mochila.AMARILLA -> "explAmarilla" to "consejoAmarilla"; Mochila.ROJA -> "explRoja" to "consejoRoja" }
+                    Row {
+                        Box(Modifier.padding(top = 4.dp).size(12.dp).clip(RoundedCornerShape(3.dp)).background(colorMochila(m))); Spacer(Modifier.width(10.dp))
+                        Column {
+                            Text(nombreMochila(m) + " · " + descMochila(m), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                            Text(tx.asc(ex), style = MaterialTheme.typography.bodySmall)
+                            Text("ⓘ " + tx.asc(co), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 4.dp))
+                            val va = cats(m).filter { it.third > 0 }
+                            if (va.isNotEmpty()) Text(tx.asc("vaAqui") + " " + va.joinToString(" · ") { "${nombreCategoria(it.first, it.second)} ${plata(it.third)}" },
+                                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+                        }
+                    }
+                }
+                Text(tx.asc("mochNota"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
         Spacer(Modifier.height(10.dp))
         val libre = (s.ing - s.gas - s.construido).coerceAtLeast(0.0)
         Row(Modifier.fillMaxWidth().height(14.dp).clip(RoundedCornerShape(7.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
@@ -963,7 +1013,9 @@ fun MochilasCard(s: Cuentas.Suma, plata: (Double) -> String) {
         Mochila.entries.forEach { m ->
             val v = s.mochilas[m] ?: 0.0; val p = v / base
             val bien = if (m == Mochila.ROJA) p >= m.ideal else p <= m.ideal + 0.05
-            Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            val abre = abierta == m.name
+            Row(Modifier.padding(top = 6.dp).fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button) { abierta = if (abre) null else m.name }
+                .heightIn(min = 48.dp).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(12.dp).clip(RoundedCornerShape(3.dp)).background(colorMochila(m)))
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
@@ -972,55 +1024,117 @@ fun MochilasCard(s: Cuentas.Suma, plata: (Double) -> String) {
                         style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Text(plata(v), style = MaterialTheme.typography.bodyMedium)
-                Text(if (s.ing > 0) "${Math.round(p * 100)} %" else "—", Modifier.width(56.dp), textAlign = TextAlign.End, fontWeight = FontWeight.SemiBold,
+                Text(if (s.ing > 0) "${Math.round(p * 100)} %" else "—", Modifier.width(52.dp), textAlign = TextAlign.End, fontWeight = FontWeight.SemiBold,
                     color = when { s.ing <= 0 -> MaterialTheme.colorScheme.onSurfaceVariant; bien -> colorTipo(Tipo.ING); else -> MaterialTheme.colorScheme.error })
+                Icon(if (abre) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, Modifier.padding(start = 4.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            androidx.compose.animation.AnimatedVisibility(abre) {
+                Column(Modifier.padding(start = 22.dp, bottom = 6.dp)) {
+                    val cs = cats(m)
+                    if (cs.isEmpty()) Text(tx.asc("mochVacia"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    cs.forEach { (t, c, monto) ->
+                        Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically) {
+                            val nom = nombreCategoria(t, c)
+                            Column(Modifier.weight(1f)) {
+                                Text(nom, style = MaterialTheme.typography.bodyMedium, color = if (monto > 0) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Box(Modifier.padding(top = 3.dp).fillMaxWidth(0.9f).height(5.dp).clip(RoundedCornerShape(3.dp)).background(MaterialTheme.colorScheme.surfaceContainerHighest)) {
+                                    if (v > 0 && monto > 0) Box(Modifier.fillMaxWidth((monto / v).toFloat().coerceIn(0.02f, 1f)).fillMaxHeight().background(colorMochila(m)))
+                                }
+                            }
+                            Text(plata(monto), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
+                            Text(if (v > 0) "${Math.round(monto / v * 100)} %" else "0 %", Modifier.width(44.dp), textAlign = TextAlign.End, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            if (m != Mochila.ROJA && vm != null) {
+                                var menu by remember { mutableStateOf(false) }
+                                Box {
+                                    TextButton(onClick = { menu = true }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp)) {
+                                        Text(tx.asc(if (m == Mochila.VERDE) "verde" else "amarilla"), style = MaterialTheme.typography.labelMedium); Icon(Icons.Filled.ArrowDropDown, tx.asc("pasarA"))
+                                    }
+                                    androidx.compose.material3.DropdownMenu(menu, { menu = false }) {
+                                        listOf("verde", "amarilla").forEach { mo ->
+                                            androidx.compose.material3.DropdownMenuItem(text = { Text(tx.asc(mo)) }, onClick = {
+                                                menu = false; vm.ponerMochila(c, mo)
+                                                com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(tx.asc("movidaA", "c" to nom, "m" to tx.asc(mo).lowercase()))
+                                            }, leadingIcon = { Box(Modifier.size(10.dp).clip(RoundedCornerShape(2.dp)).background(colorMochila(if (mo == "verde") Mochila.VERDE else Mochila.AMARILLA))) })
+                                        }
+                                    }
+                                }
+                            } else Text(tx.asc("fija"), Modifier.padding(horizontal = 8.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    Text(tx.asc(if (m == Mochila.ROJA) "tipRoja" else "tipOtra"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+                }
             }
         }
     }
 }
 
-/** ¿A dónde fue tu dinero? Las categorías de mayor a menor. */
+/** ¿A dónde fue tu dinero? Todas las categorías de mayor a menor (igual que la web): las 7 mayores con color propio en
+ *  la dona y el resto dentro de «Otras», que se abre; cada fila abre sus movimientos en el Registro. Las categorías
+ *  que creaste y aún no tienen movimientos se nombran al final. */
 @Composable
-fun CategoriasCard(s: Cuentas.Suma, plata: (Double) -> String) {
-    val l = s.categorias.filterKeys { it.first != Tipo.ING }.entries.sortedByDescending { it.value }.take(8)
-    if (l.isEmpty()) {
+fun CategoriasCard(s: Cuentas.Suma, plata: (Double) -> String, escala: EscalaReg = EscalaReg.TODO, fecha: LocalDate = hoy(), ir: ((NivelCuentas) -> Unit)? = null) {
+    val tx = InformeFinanciero.textos(LocalContext.current)
+    val propias = LocalPropias.current
+    val todas = s.categorias.filterKeys { it.first != Tipo.ING }.entries.filter { it.value > 0 }.sortedByDescending { it.value }
+    val usadas = todas.map { it.key }.toSet()
+    val sinMovs = listOf(Tipo.GAS, Tipo.AHO, Tipo.INV, Tipo.GEN).flatMap { t -> propias[t.codigo].orEmpty().map { (t to it.c) to it.n } }.filter { it.first !in usadas }
+    @Composable fun pieVacias() { if (sinMovs.isNotEmpty()) Row(Modifier.padding(top = 10.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainer).padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.Outlined.Info, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant); Spacer(Modifier.width(8.dp))
+        Text(tx.asc("catVacias", "l" to sinMovs.joinToString(", ") { it.second }), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+        if (ir != null) TextButton(onClick = { ir(NivelCuentas.Dia(hoy())) }) { Text(tx.asc("anotarHoy")) }
+    } }
+    if (todas.isEmpty()) {
         RutaCard {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.cu_a_donde), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                 BotonCrearCategoria()
             }
             Text(stringResource(R.string.cu_cats_vacio), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            pieVacias()
         }
         return
     }
-    // Una dona: hasta 7 categorías con color propio y el resto en «Otras» (igual que la web)
-    val todas = s.categorias.filterKeys { it.first != Tipo.ING }.entries.filter { it.value > 0 }.sortedByDescending { it.value }
     val colores = coloresCategorias()
-    val partes = todas.take(7).mapIndexed { i, (k, v) -> Triple(nombreCategoria(k.first, k.second), v, colores[i]) } +
-        (if (todas.size > 7) listOf(Triple(stringResource(R.string.cat_otras, todas.size - 7), todas.drop(7).sumOf { it.value }, colores[7])) else emptyList())
-    val tipos = todas.take(7).map { it.key.first } + if (todas.size > 7) listOf<Tipo?>(null) else emptyList()
+    val top = if (todas.size > 8) todas.take(7) else todas; val resto = if (todas.size > 8) todas.drop(7) else emptyList()
+    val partes = top.mapIndexed { i, (k, v) -> Triple(nombreCategoria(k.first, k.second), v, colores[i]) } +
+        (if (resto.isNotEmpty()) listOf(Triple(stringResource(R.string.cat_otras, resto.size), resto.sumOf { it.value }, colores[7])) else emptyList())
     val total = partes.sumOf { it.second }
+    var otras by rememberSaveable { mutableStateOf(false) }
+    @Composable fun fila(k: Pair<Tipo, String>?, n: String, v: Double, c: Color, sub: Boolean = false, onClick: (() -> Unit)? = null, extra: @Composable () -> Unit = {}) {
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).let { if (onClick != null) it.clickable(role = Role.Button, onClickLabel = tx.asc("verMovs", "c" to n), onClick = onClick) else it }
+            .heightIn(min = 44.dp).padding(start = if (sub) 18.dp else 0.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(10.dp).clip(RoundedCornerShape(3.dp)).background(c))
+            Spacer(Modifier.width(10.dp))
+            Text(n, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            val t = k?.first
+            if (t != null && t != Tipo.GAS) Text(nombreTipo(t, plural = false), Modifier.padding(start = 6.dp).clip(RoundedCornerShape(50)).background(colorTipo(t).copy(alpha = 0.14f)).padding(horizontal = 6.dp, vertical = 1.dp),
+                style = MaterialTheme.typography.labelSmall, color = colorTipo(t))
+            extra()
+            Spacer(Modifier.weight(1f).widthIn(min = 8.dp))
+            Text(plata(v), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+            Text("${Math.round(v / total * 100)} %", Modifier.width(48.dp), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End)
+        }
+    }
+    fun abrir(k: Pair<Tipo, String>): (() -> Unit)? = ir?.let { f -> { f(NivelCuentas.RegistroN(escala.codigo, fecha, "${k.first.codigo}:${k.second}")) } }
     RutaCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.cu_a_donde), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             BotonCrearCategoria()
         }
-        Text(stringResource(R.string.cat_salieron, plata(total)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(if (ir != null) tx.asc("salieron", "v" to plata(total)) else stringResource(R.string.cat_salieron, plata(total)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         DonaGrafica(partes, total, partes.joinToString(", ") { "${it.first} ${Math.round(it.second / total * 100)} %" }, plata(total), stringResource(R.string.cat_salio))
-        partes.forEachIndexed { i, (n, v, c) ->
+        top.forEachIndexed { i, (k, v) ->
             if (i > 0) androidx.compose.material3.HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            Row(Modifier.fillMaxWidth().padding(vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(10.dp).clip(RoundedCornerShape(3.dp)).background(c))
-                Spacer(Modifier.width(10.dp))
-                Text(n, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                val t = tipos[i]
-                if (t != null && t != Tipo.GAS) Text(nombreTipo(t, plural = false), Modifier.padding(start = 6.dp).clip(RoundedCornerShape(50)).background(colorTipo(t).copy(alpha = 0.14f)).padding(horizontal = 6.dp, vertical = 1.dp),
-                    style = MaterialTheme.typography.labelSmall, color = colorTipo(t))
-                Spacer(Modifier.weight(1f).widthIn(min = 8.dp))
-                Text(plata(v), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                Text("${Math.round(v / total * 100)} %", Modifier.width(48.dp), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End)
-            }
+            fila(k, nombreCategoria(k.first, k.second), v, colores[i], onClick = abrir(k))
         }
+        if (resto.isNotEmpty()) {
+            androidx.compose.material3.HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            fila(null, stringResource(R.string.cat_otras, resto.size), resto.sumOf { it.value }, colores[7], onClick = { otras = !otras }) {
+                Icon(if (otras) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, Modifier.padding(start = 4.dp).size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (otras) resto.forEach { (k, v) -> fila(k, nombreCategoria(k.first, k.second), v, colores[7].copy(alpha = 0.55f), sub = true, onClick = abrir(k)) }
+        }
+        pieVacias()
     }
 }
 
@@ -1103,7 +1217,7 @@ private fun LazyListScope.balance(libro: Libro, plata: (Double) -> String, ir: (
     if (hitosRecuerdos(libro).isNotEmpty()) sec("hitos") { HitosRecuerdo(libro) { ir(NivelCuentas.HitosN) } }
     sec("fijos") { FijosResumen(libro, plata) { ir(NivelCuentas.FijosN) } }
     sec("mochilas") { MochilasCard(t, plata) }
-    sec("categorias") { CategoriasCard(t, plata) }
+    sec("categorias") { CategoriasCard(t, plata, EscalaReg.TODO, hoy(), ir) }
     sec("privacidad") { PrivacidadCard(libro, vm) }
     sec("moneda") { MonedaCard(libro.moneda) { vm.elegirMoneda(it) } }
     val orden = libro.ordenBalance
@@ -1144,7 +1258,7 @@ private fun LazyListScope.anio(a: Int, libro: Libro, plata: (Double) -> String, 
     if (libro.hitos.any { it.f.startsWith("$a") }) item(key = "hitos-$a") { HitosCard(libro, "$a", stringResource(R.string.hi_de, "$a"), plata, vm) }
     item(key = "salud-$a") { SaludAcceso(libro.salud(a), a) { ir(NivelCuentas.SaludN(a)) } }
     item(key = "mochilas") { MochilasCard(t, plata) }
-    item(key = "cats") { CategoriasCard(t, plata) }
+    item(key = "cats") { CategoriasCard(t, plata, EscalaReg.ANIO, LocalDate.of(a, 1, 1), ir) }
 }
 
 private fun LazyListScope.mes(ym: YearMonth, libro: Libro, plata: (Double) -> String, ir: (NivelCuentas) -> Unit, vm: CuentasViewModel) {
@@ -1232,7 +1346,7 @@ private fun LazyListScope.mes(ym: YearMonth, libro: Libro, plata: (Double) -> St
     if (libro.hitos.any { it.f.startsWith("$ym") }) item(key = "hitos-$ym") { HitosCard(libro, "$ym", stringResource(R.string.hi_de, mesFrase(ym.monthValue)), plata, vm) }
     item(key = "fijos") { FijosCard(libro, ym, plata, vm) }
     item(key = "mochilas") { MochilasCard(t, plata) }
-    item(key = "cats") { CategoriasCard(t, plata) }
+    item(key = "cats") { CategoriasCard(t, plata, EscalaReg.MES, ym.atDay(1), ir) }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

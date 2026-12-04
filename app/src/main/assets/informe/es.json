@@ -213,5 +213,32 @@
 "deficitN": "{n} periodos en déficit",
 "bandaSup": "Banda superior",
 "bandaInf": "Banda inferior"
+},
+"asc": {
+"mochQue": "¿Qué es cada mochila?",
+"explVerde": "Lo que necesitas para vivir, aunque no quieras pagarlo: techo, comida, servicios, transporte, salud y las cuotas de tus deudas. Si pesa más de la mitad de lo que entra, tu vida cuesta más de lo que te permite tu ingreso: busca bajar un fijo (arriendo, plan, deuda) antes que recortar lo pequeño.",
+"consejoVerde": "Aunque se llame «esencial», revísala cada año: los fijos se negocian.",
+"explAmarilla": "Lo que eliges y podrías recortar si hiciera falta: salidas, restaurantes, compras, suscripciones, gustos y los gastos hormiga. No es malo usarla: es la parte de tu dinero que te da alegría. Lo que importa es que no se coma la mochila roja.",
+"consejoAmarilla": "Si un mes se pasa, baja primero los gastos hormiga y las suscripciones que no usas.",
+"explRoja": "Lo que pagas a tu futuro: ahorro, fondo de emergencia, inversiones y lo que construye patrimonio. Es la única mochila donde más es mejor: al menos el 20 % de lo que entra. Págate primero: sepárala apenas recibas tu ingreso, no con lo que sobre.",
+"consejoRoja": "Llena primero tu fondo de emergencia (de 3 a 6 meses de gastos) y luego invierte.",
+"vaAqui": "Va aquí:",
+"mochNota": "Cada categoría de gasto pertenece a una mochila. Toca una mochila para ver sus categorías con sus montos y pasar una categoría a la otra mochila si para ti es esencial o variable. El ingreso que no gastas ni ahorras queda libre (la parte gris de la barra).",
+"mochVacia": "Aún no hay categorías en esta mochila.",
+"tipRoja": "El ahorro y la inversión siempre van aquí: es lo que le pagas a tu futuro.",
+"tipOtra": "¿Una categoría no es lo que dice? Cámbiala de mochila con el selector: tus cifras se recalculan al instante.",
+"fija": "Fija",
+"verde": "Verde",
+"amarilla": "Amarilla",
+"pasarA": "Pasar a otra mochila",
+"movidaA": "{c} ahora va en la mochila {m}",
+"catVacias": "Sin movimientos todavía: {l}. Anota un gasto con esa categoría y aparecerá aquí.",
+"anotarHoy": "Anotar hoy",
+"verMovs": "Ver los movimientos de {c}",
+"todoReg": "Todo",
+"tituloTodo": "Todo el libro",
+"soloCat": "Solo {c}",
+"quitarFiltro": "Quitar el filtro",
+"salieron": "Salieron {v} entre gastos, ahorro, inversión y dar. Toca una categoría para ver sus movimientos."
 }
 }

@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.ShoppingBag
 import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -74,18 +75,19 @@ import java.util.Locale
  * Tocar una suma filtra la lista; tocar un movimiento abre su día para corregirlo.
  * ====================================================================== */
 
-enum class EscalaReg(val codigo: String) { ANIO("anio"), MES("mes"), SEMANA("semana"), DIA("dia");
+enum class EscalaReg(val codigo: String) { TODO("todo"), ANIO("anio"), MES("mes"), SEMANA("semana"), DIA("dia");
     companion object { fun de(c: String?) = entries.firstOrNull { it.codigo == c } ?: MES } }
 
 /** El periodo [inicio, fin] que cubre la escala alrededor de la fecha. */
 fun rangoReg(e: EscalaReg, f: LocalDate): Pair<LocalDate, LocalDate> = when (e) {
+    EscalaReg.TODO -> LocalDate.of(1900, 1, 1) to LocalDate.of(2999, 12, 31)
     EscalaReg.DIA -> f to f
     EscalaReg.SEMANA -> f.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).let { it to it.plusDays(6) }
     EscalaReg.MES -> f.withDayOfMonth(1) to f.with(TemporalAdjusters.lastDayOfMonth())
     EscalaReg.ANIO -> f.withDayOfYear(1) to f.with(TemporalAdjusters.lastDayOfYear())
 }
 fun moverReg(e: EscalaReg, f: LocalDate, n: Long): LocalDate = when (e) {
-    EscalaReg.DIA -> f.plusDays(n); EscalaReg.SEMANA -> f.plusWeeks(n); EscalaReg.MES -> f.withDayOfMonth(1).plusMonths(n); EscalaReg.ANIO -> f.withDayOfYear(1).plusYears(n)
+    EscalaReg.TODO -> f; EscalaReg.DIA -> f.plusDays(n); EscalaReg.SEMANA -> f.plusWeeks(n); EscalaReg.MES -> f.withDayOfMonth(1).plusMonths(n); EscalaReg.ANIO -> f.withDayOfYear(1).plusYears(n)
 }
 
 fun iconoTipo(t: Tipo): ImageVector = when (t) {
@@ -98,6 +100,7 @@ val ICONO_REGISTRO: ImageVector get() = Icons.AutoMirrored.Filled.ReceiptLong
 fun tituloReg(e: EscalaReg, f: LocalDate): String {
     val (a, b) = rangoReg(e, f)
     return when (e) {
+        EscalaReg.TODO -> InformeFinanciero.textos(LocalContext.current).asc("tituloTodo")
         EscalaReg.ANIO -> "${f.year}"
         EscalaReg.MES -> "${nombreMes(f.monthValue)} ${f.year}"
         EscalaReg.DIA -> "${f.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault()).replaceFirstChar { it.titlecase() }} ${f.dayOfMonth} · ${nombreMes(f.monthValue)} ${f.year}"
@@ -117,22 +120,28 @@ fun registroDesde(n: NivelCuentas): NivelCuentas.RegistroN = when (n) {
 internal fun LazyListScope.registro(n: NivelCuentas.RegistroN, libro: Libro, plata: (Double) -> String, ir: (NivelCuentas) -> Unit) {
     val e = EscalaReg.de(n.escala); val f = n.f; val (ini, fin) = rangoReg(e, f); val hoyF = hoy()
     val fechas = (libro.dias.keys + libro.programados.keys).filter { it >= ini.toString() && it <= fin.toString() }.distinct().sorted()
-    val porDia = fechas.map { it to libro.movs(it) }.filter { it.second.isNotEmpty() }
+    // Filtro por categoría (viene de «¿A dónde fue tu dinero?»): "tipo:categoría"
+    val cat = n.cat?.split(":")?.takeIf { it.size == 2 }
+    val porDia = fechas.map { d -> d to libro.movs(d).filter { cat == null || (it.t == cat[0] && it.c == cat[1]) } }.filter { it.second.isNotEmpty() }
     val s = Cuentas.sumar(porDia.flatMap { it.second }, libro.propias)
 
     item(key = "reg-cab") {
+        val txR = InformeFinanciero.textos(LocalContext.current)
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                 EscalaReg.entries.forEachIndexed { i, x ->
-                    SegmentedButton(selected = x == e, onClick = { ir(NivelCuentas.RegistroN(x.codigo, f)) }, shape = SegmentedButtonDefaults.itemShape(i, EscalaReg.entries.size)) {
-                        Text(stringResource(when (x) { EscalaReg.ANIO -> R.string.reg_anio; EscalaReg.MES -> R.string.reg_mes; EscalaReg.SEMANA -> R.string.reg_semana; EscalaReg.DIA -> R.string.reg_dia }), maxLines = 1)
+                    SegmentedButton(selected = x == e, onClick = { ir(NivelCuentas.RegistroN(x.codigo, f, n.cat)) }, shape = SegmentedButtonDefaults.itemShape(i, EscalaReg.entries.size)) {
+                        Text(if (x == EscalaReg.TODO) txR.asc("todoReg") else stringResource(when (x) { EscalaReg.ANIO -> R.string.reg_anio; EscalaReg.MES -> R.string.reg_mes; EscalaReg.SEMANA -> R.string.reg_semana; else -> R.string.reg_dia }), maxLines = 1)
                     }
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(tituloReg(e, f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).semantics { heading() })
-                if (hoyF < ini || hoyF > fin) TextButton(onClick = { ir(NivelCuentas.RegistroN(e.codigo, hoyF)) }) { Text(stringResource(R.string.hoy)) }
+                if (hoyF < ini || hoyF > fin) TextButton(onClick = { ir(NivelCuentas.RegistroN(e.codigo, hoyF, n.cat)) }) { Text(stringResource(R.string.hoy)) }
             }
+            if (cat != null) androidx.compose.material3.InputChip(selected = true, onClick = { ir(NivelCuentas.RegistroN(e.codigo, f)) },
+                label = { Text(txR.asc("soloCat", "c" to nombreCategoria(Tipo.de(cat[0]), cat[1]))) },
+                trailingIcon = { Icon(androidx.compose.material.icons.Icons.Filled.Close, txR.asc("quitarFiltro"), Modifier.size(18.dp)) })
         }
     }
     item(key = "reg-sumas") { SumasRegistro(s, plata) }
@@ -215,15 +224,15 @@ private fun ListaRegistro(e: EscalaReg, f: LocalDate, porDia: List<Pair<String, 
             }
             return@Column
         }
-        if (e == EscalaReg.ANIO) {
-            // En el año, los días van dentro de su mes; el mes de hoy viene abierto
+        if (e == EscalaReg.ANIO || e == EscalaReg.TODO) {
+            // En el año (y en «Todo»), los días van dentro de su mes; el mes de hoy viene abierto
             visibles.groupBy { it.first.take(7) }.forEach { (ym, dias) ->
                 var abierto by rememberSaveable(ym) { mutableStateOf(ym == YearMonth.from(hoy()).toString() || visibles.size <= 4) }
                 val sm = Cuentas.sumar(dias.flatMap { it.second })
                 Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerLowest, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))) {
                     Column {
                         Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { abierto = !abierto }.heightIn(min = 52.dp).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(nombreMes(ym.takeLast(2).toInt()), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                            Text(nombreMes(ym.takeLast(2).toInt()) + if (e == EscalaReg.TODO) " " + ym.take(4) else "", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                             Spacer(Modifier.width(8.dp))
                             Text(androidx.compose.ui.res.pluralStringResource(R.plurals.reg_movs, dias.sumOf { it.second.size }, dias.sumOf { it.second.size }),
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
