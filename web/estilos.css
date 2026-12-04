@@ -6225,3 +6225,21 @@ form:not(.pap-on) > .pap-editor { display: none; }
 .moch-x .consejo .i, .moch-x .consejo svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--oro); }
 .moch-x .cats { font-size: 12.5px; color: var(--tinta-suave); margin: 0; }
 .moch-nota { margin: 0; font-size: 12.5px; }
+/* Cada mochila se despliega con sus categorías y sus montos; las de gasto se pueden pasar a la otra mochila */
+button.moch { width: 100%; grid-template-columns: 12px 1fr auto 56px 20px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 8px 6px; margin: -8px -6px; border-radius: 12px; min-height: 48px; }
+button.moch > .i, button.moch > svg { width: 18px; height: 18px; color: var(--tinta-suave); }
+@media (hover: hover) and (pointer: fine) { button.moch:hover { background: color-mix(in srgb, var(--tinta) 4%, transparent); } }
+.moch-g.abierta { background: color-mix(in srgb, var(--oro) 5%, var(--hoja)); border: 1px solid var(--linea); border-radius: 14px; padding: 8px 6px 10px; margin: 0 -6px; }
+.moch-g.abierta > button.moch { margin: 0; }
+.moch-cats { display: grid; gap: 2px; padding: 6px 8px 0 28px; }
+.moch-cat { display: grid; grid-template-columns: minmax(90px, 1.2fr) 1fr auto 44px 104px; gap: 10px; align-items: center; font-size: 13.5px; min-height: 40px; }
+.moch-cat.cero { color: var(--tinta-suave); }
+.moch-cat .nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.moch-cat .bar { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--tinta) 7%, transparent); overflow: hidden; }
+.moch-cat .bar i { display: block; height: 100%; border-radius: 3px; }
+.moch-cat .num { text-align: right; font-variant-numeric: tabular-nums; } .moch-cat .num.p { color: var(--tinta-suave); font-size: 12.5px; }
+.moch-cat select { font: inherit; font-size: 13px; padding: 5px 8px; border-radius: 10px; border: 1px solid var(--linea); background: var(--hoja); color: var(--tinta); min-height: 34px; }
+.moch-cat .fija { font-size: 12px; color: var(--tinta-suave); text-align: center; }
+.moch-tip { margin: 8px 0 0; font-size: 12.5px; }
+.moch-expl .cats b { color: var(--tinta); font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .moch-cats { padding-left: 4px; } .moch-cat { grid-template-columns: 1fr auto 92px; row-gap: 2px; } .moch-cat .bar { grid-column: 1 / -1; grid-row: 2; } .moch-cat .num.p { display: none; } }

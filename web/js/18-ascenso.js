@@ -131,6 +131,13 @@ function tablaPeriodos(filas, etqCol, total) {
 function cifras(s) {
   return `<div class="asc-cifras">${COL.map(([k, t]) => `<div class="asc-cifra c-${k}"><span>${t}</span><b class="${k === "disp" && s.disp < 0 ? "neg" : ""}">${plata(s[k])}</b></div>`).join("")}</div>`;
 }
+/** Las categorías de una mochila con lo que llevan en el periodo (las de gasto se pueden mover; las de ahorro e inversión no). */
+function mochCats(s, k) {
+  if (k === "roja") return ["aho", "inv"].flatMap(t => (window.categorias ? categorias(t) : ASC.CAT[t]).map(x => ({ c: x[0], n: x[1], v: s.cat[t + ":" + x[0]] || 0, mover: false })))
+    .filter(x => x.v).sort((a, b) => b.v - a.v);
+  return (window.categorias ? categorias("gas") : ASC.CAT.gas).filter(x => (x[2] || "amarilla") === k).map(x => ({ c: x[0], n: x[1], v: s.cat["gas:" + x[0]] || 0, mover: true }))
+    .sort((a, b) => b.v - a.v);
+}
 /** Las tres mochilas: cuánto pesa cada una frente a lo que entró, y la referencia 50/30/20. */
 function mochilas(s) {
   const base = s.ing || (s.mochila.verde + s.mochila.amarilla + s.mochila.roja) || 1;
@@ -144,14 +151,19 @@ function mochilas(s) {
       "Llena primero tu fondo de emergencia (de 3 a 6 meses de gastos) y luego invierte."],
   };
   const info = `<details class="moch-info"${estado.mochInfo ? " open" : ""}><summary aria-label="¿Qué significa cada mochila?" title="¿Qué significa cada mochila?">${ic("ayuda")}<span>¿Qué es cada mochila?</span></summary>
-    <div class="moch-expl">${ASC.MOCHILAS.map(([k, n, d, ideal]) => { const cs = k === "roja" ? ["Ahorro", "Inversión"] : cats.filter(x => x[2] === k).map(x => x[1]);
+    <div class="moch-expl">${ASC.MOCHILAS.map(([k, n, d, ideal]) => { const cs = mochCats(s, k).map(x => `${x.n}${x.v ? ` <b>${plata(x.v)}</b>` : ""}`);
       return `<div class="moch-x"><i class="m-${k}"></i><div><h4>${n} <small>${d} · ideal ${k === "roja" ? "al menos " : "cerca del "}${Math.round(ideal * 100)} %</small></h4>
-        <p>${EXPL[k][0]}</p><p class="consejo">${ic("info")} ${EXPL[k][1]}</p>${cs.length ? `<p class="cats"><b>Va aquí:</b> ${cs.map(esc).join(" · ")}</p>` : ""}</div></div>`; }).join("")}
-      <p class="suave moch-nota">Cada categoría de gasto pertenece a una mochila; al crear una categoría eliges en cuál va. El ingreso que no gastas ni ahorras queda libre (la parte gris de la barra).</p></div></details>`;
+        <p>${EXPL[k][0]}</p><p class="consejo">${ic("info")} ${EXPL[k][1]}</p>${cs.length ? `<p class="cats"><b>Va aquí:</b> ${cs.join(" · ")}</p>` : ""}</div></div>`; }).join("")}
+      <p class="suave moch-nota">Cada categoría de gasto pertenece a una mochila. Toca una mochila (abajo) para ver sus categorías con sus montos y pasar una categoría a la otra mochila si para ti es esencial o variable. El ingreso que no gastas ni ahorras queda libre (la parte gris de la barra).</p></div></details>`;
   return hoja(`<div class="moch-cab"><h3 style="margin:0">Tus tres mochilas</h3>${info}</div><p class="suave" style="margin:4px 0 12px">Del libro Cima financiera: lo esencial cerca del 50 %, lo variable cerca del 30 % y al menos el 20 % para tu futuro.</p>
     <div class="moch-barra" role="img" aria-label="${ASC.MOCHILAS.map(([k, n]) => `${n}: ${Math.round(s.mochila[k] / base * 100)} %`).join(", ")}">${ASC.MOCHILAS.map(([k]) => `<i class="m-${k}" style="flex:${s.mochila[k] || 0}"></i>`).join("")}${s.ing > s.gas + s.construido ? `<i class="m-libre" style="flex:${s.ing - s.gas - s.construido}"></i>` : ""}</div>
-    <div class="moch-filas">${ASC.MOCHILAS.map(([k, n, d, ideal]) => { const p = s.mochila[k] / base, bien = k === "roja" ? p >= ideal : p <= ideal + 0.05;
-      return `<div class="moch"><i class="m-${k}"></i><span><b>${n}</b><small>${d} · ideal ${k === "roja" ? "≥ " : "≈ "}${Math.round(ideal * 100)} %</small></span><span class="num">${plata(s.mochila[k])}</span><span class="num ${s.ing ? (bien ? "ok" : "alerta") : ""}">${s.ing ? Math.round(p * 100) + " %" : "—"}</span></div>`; }).join("")}</div>`);
+    <div class="moch-filas">${ASC.MOCHILAS.map(([k, n, d, ideal]) => { const p = s.mochila[k] / base, bien = k === "roja" ? p >= ideal : p <= ideal + 0.05, abierta = estado.mochAbierta === k;
+      const cs = mochCats(s, k), tot = s.mochila[k] || 0;
+      return `<div class="moch-g${abierta ? " abierta" : ""}"><button type="button" class="moch" data-acc="ascMochAbrir" data-arg="${k}" aria-expanded="${abierta}"><i class="m-${k}"></i><span><b>${n}</b><small>${d} · ideal ${k === "roja" ? "≥ " : "≈ "}${Math.round(ideal * 100)} %</small></span><span class="num">${plata(s.mochila[k])}</span><span class="num ${s.ing ? (bien ? "ok" : "alerta") : ""}">${s.ing ? Math.round(p * 100) + " %" : "—"}</span>${ic(abierta ? "arriba" : "abajo")}</button>
+        ${abierta ? `<div class="moch-cats">${cs.length ? cs.map(x => `<div class="moch-cat${x.v ? "" : " cero"}"><span class="nom">${esc(x.n)}</span><span class="bar"><i class="m-${k}" style="width:${tot ? Math.round(x.v / tot * 100) : 0}%"></i></span><span class="num">${plata(x.v)}</span><span class="num p">${tot ? Math.round(x.v / tot * 100) : 0} %</span>
+          ${x.mover ? `<select data-acc-change="ascMochila" data-arg="${x.c}" aria-label="Mochila de ${esc(x.n)}" title="Pasar a otra mochila"><option value="verde"${k === "verde" ? " selected" : ""}>Verde</option><option value="amarilla"${k === "amarilla" ? " selected" : ""}>Amarilla</option></select>` : `<span class="fija" title="El ahorro y la inversión siempre van en la mochila roja">Fija</span>`}</div>`).join("")
+          : `<p class="suave" style="margin:0">Aún no hay categorías en esta mochila.</p>`}
+          <p class="suave moch-tip">${k === "roja" ? "El ahorro y la inversión siempre van aquí: es lo que le pagas a tu futuro." : "¿Una categoría no es lo que dice? Cámbiala de mochila con el selector: tus cifras se recalculan al instante."}</p></div>` : ""}</div>`; }).join("")}</div>`);
 }
 /** En qué se fue el dinero: categorías de mayor a menor, con barras a escala. */
 function porCategoria(s) {

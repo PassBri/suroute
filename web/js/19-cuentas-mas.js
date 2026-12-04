@@ -4,6 +4,7 @@
  * categorías propias, salud financiera, salir de deudas, privacidad con capas de seguridad y recibos.
  * Todo se guarda como respuestas del workbook "finanzas":
  *   fin#cats        → { ing|gas|aho|inv: [{ c, n, mo }] }   categorías creadas por la persona
+ *   fin#mochilas    → { categoría: "verde"|"amarilla" }     gastos que la persona pasó a otra mochila
  *   fin#deudas      → { metodo: "avalancha"|"bola", extra, lista: [{ id, nombre, saldo, tasa, minimo }] }
  *   fin#visibilidad → "privada" (por defecto) | "publica"
  *   fin#bloqueo     → "1" si el módulo se abre con PIN (web) o huella/rostro (app)
@@ -19,9 +20,24 @@ function catsPropias() { try { return JSON.parse(respuesta("fin#cats") || "{}") 
 function categorias(t) {
   const base = ASC.CAT[t], otro = base.find(x => x[0] === "otro");
   const propias = (catsPropias()[t] || []).map(x => [x.c, x.n, t === "gas" ? (x.mo || "amarilla") : undefined]);
-  return [...base.filter(x => x[0] !== "otro"), ...propias, otro];
+  const todas = [...base.filter(x => x[0] !== "otro"), ...propias, otro];
+  if (t !== "gas") return todas;
+  // La mochila de cada gasto la puede cambiar la persona (fin#mochilas: { categoría: "verde" | "amarilla" })
+  const mo = mochilasPropias();
+  return todas.map(x => mo[x[0]] ? [x[0], x[1], mo[x[0]]] : x);
 }
 
+function mochilasPropias() { try { return JSON.parse(respuesta("fin#mochilas") || "{}") || {}; } catch { return {}; } }
+/** Pasar una categoría de gasto a otra mochila (verde o amarilla). Volver a la de siempre la quita de la lista. */
+function moverCategoria(c, mochila) {
+  const mo = mochilasPropias(), base = ASC.CAT.gas.find(x => x[0] === c)?.[2], propia = (catsPropias().gas || []).find(x => x.c === c);
+  const deSiempre = base || propia?.mo || "amarilla";
+  if (mochila === deSiempre) delete mo[c]; else mo[c] = mochila === "verde" ? "verde" : "amarilla";
+  responder(ASC.WB, "fin#mochilas", Object.keys(mo).length ? JSON.stringify(mo) : "");
+}
+ACC.ascMochila = async (el, c) => { moverCategoria(c, el.value); const n = categorias("gas").find(x => x[0] === c)?.[1] || "La categoría";
+  toast(`${n} ahora va en la mochila ${el.value}`); estado.mochAbierta = el.value; pintarDetalle(); };
+ACC.ascMochAbrir = (_, k) => { estado.mochAbierta = estado.mochAbierta === k ? null : k; pintarDetalle(); };
 function crearCategoria(t, nombre, mochila) {
   const n = String(nombre || "").trim().slice(0, 40); if (!n) return null;
   const c = "u_" + n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 24);

@@ -159,7 +159,7 @@ class CoachRepository(
     /** Los últimos 3 meses de Ascenso financiero, deudas y metas financieras (igual que la web). */
     private suspend fun contextoFinanciero(): String = runCatching {
         val fin = db.respuestaDao().getWorkbook(com.rutaalacima.app.domain.model.Cuentas.WB).associate { it.clave to it.valor }
-        val propias = Cuentas.leerPropias(fin["fin#cats"])
+        val propias = Cuentas.leerPropias(fin["fin#cats"]) + (Cuentas.MOCHILAS_PROPIAS to Cuentas.leerMochilas(fin["fin#mochilas"]))
         val hoy = LocalDate.now()
         val l = mutableListOf("Finanzas (moneda ${Cuentas.moneda(fin[Cuentas.CLAVE_MONEDA])}):")
         (0L..2L).map { java.time.YearMonth.from(hoy).minusMonths(it).toString() }.forEach { ym ->

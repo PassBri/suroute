@@ -143,7 +143,7 @@ import java.util.Locale
 
 /** Todo el libro de cuentas: los movimientos de cada día (con los del control de antes) y la moneda. */
 data class Libro(val dias: Map<String, List<Mov>> = emptyMap(), val moneda: String = Cuentas.moneda(null), val respuestas: Map<String, String> = emptyMap()) {
-    val propias: Map<String, List<Cuentas.Propia>> by lazy { Cuentas.leerPropias(respuestas["fin#cats"]) }
+    val propias: Map<String, List<Cuentas.Propia>> by lazy { Cuentas.leerPropias(respuestas["fin#cats"]) + (Cuentas.MOCHILAS_PROPIAS to Cuentas.leerMochilas(respuestas["fin#mochilas"])) }
     val deudasDatos: com.rutaalacima.app.domain.model.Deudas.Datos by lazy { com.rutaalacima.app.domain.model.Deudas.leer(respuestas[com.rutaalacima.app.domain.model.Deudas.CLAVE]) }
     val deudas: List<com.rutaalacima.app.domain.model.Deudas.Hoy> by lazy { com.rutaalacima.app.domain.model.Deudas.hoy(deudasDatos, dias, hoy().toString()) }
     val metasDatos: List<com.rutaalacima.app.domain.model.MetasFin.Meta> by lazy { com.rutaalacima.app.domain.model.MetasFin.leer(respuestas[com.rutaalacima.app.domain.model.MetasFin.CLAVE]) }
@@ -401,7 +401,7 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
         val todas = libro.value.propias.toMutableMap()
         if (Cuentas.categorias(t, todas).none { it.first == cod })
             todas[t.codigo] = todas[t.codigo].orEmpty() + Cuentas.Propia(cod, n, if (t == Tipo.GAS) (if (verde) "verde" else "amarilla") else null)
-        poner("fin#cats", Cuentas.escribirPropias(todas))
+        poner("fin#cats", Cuentas.escribirPropias(todas - Cuentas.MOCHILAS_PROPIAS))
         return cod
     }
 

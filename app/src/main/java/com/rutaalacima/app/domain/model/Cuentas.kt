@@ -69,8 +69,16 @@ object Cuentas {
     fun categorias(t: Tipo, propias: Map<String, List<Propia>> = emptyMap()): List<Pair<String, Mochila?>> {
         val base = CATEGORIAS.getValue(t)
         val suyas = propias[t.codigo].orEmpty().map { it.c to (if (t == Tipo.GAS) (if (it.mo == "verde") Mochila.VERDE else Mochila.AMARILLA) else if (t == Tipo.ING || t == Tipo.GEN) null else Mochila.ROJA) }
-        return base.filter { it.first != "otro" } + suyas + base.filter { it.first == "otro" }
+        val todas = base.filter { it.first != "otro" } + suyas + base.filter { it.first == "otro" }
+        if (t != Tipo.GAS) return todas
+        // La mochila que la persona eligió para un gasto (fin#mochilas, igual que la web) va en propias["_mochilas"]
+        val cambios = propias[MOCHILAS_PROPIAS].orEmpty().associate { it.c to (if (it.mo == "verde") Mochila.VERDE else Mochila.AMARILLA) }
+        return if (cambios.isEmpty()) todas else todas.map { (c, m) -> c to (cambios[c] ?: m) }
     }
+    const val MOCHILAS_PROPIAS = "_mochilas"
+    /** fin#mochilas: { categoría: "verde" | "amarilla" } → entradas para propias["_mochilas"]. */
+    fun leerMochilas(v: String?): List<Propia> = if (v.isNullOrBlank()) emptyList() else runCatching {
+        json.decodeFromString(kotlinx.serialization.builtins.MapSerializer(String.serializer(), String.serializer()), v).map { (c, mo) -> Propia(c, "", mo) } }.getOrDefault(emptyList())
 
     /** Código para una categoría nueva ("Mascotas" → "u_mascotas"), igual que en la web. */
     fun codigoPropia(nombre: String): String = "u_" + java.text.Normalizer.normalize(nombre.trim().lowercase(), java.text.Normalizer.Form.NFD)
