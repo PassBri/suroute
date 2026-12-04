@@ -105,9 +105,7 @@ struct MochilasHoja: View {
                 }
                 .buttonStyle(.plain)
                 if abre {
-                    let cs: [(String, String, Double)] = k == "roja"
-                        ? ([TipoMov.aho, TipoMov.inv].flatMap { t in t.todasCategorias.map { (t.rawValue, $0, s.cat["\(t.rawValue):\($0)"] ?? 0) } }.filter { $0.2 > 0 }.sorted { $0.2 > $1.2 })
-                        : gasCats.filter { Mochilas.de($0) == k }.map { ("gas", $0, s.cat["gas:\($0)"] ?? 0) }.sorted { $0.2 > $1.2 }
+                    let cs = Self.catsDe(k, s.cat, gasCats)
                     VStack(alignment: .leading, spacing: 6) {
                         if cs.isEmpty { Text(Mochilas.asc("mochVacia")).font(.footnote).foregroundStyle(Tema.tintaSuave) }
                         ForEach(cs, id: \.1) { t, c, monto in
@@ -144,12 +142,26 @@ struct MochilasHoja: View {
     }
 }
 
+extension MochilasHoja {
+    /// Las categorías de una mochila con lo que salió en cada una (la roja: ahorro e inversión).
+    static func catsDe(_ k: String, _ cat: [String: Double], _ gasCats: [String]) -> [(String, String, Double)] {
+        var r: [(String, String, Double)] = []
+        if k == "roja" {
+            for t in [TipoMov.aho, TipoMov.inv] { for c in t.todasCategorias { let v = cat["\(t.rawValue):\(c)"] ?? 0; if v > 0 { r.append((t.rawValue, c, v)) } } }
+        } else {
+            for c in gasCats where Mochilas.de(c) == k { r.append(("gas", c, cat["gas:\(c)"] ?? 0)) }
+        }
+        return r.sorted { $0.2 > $1.2 }
+    }
+}
+
 /// ¿A dónde fue tu dinero? Todas las categorías de mayor a menor (las 7 mayores con color propio, el resto en «Otras»,
 /// que se abre); cada fila abre sus movimientos en el Registro. Las categorías propias sin movimientos se nombran al final.
 struct CategoriasHoja: View {
     @Environment(Almacen.self) private var a
     let prefijo: String, escala: EscalaReg, fecha: String
     @State private var otras = false
+    private func nom(_ k: String) -> String { let p = k.split(separator: ":", maxSplits: 1).map(String.init); return (TipoMov(rawValue: p[0]) ?? .gas).nombreCat(p.count > 1 ? p[1] : "otro") }
     private let colores: [Color] = ([0x6B2A1A, 0x2F5D7C, 0x86683A, 0x5E9C6E, 0x6A4A7E, 0xA0522D, 0x3E5868, 0x98A6AD] as [UInt32]).map { Color.dinamico($0, $0) }
     var body: some View {
         let _ = a.version
@@ -159,7 +171,6 @@ struct CategoriasHoja: View {
         let sinMovs = [TipoMov.gas, .aho, .inv, .gen].flatMap { t in Propias.de(t).map { ("\(t.rawValue):\($0.c)", $0.n) } }.filter { !usadas.contains($0.0) }
         let total = todas.reduce(0) { $0 + $1.value }
         let top = todas.count > 8 ? Array(todas.prefix(7)) : todas, resto = todas.count > 8 ? Array(todas.dropFirst(7)) : []
-        func nom(_ k: String) -> String { let p = k.split(separator: ":", maxSplits: 1).map(String.init); return (TipoMov(rawValue: p[0]) ?? .gas).nombreCat(p.count > 1 ? p[1] : "otro") }
         Hoja {
             Text(L("cu_a_donde")).font(.headline)
             if todas.isEmpty { Text(L("cu_cats_vacio")).font(.footnote).foregroundStyle(Tema.tintaSuave) }

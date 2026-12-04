@@ -378,7 +378,7 @@ enum InformeFin {
 }
 
 @MainActor
-private final class PdfDeHtml: NSObject, WKNavigationDelegate {
+final class PdfDeHtml: NSObject, WKNavigationDelegate {
     private static var vivos: [PdfDeHtml] = []   // se guarda mientras carga
     private var web: WKWebView?; private var cont: CheckedContinuation<URL?, Never>?; private var url: URL?
     func crear(_ html: String, nombre: String) async -> URL? {

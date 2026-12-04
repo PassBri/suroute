@@ -63,6 +63,7 @@ struct RegistroFinVista: View {
     @State var cat: String? = nil
     @State private var filtro: TipoMov?
     @State private var viejos = false
+    @State private var pdf: URL?
 
     var body: some View {
         let _ = a.version
@@ -169,6 +170,14 @@ struct RegistroFinVista: View {
         }
         .fondoPapel()
         .navigationTitle(L("reg_titulo"))
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    Task { pdf = await InformesPdf.pdf(InformesPdf.registroHtml(escala, fecha, cat: cat), "SuRoute-registro-\(Fecha.iso(fecha))") }
+                } label: { Image(systemName: "arrow.down.circle") }.accessibilityLabel((InformeFin.textos["reg"] as? [String: String])?["descargar"] ?? InformeFin.t("descargar"))
+            }
+        }
+        .sheet(item: $pdf) { HojaCompartir(url: $0) }
         .navigationBarTitleDisplayMode(.inline)
     }
 }

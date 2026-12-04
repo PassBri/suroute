@@ -29,6 +29,7 @@ struct AgendaVista: View {
     init(fecha: Date = Date()) { _fecha = State(initialValue: Fecha.cal.startOfDay(for: fecha)) }
     @AppStorage("hora24") private var h24 = false
     @State private var aviso: String?
+    @State private var pdf: URL?
 
     var body: some View {
         let _ = a.version
@@ -140,8 +141,12 @@ struct AgendaVista: View {
                 Button { mover(-1) } label: { Image(systemName: "chevron.left") }.accessibilityLabel(L("dia_anterior"))
                 if !esHoy { Button(L("ir_a_hoy")) { fecha = Fecha.cal.startOfDay(for: Date()) } }
                 Button { mover(1) } label: { Image(systemName: "chevron.right") }.accessibilityLabel(L("dia_siguiente"))
+                Button {
+                    Task { pdf = await InformesPdf.pdf(InformesPdf.diaHtml(a, f, h24: h24), "SuRoute-\(f)") }
+                } label: { Image(systemName: "arrow.down.circle") }.accessibilityLabel(InformeFin.t("descargar"))
             }
         }
+        .sheet(item: $pdf) { HojaCompartir(url: $0) }
         .overlay(alignment: .bottom) {
             if let aviso {
                 Text(aviso).font(.subheadline).padding(.horizontal, 16).padding(.vertical, 10)
