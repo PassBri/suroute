@@ -330,6 +330,71 @@
       <h3>Bienestar</h3><p>${[cl && `Clima: ${cl}${b.emo ? ` (${esc(b.emo)})` : ""}`, b.sueno != null && `Sueño: ${b.sueno} h`, b.mov != null && `Actividad física: ${b.mov} min`, b.fyv != null && `Frutas y verduras: ${b.fyv}`, `Agua: ${Number(ag.agua) || 0} de 8`, ag.energia && `Energía: ${ag.energia} de 5`].filter(Boolean).join(" · ")}</p>
       ${txtInf("Victorias", ag.victorias)}${txtInf("Aprendizaje", ag.aprendizaje)}${txtInf("Gratitud", ag.gratitud)}${txtInf("Notas", ag.notas)}</section>`;
   }
+  /* ---------- El día como formato completo (planificador impreso) ----------
+   * Sale todo el formato aunque no esté diligenciado: lo escrito va sobre su línea y lo vacío queda
+   * en blanco para llenarlo a mano (casillas, círculos y renglones). Un día por hoja, por las dos caras: al frente el plan, las actividades y los hábitos; atrás el bienestar y el cierre. */
+  const CSS_DIA = `<style>
+    .fd{page-break-before:always;break-before:page}.fd.prim{page-break-before:auto;break-before:auto}
+    .fd-cab{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #6B2A1A;padding-bottom:6px;margin-bottom:4px}
+    .fd-cab h2{border:0;margin:0;padding:0;font-size:20px}.fd-cab span{color:#7A6E66;font-size:12px}
+    .fd h3{font:600 13px/1.2 'Roboto Serif',Georgia,serif;color:#6B2A1A;margin:9px 0 3px;letter-spacing:.02em;text-transform:uppercase}
+    .fd-2{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+    .lin{display:flex;align-items:flex-end;gap:8px;min-height:19px;border-bottom:.6px solid #CDBFB2;padding:2px 0;font-size:12.5px;break-inside:avoid}
+    .lin .et{color:#7A6E66;font-size:11px;white-space:nowrap}.lin .tx{flex:1;min-width:0}.lin .md{color:#7A6E66;font-size:10.5px;white-space:nowrap}
+    .ck{display:inline-grid;place-items:center;width:12px;height:12px;border:1px solid #8C7F75;border-radius:3px;flex:none;font-size:10px;line-height:1;color:#fff;margin-bottom:3px}
+    .ck.si{background:#2F6B4A;border-color:#2F6B4A}.ck.si::after{content:"✓"}
+    .oc{display:inline-block;width:11px;height:11px;border:1px solid #8C7F75;border-radius:50%;flex:none;margin:0 1px 3px}.oc.si{background:var(--c,#6B2A1A);border-color:var(--c,#6B2A1A)}
+    .num{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#6B2A1A;color:#fff;font-size:10px;font-weight:700;flex:none;margin-bottom:2px}
+    table.fd-act{margin:0;font-size:11.5px}table.fd-act td{padding:2px 6px;border-bottom:.6px solid #E0D5CA;height:17px}
+    table.fd-act td.h{width:52px;color:#7A6E66;white-space:nowrap}table.fd-act td.c{width:18px}table.fd-act td.m{width:30%;color:#7A6E66;font-size:10.5px}
+    .fd-ejes{columns:2;column-gap:22px}.fd-eje{break-inside:avoid;margin-bottom:4px}.fd-eje b{display:flex;gap:6px;align-items:center;font-size:11.5px;margin-bottom:1px}
+    .fd-eje b i{width:8px;height:8px;border-radius:50%}.fd-eje b small{margin-left:auto;color:#7A6E66;font-weight:400}
+    .fd-eje .lin{min-height:18px;font-size:11.5px;align-items:flex-start}.fd-eje .lin .ck{margin:2px 0 0}
+    .fd-cl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin:2px 0 4px}.fd-cl span{display:inline-flex;align-items:center;gap:4px}
+    .fd-p{font-size:11px;color:#7A6E66}.fd-dorso{page-break-before:always;break-before:page}.fd-dorso .lin{min-height:24px}
+  </style>`;
+  function diaFormato(f, primero) {
+    const ag = Store.get("agenda", f) || {}, d = deIso(f), top = typeof topDe === "function" ? topDe(f) : [], hor = typeof horarioDe === "function" ? horarioDe(ag) : {};
+    const marc = marcadosDe(f), HS = habitos(), b = typeof bienDia === "function" ? bienDia(f) : {};
+    const man = sumarDias(f, 1), topM = typeof topDe === "function" ? topDe(man) : [];
+    const nombreMeta = v => { const [id, p] = String(v || "").split("|"); const mm = Store.get("meta_mes", id); if (!mm) return ""; const a = Store.get("meta_anio", mm.metaAnualId);
+      return (a?.titulo || mm.texto) + (p != null && p !== "" ? ` · sub-meta ${Number(p) + 1}` : ""); };
+    const ck = si => `<span class="ck${si ? " si" : ""}"></span>`, oc = (si, c) => `<span class="oc${si ? " si" : ""}"${c ? ` style="--c:${c}"` : ""}></span>`;
+    const lin = (et, tx, md = "") => `<div class="lin">${et ? `<span class="et">${et}</span>` : ""}<span class="tx">${tx ? esc(tx) : ""}</span>${md ? `<span class="md">${md}</span>` : ""}</div>`;
+    const renglones = (et, v, n) => { const ls = String(v || "").trim() ? String(v).trim().split(/\n+/) : [];
+      return `<h3>${et}</h3>` + [...ls, ...Array(Math.max(0, n - ls.length)).fill("")].map(x => lin("", x)).join(""); };
+    const hora = h => typeof fmtHora === "function" ? fmtHora(h) : String(h).padStart(2, "0") + ":00";
+    const tops = (xs, conMeta) => [0, 1, 2].map(i => { const x = xs[i];
+      return `<div class="lin"><span class="num">${i + 1}</span>${ck(x?.hecho)}<span class="tx">${x ? esc(x.t) : ""}</span>${conMeta && x?.meta ? `<span class="md">${esc(nombreMeta(x.meta))}</span>` : ""}</div>`; }).join("");
+    const horas = [...Array(24).keys()].map(i => (i + 4) % 24);
+    const tabla = hs => `<table class="fd-act">${hs.map(h => { const t = hor[h] || "", hecho = respuesta(`dia#${f}#${h}#hecho`) === "1";
+      return `<tr><td class="h">${hora(h)}</td><td class="c">${ck(hecho)}</td><td>${esc(t)}</td><td class="m">${t ? esc(nombreMeta(respuesta(`dia#${f}#${h}#meta`))) : ""}</td></tr>`; }).join("")}</table>`;
+    const acts = `<div class="fd-2">${tabla(horas.slice(0, 12))}${tabla(horas.slice(12))}</div>`;   // 4:00 a 15:00 y 16:00 a 3:00, lado a lado
+    const ejes = EJES.map(([c, n]) => { const hs = HS.filter(h => h[1] === c); if (!hs.length) return "";
+      return `<div class="fd-eje"><b><i style="background:${COLOR_EJE[c] || "#6B2A1A"}"></i>${esc(n)}<small>${hs.filter(([id]) => marc.has(id)).length} / ${hs.length}</small></b>${hs.map(([id, , t]) => `<div class="lin">${ck(marc.has(id))}<span class="tx">${esc(t)}</span></div>`).join("")}</div>`; }).join("");
+    const CL = typeof CLIMAS !== "undefined" ? CLIMAS : {}, cl = CL[b.clima];
+    const nE = typeof ENERGIA !== "undefined" ? ENERGIA : [], en = Number(ag.energia) || 0, agua = Number(ag.agua) || 0;
+    const valor = (v, suf) => v != null && v !== "" ? `${v}${suf ? " " + suf : ""}` : "";
+    const bien = `<div class="fd-cl"><span class="et fd-p">Clima interior:</span>${Object.entries(CL).map(([k, c]) => `<span>${oc(b.clima === k, c.c)}${esc(c.n)}</span>`).join("")}</div>
+      ${lin("Emoción", b.emo || "", `Intensidad ${[1, 2, 3, 4, 5].map(n => oc((b.int || 0) >= n, cl?.c)).join("")}`)}
+      <div class="fd-2">${lin("Sueño", valor(b.sueno, "h"), "meta 7 a 9 h")}${lin("Actividad física", valor(b.mov, "min"), "meta 30 min")}
+        ${lin("Aire libre", valor(b.aire, "min"), "meta 20 min")}<div class="lin"><span class="et">Sin pantallas al dormir</span><span class="tx"></span>${ck(b.pant)}</div>
+        <div class="lin"><span class="et">Frutas y verduras</span><span class="tx">${[1, 2, 3, 4, 5].map(n => oc((b.fyv || 0) >= n, "#3E8A5A")).join("")}</span><span class="md">5 porciones</span></div>
+        <div class="lin"><span class="et">Agua</span><span class="tx">${[...Array(8).keys()].map(n => oc(agua > n, "#2F5D7C")).join("")}</span><span class="md">8 cantimploras</span></div></div>
+      <div class="lin"><span class="et">Energía</span><span class="tx">${(nE.length ? nE : [["1"], ["2"], ["3"], ["4"], ["5"]]).map(([n, c], i) => `<span style="display:inline-flex;align-items:center;gap:3px;margin-right:10px">${oc(en === i + 1, c)}${esc(n)}</span>`).join("")}</span></div>`;
+    return `<section class="fd${primero ? " prim" : ""}">
+      <div class="fd-cab"><h2>${mayus(d.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long", year: "numeric" }))}</h2><span>Mi día · Ruta a la Cima</span></div>
+      <h3>Plan del día</h3>${lin("Intención", ag.intencion || "")}
+      <p class="fd-p" style="margin:6px 0 0">Las 3 cumbres de hoy · empieza por la 1 y no pases a la siguiente hasta terminarla</p>${tops(top, true)}
+      <h3>Actividades del día</h3>${acts}
+      <h3>Checklist de hábitos · ${marc.size} de ${HS.length}</h3><div class="fd-ejes">${ejes}</div>
+      <div class="fd-dorso"><div class="fd-cab"><h2>${mayus(d.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" }))}</h2><span>Bienestar y cierre</span></div>
+      <h3>Bienestar del día</h3>${bien}
+      <h3>Cierre del día</h3><div class="fd-2"><div>${renglones("Victorias de hoy", ag.victorias, 4)}</div><div>${renglones("Aprendizaje", ag.aprendizaje, 4)}</div>
+        <div>${renglones("Gratitud", ag.gratitud, 4)}</div><div>${renglones("Notas", ag.notas, 4)}</div></div>
+      <h3>Mañana · tus 3 cumbres</h3>${tops(topM, false)}</div>
+    </section>`;
+  }
   function mesInf(a, m) {
     const e = evalMes(a, m), b = Store.get("mes", ymDe(a, m)) || {};
     const t = !finOculto() && typeof totalesDe === "function" ? totalesDe(ymDe(a, m) + "-") : null;
@@ -360,14 +425,14 @@
     document.getElementById("dlgInf")?.remove();
     const d = document.createElement("dialog"); d.id = "dlgInf"; d.className = "dlg-inf";
     d.innerHTML = `<form method="dialog"><h3>Informe de días</h3><p class="suave">Elige un día o un rango. Se abre listo para «Guardar como PDF».</p>
-      <div class="form-2">${campo("Desde", `<input type="date" name="desde" value="${f}" max="${iso(hoyFecha())}" required>`)}${campo("Hasta", `<input type="date" name="hasta" value="${f}" max="${iso(hoyFecha())}" required>`)}</div>
+      <div class="form-2">${campo("Desde", `<input type="date" name="desde" value="${f}" required>`)}${campo("Hasta", `<input type="date" name="hasta" value="${f}" required>`)}</div>
       <div class="botones"><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit">${ic("descargar")} Descargar</button></div></form>`;
     document.body.append(d); d.showModal();
     d.addEventListener("close", () => {
       if (d.returnValue === "ok") {
         const fd = new FormData(d.querySelector("form")); let a = String(fd.get("desde")), b = String(fd.get("hasta")); if (a > b) [a, b] = [b, a];
         const dias = []; for (let x = deIso(a); x <= deIso(b) && dias.length < 92; x.setDate(x.getDate() + 1)) dias.push(iso(x));
-        abrirInforme(docInf(dias.length === 1 ? "Informe del día" : `Informe de ${dias.length} días`, dias.length === 1 ? mayus(deIso(a).toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long", year: "numeric" })) : `Del ${deIso(a).toLocaleDateString("es")} al ${deIso(b).toLocaleDateString("es")}`, dias.map(diaInf).join("")), `informe-${a}${a !== b ? "_" + b : ""}`);
+        abrirInforme(docInf(dias.length === 1 ? "Informe del día" : `Informe de ${dias.length} días`, dias.length === 1 ? mayus(deIso(a).toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long", year: "numeric" })) : `Del ${deIso(a).toLocaleDateString("es")} al ${deIso(b).toLocaleDateString("es")}`, CSS_DIA + dias.map((x, i) => diaFormato(x, i === 0)).join("")), `informe-${a}${a !== b ? "_" + b : ""}`);
       }
       d.remove();
     });
