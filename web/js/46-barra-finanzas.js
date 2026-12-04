@@ -211,7 +211,7 @@ function fbBarra() {
       ${btn(`data-acc="ascRehacer" ${HIST.adelante.length ? "" : "disabled"}`, "rehacer", "Rehacer (Ctrl+Shift+Z)")}
       ${btn('data-acc="ascOjo"', estado.ascOculto ? "ojoNo" : "ojo", estado.ascOculto ? "Mostrar montos" : "Ocultar montos")}
       ${candado}
-      ${estado.sel === "hitos" ? btn('data-acc="hitosImprimir"', "imprimir", "Imprimir mis hitos o guardarlos en PDF") : btn('data-acc="ascInforme"', "descargar", "Descargar el análisis completo")}
+      ${estado.sel === "hitos" ? btn('data-acc="hitosImprimir"', "descargar", "Descargar mis hitos o guardarlos en PDF") : btn('data-acc="ascInforme"', "descargar", "Descargar el análisis completo")}
       <button class="fb-r tam-cab" type="button" data-tam="${amplia ? "normal" : "amplia"}" aria-label="${amplia ? "Volver al tamaño normal" : "Ampliar la pantalla"}">${ic(amplia ? "salirPantalla" : "pantallaCompleta")}</button>
     </div>`;
   const cal = `<div class="rv-paso"><button class="rv-flecha" data-acc="fbAnio" data-arg="-1" aria-label="Año anterior">${ic("izq")}</button>
@@ -277,7 +277,7 @@ ACC.fbPlegar = () => { estado.fbAbierta = !estado.fbAbierta; fbRepintar(); };
 
 /* Mis cuentas fijas, a un toque desde la barra */
 /** Mis hitos: las cumbres que el dinero hace posibles, con su recuerdo, lo que viene y lo logrado año por año. */
-DET["finanzas.hitos"] = () => (window.finBloqueado?.() ? pantallaBloqueo() : cab(avAsc(), "Mis hitos", "Las cumbres que tu dinero hace posibles", (window.hitosDatos?.().length ? `<button class="rb" data-acc="hitosImprimir" aria-label="Imprimir mis hitos o guardarlos en PDF" title="Imprimir o guardar en PDF">${ic("imprimir")}</button>` : "") + ojoAsc()) +
+DET["finanzas.hitos"] = () => (window.finBloqueado?.() ? pantallaBloqueo() : cab(avAsc(), "Mis hitos", "Las cumbres que tu dinero hace posibles", (window.hitosDatos?.().length ? `<button class="rb" data-acc="hitosImprimir" aria-label="Descargar mis hitos o guardarlos en PDF" title="Descargar o guardar en PDF">${ic("descargar")}</button>` : "") + ojoAsc()) +
   cuerpo(window.hitosBalance ? hitosBalance() : "", "max-width:980px"));
 DET["finanzas.fijos"] = () => cab(avAsc(), "Mis cuentas fijas", "Lo que se repite cada mes: arriendo, salario, internet…", ojoAsc()) +
   cuerpo((window.fijosHoja ? fijosHoja("") : hoja(`<p class="suave">Aún no hay cuentas fijas.</p>`)), "max-width:980px");

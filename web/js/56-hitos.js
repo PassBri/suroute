@@ -104,7 +104,7 @@
   /** La página «Mis hitos»: el recuerdo, lo que viene y la línea de tiempo de lo logrado. */
   window.hitosBalance = () => {
     const l = hitosDatos();
-    const cab = `<div class="cab-lista-btn"><h3 style="margin:0">${ic("bandera")} Tus hitos</h3><span class="hitos-cab-btns">${l.length ? `<button class="btn mini" data-acc="hitosImprimir" aria-label="Imprimir mis hitos o guardarlos en PDF">${ic("imprimir")}<span class="hitos-txt-btn"> Imprimir</span></button>` : ""}<button class="btn mini lleno" data-acc="hitoNuevo" data-arg="">${ic("mas")} Nuevo hito</button></span></div>`;
+    const cab = `<div class="cab-lista-btn"><h3 style="margin:0">${ic("bandera")} Tus hitos</h3><span class="hitos-cab-btns">${l.length ? `<button class="btn mini" data-acc="hitosImprimir" aria-label="Descargar mis hitos o guardarlos en PDF">${ic("descargar")}<span class="hitos-txt-btn"> Imprimir</span></button>` : ""}<button class="btn mini lleno" data-acc="hitoNuevo" data-arg="">${ic("mas")} Nuevo hito</button></span></div>`;
     if (!l.length) return hoja(cab + `<p class="suave" style="margin:8px 0 0">Las cumbres que tu dinero hace posibles: comprar tu casa, el viaje que soñaste, pagar la última cuota. Planéalas con fecha y márcalas cuando las logres; quedarán aquí como recuerdo.</p>`, "hitos-hoja");
     // Recuerdo: un hito logrado tal día como hoy (o en los próximos 6 días) de un año anterior
     const recuerdos = recuerdosDe(l);

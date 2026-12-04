@@ -1495,7 +1495,7 @@ DET["finanzas.r"] = arg => {
     `<div class="reg">
       <div class="reg-barra"><div class="seg reg-escala" role="radiogroup" aria-label="Ver por">${REG_ESC.map(([k, t]) => `<button type="button" role="radio" aria-checked="${escala === k}" class="seg-b" data-sel="r:${k},${f}${cs}">${t}</button>`).join("")}</div>
         <div class="reg-periodo"><b>${regTitulo(escala, f)}</b>${hoyI < ini || hoyI > fin ? `<button class="btn mini" data-sel="r:${escala},${hoyI}${cs}">Hoy</button>` : ""}
-          <button class="btn mini" data-acc="regImprimir" data-arg="${escala},${f}" title="Imprimir este periodo (PDF)">${ic("imprimir")} Imprimir</button></div></div>
+          <button class="btn mini" data-acc="regImprimir" data-arg="${escala},${f}" title="Descargar este periodo (PDF)">${ic("descargar")} Descargar</button></div></div>
       <div class="reg-sumas">${tipos.map(tarjeta).join("")}
         <div class="reg-suma total${!filtro && s.disp < 0 ? " neg" : ""}"><span class="reg-ic">${ic("balanza")}</span><small>Total disponible</small><b>${plata(s.disp)}</b></div></div>
       <div class="reg-cab"><span>${conCat ? `Solo ${esc(nomCat)}: <b>${plata(sumaVis(visibles.flatMap(([, xs]) => xs)))}</b> en ${n} ${n === 1 ? "movimiento" : "movimientos"} · <button class="enlace" data-sel="r:${escala},${f}">ver todo</button>` : filtro ? `Solo ${ASC.TIPOS.find(t => t[0] === filtro)[1].toLowerCase()} · <button class="enlace" data-acc="regTipo" data-arg="">ver todo</button>` : `${n} ${n === 1 ? "movimiento" : "movimientos"}`}</span>
