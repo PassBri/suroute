@@ -1165,6 +1165,7 @@ async function cargarMisPosts() {
       const { data, error } = await Store.nube.sb.from("posts").select("*").eq("user_id", Store.nube.dueno).order("created_at", { ascending: false }).limit(200);
       if (error) { console.error(error); estado.misPosts ||= []; toast("No se pudieron cargar tus publicaciones." + detalleError(error)); return; }
       estado.misPosts = (data || []).map(p => ({ id: p.id, anio: p.anio, autorId: p.user_id, autorNombre: perfil().nombre || "Yo", tipo: p.tipo, eje: p.eje, texto: p.texto, foto: p.image_url, metaTitulo: p.meta_titulo, visibilidad: p.visibilidad, impulsos: 0, comentarios: 0, creadoEn: Date.parse(p.created_at), propio: true }));
+      fotoDePublicacion.pedidas.clear();   // las fotos más antiguas se vuelven a pedir al pintar
       // Lo recién publicado se ve aunque el servidor tarde en devolverlo
       const ids = new Set(estado.misPosts.map(p => p.id));
       estado.misPosts.unshift(...(estado.misRecientes || []).filter(p => !ids.has(p.id)));
@@ -1260,8 +1261,23 @@ window.casillasDe = casillasDe; window.aniosBrujula = aniosBrujula; window.conAn
 function fotoDePublicacion(id) {
   if (!id) return null;
   const p = (estado.misPosts || []).find(x => String(x.id) === String(id));
+  // Si la foto es de una publicación más antigua que las cargadas, se pide sola (una vez) y se vuelve a pintar
+  if (!p && estado.misPosts && Store.nube && !fotoDePublicacion.pedidas.has(String(id))) {
+    fotoDePublicacion.pedidas.add(String(id)); fotoDePublicacion.cola.add(String(id));
+    clearTimeout(fotoDePublicacion.t);
+    fotoDePublicacion.t = setTimeout(async () => {
+      const ids = [...fotoDePublicacion.cola]; fotoDePublicacion.cola.clear();
+      const { data, error } = await Store.nube.sb.from("posts").select("*").in("id", ids);
+      if (error) { console.error(error); return; }
+      if (!data?.length || !estado.misPosts) return;
+      const tengo = new Set(estado.misPosts.map(x => String(x.id)));
+      estado.misPosts.push(...data.filter(x => !tengo.has(String(x.id))).map(x => ({ id: x.id, anio: x.anio, autorId: x.user_id, autorNombre: perfil().nombre || "Yo", tipo: x.tipo, eje: x.eje, texto: x.texto, foto: x.image_url, metaTitulo: x.meta_titulo, visibilidad: x.visibilidad, impulsos: 0, comentarios: 0, creadoEn: Date.parse(x.created_at), propio: true })));
+      if (!enEdicion()) pintarDetalle();
+    }, 60);
+  }
   return p?.foto || null;
 }
+fotoDePublicacion.pedidas = new Set(); fotoDePublicacion.cola = new Set();
 let armandoVision = false, visionConIa = null;
 async function armarVision(sinIa = false) {
   try { await armarVisionIn(sinIa); } catch (e) { console.error(e); toast("No se pudo armar la Brújula." + detalleError(e)); }
