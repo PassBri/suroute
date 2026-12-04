@@ -1534,9 +1534,9 @@
     <string name="cu_sin_activos">Nessun attivo</string>
     <string name="cu_sin_deudas">Nessun debito</string>
     <string name="cu_ind_flujo">Percentuale di flusso netto</string>
-    <string name="cu_ind_flujo_d">Ciò che resta libero di ogni euro che entra. Ideale: 20 % o più.</string>
+    <string name="cu_ind_flujo_d">Ciò che resta di ogni euro dopo le tue spese: per risparmiare, investire o tenere libero. Ideale: 20 % o più.</string>
     <string name="cu_ind_liquidez">Indice di liquidità</string>
-    <string name="cu_ind_liquidez_d">Entrate ÷ uscite. Sopra 1 copri tutto ciò che esce.</string>
+    <string name="cu_ind_liquidez_d">Entrate ÷ spese. Sopra 1 le tue entrate coprono il costo della vita.</string>
     <string name="cu_ind_ahorro">Tasso di risparmio</string>
     <string name="cu_ind_ahorro_d">Risparmio ÷ entrate.</string>
     <string name="cu_ind_construye">Risparmio + investimento ÷ entrate</string>

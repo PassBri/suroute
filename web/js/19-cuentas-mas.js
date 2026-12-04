@@ -198,7 +198,9 @@ function saludDe(pref, { sinDeudas = false } = {}) {
     filas: [["Ingresos activos (trabajo, negocio, ventas)", ingAct], ["Ingresos pasivos (rentas, intereses)", pasivoIng], ["Ingresos totales", s.ing, true],
       ["Gastos fijos (mochila verde)", fijos], ["Gastos variables (mochila amarilla)", variables], ["Ahorro", s.aho], ["Inversión", s.inv], ["Dar", s.gen || 0], ["Egresos totales", egresos, true],
       ["Flujo de efectivo neto", s.ing - egresos, true]],
-    flujo: s.ing > 0 ? (s.ing - egresos) / s.ing : null, liquidez: egresos > 0 ? s.ing / egresos : null,
+    // Flujo neto: lo que queda después del costo de vida (gastos y lo que das). El ahorro y la inversión no restan: son usos
+    // de ese flujo; si restaran, quien ahorra su 20 % quedaría «en atención» (se contaría dos veces). Igual en la app.
+    flujo: s.ing > 0 ? (s.ing - gastos - (s.gen || 0)) / s.ing : null, liquidez: gastos + (s.gen || 0) > 0 ? s.ing / (gastos + (s.gen || 0)) : null,
     tasaAhorro: s.ing > 0 ? s.aho / s.ing : null, tasaConstruye: s.ing > 0 ? s.construido / s.ing : null,
     dti: s.ing > 0 ? mes(s.ing) && deudaMes / mes(s.ing) : null, gastoIng: s.ing > 0 ? gastos / s.ing : null,
     pasivosRatio: s.ing > 0 ? pasivoIng / s.ing : null, buenasRatio: pasivos > 0 ? buenas / pasivos : null,
@@ -216,10 +218,30 @@ function saludDe(pref, { sinDeudas = false } = {}) {
   r.nivel = r.isf == null ? null : r.isf >= 80 ? ["Excelente", "Finanzas sólidas: buen patrimonio, ahorro e inversión.", "ok"] : r.isf >= 50 ? ["Buena", "Manejo adecuado de tus activos y de tu flujo de dinero.", "ok"]
     : r.isf >= 20 ? ["Moderada", "Requiere mejoras en ahorro o inversión.", "medio"] : ["En riesgo", "Pasivos altos o activos bajos: empieza por el plan de deudas y el fondo de emergencia.", "bajo"];
   const pct = v => (v * 100).toLocaleString(ascLocale, { maximumFractionDigits: 1 }) + " %", num = v => v.toLocaleString(ascLocale, { maximumFractionDigits: 2 });
+  // La fórmula con tus propias cifras (promedio al mes o saldo de hoy), para ver de dónde sale cada número
+  const M = v => plata(Math.round(v / nMeses)), T = v => plata(Math.round(v)), gen = s.gen || 0;
+  const calc = {
+    "Porcentaje de flujo neto": `(${M(s.ing)} − ${M(gastos)} − ${M(gen)}) ÷ ${M(s.ing)}`,
+    "Índice de liquidez": `${M(s.ing)} ÷ (${M(gastos)} + ${M(gen)})`,
+    "Tasa de ahorro": `${M(s.aho)} ÷ ${M(s.ing)}`,
+    "Ahorro + inversión ÷ ingresos": `(${M(s.aho)} + ${M(s.inv)}) ÷ ${M(s.ing)}`,
+    "Deuda ÷ ingreso (DTI)": `${T(deudaMes)} ÷ ${M(s.ing)}`,
+    "Relación gasto ÷ ingreso": `${M(gastos)} ÷ ${M(s.ing)}`,
+    "Fondo de emergencia": `(${T(hasta.cat["aho:emergencia"] || 0)} + ${T(liquidos)}) ÷ ${M(fijos)}`,
+    "Índice de endeudamiento": `${T(pasivos)} ÷ (${T(declarados)} + ${T(hasta.construido)})`,
+    "Ingresos pasivos ÷ ingresos": `${M(pasivoIng)} ÷ ${M(s.ing)}`,
+    "Índice de libertad financiera": `${M(pasivoIng)} ÷ ${M(gastos)}`,
+    "Pasivos buenos ÷ pasivos": `${T(buenas)} ÷ ${T(pasivos)}`,
+    "Patrimonio neto ÷ ingresos anuales": `(${T(activos)} − ${T(pasivos)}) ÷ (${M(s.ing)} × 12)`,
+    "Liquidez corriente": `${T(emergencia)} ÷ ${T(pasCorr)}`,
+    "Rendimiento de tus activos": `(${M(pasivoIng)} × 12) ÷ ${T(activos)}`,
+    "Rotación de activos del negocio": `(${M(ventas)} × 12) ÷ ${T(actNeg)}`,
+    "Peso del negocio en tus ingresos": `${M(ventas)} ÷ ${M(s.ing)}`,
+  };
   const est = (v, ok, medio, menor = false) => v == null ? "na" : menor ? (v <= ok ? "ok" : v <= medio ? "medio" : "bajo") : (v >= ok ? "ok" : v >= medio ? "medio" : "bajo");
   r.ind = [
-    ["Porcentaje de flujo neto", r.flujo, pct, est(r.flujo, 0.2, 0), "Lo que queda libre de cada peso que entra. Ideal: 20 % o más."],
-    ["Índice de liquidez", r.liquidez, num, est(r.liquidez, 1.2, 1), "Ingresos ÷ egresos. Por encima de 1 cubres todo lo que sale."],
+    ["Porcentaje de flujo neto", r.flujo, pct, est(r.flujo, 0.2, 0), "Lo que queda de cada peso después de tus gastos: para ahorrar, invertir o tener libre. Ideal: 20 % o más."],
+    ["Índice de liquidez", r.liquidez, num, est(r.liquidez, 1.2, 1), "Ingresos ÷ gastos. Por encima de 1, tus ingresos cubren tu costo de vida."],
     ["Tasa de ahorro", r.tasaAhorro, pct, est(r.tasaAhorro, 0.1, 0.05), "Ahorro ÷ ingresos."],
     ["Ahorro + inversión ÷ ingresos", r.tasaConstruye, pct, est(r.tasaConstruye, 0.2, 0.1), "Regla 80/20: al menos el 20 % para tu futuro (mochila roja)."],
     ["Deuda ÷ ingreso (DTI)", r.dti, pct, est(r.dti, 0.3, 0.4, true), "Cuotas mensuales de deuda ÷ ingreso mensual. Ideal: menos del 30 %."],
@@ -228,14 +250,14 @@ function saludDe(pref, { sinDeudas = false } = {}) {
     ["Índice de endeudamiento", r.endeuda, v => Number.isFinite(v) ? pct(v) : "Sin activos", est(r.endeuda, 0.3, 0.5, true), "Pasivos ÷ activos. Menos del 30 %: óptimo; más del 50 %: riesgo alto."],
     ["Ingresos pasivos ÷ ingresos", r.pasivosRatio, pct, est(r.pasivosRatio, 0.2, 0.05), "Qué parte de tu dinero llega sin tu tiempo."],
     ["Índice de libertad financiera", r.libertad, num, est(r.libertad, 1, 0.25), "Ingresos pasivos ÷ gastos. En 1, tus rentas pagan tu vida."],
-    ["Pasivos buenos ÷ pasivos", r.buenasRatio, pct, r.buenasRatio == null ? "na" : r.buenasRatio >= 0.5 ? "ok" : "medio", "Deudas que producen (negocio, estudio, vivienda) frente a las que solo cuestan."],
+    ["Pasivos buenos ÷ pasivos", r.buenasRatio, pct, est(r.buenasRatio, 0.5, 0.25), "Deudas que producen (negocio, estudio, vivienda) frente a las que solo cuestan."],
     ["Patrimonio neto ÷ ingresos anuales", r.netoIng, num, est(r.netoIng, 1, 0.3), "Cuántos años de ingresos tienes construidos."],
     ["Liquidez corriente", r.liqCorr, num, est(r.liqCorr, 1, 0.5), "Efectivo, cuentas y fondo de emergencia ÷ lo que debes pagar en los próximos 12 meses. En 1 o más, cubres tus deudas cortas con lo que tienes a mano."],
     ["Rendimiento de tus activos", r.rendAct, pct, est(r.rendAct, 0.04, 0.02), "Ingresos pasivos del año ÷ todo lo que tienes. Muestra si tu patrimonio trabaja o está quieto. Ideal: 4 % o más."],
     // Tu negocio: no cuentan en el ISF (que mide tus finanzas personales)
     ["Rotación de activos del negocio", r.rotNeg, num, est(r.rotNeg, 1, 0.5), "Ventas del año ÷ lo que vale tu negocio (Activos de tipo «Negocio»). Cuánto vende con lo que tiene. Ideal: 1 o más.", true],
     ["Peso del negocio en tus ingresos", r.pesoNeg, pct, "na", "Qué parte de lo que entra viene de tu negocio o de tus ventas.", true],
-  ].filter(x => x[1] != null).map(([nombre, v, f, estado, ayuda, negocio]) => ({ nombre, valor: f(v), v, estado, ayuda, negocio: !!negocio, ...(ESCALAS[nombre] || {}) }));
+  ].filter(x => x[1] != null).map(([nombre, v, f, estado, ayuda, negocio]) => ({ nombre, valor: f(v), v, estado, ayuda, negocio: !!negocio, calc: calc[nombre] || "", ...(ESCALAS[nombre] || {}) }));
   return r;
 }
 /* Gráficos de la salud financiera (mismos colores y formas que la app):
@@ -262,14 +284,92 @@ function barraPeso(r) {
 }
 function medidor(x) {
   const cab = `<header class="med-cab"><b>${x.nombre}</b>${chipEst(x.estado)}</header><div class="med-val">${x.valor}</div>`;
-  if (x.max == null || !Number.isFinite(x.v)) return `<article class="med e-${x.estado}">${cab}<p class="med-ayuda">${x.ayuda}</p></article>`;
+  if (x.max == null || !Number.isFinite(x.v)) return `<article class="med e-${x.estado}">${cab}<p class="med-ayuda">${x.ayuda}</p>${fichaSalud(x)}</article>`;
   const p = v => Math.max(0, Math.min(100, v / x.max * 100)), meta = p(x.meta), meta2 = x.meta2 ? p(x.meta2) : null;
   // La zona buena del riel: a la derecha de la meta si más es mejor, a la izquierda si menos es mejor
   const zona = x.alto ? `left:${meta}%;right:${meta2 != null ? 100 - meta2 : 0}%` : `left:0;right:${100 - meta}%`;
   return `<article class="med e-${x.estado}">${cab}
     <div class="med-riel" role="img" aria-label="${esc(x.nombre)}: ${esc(x.valor)}; meta ${esc(x.metaTxt)}; ${EST_SALUD[x.estado][0]}"><span class="med-zona" style="${zona}"></span><span class="med-fill" style="width:${p(x.v)}%"></span>
       <span class="med-meta" style="left:${meta}%"></span>${meta2 != null ? `<span class="med-meta" style="left:${meta2}%"></span>` : ""}${x.v > x.max ? `<span class="med-mas" aria-hidden="true">›</span>` : ""}</div>
-    <p class="med-ayuda">${x.ayuda}</p><p class="med-metatxt">Meta: ${x.metaTxt}</p></article>`;
+    <p class="med-ayuda">${x.ayuda}</p><p class="med-metatxt">Meta: ${x.metaTxt}</p>${fichaSalud(x)}</article>`;
+}
+/* Ficha de cada indicador: qué es, para qué sirve, su fórmula y la rúbrica con la que se califica.
+ * Los rangos de la rúbrica son los mismos que deciden el estado (Bien, Atención, Por mejorar) en la web y en las apps. */
+const FICHAS_SALUD = {
+  "Porcentaje de flujo neto": { que: "La parte de cada peso que entra que te queda después de pagar tu costo de vida (gastos) y lo que das.",
+    para: "Dice si tu estilo de vida cabe en tus ingresos y con cuánto margen. Ese margen es el que puedes ahorrar, invertir o tener libre.",
+    formula: "(Ingresos − Gastos − Dar) ÷ Ingresos × 100", rub: [["ok", "20 % o más", "Hay margen de sobra para construir tu futuro."], ["medio", "De 0 a 20 %", "Alcanzas, pero con poco margen para ahorrar."], ["bajo", "Menos de 0 %", "Gastas más de lo que entra: estás en déficit."]],
+    nota: "El ahorro y la inversión no restan aquí: son lo que haces con este margen. Se miden en «Ahorro + inversión ÷ ingresos»." },
+  "Índice de liquidez": { que: "Cuántas veces tus ingresos cubren tu costo de vida.",
+    para: "Es el flujo neto visto como «veces»: 1,2 significa que entra un 20 % más de lo que cuesta vivir.",
+    formula: "Ingresos ÷ (Gastos + Dar)", rub: [["ok", "1,2 o más", "Tus ingresos cubren tu vida y te sobra."], ["medio", "De 1 a 1,2", "Cubres lo justo; cualquier imprevisto te desbalancea."], ["bajo", "Menos de 1", "Tus ingresos no alcanzan para tu costo de vida."]] },
+  "Relación gasto ÷ ingreso": { que: "Qué parte de tus ingresos se va en gastos (fijos, variables y pagos de deudas).",
+    para: "Muestra cuánto pesa tu estilo de vida. Bajarla es la forma más rápida de liberar dinero para tu futuro.",
+    formula: "Gastos ÷ Ingresos × 100", rub: [["ok", "70 % o menos", "Tu estilo de vida deja espacio para ahorrar e invertir."], ["medio", "Del 70 al 90 %", "Gastas casi todo lo que entra."], ["bajo", "Más del 90 %", "Tus gastos se comen tus ingresos."]] },
+  "Tasa de ahorro": { que: "Qué parte de tus ingresos guardas como ahorro (sin contar la inversión).",
+    para: "El ahorro es tu colchón y la base para tus metas. Mide el hábito de pagarte primero.",
+    formula: "Ahorro ÷ Ingresos × 100", rub: [["ok", "10 % o más", "Tienes el hábito de ahorro instalado."], ["medio", "Del 5 al 10 %", "Ahorras, pero aún poco."], ["bajo", "Menos del 5 %", "Casi no queda nada guardado."]] },
+  "Ahorro + inversión ÷ ingresos": { que: "Qué parte de tus ingresos se vuelve patrimonio: lo que ahorras más lo que inviertes (tu mochila roja).",
+    para: "Es el indicador central del libro Cima financiera: la regla 50/30/20 pide al menos el 20 % para tu futuro.",
+    formula: "(Ahorro + Inversión) ÷ Ingresos × 100", rub: [["ok", "20 % o más", "Cumples la regla 50/30/20: tu patrimonio crece."], ["medio", "Del 10 al 20 %", "Vas en camino; sube un poco cada mes."], ["bajo", "Menos del 10 %", "Tu futuro recibe muy poco de lo que ganas."]] },
+  "Fondo de emergencia": { que: "Cuántos meses de gastos fijos podrías cubrir con tu dinero a la mano si dejaras de recibir ingresos.",
+    para: "Te protege de un despido, una enfermedad o un daño sin tener que endeudarte.",
+    formula: "(Ahorro en «Fondo de emergencia» + Efectivo y cuentas en Activos) ÷ Gastos fijos al mes (mochila verde)",
+    rub: [["ok", "3 meses o más", "Estás protegido; lo ideal es de 3 a 6 meses. Si pasas de 6, considera invertir el excedente."], ["medio", "De 1 a 3 meses", "Tienes un colchón, pero corto."], ["bajo", "Menos de 1 mes", "Un imprevisto te obligaría a endeudarte."]],
+    nota: "Cuenta lo que has anotado como ahorro de «Fondo de emergencia». Si sacaste dinero de ese fondo, actualiza el valor en Activos." },
+  "Deuda ÷ ingreso (DTI)": { que: "Qué parte de tu ingreso mensual se va en cuotas de deudas.",
+    para: "Es lo primero que mira un banco antes de prestarte. Mide cuánto de tu mes ya está comprometido.",
+    formula: "Cuotas de deuda al mes ÷ Ingreso mensual × 100",
+    rub: [["ok", "30 % o menos", "Tus deudas están bajo control."], ["medio", "Del 30 al 40 %", "Tus deudas empiezan a apretar."], ["bajo", "Más del 40 %", "Sobreendeudamiento: la mayoría de bancos no te prestaría más."]],
+    nota: "La cuota es lo mayor entre la suma de cuotas mínimas de tus deudas y lo que de verdad pagas en «Pago de deudas»." },
+  "Índice de endeudamiento": { que: "Qué parte de lo que tienes se debe.",
+    para: "Muestra cuánto de tu patrimonio es realmente tuyo y cuánto es del banco.",
+    formula: "Pasivos ÷ Activos × 100",
+    rub: [["ok", "30 % o menos", "Óptimo: casi todo lo que tienes es tuyo."], ["medio", "Del 30 al 50 %", "Cuidado: una parte grande de lo que tienes se debe."], ["bajo", "Más del 50 %", "Riesgo alto: debes más de la mitad de lo que tienes."]],
+    nota: "Activos = lo que declaraste en Activos y pasivos + todo lo que has ahorrado e invertido aquí. Si ya declaraste esos ahorros en Activos, se cuentan dos veces: deja solo uno." },
+  "Liquidez corriente": { que: "Si con el dinero que tienes a la mano alcanzas a pagar lo que debes en los próximos 12 meses.",
+    para: "Mide tu capacidad de responder por tus deudas de corto plazo sin vender nada ni pedir otro préstamo.",
+    formula: "(Fondo de emergencia + Efectivo y cuentas) ÷ Deudas a pagar en 12 meses",
+    rub: [["ok", "1 o más", "Cubres tus deudas del año con lo que tienes a mano."], ["medio", "De 0,5 a 1", "Cubres parte; dependes de tus ingresos para el resto."], ["bajo", "Menos de 0,5", "Tus deudas cortas superan con mucho tu liquidez."]],
+    nota: "Deudas a pagar en 12 meses = cuota mínima × 12 de cada deuda, sin pasar de su saldo." },
+  "Pasivos buenos ÷ pasivos": { que: "Qué parte de tus deudas es «buena»: la que produce o te hace crecer (negocio, estudio, vivienda).",
+    para: "No toda deuda es igual. Las buenas generan valor; las malas (consumo, tarjetas) solo cuestan intereses.",
+    formula: "Deudas buenas ÷ Total de deudas × 100",
+    rub: [["ok", "50 % o más", "La mayoría de tus deudas trabaja para ti."], ["medio", "Del 25 al 50 %", "Pesan más las deudas de consumo: págalas primero."], ["bajo", "Menos del 25 %", "Casi todas tus deudas son de consumo."]],
+    nota: "El tipo de cada deuda (buena o mala) lo eliges en Salir de deudas." },
+  "Ingresos pasivos ÷ ingresos": { que: "Qué parte de tu dinero llega sin que cambies tu tiempo por él (rentas, intereses, dividendos, regalías).",
+    para: "Mide cuánto has avanzado hacia ingresos que no dependen de que trabajes cada día.",
+    formula: "Ingresos de la categoría «Ingreso pasivo» ÷ Ingresos × 100",
+    rub: [["ok", "20 % o más", "Tu dinero ya trabaja para ti en buena parte."], ["medio", "Del 5 al 20 %", "Tienes una fuente pasiva en marcha."], ["bajo", "Menos del 5 %", "Todo depende de tu trabajo. Es normal al empezar."]],
+    nota: "Solo cuentan los ingresos anotados en la categoría «Ingreso pasivo»." },
+  "Índice de libertad financiera": { que: "Cuánto de tu costo de vida pagan tus ingresos pasivos.",
+    para: "Es la cumbre de las finanzas personales: en 1, podrías vivir sin trabajar.",
+    formula: "Ingresos pasivos ÷ Gastos",
+    rub: [["ok", "1 o más", "Libertad financiera: tus rentas pagan tu vida."], ["medio", "De 0,25 a 1", "Tus rentas ya pagan una parte importante de tu vida."], ["bajo", "Menos de 0,25", "Aún dependes casi del todo de tu trabajo."]] },
+  "Rendimiento de tus activos": { que: "Cuánto te producen al año tus activos en ingresos pasivos, frente a lo que valen.",
+    para: "Muestra si tu patrimonio trabaja o está quieto (el ROA de tus finanzas personales).",
+    formula: "Ingresos pasivos del año ÷ Activos × 100",
+    rub: [["ok", "4 % o más", "Tu patrimonio trabaja: rinde por encima de la tasa de retiro segura."], ["medio", "Del 2 al 4 %", "Rinde, pero poco."], ["bajo", "Menos del 2 %", "Tu patrimonio está quieto."]],
+    nota: "No incluye la valorización (que una casa o una acción suba de precio), solo lo que te paga." },
+  "Patrimonio neto ÷ ingresos anuales": { que: "Cuántos años de ingresos tienes construidos como patrimonio.",
+    para: "Mide lo acumulado, no el mes a mes: lo que queda de todo lo que has ganado.",
+    formula: "(Activos − Pasivos) ÷ Ingresos de un año",
+    rub: [["ok", "1 o más", "Has construido al menos un año de ingresos."], ["medio", "De 0,3 a 1", "Tienes una base que va creciendo."], ["bajo", "Menos de 0,3", "Todavía has construido poco frente a lo que ganas."]] },
+  "Rotación de activos del negocio": { que: "Cuánto vende tu negocio al año por cada peso que vale.",
+    para: "Mide si tu negocio aprovecha lo que tiene para vender.",
+    formula: "Ventas del año ÷ Valor del negocio (Activos de tipo «Negocio»)",
+    rub: [["ok", "1 o más", "Tu negocio vende al menos lo que vale cada año."], ["medio", "De 0,5 a 1", "Vende, pero tiene capacidad sin usar."], ["bajo", "Menos de 0,5", "Mucho capital para lo que vende."]] },
+  "Peso del negocio en tus ingresos": { que: "Qué parte de lo que entra viene de tu negocio o tus ventas.",
+    para: "Muestra cuánto depende tu vida de tu negocio. Es informativo: no se califica.", formula: "Ingresos de «Negocio» y «Ventas» ÷ Ingresos × 100", rub: [] },
+};
+/** El desplegable de la ficha: qué es, para qué sirve, la fórmula con tus cifras y la rúbrica con «estás aquí». */
+function fichaSalud(x) {
+  const f = FICHAS_SALUD[x.nombre]; if (!f) return "";
+  return `<details class="med-info"><summary>${ic("info")}<span>Qué es, fórmula y rúbrica</span>${ic("abajo")}</summary>
+    <p><b>Qué es.</b> ${f.que}</p><p><b>Para qué sirve.</b> ${f.para}</p>
+    <div class="med-form"><span>Fórmula</span><code>${f.formula}</code>${x.calc ? `<span>Con tus cifras</span><code>${x.calc} = <b>${x.valor}</b></code>` : ""}</div>
+    ${f.rub.length ? `<p class="med-rub-t">Rúbrica</p><ul class="med-rub">${f.rub.map(([e, rango, t]) => `<li class="${e === x.estado ? "aqui" : ""}"><div>${chipEst(e)}<b>${rango}</b>${e === x.estado ? `<em>Estás aquí</em>` : ""}</div><span>${t}</span></li>`).join("")}</ul>` : ""}
+    ${f.nota ? `<p class="med-nota">${f.nota}</p>` : ""}</details>`;
 }
 const chipEst = e => e === "na" ? "" : `<span class="chip-est e-${e}"><i aria-hidden="true">${EST_SALUD[e][1]}</i>${EST_SALUD[e][0]}</span>`;
 function balanceBarras(r) {

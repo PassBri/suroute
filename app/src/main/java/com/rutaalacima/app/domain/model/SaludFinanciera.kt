@@ -194,8 +194,10 @@ object Salud {
         val emergencia = (hasta.categorias[Cuentas.Tipo.AHO to "emergencia"] ?: 0.0) + (if (actual) activos.filter { it.tipo == "liquidez" }.sumOf { it.valor } else 0.0)
         val ing = s.ing
         fun r(a: Double, b: Double) = if (b > 0) a / b else null
-        val flujo = r(ing - egresos, ing)
-        val liquidez = r(ing, egresos)
+        // Flujo neto: lo que queda después del costo de vida (gastos y lo que das). El ahorro y la inversión no restan:
+        // son usos de ese flujo; si restaran, quien ahorra su 20 % quedaría «en atención» (contarlo dos veces)
+        val flujo = r(ing - gas - s.gen, ing)
+        val liquidez = r(ing, gas + s.gen)
         val tasaAhorro = r(s.aho, ing)
         val tasaConstruye = r(s.construido, ing)
         val dti = if (ing > 0) deudaMes / (ing / meses) else null
@@ -230,7 +232,7 @@ object Salud {
             endeuda?.let { Indicador("endeuda", it, menor(it, 0.3, 0.5)) },
             pasivosRatio?.let { Indicador("pasivos", it, mayor(it, 0.2, 0.05)) },
             libertad?.let { Indicador("libertad", it, mayor(it, 1.0, 0.25)) },
-            buenasRatio?.let { Indicador("buenas", it, if (it >= 0.5) Estado.OK else Estado.MEDIO) },
+            buenasRatio?.let { Indicador("buenas", it, mayor(it, 0.5, 0.25)) },
             netoIng?.let { Indicador("netoing", it, mayor(it, 1.0, 0.3)) },
             liqCorr?.let { Indicador("liqcorr", it, mayor(it, 1.0, 0.5)) },
             rendAct?.let { Indicador("rendact", it, mayor(it, 0.04, 0.02)) },

@@ -1534,9 +1534,9 @@
     <string name="cu_sin_activos">No assets</string>
     <string name="cu_sin_deudas">No debts</string>
     <string name="cu_ind_flujo">Net flow ratio</string>
-    <string name="cu_ind_flujo_d">What stays free from every unit that comes in. Ideal: 20 % or more.</string>
+    <string name="cu_ind_flujo_d">What is left of every unit after your expenses: to save, invest or keep free. Ideal: 20 % or more.</string>
     <string name="cu_ind_liquidez">Liquidity ratio</string>
-    <string name="cu_ind_liquidez_d">Income ÷ outflows. Above 1 you cover everything that goes out.</string>
+    <string name="cu_ind_liquidez_d">Income ÷ expenses. Above 1, your income covers your cost of living.</string>
     <string name="cu_ind_ahorro">Savings rate</string>
     <string name="cu_ind_ahorro_d">Savings ÷ income.</string>
     <string name="cu_ind_construye">Savings + investment ÷ income</string>

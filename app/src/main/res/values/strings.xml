@@ -1536,9 +1536,9 @@
     <string name="cu_sin_activos">Sin activos</string>
     <string name="cu_sin_deudas">Sin deudas</string>
     <string name="cu_ind_flujo">Porcentaje de flujo neto</string>
-    <string name="cu_ind_flujo_d">Lo que queda libre de cada peso que entra. Ideal: 20 % o más.</string>
+    <string name="cu_ind_flujo_d">Lo que queda de cada peso después de tus gastos: para ahorrar, invertir o tener libre. Ideal: 20 % o más.</string>
     <string name="cu_ind_liquidez">Índice de liquidez</string>
-    <string name="cu_ind_liquidez_d">Ingresos ÷ egresos. Por encima de 1 cubres todo lo que sale.</string>
+    <string name="cu_ind_liquidez_d">Ingresos ÷ gastos. Por encima de 1, tus ingresos cubren tu costo de vida.</string>
     <string name="cu_ind_ahorro">Tasa de ahorro</string>
     <string name="cu_ind_ahorro_d">Ahorro ÷ ingresos.</string>
     <string name="cu_ind_construye">Ahorro + inversión ÷ ingresos</string>

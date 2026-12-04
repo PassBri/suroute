@@ -6289,3 +6289,28 @@ body.gr-pantalla .fb-barra { display: none; }
   .gr-kpis > div { flex: none; width: 46%; scroll-snap-align: start; padding: 8px 10px; }
   .gr-kpis b { font-size: 15px; }
 }
+
+/* Salud financiera: la ficha de cada indicador (qué es, para qué sirve, fórmula con tus cifras y rúbrica) */
+.med-info { margin-top: 4px; border-top: 1px solid var(--linea); padding-top: 4px; font-size: 13px; line-height: 1.5; }
+.med-info summary { display: flex; align-items: center; gap: 6px; min-height: 36px; cursor: pointer; list-style: none; color: var(--burdeos); font-weight: 500; font-size: 13px; user-select: none; -webkit-user-select: none; }
+.med-info summary::-webkit-details-marker { display: none; }
+.med-info summary svg { width: 18px; height: 18px; flex: none; fill: currentColor; }
+.med-info summary svg:last-child { margin-left: auto; color: var(--tinta-suave); transition: transform .2s cubic-bezier(.2,0,0,1); }
+.med-info[open] summary svg:last-child { transform: rotate(180deg); }
+.med-info summary:focus-visible { outline: 2px solid var(--burdeos); outline-offset: 2px; border-radius: 6px; }
+.med-info p { margin: 6px 0; color: var(--tinta); }
+.med-info p b { font-weight: 600; }
+.med-form { display: grid; gap: 3px; margin: 8px 0; padding: 8px 10px; border-radius: 10px; background: var(--hoja-2); }
+.med-form span { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-suave); }
+.med-form code { font: 500 12.5px/1.45 var(--font-texto, inherit); font-variant-numeric: tabular-nums; color: var(--tinta); overflow-wrap: anywhere; }
+.med-form code + span { margin-top: 4px; }
+.med-rub-t { margin: 10px 0 4px !important; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-suave) !important; }
+.med-rub { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.med-rub li { padding: 6px 8px; border-radius: 10px; border: 1px solid var(--linea); display: grid; gap: 3px; }
+.med-rub li div { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.med-rub li b { font-weight: 600; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.med-rub li span { font-size: 12.5px; color: var(--tinta-suave); }
+.med-rub li.aqui { background: color-mix(in srgb, var(--oro) 14%, transparent); border-color: color-mix(in srgb, var(--oro) 45%, transparent); }
+.med-rub li.aqui span { color: var(--tinta); }
+.med-rub em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 99px; background: var(--burdeos); color: var(--sobre-burdeos); }
+.med-nota { font-size: 12px; color: var(--tinta-suave) !important; }

@@ -1534,9 +1534,9 @@
     <string name="cu_sin_activos">بلا أصول</string>
     <string name="cu_sin_deudas">بلا ديون</string>
     <string name="cu_ind_flujo">نسبة صافي التدفق</string>
-    <string name="cu_ind_flujo_d">ما يبقى حرًا من كل ما يدخل. المثالي: 20 % أو أكثر.</string>
+    <string name="cu_ind_flujo_d">ما يبقى من كل دخل بعد مصروفاتك: للادخار أو الاستثمار أو الاحتفاظ به. المثالي: 20 % أو أكثر.</string>
     <string name="cu_ind_liquidez">مؤشر السيولة</string>
-    <string name="cu_ind_liquidez_d">الدخل ÷ المصروفات. فوق 1 تغطي كل ما يخرج.</string>
+    <string name="cu_ind_liquidez_d">الدخل ÷ المصروفات. فوق 1 يغطي دخلك تكاليف معيشتك.</string>
     <string name="cu_ind_ahorro">معدل الادخار</string>
     <string name="cu_ind_ahorro_d">الادخار ÷ الدخل.</string>
     <string name="cu_ind_construye">الادخار + الاستثمار ÷ الدخل</string>

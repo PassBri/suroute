@@ -82367,73 +82367,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "ما يبقى حرًا من كل ما يدخل. المثالي: 20 % أو أكثر."
+      "value": "ما يبقى من كل دخل بعد مصروفاتك: للادخار أو الاستثمار أو الاحتفاظ به. المثالي: 20 % أو أكثر."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Was von jedem eingenommenen Euro frei bleibt. Ideal: 20 % oder mehr."
+      "value": "Was von jedem Euro nach deinen Ausgaben bleibt: zum Sparen, Investieren oder frei. Ideal: 20 % oder mehr."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "What stays free from every unit that comes in. Ideal: 20 % or more."
+      "value": "What is left of every unit after your expenses: to save, invest or keep free. Ideal: 20 % or more."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Lo que queda libre de cada peso que entra. Ideal: 20 % o más."
+      "value": "Lo que queda de cada peso después de tus gastos: para ahorrar, invertir o tener libre. Ideal: 20 % o más."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ce qui reste libre sur chaque euro qui entre. Idéal : 20 % ou plus."
+      "value": "Ce qui reste de chaque euro après tes dépenses : pour épargner, investir ou garder libre. Idéal : 20 % ou plus."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "आने वाले पैसे में से जो बचता है। आदर्श: 20 % या अधिक।"
+      "value": "खर्चों के बाद हर आय में से जो बचता है: बचत, निवेश या खाली रखने के लिए। आदर्श: 20 % या अधिक।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ciò che resta libero di ogni euro che entra. Ideale: 20 % o più."
+      "value": "Ciò che resta di ogni euro dopo le tue spese: per risparmiare, investire o tenere libero. Ideale: 20 % o più."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "入ったお金のうち自由に残る割合。目安：20 % 以上。"
+      "value": "支出を引いた後に残る割合：貯蓄・投資・余裕資金に回せるお金。目安：20 % 以上。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "들어온 돈 중 남는 비율. 권장: 20 % 이상."
+      "value": "지출 후 남는 비율: 저축·투자하거나 여유로 둘 돈. 권장: 20 % 이상."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "O que sobra de cada real que entra. Ideal: 20 % ou mais."
+      "value": "O que sobra de cada real depois dos seus gastos: para poupar, investir ou ter livre. Ideal: 20 % ou mais."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Что остаётся свободным от каждого поступления. Норма: от 20 %."
+      "value": "Что остаётся от каждого поступления после расходов: на сбережения, инвестиции или в запас. Норма: от 20 %."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "每笔收入中剩余的部分。理想：20 % 以上。"
+      "value": "每笔收入扣除支出后剩下的部分：用于储蓄、投资或留作余钱。理想：20 % 以上。"
      }
     }
    }
@@ -83137,73 +83137,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "الدخل ÷ المصروفات. فوق 1 تغطي كل ما يخرج."
+      "value": "الدخل ÷ المصروفات. فوق 1 يغطي دخلك تكاليف معيشتك."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Einnahmen ÷ Ausgänge. Über 1 deckst du alles, was rausgeht."
+      "value": "Einnahmen ÷ Ausgaben. Über 1 decken deine Einnahmen deine Lebenshaltungskosten."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Income ÷ outflows. Above 1 you cover everything that goes out."
+      "value": "Income ÷ expenses. Above 1, your income covers your cost of living."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ingresos ÷ egresos. Por encima de 1 cubres todo lo que sale."
+      "value": "Ingresos ÷ gastos. Por encima de 1, tus ingresos cubren tu costo de vida."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Revenus ÷ sorties. Au-dessus de 1, tu couvres tout ce qui sort."
+      "value": "Revenus ÷ dépenses. Au-dessus de 1, tes revenus couvrent ton coût de la vie."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "आय ÷ निकासी। 1 से ऊपर होने पर सब खर्च पूरे होते हैं।"
+      "value": "आय ÷ खर्च। 1 से ऊपर होने पर आपकी आय जीवन-यापन का खर्च पूरा करती है।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Entrate ÷ uscite. Sopra 1 copri tutto ciò che esce."
+      "value": "Entrate ÷ spese. Sopra 1 le tue entrate coprono il costo della vita."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "収入 ÷ 支出。1 を超えれば出ていくお金をすべて賄えます。"
+      "value": "収入 ÷ 支出。1 を超えれば収入で生活費を賄えます。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "수입 ÷ 지출. 1을 넘으면 나가는 돈을 모두 감당해요."
+      "value": "수입 ÷ 지출. 1을 넘으면 수입으로 생활비를 감당해요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Receitas ÷ saídas. Acima de 1 você cobre tudo o que sai."
+      "value": "Receitas ÷ gastos. Acima de 1, sua renda cobre seu custo de vida."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Доходы ÷ списания. Выше 1 — ты покрываешь все расходы."
+      "value": "Доходы ÷ расходы. Выше 1 — доходы покрывают стоимость жизни."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "收入 ÷ 支出。大于 1 即可覆盖所有支出。"
+      "value": "收入 ÷ 支出。大于 1 表示收入能覆盖生活开支。"
      }
     }
    }

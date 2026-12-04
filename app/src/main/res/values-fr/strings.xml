@@ -1534,9 +1534,9 @@
     <string name="cu_sin_activos">Aucun actif</string>
     <string name="cu_sin_deudas">Aucune dette</string>
     <string name="cu_ind_flujo">Taux de flux net</string>
-    <string name="cu_ind_flujo_d">Ce qui reste libre sur chaque euro qui entre. Idéal : 20 % ou plus.</string>
+    <string name="cu_ind_flujo_d">Ce qui reste de chaque euro après tes dépenses : pour épargner, investir ou garder libre. Idéal : 20 % ou plus.</string>
     <string name="cu_ind_liquidez">Indice de liquidité</string>
-    <string name="cu_ind_liquidez_d">Revenus ÷ sorties. Au-dessus de 1, tu couvres tout ce qui sort.</string>
+    <string name="cu_ind_liquidez_d">Revenus ÷ dépenses. Au-dessus de 1, tes revenus couvrent ton coût de la vie.</string>
     <string name="cu_ind_ahorro">Taux d’épargne</string>
     <string name="cu_ind_ahorro_d">Épargne ÷ revenus.</string>
     <string name="cu_ind_construye">Épargne + investissement ÷ revenus</string>

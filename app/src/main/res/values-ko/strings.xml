@@ -1534,9 +1534,9 @@
     <string name="cu_sin_activos">자산 없음</string>
     <string name="cu_sin_deudas">부채 없음</string>
     <string name="cu_ind_flujo">순흐름 비율</string>
-    <string name="cu_ind_flujo_d">들어온 돈 중 남는 비율. 권장: 20 % 이상.</string>
+    <string name="cu_ind_flujo_d">지출 후 남는 비율: 저축·투자하거나 여유로 둘 돈. 권장: 20 % 이상.</string>
     <string name="cu_ind_liquidez">유동성 비율</string>
-    <string name="cu_ind_liquidez_d">수입 ÷ 지출. 1을 넘으면 나가는 돈을 모두 감당해요.</string>
+    <string name="cu_ind_liquidez_d">수입 ÷ 지출. 1을 넘으면 수입으로 생활비를 감당해요.</string>
     <string name="cu_ind_ahorro">저축률</string>
     <string name="cu_ind_ahorro_d">저축 ÷ 수입.</string>
     <string name="cu_ind_construye">저축 + 투자 ÷ 수입</string>
