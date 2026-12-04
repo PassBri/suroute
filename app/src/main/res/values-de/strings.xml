@@ -1534,9 +1534,9 @@
     <string name="cu_sin_activos">Kein Vermögen</string>
     <string name="cu_sin_deudas">Keine Schulden</string>
     <string name="cu_ind_flujo">Netto-Cashflow-Quote</string>
-    <string name="cu_ind_flujo_d">Was von jedem Euro nach deinen Ausgaben bleibt: zum Sparen, Investieren oder frei. Ideal: 20 % oder mehr.</string>
+    <string name="cu_ind_flujo_d">Was von jedem eingenommenen Euro frei bleibt. Ideal: 20 % oder mehr.</string>
     <string name="cu_ind_liquidez">Liquiditätskennzahl</string>
-    <string name="cu_ind_liquidez_d">Einnahmen ÷ Ausgaben. Über 1 decken deine Einnahmen deine Lebenshaltungskosten.</string>
+    <string name="cu_ind_liquidez_d">Einnahmen ÷ Ausgänge. Über 1 deckst du alles, was rausgeht.</string>
     <string name="cu_ind_ahorro">Sparquote</string>
     <string name="cu_ind_ahorro_d">Ersparnisse ÷ Einnahmen.</string>
     <string name="cu_ind_construye">Sparen + Investieren ÷ Einnahmen</string>

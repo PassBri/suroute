@@ -1534,9 +1534,9 @@
     <string name="cu_sin_activos">无资产</string>
     <string name="cu_sin_deudas">无负债</string>
     <string name="cu_ind_flujo">净流量比</string>
-    <string name="cu_ind_flujo_d">每笔收入扣除支出后剩下的部分：用于储蓄、投资或留作余钱。理想：20 % 以上。</string>
+    <string name="cu_ind_flujo_d">每笔收入中剩余的部分。理想：20 % 以上。</string>
     <string name="cu_ind_liquidez">流动性比率</string>
-    <string name="cu_ind_liquidez_d">收入 ÷ 支出。大于 1 表示收入能覆盖生活开支。</string>
+    <string name="cu_ind_liquidez_d">收入 ÷ 支出。大于 1 即可覆盖所有支出。</string>
     <string name="cu_ind_ahorro">储蓄率</string>
     <string name="cu_ind_ahorro_d">储蓄 ÷ 收入。</string>
     <string name="cu_ind_construye">储蓄 + 投资 ÷ 收入</string>

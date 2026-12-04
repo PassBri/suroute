@@ -194,10 +194,8 @@ object Salud {
         val emergencia = (hasta.categorias[Cuentas.Tipo.AHO to "emergencia"] ?: 0.0) + (if (actual) activos.filter { it.tipo == "liquidez" }.sumOf { it.valor } else 0.0)
         val ing = s.ing
         fun r(a: Double, b: Double) = if (b > 0) a / b else null
-        // Flujo neto: lo que queda después del costo de vida (gastos y lo que das). El ahorro y la inversión no restan:
-        // son usos de ese flujo; si restaran, quien ahorra su 20 % quedaría «en atención» (contarlo dos veces)
-        val flujo = r(ing - gas - s.gen, ing)
-        val liquidez = r(ing, gas + s.gen)
+        val flujo = r(ing - egresos, ing)   // como la hoja de Brian: lo que queda sin asignar después de todo, también del ahorro
+        val liquidez = r(ing, egresos)
         val tasaAhorro = r(s.aho, ing)
         val tasaConstruye = r(s.construido, ing)
         val dti = if (ing > 0) deudaMes / (ing / meses) else null

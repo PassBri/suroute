@@ -38,8 +38,7 @@ enum SaludFin {
         var emergencia = act.filter { $0.tipo == "liquidez" }.reduce(0) { $0 + $1.valor }
         for f in todas { for m in Movs.del(f) where m.t == "aho" && m.c == "emergencia" { emergencia += m.m } }
         func r(_ x: Double, _ y: Double) -> Double? { y > 0 ? x / y : nil }
-        let flujo = r(ing - gas - gen, ing), liquidez = r(ing, gas + gen),   // el ahorro y la inversión son usos del flujo, no lo restan
-            tasaAhorro = r(aho, ing), construye = r(aho + inv, ing)
+        let flujo = r(ing - egresos, ing), liquidez = r(ing, egresos), tasaAhorro = r(aho, ing), construye = r(aho + inv, ing)
         let dti = ing > 0 ? deudaMes / (ing / meses) : nil, gastoIng = r(gas, ing)
         let fondo = fijos > 0 ? emergencia / (fijos / meses) : nil
         let endeuda: Double? = !actual ? nil : pasivos == 0 ? 0 : totalActivos > 0 ? pasivos / totalActivos : .infinity

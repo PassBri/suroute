@@ -198,9 +198,8 @@ function saludDe(pref, { sinDeudas = false } = {}) {
     filas: [["Ingresos activos (trabajo, negocio, ventas)", ingAct], ["Ingresos pasivos (rentas, intereses)", pasivoIng], ["Ingresos totales", s.ing, true],
       ["Gastos fijos (mochila verde)", fijos], ["Gastos variables (mochila amarilla)", variables], ["Ahorro", s.aho], ["Inversión", s.inv], ["Dar", s.gen || 0], ["Egresos totales", egresos, true],
       ["Flujo de efectivo neto", s.ing - egresos, true]],
-    // Flujo neto: lo que queda después del costo de vida (gastos y lo que das). El ahorro y la inversión no restan: son usos
-    // de ese flujo; si restaran, quien ahorra su 20 % quedaría «en atención» (se contaría dos veces). Igual en la app.
-    flujo: s.ing > 0 ? (s.ing - gastos - (s.gen || 0)) / s.ing : null, liquidez: gastos + (s.gen || 0) > 0 ? s.ing / (gastos + (s.gen || 0)) : null,
+    // Flujo neto y liquidez como la hoja de Brian (y la app): sobre los egresos totales, ahorro e inversión incluidos
+    flujo: s.ing > 0 ? (s.ing - egresos) / s.ing : null, liquidez: egresos > 0 ? s.ing / egresos : null,
     tasaAhorro: s.ing > 0 ? s.aho / s.ing : null, tasaConstruye: s.ing > 0 ? s.construido / s.ing : null,
     dti: s.ing > 0 ? mes(s.ing) && deudaMes / mes(s.ing) : null, gastoIng: s.ing > 0 ? gastos / s.ing : null,
     pasivosRatio: s.ing > 0 ? pasivoIng / s.ing : null, buenasRatio: pasivos > 0 ? buenas / pasivos : null,
@@ -221,8 +220,8 @@ function saludDe(pref, { sinDeudas = false } = {}) {
   // La fórmula con tus propias cifras (promedio al mes o saldo de hoy), para ver de dónde sale cada número
   const M = v => plata(Math.round(v / nMeses)), T = v => plata(Math.round(v)), gen = s.gen || 0;
   const calc = {
-    "Porcentaje de flujo neto": `(${M(s.ing)} − ${M(gastos)} − ${M(gen)}) ÷ ${M(s.ing)}`,
-    "Índice de liquidez": `${M(s.ing)} ÷ (${M(gastos)} + ${M(gen)})`,
+    "Porcentaje de flujo neto": `(${M(s.ing)} − ${M(egresos)}) ÷ ${M(s.ing)}`,
+    "Índice de liquidez": `${M(s.ing)} ÷ ${M(egresos)}`,
     "Tasa de ahorro": `${M(s.aho)} ÷ ${M(s.ing)}`,
     "Ahorro + inversión ÷ ingresos": `(${M(s.aho)} + ${M(s.inv)}) ÷ ${M(s.ing)}`,
     "Deuda ÷ ingreso (DTI)": `${T(deudaMes)} ÷ ${M(s.ing)}`,
@@ -240,8 +239,8 @@ function saludDe(pref, { sinDeudas = false } = {}) {
   };
   const est = (v, ok, medio, menor = false) => v == null ? "na" : menor ? (v <= ok ? "ok" : v <= medio ? "medio" : "bajo") : (v >= ok ? "ok" : v >= medio ? "medio" : "bajo");
   r.ind = [
-    ["Porcentaje de flujo neto", r.flujo, pct, est(r.flujo, 0.2, 0), "Lo que queda de cada peso después de tus gastos: para ahorrar, invertir o tener libre. Ideal: 20 % o más."],
-    ["Índice de liquidez", r.liquidez, num, est(r.liquidez, 1.2, 1), "Ingresos ÷ gastos. Por encima de 1, tus ingresos cubren tu costo de vida."],
+    ["Porcentaje de flujo neto", r.flujo, pct, est(r.flujo, 0.2, 0), "Lo que queda libre de cada peso que entra. Ideal: 20 % o más."],
+    ["Índice de liquidez", r.liquidez, num, est(r.liquidez, 1.2, 1), "Ingresos ÷ egresos. Por encima de 1 cubres todo lo que sale."],
     ["Tasa de ahorro", r.tasaAhorro, pct, est(r.tasaAhorro, 0.1, 0.05), "Ahorro ÷ ingresos."],
     ["Ahorro + inversión ÷ ingresos", r.tasaConstruye, pct, est(r.tasaConstruye, 0.2, 0.1), "Regla 80/20: al menos el 20 % para tu futuro (mochila roja)."],
     ["Deuda ÷ ingreso (DTI)", r.dti, pct, est(r.dti, 0.3, 0.4, true), "Cuotas mensuales de deuda ÷ ingreso mensual. Ideal: menos del 30 %."],
@@ -296,13 +295,13 @@ function medidor(x) {
 /* Ficha de cada indicador: qué es, para qué sirve, su fórmula y la rúbrica con la que se califica.
  * Los rangos de la rúbrica son los mismos que deciden el estado (Bien, Atención, Por mejorar) en la web y en las apps. */
 const FICHAS_SALUD = {
-  "Porcentaje de flujo neto": { que: "La parte de cada peso que entra que te queda después de pagar tu costo de vida (gastos) y lo que das.",
-    para: "Dice si tu estilo de vida cabe en tus ingresos y con cuánto margen. Ese margen es el que puedes ahorrar, invertir o tener libre.",
-    formula: "(Ingresos − Gastos − Dar) ÷ Ingresos × 100", rub: [["ok", "20 % o más", "Hay margen de sobra para construir tu futuro."], ["medio", "De 0 a 20 %", "Alcanzas, pero con poco margen para ahorrar."], ["bajo", "Menos de 0 %", "Gastas más de lo que entra: estás en déficit."]],
-    nota: "El ahorro y la inversión no restan aquí: son lo que haces con este margen. Se miden en «Ahorro + inversión ÷ ingresos»." },
-  "Índice de liquidez": { que: "Cuántas veces tus ingresos cubren tu costo de vida.",
-    para: "Es el flujo neto visto como «veces»: 1,2 significa que entra un 20 % más de lo que cuesta vivir.",
-    formula: "Ingresos ÷ (Gastos + Dar)", rub: [["ok", "1,2 o más", "Tus ingresos cubren tu vida y te sobra."], ["medio", "De 1 a 1,2", "Cubres lo justo; cualquier imprevisto te desbalancea."], ["bajo", "Menos de 1", "Tus ingresos no alcanzan para tu costo de vida."]] },
+  "Porcentaje de flujo neto": { que: "La parte de cada peso que entra que queda libre después de todo lo que sale: gastos, ahorro, inversión y lo que das.",
+    para: "Es tu colchón del mes: el dinero sin asignar que te protege de un imprevisto o te deja adelantar una meta.",
+    formula: "(Ingresos − Egresos totales) ÷ Ingresos × 100", rub: [["ok", "20 % o más", "Te queda un buen margen libre cada mes."], ["medio", "De 0 a 20 %", "Alcanzas, pero con poco margen libre."], ["bajo", "Menos de 0 %", "Sale más de lo que entra: estás en déficit."]],
+    nota: "Egresos totales = gastos + ahorro + inversión + dar. Lo que ya pasaste a ahorro e inversión se mide aparte en «Ahorro + inversión ÷ ingresos»." },
+  "Índice de liquidez": { que: "Cuántas veces tus ingresos cubren todo lo que sale en el mes.",
+    para: "Es el flujo neto visto como «veces»: 1,2 significa que entra un 20 % más de lo que sale.",
+    formula: "Ingresos ÷ Egresos totales", rub: [["ok", "1,2 o más", "Cubres todo lo que sale y te sobra."], ["medio", "De 1 a 1,2", "Cubres lo justo; cualquier imprevisto te desbalancea."], ["bajo", "Menos de 1", "Sale más de lo que entra."]] },
   "Relación gasto ÷ ingreso": { que: "Qué parte de tus ingresos se va en gastos (fijos, variables y pagos de deudas).",
     para: "Muestra cuánto pesa tu estilo de vida. Bajarla es la forma más rápida de liberar dinero para tu futuro.",
     formula: "Gastos ÷ Ingresos × 100", rub: [["ok", "70 % o menos", "Tu estilo de vida deja espacio para ahorrar e invertir."], ["medio", "Del 70 al 90 %", "Gastas casi todo lo que entra."], ["bajo", "Más del 90 %", "Tus gastos se comen tus ingresos."]] },

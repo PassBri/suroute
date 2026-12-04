@@ -1534,9 +1534,9 @@
     <string name="cu_sin_activos">Sem ativos</string>
     <string name="cu_sin_deudas">Sem dívidas</string>
     <string name="cu_ind_flujo">Percentual de fluxo líquido</string>
-    <string name="cu_ind_flujo_d">O que sobra de cada real depois dos seus gastos: para poupar, investir ou ter livre. Ideal: 20 % ou mais.</string>
+    <string name="cu_ind_flujo_d">O que sobra de cada real que entra. Ideal: 20 % ou mais.</string>
     <string name="cu_ind_liquidez">Índice de liquidez</string>
-    <string name="cu_ind_liquidez_d">Receitas ÷ gastos. Acima de 1, sua renda cobre seu custo de vida.</string>
+    <string name="cu_ind_liquidez_d">Receitas ÷ saídas. Acima de 1 você cobre tudo o que sai.</string>
     <string name="cu_ind_ahorro">Taxa de poupança</string>
     <string name="cu_ind_ahorro_d">Poupança ÷ receitas.</string>
     <string name="cu_ind_construye">Poupança + investimento ÷ receitas</string>

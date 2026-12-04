@@ -1534,9 +1534,9 @@
     <string name="cu_sin_activos">資産なし</string>
     <string name="cu_sin_deudas">借金なし</string>
     <string name="cu_ind_flujo">純フロー率</string>
-    <string name="cu_ind_flujo_d">支出を引いた後に残る割合：貯蓄・投資・余裕資金に回せるお金。目安：20 % 以上。</string>
+    <string name="cu_ind_flujo_d">入ったお金のうち自由に残る割合。目安：20 % 以上。</string>
     <string name="cu_ind_liquidez">流動性比率</string>
-    <string name="cu_ind_liquidez_d">収入 ÷ 支出。1 を超えれば収入で生活費を賄えます。</string>
+    <string name="cu_ind_liquidez_d">収入 ÷ 支出。1 を超えれば出ていくお金をすべて賄えます。</string>
     <string name="cu_ind_ahorro">貯蓄率</string>
     <string name="cu_ind_ahorro_d">貯金 ÷ 収入。</string>
     <string name="cu_ind_construye">貯金 + 投資 ÷ 収入</string>

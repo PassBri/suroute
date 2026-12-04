@@ -1534,9 +1534,9 @@
     <string name="cu_sin_activos">कोई संपत्ति नहीं</string>
     <string name="cu_sin_deudas">कोई कर्ज़ नहीं</string>
     <string name="cu_ind_flujo">शुद्ध प्रवाह प्रतिशत</string>
-    <string name="cu_ind_flujo_d">खर्चों के बाद हर आय में से जो बचता है: बचत, निवेश या खाली रखने के लिए। आदर्श: 20 % या अधिक।</string>
+    <string name="cu_ind_flujo_d">आने वाले पैसे में से जो बचता है। आदर्श: 20 % या अधिक।</string>
     <string name="cu_ind_liquidez">तरलता सूचकांक</string>
-    <string name="cu_ind_liquidez_d">आय ÷ खर्च। 1 से ऊपर होने पर आपकी आय जीवन-यापन का खर्च पूरा करती है।</string>
+    <string name="cu_ind_liquidez_d">आय ÷ निकासी। 1 से ऊपर होने पर सब खर्च पूरे होते हैं।</string>
     <string name="cu_ind_ahorro">बचत दर</string>
     <string name="cu_ind_ahorro_d">बचत ÷ आय।</string>
     <string name="cu_ind_construye">बचत + निवेश ÷ आय</string>
