@@ -438,6 +438,7 @@ function saludHoja(pref) {
     <section class="sal-card">${barraPeso(r)}</section>
     <h3 class="sal-ambito">${ic("perfil")} Tus finanzas personales</h3>
     ${grupos}${otros.length ? `<section class="sal-grupo"><h4>${ic("salud")}Otros</h4><div class="sal-inds">${otros.map(medidor).join("")}</div></section>` : ""}
+    ${(() => { const dx = window.diagnosticoHtml?.(pref); return dx ? `<h3 class="sal-ambito" id="diagnostico">${ic("evaluacion")} Diagnóstico de tu salud financiera <small>se escribe solo con tus datos · cambia cuando cambian tus cifras</small></h3><section class="sal-card">${dx}</section>` : ""; })()}
     ${negocio}
     ${actual && (r.activos || r.pasivos) ? `<section class="sal-card">${balanceBarras(r)}</section>` : ""}
     ${(() => { const l = lineaMeses(pref, r); return l ? `<section class="sal-card">${l}</section>` : ""; })()}
@@ -1167,6 +1168,7 @@ const SECCIONES_INFORME = [
   ["deudas", "Deudas", "Tu plan para salir de deudas, deuda por deuda"],
   ["patrimonio", "Activos, pasivos y patrimonio", "Lo que tienes, lo que debes y tu patrimonio neto"],
   ["negocio", "Mi negocio", "Ventas, utilidad y balance de cada negocio"],
+  ["diagnostico", "Análisis de salud financiera", "Rúbrica, etapa del ascenso, diagnóstico y plan de acción con tus cifras"],
 ];
 /** El análisis financiero en HTML listo para «Guardar como PDF». opc.pref: "" (últimos 12 meses) o "aaaa-"; opc.sec: las secciones elegidas. */
 function informeFinanciero(opc = {}) {
@@ -1249,6 +1251,28 @@ function informeFinanciero(opc = {}) {
       .tj .riel{position:relative;height:7px;border-radius:4px;background:#EEF1F2}.tj .riel i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.tj .riel em{position:absolute;top:-3px;bottom:-3px;width:2px;background:#1D2427}
       .tj p{margin:0;font-size:11.5px;color:#5A666B;line-height:1.4}table.meses th,table.meses td{padding:7px 6px;font-size:12px}table.meses tbody th{white-space:nowrap}.grupo{break-after:avoid}.tarjetas+.grupo{margin-top:16px}.tj small{font-size:11px}
       .hit{display:grid;grid-template-columns:22px 1fr auto;gap:10px;padding:8px 0;border-bottom:1px solid #EEF1F2;break-inside:avoid}.hit i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff}
+      .dx-salto{break-before:page}.dx h3{font:600 15px "Roboto Serif",Georgia,serif;color:#1D4535;margin:22px 0 8px;break-after:avoid}
+      .dx-resumen{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center;padding:14px 16px;border-radius:12px;background:#F5F7F8}.dx-resumen p{margin:0;font-size:13.5px;line-height:1.6}
+      .dx-isf{display:grid;place-items:center;text-align:center;width:104px;height:104px;border-radius:50%;border:8px solid;align-content:center}.dx-isf b{font:600 30px/1 "Roboto Serif",Georgia,serif}.dx-isf small{font-size:10px;color:#5A666B}.dx-isf span{font-size:11px;font-weight:700}
+      .dx-isf.dx-solida{border-color:#1E7B4A}.dx-isf.dx-estable{border-color:#5E9C6E}.dx-isf.dx-fragil{border-color:#B7791F}.dx-isf.dx-vulnerable{border-color:#B3261E}
+      .dx-dims{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}.dx-dim{display:grid;gap:3px;break-inside:avoid}.dx-dim>div:first-child{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12.5px}.dx-dim small{font-size:11px;color:#5A666B}
+      .dx-riel{height:8px;border-radius:4px;background:#EEF1F2}.dx-riel i{display:block;height:100%;border-radius:4px}
+      i.dx-solida{background:#1E7B4A}i.dx-estable{background:#5E9C6E}i.dx-fragil{background:#B7791F}i.dx-vulnerable{background:#B3261E}
+      .dx-nv{display:inline-block;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:700;color:#fff}.dx-nv.dx-solida{background:#1E7B4A}.dx-nv.dx-estable{background:#5E9C6E}.dx-nv.dx-fragil{background:#B7791F}.dx-nv.dx-vulnerable{background:#B3261E}
+      .dx-ayuda{font-size:12px;color:#5A666B;margin:0 0 8px;break-after:avoid}
+      .dx-rub{display:grid;border:1px solid #DCE2E4;border-radius:10px;overflow:hidden;font-size:11px;line-height:1.4}.dx-rub-f{display:grid;grid-template-columns:1.1fr repeat(4,1fr);break-inside:avoid}
+      .dx-rub-f>span{padding:7px 8px;border-top:1px solid #EEF1F2;border-left:1px solid #EEF1F2;position:relative}.dx-rub-f>span:first-child{border-left:0}
+      .dx-rub-cab>span{border-top:0;background:#F5F7F8;font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:#5A666B}.dx-rub-cab small{display:block;font-weight:400;text-transform:none}
+      .dx-rub-f>span:first-child b{display:block;font-size:11.5px}.dx-rub-f>span:first-child small{display:block;color:#5A666B}.dx-rub-f>span:first-child em{font-style:normal;font-weight:700;color:#1D4535}
+      .dx-rub-f>span.aqui{background:#FBF1DC;font-weight:600;box-shadow:inset 0 0 0 2px #B08A3E}.dx-rub-f>span.aqui i{display:block;margin-top:4px;font-style:normal;font-size:10px;font-weight:700;color:#6B2A1A}
+      .dx-etapas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}.dx-etapas li{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;border:1px solid #EEF1F2;break-inside:avoid;font-size:12px}
+      .dx-etapas li>span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:11px;background:#EEF1F2;color:#5A666B}.dx-etapas li.hecha>span{background:#1E7B4A;color:#fff}.dx-etapas li.ahora{border-color:#B08A3E;background:#FBF1DC}.dx-etapas li.ahora>span{background:#6B2A1A;color:#fff}
+      .dx-etapas small{display:block;color:#5A666B;font-size:11px}.dx-etapas em{font-style:normal;font-size:10px;font-weight:700;color:#6B2A1A}
+      .dx-par{margin:0 0 8px;font-size:12.5px;line-height:1.6;break-inside:avoid}.dx-dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+      .dx-lista{padding:10px 14px;border-radius:10px;break-inside:avoid}.dx-lista.ok{background:#E3F2E9}.dx-lista.bajo{background:#FBE4E2}.dx-lista h5{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}.dx-lista ul{margin:0;padding-left:18px;font-size:12px}
+      .dx-plan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.dx-plan>div{border:1px solid #DCE2E4;border-radius:10px;padding:10px 12px;break-inside:avoid}.dx-plan h5{margin:0 0 6px;font:600 13px "Roboto Serif",Georgia,serif;color:#6B2A1A}.dx-plan ol{margin:0;padding-left:18px;font-size:12px;display:grid;gap:6px}
+      .dx-proy{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}.dx-proy div{background:#F5F7F8;border-radius:10px;padding:8px 10px}.dx-proy span{display:block;font-size:11px;color:#5A666B}.dx-proy b{font-size:14px}
+      .dx-metodo{font-size:11px;color:#5A666B;border-top:1px solid #DCE2E4;padding-top:8px;margin-top:12px}
       .neg-c{border:1px solid #DCE2E4;border-radius:12px;padding:14px 16px;margin:10px 0;break-inside:avoid}.neg-c h3{margin:0 0 2px;font:600 16px "Roboto Serif",Georgia,serif}.leyenda{display:flex;gap:18px;font-size:12px;color:#5A666B;margin:4px 0 10px}.leyenda i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
       .barra{height:8px;border-radius:4px;background:#EEF1F2;overflow:hidden;min-width:120px}.barra i{display:block;height:100%;border-radius:4px;background:#3E5868}
       .dos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -1317,6 +1341,7 @@ function informeFinanciero(opc = {}) {
               <div class="kpis"><div class="kpi"><span>Ventas</span><b>${plata(s.ven)}</b></div><div class="kpi"><span>Utilidad bruta</span><b>${plata(s.bruta)}</b></div><div class="kpi"><span>Utilidad operativa</span><b class="${s.util < 0 ? "neg" : ""}">${plata(s.util)}</b></div><div class="kpi"><span>Margen</span><b>${margen == null ? "—" : Math.round(margen * 100) + " %"}</b></div></div>
               ${tabla(["Concepto", "Periodo"], [tr(["Ventas", plata(s.ven)]), tr(["Costos de lo vendido", plata(s.cos)]), tr(["Gastos de operación", plata(s.gas)]), tr(["Inversión", plata(s.inv)]), tr(["Pago a ti", plata(s.pag)]), tr(["Flujo de caja", `<span class="${s.caja < 0 ? "neg" : ""}">${plata(s.caja)}</span>`], "total"),
                 tr(["Activos del negocio", plata(n.activos)]), tr(["Pasivos del negocio", plata(n.pasivos)]), tr(["Patrimonio del negocio", plata(n.activos - n.pasivos)], "total")])}</div>`; }).join(""); })() : ""}
+        ${si("diagnostico") ? (() => { const dx = window.diagnosticoHtml?.(pref, { pdf: true }); return dx ? `<div class="dx-salto"></div>${h2("Análisis de tu salud financiera")}${dx}` : ""; })() : ""}
       </div>
       ${window.htmlContra ? htmlContra({ logo, sobre: "Sigue subiendo", lema: "Cada peso es un paso.<br>Tu libertad financiera<br>es una cumbre.",
         msj: "Estos números no te definen: te orientan. Revísalos cada mes, paga primero a tu futuro, sal de las deudas que solo cuestan y deja que tu dinero trabaje para tus sueños. La libertad financiera no llega de un salto; se construye con decisiones pequeñas, repetidas con constancia.",
