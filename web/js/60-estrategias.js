@@ -26,7 +26,7 @@
     fondo_6: ["6 meses de gastos fijos", c => $(c.fijosM * 6)], falta_1mes: ["Lo que falta para 1 mes de fondo", c => $(c.falta1)], falta_3meses: ["Lo que falta para 3 meses de fondo", c => $(c.falta3)],
     aporte_fondo: ["Aporte mensual sugerido al fondo", c => $(Math.max(c.falta3 / 12, c.ingM * 0.05))], excedente_fondo: ["Lo que pasa de 6 meses de fondo", c => $(c.emergencia - c.fijosM * 6)],
     deudas_consumo: ["Número de deudas de consumo", c => String(c.malas)], deuda_total: ["Total de deudas", c => $(c.deudaTotal)], libre_en: ["Mes en que quedas libre de deudas", c => c.libreEn || "sin fecha"],
-    metodo: ["Método de pago de deudas", c => c.metodo === "avalancha" ? "avalancha (primero la de mayor interés)" : "bola de nieve (primero la más pequeña)"],
+    metodo: ["Método de pago de deudas", c => ({ avalancha: "avalancha (primero la de mayor interés)", bola: "bola de nieve (primero la más pequeña)", flujo: "flujo de caja (primero la que libera más cuota)", hibrido: "híbrido (primero las que cierras en 3 meses, luego avalancha)", propio: "de tu propio orden" })[c.metodo] || "avalancha (primero la de mayor interés)"],
     deuda_objetivo: ["Deuda a la que va el extra", c => c.objetivo || "tu deuda objetivo"], abono_extra: ["Abono extra al mes", c => $(c.extra || c.ingM * 0.05)],
     dti_pct: ["Cuotas ÷ ingreso", c => P(c.dti)], endeuda_pct: ["Lo que debes ÷ lo que tienes", c => P(c.endeuda)], deuda_cara: ["Deuda más cara", c => c.cara || "—"], tasa_cara: ["Tasa de la deuda más cara", c => (c.tasaCara || 0) + " %"],
     deuda_liberada: ["Primera deuda que terminas", c => c.primeraLibre || "—"], cuota_liberada: ["Cuota que se libera", c => $(c.cuotaLibre)],

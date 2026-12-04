@@ -203,7 +203,11 @@
 
     // Las cifras de la persona para la biblioteca de estrategias, compromisos y pruebas de resistencia (editable en Moderación)
     const vidaM = gasM + genM, ordenPlan = deudas.filter(x => plan?.fin?.[x.id]).sort((a, b) => plan.fin[a.id] - plan.fin[b.id]);
-    const objetivo = (plan && malas.length ? malas.slice().sort((a, b) => dd.metodo === "avalancha" ? (Number(b.tasa) || 0) - (Number(a.tasa) || 0) : a.actual - b.actual)[0] : null);
+    // La deuda que recibe el dinero extra: la primera según el método elegido, entre TODAS las deudas, igual que el plan de pagos
+    const objetivo = (() => { if (!plan || !deudas.length) return null; const xs = deudas.map((x, k) => ({ x, b: x.actual, r: (Number(x.tasa) || 0) / 1200, min: Number(x.minimo) || 0, k })), ex = Number(dd.extra) || 0;
+      const ord = { avalancha: (a, b) => b.r - a.r || a.b - b.b, bola: (a, b) => a.b - b.b, flujo: (a, b) => (a.min > 0 ? a.b / a.min : Infinity) - (b.min > 0 ? b.b / b.min : Infinity) || b.r - a.r,
+        hibrido: (a, b) => { const q = d => d.b <= 3 * (d.min + Math.max(0, ex)); return (q(b) - q(a)) || (q(a) ? a.b - b.b : b.r - a.r || a.b - b.b); }, propio: (a, b) => a.k - b.k }[dd.metodo] || ((a, b) => b.r - a.r);
+      return xs.sort(ord)[0]?.x || null; })();
     const c = { niv: Object.fromEntries(dims.map(x => [x.k, x.idx])), ingM, gastoIng: r.gastoIng ?? 0, deficitM, amarilla, excesoAm, excesoVe, vivienda: (s.cat["gas:vivienda"] || 0) / s.ing,
       hormiga, hormigaM: M(s.cat["gas:hormiga"] || 0), suscM: M(s.cat["gas:suscripciones"] || 0), cons: r.tasaConstruye ?? 0, construyeM, fondo: r.fondo ?? 0, fijosM, emergencia, falta1, falta3,
       malas: malas.length, nDeudas: deudas.length, deudaTotal: r.pasivos || 0, libreEn: plan?.meses ? mesesDespues(plan.meses) : null, metodo: dd.metodo, objetivo: objetivo?.nombre, extra: Number(dd.extra) || 0,
