@@ -139,6 +139,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import kotlinx.serialization.builtins.serializer
 import java.time.YearMonth
 import java.time.format.TextStyle
 import java.util.Locale
@@ -405,7 +406,7 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
         val propia = libro.value.propias[Tipo.GAS.codigo]?.firstOrNull { it.c == cat }?.let { if (it.mo == "verde") Mochila.VERDE else Mochila.AMARILLA }
         val porDefecto = (propia ?: base ?: Mochila.AMARILLA).let { if (it == Mochila.VERDE) "verde" else "amarilla" }
         if (mo == porDefecto) actual.remove(cat) else actual[cat] = mo
-        poner("fin#mochilas", if (actual.isEmpty()) "" else kotlinx.serialization.json.Json.encodeToString(kotlinx.serialization.builtins.MapSerializer(kotlinx.serialization.builtins.serializer<String>(), kotlinx.serialization.builtins.serializer<String>()), actual))
+        poner("fin#mochilas", if (actual.isEmpty()) "" else kotlinx.serialization.json.Json.encodeToString(kotlinx.serialization.builtins.MapSerializer(String.serializer(), String.serializer()), actual))
     }
 
     // ---------------------------------------------------------------- Categorías propias
@@ -994,8 +995,8 @@ fun MochilasCard(s: Cuentas.Suma, plata: (Double) -> String) {
                             Text(nombreMochila(m) + " · " + descMochila(m), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                             Text(tx.asc(ex), style = MaterialTheme.typography.bodySmall)
                             Text("ⓘ " + tx.asc(co), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 4.dp))
-                            val va = cats(m).filter { it.third > 0 }
-                            if (va.isNotEmpty()) Text(tx.asc("vaAqui") + " " + va.joinToString(" · ") { "${nombreCategoria(it.first, it.second)} ${plata(it.third)}" },
+                            val va = cats(m).filter { it.third > 0 }.map { "${nombreCategoria(it.first, it.second)} ${plata(it.third)}" }
+                            if (va.isNotEmpty()) Text(tx.asc("vaAqui") + " " + va.joinToString(" · "),
                                 style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
                         }
                     }

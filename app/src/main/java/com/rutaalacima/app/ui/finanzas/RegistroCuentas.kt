@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -141,7 +142,7 @@ internal fun LazyListScope.registro(n: NivelCuentas.RegistroN, libro: Libro, pla
             }
             if (cat != null) androidx.compose.material3.InputChip(selected = true, onClick = { ir(NivelCuentas.RegistroN(e.codigo, f)) },
                 label = { Text(txR.asc("soloCat", "c" to nombreCategoria(Tipo.de(cat[0]), cat[1]))) },
-                trailingIcon = { Icon(androidx.compose.material.icons.Icons.Filled.Close, txR.asc("quitarFiltro"), Modifier.size(18.dp)) })
+                trailingIcon = { Icon(androidx.compose.material.icons.Icons.Filled.Clear, txR.asc("quitarFiltro"), Modifier.size(18.dp)) })
         }
     }
     item(key = "reg-sumas") { SumasRegistro(s, plata) }
