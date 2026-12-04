@@ -62,6 +62,9 @@ struct FinanzasVista: View {
                                 }
                             }
                             .buttonStyle(.plain)
+                            // Las tres mochilas y a dónde fue el dinero, de todo el libro (igual que el balance de la web y Android)
+                            MochilasHoja(prefijo: "")
+                            CategoriasHoja(prefijo: "", escala: .todo, fecha: Fecha.iso())
                             EntradasFinanzas()
                         }
                         .padding(.horizontal, 16).padding(.bottom, 24)
@@ -84,6 +87,7 @@ struct FinanzasVista: View {
                 case .negocios: NegociosVista()
                 case .negocio(let n, let lugar): NegocioVista(neg: n, lugar: lugar)
                 case .registro(let e, let f): RegistroFinVista(escala: e, fecha: Fecha.de(f) ?? Date())
+                case .registroCat(let e, let f, let c): RegistroFinVista(escala: e, fecha: Fecha.de(f) ?? Date(), cat: c)
                 }
             }
             .onChange(of: fase) { _, f in if f == .active { fin.revisarCierre() } else { fin.ultimoUso = min(fin.ultimoUso, Date()) } }
@@ -91,7 +95,7 @@ struct FinanzasVista: View {
     }
 }
 
-enum RutaFin: Hashable { case mes(String), dia(String), negocios, negocio(NegocioItem, String), registro(EscalaReg, String) }
+enum RutaFin: Hashable { case mes(String), dia(String), negocios, negocio(NegocioItem, String), registro(EscalaReg, String), registroCat(EscalaReg, String, String) }
 
 /// El mes actual en una hoja: lo disponible, lo que entró y salió, y «Registrar hoy».
 private struct ResumenMes: View {
@@ -148,6 +152,8 @@ private struct MesFin: View {
                     Label(L("reg_mes_btn", Fecha.nombreMes(Int(ym.suffix(2)) ?? 1).lowercased()), systemImage: "list.bullet.rectangle")
                 }
             } footer: { Text(L("reg_mes_btn_d")) }
+            Section { MochilasHoja(prefijo: ym).listRowInsets(EdgeInsets()).listRowBackground(Color.clear) }
+            Section { CategoriasHoja(prefijo: ym, escala: .mes, fecha: ym + "-01").listRowInsets(EdgeInsets()).listRowBackground(Color.clear) }
             Section(L("cu_dia_a_dia")) {
                 ForEach(dias, id: \.self) { f in
                     let x = Movs.totales(f)

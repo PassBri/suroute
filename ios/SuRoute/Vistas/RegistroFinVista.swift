@@ -4,9 +4,9 @@ import SwiftUI
 /// Cada tipo con su ícono y un color suave; arriba las sumas de cada tipo y el total disponible.
 /// Tocar una suma filtra la lista; tocar un movimiento abre su día para corregirlo.
 enum EscalaReg: String, CaseIterable, Identifiable, Hashable {
-    case anio, mes, semana, dia
+    case todo, anio, mes, semana, dia
     var id: String { rawValue }
-    var nombre: String { L("reg_" + rawValue) }
+    @MainActor var nombre: String { self == .todo ? Mochilas.asc("todoReg") : L("reg_" + rawValue) }
 }
 
 extension TipoMov {
@@ -31,6 +31,7 @@ enum RegistroFin {
     static func rango(_ e: EscalaReg, _ f: Date) -> (Date, Date) {
         let c = cal, d = c.startOfDay(for: f)
         switch e {
+        case .todo: return (Date(timeIntervalSince1970: -2_208_988_800), Date(timeIntervalSince1970: 32_503_680_000))
         case .dia: return (d, d)
         case .semana: let ini = c.dateInterval(of: .weekOfYear, for: d)!.start; return (ini, c.date(byAdding: .day, value: 6, to: ini)!)
         case .mes: let i = c.dateInterval(of: .month, for: d)!; return (i.start, c.date(byAdding: .day, value: -1, to: i.end)!)
@@ -38,12 +39,14 @@ enum RegistroFin {
         }
     }
     static func mover(_ e: EscalaReg, _ f: Date, _ n: Int) -> Date {
+        if e == .todo { return f }
         let comp: Calendar.Component = e == .dia ? .day : e == .semana ? .weekOfYear : e == .mes ? .month : .year
         return cal.date(byAdding: comp, value: n, to: f) ?? f
     }
     static func titulo(_ e: EscalaReg, _ f: Date) -> String {
         let (a, b) = rango(e, f)
         switch e {
+        case .todo: return Mochilas.asc("tituloTodo")
         case .anio: return String(cal.component(.year, from: f))
         case .mes: return Fecha.nombreMes(cal.component(.month, from: f)) + " " + String(cal.component(.year, from: f))
         case .dia: return f.formatted(.dateTime.weekday(.wide).day().month(.wide).year()).capitalizedPrimeraLetra
@@ -56,6 +59,8 @@ struct RegistroFinVista: View {
     @Environment(Almacen.self) private var a
     @State var escala: EscalaReg
     @State var fecha: Date
+    /// Filtro por categoría (viene de «¿A dónde fue tu dinero?»): "tipo:categoría".
+    @State var cat: String? = nil
     @State private var filtro: TipoMov?
     @State private var viejos = false
 
@@ -64,7 +69,7 @@ struct RegistroFinVista: View {
         let (ini, fin) = RegistroFin.rango(escala, fecha)
         let iniS = Fecha.iso(ini), finS = Fecha.iso(fin)
         let porDia: [(String, [Mov])] = Movs.dias(escala == .anio ? String(iniS.prefix(4)) : "").filter { $0 >= iniS && $0 <= finS }
-            .map { ($0, Movs.del($0)) }.filter { !$0.1.isEmpty }
+            .map { f in (f, Movs.del(f).filter { m in cat.map { "\(m.t):\(m.c)" == $0 } ?? true }) }.filter { !$0.1.isEmpty }
         let todos = porDia.flatMap(\.1)
         let suma: (TipoMov) -> Double = { t in todos.filter { $0.t == t.rawValue }.reduce(0) { $0 + $1.m } }
         let disp = suma(.ing) - suma(.gas) - suma(.aho) - suma(.inv) - suma(.gen)
@@ -84,6 +89,14 @@ struct RegistroFinVista: View {
                 }
                 .foregroundStyle(Tema.burdeos)
                 if hoy < iniS || hoy > finS { Button(L("hoy")) { fecha = Date() }.font(.subheadline).frame(maxWidth: .infinity) }
+                if let c = cat {
+                    let p = c.split(separator: ":", maxSplits: 1).map(String.init)
+                    Button { cat = nil } label: {
+                        Label(Mochilas.asc("soloCat", ["c": (TipoMov(rawValue: p[0]) ?? .gas).nombreCat(p.count > 1 ? p[1] : "otro")]), systemImage: "xmark.circle.fill")
+                            .font(.subheadline.weight(.medium)).padding(.horizontal, 12).padding(.vertical, 8).background(Tema.burdeos.opacity(0.12), in: Capsule())
+                    }
+                    .buttonStyle(.plain).accessibilityHint(Mochilas.asc("quitarFiltro"))
+                }
 
                 // Las sumas: una por tipo (toca para filtrar) y el total disponible
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {

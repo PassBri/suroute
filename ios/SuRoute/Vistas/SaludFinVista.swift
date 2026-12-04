@@ -31,7 +31,7 @@ enum SaludFin {
             porMes[ym] = ms
             switch m.t {
             case "ing": ing += m.m; if m.c == "pasivo" { pasivoIng += m.m }
-            case "gas": gas += m.m; if fijas.contains(m.c) { fijos += m.m }; if m.c == "deudas" { deudasPag += m.m }
+            case "gas": gas += m.m; if Mochilas.de(m.c) == "verde" { fijos += m.m }; if m.c == "deudas" { deudasPag += m.m }
             case "aho": aho += m.m
             case "inv": inv += m.m
             case "gen": gen += m.m
