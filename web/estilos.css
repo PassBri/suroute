@@ -2323,6 +2323,46 @@ html[data-modo-tarjetas="imagen"] :is(#md-s81 ~ .md-grilla-caja, .rb-81 .md-gril
   .ac-btn.texto:hover { background: color-mix(in srgb, var(--burdeos) 8%, transparent); }
 }
 /* Descarga: una franja discreta debajo, no compite con el código */
+/* Arriba a la derecha del acceso, sobre el cielo: el atajo corto a «Conoce SuRoute» */
+.ac-conoce-mini { position: absolute; top: 24px; right: 19px; z-index: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px 0 12px; border-radius: 999px;
+  background: var(--hoja); border: 1px solid color-mix(in srgb, var(--oro) 40%, transparent); color: var(--burdeos); font-size: 14px; font-weight: 600; text-decoration: none; touch-action: manipulation;
+  box-shadow: 0 1px 2px rgb(var(--sombra) / .12); }
+.ac-conoce-mini svg { width: 18px; height: 18px; fill: currentColor; }
+.ac-conoce-mini:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .ac-conoce-mini:hover { background: color-mix(in srgb, var(--burdeos) 8%, var(--hoja)); } }
+/* «Conoce SuRoute» en el acceso: una senda que se traza hasta la cumbre (el símbolo) y lleva a la presentación */
+.ac-conoce { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; margin-top: 16px; padding: 14px 18px 14px 14px; border-radius: 20px;
+  background: var(--hoja); color: var(--tinta); text-decoration: none; border: 1px solid color-mix(in srgb, var(--oro) 40%, transparent);
+  box-shadow: 0 1px 2px rgb(var(--sombra) / .1), 0 10px 28px -14px rgb(var(--sombra) / .35); transition: transform .16s cubic-bezier(.2,0,0,1), box-shadow .16s cubic-bezier(.2,0,0,1); }
+.ac-conoce-senda { width: 112px; height: 62px; flex: none; border-radius: 14px; background: color-mix(in srgb, var(--oro) 12%, var(--hoja)); display: grid; place-items: center; overflow: hidden; }
+.ac-conoce-senda svg { width: 100%; height: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ac-conoce-senda .base { stroke: color-mix(in srgb, var(--tinta) 18%, transparent); stroke-width: 2; }
+.ac-conoce-senda .trazo { stroke: var(--burdeos); stroke-width: 2.6; stroke-dasharray: 100; stroke-dashoffset: 0; }
+.ac-conoce-senda .cima path { stroke: var(--burdeos); stroke-width: 1.6; }
+.ac-conoce-senda .cima circle { fill: var(--burdeos); }
+@media (prefers-reduced-motion: no-preference) {
+  .ac-conoce-senda .trazo { animation: acSenda 1.8s .5s cubic-bezier(.2,0,0,1) both; }
+  .ac-conoce-senda .cima { transform-origin: 104px 12px; animation: acCima .5s 2.1s cubic-bezier(.2,0,0,1) both; }
+}
+@keyframes acSenda { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes acCima { from { opacity: 0; transform: translateY(4px) scale(.6); } to { opacity: 1; transform: none; } }
+.ac-conoce-txt { display: grid; gap: 2px; min-width: 0; }
+.ac-conoce-txt b { font: 600 17px/1.3 var(--font-titulo); color: var(--tinta); }
+.ac-conoce-txt span { font-size: 13.5px; line-height: 1.45; color: var(--tinta-suave); }
+.ac-conoce-ir { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; white-space: nowrap;
+  background: color-mix(in srgb, var(--burdeos) 12%, var(--hoja)); color: var(--burdeos); font-weight: 600; font-size: 14px; }
+.ac-conoce-ir svg { width: 18px; height: 18px; fill: currentColor; transition: transform .16s cubic-bezier(.2,0,0,1); }
+.ac-conoce:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+.ac-conoce:active { transform: scale(.99); }
+@media (hover: hover) and (pointer: fine) {
+  .ac-conoce:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgb(var(--sombra) / .12), 0 16px 36px -14px rgb(var(--sombra) / .4); }
+  .ac-conoce:hover .ac-conoce-ir svg { transform: translateX(3px); }
+}
+@media (max-width: 760px) {
+  .ac-conoce { grid-template-columns: auto 1fr; padding: 14px; gap: 14px; }
+  .ac-conoce-senda { width: 84px; height: 52px; }
+  .ac-conoce-ir { grid-column: 1 / -1; justify-content: center; width: 100%; }
+}
 .ac-descarga { display: flex; align-items: center; gap: 16px; margin-top: 16px; padding: 14px 16px 14px 20px; border-radius: 20px; background: color-mix(in srgb, var(--hoja) 88%, transparent); box-shadow: 0 1px 2px rgb(var(--sombra) / .1); }
 .ac-descarga-ic { width: 44px; height: 44px; flex: none; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--burdeos) 12%, var(--hoja)); color: var(--burdeos); }
 .ac-descarga-ic svg { width: 24px; height: 24px; fill: currentColor; }

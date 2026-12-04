@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://suroute.com"><img src="diseno/readme/portada.svg" alt="SuRoute · Summit Route. Encuentra tu cumbre y súbela paso a paso." width="100%"></a>
+  <a href="https://suroute.com"><img src="diseno/readme/portada.svg" alt="SuRoute · Summit Route. Planea tu vida y cúmplela, un paso cada día." width="100%"></a>
 </p>
 
 <p align="center">

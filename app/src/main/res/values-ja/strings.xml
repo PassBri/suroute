@@ -3478,4 +3478,8 @@
     <string name="fr_mes_ant">前の月</string>
     <string name="fr_mes_sig">次の月</string>
     <string name="fr_fin_hoy">今日のお金のことばが待っています：コインを投げよう</string>
+    <string name="marca_frase">人生を計画し、毎日一歩ずつ実現しよう。</string>
+    <string name="conoce_primera">SuRoute は初めてですか？</string>
+    <string name="conoce_txt">1分でメソッドの仕組みがわかります。</string>
+    <string name="conoce_boton">SuRoute を知る</string>
 </resources>

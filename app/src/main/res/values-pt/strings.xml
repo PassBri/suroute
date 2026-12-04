@@ -3478,4 +3478,8 @@
     <string name="fr_mes_ant">Mês anterior</string>
     <string name="fr_mes_sig">Próximo mês</string>
     <string name="fr_fin_hoy">Sua frase financeira de hoje espera: lance a moeda</string>
+    <string name="marca_frase">Planeje sua vida e cumpra-a, um passo por dia.</string>
+    <string name="conoce_primera">Primeira vez no SuRoute?</string>
+    <string name="conoce_txt">Veja como o método funciona em um minuto.</string>
+    <string name="conoce_boton">Conheça o SuRoute</string>
 </resources>

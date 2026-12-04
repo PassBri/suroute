@@ -3478,4 +3478,8 @@
     <string name="fr_mes_ant">上个月</string>
     <string name="fr_mes_sig">下个月</string>
     <string name="fr_fin_hoy">今天的财务之言在等你：抛出硬币</string>
+    <string name="marca_frase">规划你的人生，并每天一步把它实现。</string>
+    <string name="conoce_primera">第一次使用 SuRoute？</string>
+    <string name="conoce_txt">一分钟了解这套方法如何运作。</string>
+    <string name="conoce_boton">了解 SuRoute</string>
 </resources>

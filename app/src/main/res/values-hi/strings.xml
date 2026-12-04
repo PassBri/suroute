@@ -3478,4 +3478,8 @@
     <string name="fr_mes_ant">पिछला महीना</string>
     <string name="fr_mes_sig">अगला महीना</string>
     <string name="fr_fin_hoy">आज का वित्तीय वचन इंतज़ार कर रहा है: सिक्का उछालो</string>
+    <string name="marca_frase">अपने जीवन की योजना बनाएँ और उसे पूरा करें, हर दिन एक कदम।</string>
+    <string name="conoce_primera">SuRoute पर पहली बार?</string>
+    <string name="conoce_txt">एक मिनट में देखें कि यह तरीका कैसे काम करता है।</string>
+    <string name="conoce_boton">SuRoute को जानें</string>
 </resources>

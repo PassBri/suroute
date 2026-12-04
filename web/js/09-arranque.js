@@ -15,6 +15,7 @@ async function mostrarVincular() {
   clearInterval(sondeo); clearInterval(renovar);
   const real = !!Store.nube;
   $("pantallaVincular").innerHTML = `<div class="marca">${marca()}SuRoute Web</div>
+    <a class="ac-conoce-mini" href="conoce.html">${ic("brujula")}<span>¿Qué es SuRoute?</span></a>
     <div class="ac-tarjeta ac-vincular">
       <div class="ac-texto"><h1>Usa SuRoute en tu computador</h1>
         <p class="ac-sub">La misma app y la misma cuenta: lo que hagas aquí aparece en tu teléfono, y lo que hagas allá aparece aquí.</p>
@@ -34,10 +35,17 @@ async function mostrarVincular() {
         : `<div class="ac-botones"><button class="ac-btn lleno" data-acc-v="demo">Ver la demostración</button></div>
           <p class="ac-pie"><span class="pill">Demostración</span> Este sitio todavía no tiene el servidor de SuRoute configurado. Prueba la app con una ruta de ejemplo.</p>`}</div>
     </div>
+    <!-- Para quien llega por primera vez: una senda que se dibuja hasta la cumbre y lleva a «Conoce SuRoute» -->
+    <a class="ac-conoce" href="conoce.html" aria-label="¿Primera vez en SuRoute? Conoce SuRoute: planea tu vida y cúmplela, un paso cada día">
+      <span class="ac-conoce-senda" aria-hidden="true"><svg viewBox="0 -8 132 80">
+        <path class="base" d="M4 66L26 50L40 57L64 30L78 41L104 18L128 66"/><path class="trazo" pathLength="100" d="M4 66L26 50L40 57L64 30L78 41L104 18"/>
+        <g class="cima"><path d="M100.6 11.2A7.4 7.4 0 1 1 107.4 11.2" /><circle cx="104" cy="11.6" r="1.6"/></g></svg></span>
+      <span class="ac-conoce-txt"><b>¿Primera vez en SuRoute?</b><span>Planea tu vida y cúmplela, un paso cada día. Mira cómo funciona el método en un minuto.</span></span>
+      <span class="ac-conoce-ir">Conoce SuRoute ${ic("derecha")}</span></a>
     ${window.INSTALAR?.instalada?.() ? "" : `<div class="ac-descarga"><span class="ac-descarga-ic" aria-hidden="true">${ic("pc")}</span>
       <div><b>SuRoute para tu computador</b><span>En su propia ventana, con su sello en el menú de inicio o en el Dock. También para Android y iPhone.</span></div>
       <a class="ac-btn tonal" id="vDescargar" href="descargar.html">${ic("descargar")} Descargar</a></div>`}
-    <div class="v-extra"><a class="carta-releer" href="conoce.html">${ic("brujula")} Conoce SuRoute</a><button class="carta-releer" id="cartaReleer">${ic("candado")} Leer la carta de bienvenida</button>
+    <div class="v-extra"><button class="carta-releer" id="cartaReleer">${ic("candado")} Leer la carta de bienvenida</button>
     ${enlacesLegales()}</div>`;
   mostrar("vincular");
   $("cartaReleer").onclick = () => mostrarCarta(() => mostrarVincular());

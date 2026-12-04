@@ -84,11 +84,11 @@ Guía para llenar Play Console con respuestas que coinciden con lo que la app ha
 
 **Descripción breve (80 caracteres como máximo):**
 
-> Encuentra tu cumbre y súbela paso a paso: metas, hábitos y una comunidad que sube.
+> Planea tu vida y cúmplela, un paso cada día: tu cumbre, tus metas y tus hábitos.
 
 **Descripción completa:**
 
-> SuRoute es un método para descubrir tu cumbre personal —eso que le da sentido a tu vida— y subirla un paso cada día.
+> Planea tu vida y cúmplela, un paso cada día. SuRoute es el método Ruta a la Cima para descubrir tu cumbre personal —eso que le da sentido a tu vida— y subirla un paso cada día.
 >
 > TU RUTA
 > • Las guías del método Ruta a la Cima, con tus respuestas guardadas en tu teléfono.

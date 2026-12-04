@@ -28,6 +28,8 @@ struct Entrar: View {
                     VStack(spacing: 10) {
                         Image("Sello").resizable().scaledToFit().frame(width: 72, height: 72)
                         Text("SuRoute").font(Tema.serif(.largeTitle, .semibold))
+                        // La frase de SuRoute (la misma de la web y de Android)
+                        Text(L("marca_frase")).font(Tema.serif(.headline)).foregroundStyle(Tema.oro).multilineTextAlignment(.center)
                         Text(L(crear ? "ios_crear_sub" : "ios_entrar_sub")).font(.subheadline).foregroundStyle(Tema.tintaSuave).multilineTextAlignment(.center)
                     }
                     .frame(maxWidth: .infinity).padding(.vertical, 8)
@@ -76,6 +78,8 @@ struct Entrar: View {
                 } footer: {
                     if let mensaje { Text(mensaje).foregroundStyle(Tema.burdeos) }
                 }
+                // Para quien llega por primera vez: la presentación del método (igual que el acceso de la web)
+                Section { ConoceSuRouteTarjeta().padding(.vertical, 4) }
             }
             .fondoPapel()
             .onSubmit { foco = foco == .correo ? .clave : nil }

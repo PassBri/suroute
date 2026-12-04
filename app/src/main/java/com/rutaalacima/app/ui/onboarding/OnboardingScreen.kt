@@ -99,12 +99,17 @@ fun OnboardingScreen() {
                         modifier = Modifier.size(140.dp).align(Alignment.CenterHorizontally), tint = MaterialTheme.colorScheme.onSurface)
                     Text(stringResource(R.string.onb_bienvenida), style = MaterialTheme.typography.headlineMedium,
                         modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+                    // La frase de SuRoute (la misma de la web y del iPhone)
+                    Text(stringResource(R.string.marca_frase), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.secondary,
+                        modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
                     QuoteView(stringResource(R.string.onb_cita))
                     Text(
                         stringResource(R.string.onb_texto),
                         style = MaterialTheme.typography.bodyLarge,
                     )
                     Button(onClick = { paso = 1 }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.onb_comenzar)) }
+                    // Para quien llega por primera vez: la presentación del método en la web
+                    com.rutaalacima.app.ui.components.ConoceSuRouteCard(Modifier.padding(top = 8.dp))
                 }
                 1 -> {
                     Text(stringResource(R.string.onb_quien), style = MaterialTheme.typography.headlineSmall)

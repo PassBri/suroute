@@ -3478,4 +3478,8 @@
     <string name="fr_mes_ant">Previous month</string>
     <string name="fr_mes_sig">Next month</string>
     <string name="fr_fin_hoy">Today\'s financial phrase is waiting: toss the coin</string>
+    <string name="marca_frase">Plan your life and live it out, one step a day.</string>
+    <string name="conoce_primera">New to SuRoute?</string>
+    <string name="conoce_txt">See how the method works in one minute.</string>
+    <string name="conoce_boton">Discover SuRoute</string>
 </resources>

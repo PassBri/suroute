@@ -3482,4 +3482,8 @@
     <string name="fr_mes_ant">الشهر السابق</string>
     <string name="fr_mes_sig">الشهر التالي</string>
     <string name="fr_fin_hoy">عبارتك المالية لليوم تنتظرك: ارمِ العملة</string>
+    <string name="marca_frase">خطِّط لحياتك وحقِّقها، خطوة كل يوم.</string>
+    <string name="conoce_primera">أول مرة في SuRoute؟</string>
+    <string name="conoce_txt">شاهد كيف تعمل الطريقة في دقيقة واحدة.</string>
+    <string name="conoce_boton">تعرّف على SuRoute</string>
 </resources>

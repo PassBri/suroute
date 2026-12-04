@@ -3480,4 +3480,8 @@
     <string name="fr_mes_ant">Предыдущий месяц</string>
     <string name="fr_mes_sig">Следующий месяц</string>
     <string name="fr_fin_hoy">Твоя финансовая фраза дня ждёт: подбрось монету</string>
+    <string name="marca_frase">Спланируйте жизнь и воплотите её — шаг за шагом, каждый день.</string>
+    <string name="conoce_primera">Впервые в SuRoute?</string>
+    <string name="conoce_txt">За минуту узнайте, как работает метод.</string>
+    <string name="conoce_boton">Узнать о SuRoute</string>
 </resources>

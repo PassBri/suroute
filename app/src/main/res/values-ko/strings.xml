@@ -3478,4 +3478,8 @@
     <string name="fr_mes_ant">이전 달</string>
     <string name="fr_mes_sig">다음 달</string>
     <string name="fr_fin_hoy">오늘의 재정 문장이 기다린다: 동전을 던져라</string>
+    <string name="marca_frase">삶을 계획하고, 하루 한 걸음씩 이뤄 가세요.</string>
+    <string name="conoce_primera">SuRoute가 처음인가요?</string>
+    <string name="conoce_txt">1분 만에 이 방법이 어떻게 작동하는지 보세요.</string>
+    <string name="conoce_boton">SuRoute 알아보기</string>
 </resources>
