@@ -1,0 +1,235 @@
+import SwiftUI
+
+/// Las fichas de los indicadores y el diagnóstico de salud financiera (igual que Android y la web).
+/// Se ponen dentro de la lista de Salud financiera (SaludFinVista).
+private typealias D = DiagnosticoFin
+
+private func colorNivel(_ i: Int) -> Color { [Tema.ok, Color(red: 0.37, green: 0.61, blue: 0.43), Color(red: 0.72, green: 0.47, blue: 0.12), Tema.burdeos][min(max(i, 0), 3)] }
+private func colorEst(_ e: SaludFin.Estado) -> Color { e == .ok ? Tema.ok : e == .medio ? Tema.oro : e == .bajo ? Tema.burdeos : Tema.tintaSuave }
+
+/// Un indicador que se abre para mostrar qué es, para qué sirve, su fórmula con tus cifras y su rúbrica.
+struct IndicadorFichaVista: View {
+    let i: SaludFin.Indicador; let r: SaludFin.Resultado
+    var body: some View {
+        DisclosureGroup {
+            if let f = D.ficha(i.clave) {
+                VStack(alignment: .leading, spacing: 8) {
+                    (Text(D.ui("fQue") + " ").bold() + Text(f["que"] as? String ?? "")).font(.subheadline)
+                    (Text(D.ui("fPara") + " ").bold() + Text(f["para"] as? String ?? "")).font(.subheadline)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(D.ui("fFormula").uppercased()).font(.caption2).foregroundStyle(Tema.tintaSuave)
+                        Text(f["formula"] as? String ?? "").font(.subheadline)
+                        if let c = calc() {
+                            Text(D.ui("fCifras").uppercased()).font(.caption2).foregroundStyle(Tema.tintaSuave).padding(.top, 4)
+                            Text("\(c) = \(SaludFin.valor(i))").font(.subheadline.weight(.medium))
+                        }
+                    }
+                    .padding(10).frame(maxWidth: .infinity, alignment: .leading).background(Tema.hoja2, in: RoundedRectangle(cornerRadius: 12))
+                    let rub = f["rub"] as? [[String]] ?? []
+                    if !rub.isEmpty { Text(D.ui("fRubrica").uppercased()).font(.caption2).foregroundStyle(Tema.tintaSuave) }
+                    ForEach(rub, id: \.self) { fila in
+                        let e: SaludFin.Estado = fila.first == "ok" ? .ok : fila.first == "medio" ? .medio : .bajo, aqui = e == i.estado
+                        VStack(alignment: .leading, spacing: 3) {
+                            HStack {
+                                Text(D.s("estados", fila.first ?? "")).font(.caption.weight(.semibold)).foregroundStyle(colorEst(e))
+                                Text(fila.count > 1 ? fila[1] : "").font(.caption.weight(.semibold))
+                                Spacer()
+                                if aqui { Text(D.ui("estasAqui")).font(.caption2.weight(.semibold)).padding(.horizontal, 8).padding(.vertical, 2).background(Tema.burdeos, in: Capsule()).foregroundStyle(Tema.sobreColor) }
+                            }
+                            Text(fila.last ?? "").font(.caption).foregroundStyle(aqui ? Tema.tinta : Tema.tintaSuave)
+                        }
+                        .padding(8).frame(maxWidth: .infinity, alignment: .leading)
+                        .background(aqui ? Tema.oroSuave : .clear, in: RoundedRectangle(cornerRadius: 10))
+                        .overlay(RoundedRectangle(cornerRadius: 10).stroke(aqui ? Tema.oro : Tema.linea))
+                    }
+                    if let n = f["nota"] as? String { Text(n).font(.caption).foregroundStyle(Tema.tintaSuave) }
+                }
+                .padding(.vertical, 4)
+            }
+        } label: {
+            HStack {
+                Image(systemName: i.estado == .ok ? "checkmark.circle.fill" : i.estado == .medio ? "exclamationmark.circle.fill" : "xmark.circle.fill").foregroundStyle(colorEst(i.estado))
+                Text(L("cu_ind_" + i.clave)).font(.subheadline)
+                Spacer()
+                Text(SaludFin.valor(i)).font(.subheadline.monospacedDigit().weight(.semibold))
+            }
+            .accessibilityElement(children: .combine)
+        }
+    }
+    private func calc() -> String? {
+        guard let d = r.det else { return nil }
+        func m(_ v: Double) -> String { Plata.texto(v / max(1, d.meses)) }
+        let fondo = r.indicadores.first { $0.clave == "fondo" }?.valor
+        switch i.clave {
+        case "flujo": return "(\(m(r.ing)) − \(m(r.egresos))) ÷ \(m(r.ing))"
+        case "liquidez": return "\(m(r.ing)) ÷ \(m(r.egresos))"
+        case "ahorro": return "\(m(d.aho)) ÷ \(m(r.ing))"
+        case "construye": return "(\(m(d.aho)) + \(m(d.inv))) ÷ \(m(r.ing))"
+        case "gasto": return "\(m(d.gas)) ÷ \(m(r.ing))"
+        case "dti": return "\(Plata.texto(d.deudaMes)) ÷ \(m(r.ing))"
+        case "fondo": return fondo.map { "\(Plata.texto($0 * d.fijos / max(1, d.meses))) ÷ \(m(d.fijos))" }
+        case "endeuda": return r.activos > 0 ? "\(Plata.texto(r.pasivos)) ÷ \(Plata.texto(r.activos))" : nil
+        case "pasivos": return "\(m(d.pasivoIng)) ÷ \(m(r.ing))"
+        case "libertad": return "\(m(d.pasivoIng)) ÷ \(m(d.gas))"
+        case "netoing": return "(\(Plata.texto(r.activos)) − \(Plata.texto(r.pasivos))) ÷ (\(m(r.ing)) × 12)"
+        default: return nil
+        }
+    }
+}
+
+/// El diagnóstico completo, en secciones de la lista.
+struct DiagnosticoSecciones: View {
+    let d: DiagnosticoFin.Resultado; let r: SaludFin.Resultado
+    @State private var abiertas: Set<String> = []
+    private var niveles: [String] { D.lista("niveles") }
+    private func nivel(_ i: Int) -> String { niveles.indices.contains(i) ? niveles[i] : "" }
+
+    var body: some View {
+        Section {
+            HStack(alignment: .top, spacing: 14) {
+                ZStack {
+                    Circle().stroke(colorNivel(d.nivel), lineWidth: 7)
+                    VStack(spacing: 0) { Text("\(d.isf)").font(Tema.serif(.title2, .semibold)); Text(nivel(d.nivel)).font(.caption2.weight(.semibold)) }
+                }
+                .frame(width: 80, height: 80)
+                Text(d.resumen).font(.subheadline)
+            }
+            .padding(.vertical, 4)
+        } header: { Text(D.ui("titulo")) } footer: { Text(D.ui("subtitulo")) }
+
+        Section(D.ui("hDims")) {
+            ForEach(d.dims) { x in
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack { Text(x.t).font(.subheadline.weight(.medium)); Spacer(); Text(nivel(x.idx)).font(.caption.weight(.semibold)).foregroundStyle(colorNivel(x.idx)) }
+                    ProgressView(value: Double(x.p), total: 100).tint(colorNivel(x.idx))
+                    Text("\(x.p) / 100").font(.caption2).foregroundStyle(Tema.tintaSuave)
+                }
+            }
+        }
+        Section { ForEach(d.dims) { x in
+            DisclosureGroup(isExpanded: Binding(get: { abiertas.contains(x.k) }, set: { if $0 { abiertas.insert(x.k) } else { abiertas.remove(x.k) } })) {
+                ForEach(Array(x.desc.enumerated()), id: \.offset) { i, t in
+                    if i != x.idx { VStack(alignment: .leading, spacing: 2) { Text(nivel(i)).font(.caption.weight(.semibold)).foregroundStyle(colorNivel(i)); Text(t).font(.caption).foregroundStyle(Tema.tintaSuave) } }
+                }
+            } label: {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(x.t).font(.subheadline.weight(.semibold)); Text(x.q).font(.caption).foregroundStyle(Tema.tintaSuave)
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack { Text(nivel(x.idx)).font(.caption.weight(.semibold)).foregroundStyle(colorNivel(x.idx)); Spacer()
+                            Text(D.ui("estasAqui")).font(.caption2.weight(.semibold)).padding(.horizontal, 8).padding(.vertical, 2).background(Tema.burdeos, in: Capsule()).foregroundStyle(Tema.sobreColor) }
+                        Text(x.desc.indices.contains(x.idx) ? x.desc[x.idx] : "").font(.caption)
+                    }
+                    .padding(8).background(Tema.oroSuave, in: RoundedRectangle(cornerRadius: 10))
+                }
+            }
+        } } header: { Text(D.ui("hRubrica")) } footer: { Text(D.ui("ayudaRubrica")) }
+
+        Section { ForEach(d.etapas) { e in
+            HStack(spacing: 10) {
+                ZStack { Circle().fill(e.hecha ? Tema.ok : e.ahora ? Tema.burdeos : Tema.linea)
+                    if e.hecha { Image(systemName: "checkmark").font(.caption.bold()).foregroundStyle(.white) } else { Text("\(e.n + 1)").font(.caption.bold()).foregroundStyle(e.ahora ? Tema.sobreColor : Tema.tintaSuave) } }
+                    .frame(width: 26, height: 26)
+                VStack(alignment: .leading) { Text(e.t).font(.subheadline.weight(.medium)); Text(e.a).font(.caption).foregroundStyle(Tema.tintaSuave) }
+                Spacer()
+                if e.ahora { Text(D.ui("estasAqui")).font(.caption2.weight(.semibold)).foregroundStyle(Tema.burdeos) }
+            }
+            .listRowBackground(e.ahora ? Tema.oroSuave : nil)
+        } } header: { Text(D.ui("hEtapa")) } footer: { Text(D.ui("ayudaEtapa")) }
+
+        Section(D.ui("hPorDim")) {
+            ForEach(Array(d.porDim.enumerated()), id: \.offset) { _, x in (Text(x.0 + " ").bold() + Text(x.1)).font(.subheadline) }
+            if !d.fortalezas.isEmpty { VStack(alignment: .leading, spacing: 3) { Text(D.ui("hBien")).font(.subheadline.weight(.semibold)).foregroundStyle(Tema.ok)
+                ForEach(d.fortalezas, id: \.self) { k in if let i = r.indicadores.first(where: { $0.clave == k }) { Text("• " + L("cu_ind_" + k) + ": " + SaludFin.valor(i)).font(.caption) } } } }
+            if !d.alertas.isEmpty { VStack(alignment: .leading, spacing: 3) { Text(D.ui("hAlertas")).font(.subheadline.weight(.semibold)).foregroundStyle(Tema.burdeos)
+                ForEach(d.alertas, id: \.self) { Text("• " + $0).font(.caption) } } }
+        }
+
+        Section { ForEach(d.mochilas) { m in
+            VStack(alignment: .leading, spacing: 4) {
+                HStack { Text(m.nombre).font(.subheadline); Spacer(); Image(systemName: m.ok ? "checkmark.circle.fill" : "exclamationmark.circle.fill").foregroundStyle(m.ok ? Tema.ok : Tema.oro) }
+                ProgressView(value: min(1, m.v)).tint(m.k == "verde" ? Tema.ok : m.k == "amarilla" ? Tema.oro : Tema.burdeos)
+                Text(m.txt).font(.caption).foregroundStyle(Tema.tintaSuave)
+            }
+        } } header: { Text(D.ui("hMochilas")) } footer: { Text(D.ui("ayudaMochilas")) }
+
+        if !d.cats.isEmpty { Section { ForEach(d.cats) { c in
+            VStack(alignment: .leading, spacing: 3) {
+                HStack { Text(c.nombre).font(.subheadline.weight(.medium)); Spacer(); Text("\(Plata.texto(c.mes)) · \(D.P(c.pctIng))").font(.caption.monospacedDigit()) }
+                Text(c.txt + (c.tope.map { "  (" + D.llenar(D.ui("tope"), ["v": D.P($0)]) + ")" } ?? "")).font(.caption).foregroundStyle(c.alto ? Tema.burdeos : Tema.tintaSuave)
+            }
+        } } header: { Text(D.ui("hCats")) } footer: { Text(D.ui("ayudaCats")) } }
+
+        Section(D.ui("hTendencia")) {
+            if let t = d.tendencia {
+                HStack { ForEach(t) { x in VStack(alignment: .leading, spacing: 2) { Text(x.nombre).font(.caption2).foregroundStyle(Tema.tintaSuave)
+                    Text(x.v.map { ($0 >= 0 ? "+" : "−") + D.P(abs($0)) } ?? "—").font(.headline).foregroundStyle(x.v.map { ($0 >= 0) == x.subeBien ? Tema.ok : Tema.burdeos } ?? Tema.tinta) }.frame(maxWidth: .infinity, alignment: .leading) } }
+                Text(D.ui("tendSub")).font(.caption2).foregroundStyle(Tema.tintaSuave)
+            } else { Text(D.ui("tendFalta")).font(.caption).foregroundStyle(Tema.tintaSuave) }
+            if !d.estabilidad.isEmpty { Text(d.estabilidad).font(.subheadline) }
+        }
+
+        Section { ForEach(d.estres) { e in
+            HStack(alignment: .top, spacing: 10) {
+                Image(systemName: e.estado == .ok ? "checkmark.circle.fill" : e.estado == .medio ? "exclamationmark.circle.fill" : "xmark.circle.fill").foregroundStyle(colorEst(e.estado))
+                VStack(alignment: .leading, spacing: 2) { Text(e.titulo).font(.subheadline.weight(.medium)); Text(e.txt).font(.caption).foregroundStyle(Tema.tintaSuave) }
+            }
+        } } header: { Text(D.ui("hEstres")) } footer: { Text(D.ui("ayudaEstres")) }
+
+        if let di = d.deudas { Section {
+            HStack { VStack(alignment: .leading) { Text(D.ui("deudaTotal")).font(.caption2).foregroundStyle(Tema.tintaSuave); Text(Plata.texto(di.total)).font(.headline) }; Spacer()
+                VStack(alignment: .trailing) { Text(D.ui("deudaInt")).font(.caption2).foregroundStyle(Tema.tintaSuave); Text(Plata.texto(di.intMes)).font(.headline) } }
+            ForEach(di.filas) { f in VStack(alignment: .leading, spacing: 2) {
+                HStack { Text(f.nombre).font(.subheadline.weight(.medium)); Spacer(); Text(D.ui(f.buena ? "buena" : "consumo")).font(.caption2).foregroundStyle(Tema.tintaSuave) }
+                Text("\(D.ui("colDebes")): \(Plata.texto(f.saldo)) · \(D.ui("colTasa")): \(f.tasa > 0 ? D.N1(f.tasa) + " %" : D.ui("sinDato"))").font(.caption)
+                Text("\(D.ui("colCuota")): \(f.cuota > 0 ? Plata.texto(f.cuota) : "—") · \(D.ui("colIntMes")): \(f.tasa > 0 ? Plata.texto(f.intMes) : "—") · \(D.ui("colLibre")): \(f.libreEn ?? "—")").font(.caption).foregroundStyle(Tema.tintaSuave)
+            } }
+        } header: { Text(D.ui("hDeudas")) } footer: { Text(di.nota) } }
+
+        if !d.metas.isEmpty { Section { ForEach(d.metas) { m in
+            HStack { VStack(alignment: .leading) { Text(m.nombre).font(.subheadline.weight(.medium)); Text(m.estado).font(.caption).foregroundStyle(Tema.tintaSuave) }; Spacer()
+                VStack(alignment: .trailing) { Text(D.P(m.avance)).font(.subheadline.monospacedDigit()); Text(m.aporte).font(.caption2).foregroundStyle(Tema.tintaSuave) } }
+        } } header: { Text(D.ui("hMetas")) } footer: { Text(d.metasNota) } }
+
+        ForEach(Array(d.plan.enumerated()), id: \.offset) { n, hz in
+            Section { ForEach(hz.1) { e in
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(e.titulo).font(.subheadline.weight(.semibold)); Text(e.dim).font(.caption2).foregroundStyle(Tema.tintaSuave)
+                    Text(e.por).font(.subheadline)
+                    ForEach(e.pasos, id: \.self) { p in HStack(alignment: .top, spacing: 8) { Image(systemName: "square").font(.caption).foregroundStyle(Tema.tintaSuave); Text(p).font(.caption) } }
+                    (Text(D.ui("funciona") + " ").bold() + Text(e.mide)).font(.caption)
+                    Text(D.ui("fuente") + " " + e.fuente).font(.caption2).foregroundStyle(Tema.tintaSuave)
+                }
+                .padding(.vertical, 4)
+            } } header: { Text(n == 0 ? D.ui("hPlan") + " · " + hz.0 : hz.0) } footer: { if n == 0 { Text(D.ui("ayudaPlan")) } }
+        }
+
+        Section { if d.hitos.isEmpty { Text(D.ui("rutaVacia")).font(.caption).foregroundStyle(Tema.tintaSuave) }
+            ForEach(d.hitos) { h in HStack(alignment: .top, spacing: 10) { Circle().fill(Tema.burdeos).frame(width: 9, height: 9).padding(.top, 5)
+                VStack(alignment: .leading, spacing: 1) { Text(h.fecha.capitalized).font(.caption.weight(.semibold)).foregroundStyle(Tema.burdeos); Text(h.txt).font(.subheadline); Text(h.cuando).font(.caption2).foregroundStyle(Tema.tintaSuave) } } }
+        } header: { Text(D.ui("hRuta")) } footer: { Text(D.ui("ayudaRuta")) }
+
+        Section { Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 6) {
+            GridRow { Text(D.ui("colDentro")); Text(D.ui("colIgual")); Text(D.ui("colPlan")) }.font(.caption2).foregroundStyle(Tema.tintaSuave)
+            GridRow { Text(D.ui("hoy")).bold(); Text(Plata.texto(d.netoHoy)); Text(Plata.texto(d.netoHoy)) }.font(.caption)
+            ForEach(d.escenarios) { e in GridRow { Text(e.nombre).bold(); Text(Plata.texto(e.igual)); Text(Plata.texto(e.plan)).bold().foregroundStyle(Tema.ok) }.font(.caption) }
+        } } header: { Text(D.ui("hEscenarios")) } footer: { Text(D.ui("ayudaEscenarios")) }
+
+        Section { ForEach(d.escalones) { e in VStack(alignment: .leading, spacing: 2) {
+            Text(e.t + (e.ok ? "  " + D.ui("logrado") : "")).font(.subheadline.weight(.semibold)).foregroundStyle(e.ok ? Tema.ok : Tema.tinta)
+            Text(e.mes).font(.caption); Text(e.cap).font(.caption2).foregroundStyle(Tema.tintaSuave) } }
+        } header: { Text(D.ui("hEscalones")) } footer: { Text(d.escalonesAyuda) }
+
+        Section { ForEach(Array(d.compromisos.enumerated()), id: \.offset) { i, c in
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(alignment: .top) { Text("\(i + 1).").bold(); Text(c.texto); Spacer(); Image(systemName: "square").foregroundStyle(Tema.tintaSuave) }.font(.subheadline)
+                Text("\(D.ui("colFrec")): \(c.frec) · \(D.ui("colMetaC")): \(c.meta)").font(.caption2).foregroundStyle(Tema.tintaSuave)
+            }
+        }
+            Text("\(D.ui("revision")): \(d.revision)").font(.subheadline.weight(.medium))
+        } header: { Text(D.ui("hComp")) } footer: { Text(D.ui("ayudaComp")) }
+
+        Section { Text(d.confianza).font(.caption)
+            ForEach(Array(d.glosario.enumerated()), id: \.offset) { _, g in (Text(g.0 + ". ").bold() + Text(g.1)).font(.caption) }
+        } header: { Text(D.ui("hGlosario")) } footer: { Text(d.metodo) }
+    }
+}

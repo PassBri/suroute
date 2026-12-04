@@ -35,6 +35,10 @@ targets:
       - path: ../app/src/main/assets/preguntas
         type: folder
         buildPhase: resources
+      # El diagnóstico de salud financiera en 12 idiomas (los mismos de Android)
+      - path: ../app/src/main/assets/diagnostico
+        type: folder
+        buildPhase: resources
     configFiles:
       Debug: Config/SuRoute.xcconfig
       Release: Config/SuRoute.xcconfig

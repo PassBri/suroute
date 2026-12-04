@@ -7,7 +7,12 @@ import SwiftUI
 enum SaludFin {
     enum Estado { case ok, medio, bajo, na }
     struct Indicador: Identifiable { let clave: String; let valor: Double; let estado: Estado; var id: String { clave } }
-    struct Resultado { let indicadores: [Indicador]; let isf: Int?; let ing: Double; let egresos: Double; let activos: Double; let pasivos: Double }
+    /// Lo que necesita el diagnóstico (DiagnosticoFin.swift): las sumas del periodo, por categoría y por mes.
+    struct MesSuma { let ym: String; var ing = 0.0, gas = 0.0, aho = 0.0, inv = 0.0, gen = 0.0; var disp: Double { ing - gas - aho - inv - gen } }
+    struct Detalle { let meses: Double; let gas, aho, inv, gen, fijos, pasivoIng, deudaMes: Double; let actual: Bool; let cats: [String: Double]
+        let porMes: [MesSuma]; let diasConAlgo, diasPeriodo: Int; let deudas: [Deudas.Hoy] }
+    struct Resultado { let indicadores: [Indicador]; let isf: Int?; let ing: Double; let egresos: Double; let activos: Double; let pasivos: Double; var det: Detalle? = nil
+        var neto: Double { activos - pasivos } }
     static let fijas = ["alimentacion", "vivienda", "servicios", "transporte", "salud", "deudas"]
 
     static func de(_ a: Almacen, anio: Int?) -> Resultado {
@@ -17,7 +22,13 @@ enum SaludFin {
             return todas.filter { ms.contains(String($0.prefix(7))) }
         }()
         var ing = 0.0, gas = 0.0, aho = 0.0, inv = 0.0, gen = 0.0, fijos = 0.0, pasivoIng = 0.0, deudasPag = 0.0
-        for f in rango { for m in Movs.del(f) {
+        var cats: [String: Double] = [:], porMes: [String: MesSuma] = [:], diasConAlgo = 0
+        for f in rango { let movs = Movs.del(f); if !movs.isEmpty { diasConAlgo += 1 }
+            for m in movs {
+            cats["\(m.t):\(m.c)", default: 0] += m.m
+            let ym = String(f.prefix(7)); var ms = porMes[ym] ?? MesSuma(ym: ym)
+            switch m.t { case "ing": ms.ing += m.m; case "gas": ms.gas += m.m; case "aho": ms.aho += m.m; case "inv": ms.inv += m.m; case "gen": ms.gen += m.m; default: break }
+            porMes[ym] = ms
             switch m.t {
             case "ing": ing += m.m; if m.c == "pasivo" { pasivoIng += m.m }
             case "gas": gas += m.m; if fijas.contains(m.c) { fijos += m.m }; if m.c == "deudas" { deudasPag += m.m }
@@ -68,7 +79,11 @@ enum SaludFin {
             (actual ? (totalActivos - pasivos >= 0 ? 1 : 0) : nil, 1), (lin(libertad, 0, 1), 0.5), (lin(liqCorr, 0.5, 1), 1), (lin(rendAct, 0, 0.04), 0.5)]
         let validas = partes.compactMap { p in p.0.map { ($0, p.1) } }
         let isf = !validas.isEmpty && ing > 0 ? Int((validas.reduce(0) { $0 + $1.0 * $1.1 } / validas.reduce(0) { $0 + $1.1 } * 100).rounded()) : nil
-        return Resultado(indicadores: ind, isf: isf, ing: ing, egresos: egresos, activos: totalActivos, pasivos: pasivos)
+        let diasPeriodo = porMes.keys.reduce(0) { t, ym in let p = ym.split(separator: "-").compactMap { Int($0) }
+            guard p.count == 2, let d = Fecha.cal.date(from: DateComponents(year: p[0], month: p[1])) else { return t + 30 }; return t + (Fecha.cal.range(of: .day, in: .month, for: d)?.count ?? 30) }
+        let det = Detalle(meses: meses, gas: gas, aho: aho, inv: inv, gen: gen, fijos: fijos, pasivoIng: pasivoIng, deudaMes: deudaMes, actual: actual, cats: cats,
+                          porMes: porMes.values.sorted { $0.ym < $1.ym }, diasConAlgo: diasConAlgo, diasPeriodo: diasPeriodo, deudas: ds)
+        return Resultado(indicadores: ind, isf: isf, ing: ing, egresos: egresos, activos: totalActivos, pasivos: pasivos, det: det)
     }
     static func valor(_ i: Indicador) -> String {
         switch i.clave {
@@ -110,17 +125,11 @@ struct SaludFinVista: View {
                     .padding(.vertical, 6)
                 } footer: { Text(L("cu_isf_escala")) }
                 Section {
-                    ForEach(r.indicadores) { i in
-                        HStack {
-                            Image(systemName: i.estado == .ok ? "checkmark.circle.fill" : i.estado == .medio ? "exclamationmark.circle.fill" : "xmark.circle.fill")
-                                .foregroundStyle(i.estado == .ok ? Tema.ok : i.estado == .medio ? Tema.oro : Tema.burdeos)
-                            Text(L("cu_ind_" + i.clave)).font(.subheadline)
-                            Spacer()
-                            Text(SaludFin.valor(i)).font(.subheadline.monospacedDigit().weight(.semibold))
-                        }
-                        .accessibilityElement(children: .combine)
-                    }
+                    // Cada indicador se abre: qué es, para qué sirve, la fórmula con tus cifras y la rúbrica
+                    ForEach(r.indicadores) { i in IndicadorFichaVista(i: i, r: r) }
                 }
+                // El diagnóstico automático (rúbrica, etapa, plan de acción, ruta en el tiempo y compromisos)
+                if let d = DiagnosticoFin.de(r) { DiagnosticoSecciones(d: d, r: r) }
             }
         }
         .fondoPapel()

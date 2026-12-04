@@ -197,11 +197,13 @@ enum Deudas {
         }
     }
     /// Mes a mes: cada deuda suma su interés, se pagan los mínimos y lo que sobra va a la que elige el método.
-    static func plan(_ l: [Hoy], metodo: String, extra: Double) -> (meses: Int?, interes: Double) {
+    static func plan(_ l: [Hoy], metodo: String, extra: Double) -> (meses: Int?, interes: Double) { let p = planFin(l, metodo: metodo, extra: extra); return (p.meses, p.interes) }
+    /// El plan con el mes en que termina cada deuda (para la ruta en el tiempo del diagnóstico).
+    static func planFin(_ l: [Hoy], metodo: String, extra: Double) -> (meses: Int?, interes: Double, fin: [String: Int]) {
         final class D { let id: String; var b: Double; let r, min: Double; let k: Int
             init(_ id: String, _ b: Double, _ r: Double, _ min: Double, _ k: Int) { self.id = id; self.b = b; self.r = r; self.min = min; self.k = k } }
         let ds = l.filter { $0.actual > 0.005 }.enumerated().map { D($1.deuda.id, $1.actual, $1.deuda.tasa / 1200, $1.deuda.minimo, $0) }
-        guard !ds.isEmpty else { return (0, 0) }
+        guard !ds.isEmpty else { return (0, 0, [:]) }
         let ex = max(0, extra)
         func rapida(_ d: D) -> Bool { d.b <= 3 * (d.min + ex) }
         func antes(_ a: D, _ b: D) -> Bool {
@@ -213,15 +215,16 @@ enum Deudas {
             default: return a.r != b.r ? a.r > b.r : a.b < b.b
             }
         }
-        var mes = 0, interes = 0.0
+        var mes = 0, interes = 0.0, fin: [String: Int] = [:]
         while ds.contains(where: { $0.b > 0.005 }) && mes < 600 {
             mes += 1
             for d in ds where d.b > 0.005 { let i = d.b * d.r; d.b += i; interes += i }
             var bolsa = ex
             for d in ds { if d.b > 0.005 { let p = min(d.min, d.b); d.b -= p; bolsa += d.min - p } else { bolsa += d.min } }
             for d in ds.filter({ $0.b > 0.005 }).sorted(by: antes) { if bolsa <= 0.005 { break }; let p = min(bolsa, d.b); d.b -= p; bolsa -= p }
+            for d in ds where d.b <= 0.005 && fin[d.id] == nil { fin[d.id] = mes }
         }
-        return (ds.allSatisfy { $0.b <= 0.005 } ? mes : nil, interes)
+        return (ds.allSatisfy { $0.b <= 0.005 } ? mes : nil, interes, fin)
     }
     /// Un pago: se anota hoy como gasto en «Pago de deudas» con la deuda que baja.
     static func pagar(_ x: Deuda, _ v: Double) {
