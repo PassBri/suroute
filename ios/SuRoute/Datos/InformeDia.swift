@@ -152,8 +152,8 @@ enum InformesPdf {
         let tt = T.t(e == .todo ? "regTodo" : e == .anio ? "regAnio" : e == .mes ? "regMes" : e == .semana ? "regSemana" : "regDia")
         let p = TapasInforme.Portada(lado: T.t("ascenso"), sobre: T.t("regMov"), titulo: tt, anio: titulo, citaTit: T.t("dispPeriodo"),
             cita: esc("\(Plata.texto(disp)) · \(tx("reg", "nMovs", ["n": xs.count]))"),
-            ficha: [(T.t("titular"), pf.nombre.isEmpty ? "—" : pf.nombre), (T.t("ingresos"), Plata.texto(suma("ing"))), (T.t("gastos"), Plata.texto(suma("gas"))), (T.t("ahoInv"), Plata.texto(suma("aho") + suma("inv")))])
-        return await T.pdf(registroHtml(e, f, cat: cat), nombre: "SuRoute-registro-\(Fecha.iso(f))", tema: .verde,
+            ficha: [(T.t("titular"), pf.nombre.isEmpty ? "—" : pf.nombre), (T.t("periodo"), titulo), (T.t("ingresos"), Plata.texto(suma("ing"))), (T.t("gastos"), Plata.texto(suma("gas"))), (T.t("ahoInv"), Plata.texto(suma("aho") + suma("inv")))])
+        return await T.pdf(T.conFirmas(registroHtml(e, f, cat: cat), sec: "fin", doc: "\(T.t("regMov")) · \(titulo)", acento: "#1D4535"), nombre: "SuRoute-registro-\(Fecha.iso(f))", tema: .verde,
                            cab: ("SuRoute · \(T.t("ascenso")) · \(titulo)", T.t("regMov")), portada: p, contra: T.contraFin("msjReg"))
     }
 }

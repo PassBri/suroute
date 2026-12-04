@@ -378,7 +378,7 @@ enum InformeFin {
         let p = TapasInforme.Portada(lado: T.t("ascenso"), sobre: T.t("infFin"), titulo: T.t("tituloFin"), anio: periodo,
             citaTit: nivel.map { T.t("tuNivel", ["n": L($0)]) } ?? T.t("partida"), cita: esc(nivel.map { L($0 + "_d") } ?? T.t("partidaTxt")),
             ficha: [(T.t("titular"), pf.nombre.isEmpty ? "—" : pf.nombre), (T.t("emitido"), T.hoyLargo), (T.t("isf"), r.isf.map { "\($0) %" } ?? "—"), (T.t("patrimonio"), Plata.texto(r.neto))])
-        return await T.pdf(html(anio: anio, secs: secs), nombre: "SuRoute-analisis-financiero.pdf", tema: .verde,
+        return await T.pdf(T.conFirmas(html(anio: anio, secs: secs), sec: "fin", doc: "\(t("titulo")) · \(periodo)", acento: "#1D4535"), nombre: "SuRoute-analisis-financiero.pdf", tema: .verde,
                            cab: ("SuRoute · \(T.t("ascenso")) · \(periodo)", t("titulo")), portada: p, contra: T.contraFin("msjFin"))
     }
 }
@@ -390,10 +390,15 @@ struct InformeVista: View {
     @State private var secs: Set<String> = InformeFin.elegidas
     @State private var url: URL?
     @State private var armando = false
+    @State private var firmas = false
     var body: some View {
         let _ = a.version
         List {
             Section { Text(InformeFin.t("dlgAyuda")).font(.subheadline).foregroundStyle(Tema.tintaSuave) }
+            Section {
+                Button { firmas = true } label: { Label(TapasInforme.grupo("fir", "boton"), systemImage: "signature") }
+            }
+            .sheet(isPresented: $firmas) { FirmasVista(sec: "fin") }
             Section(InformeFin.t("periodo")) {
                 Picker(InformeFin.t("periodo"), selection: $anio) {
                     Text(InformeFin.t("ultimos12")).tag(Int?.none)

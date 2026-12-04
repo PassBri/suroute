@@ -65,6 +65,10 @@ enum TapasInforme {
         .contra-firma{margin:22px 0 0;font:italic 600 16px Georgia,serif;color:#E8C98A}
         .contra-pie{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;border-top:.75px solid rgb(201 151 59/.6)}
         .contra-pie img{height:24px}.contra-pie span{font:500 8px sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#E8C98A}
+        .tapa-dueno{margin:0 0 14px;text-align:center}.tapa-dueno small{display:block;font:600 7.5px sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#E8C98A}
+        .tapa-dueno b{display:block;margin-top:5px;font:italic 500 21px/1.2 Georgia,serif;color:#FBF4E6}.tapa-dueno i{display:block;width:34px;height:1px;background:#C9973B;margin:10px auto 0}
+        .contra-frase{margin:0;max-width:420px}.contra-frase small{display:block;margin-bottom:8px;font:600 8px sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#E8C98A}
+        .contra-frase p{margin:0;font:italic 500 15px/1.55 Georgia,serif;color:#FBF4E6}.contra-frase cite{display:block;margin-top:8px;font:500 10px sans-serif;font-style:normal;color:#E8C98A}
         """
     }
     private static func doc(_ t: Tema, _ cuerpo: String) -> String {
@@ -79,8 +83,13 @@ enum TapasInforme {
         if !p.anio.isEmpty { h += "<p class=\"tapa-anio\">\(esc(p.anio))</p>" }
         h += "<i class=\"tapa-regla\"></i>"
         if !p.cita.isEmpty { h += "<blockquote><small>\(esc(p.citaTit))</small>\(p.cita)</blockquote>" }
-        h += "</div><dl class=\"tapa-ficha\">"
-        for (a, b) in p.ficha { h += "<div><dt>\(esc(a))</dt><dd>\(esc(b))</dd></div>" }
+        h += "</div>"
+        // El nombre completo del titular va en su propia línea, elegante, sobre la ficha
+        let dueno = nombreInforme
+        if !dueno.isEmpty { h += "<div class=\"tapa-dueno\"><small>\(esc(grupo("fir", "titularInforme")))</small><b>\(esc(dueno))</b><i></i></div>" }
+        let ficha = p.ficha.filter { $0.0 != t("titular") }
+        h += "<dl class=\"tapa-ficha\" style=\"grid-template-columns:repeat(\(max(1, ficha.count)),1fr)\">"
+        for (a, b) in ficha { h += "<div><dt>\(esc(a))</dt><dd>\(esc(b))</dd></div>" }
         h += "</dl></div></section>"
         return doc(t, h)
     }
@@ -88,12 +97,56 @@ enum TapasInforme {
         var h = "<section class=\"tapa contra\"><div class=\"tapa-mapa\">" + archivo("mapa", "svg") + "</div><div class=\"tapa-in\"><div class=\"tapa-centro\">"
         h += "<svg class=\"contra-sello\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"30\" r=\"24\" fill=\"none\" stroke=\"#F0D9A6\" stroke-width=\"2.4\" stroke-dasharray=\"140 12\" transform=\"rotate(100 32 30)\"/><circle cx=\"32\" cy=\"57\" r=\"3.2\" fill=\"#C9973B\"/></svg>"
         h += "<p class=\"tapa-sobre\">\(esc(c.sobre))</p><p class=\"contra-lema\">\(c.lema)</p><i class=\"tapa-regla\"></i>"
-        h += "<p class=\"contra-msj\">\(esc(c.msj))</p><p class=\"contra-firma\">\(esc(c.firma))</p></div>"
+        if let f = Frases.delDia() {
+            h += "<div class=\"contra-frase\"><small>\(esc(grupo("fir", "mensajeDia"))) · \(esc(Date().formatted(.dateTime.day().month(.wide))))</small><p>«\(esc(f.t))»</p>"
+            if !f.libro.isEmpty { h += "<cite>— \(esc(f.libro))</cite>" }
+            h += "</div>"
+        } else { h += "<p class=\"contra-msj\">\(esc(c.msj))</p>" }
+        h += "<p class=\"contra-firma\">\(esc(c.firma))</p></div>"
         h += "<footer class=\"contra-pie\"><img src=\"\(logo)\" alt=\"SuRoute\"><span>suroute.com · Método Ruta a la Cima</span></footer></div></section>"
         return doc(t, h)
     }
     static func contraRuta(_ msj: String) -> Contra { Contra(sobre: t("sigue"), lema: t("lemaRuta"), msj: t(msj), firma: t("firma")) }
     static func contraFin(_ msj: String) -> Contra { Contra(sobre: t("sigue"), lema: t("lemaFin"), msj: t(msj), firma: t("firma")) }
+
+    // MARK: Firmas y nombre (respuestas del cuaderno «informe», las mismas de la web y Android)
+    /// El nombre completo de «Firmas y nombre»; si no lo ha escrito, el del perfil.
+    static var nombreInforme: String {
+        let n = Almacen.shared.respuesta("informe#nombre").trimmingCharacters(in: .whitespacesAndNewlines)
+        return n.isEmpty ? Perfil(Almacen.shared).nombre.trimmingCharacters(in: .whitespacesAndNewlines) : n
+    }
+    static let cssFirmas = """
+    .control{border:1px solid var(--ac,#6B2A1A);border-radius:10px;overflow:hidden;page-break-inside:avoid;margin-top:6px}
+    .control-cab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;background:#FBF8F2;color:var(--ac,#6B2A1A);border-bottom:1px solid var(--ac,#6B2A1A);font:500 9px sans-serif;letter-spacing:.06em;text-transform:uppercase}.control-cab span:first-child{font-weight:700}
+    .control table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0}.control th,.control td{border-bottom:1px solid #E8DCC4;border-right:1px solid #E8DCC4;padding:7px 10px;text-align:left;vertical-align:middle}
+    .control th:last-child,.control td:last-child{border-right:0}.control tbody tr:last-child th,.control tbody tr:last-child td{border-bottom:0}
+    .control thead th{background:#FBF8F2;font:500 9px sans-serif;color:#86683A;text-transform:uppercase}.control thead th:first-child{width:30%}.control thead th.fe{width:18%}
+    .control tbody th{background:#FBF8F2;font-weight:400}.control tbody th b{display:block;font:600 12px Georgia,serif;color:var(--ac,#6B2A1A)}.control tbody th small{display:block;font-size:9.5px;color:#5A666B}
+    .control tbody td{height:58px;font:500 11px Georgia,serif;color:#1D2427}.control td.fi img{display:block;max-height:48px;max-width:100%;margin:0 auto}
+    .firmas-sec{page-break-inside:avoid;margin-top:20px}.firmas-sec h2{margin-top:0}
+    """
+    /// El cuadro «Control de firmas» de una sección (ruta, brujula o fin).
+    static func controlFirmas(_ sec: String, doc: String, fecha: String, acento: String) -> String {
+        let a = Almacen.shared
+        let det = grupo("fir", sec == "brujula" ? "elaboroBru" : sec == "fin" ? "elaboroFin" : "elaboroRuta")
+        func img(_ rol: String) -> String { let v = a.respuesta("informe#firma#\(sec)#\(rol)"); return v.hasPrefix("data:image/") ? "<img src=\"\(v)\" alt=\"\">" : "" }
+        func fila(_ rol: String, _ d: String, _ n: String, _ f: String) -> String {
+            "<tr><th><b>\(esc(rol))</b><small>\(esc(d))</small></th><td>\(esc(n))</td><td class=\"fi\">\(f)</td><td>\(f.isEmpty ? "" : esc(fecha))</td></tr>"
+        }
+        let rev = a.respuesta("informe#reviso#\(sec)").trimmingCharacters(in: .whitespacesAndNewlines)
+        var h = "<div class=\"control\" style=\"--ac:\(acento)\"><div class=\"control-cab\"><span>\(esc(grupo("bru", "control")))</span><span>\(esc(doc)) · \(esc(grupo("bru", "emitidoEl", ["f": fecha])))</span></div>"
+        h += "<table><thead><tr><th>\(esc(grupo("bru", "rol")))</th><th>\(esc(grupo("bru", "nombre")))</th><th>\(esc(grupo("bru", "firmaCol")))</th><th class=\"fe\">\(esc(grupo("bru", "fecha")))</th></tr></thead><tbody>"
+        h += fila(grupo("bru", "elaboro"), det, nombreInforme, img("elaboro"))
+        h += fila(grupo("bru", "reviso"), grupo("bru", "revisoD"), rev, img("reviso"))
+        return h + "</tbody></table></div>"
+    }
+    /// Pone la sección «Mis firmas» (con su estilo) al final de un cuerpo HTML.
+    static func conFirmas(_ html: String, sec: String, doc: String, acento: String) -> String {
+        let seccion = "<section class=\"firmas-sec\"><h2>\(esc(grupo("fir", "misFirmas")))</h2>\(controlFirmas(sec, doc: doc, fecha: hoyLargo, acento: acento))</section>"
+        var h = html.replacingOccurrences(of: "</head>", with: "<style>\(cssFirmas)</style></head>")
+        h = h.contains("</body>") ? h.replacingOccurrences(of: "</body>", with: seccion + "</body>") : h + seccion
+        return h
+    }
 
     /// El PDF completo: portada, el cuerpo con encabezado y pie en cada hoja, y la contraportada.
     static func pdf(_ cuerpo: String, nombre: String, tema: Tema, cab: (String, String), portada p: Portada, contra c: Contra?) async -> URL? {
@@ -108,7 +161,8 @@ enum TapasInforme {
         let pf = Perfil(Almacen.shared)
         let p = Portada(lado: t("metodo"), sobre: t("infRuta"), titulo: esc(titulo), anio: periodo, citaTit: t("miCumbre"), cita: esc(pf.cumbre),
                         ficha: [(t("titular"), pf.nombre.isEmpty ? "—" : pf.nombre), (t("periodo"), titulo), (t("emitido"), hoyLargo), (t("documento"), t("infRuta"))])
-        return await pdf(cuerpo, nombre: nombre, tema: .burdeos, cab: ("SuRoute · \(t("infRuta")) · \(periodo)", titulo), portada: p, contra: contraRuta("msjRuta"))
+        let html = conFirmas(cuerpo, sec: "ruta", doc: "\(grupo("fir", "secRuta")) · \(titulo)", acento: "#6B2A1A")
+        return await pdf(html, nombre: nombre, tema: .burdeos, cab: ("SuRoute · \(t("infRuta")) · \(periodo)", titulo), portada: p, contra: contraRuta("msjRuta"))
     }
 }
 

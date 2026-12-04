@@ -82,11 +82,8 @@ enum InformeBrujula {
         cartaH += "<div class=\"carta-papel\"><small>\(b("carta", ["a": anioMetas]))</small>"
         if parrafos.isEmpty { cartaH += "<p class=\"suave\">\(b("sinCarta", ["a": anioMetas]))</p><div class=\"renglones\">" + String(repeating: "<i></i>", count: 6) + "</div>" } else { cartaH += parrafos }
         cartaH += "</div></section>"
-        func fila(_ rol: String, _ det: String) -> String { "<tr><th><b>\(rol)</b><small>\(det)</small></th><td></td><td></td><td></td></tr>" }
         var firma = "<section class=\"firma\"><p class=\"compromiso\">\(b("compromiso")) <b>\(esc(cumbre))</b></p>"
-        firma += "<div class=\"control\"><div class=\"control-cab\"><span>\(b("control"))</span><span>Brújula 1·9·81 · \(esc(periodo)) · \(b("emitidoEl", ["f": TapasInforme.hoyLargo]))</span></div>"
-        firma += "<table><thead><tr><th>\(b("rol"))</th><th>\(b("nombre"))</th><th>\(b("firmaCol"))</th><th class=\"fe\">\(b("fecha"))</th></tr></thead><tbody>"
-        firma += fila(b("elaboro"), b("elaboroD")) + fila(b("reviso"), b("revisoD")) + "</tbody></table></div></section>"
+        firma += TapasInforme.controlFirmas("brujula", doc: "Brújula 1·9·81 · \(periodo)", fecha: TapasInforme.hoyLargo, acento: "#6B2A1A") + "</section>"
 
         var cuerpo = h2(b("comoVoy"))
         cuerpo += "<div class=\"kpis\"><div class=\"kpi\"><span>\(b("avance"))</span><b>\(pctC) %</b></div>"
@@ -149,5 +146,5 @@ enum InformeBrujula {
     .control tbody th{background:#FBF8F2;font-weight:400}.control tbody th b{display:block;font:600 12px Georgia,serif;color:#6B2A1A}.control tbody th small{display:block;font-size:9.5px;color:#5A666B}
     .control tbody td{height:58px}.nota{margin-top:14px;padding-top:8px;border-top:1px solid #DCE2E4;font-size:9.5px;color:#5A666B}
     .salto{page-break-before:always}
-    """
+    """ + TapasInforme.cssFirmas
 }

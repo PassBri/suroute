@@ -10,6 +10,7 @@ struct BrujulaVista: View {
     @State private var editando: EditarPaso?
     @State private var pdf: URL?
     @State private var armando = false
+    @State private var firmas = false
     init(abrir81: Bool = false) { _capa = State(initialValue: abrir81 ? 81 : 9) }
 
     var body: some View {
@@ -66,10 +67,14 @@ struct BrujulaVista: View {
                     .disabled(armando)
                     .accessibilityLabel(TapasInforme.grupo("bru", "descargar"))
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { firmas = true } label: { Image(systemName: "signature") }.accessibilityLabel(TapasInforme.grupo("fir", "boton"))
+                }
                 ToolbarItem(placement: .topBarTrailing) { BotonPerfil() }
             }
             .sheet(item: $editando) { e in EditorPaso(b: b, e: e).presentationDetents([.medium]) }
             .sheet(item: $pdf) { HojaCompartir(url: $0) }
+            .sheet(isPresented: $firmas) { FirmasVista(sec: "brujula") }
         }
     }
 }

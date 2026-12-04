@@ -45,6 +45,7 @@ struct EvaluacionVista: View {
     @State private var mes = Fecha.mes
     @State private var pdf: URL?
     @State private var armando = false
+    @State private var firmas = false
     var body: some View {
         let _ = a.version
         List {
@@ -68,9 +69,11 @@ struct EvaluacionVista: View {
                 } label: { if armando { ProgressView() } else { Image(systemName: "arrow.down.circle") } }
                 .disabled(armando)
                 .accessibilityLabel(L("ev_pdf"))
+                Button { firmas = true } label: { Image(systemName: "signature") }.accessibilityLabel(TapasInforme.grupo("fir", "boton"))
             }
         }
         .sheet(item: $pdf) { HojaCompartir(url: $0) }
+        .sheet(isPresented: $firmas) { FirmasVista(sec: "ruta") }
     }
 
     /// El informe del mes o del año en PDF, con las portadas de Mi ruta (igual que Android).
