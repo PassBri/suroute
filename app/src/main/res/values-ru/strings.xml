@@ -3695,4 +3695,15 @@
     <string name="inf_este_mes">Этот месяц</string>
     <string name="inf_meses_nota">В месяцах с точкой есть записи.</string>
     <string name="inf_solo_mes">Разделы не выбраны: будут сводка, баланс и записи по дням за выбранные месяцы.</string>
+    <string name="aj_btn">Настроить расходы</string>
+    <string name="aj_t">Настройте расходы</string>
+    <string name="aj_d">Месячные лимиты для каждого кармана по среднему за %1$d мес. с данными: необходимое до 50 %% поступлений, переменное до 30 %%. Фиксированные расходы и закреплённые карманы не сокращаются.</string>
+    <string name="aj_suma">Предложено %1$s из возможных %2$s в месяц</string>
+    <string name="aj_fila">Среднее %1$s · текущий лимит %2$s</string>
+    <string name="aj_sin">без лимита</string>
+    <string name="aj_nota">Карманы без лимита отмечены. Уже заданный лимит меняется, только если вы его отметите. Потом при записи расхода «Хватит?» предупредит по этим лимитам.</string>
+    <string name="aj_aplicar">Применить %1$d</string>
+    <string name="aj_listo">Готово: применено лимитов — %1$d.</string>
+    <string name="aj_vacio">Запишите хотя бы месяц доходов и расходов, чтобы мы предложили лимиты.</string>
+    <string name="aj_entendido">Понятно</string>
 </resources>

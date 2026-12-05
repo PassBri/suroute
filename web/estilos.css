@@ -6729,3 +6729,19 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .dlg-inf-fin .dif-aviso { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--burdeos-suave, #F3E3DC); color: var(--burdeos); font-size: 13px; font-weight: 500; }
 .dlg-inf-fin button[value=ok]:disabled { opacity: .5; cursor: not-allowed; }
 .dlg-inf-fin .dif-aviso.info { background: var(--hoja-2, #F3EDE0); color: var(--tinta); }
+
+/* Ajustar mis gastos: topes sugeridos para aplicar */
+.dlg-ajustar { max-width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain; }
+.aj-t { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+.aj-t th, .aj-t td { padding: 7px 6px; border-bottom: 1px solid var(--linea); text-align: left; }
+.aj-t thead th { font: 600 11px Roboto, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-suave); }
+.aj-t .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.aj-t .aj-g th { padding-top: 14px; font: 600 14px var(--font-titulo, Georgia, serif); }
+.aj-t label { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; }
+.aj-t input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--burdeos); }
+.aj-nota { font-size: 13px; margin: 10px 0 0; }
+.aj-t small { white-space: nowrap; }
+@media (max-width: 520px) { .aj-t tr:not(.aj-g):not(.aj-aviso) > :is(:nth-child(2), :nth-child(4)) { display: none; } .aj-t .aj-g > th { white-space: normal; } }
+.aj-t .aj-aviso td { font-size: 13px; color: color-mix(in srgb, var(--oro, #C9973B) 45%, var(--tinta)); background: color-mix(in srgb, var(--oro, #C9973B) 12%, var(--hoja)); }
+.aj-t .aj-suma { display: block; margin-top: 2px; font: 400 12.5px Roboto, sans-serif; color: var(--tinta-suave); }
+.aj-t .aj-suma.mal { color: color-mix(in srgb, var(--oro, #C9973B) 45%, var(--tinta)); font-weight: 500; }

@@ -3693,4 +3693,15 @@
     <string name="inf_este_mes">इस महीने</string>
     <string name="inf_meses_nota">बिंदु वाले महीनों में लेन-देन दर्ज हैं।</string>
     <string name="inf_solo_mes">कोई भाग नहीं चुना: चुने गए महीनों का सार, बैलेंस और हर दिन का हर लेन-देन होगा।</string>
+    <string name="aj_btn">मेरे खर्च समायोजित करें</string>
+    <string name="aj_t">अपने खर्च समायोजित करें</string>
+    <string name="aj_d">डेटा वाले %1$d महीनों के औसत से हर जेब की मासिक सीमा: ज़रूरी खर्च आय के 50%% तक और बदलते खर्च 30%% तक। तय खर्च और पिन वाली जेबें नहीं घटतीं।</string>
+    <string name="aj_suma">सुझाव %1$s, महीने में संभव %2$s</string>
+    <string name="aj_fila">औसत %1$s · मौजूदा सीमा %2$s</string>
+    <string name="aj_sin">कोई सीमा नहीं</string>
+    <string name="aj_nota">बिना सीमा वाली जेबें चुनी हुई हैं। आपकी पहले से रखी सीमा तभी बदलेगी जब आप उसे चुनें। फिर खर्च दर्ज करते समय «क्या पूरा पड़ेगा?» इन सीमाओं से बताएगा।</string>
+    <string name="aj_aplicar">%1$d लागू करें</string>
+    <string name="aj_listo">हो गया: %1$d सीमाएँ लागू हुईं।</string>
+    <string name="aj_vacio">सीमाएँ सुझाने के लिए कम से कम एक महीने की आय और खर्च दर्ज करें।</string>
+    <string name="aj_entendido">समझ गया</string>
 </resources>

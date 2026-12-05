@@ -3702,4 +3702,15 @@
     <string name="inf_este_mes">Este mes</string>
     <string name="inf_meses_nota">Los meses con punto tienen movimientos anotados.</string>
     <string name="inf_solo_mes">Sin secciones marcadas: llevará el resumen, el balance y el día a día con cada movimiento de los meses elegidos.</string>
+    <string name="aj_btn">Ajustar mis gastos</string>
+    <string name="aj_t">Ajusta tus gastos</string>
+    <string name="aj_d">Topes del mes para cada bolsillo, con tu promedio de %1$d meses con datos: lo esencial hasta el 50 %% de lo que entra y lo variable hasta el 30 %%. Tus cuentas fijas y los bolsillos con pin no se recortan.</string>
+    <string name="aj_suma">Sugerido %1$s de %2$s posibles al mes</string>
+    <string name="aj_fila">Promedio %1$s · tope actual %2$s</string>
+    <string name="aj_sin">sin tope</string>
+    <string name="aj_nota">Se marcan los bolsillos sin tope. Un tope que ya pusiste solo cambia si lo marcas. Luego, al anotar un gasto, «¿me alcanza?» te avisa con estos topes.</string>
+    <string name="aj_aplicar">Aplicar %1$d</string>
+    <string name="aj_listo">Listo: %1$d topes aplicados.</string>
+    <string name="aj_vacio">Anota al menos un mes de ingresos y gastos para sugerirte topes.</string>
+    <string name="aj_entendido">Entendido</string>
 </resources>

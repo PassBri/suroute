@@ -7,6 +7,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,6 +25,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material.icons.filled.DeleteOutline
@@ -111,6 +114,7 @@ fun MontanaFinancieraCard(s: Cuentas.Suma, libro: Libro, plata: (Double) -> Stri
     }
 }
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun Bolso(t: Tipo, abierto: Boolean, s: Cuentas.Suma, libro: Libro, plata: (Double) -> String, vm: CuentasViewModel, modifier: Modifier, meses: Int, anual: Boolean, alTocar: () -> Unit) {
     val ctxB = LocalContext.current
@@ -142,7 +146,11 @@ private fun Bolso(t: Tipo, abierto: Boolean, s: Cuentas.Suma, libro: Libro, plat
                 }
                 if (t == Tipo.AHO && !anual) GastosDelAnio(libro, plata, vm)
                 var nuevo by remember { mutableStateOf(false) }
-                if (!anual) Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (!anual) FlowRow(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    // Ajustar mis gastos: los topes sugeridos del informe, para aplicarlos de un toque
+                    var ajustar by remember { mutableStateOf(false) }
+                    if (t == Tipo.GAS) FilledTonalButton(onClick = { ajustar = true }) { Icon(Icons.Filled.Tune, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text(stringResource(R.string.aj_btn)) }
+                    if (ajustar) AjustarGastosDialogo(libro, plata, vm) { ajustar = false }
                     TextButton(onClick = { nuevo = true }) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text(stringResource(R.string.bo_agregar)) }
                     val q = libro.quitados[t.codigo].orEmpty()
                     if (q.isNotEmpty()) TextButton(onClick = { vm.recuperarBolsillos(t); com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(ctxB.getString(R.string.bo_recuperados)) }) {

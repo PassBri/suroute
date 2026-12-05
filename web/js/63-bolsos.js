@@ -181,7 +181,7 @@ window.bolsosHoja = function (ym, s, meses = 1, enAnio = false) {
         <span class="bol-nom"><b>${nombre}</b><small>${papel}</small></span>
         <span class="bol-tot"><b>${plata(total)}</b>${suma ? `<small>${esTope ? "tope" : "meta"} ${plata(suma)}</small>` : ""}</span>${ic(abierto ? "arriba" : "abajo")}</button>
       ${abierto ? `<ul class="bol-lista${anual ? " anual" : ""}">${filas}</ul>${t === "aho" && !anual ? anualesHtml() : ""}${anual ? "" : `
-        <div class="bol-pie"><button type="button" class="btn mini" data-acc="ascCrearCat" data-arg="${t}">${ic("mas")} Agregar bolsillo</button>
+        <div class="bol-pie">${esTope ? `<button type="button" class="btn mini lleno" data-acc="bolAjustar">${ic("grafica")} Ajustar mis gastos</button>` : ""}<button type="button" class="btn mini" data-acc="ascCrearCat" data-arg="${t}">${ic("mas")} Agregar bolsillo</button>
           ${quitados.length ? `<button type="button" class="btn mini texto" data-acc="bolRecuperar" data-arg="${t}">${ic("deshacer")} Recuperar eliminados (${quitados.length})</button>` : ""}</div>`}` : ""}
     </section>`;
   };
@@ -193,6 +193,43 @@ window.bolsosHoja = function (ym, s, meses = 1, enAnio = false) {
 Object.assign(ACC, {
   bolPagate(el) { responder(ASC.WB, "fin#pagate", String(Number(el.value) || 10)); toast(`Te pagas primero el ${el.value} % de lo que entra`); },
   bolEstilo(_, k) { elegirEstiloBol(k); },
+  /* Ajustar mis gastos: la misma división del informe («Cómo dividir tus gastos») convertida en topes del mes.
+   * Con los últimos 12 meses: lo esencial hasta el 50 % de lo que entra, lo variable hasta el 30 %, los fijos sin recortar.
+   * Se marca para aplicar lo que no tiene tope; un tope que la persona ya puso solo cambia si ella lo marca. */
+  bolAjustar() {
+    document.getElementById("dlgAjustar")?.remove();
+    const ymH = iso(hoyFecha()).slice(0, 7), ms = Array.from({ length: 12 }, (_, i) => { const d = new Date(Number(ymH.slice(0, 4)), Number(ymH.slice(5)) - 1 - i, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; }).reverse();
+    const dd = habitosDatos(ms), tp = topesFin(), mil = v => Math.round(v / 1000) * 1000;
+    // Lo fijo se toma de las cuentas fijas de este mes (un fijo nuevo no se diluye en el promedio); lo variable, del promedio recortado
+    const fijoMes = c => fijosDatos().filter(f => f.t === "gas" && f.c === c).reduce((a, f) => a + fijoEnMeses(f, [ymH], false), 0);
+    const filas = dd.ingT ? dd.grupos.flatMap(g => g.filas.map(x => { const fm = fijoMes(x.c), prom = Math.round(x.real / dd.n);
+      const variable = Math.max(0, x.tope - x.fijoP) / dd.n, sug = x.fija && !x.fijoP ? Math.max(prom, fm) : fm + variable;
+      return { ...x, verde: g.m === "verde", prom, sug: Math.max(1000, mil(sug)), act: tp["gas:" + x.c] || 0 }; })) : [];
+    const d = document.createElement("dialog"); d.id = "dlgAjustar"; d.className = "dlg-inf dlg-ajustar";
+    const fila = x => `<tr><td><label><input type="checkbox" name="aj" value="${esc(x.c)}" data-v="${x.sug}" ${x.act ? "" : "checked"}><span>${esc(x.nom)}${x.fija ? ' <small class="suave">· fijo</small>' : ""}</span></label></td>
+      <td class="n">${plata(x.prom)}</td><td class="n"><b>${plata(x.sug)}</b></td><td class="n ${x.act && x.act !== x.sug ? "" : "suave"}">${x.act ? plata(x.act) : "sin tope"}</td></tr>`;
+    d.innerHTML = `<form method="dialog"><div class="dif-cab"><h3>Ajusta tus gastos</h3><button type="button" class="rb" data-cerrar aria-label="Cerrar">${ic("cerrar")}</button></div>
+      ${filas.length ? `<p class="suave">Topes del mes para cada bolsillo, con tu promedio de ${dd.n} ${dd.n === 1 ? "mes" : "meses"} con datos: lo esencial hasta el 50 % de lo que entra y lo variable hasta el 30 %. Tus cuentas fijas y los bolsillos con pin no se recortan.</p>
+      <table class="aj-t"><thead><tr><th>Bolsillo</th><th class="n">Promedio al mes</th><th class="n">Tope sugerido</th><th class="n">Tope actual</th></tr></thead>
+        ${[["verde", "Lo esencial · hasta 50 %", 0.5], ["amarilla", "Lo variable · hasta 30 %", 0.3]].map(([m, t, cuota]) => { const xs = filas.filter(x => x.verde === (m === "verde")); if (!xs.length) return "";
+          const suma = xs.reduce((a, x) => a + x.sug, 0), lim = Math.round(cuota * dd.ingT / dd.n / 1000) * 1000;
+          return `<tbody><tr class="aj-g"><th colspan="4">${t}<small class="aj-suma ${suma > lim + 1000 ? "mal" : ""}">Sugerido ${plata(suma)} de ${plata(lim)} posibles al mes</small></th></tr>${xs.map(fila).join("")}
+            ${suma > lim + 1000 ? `<tr class="aj-aviso"><td colspan="4">Con tus fijos esta mochila no alcanza a bajar al ${Math.round(cuota * 100)} %: revisa uno de ellos (arriendo, plan de celular, una deuda).</td></tr>` : ""}</tbody>`; }).join("")}</table>
+      <p class="suave aj-nota">Se marcan los bolsillos sin tope. Un tope que ya pusiste solo cambia si lo marcas. Luego, al anotar un gasto, «¿me alcanza?» te avisa con estos topes.</p>
+      <div class="botones"><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit">Aplicar <span class="aj-n"></span></button></div>`
+      : `<p>Anota al menos un mes de ingresos y gastos para sugerirte topes.</p><div class="botones"><button class="btn lleno" value="cancelar" type="submit">Entendido</button></div>`}</form>`;
+    document.body.append(d); d.showModal();
+    d.querySelector("[data-cerrar]").onclick = () => d.close();
+    const cajas = [...d.querySelectorAll("[name=aj]")], n = d.querySelector(".aj-n"), bt = d.querySelector("button[value=ok]");
+    const contar = () => { const k = cajas.filter(c => c.checked).length; if (n) n.textContent = `${k} ${k === 1 ? "tope" : "topes"}`; if (bt) bt.disabled = !k; };
+    cajas.forEach(c => c.addEventListener("change", contar)); contar();
+    d.querySelector("form").addEventListener("submit", e => {
+      if (e.submitter?.value !== "ok") return;
+      const l = cajas.filter(c => c.checked); l.forEach(c => ponerTope("gas:" + c.value, Number(c.dataset.v)));
+      toast(`Listo: ${l.length} ${l.length === 1 ? "tope aplicado" : "topes aplicados"}. «¿Me alcanza?» te avisará al anotar.`); pintarDetalle();
+    });
+    d.addEventListener("close", () => d.remove());
+  },
   bolFijo(_, k) {
     const l = fijosBolFin(), on = !l.includes(k), n = catDe(...k.split(":"))?.[1] || k;
     responder(ASC.WB, "fin#fijosbol", JSON.stringify(on ? [...l, k] : l.filter(x => x !== k)));

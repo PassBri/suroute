@@ -3693,4 +3693,15 @@
     <string name="inf_este_mes">이번 달</string>
     <string name="inf_meses_nota">점이 있는 달에는 기록이 있어요.</string>
     <string name="inf_solo_mes">선택한 항목이 없어요: 고른 달의 요약, 잔액, 일별 모든 기록이 들어가요.</string>
+    <string name="aj_btn">지출 조정하기</string>
+    <string name="aj_t">지출을 조정하세요</string>
+    <string name="aj_d">데이터가 있는 %1$d개월 평균으로 주머니별 월 한도를 정해요: 필수 지출은 수입의 50%%까지, 변동 지출은 30%%까지. 고정 지출과 핀 고정한 주머니는 줄이지 않아요.</string>
+    <string name="aj_suma">제안 %1$s / 월 가능 %2$s</string>
+    <string name="aj_fila">평균 %1$s · 현재 한도 %2$s</string>
+    <string name="aj_sin">한도 없음</string>
+    <string name="aj_nota">한도가 없는 주머니가 선택돼 있어요. 이미 정한 한도는 선택할 때만 바뀌어요. 이후 지출을 기록하면 ‘충분할까?’가 이 한도로 알려줘요.</string>
+    <string name="aj_aplicar">%1$d개 적용</string>
+    <string name="aj_listo">완료: 한도 %1$d개를 적용했어요.</string>
+    <string name="aj_vacio">한도를 제안하려면 최소 한 달의 수입과 지출을 기록하세요.</string>
+    <string name="aj_entendido">알겠어요</string>
 </resources>

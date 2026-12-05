@@ -2311,6 +2311,853 @@
     }
    }
   },
+  "aj_aplicar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تطبيق %1$ld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld übernehmen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apply %1$ld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aplicar %1$ld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Appliquer %1$ld"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld लागू करें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Applica %1$ld"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld 件を適用"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld개 적용"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aplicar %1$ld"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Применить %1$ld"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "应用 %1$ld 个"
+     }
+    }
+   }
+  },
+  "aj_btn": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ضبط مصاريفي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ausgaben anpassen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adjust my spending"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajustar mis gastos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajuster mes dépenses"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मेरे खर्च समायोजित करें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Regola le mie spese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "支出を調整"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "지출 조정하기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajustar meus gastos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Настроить расходы"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "调整我的开支"
+     }
+    }
+   }
+  },
+  "aj_d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سقوف الشهر لكل جيب، بمتوسط %1$ld أشهر فيها بيانات: الأساسيات حتى 50%% مما يدخل والمتغيرات حتى 30%%. لا تُخفَّض مصاريفك الثابتة ولا الجيوب المثبّتة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Monatslimits für jedes Fach, mit deinem Durchschnitt aus %1$ld Monaten mit Daten: das Wesentliche bis 50 %% der Einnahmen, das Variable bis 30 %%. Fixkosten und angeheftete Fächer werden nicht gekürzt."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Monthly caps for each pocket, using your average of %1$ld months with data: essentials up to 50%% of what comes in and variable spending up to 30%%. Your fixed bills and pinned pockets are not cut."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Topes del mes para cada bolsillo, con tu promedio de %1$ld meses con datos: lo esencial hasta el 50 %% de lo que entra y lo variable hasta el 30 %%. Tus cuentas fijas y los bolsillos con pin no se recortan."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plafonds du mois pour chaque poche, avec ta moyenne de %1$ld mois avec données : l’essentiel jusqu’à 50 %% de ce qui rentre et le variable jusqu’à 30 %%. Tes dépenses fixes et les poches épinglées ne sont pas réduites."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "डेटा वाले %1$ld महीनों के औसत से हर जेब की मासिक सीमा: ज़रूरी खर्च आय के 50%% तक और बदलते खर्च 30%% तक। तय खर्च और पिन वाली जेबें नहीं घटतीं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Limiti del mese per ogni tasca, con la tua media di %1$ld mesi con dati: l’essenziale fino al 50 %% di ciò che entra e il variabile fino al 30 %%. Le spese fisse e le tasche con la puntina non si tagliano."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "データのある %1$ld か月の平均から各ポケットの月の上限を出します：必需費は収入の50%%まで、変動費は30%%まで。固定費とピン留めしたポケットは削りません。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "데이터가 있는 %1$ld개월 평균으로 주머니별 월 한도를 정해요: 필수 지출은 수입의 50%%까지, 변동 지출은 30%%까지. 고정 지출과 핀 고정한 주머니는 줄이지 않아요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tetos do mês para cada bolso, com sua média de %1$ld meses com dados: o essencial até 50 %% do que entra e o variável até 30 %%. Suas contas fixas e os bolsos com alfinete não são cortados."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Месячные лимиты для каждого кармана по среднему за %1$ld мес. с данными: необходимое до 50 %% поступлений, переменное до 30 %%. Фиксированные расходы и закреплённые карманы не сокращаются."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "根据你 %1$ld 个有数据月份的平均值，为每个口袋设定月上限：必需开支不超过收入的 50%%，可变开支不超过 30%%。固定账单和已固定的口袋不会削减。"
+     }
+    }
+   }
+  },
+  "aj_entendido": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حسنًا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verstanden"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Got it"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Entendido"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Compris"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "समझ गया"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Capito"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "わかりました"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "알겠어요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Entendi"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Понятно"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "知道了"
+     }
+    }
+   }
+  },
+  "aj_fila": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المتوسط %1$@ · السقف الحالي %2$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Durchschnitt %1$@ · aktuelles Limit %2$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Average %1$@ · current cap %2$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Promedio %1$@ · tope actual %2$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Moyenne %1$@ · plafond actuel %2$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "औसत %1$@ · मौजूदा सीमा %2$@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Media %1$@ · limite attuale %2$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "平均 %1$@ · 現在の上限 %2$@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "평균 %1$@ · 현재 한도 %2$@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Média %1$@ · teto atual %2$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Среднее %1$@ · текущий лимит %2$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "平均 %1$@ · 当前上限 %2$@"
+     }
+    }
+   }
+  },
+  "aj_listo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تم: طُبّق %1$ld من السقوف."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fertig: %1$ld Limits übernommen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Done: %1$ld caps applied."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Listo: %1$ld topes aplicados."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "C’est fait : %1$ld plafonds appliqués."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हो गया: %1$ld सीमाएँ लागू हुईं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fatto: %1$ld limiti applicati."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "完了：%1$ld 件の上限を適用しました。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "완료: 한도 %1$ld개를 적용했어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pronto: %1$ld tetos aplicados."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Готово: применено лимитов — %1$ld."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "完成：已应用 %1$ld 个上限。"
+     }
+    }
+   }
+  },
+  "aj_nota": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الجيوب التي بلا سقف محددة. السقف الذي وضعته لا يتغير إلا إذا حددته. وعند تسجيل مصروف، ينبّهك «هل يكفي؟» بهذه السقوف."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fächer ohne Limit sind markiert. Ein Limit, das du schon gesetzt hast, ändert sich nur, wenn du es markierst. Danach warnt dich „Reicht es?“ beim Eintragen mit diesen Limits."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pockets without a cap are checked. A cap you already set only changes if you check it. Then, when you record an expense, “Is it enough?” warns you with these caps."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se marcan los bolsillos sin tope. Un tope que ya pusiste solo cambia si lo marcas. Luego, al anotar un gasto, «¿me alcanza?» te avisa con estos topes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les poches sans plafond sont cochées. Un plafond déjà fixé ne change que si tu le coches. Ensuite, en notant une dépense, « ça passe ? » te prévient avec ces plafonds."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बिना सीमा वाली जेबें चुनी हुई हैं। आपकी पहले से रखी सीमा तभी बदलेगी जब आप उसे चुनें। फिर खर्च दर्ज करते समय «क्या पूरा पड़ेगा?» इन सीमाओं से बताएगा।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le tasche senza limite sono spuntate. Un limite che hai già messo cambia solo se lo spunti. Poi, quando annoti una spesa, «mi basta?» ti avvisa con questi limiti."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限のないポケットにチェックが入っています。設定済みの上限はチェックしたときだけ変わります。支出を記録すると「足りる？」がこの上限で知らせます。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한도가 없는 주머니가 선택돼 있어요. 이미 정한 한도는 선택할 때만 바뀌어요. 이후 지출을 기록하면 ‘충분할까?’가 이 한도로 알려줘요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Os bolsos sem teto vêm marcados. Um teto que você já pôs só muda se você marcar. Depois, ao anotar um gasto, «dá para pagar?» avisa com esses tetos."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Карманы без лимита отмечены. Уже заданный лимит меняется, только если вы его отметите. Потом при записи расхода «Хватит?» предупредит по этим лимитам."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "没有上限的口袋已勾选。你已设定的上限只有勾选后才会改变。之后记录支出时，“够不够？”会按这些上限提醒你。"
+     }
+    }
+   }
+  },
+  "aj_sin": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بلا سقف"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "kein Limit"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "no cap"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "sin tope"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "sans plafond"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "कोई सीमा नहीं"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "senza limite"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限なし"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한도 없음"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "sem teto"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "без лимита"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "无上限"
+     }
+    }
+   }
+  },
+  "aj_suma": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المقترح %1$@ من %2$@ ممكنة شهريًا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vorgeschlagen %1$@ von %2$@ möglichen pro Monat"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Suggested %1$@ of %2$@ possible per month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sugerido %1$@ de %2$@ posibles al mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Suggéré %1$@ sur %2$@ possibles par mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सुझाव %1$@, महीने में संभव %2$@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Suggerito %1$@ su %2$@ possibili al mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "提案 %1$@（月に使えるのは %2$@）"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "제안 %1$@ / 월 가능 %2$@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sugerido %1$@ de %2$@ possíveis por mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Предложено %1$@ из возможных %2$@ в месяц"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "建议 %1$@，每月可用 %2$@"
+     }
+    }
+   }
+  },
+  "aj_t": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اضبط مصاريفك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Passe deine Ausgaben an"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adjust your spending"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajusta tus gastos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajuste tes dépenses"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अपने खर्च समायोजित करें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Regola le tue spese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "支出を調整しよう"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "지출을 조정하세요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajuste seus gastos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Настройте расходы"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "调整你的开支"
+     }
+    }
+   }
+  },
+  "aj_vacio": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سجّل شهرًا واحدًا على الأقل من الدخل والمصاريف لنقترح عليك سقوفًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trag mindestens einen Monat Einnahmen und Ausgaben ein, damit wir Limits vorschlagen können."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Record at least one month of income and spending so we can suggest caps."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anota al menos un mes de ingresos y gastos para sugerirte topes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Note au moins un mois de revenus et de dépenses pour qu’on te suggère des plafonds."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सीमाएँ सुझाने के लिए कम से कम एक महीने की आय और खर्च दर्ज करें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Annota almeno un mese di entrate e spese per ricevere limiti suggeriti."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限を提案するには、少なくとも1か月分の収入と支出を記録してください。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한도를 제안하려면 최소 한 달의 수입과 지출을 기록하세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anote pelo menos um mês de receitas e gastos para sugerirmos tetos."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Запишите хотя бы месяц доходов и расходов, чтобы мы предложили лимиты."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "至少记录一个月的收入和支出，才能为你建议上限。"
+     }
+    }
+   }
+  },
   "ajustes": {
    "extractionState": "manual",
    "localizations": {

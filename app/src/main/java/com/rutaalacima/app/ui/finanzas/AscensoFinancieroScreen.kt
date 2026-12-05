@@ -446,6 +446,11 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
         if (v > 0) m[k] = Math.round(v * 100) / 100.0 else m.remove(k)
         poner("fin#topes", Cuentas.escribirTopes(m))
     }
+    /** Varios topes de gasto de una vez («Ajustar mis gastos»): bolsillo → tope del mes. */
+    fun ponerTopes(nuevos: Map<String, Double>) {
+        val m = libro.value.topes.toMutableMap(); nuevos.forEach { (c, v) -> if (v > 0) m["gas:$c"] = Math.round(v).toDouble() }
+        poner("fin#topes", Cuentas.escribirTopes(m))
+    }
     /** Crea una copia del bolsillo con su misma mochila y su mismo tope; devuelve su nombre. */
     fun duplicarBolsillo(t: Tipo, c: String, nombre: String, copia: (Int) -> String): String? {
         val l = libro.value; val usados = Cuentas.categorias(t, l.propias, conQuitados = true).map { it.first }.toSet()

@@ -9,6 +9,11 @@ enum Bolsos {
     static func topes() -> [String: Double] { Fin.shared.json("fin#topes", [String: Double].self) ?? [:] }
     /// Bolsillos de gasto «fijo cada mes» (fin#fijosbol); sin elegir, las deudas. En el plan del informe no se recortan.
     static func fijos() -> [String] { Fin.shared.json("fin#fijosbol", [String].self) ?? ["gas:deudas"] }
+    /// Varios topes de gasto de una vez («Ajustar mis gastos»): bolsillo → tope del mes.
+    static func ponerTopes(_ nuevos: [String: Double]) {
+        var x = topes(); for (c, v) in nuevos where v > 0 { x["gas:\(c)"] = v.rounded() }
+        Fin.shared.guardarJSON("fin#topes", x.isEmpty ? nil : x)
+    }
     static func ponerTope(_ k: String, _ v: Double) {
         var x = topes(); if v > 0 { x[k] = (v * 100).rounded() / 100 } else { x.removeValue(forKey: k) }
         Fin.shared.guardarJSON("fin#topes", x.isEmpty ? nil : x)
@@ -118,6 +123,7 @@ private struct BolsoFila: View {
     let t: TipoMov, ym: String, abierto: Bool, meses: Int, anual: Bool
     let tocar: () -> Void
     @State private var nuevo = false
+    @State private var ajustar = false
     @State private var nombreNuevo = ""
     @State private var esencial = false
     var body: some View {
@@ -150,6 +156,9 @@ private struct BolsoFila: View {
                         if c != cats.last { Divider() }
                     }
                     if t == .aho && !anual { GastosDelAnio().padding(.top, 4) }
+                    // Ajustar mis gastos: los topes sugeridos del informe, para aplicarlos de un toque
+                    if t == .gas && !anual { Button { ajustar = true } label: { Label(L("aj_btn"), systemImage: "slider.horizontal.3") }
+                        .buttonStyle(.borderedProminent).tint(Tema.burdeos).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 10) }
                     if !anual { HStack {
                         Button { nuevo = true } label: { Label(L("bo_agregar"), systemImage: "plus") }
                         let q = Bolsos.quitados(t)
@@ -163,6 +172,7 @@ private struct BolsoFila: View {
         }
         .background(Tema.hoja, in: RoundedRectangle(cornerRadius: 14))
         .overlay(RoundedRectangle(cornerRadius: 14).stroke(Tema.linea, lineWidth: 1))
+        .sheet(isPresented: $ajustar) { AjustarGastosHoja() }
         .alert(L("bo_agregar"), isPresented: $nuevo) {
             TextField(L("cu_nombre"), text: $nombreNuevo)
             Button(L("cu_crear")) { let n = nombreNuevo.trimmingCharacters(in: .whitespaces); if !n.isEmpty { _ = Propias.crear(t, nombre: n, esencial: false) }; nombreNuevo = "" }

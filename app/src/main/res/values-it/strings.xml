@@ -3693,4 +3693,15 @@
     <string name="inf_este_mes">Questo mese</string>
     <string name="inf_meses_nota">I mesi con il punto hanno movimenti annotati.</string>
     <string name="inf_solo_mes">Nessuna sezione segnata: conterrà il riepilogo, il bilancio e il giorno per giorno con ogni movimento dei mesi scelti.</string>
+    <string name="aj_btn">Regola le mie spese</string>
+    <string name="aj_t">Regola le tue spese</string>
+    <string name="aj_d">Limiti del mese per ogni tasca, con la tua media di %1$d mesi con dati: l’essenziale fino al 50 %% di ciò che entra e il variabile fino al 30 %%. Le spese fisse e le tasche con la puntina non si tagliano.</string>
+    <string name="aj_suma">Suggerito %1$s su %2$s possibili al mese</string>
+    <string name="aj_fila">Media %1$s · limite attuale %2$s</string>
+    <string name="aj_sin">senza limite</string>
+    <string name="aj_nota">Le tasche senza limite sono spuntate. Un limite che hai già messo cambia solo se lo spunti. Poi, quando annoti una spesa, «mi basta?» ti avvisa con questi limiti.</string>
+    <string name="aj_aplicar">Applica %1$d</string>
+    <string name="aj_listo">Fatto: %1$d limiti applicati.</string>
+    <string name="aj_vacio">Annota almeno un mese di entrate e spese per ricevere limiti suggeriti.</string>
+    <string name="aj_entendido">Capito</string>
 </resources>
