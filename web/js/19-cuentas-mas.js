@@ -1162,6 +1162,7 @@ const SECCIONES_INFORME = [
   ["balance", "Balance general del periodo", "Estado de cuentas y en qué se va tu dinero"],
   ["meses", "Mes a mes", "Ingresos, gastos, ahorro, inversión y saldo de cada mes"],
   ["grafica", "Gráfica del balance general", "Entró, salió y tu saldo acumulado"],
+  ["montana", "Tu montaña financiera", "Los cinco bolsos y cada bolsillo frente a su tope o su meta"],
   ["salud", "Tarjetas de salud financiera", "Cada indicador con su meta, su estado y qué hacer"],
   ["fijos", "Mis cuentas fijas", "Lo que se repite cada mes"],
   ["metas", "Metas financieras", "Cuánto llevas y cuánto falta"],
@@ -1315,7 +1316,7 @@ function informeFinanciero(opc = {}) {
     const grupos = GRUPOS_SALUD.map(([t, , nombres]) => { const xs = nombres.map(n => porNombre[n]).filter(Boolean); return !xs.length ? "" :
       `<div class="grupo">${t}</div><div class="tarjetas">${xs.map(tarjeta).join("")}</div>`; }).join("");
     const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-      <title>Análisis financiero · SuRoute · ${iso(hoyD)}</title><style>${css}</style></head><body>
+      <title>Análisis financiero · SuRoute · ${iso(hoyD)}</title><style>${css}${window.cssMontanaInforme || ""}</style></head><body>
       <div class="barra-acc"><button onclick="print()">Guardar como PDF o imprimir</button><button class="sec" onclick="close()">Cerrar</button></div>
       <div class="doc">
       ${window.htmlTapa ? htmlTapa({ logo, lado: "Ascenso financiero", sobre: "Informe de Ascenso financiero", titulo: "Análisis<br>financiero", anio: periodo,
@@ -1332,6 +1333,7 @@ function informeFinanciero(opc = {}) {
         ${si("meses") && mm.length ? h2("Mes a mes") + tabla(["Mes", "Ingresos", "Gastos", "Ahorro", "Inversión", "Dar", "Libre", "Saldo acumulado"], [...mm.map(x => tr([mayus(nomMes(x.ym)), plata(x.ing), plata(x.gas), plata(x.aho), plata(x.inv), plata(x.gen), `<span class="${x.disp < 0 ? "neg" : ""}">${plata(x.disp)}</span>`, `<span class="${x.saldo < 0 ? "neg" : ""}">${plata(x.saldo)}</span>`])),
           tr(["Total", ...["ing", "gas", "aho", "inv", "gen", "disp"].map(k => plata(mm.reduce((a, x) => a + x[k], 0))), ""], "total")], "meses") : ""}
         ${si("grafica") && mm.length ? h2("Gráfica del balance general") + barras : ""}
+        ${si("montana") && window.montanaInforme ? `${h2("Tu montaña financiera")}${montanaInforme(meses)}` : ""}
         ${si("salud") ? `${h2("Salud financiera")}${grupos}
         ${h2("Qué hacer ahora")}${malos.length ? `<ol class="acciones-lista">${malos.map(x => `<li><div><b>${x.nombre}</b> · ${x.valor} ${pill(x.estado)}<br>${RECOMIENDA[x.nombre] || x.ayuda}</div></li>`).join("")}</ol>` : `<p>Todos tus indicadores están en su meta. Sigue igual y sube tu inversión.</p>`}` : ""}
         ${si("fijos") ? (() => { const fx = fijosDatos().filter(x => !x.hasta || x.hasta >= ymHoy); if (!fx.length) return h2("Mis cuentas fijas") + `<p class="vacio">No tienes cuentas fijas. Márcalas con «Se repite cada mes» al anotar un movimiento.</p>`;
