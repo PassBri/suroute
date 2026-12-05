@@ -418,8 +418,9 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
     fun crearCategoria(t: Tipo, nombre: String, verde: Boolean): String? {
         val n = nombre.trim().take(40); if (n.isEmpty()) return null
         val cod = Cuentas.codigoPropia(n)
+        if (cod in libro.value.quitados[t.codigo].orEmpty()) recuperarBolsillos(t, cod)   // volver a crear uno eliminado lo recupera
         val todas = libro.value.propias.toMutableMap()
-        if (Cuentas.categorias(t, todas).none { it.first == cod })
+        if (Cuentas.categorias(t, todas, conQuitados = true).none { it.first == cod })
             todas[t.codigo] = todas[t.codigo].orEmpty() + Cuentas.Propia(cod, n, if (t == Tipo.GAS) (if (verde) "verde" else "amarilla") else null)
         poner("fin#cats", Cuentas.escribirPropias(todas.filterKeys { !it.startsWith("_") }))
         return cod
@@ -1010,9 +1011,9 @@ fun MochilasCard(s: Cuentas.Suma, plata: (Double) -> String) {
     var info by rememberSaveable { mutableStateOf(false) }
     var abierta by rememberSaveable { mutableStateOf<String?>(null) }
     // Las categorías de cada mochila con lo que suman en el periodo (las de gasto con su mochila; ahorro e inversión en la roja)
-    val gasCats = Cuentas.categorias(Tipo.GAS, propias)
+    val gasCats = Cuentas.categorias(Tipo.GAS, propias, conQuitados = true)
     fun cats(m: Mochila): List<Triple<Tipo, String, Double>> = if (m == Mochila.ROJA)
-        listOf(Tipo.AHO, Tipo.INV).flatMap { t -> Cuentas.categorias(t, propias).map { (c, _) -> Triple(t, c, s.categorias[t to c] ?: 0.0) } }.filter { it.third > 0 }.sortedByDescending { it.third }
+        listOf(Tipo.AHO, Tipo.INV).flatMap { t -> Cuentas.categorias(t, propias, conQuitados = true).map { (c, _) -> Triple(t, c, s.categorias[t to c] ?: 0.0) } }.filter { it.third > 0 }.sortedByDescending { it.third }
         else gasCats.filter { (it.second ?: Mochila.AMARILLA) == m }.map { (c, _) -> Triple(Tipo.GAS, c, s.categorias[Tipo.GAS to c] ?: 0.0) }.sortedByDescending { it.third }
     RutaCard {
         Row(verticalAlignment = Alignment.CenterVertically) {

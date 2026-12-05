@@ -13,7 +13,7 @@ enum SaludFin {
         let porMes: [MesSuma]; let diasConAlgo, diasPeriodo: Int; let deudas: [Deudas.Hoy] }
     struct Resultado { let indicadores: [Indicador]; let isf: Int?; let ing: Double; let egresos: Double; let activos: Double; let pasivos: Double; var det: Detalle? = nil
         var neto: Double { activos - pasivos } }
-    static let fijas = ["alimentacion", "vivienda", "servicios", "transporte", "salud", "deudas"]
+    static let fijas = ["hogar", "alimentacion", "transporte", "salud", "educacion", "familia", "deudas"]
 
     static func de(_ a: Almacen, anio: Int?) -> Resultado {
         let todas = Movs.dias("").filter { $0 <= Fecha.iso() }

@@ -144,9 +144,9 @@ function cifras(s) {
 }
 /** Las categorías de una mochila con lo que llevan en el periodo (las de gasto se pueden mover; las de ahorro e inversión no). */
 function mochCats(s, k) {
-  if (k === "roja") return ["aho", "inv"].flatMap(t => (window.categorias ? categorias(t) : ASC.CAT[t]).map(x => ({ c: x[0], n: x[1], v: s.cat[t + ":" + x[0]] || 0, mover: false })))
+  if (k === "roja") return ["aho", "inv"].flatMap(t => (window.categorias ? categorias(t, true) : ASC.CAT[t]).map(x => ({ c: x[0], n: x[1], v: s.cat[t + ":" + x[0]] || 0, mover: false })))
     .filter(x => x.v).sort((a, b) => b.v - a.v);
-  return (window.categorias ? categorias("gas") : ASC.CAT.gas).filter(x => (x[2] || "amarilla") === k).map(x => ({ c: x[0], n: x[1], v: s.cat["gas:" + x[0]] || 0, mover: true }))
+  return (window.categorias ? categorias("gas", true) : ASC.CAT.gas).filter(x => (x[2] || "amarilla") === k).map(x => ({ c: x[0], n: x[1], v: s.cat["gas:" + x[0]] || 0, mover: true }))
     .sort((a, b) => b.v - a.v);
 }
 /** Las tres mochilas: cuánto pesa cada una frente a lo que entró, y la referencia 50/30/20. */
@@ -460,7 +460,7 @@ DET["finanzas.d"] = f => {
         </div></form>
       <div class="asc-tabla"><table class="asc-movs"><thead><tr><th class="asa-col"><span class="oculto">Ordenar</span></th><th>Bolso</th><th>Bolsillo</th><th>Concepto</th><th class="num">Monto</th><th class="cada-mes" title="Se repite cada mes">${ic("repetir")}<span class="oculto">Se repite cada mes</span></th><th><span class="oculto">Recibos y quitar</span></th></tr></thead><tbody>
         ${movs.length ? movs.map(x => `<tr class="t-${x.t}${x.prog ? " prog" : ""}" data-mov="${esc(x.id)}"><td class="asa-col">${movs.length > 1 ? `<button type="button" class="asc-asa" data-mover-mov="${esc(x.id)}" data-dia="${f}" aria-label="Arrastrar para cambiar el orden (o usa las flechas)" title="Arrastrar para cambiar el orden">${ic("arrastrar")}</button>` : ""}</td><td><span class="pildora t-${x.t}">${ASC.TIPOS.find(y => y[0] === x.t)[2]}</span></td>
-          <td><select data-acc-change="ascCat" data-arg="${f}|${x.id}" aria-label="Bolsillo">${categorias(x.t).map(([c, n]) => `<option value="${c}" ${c === x.c ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></td>
+          <td><select data-acc-change="ascCat" data-arg="${f}|${x.id}" aria-label="Bolsillo">${[...categorias(x.t), ...(categorias(x.t).some(y => y[0] === x.c) ? [] : [catDe(x.t, x.c)])].map(([c, n]) => `<option value="${c}" ${c === x.c ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></td>
           <td><input value="${esc(x.n || "")}" data-acc-change="ascNota" data-arg="${f}|${x.id}" maxlength="120" placeholder="Concepto" aria-label="Concepto">${x.t === "gas" && (x.c === "deudas" || x.d) && !x.ag && deudasLista.length ? `<select class="paga-deuda${x.d ? "" : " sin"}" data-acc-change="ascDeudaDe" data-arg="${f}|${x.id}" aria-label="Deuda que paga"><option value="">¿Qué deuda paga?</option>${deudasLista.map(y => `<option value="${y.id}" ${x.d === y.id ? "selected" : ""}>Paga: ${esc(y.nombre)}</option>`).join("")}</select>` : ""}${(x.t === "aho" || x.t === "inv") && !x.ag && metasLista.length ? `<select class="paga-deuda${x.meta ? "" : " sin"}" data-acc-change="ascMetaDe" data-arg="${f}|${x.id}" aria-label="Meta financiera"><option value="">¿Para qué meta?</option>${metasLista.map(y => `<option value="${y.id}" ${x.meta === y.id ? "selected" : ""}>Meta: ${esc(y.nombre)}</option>`).join("")}</select>` : ""}</td>
           <td class="num"> <input class="num" inputmode="decimal" value="${esc(numAsc(x.m))}" data-acc-change="ascMonto" data-arg="${f}|${x.id}" aria-label="Monto"></td>
           <td class="cada-mes">${x.ag ? "" : `<label class="rep-tog" title="${x.prog ? "Programado: cuenta el día que llegue" : `Se repite cada mes el día ${d.getDate()}`}"><input type="checkbox" ${x.fx ? "checked" : ""} data-acc-change="ascRepite" data-arg="${f}|${x.id}" aria-label="Se repite cada mes el día ${d.getDate()}${x.prog ? " · programado: cuenta el día que llegue" : ""}">${ic("repetir")}</label>`}</td>

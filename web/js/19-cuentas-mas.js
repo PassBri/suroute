@@ -42,7 +42,8 @@ function crearCategoria(t, nombre, mochila) {
   const n = String(nombre || "").trim().slice(0, 40); if (!n) return null;
   const c = "u_" + n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 24);
   const todas = catsPropias(); todas[t] = todas[t] || [];
-  if (!categorias(t).some(x => x[0] === c)) todas[t].push({ c, n, ...(t === "gas" ? { mo: mochila === "verde" ? "verde" : "amarilla" } : {}) });
+  if (window.bolsillosQuitados?.(t).includes(c)) window.guardarQuitados?.(t, bolsillosQuitados(t).filter(y => y !== c));   // volver a crear uno eliminado lo recupera
+  if (!categorias(t, true).some(x => x[0] === c)) todas[t].push({ c, n, ...(t === "gas" ? { mo: mochila === "verde" ? "verde" : "amarilla" } : {}) });
   responder(ASC.WB, "fin#cats", JSON.stringify(todas));
   return c;
 }

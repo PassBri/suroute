@@ -152,6 +152,7 @@ private struct MesFin: View {
                     Label(L("reg_mes_btn", Fecha.nombreMes(Int(ym.suffix(2)) ?? 1).lowercased()), systemImage: "list.bullet.rectangle")
                 }
             } footer: { Text(L("reg_mes_btn_d")) }
+            Section { MontanaFinancieraHoja(ym: ym).listRowInsets(EdgeInsets()).listRowBackground(Color.clear) }
             Section { MochilasHoja(prefijo: ym).listRowInsets(EdgeInsets()).listRowBackground(Color.clear) }
             Section { CategoriasHoja(prefijo: ym, escala: .mes, fecha: ym + "-01").listRowInsets(EdgeInsets()).listRowBackground(Color.clear) }
             Section(L("cu_dia_a_dia")) {
@@ -187,6 +188,7 @@ struct DiaFin: View {
     @State private var creandoCat = false
     @State private var nuevaCat = ""
     @State private var esencial = true
+    @State private var alcance: String?
     @FocusState private var enMonto: Bool
 
     var body: some View {
@@ -227,11 +229,13 @@ struct DiaFin: View {
                         if tipo == .aho && !meta.isEmpty { extra["meta"] = .texto(meta) }
                         if tipo == .gas && cat == "deudas" && !deuda.isEmpty { extra["d"] = .texto(deuda) }
                         Movs.agregar(fecha, t: tipo, m: m, c: cat, n: n, extra: extra)
+                        alcance = tipo == .gas ? Bolsos.meAlcanza(String(fecha.prefix(7)), cat) : nil   // «¿Me alcanza?»
                     }
                     monto = ""; concepto = ""; repite = false; anotado += 1; enMonto = true
                 } label: { Label(L("cu_agregar"), systemImage: "plus").frame(maxWidth: .infinity) }
                     .buttonStyle(.borderedProminent).foregroundStyle(Tema.sobreColor).disabled(Plata.leer(monto) <= 0)
                     .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                if let alcance { Label(alcance, systemImage: "gauge.with.dots.needle.50percent").font(.footnote).foregroundStyle(Tema.tinta) }
             }
             Section { FilaFrecuentes(fecha: fecha) { anotado += 1 } }
             Section(L("cu_movimientos")) {

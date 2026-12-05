@@ -27,8 +27,11 @@ enum Propias {
 extension TipoMov {
     /// Las de siempre (sin "otro"), las propias y "otro" al final.
     @MainActor var todasCategorias: [String] {
-        categorias.filter { $0 != "otro" } + Propias.de(self).map(\.c) + ["otro"]
+        let fuera = Set(Bolsos.quitados(self))
+        return conQuitadas.filter { !fuera.contains($0) }
     }
+    /// Todas, también las eliminadas (para nombrar y sumar lo ya anotado).
+    @MainActor var conQuitadas: [String] { categorias.filter { $0 != "otro" } + Propias.de(self).map(\.c) + ["otro"] }
     /// El nombre de una categoría, también de las propias.
     @MainActor func nombreCat(_ c: String) -> String {
         if c.hasPrefix("u_") { return Propias.de(self).first { $0.c == c }?.n ?? L("cu_cat_\(rawValue)_otro") }

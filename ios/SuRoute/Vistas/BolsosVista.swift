@@ -1,0 +1,192 @@
+import SwiftUI
+
+/// La montaña financiera (igual que la web, 63-bolsos.js, y Android, MontanaFinanciera.kt):
+/// cinco bolsos de la base a la cumbre (Ingresos, Gastos, Ahorro, Inversión y Dar), cada uno con sus bolsillos.
+/// Los de gastos llevan tope y los demás meta ("fin#topes": {"gas:hogar": 1500000}); se pueden agregar,
+/// duplicar, eliminar y recuperar ("fin#quitados": {gas: ["suscripciones"]}).
+@MainActor
+enum Bolsos {
+    static func topes() -> [String: Double] { Fin.shared.json("fin#topes", [String: Double].self) ?? [:] }
+    static func ponerTope(_ k: String, _ v: Double) {
+        var x = topes(); if v > 0 { x[k] = (v * 100).rounded() / 100 } else { x.removeValue(forKey: k) }
+        Fin.shared.guardarJSON("fin#topes", x.isEmpty ? nil : x)
+    }
+    static func todosQuitados() -> [String: [String]] { Fin.shared.json("fin#quitados", [String: [String]].self) ?? [:] }
+    static func quitados(_ t: TipoMov) -> [String] { todosQuitados()[t.rawValue] ?? [] }
+    static func guardarQuitados(_ t: TipoMov, _ l: [String]) {
+        var x = todosQuitados(); if l.isEmpty { x.removeValue(forKey: t.rawValue) } else { x[t.rawValue] = l }
+        Fin.shared.guardarJSON("fin#quitados", x.isEmpty ? nil : x)
+    }
+    static func eliminar(_ t: TipoMov, _ c: String) { guard c != "otro" else { return }; guardarQuitados(t, Array(Set(quitados(t) + [c])).sorted()) }
+    static func recuperar(_ t: TipoMov, _ c: String? = nil) { guardarQuitados(t, c.map { x in quitados(t).filter { $0 != x } } ?? []) }
+    /// Una copia del bolsillo con su misma mochila y su mismo tope; devuelve su nombre.
+    @discardableResult static func duplicar(_ t: TipoMov, _ c: String) -> String {
+        let base = t.nombreCat(c), nombres = Set(t.conQuitadas.map { t.nombreCat($0) })
+        var n = "\(base) \(L("bo_copia"))", i = 2
+        while nombres.contains(n) { n = "\(base) \(L("bo_copia_n", i))"; i += 1 }
+        let nuevo = Propias.crear(t, nombre: n, esencial: t == .gas && Mochilas.de(c) == "verde")
+        if let tope = topes()["\(t.rawValue):\(c)"] { ponerTope("\(t.rawValue):\(nuevo)", tope) }
+        return n
+    }
+    /// El número sin símbolo, con los separadores del idioma (para editar el tope).
+    static func numero(_ v: Double) -> String { v.formatted(.number.precision(.fractionLength(0...2))) }
+    /// Lo que suma un bolsillo en un periodo ("2026-11").
+    static func suma(_ prefijo: String, _ t: TipoMov, _ c: String) -> Double {
+        Movs.dias(prefijo).reduce(0) { a, f in a + Movs.del(f).filter { $0.t == t.rawValue && $0.c == c }.reduce(0) { $0 + $1.m } }
+    }
+    /// «¿Me alcanza?»: el aviso después de anotar un gasto en un bolsillo con tope (nil si no tiene tope).
+    static func meAlcanza(_ ym: String, _ c: String) -> String? {
+        guard let tope = topes()["gas:\(c)"] else { return nil }
+        let n = TipoMov.gas.nombreCat(c), queda = tope - suma(ym, .gas, c)
+        if queda < 0 { return L("bo_alc_pasado", n, Plata.texto(-queda)) }
+        if queda <= tope * 0.2 { return L("bo_alc_ojo", n, Plata.texto(queda), Plata.texto(tope)) }
+        return L("bo_alc_ok", n, Plata.texto(queda), Plata.texto(tope))
+    }
+}
+
+/// La hoja del mes: la montaña con sus cinco bolsos, de la cumbre a la base.
+struct MontanaFinancieraHoja: View {
+    @Environment(Almacen.self) private var a
+    let ym: String
+    @State private var abierto: TipoMov? = .gas
+    @State private var info = false
+    private let orden: [TipoMov] = [.gen, .inv, .aho, .gas, .ing]
+    var body: some View {
+        let _ = a.version
+        Hoja {
+            HStack {
+                Text(L("bo_titulo")).font(.headline)
+                Spacer()
+                Button { withAnimation { info.toggle() } } label: { Label(L("bo_porque"), systemImage: "questionmark.circle").font(.caption.weight(.semibold)) }
+            }
+            Text(L("bo_intro")).font(.footnote).foregroundStyle(Tema.tintaSuave)
+            if info {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(L("bo_expl")).font(.subheadline)
+                    ForEach(Array(["bo_paso_ing", "bo_paso_gas", "bo_paso_aho", "bo_paso_inv", "bo_paso_gen"].enumerated()), id: \.offset) { i, k in
+                        HStack(alignment: .firstTextBaseline, spacing: 6) { Text("\(i + 1).").font(.subheadline.weight(.semibold)).frame(width: 20, alignment: .leading); Text(L(k)).font(.subheadline) }
+                    }
+                    Text(L("bo_nota")).font(.footnote).foregroundStyle(Tema.tintaSuave)
+                }
+                .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                .background(Tema.burdeos.opacity(0.05), in: RoundedRectangle(cornerRadius: 14))
+            }
+            VStack(spacing: 8) {
+                ForEach(Array(orden.enumerated()), id: \.element) { i, t in
+                    let esAbierto = abierto == t
+                    BolsoFila(t: t, ym: ym, abierto: esAbierto) { withAnimation(.snappy) { abierto = esAbierto ? nil : t } }
+                        .padding(.horizontal, esAbierto ? 0 : CGFloat(max(0, 4 - i)) * 6)
+                }
+            }
+            .padding(.top, 6)
+        }
+    }
+}
+
+private func papel(_ t: TipoMov) -> String { L("bo_papel_" + t.rawValue) }
+private func colorTipo(_ t: TipoMov) -> Color {
+    switch t {
+    case .ing: return Color.dinamico(0x2F6B4A, 0x8CC796); case .gas: return Tema.burdeos; case .aho: return Color.dinamico(0x2F5D7C, 0x9CC3E0)
+    case .inv: return Color.dinamico(0x6A4A7E, 0xC9AEDB); case .gen: return Color.dinamico(0xA0522D, 0xE8B08A)
+    }
+}
+
+private struct BolsoFila: View {
+    let t: TipoMov, ym: String, abierto: Bool
+    let tocar: () -> Void
+    @State private var nuevo = false
+    @State private var nombreNuevo = ""
+    @State private var esencial = false
+    var body: some View {
+        let cats = t.todasCategorias, tp = Bolsos.topes()
+        let total = cats.reduce(0) { $0 + Bolsos.suma(ym, t, $1) }
+        let suma = cats.reduce(0) { $0 + (tp["\(t.rawValue):\($1)"] ?? 0) }
+        VStack(spacing: 0) {
+            Button(action: tocar) {
+                HStack(spacing: 10) {
+                    Circle().fill(colorTipo(t)).frame(width: 12, height: 12)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(t.nombre).font(Tema.serif(.headline)).foregroundStyle(Tema.tinta)
+                        Text(papel(t)).font(.caption).foregroundStyle(Tema.tintaSuave)
+                    }
+                    Spacer()
+                    VStack(alignment: .trailing, spacing: 1) {
+                        Text(Plata.texto(total)).font(.subheadline.weight(.semibold).monospacedDigit()).foregroundStyle(Tema.tinta)
+                        if suma > 0 { Text(L(t == .gas ? "bo_tope_tot" : "bo_meta_tot", Plata.texto(suma))).font(.caption).foregroundStyle(Tema.tintaSuave) }
+                    }
+                    Image(systemName: abierto ? "chevron.up" : "chevron.down").font(.caption.weight(.semibold)).foregroundStyle(Tema.tintaSuave)
+                }
+                .padding(.horizontal, 14).frame(minHeight: 56).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            if abierto {
+                Divider()
+                VStack(spacing: 0) {
+                    ForEach(cats, id: \.self) { c in
+                        BolsilloFila(t: t, c: c, v: Bolsos.suma(ym, t, c), tope: tp["\(t.rawValue):\(c)"] ?? 0)
+                        if c != cats.last { Divider() }
+                    }
+                    HStack {
+                        Button { nuevo = true } label: { Label(L("bo_agregar"), systemImage: "plus") }
+                        let q = Bolsos.quitados(t)
+                        if !q.isEmpty { Button { Bolsos.recuperar(t) } label: { Label(L("bo_recuperar", q.count), systemImage: "arrow.uturn.backward") } }
+                        Spacer()
+                    }
+                    .font(.subheadline.weight(.semibold)).padding(.vertical, 10)
+                }
+                .padding(.horizontal, 14)
+            }
+        }
+        .background(Tema.hoja, in: RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Tema.linea, lineWidth: 1))
+        .alert(L("bo_agregar"), isPresented: $nuevo) {
+            TextField(L("cu_nombre"), text: $nombreNuevo)
+            Button(L("cu_crear")) { let n = nombreNuevo.trimmingCharacters(in: .whitespaces); if !n.isEmpty { _ = Propias.crear(t, nombre: n, esencial: false) }; nombreNuevo = "" }
+            Button(L("cancelar"), role: .cancel) { nombreNuevo = "" }
+        }
+    }
+}
+
+private struct BolsilloFila: View {
+    let t: TipoMov, c: String, v: Double, tope: Double
+    @State private var texto = ""
+    @FocusState private var editando: Bool
+    var body: some View {
+        let esGasto = t == .gas, p = tope > 0 ? v / tope : 0
+        let color: Color = tope <= 0 ? Tema.linea : !esGasto ? Tema.oro : p > 1 ? Tema.burdeos : p >= 0.8 ? Color.dinamico(0xC9A24A, 0xE3C77A) : Color.dinamico(0x5E9C6E, 0x8CC796)
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                if esGasto { Circle().fill(Mochilas.de(c) == "verde" ? Color.dinamico(0x5E9C6E, 0x8CC796) : Color.dinamico(0xC9A24A, 0xE3C77A)).frame(width: 8, height: 8) }
+                Text(t.nombreCat(c)).font(.subheadline).foregroundStyle(Tema.tinta).lineLimit(1)
+                Spacer()
+                VStack(alignment: .trailing, spacing: 0) {
+                    Text(Plata.texto(v)).font(.subheadline.weight(.semibold).monospacedDigit()).foregroundStyle(esGasto && p > 1 ? Tema.burdeos : Tema.tinta)
+                    if tope > 0 { Text(L("bo_de", Plata.texto(tope))).font(.caption).foregroundStyle(Tema.tintaSuave) }
+                }
+            }
+            HStack(spacing: 4) {
+                TextField(L(esGasto ? "bo_tope" : "bo_meta"), text: $texto).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                    .font(.body.monospacedDigit()).padding(.horizontal, 10).frame(minHeight: 40)
+                    .background(Tema.hoja2, in: RoundedRectangle(cornerRadius: 10)).overlay(RoundedRectangle(cornerRadius: 10).stroke(Tema.linea))
+                    .focused($editando)
+                    .onChange(of: editando) { _, e in if !e { let n = Plata.leer(texto); if n != tope { Bolsos.ponerTope("\(t.rawValue):\(c)", n) } } }
+                Button { Bolsos.duplicar(t, c) } label: { Image(systemName: "plus.square.on.square").frame(width: 44, height: 44) }
+                    .accessibilityLabel(L("bo_duplicar"))
+                if c != "otro" {
+                    Button { withAnimation { Bolsos.eliminar(t, c) } } label: { Image(systemName: "trash").frame(width: 44, height: 44) }
+                        .accessibilityLabel(L("bo_eliminar"))
+                }
+            }
+            .buttonStyle(.plain).foregroundStyle(Tema.tintaSuave)
+            if tope > 0 {
+                GeometryReader { g in
+                    ZStack(alignment: .leading) { Capsule().fill(Tema.linea); Capsule().fill(color).frame(width: g.size.width * min(1, p)) }
+                }
+                .frame(height: 5)
+            }
+        }
+        .padding(.vertical, 10)
+        .onAppear { texto = tope > 0 ? Bolsos.numero(tope) : "" }
+        .onChange(of: tope) { _, n in if !editando { texto = n > 0 ? Bolsos.numero(n) : "" } }
+    }
+}

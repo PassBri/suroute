@@ -47,7 +47,7 @@ struct MochilasHoja: View {
     var body: some View {
         let _ = a.version
         let s = sumasCat(prefijo)
-        let gasCats = TipoMov.gas.todasCategorias
+        let gasCats = TipoMov.gas.conQuitadas
         let verdeV = gasCats.filter { Mochilas.de($0) == "verde" }.reduce(0) { $0 + (s.cat["gas:\($1)"] ?? 0) }
         let valores: [String: Double] = ["verde": verdeV, "amarilla": s.gas - verdeV, "roja": s.aho + s.inv]
         let base = max(1, s.ing > 0 ? s.ing : valores.values.reduce(0, +))
@@ -147,7 +147,7 @@ extension MochilasHoja {
     static func catsDe(_ k: String, _ cat: [String: Double], _ gasCats: [String]) -> [(String, String, Double)] {
         var r: [(String, String, Double)] = []
         if k == "roja" {
-            for t in [TipoMov.aho, TipoMov.inv] { for c in t.todasCategorias { let v = cat["\(t.rawValue):\(c)"] ?? 0; if v > 0 { r.append((t.rawValue, c, v)) } } }
+            for t in [TipoMov.aho, TipoMov.inv] { for c in t.conQuitadas { let v = cat["\(t.rawValue):\(c)"] ?? 0; if v > 0 { r.append((t.rawValue, c, v)) } } }
         } else {
             for c in gasCats where Mochilas.de(c) == k { r.append(("gas", c, cat["gas:\(c)"] ?? 0)) }
         }

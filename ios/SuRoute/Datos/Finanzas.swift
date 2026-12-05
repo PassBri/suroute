@@ -147,7 +147,8 @@ struct Mov: Identifiable, Hashable {
     var id: String { d.t("id") }
     var t: String { d.t("t") }
     var m: Double { d["m"]?.numero ?? 0 }
-    var c: String { d.t("c") }
+    /// Los bolsillos de antes que se unieron en uno nuevo pasan solos a su bolsillo (igual que la web y Android).
+    var c: String { TipoMov.norm(d.t("t"), d.t("c")) }
     var n: String { d.t("n") }
 }
 
@@ -158,12 +159,14 @@ enum TipoMov: String, CaseIterable, Identifiable {
     var categorias: [String] {
         switch self {
         case .ing: return ["trabajo", "negocio", "ventas", "honorarios", "pasivo", "otro"]
-        case .gas: return ["alimentacion", "vivienda", "servicios", "transporte", "salud", "deudas", "entretenimiento", "restaurantes", "ropa", "suscripciones", "hormiga", "otro"]
-        case .aho: return ["emergencia", "meta", "retiro", "otro"]
-        case .inv: return ["educacion", "herramientas", "fondos", "negocio", "inmuebles", "otro"]
-        case .gen: return ["persona", "familia", "causa", "fe", "comunidad", "otro"]
+        case .gas: return ["hogar", "alimentacion", "transporte", "salud", "educacion", "familia", "deudas", "diversion", "compras", "suscripciones", "hormiga", "otro"]
+        case .aho: return ["emergencia", "reserva", "meta", "retiro", "otro"]
+        case .inv: return ["educacion", "negocio", "herramientas", "fondos", "inmuebles", "otro"]
+        case .gen: return ["familia", "persona", "causa", "fe", "comunidad", "otro"]
         }
     }
+    static let alias: [String: [String: String]] = ["gas": ["vivienda": "hogar", "servicios": "hogar", "entretenimiento": "diversion", "restaurantes": "diversion", "ropa": "compras"]]
+    static func norm(_ t: String, _ c: String) -> String { alias[t]?[c] ?? c }
     func categoria(_ c: String) -> String { L("cu_cat_\(rawValue)_\(c)") }
     var icono: String {
         switch self { case .ing: return "arrow.down.circle"; case .gas: return "arrow.up.circle"; case .aho: return "banknote"; case .inv: return "chart.line.uptrend.xyaxis"; case .gen: return "hand.raised" }

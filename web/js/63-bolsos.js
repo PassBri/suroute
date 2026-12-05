@@ -30,7 +30,7 @@ function ponerTope(k, v) {
   const tp = topesFin(); if (v > 0) tp[k] = Math.round(v * 100) / 100; else delete tp[k];
   responder(ASC.WB, "fin#topes", Object.keys(tp).length ? JSON.stringify(tp) : "");
 }
-window.bolsillosQuitados = bolsillosQuitados;
+window.bolsillosQuitados = bolsillosQuitados; window.guardarQuitados = guardarQuitados;
 
 /** El semáforo de un bolsillo: gastos frente a su tope; los demás, avance hacia su meta. */
 function estadoBolsillo(t, v, tope) {

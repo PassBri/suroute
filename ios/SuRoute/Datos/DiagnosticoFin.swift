@@ -89,7 +89,7 @@ enum DiagnosticoFin {
         case "gastar_bien": return v("nivGastar") <= 1
         case "amarilla_alta": return v("excesoAm") > 0
         case "hormiga": return v("hormiga") > 0.03 || v("suscM") > 0
-        case "fijos_altos": return v("excesoVe") > 0 || v("vivienda") > 0.3
+        case "fijos_altos": return v("excesoVe") > 0 || v("vivienda") > 0.35
         case "ahorro_bajo": return v("cons") < 0.2
         case "ahorro_en_camino": return v("cons") > 0 && v("cons") < 0.2
         case "fondo_bajo": return v("fondo") < 3
@@ -213,7 +213,7 @@ enum DiagnosticoFin {
             return Moch(k: k, nombre: ui(k == "verde" ? "mochVerde" : k == "amarilla" ? "mochAmarilla" : "mochRoja"), v: v, ideal: ideal, ok: ok,
                         txt: llenar(ui(tope ? "mochTxtHasta" : "mochTxtDesde"), ["v": P(v), "ideal": P(ideal)]) + (!ok && ajuste > 1 ? llenar(ui(tope ? "mochBaja" : "mochSube"), ["v": Plata.texto(ajuste)]) : ""))
         }
-        let topes: [String: Double] = ["vivienda": 0.3, "alimentacion": 0.15, "transporte": 0.15, "servicios": 0.1, "salud": 0.1, "deudas": 0.3, "entretenimiento": 0.05, "restaurantes": 0.05, "ropa": 0.05, "suscripciones": 0.03, "hormiga": 0.03, "otro": 0.1]
+        let topes: [String: Double] = ["hogar": 0.35, "alimentacion": 0.15, "transporte": 0.15, "salud": 0.1, "educacion": 0.15, "familia": 0.1, "deudas": 0.3, "diversion": 0.1, "compras": 0.05, "suscripciones": 0.03, "hormiga": 0.03, "otro": 0.1]
         let cats = gastosCat.prefix(8).map { kv -> Cat in let c = String(kv.key.dropFirst(4)), pi = kv.value / r.ing, tp = topes[c]
             return Cat(nombre: nombreCat("gas", c), mes: M(kv.value), pctIng: pi, tope: tp, alto: tp.map { pi > $0 } ?? false, txt: (tp.map { pi > $0 } ?? false) ? s("topes", c) : ui("sano")) }
         // Deudas
@@ -237,7 +237,7 @@ enum DiagnosticoFin {
         let obj = objetivo(vivas), vidaM = gasM + genM
         let metasMal = metas.filter { $0.estado == .atrasada || $0.estado == .vencida }.count
         let c: [String: Double] = ["ingM": ingM, "gastoIng": gastoIng ?? 0, "deficitM": deficitM, "amarilla": amarilla, "excesoAm": excesoAm, "excesoVe": excesoVe,
-            "vivienda": cat("gas:vivienda") / r.ing, "hormiga": hormiga, "hormigaM": M(cat("gas:hormiga")), "suscM": M(cat("gas:suscripciones")), "cons": cons, "construyeM": construyeM,
+            "vivienda": cat("gas:hogar") / r.ing, "hormiga": hormiga, "hormigaM": M(cat("gas:hormiga")), "suscM": M(cat("gas:suscripciones")), "cons": cons, "construyeM": construyeM,
             "fondo": fo, "fijosM": fijosM, "emergencia": emergencia, "falta1": falta1, "falta3": falta3, "malas": Double(malas.count), "nDeudas": Double(vivas.count), "deudaTotal": r.pasivos,
             "extra": Deudas.extra, "dti": dti, "endeuda": endeuda.map { $0.isFinite ? $0 : 1 } ?? 0, "tasaCara": cara?.deuda.tasa ?? 0, "cuotaLibre": ordenPlan.first?.deuda.minimo ?? 0,
             "nMetas": Double(metas.count), "metasMal": Double(metasMal), "metasIrreales": metas.contains(where: irreal) ? 1 : 0, "aporteMetas": aporteMetas, "margen": margen,
