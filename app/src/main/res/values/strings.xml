@@ -3670,4 +3670,9 @@
     <string name="inf_parte_2">Qué tan sano estás</string>
     <string name="inf_parte_3">Lo que tienes y lo que debes</string>
     <string name="inf_parte_4">Hacia dónde vas</string>
+    <string name="bo_pdf_c_bolso">Bolso y bolsillo</string>
+    <string name="bo_pdf_c_monto">Monto</string>
+    <string name="bo_pdf_c_pct">De lo que entra</string>
+    <string name="bo_pdf_c_tope">Tope o meta</string>
+    <string name="bo_pdf_c_avance">Avance</string>
 </resources>

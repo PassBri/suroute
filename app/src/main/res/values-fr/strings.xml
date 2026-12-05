@@ -3661,4 +3661,9 @@
     <string name="inf_parte_2">Ta santé financière</string>
     <string name="inf_parte_3">Ce que tu as et ce que tu dois</string>
     <string name="inf_parte_4">Où tu vas</string>
+    <string name="bo_pdf_c_bolso">Sac et poche</string>
+    <string name="bo_pdf_c_monto">Montant</string>
+    <string name="bo_pdf_c_pct">De ce qui rentre</string>
+    <string name="bo_pdf_c_tope">Plafond ou objectif</string>
+    <string name="bo_pdf_c_avance">Avancement</string>
 </resources>

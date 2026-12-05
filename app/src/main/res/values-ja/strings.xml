@@ -3661,4 +3661,9 @@
     <string name="inf_parte_2">どれくらい健全か</string>
     <string name="inf_parte_3">持っているものと借りているもの</string>
     <string name="inf_parte_4">これから向かう先</string>
+    <string name="bo_pdf_c_bolso">バッグとポケット</string>
+    <string name="bo_pdf_c_monto">金額</string>
+    <string name="bo_pdf_c_pct">収入比</string>
+    <string name="bo_pdf_c_tope">上限か目標</string>
+    <string name="bo_pdf_c_avance">進み具合</string>
 </resources>

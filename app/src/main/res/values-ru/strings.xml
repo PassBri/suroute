@@ -3663,4 +3663,9 @@
     <string name="inf_parte_2">Насколько вы здоровы</string>
     <string name="inf_parte_3">Что у вас есть и что вы должны</string>
     <string name="inf_parte_4">Куда вы идёте</string>
+    <string name="bo_pdf_c_bolso">Сумка и карман</string>
+    <string name="bo_pdf_c_monto">Сумма</string>
+    <string name="bo_pdf_c_pct">От поступлений</string>
+    <string name="bo_pdf_c_tope">Лимит или цель</string>
+    <string name="bo_pdf_c_avance">Прогресс</string>
 </resources>

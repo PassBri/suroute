@@ -263,28 +263,35 @@ window.montanaInforme = function (meses) {
   const COL = { ing: "#2E5E47", gas: "#7E3B2B", aho: "#3E6680", inv: "#6B587F", gen: "#B07A4A" };
   const svg = svgMontana(BOLSOS.map(([t, nombre]) => ({ t, nombre, v: s[t] || 0, color: COL[t] })), s.ing || 0);
   const pct = (v, t) => t ? Math.round(v / t * 100) : null;
+  // Una sola tabla, en el orden de la montaña (de la base a la cumbre): cada bolso con su total y debajo sus bolsillos
+  const ingT = s.ing || 0, deIng = v => ingT ? Math.round(v / ingT * 100) + " %" : "";
   const bloques = BOLSOS.slice().reverse().map(([t, nombre, papel]) => {
-    const filas = categorias(t, true).map(([c, nm]) => ({ nm, v: s.cat[t + ":" + c] || 0, tope: topeDe(t, c) })).filter(z => z.v || z.tope);
+    const filas = categorias(t, true).map(([c, nm]) => ({ nm, v: s.cat[t + ":" + c] || 0, tope: topeDe(t, c) })).filter(z => z.v || z.tope).sort((a, b) => b.v - a.v);
     if (!filas.length) return "";
     const esG = t === "gas";
-    return `<div class="mt-bolso"><h4><i style="background:${COL[t]}"></i>${nombre} <small>${papel}</small><b>${plata(s[t] || 0)}</b></h4>
-      <table class="mt-t"><tbody>${filas.map(z => { const p = pct(z.v, z.tope), mal = esG && p != null && p > 100, ojo = esG && p != null && p >= 80 && p <= 100;
-        return `<tr><td>${esc(z.nm)}</td><td class="n">${plata(z.v)}</td><td class="n suave">${z.tope ? `${esG ? "tope" : "meta"} ${plata(z.tope)}` : "—"}</td>
-          <td class="mt-bar">${p != null ? `<span><i style="width:${Math.min(100, p)}%;background:${mal ? "#B3261E" : ojo ? "#B7791F" : esG ? "#4C7A5A" : "#86683A"}"></i></span><em class="${mal ? "mal" : ""}">${p} %</em>` : ""}</td></tr>`; }).join("")}</tbody></table></div>`;
+    return `<tbody class="mt-grupo"><tr class="mt-g"><th><i style="background:${COL[t]}"></i>${nombre} <small>${papel}</small></th><td class="n">${plata(s[t] || 0)}</td><td class="n">${t === "ing" ? "" : deIng(s[t] || 0)}</td><td></td><td></td></tr>
+      ${filas.map(z => { const p = pct(z.v, z.tope), mal = esG && p != null && p > 100, ojo = esG && p != null && p >= 80 && p <= 100;
+        return `<tr><td>${esc(z.nm)}</td><td class="n">${plata(z.v)}</td><td class="n suave">${deIng(z.v)}</td><td class="n suave">${z.tope ? `${esG ? "tope" : "meta"} ${plata(z.tope)}` : ""}</td>
+          <td class="mt-bar">${p != null ? `<span><i style="width:${Math.min(100, p)}%;background:${mal ? "#B3261E" : ojo ? "#B7791F" : esG ? "#4C7A5A" : "#86683A"}"></i></span><em class="${mal ? "mal" : ""}">${p} %</em>` : ""}</td></tr>`; }).join("")}</tbody>`;
   }).join("");
+  const tablaBolsos = bloques ? `<table class="mt-tabla"><thead><tr><th>Bolso y bolsillo</th><th class="n">Monto</th><th class="n">De lo que entra</th><th class="n">Tope o meta</th><th>Avance</th></tr></thead>${bloques}</table>` : "";
   const an = anualesFin();
   const anuales = an.length ? `<div class="mt-anu"><h4>Gastos de una vez al año</h4><p>Al año suman <b>${plata(an.reduce((a, z) => a + z.m, 0))}</b>: apartar <b>${plata(reserva)}</b> cada mes en la Reserva del año.</p>
     <table class="mt-t"><tbody>${an.map(z => `<tr><td>${esc(z.n)}</td><td class="suave">${MESES[z.mes - 1]}</td><td class="n">${plata(z.m)}</td><td class="n">${plata(z.m / 12)} al mes</td></tr>`).join("")}</tbody></table></div>` : "";
   return `<p>Tu dinero sube por etapas: <b>Ingresos</b> es la base, <b>Gastos</b> te sostiene, el <b>Ahorro</b> te protege, la <b>Inversión</b> te hace crecer y <b>Dar</b> es la cumbre: compartir lo logrado. Cada bolsillo se compara con su tope (gastos) o su meta${n > 1 ? `, por ${n} meses` : ""}.</p>
-    ${pagateHtml(s, true)}${svg}<div class="mt-bolsos">${bloques || `<p class="vacio">Aún no hay movimientos en este periodo.</p>`}</div>${anuales}`;
+    ${pagateHtml(s, true)}${svg}${tablaBolsos || `<p class="vacio">Aún no hay movimientos en este periodo.</p>`}${anuales}`;
 };
 window.cssMontanaInforme = `.mt-svg{display:block;width:100%;max-width:720px;height:auto;margin:6px auto 16px;break-inside:avoid}
   .mt-n{font:600 10.5px Roboto,sans-serif;letter-spacing:.12em;text-transform:uppercase;fill:#6A7478}.mt-v{font:500 16px "Roboto Serif",Georgia,serif;fill:#1D2427;font-variant-numeric:tabular-nums}.mt-p{font:400 10.5px Roboto,sans-serif;fill:#8A9498}
-  .mt-bolsos{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;align-items:start}
+  .mt-tabla{width:100%;border-collapse:collapse;font-size:12.5px;margin:0 0 6px}.mt-tabla thead th{text-align:left;font:600 11px Roboto,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6A7478;border-bottom:1.5px solid #CFC6B4;padding:6px}
+  .mt-tabla td,.mt-tabla th{padding:5px 6px}.mt-tabla .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.mt-tabla .suave{color:#5A666B}
+  .mt-grupo{break-inside:avoid}.mt-grupo tr:not(.mt-g) td{border-bottom:1px solid #EEF1F2}.mt-grupo tr:not(.mt-g) td:first-child{padding-left:24px}
+  .mt-g th,.mt-g td{padding-top:14px;border-bottom:1px solid #DCE2E4;font-weight:600}.mt-g th{font:600 14px "Roboto Serif",Georgia,serif;text-align:left;white-space:nowrap}
+  .mt-g i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}.mt-g small{font:400 11.5px Roboto,sans-serif;color:#5A666B;margin-left:4px}
   .mt-bolso{break-inside:avoid;margin:0 0 12px}.mt-bolso h4{display:flex;align-items:center;gap:8px;margin:0 0 4px;font:600 14px "Roboto Serif",Georgia,serif}
   .mt-bolso h4 i{width:10px;height:10px;border-radius:50%}.mt-bolso h4 small{font:400 11.5px Roboto,sans-serif;color:#5A666B}.mt-bolso h4 b{margin-left:auto;font:600 13px Roboto,sans-serif}
   .mt-t{width:100%;border-collapse:collapse;font-size:12.5px}.mt-t td{padding:4px 6px;border-bottom:1px solid #EEF1F2}.mt-t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.mt-t .suave{color:#5A666B}
-  .mt-bar{width:120px}.mt-bar span{display:inline-block;width:72px;height:6px;border-radius:9px;background:#EEF1F2;vertical-align:middle;overflow:hidden}.mt-bar i{display:block;height:100%}
+  .mt-bar{width:140px;white-space:nowrap}.mt-bar span{display:inline-block;width:72px;height:6px;border-radius:9px;background:#EEF1F2;vertical-align:middle;overflow:hidden}.mt-bar i{display:block;height:100%}
   .mt-bar em{font-style:normal;font-size:11.5px;margin-left:6px;color:#5A666B}.mt-bar em.mal{color:#B3261E;font-weight:600}
   .mt-anu{break-inside:avoid;margin-top:10px;padding:12px 14px;border-radius:12px;background:#FBF6EC}.mt-anu h4{margin:0 0 4px;font:600 14px "Roboto Serif",Georgia,serif}.mt-anu p{margin:0 0 6px}
   .bol-pagate{break-inside:avoid;margin:0 0 14px;padding:12px 14px;border-radius:12px;border:1px solid #DCCBA8;background:#FBF6EC;display:grid;gap:5px}
@@ -292,4 +299,4 @@ window.cssMontanaInforme = `.mt-svg{display:block;width:100%;max-width:720px;hei
   .bp-escala{list-style:none;margin:2px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bp-escala li{border:1px solid #DCCBA8;border-radius:10px;padding:5px 8px;display:grid;font-size:12px;background:#fff}
   .bp-escala li b{font-size:12.5px}.bp-escala li.tuyo{border-color:#86683A;box-shadow:0 0 0 1px #86683A}.bp-escala li.ok{background:#E3F2E9}.bp-escala svg{display:none}.bp-dato{color:#1D2427!important}
   .bol-pagate .bl-barra{display:block;height:6px;border-radius:9px;background:#EEF1F2;overflow:hidden}.bol-pagate .bl-barra i{display:block;height:100%;background:#86683A}.bol-pagate small{font-size:12px}
-  @media (max-width:640px){.mt-bolsos{grid-template-columns:1fr}}`;
+  @media (max-width:640px){.mt-tabla th:nth-child(3),.mt-tabla td:nth-child(3){display:none}}`;

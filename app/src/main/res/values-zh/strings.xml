@@ -3661,4 +3661,9 @@
     <string name="inf_parte_2">你有多健康</string>
     <string name="inf_parte_3">你拥有的与你欠的</string>
     <string name="inf_parte_4">你要去哪里</string>
+    <string name="bo_pdf_c_bolso">钱袋与口袋</string>
+    <string name="bo_pdf_c_monto">金额</string>
+    <string name="bo_pdf_c_pct">占收入</string>
+    <string name="bo_pdf_c_tope">上限或目标</string>
+    <string name="bo_pdf_c_avance">进度</string>
 </resources>

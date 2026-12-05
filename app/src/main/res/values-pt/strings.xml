@@ -3661,4 +3661,9 @@
     <string name="inf_parte_2">Quão saudável você está</string>
     <string name="inf_parte_3">O que você tem e o que deve</string>
     <string name="inf_parte_4">Para onde você vai</string>
+    <string name="bo_pdf_c_bolso">Bolsa e bolso</string>
+    <string name="bo_pdf_c_monto">Valor</string>
+    <string name="bo_pdf_c_pct">Do que entra</string>
+    <string name="bo_pdf_c_tope">Limite ou meta</string>
+    <string name="bo_pdf_c_avance">Progresso</string>
 </resources>

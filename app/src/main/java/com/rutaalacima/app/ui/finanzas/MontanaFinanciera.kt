@@ -288,21 +288,25 @@ fun montanaInformeHtml(ctx: android.content.Context, libro: Libro, meses: List<S
     listOf(Tipo.GEN, Tipo.INV, Tipo.AHO, Tipo.GAS, Tipo.ING).forEach { t -> val k = t.codigo
         svg = svg.replace("{{c_$k}}", col[t]!!).replace("{{n_$k}}", esc(nombreTipoTxt(t))).replace("{{v_$k}}", esc(plata(total(t))))
             .replace("{{p_$k}}", esc(if (t == Tipo.ING) ctx.getString(R.string.bo_pdf_base) else if (s.ing > 0) ctx.getString(R.string.bo_pdf_pct, Math.round(total(t) / s.ing * 100).toInt()) else "")) }
+    // Una sola tabla, en el orden de la montaña (de la base a la cumbre): cada bolso con su total y debajo sus bolsillos
+    fun deIng(v: Double) = if (s.ing > 0) "${Math.round(v / s.ing * 100)} %" else ""
     val bloques = StringBuilder()
     listOf(Tipo.ING, Tipo.GAS, Tipo.AHO, Tipo.INV, Tipo.GEN).forEach { t ->
-        val filas = Cuentas.categorias(t, libro.propias, conQuitados = true).map { (c, _) -> Triple(nom(t, c), s.categorias[t to c] ?: 0.0, topeDe(t, c)) }.filter { it.second > 0 || it.third > 0 }
+        val filas = Cuentas.categorias(t, libro.propias, conQuitados = true).map { (c, _) -> Triple(nom(t, c), s.categorias[t to c] ?: 0.0, topeDe(t, c)) }
+            .filter { it.second > 0 || it.third > 0 }.sortedByDescending { it.second }
         if (filas.isEmpty()) return@forEach
         val esG = t == Tipo.GAS
-        bloques.append("<div class=\"mt-bolso\"><h4><i style=\"background:${col[t]}\"></i>${esc(nombreTipoTxt(t))} <small>${esc(papelTxt(t))}</small><b>${esc(plata(total(t)))}</b></h4><table class=\"mt-t\"><tbody>")
+        bloques.append("<tbody class=\"mt-grupo\"><tr class=\"mt-g\"><th><i style=\"background:${col[t]}\"></i>${esc(nombreTipoTxt(t))} <small>${esc(papelTxt(t))}</small></th><td class=\"n\">${esc(plata(total(t)))}</td><td class=\"n\">${if (t == Tipo.ING) "" else deIng(total(t))}</td><td></td><td></td></tr>")
         filas.forEach { (nm, v, tope) ->
             val p = if (tope > 0) Math.round(v / tope * 100).toInt() else null
             val mal = esG && p != null && p > 100; val ojo = esG && p != null && p in 80..100
             val color = if (mal) "#B3261E" else if (ojo) "#B7791F" else if (esG) "#4C7A5A" else "#86683A"
-            bloques.append("<tr><td>${esc(nm)}</td><td class=\"n\">${esc(plata(v))}</td><td class=\"n suave\">${if (tope > 0) esc(ctx.getString(if (esG) R.string.bo_tope_tot else R.string.bo_meta_tot, plata(tope))) else "—"}</td><td class=\"mt-bar\">" +
+            bloques.append("<tr><td>${esc(nm)}</td><td class=\"n\">${esc(plata(v))}</td><td class=\"n suave\">${deIng(v)}</td><td class=\"n suave\">${if (tope > 0) esc(ctx.getString(if (esG) R.string.bo_tope_tot else R.string.bo_meta_tot, plata(tope))) else ""}</td><td class=\"mt-bar\">" +
                 (if (p != null) "<span><i style=\"width:${p.coerceAtMost(100)}%;background:$color\"></i></span><em class=\"${if (mal) "mal" else ""}\">$p %</em>" else "") + "</td></tr>")
         }
-        bloques.append("</tbody></table></div>")
+        bloques.append("</tbody>")
     }
+    val tablaBolsos = if (bloques.isEmpty()) "" else "<table class=\"mt-tabla\"><thead><tr><th>${esc(ctx.getString(R.string.bo_pdf_c_bolso))}</th><th class=\"n\">${esc(ctx.getString(R.string.bo_pdf_c_monto))}</th><th class=\"n\">${esc(ctx.getString(R.string.bo_pdf_c_pct))}</th><th class=\"n\">${esc(ctx.getString(R.string.bo_pdf_c_tope))}</th><th>${esc(ctx.getString(R.string.bo_pdf_c_avance))}</th></tr></thead>$bloques</table>"
     val an = libro.anuales
     val anuales = if (an.isEmpty()) "" else "<div class=\"mt-anu\"><h4>${esc(ctx.getString(R.string.bo_anu_tit))}</h4><p>${esc(ctx.getString(R.string.bo_pdf_anu, plata(an.sumOf { it.m }), plata(libro.cuotaReserva)))}</p><table class=\"mt-t\"><tbody>" +
         an.joinToString("") { "<tr><td>${esc(it.n)}</td><td class=\"suave\">${esc(java.time.Month.of(it.mes).getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, java.util.Locale.getDefault()))}</td><td class=\"n\">${esc(plata(it.m))}</td><td class=\"n\">${esc(ctx.getString(R.string.bo_anu_cuota, plata(it.m / 12)))}</td></tr>" } +
@@ -311,8 +315,8 @@ fun montanaInformeHtml(ctx: android.content.Context, libro: Libro, meses: List<S
     val pagate = "<div class=\"bol-pagate\"><div class=\"bp-cab\"><span>${esc(ctx.getString(R.string.pp_tit))}</span><span>$pp %</span></div><p>${esc(ctx.getString(R.string.pp_txt))}</p>" +
         (if (ppMeta > 0) "<span class=\"bl-barra\"><i style=\"width:${f((ppHecho / ppMeta).coerceIn(0.0, 1.0) * 100)}%\"></i></span><small>${esc(ctx.getString(R.string.pp_dato, plata(Math.round(s.ing).toDouble()), plata(Math.round(ppHecho).toDouble()), "%.1f".format(ppHecho / s.ing * 100)))} " +
             esc(if (ppHecho >= ppMeta) ctx.getString(R.string.pp_meta_ok, pp, plata(Math.round(ppMeta).toDouble())) else ctx.getString(R.string.pp_meta_falta, pp, plata(Math.round(ppMeta).toDouble()), plata(Math.round(ppMeta - ppHecho).toDouble()))) + "</small>" else "") + "</div>"
-    return "<p>${esc(ctx.getString(R.string.bo_pdf_intro))}${if (n > 1) " " + esc(ctx.getString(R.string.bo_pdf_meses, n)) else ""}</p>$pagate$svg<div class=\"mt-bolsos\">" +
-        (if (bloques.isEmpty()) "<p class=\"vacio\">${esc(ctx.getString(R.string.bo_pdf_vacio))}</p>" else bloques.toString()) + "</div>$anuales"
+    return "<p>${esc(ctx.getString(R.string.bo_pdf_intro))}${if (n > 1) " " + esc(ctx.getString(R.string.bo_pdf_meses, n)) else ""}</p>$pagate$svg" +
+        (if (tablaBolsos.isEmpty()) "<p class=\"vacio\">${esc(ctx.getString(R.string.bo_pdf_vacio))}</p>" else tablaBolsos) + anuales
 }
 
 /** «Págate primero»: el primer bolsillo, antes de gastar (del 5 % al 30 % de lo que entra). */

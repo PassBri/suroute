@@ -3661,4 +3661,9 @@
     <string name="inf_parte_2">आप कितने स्वस्थ हैं</string>
     <string name="inf_parte_3">आपके पास क्या है और क्या देना है</string>
     <string name="inf_parte_4">आप कहाँ जा रहे हैं</string>
+    <string name="bo_pdf_c_bolso">थैला और जेब</string>
+    <string name="bo_pdf_c_monto">राशि</string>
+    <string name="bo_pdf_c_pct">आय का</string>
+    <string name="bo_pdf_c_tope">सीमा या लक्ष्य</string>
+    <string name="bo_pdf_c_avance">प्रगति</string>
 </resources>

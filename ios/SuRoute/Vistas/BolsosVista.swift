@@ -287,29 +287,32 @@ extension Bolsos {
             let p = t == .ing ? L("bo_pdf_base") : ing > 0 ? L("bo_pdf_pct", Int((v / ing * 100).rounded())) : ""
             svg = svg.replacingOccurrences(of: "{{c_\(k)}}", with: col[t]!).replacingOccurrences(of: "{{n_\(k)}}", with: esc(t.nombre))
                 .replacingOccurrences(of: "{{v_\(k)}}", with: esc(Plata.texto(v))).replacingOccurrences(of: "{{p_\(k)}}", with: esc(p)) }
+        // Una sola tabla, en el orden de la montaña (de la base a la cumbre): cada bolso con su total y debajo sus bolsillos
+        func deIng(_ v: Double) -> String { ing > 0 ? "\(Int((v / ing * 100).rounded())) %" : "" }
         var bloques = ""
         for t in [TipoMov.ing, .gas, .aho, .inv, .gen] {
-            let filas = t.conQuitadas.map { c in (t.nombreCat(c), suma["\(t.rawValue):\(c)"] ?? 0, topeDe(t, c) * Double(n)) }.filter { $0.1 > 0 || $0.2 > 0 }
+            let filas = t.conQuitadas.map { c in (t.nombreCat(c), suma["\(t.rawValue):\(c)"] ?? 0, topeDe(t, c) * Double(n)) }.filter { $0.1 > 0 || $0.2 > 0 }.sorted { $0.1 > $1.1 }
             if filas.isEmpty { continue }
-            let esG = t == .gas
-            bloques += "<div class=\"mt-bolso\"><h4><i style=\"background:\(col[t]!)\"></i>\(esc(t.nombre)) <small>\(esc(L("bo_papel_" + t.rawValue)))</small><b>\(esc(Plata.texto(tot[t.rawValue] ?? 0)))</b></h4><table class=\"mt-t\"><tbody>"
+            let esG = t == .gas, totT = tot[t.rawValue] ?? 0
+            bloques += "<tbody class=\"mt-grupo\"><tr class=\"mt-g\"><th><i style=\"background:\(col[t]!)\"></i>\(esc(t.nombre)) <small>\(esc(L("bo_papel_" + t.rawValue)))</small></th><td class=\"n\">\(esc(Plata.texto(totT)))</td><td class=\"n\">\(t == .ing ? "" : deIng(totT))</td><td></td><td></td></tr>"
             for (nm, v, tope) in filas {
                 let p: Int? = tope > 0 ? Int((v / tope * 100).rounded()) : nil
                 let mal = esG && (p ?? 0) > 100, ojo = esG && p != nil && (80...100).contains(p!)
                 let c = mal ? "#B3261E" : ojo ? "#B7791F" : esG ? "#4C7A5A" : "#86683A"
-                bloques += "<tr><td>\(esc(nm))</td><td class=\"n\">\(esc(Plata.texto(v)))</td><td class=\"n suave\">\(tope > 0 ? esc(L(esG ? "bo_tope_tot" : "bo_meta_tot", Plata.texto(tope))) : "—")</td><td class=\"mt-bar\">"
+                bloques += "<tr><td>\(esc(nm))</td><td class=\"n\">\(esc(Plata.texto(v)))</td><td class=\"n suave\">\(deIng(v))</td><td class=\"n suave\">\(tope > 0 ? esc(L(esG ? "bo_tope_tot" : "bo_meta_tot", Plata.texto(tope))) : "")</td><td class=\"mt-bar\">"
                     + (p.map { "<span><i style=\"width:\(min(100, $0))%;background:\(c)\"></i></span><em class=\"\(mal ? "mal" : "")\">\($0) %</em>" } ?? "") + "</td></tr>"
             }
-            bloques += "</tbody></table></div>"
+            bloques += "</tbody>"
         }
+        let tablaBolsos = bloques.isEmpty ? "" : "<table class=\"mt-tabla\"><thead><tr><th>\(esc(L("bo_pdf_c_bolso")))</th><th class=\"n\">\(esc(L("bo_pdf_c_monto")))</th><th class=\"n\">\(esc(L("bo_pdf_c_pct")))</th><th class=\"n\">\(esc(L("bo_pdf_c_tope")))</th><th>\(esc(L("bo_pdf_c_avance")))</th></tr></thead>\(bloques)</table>"
         let an = anuales()
         let anu = an.isEmpty ? "" : "<div class=\"mt-anu\"><h4>\(esc(L("bo_anu_tit")))</h4><p>\(esc(L("bo_pdf_anu", Plata.texto(an.reduce(0) { $0 + $1.m }), Plata.texto(cuotaReserva))))</p><table class=\"mt-t\"><tbody>"
             + an.map { "<tr><td>\(esc($0.n))</td><td class=\"suave\">\(esc(Fecha.nombreMes($0.mes)))</td><td class=\"n\">\(esc(Plata.texto($0.m)))</td><td class=\"n\">\(esc(L("bo_anu_cuota", Plata.texto($0.m / 12))))</td></tr>" }.joined() + "</tbody></table></div>"
         let pp = pctPagate, ppMeta = (tot["ing"] ?? 0) * Double(pp) / 100, ppHecho = (tot["aho"] ?? 0) + (tot["inv"] ?? 0)
         let pagate = "<div class=\"bol-pagate\"><div class=\"bp-cab\"><span>\(esc(L("pp_tit")))</span><span>\(pp) %</span></div><p>\(esc(L("pp_txt")))</p>"
             + (ppMeta > 0 ? "<span class=\"bl-barra\"><i style=\"width:\(f(min(1, ppHecho / ppMeta) * 100))%\"></i></span><small>\(esc(L("pp_dato", Plata.texto((tot["ing"] ?? 0).rounded()), Plata.texto(ppHecho.rounded()), String(format: "%.1f", ppHecho / max(1, tot["ing"] ?? 1) * 100)))) \(esc(ppHecho >= ppMeta ? L("pp_meta_ok", pp, Plata.texto(ppMeta.rounded())) : L("pp_meta_falta", pp, Plata.texto(ppMeta.rounded()), Plata.texto((ppMeta - ppHecho).rounded()))))</small>" : "") + "</div>"
-        return "<p>\(esc(L("bo_pdf_intro")))\(n > 1 ? " " + esc(L("bo_pdf_meses", n)) : "")</p>\(pagate)\(svg)<div class=\"mt-bolsos\">"
-            + (bloques.isEmpty ? "<p class=\"vacio\">\(esc(L("bo_pdf_vacio")))</p>" : bloques) + "</div>\(anu)"
+        return "<p>\(esc(L("bo_pdf_intro")))\(n > 1 ? " " + esc(L("bo_pdf_meses", n)) : "")</p>\(pagate)\(svg)"
+            + (tablaBolsos.isEmpty ? "<p class=\"vacio\">\(esc(L("bo_pdf_vacio")))</p>" : tablaBolsos) + anu
     }
 }
 

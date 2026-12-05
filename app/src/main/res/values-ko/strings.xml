@@ -3661,4 +3661,9 @@
     <string name="inf_parte_2">얼마나 건강한가</string>
     <string name="inf_parte_3">가진 것과 갚을 것</string>
     <string name="inf_parte_4">어디로 가나</string>
+    <string name="bo_pdf_c_bolso">가방과 주머니</string>
+    <string name="bo_pdf_c_monto">금액</string>
+    <string name="bo_pdf_c_pct">수입 대비</string>
+    <string name="bo_pdf_c_tope">한도 또는 목표</string>
+    <string name="bo_pdf_c_avance">진행</string>
 </resources>

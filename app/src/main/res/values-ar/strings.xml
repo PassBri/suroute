@@ -3665,4 +3665,9 @@
     <string name="inf_parte_2">ما مدى صحتك المالية</string>
     <string name="inf_parte_3">ما تملكه وما عليك</string>
     <string name="inf_parte_4">إلى أين تتجه</string>
+    <string name="bo_pdf_c_bolso">الحقيبة والجيب</string>
+    <string name="bo_pdf_c_monto">المبلغ</string>
+    <string name="bo_pdf_c_pct">مما يدخل</string>
+    <string name="bo_pdf_c_tope">الحد أو الهدف</string>
+    <string name="bo_pdf_c_avance">التقدم</string>
 </resources>

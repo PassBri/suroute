@@ -3661,4 +3661,9 @@
     <string name="inf_parte_2">Wie gesund du bist</string>
     <string name="inf_parte_3">Was du hast und was du schuldest</string>
     <string name="inf_parte_4">Wohin du gehst</string>
+    <string name="bo_pdf_c_bolso">Tasche und Fach</string>
+    <string name="bo_pdf_c_monto">Betrag</string>
+    <string name="bo_pdf_c_pct">Der Einnahmen</string>
+    <string name="bo_pdf_c_tope">Limit oder Ziel</string>
+    <string name="bo_pdf_c_avance">Fortschritt</string>
 </resources>
