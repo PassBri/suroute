@@ -6684,3 +6684,12 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .asc-sugeridos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .chip-sug { min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--linea); background: var(--hoja); color: var(--tinta); font: inherit; font-size: 13px; cursor: pointer; }
 @media (hover: hover) and (pointer: fine) { .chip-sug:hover { border-color: var(--oro); } }
+.bol-pagate .bp-sel { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--tinta-suave); }
+.bol-pagate .bp-dato { color: var(--tinta); }
+.bp-escala { list-style: none; margin: 2px 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.bp-escala li { position: relative; display: grid; gap: 1px; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--linea); background: var(--hoja); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.bp-escala li b { font-size: 13px; } .bp-escala li span { color: var(--tinta-suave); overflow: hidden; text-overflow: ellipsis; }
+.bp-escala li.tuyo { border-color: var(--oro); box-shadow: 0 0 0 1px var(--oro); }
+.bp-escala li.ok { background: color-mix(in srgb, var(--m-verde) 14%, var(--hoja)); }
+.bp-escala li svg { position: absolute; top: 5px; right: 5px; width: 14px; height: 14px; color: var(--m-verde); }
+@media (max-width: 480px) { .bp-escala { grid-template-columns: 1fr 1fr; } }

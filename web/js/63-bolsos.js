@@ -113,11 +113,18 @@ window.bolsillosQuitados = bolsillosQuitados; window.guardarQuitados = guardarQu
 /** «Págate primero»: la parte de lo que entra que va primero a ahorro e inversión (fin#pagate, del 5 % al 30 %; 10 % si no se elige). */
 const pctPagate = () => { const v = Number(respuesta("fin#pagate")); return v >= 1 && v <= 50 ? v : 10; };
 function pagateHtml(s, anual) {
-  const p = pctPagate(), meta = (s.ing || 0) * p / 100, hecho = (s.aho || 0) + (s.inv || 0), avance = meta ? Math.min(1, hecho / meta) : 0;
+  const p = pctPagate(), ing = s.ing || 0, hecho = (s.aho || 0) + (s.inv || 0), R = v => Math.round(v);
+  const meta = R(ing * p / 100), lleva = ing ? hecho / ing * 100 : 0;
+  const pctTxt = v => v.toLocaleString(ascLocale, { maximumFractionDigits: 1 });
+  const escala = [5, 10, 15, 20].map(v => { const m = R(ing * v / 100), ok = ing && hecho >= m;
+    return `<li class="${ok ? "ok" : ""}${v === p ? " tuyo" : ""}"><b>${v} %</b><span>${plata(m)}</span>${ok ? ic("check") : ""}</li>`; }).join("");
   return `<div class="bol-pagate${meta && hecho >= meta ? " listo" : ""}"><div class="bp-cab"><b>Págate primero</b>
-      ${anual ? `<span>${p} %</span>` : `<label><span class="oculto">Porcentaje para pagarte primero</span><select data-acc-change="bolPagate">${[5, 10, 15, 20, 25, 30].map(v => `<option value="${v}"${v === p ? " selected" : ""}>${v} %</option>`).join("")}</select></label>`}</div>
+      ${anual ? `<span>Tu meta: ${p} %</span>` : `<label class="bp-sel"><span>Tu meta</span><select data-acc-change="bolPagate" aria-label="Porcentaje para pagarte primero">${[5, 10, 15, 20, 25, 30].map(v => `<option value="${v}"${v === p ? " selected" : ""}>${v} %</option>`).join("")}</select></label>`}</div>
     <p>Antes de gastar, separa una parte de lo que entra para tu ahorro e inversión. Empieza con el 5 % y sube hasta el 20 % o más.</p>
-    ${meta ? `<span class="bl-barra"><i style="width:${(avance * 100).toFixed(1)}%"></i></span><small>${plata(hecho)} de ${plata(meta)} (el ${p} % de lo que entró) · ${hecho >= meta ? "¡Ya te pagaste primero!" : `te faltan ${plata(meta - hecho)}`}</small>` : `<small>Cuando anotes tus ingresos verás cuánto te toca separar.</small>`}</div>`;
+    ${ing ? `<p class="bp-dato">Entraron <b>${plata(R(ing))}</b>. Llevas <b>${plata(R(hecho))}</b> en ahorro e inversión: el <b>${pctTxt(lleva)} %</b> de lo que entró.</p>
+      <ul class="bp-escala">${escala}</ul>
+      <span class="bl-barra"><i style="width:${Math.min(100, meta ? hecho / meta * 100 : 0).toFixed(1)}%"></i></span>
+      <small>${hecho >= meta ? `Tu meta del ${p} % son ${plata(meta)}: ¡ya la cumpliste!` : `Tu meta del ${p} % son ${plata(meta)}. Te faltan <b>${plata(meta - R(hecho))}</b>.`}</small>` : `<small>Cuando anotes tus ingresos verás cuánto te toca separar.</small>`}</div>`;
 }
 window.pctPagate = pctPagate;
 
@@ -266,5 +273,7 @@ window.cssMontanaInforme = `.mt-grid{display:grid;grid-template-columns:330px 1f
   .mt-anu{break-inside:avoid;margin-top:10px;padding:12px 14px;border-radius:12px;background:#FBF6EC}.mt-anu h4{margin:0 0 4px;font:600 14px "Roboto Serif",Georgia,serif}.mt-anu p{margin:0 0 6px}
   .bol-pagate{break-inside:avoid;margin:0 0 14px;padding:12px 14px;border-radius:12px;border:1px solid #DCCBA8;background:#FBF6EC;display:grid;gap:5px}
   .bol-pagate .bp-cab{display:flex;justify-content:space-between;font:600 14px "Roboto Serif",Georgia,serif}.bol-pagate p{margin:0;color:#5A666B;font-size:12.5px}
+  .bp-escala{list-style:none;margin:2px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bp-escala li{border:1px solid #DCCBA8;border-radius:10px;padding:5px 8px;display:grid;font-size:12px;background:#fff}
+  .bp-escala li b{font-size:12.5px}.bp-escala li.tuyo{border-color:#86683A;box-shadow:0 0 0 1px #86683A}.bp-escala li.ok{background:#E3F2E9}.bp-escala svg{display:none}.bp-dato{color:#1D2427!important}
   .bol-pagate .bl-barra{display:block;height:6px;border-radius:9px;background:#EEF1F2;overflow:hidden}.bol-pagate .bl-barra i{display:block;height:100%;background:#86683A}.bol-pagate small{font-size:12px}
   @media (max-width:640px){.mt-grid{grid-template-columns:1fr}}`;
