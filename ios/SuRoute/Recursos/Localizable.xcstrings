@@ -2542,6 +2542,237 @@
     }
    }
   },
+  "aj_dif_igual": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "السقوف المقترحة تقارب ما تنفقه اليوم."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die vorgeschlagenen Limits entsprechen fast deinen heutigen Ausgaben."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The suggested caps are almost what you spend today."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Los topes sugeridos son casi lo mismo que gastas hoy."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les plafonds suggérés sont presque ce que tu dépenses aujourd’hui."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सुझाई गई सीमाएँ लगभग आपके आज के खर्च जितनी हैं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I limiti suggeriti sono quasi ciò che spendi oggi."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "提案の上限は今の支出とほぼ同じです。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "제안 한도가 지금 지출과 거의 같아요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Os tetos sugeridos são quase o que você gasta hoje."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Предложенные лимиты почти равны вашим нынешним расходам."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "建议的上限与你现在的开支几乎相同。"
+     }
+    }
+   }
+  },
+  "aj_dif_mas": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مجموع السقوف أعلى من متوسطك بـ %1$@ شهريًا، لأن مصاريفك الثابتة هذا الشهر أعلى من قبل."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die Limits liegen %1$@ pro Monat über deinem Durchschnitt, weil deine Fixkosten diesen Monat höher sind als früher."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The caps add up to %1$@ more per month than your average, because this month’s fixed bills are higher than before."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Los topes suman %1$@ más al mes que tu promedio, porque tus cuentas fijas de este mes son mayores que antes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les plafonds font %1$@ de plus par mois que ta moyenne, car tes dépenses fixes de ce mois sont plus élevées qu’avant."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सीमाओं का जोड़ आपके औसत से हर महीने %1$@ ज़्यादा है, क्योंकि इस महीने के तय खर्च पहले से ज़्यादा हैं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I limiti sommano %1$@ in più al mese della tua media, perché le spese fisse di questo mese sono più alte di prima."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限の合計は平均より月に %1$@ 多くなります。今月の固定費が以前より高いためです。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한도 합계가 평균보다 매달 %1$@ 많아요. 이번 달 고정 지출이 예전보다 크기 때문이에요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Os tetos somam %1$@ a mais por mês que sua média, porque suas contas fixas deste mês são maiores que antes."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Лимиты в сумме на %1$@ в месяц больше вашего среднего, потому что фиксированные расходы этого месяца выше, чем раньше."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限合计比你的平均值每月多 %1$@，因为本月的固定账单比以前高。"
+     }
+    }
+   }
+  },
+  "aj_dif_menos": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بهذه السقوف ستنفق %1$@ أقل شهريًا من اليوم: هذا ما توفّره للادخار أو الديون أو الاستثمار."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mit diesen Limits gäbst du %1$@ weniger pro Monat aus als heute: Das machst du frei für Sparen, Schulden oder Investieren."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "With these caps you would spend %1$@ less per month than today: that is what you free up for savings, debts or investing."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Con estos topes gastarías %1$@ menos al mes que hoy: es lo que liberas para ahorro, deudas o inversión."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Avec ces plafonds tu dépenserais %1$@ de moins par mois qu’aujourd’hui : c’est ce que tu libères pour l’épargne, les dettes ou l’investissement."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "इन सीमाओं से आप हर महीने आज से %1$@ कम खर्च करेंगे: यही बचत, कर्ज़ या निवेश के लिए बचता है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Con questi limiti spenderesti %1$@ in meno al mese di oggi: è ciò che liberi per risparmio, debiti o investimenti."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "この上限なら今より月に %1$@ 少なく使えます：それが貯蓄・返済・投資に回せる額です。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이 한도라면 지금보다 매달 %1$@ 덜 쓰게 돼요: 저축, 부채 상환, 투자에 쓸 수 있는 돈이에요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Com esses tetos você gastaria %1$@ a menos por mês que hoje: é o que você libera para poupança, dívidas ou investimento."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "С этими лимитами вы тратили бы на %1$@ в месяц меньше, чем сейчас: это деньги для сбережений, долгов или инвестиций."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "按这些上限，你每月会比现在少花 %1$@：这就是你腾出来用于储蓄、还债或投资的钱。"
+     }
+    }
+   }
+  },
   "aj_entendido": {
    "extractionState": "manual",
    "localizations": {
@@ -2933,73 +3164,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "المقترح %1$@ من %2$@ ممكنة شهريًا"
+      "value": "تنفق %1$@ · المقترح %2$@ من %3$@ ممكنة شهريًا"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Vorgeschlagen %1$@ von %2$@ möglichen pro Monat"
+      "value": "Du gibst %1$@ aus · vorgeschlagen %2$@ von %3$@ möglichen pro Monat"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Suggested %1$@ of %2$@ possible per month"
+      "value": "You spend %1$@ · suggested %2$@ of %3$@ possible per month"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sugerido %1$@ de %2$@ posibles al mes"
+      "value": "Gastas %1$@ · sugerido %2$@ de %3$@ posibles al mes"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Suggéré %1$@ sur %2$@ possibles par mois"
+      "value": "Tu dépenses %1$@ · suggéré %2$@ sur %3$@ possibles par mois"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "सुझाव %1$@, महीने में संभव %2$@"
+      "value": "आप खर्च करते हैं %1$@ · सुझाव %2$@, महीने में संभव %3$@"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Suggerito %1$@ su %2$@ possibili al mese"
+      "value": "Spendi %1$@ · suggerito %2$@ su %3$@ possibili al mese"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "提案 %1$@（月に使えるのは %2$@）"
+      "value": "使っている額 %1$@ · 提案 %2$@（月に使えるのは %3$@）"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "제안 %1$@ / 월 가능 %2$@"
+      "value": "지출 %1$@ · 제안 %2$@ / 월 가능 %3$@"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sugerido %1$@ de %2$@ possíveis por mês"
+      "value": "Você gasta %1$@ · sugerido %2$@ de %3$@ possíveis por mês"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Предложено %1$@ из возможных %2$@ в месяц"
+      "value": "Вы тратите %1$@ · предложено %2$@ из возможных %3$@ в месяц"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "建议 %1$@，每月可用 %2$@"
+      "value": "你花 %1$@ · 建议 %2$@，每月可用 %3$@"
      }
     }
    }
@@ -3077,6 +3308,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "调整你的开支"
+     }
+    }
+   }
+  },
+  "aj_total": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المجموع الشهري: تنفق %1$@ · المقترح %2$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Summe pro Monat: Du gibst %1$@ aus · vorgeschlagen %2$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Monthly total: you spend %1$@ · suggested %2$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Total al mes: gastas %1$@ · sugerido %2$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Total par mois : tu dépenses %1$@ · suggéré %2$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मासिक कुल: खर्च %1$@ · सुझाव %2$@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Totale al mese: spendi %1$@ · suggerito %2$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "月の合計：使っている額 %1$@ · 提案 %2$@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "월 합계: 지출 %1$@ · 제안 %2$@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Total por mês: você gasta %1$@ · sugerido %2$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Итого в месяц: тратите %1$@ · предложено %2$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每月合计：你花 %1$@ · 建议 %2$@"
      }
     }
    }

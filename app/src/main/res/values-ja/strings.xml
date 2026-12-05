@@ -3696,7 +3696,7 @@
     <string name="aj_btn">支出を調整</string>
     <string name="aj_t">支出を調整しよう</string>
     <string name="aj_d">データのある %1$d か月の平均から各ポケットの月の上限を出します：必需費は収入の50%%まで、変動費は30%%まで。固定費とピン留めしたポケットは削りません。</string>
-    <string name="aj_suma">提案 %1$s（月に使えるのは %2$s）</string>
+    <string name="aj_suma">使っている額 %1$s · 提案 %2$s（月に使えるのは %3$s）</string>
     <string name="aj_fila">平均 %1$s · 現在の上限 %2$s</string>
     <string name="aj_sin">上限なし</string>
     <string name="aj_nota">上限のないポケットにチェックが入っています。設定済みの上限はチェックしたときだけ変わります。支出を記録すると「足りる？」がこの上限で知らせます。</string>
@@ -3704,4 +3704,8 @@
     <string name="aj_listo">完了：%1$d 件の上限を適用しました。</string>
     <string name="aj_vacio">上限を提案するには、少なくとも1か月分の収入と支出を記録してください。</string>
     <string name="aj_entendido">わかりました</string>
+    <string name="aj_total">月の合計：使っている額 %1$s · 提案 %2$s</string>
+    <string name="aj_dif_menos">この上限なら今より月に %1$s 少なく使えます：それが貯蓄・返済・投資に回せる額です。</string>
+    <string name="aj_dif_mas">上限の合計は平均より月に %1$s 多くなります。今月の固定費が以前より高いためです。</string>
+    <string name="aj_dif_igual">提案の上限は今の支出とほぼ同じです。</string>
 </resources>

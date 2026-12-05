@@ -3696,7 +3696,7 @@
     <string name="aj_btn">Adjust my spending</string>
     <string name="aj_t">Adjust your spending</string>
     <string name="aj_d">Monthly caps for each pocket, using your average of %1$d months with data: essentials up to 50%% of what comes in and variable spending up to 30%%. Your fixed bills and pinned pockets are not cut.</string>
-    <string name="aj_suma">Suggested %1$s of %2$s possible per month</string>
+    <string name="aj_suma">You spend %1$s · suggested %2$s of %3$s possible per month</string>
     <string name="aj_fila">Average %1$s · current cap %2$s</string>
     <string name="aj_sin">no cap</string>
     <string name="aj_nota">Pockets without a cap are checked. A cap you already set only changes if you check it. Then, when you record an expense, “Is it enough?” warns you with these caps.</string>
@@ -3704,4 +3704,8 @@
     <string name="aj_listo">Done: %1$d caps applied.</string>
     <string name="aj_vacio">Record at least one month of income and spending so we can suggest caps.</string>
     <string name="aj_entendido">Got it</string>
+    <string name="aj_total">Monthly total: you spend %1$s · suggested %2$s</string>
+    <string name="aj_dif_menos">With these caps you would spend %1$s less per month than today: that is what you free up for savings, debts or investing.</string>
+    <string name="aj_dif_mas">The caps add up to %1$s more per month than your average, because this month’s fixed bills are higher than before.</string>
+    <string name="aj_dif_igual">The suggested caps are almost what you spend today.</string>
 </resources>

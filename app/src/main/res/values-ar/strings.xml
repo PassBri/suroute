@@ -3700,7 +3700,7 @@
     <string name="aj_btn">ضبط مصاريفي</string>
     <string name="aj_t">اضبط مصاريفك</string>
     <string name="aj_d">سقوف الشهر لكل جيب، بمتوسط %1$d أشهر فيها بيانات: الأساسيات حتى 50%% مما يدخل والمتغيرات حتى 30%%. لا تُخفَّض مصاريفك الثابتة ولا الجيوب المثبّتة.</string>
-    <string name="aj_suma">المقترح %1$s من %2$s ممكنة شهريًا</string>
+    <string name="aj_suma">تنفق %1$s · المقترح %2$s من %3$s ممكنة شهريًا</string>
     <string name="aj_fila">المتوسط %1$s · السقف الحالي %2$s</string>
     <string name="aj_sin">بلا سقف</string>
     <string name="aj_nota">الجيوب التي بلا سقف محددة. السقف الذي وضعته لا يتغير إلا إذا حددته. وعند تسجيل مصروف، ينبّهك «هل يكفي؟» بهذه السقوف.</string>
@@ -3708,4 +3708,8 @@
     <string name="aj_listo">تم: طُبّق %1$d من السقوف.</string>
     <string name="aj_vacio">سجّل شهرًا واحدًا على الأقل من الدخل والمصاريف لنقترح عليك سقوفًا.</string>
     <string name="aj_entendido">حسنًا</string>
+    <string name="aj_total">المجموع الشهري: تنفق %1$s · المقترح %2$s</string>
+    <string name="aj_dif_menos">بهذه السقوف ستنفق %1$s أقل شهريًا من اليوم: هذا ما توفّره للادخار أو الديون أو الاستثمار.</string>
+    <string name="aj_dif_mas">مجموع السقوف أعلى من متوسطك بـ %1$s شهريًا، لأن مصاريفك الثابتة هذا الشهر أعلى من قبل.</string>
+    <string name="aj_dif_igual">السقوف المقترحة تقارب ما تنفقه اليوم.</string>
 </resources>

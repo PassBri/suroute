@@ -74,10 +74,18 @@ struct AjustarGastosHoja: View {
                                 } header: {
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(L(verde ? "hb_g_verde" : "hb_g_amarilla"))
-                                        Text(L("aj_suma", Plata.texto(suma), Plata.texto(lim))).font(.caption).textCase(nil)
+                                        Text(L("aj_suma", Plata.texto(xs.reduce(0) { $0 + $1.prom }), Plata.texto(suma), Plata.texto(lim))).font(.caption).textCase(nil)
                                             .foregroundStyle(suma > lim + 1000 ? Color.red : Tema.tintaSuave)
                                     }
                                 } footer: { if suma > lim + 1000 { Text(L("hb_g_nota", verde ? 50 : 30)) } }
+                            }
+                        }
+                        // Lo que gasta hoy frente a lo sugerido, y la diferencia
+                        let p = aj.filas.reduce(0) { $0 + $1.prom }, sg = aj.filas.reduce(0) { $0 + $1.sug }, dif = p - sg
+                        Section {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(L("aj_total", Plata.texto(p), Plata.texto(sg))).font(.subheadline.weight(.semibold))
+                                Text(abs(dif) < 1000 ? L("aj_dif_igual") : dif > 0 ? L("aj_dif_menos", Plata.texto(dif)) : L("aj_dif_mas", Plata.texto(-dif))).font(.subheadline)
                             }
                         }
                         Section { Text(L("aj_nota")).font(.footnote).foregroundStyle(Tema.tintaSuave) }

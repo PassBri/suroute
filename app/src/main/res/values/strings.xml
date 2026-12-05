@@ -3705,7 +3705,7 @@
     <string name="aj_btn">Ajustar mis gastos</string>
     <string name="aj_t">Ajusta tus gastos</string>
     <string name="aj_d">Topes del mes para cada bolsillo, con tu promedio de %1$d meses con datos: lo esencial hasta el 50 %% de lo que entra y lo variable hasta el 30 %%. Tus cuentas fijas y los bolsillos con pin no se recortan.</string>
-    <string name="aj_suma">Sugerido %1$s de %2$s posibles al mes</string>
+    <string name="aj_suma">Gastas %1$s · sugerido %2$s de %3$s posibles al mes</string>
     <string name="aj_fila">Promedio %1$s · tope actual %2$s</string>
     <string name="aj_sin">sin tope</string>
     <string name="aj_nota">Se marcan los bolsillos sin tope. Un tope que ya pusiste solo cambia si lo marcas. Luego, al anotar un gasto, «¿me alcanza?» te avisa con estos topes.</string>
@@ -3713,4 +3713,8 @@
     <string name="aj_listo">Listo: %1$d topes aplicados.</string>
     <string name="aj_vacio">Anota al menos un mes de ingresos y gastos para sugerirte topes.</string>
     <string name="aj_entendido">Entendido</string>
+    <string name="aj_total">Total al mes: gastas %1$s · sugerido %2$s</string>
+    <string name="aj_dif_menos">Con estos topes gastarías %1$s menos al mes que hoy: es lo que liberas para ahorro, deudas o inversión.</string>
+    <string name="aj_dif_mas">Los topes suman %1$s más al mes que tu promedio, porque tus cuentas fijas de este mes son mayores que antes.</string>
+    <string name="aj_dif_igual">Los topes sugeridos son casi lo mismo que gastas hoy.</string>
 </resources>

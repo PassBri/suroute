@@ -96,7 +96,7 @@ fun AjustarGastosDialogo(libro: Libro, plata: (Double) -> String, vm: CuentasVie
                         item {
                             Column(Modifier.padding(top = 14.dp, bottom = 4.dp)) {
                                 Text(stringResource(if (verde) R.string.hb_g_verde else R.string.hb_g_amarilla), style = MaterialTheme.typography.titleSmall)
-                                Text(stringResource(R.string.aj_suma, plata(suma), plata(lim)), style = MaterialTheme.typography.bodySmall,
+                                Text(stringResource(R.string.aj_suma, plata(xs.sumOf { it.prom }), plata(suma), plata(lim)), style = MaterialTheme.typography.bodySmall,
                                     color = if (suma > lim + 1000) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
                                 if (suma > lim + 1000) Text(stringResource(R.string.hb_g_nota, if (verde) 50 else 30), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                             }
@@ -116,6 +116,13 @@ fun AjustarGastosDialogo(libro: Libro, plata: (Double) -> String, vm: CuentasVie
                         }
                     }
                 }
+                // Lo que gasta hoy frente a lo sugerido, y la diferencia
+                item { val p = aj.filas.sumOf { it.prom }; val sg = aj.filas.sumOf { it.sug }; val dif = p - sg
+                    Column(Modifier.padding(top = 12.dp)) {
+                        Text(stringResource(R.string.aj_total, plata(p), plata(sg)), style = MaterialTheme.typography.titleSmall)
+                        Text(if (kotlin.math.abs(dif) < 1000) stringResource(R.string.aj_dif_igual) else if (dif > 0) stringResource(R.string.aj_dif_menos, plata(dif)) else stringResource(R.string.aj_dif_mas, plata(-dif)),
+                            style = MaterialTheme.typography.bodyMedium)
+                    } }
                 item { Text(stringResource(R.string.aj_nota), Modifier.padding(top = 10.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
         },

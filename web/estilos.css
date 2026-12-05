@@ -6745,3 +6745,6 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .aj-t .aj-aviso td { font-size: 13px; color: color-mix(in srgb, var(--oro, #C9973B) 45%, var(--tinta)); background: color-mix(in srgb, var(--oro, #C9973B) 12%, var(--hoja)); }
 .aj-t .aj-suma { display: block; margin-top: 2px; font: 400 12.5px Roboto, sans-serif; color: var(--tinta-suave); }
 .aj-t .aj-suma.mal { color: color-mix(in srgb, var(--oro, #C9973B) 45%, var(--tinta)); font-weight: 500; }
+.aj-t .aj-tot th, .aj-t .aj-tot td { padding-top: 12px; border-top: 2px solid var(--linea); border-bottom: 0; font-weight: 600; }
+.aj-t .aj-dif td { border-bottom: 0; padding-top: 4px; font-size: 14px; color: var(--tinta); }
+@media (max-width: 520px) { .aj-t .aj-tot > :is(:nth-child(2), :nth-child(4)) { display: none; } }

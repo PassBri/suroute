@@ -3696,7 +3696,7 @@
     <string name="aj_btn">Ajuster mes dépenses</string>
     <string name="aj_t">Ajuste tes dépenses</string>
     <string name="aj_d">Plafonds du mois pour chaque poche, avec ta moyenne de %1$d mois avec données : l’essentiel jusqu’à 50 %% de ce qui rentre et le variable jusqu’à 30 %%. Tes dépenses fixes et les poches épinglées ne sont pas réduites.</string>
-    <string name="aj_suma">Suggéré %1$s sur %2$s possibles par mois</string>
+    <string name="aj_suma">Tu dépenses %1$s · suggéré %2$s sur %3$s possibles par mois</string>
     <string name="aj_fila">Moyenne %1$s · plafond actuel %2$s</string>
     <string name="aj_sin">sans plafond</string>
     <string name="aj_nota">Les poches sans plafond sont cochées. Un plafond déjà fixé ne change que si tu le coches. Ensuite, en notant une dépense, « ça passe ? » te prévient avec ces plafonds.</string>
@@ -3704,4 +3704,8 @@
     <string name="aj_listo">C’est fait : %1$d plafonds appliqués.</string>
     <string name="aj_vacio">Note au moins un mois de revenus et de dépenses pour qu’on te suggère des plafonds.</string>
     <string name="aj_entendido">Compris</string>
+    <string name="aj_total">Total par mois : tu dépenses %1$s · suggéré %2$s</string>
+    <string name="aj_dif_menos">Avec ces plafonds tu dépenserais %1$s de moins par mois qu’aujourd’hui : c’est ce que tu libères pour l’épargne, les dettes ou l’investissement.</string>
+    <string name="aj_dif_mas">Les plafonds font %1$s de plus par mois que ta moyenne, car tes dépenses fixes de ce mois sont plus élevées qu’avant.</string>
+    <string name="aj_dif_igual">Les plafonds suggérés sont presque ce que tu dépenses aujourd’hui.</string>
 </resources>
