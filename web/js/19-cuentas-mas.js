@@ -1467,7 +1467,7 @@ Object.assign(ACC, {
         ${anios.map(a => `<p class="dif-anio">${a}</p><div class="dif-mes-grid">${MESES.map((m, k) => { const ym = `${a}-${String(k + 1).padStart(2, "0")}`, hay = conDatos.has(ym), fut = ym > ymHoyD;
           return `<label class="dif-mes${hay ? " hay" : ""}"><input type="checkbox" name="mes" value="${ym}" ${fut ? "disabled" : ""} ${opc?.meses?.includes(ym) ? "checked" : ""}><span>${MES_C[k]}</span></label>`; }).join("")}</div>`).join("")}
         <p class="suave dif-nota-mes">Los meses con punto tienen movimientos anotados.</p></fieldset>
-      <fieldset class="dif-secs"><legend>Contenido <span><button type="button" class="enlace" data-todas="1">Todo</button> · <button type="button" class="enlace" data-todas="0">Nada</button></span></legend>
+      <fieldset class="dif-secs"><legend>Contenido <span><button type="button" class="enlace" data-todas="1">Todo</button> · <button type="button" class="enlace" data-todas="0">Quitar todo</button></span></legend>
         ${PARTES_INFORME.map(([pt, ks], n) => `<p class="dif-parte"><span>Parte ${n + 1}</span>${pt}</p>` + SECCIONES_INFORME.filter(x => ks.includes(x[0])).map(([k, t, ay]) => `<label class="dif-sec"><input type="checkbox" name="sec" value="${k}" ${elegidas.includes(k) ? "checked" : ""}><span><b>${t}</b><small>${ay}</small></span></label>`).join("")).join("")}</fieldset>
       <p class="dif-firmas"><button type="button" class="enlace" data-firmas>${ic("editar")} Firmas y nombre del titular</button></p>
       <p class="dif-aviso" role="status" hidden></p><div class="botones"><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit" autofocus>${ic("descargar")} Descargar <span class="dif-n"></span></button></div></form>`;
@@ -1479,7 +1479,9 @@ Object.assign(ACC, {
       const k = cajas.filter(c => c.checked).length, porMes = d.querySelector("[name=pref]:checked")?.value === "meses", nm = d.querySelectorAll("[name=mes]:checked").length;
       n.textContent = `(${k} de ${cajas.length})`;
       const falta = !k ? "Marca al menos una sección del contenido (o toca «Todo»)." : porMes && !nm ? "Elige al menos un mes." : "";
-      aviso.textContent = falta; aviso.hidden = !falta; btnOk.disabled = !!falta;
+      // Si lleva solo una parte, se dice cuál, para que nadie espere el informe completo
+      const pocas = !falta && k <= 3 && k < cajas.length ? `Solo llevará: ${cajas.filter(c => c.checked).map(c => c.closest("label").querySelector("b").textContent).join(", ")}. Toca «Todo» en Contenido para el informe completo.` : "";
+      aviso.textContent = falta || pocas; aviso.hidden = !(falta || pocas); aviso.classList.toggle("info", !falta && !!pocas); btnOk.disabled = !!falta;
     };
     cajas.forEach(c => c.addEventListener("change", contar));
     // Elegir meses: se muestran al escoger esa opción; «Este mes» marca el actual

@@ -6728,3 +6728,4 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 /* Descargar: por qué no se puede todavía, justo encima de los botones */
 .dlg-inf-fin .dif-aviso { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--burdeos-suave, #F3E3DC); color: var(--burdeos); font-size: 13px; font-weight: 500; }
 .dlg-inf-fin button[value=ok]:disabled { opacity: .5; cursor: not-allowed; }
+.dlg-inf-fin .dif-aviso.info { background: var(--hoja-2, #F3EDE0); color: var(--tinta); }
