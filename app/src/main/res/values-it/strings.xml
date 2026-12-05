@@ -3641,4 +3641,16 @@
     <string name="dp_no_lei">Non sono riuscito a leggere le rate di quel PDF. Se ha una password, salvalo senza, o genera il piano con i dati del prestito.</string>
     <string name="dp_faltan_datos">Scrivi importo, tasso, rate e data della prima rata</string>
     <string name="dp_leyendo">Lettura del piano…</string>
+    <string name="es_titulo">Colore e icona</string>
+    <string name="es_color">Colore</string>
+    <string name="es_icono">Icona</string>
+    <string name="es_base">Predefinito</string>
+    <string name="es_cambiar">Cambia colore e icona di %1$s</string>
+    <string name="grp_esencial">L’essenziale · zaino verde</string>
+    <string name="grp_variable">Il variabile · zaino giallo</string>
+    <string name="sug_usados">Già usati</string>
+    <string name="pp_dato">Sono entrati %1$s. Hai %2$s in risparmio e investimento: il %3$s %% di ciò che è entrato.</string>
+    <string name="pp_meta_falta">Il tuo obiettivo del %1$d %% è %2$s. Mancano %3$s.</string>
+    <string name="pp_meta_ok">Il tuo obiettivo del %1$d %% è %2$s: raggiunto!</string>
+    <string name="pp_tu_meta">Il tuo obiettivo</string>
 </resources>

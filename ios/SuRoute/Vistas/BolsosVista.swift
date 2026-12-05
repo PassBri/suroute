@@ -38,6 +38,12 @@ enum Bolsos {
     /// «Págate primero»: el porcentaje de lo que entra que va primero a ahorro e inversión ("fin#pagate"; 10 si no se eligió).
     static var pctPagate: Int { let v = Int(Almacen.shared.respuesta("fin#pagate")) ?? 0; return (1...50).contains(v) ? v : 10 }
     static func ponerPagate(_ p: Int) { Fin.shared.guardar("fin#pagate", String(p)) }
+    /// Los conceptos que ya se usaron en un bolsillo (los más repetidos primero), para sugerirlos al anotar.
+    static func conceptos(_ t: TipoMov, _ c: String) -> [String] {
+        var cuenta: [String: Int] = [:]
+        for f in Movs.dias("").suffix(400) { for x in Movs.guardados(f) where x.t == t.rawValue && x.c == c { let n = x.n.trimmingCharacters(in: .whitespaces); if !n.isEmpty { cuenta[n, default: 0] += 1 } } }
+        return cuenta.sorted { $0.value > $1.value }.prefix(8).map(\.key)
+    }
     /// El número sin símbolo, con los separadores del idioma (para editar el tope).
     static func numero(_ v: Double) -> String { v.formatted(.number.precision(.fractionLength(0...2))) }
     /// Lo que suma un bolsillo en un periodo ("2026-11").
@@ -165,6 +171,7 @@ private struct BolsoFila: View {
 private struct BolsilloFila: View {
     let t: TipoMov, c: String, v: Double, tope: Double, manual: Double
     var anual = false
+    @State private var estilo = false
     @State private var texto = ""
     @FocusState private var editando: Bool
     var body: some View {
@@ -172,8 +179,10 @@ private struct BolsilloFila: View {
         let color: Color = tope <= 0 ? Tema.linea : !esGasto ? Tema.oro : p > 1 ? Tema.burdeos : p >= 0.8 ? Color.dinamico(0xC9A24A, 0xE3C77A) : Color.dinamico(0x5E9C6E, 0x8CC796)
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
-                if esGasto { Circle().fill(Mochilas.de(c) == "verde" ? Color.dinamico(0x5E9C6E, 0x8CC796) : Color.dinamico(0xC9A24A, 0xE3C77A)).frame(width: 8, height: 8) }
+                if anual { ChipBolsillo(t: t, c: c, tam: 34) }
+                else { Button { estilo = true } label: { ChipBolsillo(t: t, c: c, tam: 34) }.buttonStyle(.plain).accessibilityLabel(L("es_cambiar", t.nombreCat(c))) }
                 Text(t.nombreCat(c)).font(.subheadline).foregroundStyle(Tema.tinta).lineLimit(1)
+                if esGasto { Circle().fill(Mochilas.de(c) == "verde" ? Color.dinamico(0x5E9C6E, 0x8CC796) : Color.dinamico(0xC9A24A, 0xE3C77A)).frame(width: 6, height: 6) }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 0) {
                     Text(Plata.texto(v)).font(.subheadline.weight(.semibold).monospacedDigit()).foregroundStyle(esGasto && p > 1 ? Tema.burdeos : Tema.tinta)
@@ -202,6 +211,7 @@ private struct BolsilloFila: View {
             }
         }
         .padding(.vertical, 10)
+        .sheet(isPresented: $estilo) { EstiloBolsilloHoja(t: t, c: c) }
         .onAppear { texto = manual > 0 ? Bolsos.numero(manual) : "" }
         .onChange(of: manual) { _, n in if !editando { texto = n > 0 ? Bolsos.numero(n) : "" } }
     }
@@ -296,7 +306,7 @@ extension Bolsos {
             + an.map { "<tr><td>\(esc($0.n))</td><td class=\"suave\">\(esc(Fecha.nombreMes($0.mes)))</td><td class=\"n\">\(esc(Plata.texto($0.m)))</td><td class=\"n\">\(esc(L("bo_anu_cuota", Plata.texto($0.m / 12))))</td></tr>" }.joined() + "</tbody></table></div>"
         let pp = pctPagate, ppMeta = (tot["ing"] ?? 0) * Double(pp) / 100, ppHecho = (tot["aho"] ?? 0) + (tot["inv"] ?? 0)
         let pagate = "<div class=\"bol-pagate\"><div class=\"bp-cab\"><span>\(esc(L("pp_tit")))</span><span>\(pp) %</span></div><p>\(esc(L("pp_txt")))</p>"
-            + (ppMeta > 0 ? "<span class=\"bl-barra\"><i style=\"width:\(f(min(1, ppHecho / ppMeta) * 100))%\"></i></span><small>\(esc(L("pp_avance", Plata.texto(ppHecho), Plata.texto(ppMeta), pp)))</small>" : "") + "</div>"
+            + (ppMeta > 0 ? "<span class=\"bl-barra\"><i style=\"width:\(f(min(1, ppHecho / ppMeta) * 100))%\"></i></span><small>\(esc(L("pp_dato", Plata.texto((tot["ing"] ?? 0).rounded()), Plata.texto(ppHecho.rounded()), String(format: "%.1f", ppHecho / max(1, tot["ing"] ?? 1) * 100)))) \(esc(ppHecho >= ppMeta ? L("pp_meta_ok", pp, Plata.texto(ppMeta.rounded())) : L("pp_meta_falta", pp, Plata.texto(ppMeta.rounded()), Plata.texto((ppMeta - ppHecho).rounded()))))</small>" : "") + "</div>"
         return "<p>\(esc(L("bo_pdf_intro")))\(n > 1 ? " " + esc(L("bo_pdf_meses", n)) : "")</p>\(pagate)<div class=\"mt-grid\"><div>\(svg)</div><div>"
             + (bloques.isEmpty ? "<p class=\"vacio\">\(esc(L("bo_pdf_vacio")))</p>" : bloques) + "</div></div>\(anu)"
     }
@@ -319,8 +329,17 @@ private struct PagatePrimero: View {
             }
             Text(L("pp_txt")).font(.footnote).foregroundStyle(Tema.tintaSuave)
             if meta > 0 {
+                Text(L("pp_dato", Plata.texto(t.ing.rounded()), Plata.texto(hecho.rounded()), String(format: "%.1f", hecho / t.ing * 100))).font(.subheadline).foregroundStyle(Tema.tinta)
+                HStack(spacing: 6) {
+                    ForEach([5, 10, 15, 20], id: \.self) { v in let m = (t.ing * Double(v) / 100).rounded(), ok = hecho >= m
+                        VStack(alignment: .leading, spacing: 1) { Text("\(v) %").font(.caption.weight(.bold)); Text(Plata.texto(m)).font(.caption2.monospacedDigit()).lineLimit(1).minimumScaleFactor(0.7) }
+                            .frame(maxWidth: .infinity, alignment: .leading).padding(6)
+                            .background(ok ? Color.dinamico(0x5E9C6E, 0x8CC796).opacity(0.15) : Tema.hoja, in: RoundedRectangle(cornerRadius: 10))
+                            .overlay(RoundedRectangle(cornerRadius: 10).stroke(v == p ? Tema.oro : Tema.linea, lineWidth: v == p ? 2 : 1))
+                    }
+                }
                 GeometryReader { g in ZStack(alignment: .leading) { Capsule().fill(Tema.linea); Capsule().fill(hecho >= meta ? Color.dinamico(0x5E9C6E, 0x8CC796) : Tema.oro).frame(width: g.size.width * min(1, hecho / meta)) } }.frame(height: 6)
-                Text(L("pp_avance", Plata.texto(hecho), Plata.texto(meta), p) + " · " + (hecho >= meta ? L("pp_listo") : L("pp_falta", Plata.texto(meta - hecho)))).font(.footnote.monospacedDigit()).foregroundStyle(Tema.tinta)
+                Text(hecho >= meta ? L("pp_meta_ok", p, Plata.texto(meta.rounded())) : L("pp_meta_falta", p, Plata.texto(meta.rounded()), Plata.texto((meta - hecho).rounded()))).font(.footnote.monospacedDigit()).foregroundStyle(Tema.tinta)
             } else { Text(L("pp_sin")).font(.footnote).foregroundStyle(Tema.tintaSuave) }
         }
         .padding(12)

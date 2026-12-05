@@ -3641,4 +3641,16 @@
     <string name="dp_no_lei">このPDFから返済回を読み取れませんでした。パスワード付きなら外して保存するか、ローン情報から作成してください。</string>
     <string name="dp_faltan_datos">金額・金利・回数・初回日を入力してください</string>
     <string name="dp_leyendo">返済予定表を読み込み中…</string>
+    <string name="es_titulo">色とアイコン</string>
+    <string name="es_color">色</string>
+    <string name="es_icono">アイコン</string>
+    <string name="es_base">元に戻す</string>
+    <string name="es_cambiar">%1$s の色とアイコンを変更</string>
+    <string name="grp_esencial">必需・緑のリュック</string>
+    <string name="grp_variable">変動・黄色のリュック</string>
+    <string name="sug_usados">使ったことがある</string>
+    <string name="pp_dato">収入は %1$s。貯蓄と投資は %2$s で、収入の %3$s%% です。</string>
+    <string name="pp_meta_falta">%1$d%% の目標は %2$s。あと %3$s。</string>
+    <string name="pp_meta_ok">%1$d%% の目標は %2$s：達成しました！</string>
+    <string name="pp_tu_meta">あなたの目標</string>
 </resources>

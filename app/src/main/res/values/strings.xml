@@ -3650,4 +3650,16 @@
     <string name="dp_no_lei">No pude leer las cuotas de ese PDF. Si tiene clave, guárdalo sin clave, o genera el plan con los datos del crédito.</string>
     <string name="dp_faltan_datos">Escribe el monto, la tasa, las cuotas y la fecha de la primera cuota</string>
     <string name="dp_leyendo">Leyendo el plan de pagos…</string>
+    <string name="es_titulo">Color e ícono</string>
+    <string name="es_color">Color</string>
+    <string name="es_icono">Ícono</string>
+    <string name="es_base">Como venía</string>
+    <string name="es_cambiar">Cambiar color e ícono de %1$s</string>
+    <string name="grp_esencial">Lo esencial · mochila verde</string>
+    <string name="grp_variable">Lo variable · mochila amarilla</string>
+    <string name="sug_usados">Ya usaste</string>
+    <string name="pp_dato">Entraron %1$s. Llevas %2$s en ahorro e inversión: el %3$s %% de lo que entró.</string>
+    <string name="pp_meta_falta">Tu meta del %1$d %% son %2$s. Te faltan %3$s.</string>
+    <string name="pp_meta_ok">Tu meta del %1$d %% son %2$s: ¡ya la cumpliste!</string>
+    <string name="pp_tu_meta">Tu meta</string>
 </resources>

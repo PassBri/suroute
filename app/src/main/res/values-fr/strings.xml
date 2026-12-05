@@ -3641,4 +3641,16 @@
     <string name="dp_no_lei">Je n’ai pas pu lire les échéances de ce PDF. S’il a un mot de passe, enregistre-le sans, ou génère l’échéancier.</string>
     <string name="dp_faltan_datos">Indique le montant, le taux, les échéances et la date de la première échéance</string>
     <string name="dp_leyendo">Lecture de l’échéancier…</string>
+    <string name="es_titulo">Couleur et icône</string>
+    <string name="es_color">Couleur</string>
+    <string name="es_icono">Icône</string>
+    <string name="es_base">Par défaut</string>
+    <string name="es_cambiar">Changer la couleur et l’icône de %1$s</string>
+    <string name="grp_esencial">L’essentiel · sac vert</string>
+    <string name="grp_variable">Le variable · sac jaune</string>
+    <string name="sug_usados">Déjà utilisé</string>
+    <string name="pp_dato">%1$s sont entrés. Tu as %2$s en épargne et investissement : %3$s %% de ce qui est entré.</string>
+    <string name="pp_meta_falta">Ton objectif de %1$d %% est de %2$s. Il manque %3$s.</string>
+    <string name="pp_meta_ok">Ton objectif de %1$d %% est de %2$s : atteint !</string>
+    <string name="pp_tu_meta">Ton objectif</string>
 </resources>

@@ -3645,4 +3645,16 @@
     <string name="dp_no_lei">لم أتمكن من قراءة الأقساط من هذا الملف. إن كان محميًا بكلمة مرور فاحفظه بدونها، أو أنشئ الجدول ببيانات القرض.</string>
     <string name="dp_faltan_datos">اكتب المبلغ والمعدل وعدد الأقساط وتاريخ أول قسط</string>
     <string name="dp_leyendo">جارٍ قراءة جدول السداد…</string>
+    <string name="es_titulo">اللون والأيقونة</string>
+    <string name="es_color">اللون</string>
+    <string name="es_icono">الأيقونة</string>
+    <string name="es_base">كما كان</string>
+    <string name="es_cambiar">تغيير لون وأيقونة %1$s</string>
+    <string name="grp_esencial">الضروري · الحقيبة الخضراء</string>
+    <string name="grp_variable">المتغيّر · الحقيبة الصفراء</string>
+    <string name="sug_usados">استخدمتها من قبل</string>
+    <string name="pp_dato">دخل %1$s. لديك %2$s في الادخار والاستثمار: %3$s٪ مما دخل.</string>
+    <string name="pp_meta_falta">هدفك بنسبة %1$d٪ هو %2$s. بقي %3$s.</string>
+    <string name="pp_meta_ok">هدفك بنسبة %1$d٪ هو %2$s: لقد حققته!</string>
+    <string name="pp_tu_meta">هدفك</string>
 </resources>

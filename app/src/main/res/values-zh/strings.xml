@@ -3641,4 +3641,16 @@
     <string name="dp_no_lei">无法读取这个 PDF 的分期。如有密码，请另存为无密码版本，或用贷款信息生成计划。</string>
     <string name="dp_faltan_datos">请填写金额、利率、期数和首期日期</string>
     <string name="dp_leyendo">正在读取还款计划…</string>
+    <string name="es_titulo">颜色和图标</string>
+    <string name="es_color">颜色</string>
+    <string name="es_icono">图标</string>
+    <string name="es_base">恢复默认</string>
+    <string name="es_cambiar">更改 %1$s 的颜色和图标</string>
+    <string name="grp_esencial">必需 · 绿色背包</string>
+    <string name="grp_variable">可变 · 黄色背包</string>
+    <string name="sug_usados">用过的</string>
+    <string name="pp_dato">收入 %1$s。你已储蓄和投资 %2$s：占收入的 %3$s%%。</string>
+    <string name="pp_meta_falta">你的 %1$d%% 目标是 %2$s。还差 %3$s。</string>
+    <string name="pp_meta_ok">你的 %1$d%% 目标是 %2$s：已经达成！</string>
+    <string name="pp_tu_meta">你的目标</string>
 </resources>

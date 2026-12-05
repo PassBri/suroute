@@ -155,6 +155,11 @@ data class Libro(val dias: Map<String, List<Mov>> = emptyMap(), val moneda: Stri
     val topes: Map<String, Double> by lazy { Cuentas.leerTopes(respuestas["fin#topes"]) }
     val quitados: Map<String, List<String>> by lazy { Cuentas.leerQuitados(respuestas["fin#quitados"]) }
     /** «Págate primero»: el porcentaje de lo que entra que va primero a ahorro e inversión (fin#pagate; 10 si no se eligió). */
+    /** El color y el ícono que la persona eligió para cada bolsillo (fin#estilos). */
+    val estilos: Map<String, Map<String, String>> by lazy { EstiloBol.leer(respuestas["fin#estilos"]) }
+    /** Los conceptos que ya se usaron en un bolsillo (los más repetidos primero), para sugerirlos al anotar. */
+    fun conceptos(t: Tipo, c: String): List<String> = dias.entries.sortedByDescending { it.key }.take(400).flatMap { it.value }
+        .filter { it.t == t.codigo && it.c == c && it.n.isNotBlank() && it.agenda == null }.groupingBy { it.n.trim() }.eachCount().entries.sortedByDescending { it.value }.take(8).map { it.key }
     val pctPagate: Int by lazy { respuestas["fin#pagate"]?.toIntOrNull()?.takeIf { it in 1..50 } ?: 10 }
     val anuales: List<Cuentas.Anual> by lazy { Cuentas.leerAnuales(respuestas["fin#anuales"]) }
     /** Lo que hay que apartar cada mes para los gastos del año: la meta sugerida de la Reserva del año. */
@@ -453,6 +458,13 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
         poner("fin#quitados", Cuentas.escribirQuitados(m))
     }
     fun ponerPagate(p: Int) = poner("fin#pagate", p.toString())
+    private fun guardarEstilos(m: Map<String, Map<String, String>>) = poner("fin#estilos", if (m.isEmpty()) "" else
+        kotlinx.serialization.json.Json.encodeToString(kotlinx.serialization.serializer<Map<String, Map<String, String>>>(), m))
+    fun ponerEstilo(k: String, ic: String?, co: String?) {
+        val m = libro.value.estilos.toMutableMap(); val e = m[k].orEmpty().toMutableMap()
+        ic?.let { e["ic"] = it }; co?.let { e["co"] = it }; m[k] = e; guardarEstilos(m)
+    }
+    fun quitarEstilo(k: String) = guardarEstilos(libro.value.estilos - k)
     fun agregarAnual(n: String, m: Double, mes: Int) {
         val x = Cuentas.Anual("a" + System.currentTimeMillis(), n.trim().take(40), Math.round(m * 100) / 100.0, mes.coerceIn(1, 12))
         poner("fin#anuales", Cuentas.escribirAnuales(libro.value.anuales + x))
@@ -1407,7 +1419,7 @@ private fun LazyListScope.dia(f: LocalDate, libro: Libro, plata: (Double) -> Str
     val fs = f.toString(); val movs = libro.movs(fs); val s = Cuentas.sumar(movs); val ym = YearMonth.from(f); val mesS = libro.suma("$ym-")
     item(key = "nuevo") {
         val ctx = LocalContext.current; val alcance = androidx.compose.runtime.rememberCoroutineScope()
-        NuevoMovimiento(plata, f.dayOfMonth) { t, m, c, n, rep ->
+        NuevoMovimiento(plata, f.dayOfMonth, sugerir = { t, c -> libro.conceptos(t, c) }) { t, m, c, n, rep ->
             // «¿Me alcanza?»: si el bolsillo tiene tope, el aviso dice cuánto queda (igual que la web)
             val aviso = if (t == Tipo.GAS && !rep) meAlcanza(ctx, libro, fs.take(7), c, m, libro.propias[t.codigo]?.firstOrNull { it.c == c }?.n
                 ?: ctx.resources.getIdentifier("cu_cat_gas_$c", "string", ctx.packageName).let { if (it != 0) ctx.getString(it) else c }, plata) else null
@@ -1489,7 +1501,7 @@ private fun AvisoFijosAntes(ym: YearMonth, libro: Libro, vm: CuentasViewModel) {
 /** Anotar un movimiento: tipo, monto, categoría y concepto. El monto y la categoría bastan. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, onAgregar: (Tipo, Double, String, String, Boolean) -> Unit) {
+private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo, String) -> List<String> = { _, _ -> emptyList() }, onAgregar: (Tipo, Double, String, String, Boolean) -> Unit) {
     var repite by rememberSaveable { mutableStateOf(false) }
     var tipo by rememberSaveable { mutableStateOf(Tipo.GAS) }
     var monto by rememberSaveable { mutableStateOf("") }
@@ -1543,6 +1555,13 @@ private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, onAgregar: (Tip
                 Icon(Icons.Filled.Add, stringResource(R.string.cu_agregar))
             }
         }
+        // El concepto sugiere lo que ya se usó en este bolsillo
+        val sug = remember(tipo, cat) { sugerir(tipo, cat) }
+        if (sug.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(top = 6.dp).horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.sug_usados), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            sug.forEach { n -> androidx.compose.material3.SuggestionChip(onClick = { nota = n }, label = { Text(n, maxLines = 1) }) }
+        }
         if (repite) Text(stringResource(R.string.cu_repite_dia, dia) + " · " + stringResource(R.string.cu_repite_ej),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp, start = 4.dp))
     }
@@ -1558,11 +1577,18 @@ private fun SelectorCategoria(tipo: Tipo, actual: String, modifier: Modifier = M
         OutlinedTextField(nombreCategoria(tipo, actual), {}, readOnly = true, singleLine = true, label = { Text(stringResource(R.string.cu_categoria)) },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(abierto) }, modifier = Modifier.fillMaxWidth().menuAnchor(MenuAnchorType.PrimaryNotEditable))
         ExposedDropdownMenu(expanded = abierto, onDismissRequest = { abierto = false }) {
-            Cuentas.categorias(tipo, LocalPropias.current).forEach { (c, m) ->
-                val mo = m?.takeIf { tipo == Tipo.GAS }
-                val punto = if (mo != null) colorMochila(mo) else null
-                DropdownMenuItem(text = { Text(nombreCategoria(tipo, c)) }, onClick = { onElegir(c); abierto = false },
-                    leadingIcon = if (punto != null) { { Box(Modifier.size(10.dp).clip(CircleShape).background(punto)) } } else null)
+            val libroC = LocalCuentas.current?.libro?.value
+            val cats = Cuentas.categorias(tipo, LocalPropias.current)
+            // Los gastos, agrupados por mochila: lo esencial y lo variable
+            val grupos = if (tipo == Tipo.GAS) listOf(R.string.grp_esencial to cats.filter { it.second == Mochila.VERDE && it.first != "otro" },
+                R.string.grp_variable to (cats.filter { it.second != Mochila.VERDE && it.first != "otro" } + cats.filter { it.first == "otro" })) else listOf(null to cats)
+            grupos.forEach { (titulo, l) ->
+                if (titulo != null) Text(stringResource(titulo), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 16.dp, top = 10.dp, bottom = 4.dp))
+                l.forEach { (c, _) ->
+                    DropdownMenuItem(text = { Text(nombreCategoria(tipo, c)) }, onClick = { onElegir(c); abierto = false },
+                        leadingIcon = if (libroC != null) { { ChipBolsillo(libroC, tipo, c, 28) } } else null)
+                }
             }
             val vmC = LocalCuentas.current
             if (vmC != null) DropdownMenuItem(text = { Text(stringResource(R.string.cu_nueva_categoria)) }, onClick = { abierto = false; creando = true },

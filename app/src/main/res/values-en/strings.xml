@@ -3641,4 +3641,16 @@
     <string name="dp_no_lei">I couldn\'t read the installments in that PDF. If it has a password, save it without one, or generate the plan from the loan details.</string>
     <string name="dp_faltan_datos">Enter the amount, rate, installments and first installment date</string>
     <string name="dp_leyendo">Reading the payment plan…</string>
+    <string name="es_titulo">Color and icon</string>
+    <string name="es_color">Color</string>
+    <string name="es_icono">Icon</string>
+    <string name="es_base">Default</string>
+    <string name="es_cambiar">Change color and icon of %1$s</string>
+    <string name="grp_esencial">Essentials · green backpack</string>
+    <string name="grp_variable">Variable · yellow backpack</string>
+    <string name="sug_usados">Used before</string>
+    <string name="pp_dato">%1$s came in. You have %2$s in savings and investment: %3$s %% of what came in.</string>
+    <string name="pp_meta_falta">Your %1$d %% goal is %2$s. %3$s to go.</string>
+    <string name="pp_meta_ok">Your %1$d %% goal is %2$s: you\'ve reached it!</string>
+    <string name="pp_tu_meta">Your goal</string>
 </resources>

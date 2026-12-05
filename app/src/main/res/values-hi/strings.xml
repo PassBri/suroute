@@ -3641,4 +3641,16 @@
     <string name="dp_no_lei">इस PDF से किस्तें नहीं पढ़ पाया। पासवर्ड हो तो बिना पासवर्ड सहेजें, या कर्ज़ की जानकारी से योजना बनाएँ।</string>
     <string name="dp_faltan_datos">राशि, दर, किस्तें और पहली किस्त की तारीख लिखें</string>
     <string name="dp_leyendo">भुगतान योजना पढ़ी जा रही है…</string>
+    <string name="es_titulo">रंग और आइकन</string>
+    <string name="es_color">रंग</string>
+    <string name="es_icono">आइकन</string>
+    <string name="es_base">जैसा था</string>
+    <string name="es_cambiar">%1$s का रंग और आइकन बदलें</string>
+    <string name="grp_esencial">ज़रूरी · हरा बैग</string>
+    <string name="grp_variable">बदलने वाले · पीला बैग</string>
+    <string name="sug_usados">पहले इस्तेमाल किए</string>
+    <string name="pp_dato">%1$s आए। बचत और निवेश में %2$s हैं: आय का %3$s%%।</string>
+    <string name="pp_meta_falta">आपका %1$d%% लक्ष्य %2$s है। %3$s बाकी।</string>
+    <string name="pp_meta_ok">आपका %1$d%% लक्ष्य %2$s है: पूरा हो गया!</string>
+    <string name="pp_tu_meta">आपका लक्ष्य</string>
 </resources>

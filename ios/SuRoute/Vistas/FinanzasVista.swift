@@ -202,11 +202,26 @@ struct DiaFin: View {
                     .onChange(of: tipo) { _, n in cat = n.todasCategorias.first ?? "otro" }
                 TextField(L("cu_monto"), text: $monto).keyboardType(.decimalPad).font(.title2.monospacedDigit()).focused($enMonto)
                 Picker(L("cu_categoria"), selection: $cat) {
-                    ForEach(tipo.todasCategorias, id: \.self) { Text(tipo.nombreCat($0)).tag($0) }
+                    if tipo == .gas {
+                        // Los gastos, agrupados por mochila: lo esencial y lo variable
+                        let l = tipo.todasCategorias.filter { $0 != "otro" }
+                        Section(L("grp_esencial")) { ForEach(l.filter { Mochilas.de($0) == "verde" }, id: \.self) { Label(tipo.nombreCat($0), systemImage: EstiloBol.simbolo(EstiloBol.de(tipo, $0).ic)).tag($0) } }
+                        Section(L("grp_variable")) { ForEach(l.filter { Mochilas.de($0) != "verde" } + ["otro"], id: \.self) { Label(tipo.nombreCat($0), systemImage: EstiloBol.simbolo(EstiloBol.de(tipo, $0).ic)).tag($0) } }
+                    } else { ForEach(tipo.todasCategorias, id: \.self) { Label(tipo.nombreCat($0), systemImage: EstiloBol.simbolo(EstiloBol.de(tipo, $0).ic)).tag($0) } }
                     Text("+ " + L("cu_nueva_categoria")).tag("__nueva")
                 }
                 .onChange(of: cat) { o, n in if n == "__nueva" { cat = o; nuevaCat = "" ; creandoCat = true } }
                 TextField(L("cu_concepto"), text: $concepto)
+                // El concepto sugiere lo que ya se usó en este bolsillo
+                let sug = Bolsos.conceptos(tipo, cat)
+                if !sug.isEmpty {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 6) {
+                            Text(L("sug_usados")).font(.caption).foregroundStyle(Tema.tintaSuave)
+                            ForEach(sug, id: \.self) { n in Button(n) { concepto = n }.font(.footnote).buttonStyle(.bordered).tint(Tema.tinta) }
+                        }
+                    }
+                }
                 if tipo == .aho, !MetasFin.lista().isEmpty {
                     Picker(L("mf_titulo"), selection: $meta) {
                         Text("—").tag("")

@@ -3641,4 +3641,16 @@
     <string name="dp_no_lei">Ich konnte die Raten aus diesem PDF nicht lesen. Hat es ein Passwort, speichere es ohne, oder erstell den Plan mit den Kreditdaten.</string>
     <string name="dp_faltan_datos">Gib Betrag, Zins, Raten und Datum der ersten Rate ein</string>
     <string name="dp_leyendo">Tilgungsplan wird gelesen…</string>
+    <string name="es_titulo">Farbe und Symbol</string>
+    <string name="es_color">Farbe</string>
+    <string name="es_icono">Symbol</string>
+    <string name="es_base">Standard</string>
+    <string name="es_cambiar">Farbe und Symbol von %1$s ändern</string>
+    <string name="grp_esencial">Das Wesentliche · grüner Rucksack</string>
+    <string name="grp_variable">Variables · gelber Rucksack</string>
+    <string name="sug_usados">Schon verwendet</string>
+    <string name="pp_dato">Eingegangen sind %1$s. Du hast %2$s gespart und investiert: %3$s %% der Einnahmen.</string>
+    <string name="pp_meta_falta">Dein Ziel von %1$d %% sind %2$s. Noch %3$s.</string>
+    <string name="pp_meta_ok">Dein Ziel von %1$d %% sind %2$s: erreicht!</string>
+    <string name="pp_tu_meta">Dein Ziel</string>
 </resources>

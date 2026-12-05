@@ -3641,4 +3641,16 @@
     <string name="dp_no_lei">이 PDF에서 회차를 읽지 못했어요. 비밀번호가 있다면 없이 저장하거나 대출 정보로 계획표를 만드세요.</string>
     <string name="dp_faltan_datos">금액, 금리, 회차, 첫 납부일을 적어 주세요</string>
     <string name="dp_leyendo">상환 계획표를 읽는 중…</string>
+    <string name="es_titulo">색과 아이콘</string>
+    <string name="es_color">색</string>
+    <string name="es_icono">아이콘</string>
+    <string name="es_base">기본값</string>
+    <string name="es_cambiar">%1$s의 색과 아이콘 바꾸기</string>
+    <string name="grp_esencial">필수 · 초록 배낭</string>
+    <string name="grp_variable">변동 · 노란 배낭</string>
+    <string name="sug_usados">이전에 사용</string>
+    <string name="pp_dato">들어온 돈 %1$s. 저축과 투자는 %2$s로 수입의 %3$s%%예요.</string>
+    <string name="pp_meta_falta">%1$d%% 목표는 %2$s예요. %3$s 남았어요.</string>
+    <string name="pp_meta_ok">%1$d%% 목표는 %2$s예요: 달성했어요!</string>
+    <string name="pp_tu_meta">나의 목표</string>
 </resources>

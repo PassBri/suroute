@@ -3641,4 +3641,16 @@
     <string name="dp_no_lei">Não consegui ler as parcelas desse PDF. Se tiver senha, salve sem senha, ou gere o plano com os dados do crédito.</string>
     <string name="dp_faltan_datos">Escreva o valor, a taxa, as parcelas e a data da primeira parcela</string>
     <string name="dp_leyendo">Lendo o plano de pagamentos…</string>
+    <string name="es_titulo">Cor e ícone</string>
+    <string name="es_color">Cor</string>
+    <string name="es_icono">Ícone</string>
+    <string name="es_base">Como era</string>
+    <string name="es_cambiar">Mudar cor e ícone de %1$s</string>
+    <string name="grp_esencial">O essencial · mochila verde</string>
+    <string name="grp_variable">O variável · mochila amarela</string>
+    <string name="sug_usados">Você já usou</string>
+    <string name="pp_dato">Entraram %1$s. Você tem %2$s em poupança e investimento: %3$s %% do que entrou.</string>
+    <string name="pp_meta_falta">Sua meta de %1$d %% é %2$s. Faltam %3$s.</string>
+    <string name="pp_meta_ok">Sua meta de %1$d %% é %2$s: você já cumpriu!</string>
+    <string name="pp_tu_meta">Sua meta</string>
 </resources>

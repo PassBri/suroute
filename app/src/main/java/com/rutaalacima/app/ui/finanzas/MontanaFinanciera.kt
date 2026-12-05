@@ -135,7 +135,7 @@ private fun Bolso(t: Tipo, abierto: Boolean, s: Cuentas.Suma, libro: Libro, plat
             Column(Modifier.padding(horizontal = 14.dp)) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 cats.forEachIndexed { i, (c, mo) ->
-                    Bolsillo(t, c, mo, s.categorias[t to c] ?: 0.0, topeDe(c), plata, vm, manual = libro.topes["${t.codigo}:$c"] ?: 0.0, anual = anual)
+                    Bolsillo(t, c, mo, s.categorias[t to c] ?: 0.0, topeDe(c), plata, vm, manual = libro.topes["${t.codigo}:$c"] ?: 0.0, anual = anual, libro = libro)
                     if (i < cats.lastIndex) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .6f))
                 }
                 if (t == Tipo.AHO && !anual) GastosDelAnio(libro, plata, vm)
@@ -153,7 +153,9 @@ private fun Bolso(t: Tipo, abierto: Boolean, s: Cuentas.Suma, libro: Libro, plat
 }
 
 @Composable
-private fun Bolsillo(t: Tipo, c: String, mo: Mochila?, v: Double, tope: Double, plata: (Double) -> String, vm: CuentasViewModel, manual: Double = tope, anual: Boolean = false) {
+private fun Bolsillo(t: Tipo, c: String, mo: Mochila?, v: Double, tope: Double, plata: (Double) -> String, vm: CuentasViewModel, manual: Double = tope, anual: Boolean = false, libro: Libro) {
+    var estilo by remember { mutableStateOf(false) }
+    if (estilo) EstiloDialogo(libro, t, c, vm) { estilo = false }
     val ctx = LocalContext.current
     val nombre = nombreCategoria(t, c)
     val esGasto = t == Tipo.GAS
@@ -168,8 +170,11 @@ private fun Bolsillo(t: Tipo, c: String, mo: Mochila?, v: Double, tope: Double, 
     var texto by remember(manual) { mutableStateOf(if (manual > 0) Cuentas.numero(manual) else "") }
     Column(Modifier.padding(vertical = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            if (mo != null) { Box(Modifier.size(8.dp).clip(CircleShape).background(colorMochila(mo))); Spacer(Modifier.width(8.dp)) }
-            Text(nombre, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+            ChipBolsillo(libro, t, c, 36, onClick = if (anual) null else ({ estilo = true }))
+            Spacer(Modifier.width(10.dp))
+            Text(nombre, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+            if (mo != null) { Spacer(Modifier.width(6.dp)); Box(Modifier.size(6.dp).clip(CircleShape).background(colorMochila(mo))) }
+            Spacer(Modifier.weight(1f))
             Column(horizontalAlignment = Alignment.End) {
                 Text(plata(v), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = if (esGasto && p > 1) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
                 if (tope > 0) Text(stringResource(R.string.bo_de, plata(tope)), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -306,7 +311,8 @@ fun montanaInformeHtml(ctx: android.content.Context, libro: Libro, meses: List<S
         "</tbody></table></div>"
     val pp = libro.pctPagate; val ppMeta = s.ing * pp / 100; val ppHecho = s.aho + s.inv
     val pagate = "<div class=\"bol-pagate\"><div class=\"bp-cab\"><span>${esc(ctx.getString(R.string.pp_tit))}</span><span>$pp %</span></div><p>${esc(ctx.getString(R.string.pp_txt))}</p>" +
-        (if (ppMeta > 0) "<span class=\"bl-barra\"><i style=\"width:${f((ppHecho / ppMeta).coerceIn(0.0, 1.0) * 100)}%\"></i></span><small>${esc(ctx.getString(R.string.pp_avance, plata(ppHecho), plata(ppMeta), pp))}</small>" else "") + "</div>"
+        (if (ppMeta > 0) "<span class=\"bl-barra\"><i style=\"width:${f((ppHecho / ppMeta).coerceIn(0.0, 1.0) * 100)}%\"></i></span><small>${esc(ctx.getString(R.string.pp_dato, plata(Math.round(s.ing).toDouble()), plata(Math.round(ppHecho).toDouble()), "%.1f".format(ppHecho / s.ing * 100)))} " +
+            esc(if (ppHecho >= ppMeta) ctx.getString(R.string.pp_meta_ok, pp, plata(Math.round(ppMeta).toDouble())) else ctx.getString(R.string.pp_meta_falta, pp, plata(Math.round(ppMeta).toDouble()), plata(Math.round(ppMeta - ppHecho).toDouble()))) + "</small>" else "") + "</div>"
     return "<p>${esc(ctx.getString(R.string.bo_pdf_intro))}${if (n > 1) " " + esc(ctx.getString(R.string.bo_pdf_meses, n)) else ""}</p>$pagate<div class=\"mt-grid\"><div>$svg</div><div>" +
         (if (bloques.isEmpty()) "<p class=\"vacio\">${esc(ctx.getString(R.string.bo_pdf_vacio))}</p>" else bloques.toString()) + "</div></div>$anuales"
 }
@@ -333,10 +339,22 @@ private fun PagatePrimero(s: Cuentas.Suma, libro: Libro, plata: (Double) -> Stri
         }
         Text(stringResource(R.string.pp_txt), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (meta > 0) {
+            val r = { v: Double -> Math.round(v).toDouble() }
+            Text(stringResource(R.string.pp_dato, plata(r(s.ing)), plata(r(hecho)), "%.1f".format(hecho / s.ing * 100)), style = MaterialTheme.typography.bodyMedium)
+            // Cuánto es el 5, 10, 15 y 20 %: el que eligió resaltado y los que ya cumplió en verde
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf(5, 10, 15, 20).forEach { v -> val m = r(s.ing * v / 100); val ok = hecho >= m; val forma2 = RoundedCornerShape(10.dp)
+                    Column(Modifier.weight(1f).clip(forma2).background(if (ok) colorMochila(Mochila.VERDE).copy(alpha = .14f) else MaterialTheme.colorScheme.surface)
+                        .border(if (v == p) 2.dp else 1.dp, if (v == p) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.outlineVariant, forma2).padding(6.dp)) {
+                        Text("$v %", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                        Text(plata(m), style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+            }
             Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
                 Box(Modifier.fillMaxWidth((hecho / meta).coerceIn(0.0, 1.0).toFloat()).fillMaxHeight().background(if (hecho >= meta) colorMochila(Mochila.VERDE) else MaterialTheme.colorScheme.tertiary))
             }
-            Text(stringResource(R.string.pp_avance, plata(hecho), plata(meta), p) + " · " + if (hecho >= meta) stringResource(R.string.pp_listo) else stringResource(R.string.pp_falta, plata(meta - hecho)),
+            Text(if (hecho >= meta) stringResource(R.string.pp_meta_ok, p, plata(r(meta))) else stringResource(R.string.pp_meta_falta, p, plata(r(meta)), plata(r(meta - hecho))),
                 style = MaterialTheme.typography.labelMedium)
         } else Text(stringResource(R.string.pp_sin), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }

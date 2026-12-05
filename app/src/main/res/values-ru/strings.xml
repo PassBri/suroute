@@ -3643,4 +3643,16 @@
     <string name="dp_no_lei">Не удалось прочитать платежи из этого PDF. Если он защищён паролем, сохраните без пароля или создайте график по данным кредита.</string>
     <string name="dp_faltan_datos">Укажите сумму, ставку, число платежей и дату первого платежа</string>
     <string name="dp_leyendo">Читаю график платежей…</string>
+    <string name="es_titulo">Цвет и значок</string>
+    <string name="es_color">Цвет</string>
+    <string name="es_icono">Значок</string>
+    <string name="es_base">Как было</string>
+    <string name="es_cambiar">Изменить цвет и значок «%1$s»</string>
+    <string name="grp_esencial">Необходимое · зелёный рюкзак</string>
+    <string name="grp_variable">Переменное · жёлтый рюкзак</string>
+    <string name="sug_usados">Уже использовали</string>
+    <string name="pp_dato">Поступило %1$s. В сбережениях и инвестициях %2$s — %3$s %% от доходов.</string>
+    <string name="pp_meta_falta">Ваша цель %1$d %% — это %2$s. Осталось %3$s.</string>
+    <string name="pp_meta_ok">Ваша цель %1$d %% — это %2$s: достигнута!</string>
+    <string name="pp_tu_meta">Ваша цель</string>
 </resources>
