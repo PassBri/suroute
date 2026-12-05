@@ -253,3 +253,44 @@ private struct GastosDelAnio: View {
         .background(Tema.oro.opacity(0.07), in: RoundedRectangle(cornerRadius: 12))
     }
 }
+
+extension Bolsos {
+    /// La montaña en el PDF del análisis (igual que la web y Android): el dibujo con lo de cada bolso, cada bolsillo
+    /// frente a su tope o su meta por los meses del informe y los gastos del año.
+    static func informeHtml(_ meses: [String]) -> String {
+        func esc(_ s: String) -> String { s.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;").replacingOccurrences(of: "\"", with: "&quot;") }
+        func f(_ v: Double) -> String { String(format: "%.1f", v) }
+        let n = max(1, meses.count), hoy = Fecha.iso()
+        var suma: [String: Double] = [:], tot: [String: Double] = [:]
+        for m in meses { for d in Movs.dias(m) where d <= hoy { for x in Movs.del(d) { suma["\(x.t):\(x.c)", default: 0] += x.m; tot[x.t, default: 0] += x.m } } }
+        let col: [TipoMov: String] = [.ing: "#2F6B4A", .gas: "#6B2A1A", .aho: "#2F5D7C", .inv: "#6A4A7E", .gen: "#A0522D"]
+        func x(_ y: Double) -> Double { 150 * (y - 30) / 338 }
+        let bandas: [(TipoMov, Double, Double)] = [(.gen, 40, 104), (.inv, 104, 168), (.aho, 168, 232), (.gas, 232, 296), (.ing, 296, 368)]
+        var svg = "<svg viewBox=\"0 0 520 380\" class=\"mt-svg\">"
+        for (t, y1, y2) in bandas { svg += "<polygon points=\"\(f(200 - x(y1))),\(f(y1)) \(f(200 + x(y1))),\(f(y1)) \(f(200 + x(y2))),\(f(y2)) \(f(200 - x(y2))),\(f(y2))\" fill=\"\(col[t]!)\" opacity=\"\(t == .ing ? ".9" : ".78")\"/>" }
+        svg += "<polygon points=\"200,30 \(f(200 - x(40))),40 \(f(200 + x(40))),40\" fill=\"\(col[.gen]!)\"/><path d=\"M200 30 V12\" stroke=\"#5A3F12\" stroke-width=\"2\"/><path d=\"M201 12 l12 4 -12 4z\" fill=\"#8A2E1D\"/>"
+        for (t, y1, y2) in bandas { let ym = (y1 + y2) / 2
+            svg += "<line x1=\"\(f(200 + x(ym)))\" y1=\"\(f(ym))\" x2=\"372\" y2=\"\(f(ym))\" stroke=\"#B8C2C6\" stroke-dasharray=\"3 3\"/><text x=\"378\" y=\"\(f(ym - 5))\" class=\"mt-n\">\(esc(t.nombre))</text><text x=\"378\" y=\"\(f(ym + 17))\" class=\"mt-v\">\(esc(Plata.texto(tot[t.rawValue] ?? 0)))</text>" }
+        svg += "</svg>"
+        var bloques = ""
+        for t in [TipoMov.ing, .gas, .aho, .inv, .gen] {
+            let filas = t.conQuitadas.map { c in (t.nombreCat(c), suma["\(t.rawValue):\(c)"] ?? 0, topeDe(t, c) * Double(n)) }.filter { $0.1 > 0 || $0.2 > 0 }
+            if filas.isEmpty { continue }
+            let esG = t == .gas
+            bloques += "<div class=\"mt-bolso\"><h4><i style=\"background:\(col[t]!)\"></i>\(esc(t.nombre)) <small>\(esc(L("bo_papel_" + t.rawValue)))</small><b>\(esc(Plata.texto(tot[t.rawValue] ?? 0)))</b></h4><table class=\"mt-t\"><tbody>"
+            for (nm, v, tope) in filas {
+                let p: Int? = tope > 0 ? Int((v / tope * 100).rounded()) : nil
+                let mal = esG && (p ?? 0) > 100, ojo = esG && p != nil && (80...100).contains(p!)
+                let c = mal ? "#B3261E" : ojo ? "#B7791F" : esG ? "#4C7A5A" : "#86683A"
+                bloques += "<tr><td>\(esc(nm))</td><td class=\"n\">\(esc(Plata.texto(v)))</td><td class=\"n suave\">\(tope > 0 ? esc(L(esG ? "bo_tope_tot" : "bo_meta_tot", Plata.texto(tope))) : "—")</td><td class=\"mt-bar\">"
+                    + (p.map { "<span><i style=\"width:\(min(100, $0))%;background:\(c)\"></i></span><em class=\"\(mal ? "mal" : "")\">\($0) %</em>" } ?? "") + "</td></tr>"
+            }
+            bloques += "</tbody></table></div>"
+        }
+        let an = anuales()
+        let anu = an.isEmpty ? "" : "<div class=\"mt-anu\"><h4>\(esc(L("bo_anu_tit")))</h4><p>\(esc(L("bo_pdf_anu", Plata.texto(an.reduce(0) { $0 + $1.m }), Plata.texto(cuotaReserva))))</p><table class=\"mt-t\"><tbody>"
+            + an.map { "<tr><td>\(esc($0.n))</td><td class=\"suave\">\(esc(Fecha.nombreMes($0.mes)))</td><td class=\"n\">\(esc(Plata.texto($0.m)))</td><td class=\"n\">\(esc(L("bo_anu_cuota", Plata.texto($0.m / 12))))</td></tr>" }.joined() + "</tbody></table></div>"
+        return "<p>\(esc(L("bo_pdf_intro")))\(n > 1 ? " " + esc(L("bo_pdf_meses", n)) : "")</p><div class=\"mt-grid\"><div>\(svg)</div><div>"
+            + (bloques.isEmpty ? "<p class=\"vacio\">\(esc(L("bo_pdf_vacio")))</p>" : bloques) + "</div></div>\(anu)"
+    }
+}

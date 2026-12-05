@@ -260,3 +260,48 @@ private fun GastosDelAnio(libro: Libro, plata: (Double) -> String, vm: CuentasVi
         }, modifier = Modifier.fillMaxWidth()) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.bo_anu_agregar)) }
     }
 }
+
+/** La montaña en el PDF del análisis (igual que window.montanaInforme en la web): el dibujo de la montaña con lo de cada bolso
+ *  y cada bolsillo frente a su tope o su meta por los meses del informe, más los gastos del año. */
+fun montanaInformeHtml(ctx: android.content.Context, libro: Libro, meses: List<String>, plata: (Double) -> String): String {
+    fun esc(t: String) = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
+    fun nom(t: Tipo, c: String) = if (c.startsWith("u_")) libro.propias[t.codigo]?.firstOrNull { it.c == c }?.n ?: c
+        else ctx.resources.getIdentifier("cu_cat_${t.codigo}_$c", "string", ctx.packageName).let { if (it != 0) ctx.getString(it) else c }
+    fun nombreTipoTxt(t: Tipo) = ctx.getString(when (t) { Tipo.ING -> R.string.cu_ing; Tipo.GAS -> R.string.cu_gas; Tipo.AHO -> R.string.cu_aho; Tipo.INV -> R.string.cu_inv; Tipo.GEN -> R.string.cu_gen })
+    fun papelTxt(t: Tipo) = ctx.getString(when (t) { Tipo.ING -> R.string.bo_papel_ing; Tipo.GAS -> R.string.bo_papel_gas; Tipo.AHO -> R.string.bo_papel_aho; Tipo.INV -> R.string.bo_papel_inv; Tipo.GEN -> R.string.bo_papel_gen })
+    val n = meses.size.coerceAtLeast(1)
+    val s = Cuentas.sumar(libro.dias.filterKeys { f -> meses.any { f.startsWith(it) } && f <= java.time.LocalDate.now().toString() }.values.flatten(), libro.propias)
+    fun total(t: Tipo) = when (t) { Tipo.ING -> s.ing; Tipo.GAS -> s.gas; Tipo.AHO -> s.aho; Tipo.INV -> s.inv; Tipo.GEN -> s.gen }
+    fun topeDe(t: Tipo, c: String) = n * (libro.topes["${t.codigo}:$c"] ?: if (t == Tipo.AHO && c == "reserva") libro.cuotaReserva else 0.0)
+    val col = mapOf(Tipo.ING to "#2F6B4A", Tipo.GAS to "#6B2A1A", Tipo.AHO to "#2F5D7C", Tipo.INV to "#6A4A7E", Tipo.GEN to "#A0522D")
+    fun f(v: Double) = "%.1f".format(java.util.Locale.US, v)
+    fun x(y: Double) = 150 * (y - 30) / 338
+    val bandas = listOf(Triple(Tipo.GEN, 40.0, 104.0), Triple(Tipo.INV, 104.0, 168.0), Triple(Tipo.AHO, 168.0, 232.0), Triple(Tipo.GAS, 232.0, 296.0), Triple(Tipo.ING, 296.0, 368.0))
+    val svg = StringBuilder("<svg viewBox=\"0 0 520 380\" class=\"mt-svg\">")
+    bandas.forEach { (t, y1, y2) -> svg.append("<polygon points=\"${f(200 - x(y1))},${f(y1)} ${f(200 + x(y1))},${f(y1)} ${f(200 + x(y2))},${f(y2)} ${f(200 - x(y2))},${f(y2)}\" fill=\"${col[t]}\" opacity=\"${if (t == Tipo.ING) ".9" else ".78"}\"/>") }
+    svg.append("<polygon points=\"200,30 ${f(200 - x(40.0))},40 ${f(200 + x(40.0))},40\" fill=\"${col[Tipo.GEN]}\"/><path d=\"M200 30 V12\" stroke=\"#5A3F12\" stroke-width=\"2\"/><path d=\"M201 12 l12 4 -12 4z\" fill=\"#8A2E1D\"/>")
+    bandas.forEach { (t, y1, y2) -> val ym = (y1 + y2) / 2
+        svg.append("<line x1=\"${f(200 + x(ym))}\" y1=\"${f(ym)}\" x2=\"372\" y2=\"${f(ym)}\" stroke=\"#B8C2C6\" stroke-dasharray=\"3 3\"/><text x=\"378\" y=\"${f(ym - 5)}\" class=\"mt-n\">${esc(nombreTipoTxt(t))}</text><text x=\"378\" y=\"${f(ym + 17)}\" class=\"mt-v\">${esc(plata(total(t)))}</text>") }
+    svg.append("</svg>")
+    val bloques = StringBuilder()
+    listOf(Tipo.ING, Tipo.GAS, Tipo.AHO, Tipo.INV, Tipo.GEN).forEach { t ->
+        val filas = Cuentas.categorias(t, libro.propias, conQuitados = true).map { (c, _) -> Triple(nom(t, c), s.categorias[t to c] ?: 0.0, topeDe(t, c)) }.filter { it.second > 0 || it.third > 0 }
+        if (filas.isEmpty()) return@forEach
+        val esG = t == Tipo.GAS
+        bloques.append("<div class=\"mt-bolso\"><h4><i style=\"background:${col[t]}\"></i>${esc(nombreTipoTxt(t))} <small>${esc(papelTxt(t))}</small><b>${esc(plata(total(t)))}</b></h4><table class=\"mt-t\"><tbody>")
+        filas.forEach { (nm, v, tope) ->
+            val p = if (tope > 0) Math.round(v / tope * 100).toInt() else null
+            val mal = esG && p != null && p > 100; val ojo = esG && p != null && p in 80..100
+            val color = if (mal) "#B3261E" else if (ojo) "#B7791F" else if (esG) "#4C7A5A" else "#86683A"
+            bloques.append("<tr><td>${esc(nm)}</td><td class=\"n\">${esc(plata(v))}</td><td class=\"n suave\">${if (tope > 0) esc(ctx.getString(if (esG) R.string.bo_tope_tot else R.string.bo_meta_tot, plata(tope))) else "—"}</td><td class=\"mt-bar\">" +
+                (if (p != null) "<span><i style=\"width:${p.coerceAtMost(100)}%;background:$color\"></i></span><em class=\"${if (mal) "mal" else ""}\">$p %</em>" else "") + "</td></tr>")
+        }
+        bloques.append("</tbody></table></div>")
+    }
+    val an = libro.anuales
+    val anuales = if (an.isEmpty()) "" else "<div class=\"mt-anu\"><h4>${esc(ctx.getString(R.string.bo_anu_tit))}</h4><p>${esc(ctx.getString(R.string.bo_pdf_anu, plata(an.sumOf { it.m }), plata(libro.cuotaReserva)))}</p><table class=\"mt-t\"><tbody>" +
+        an.joinToString("") { "<tr><td>${esc(it.n)}</td><td class=\"suave\">${esc(java.time.Month.of(it.mes).getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, java.util.Locale.getDefault()))}</td><td class=\"n\">${esc(plata(it.m))}</td><td class=\"n\">${esc(ctx.getString(R.string.bo_anu_cuota, plata(it.m / 12)))}</td></tr>" } +
+        "</tbody></table></div>"
+    return "<p>${esc(ctx.getString(R.string.bo_pdf_intro))}${if (n > 1) " " + esc(ctx.getString(R.string.bo_pdf_meses, n)) else ""}</p><div class=\"mt-grid\"><div>$svg</div><div>" +
+        (if (bloques.isEmpty()) "<p class=\"vacio\">${esc(ctx.getString(R.string.bo_pdf_vacio))}</p>" else bloques.toString()) + "</div></div>$anuales"
+}

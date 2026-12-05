@@ -3535,4 +3535,8 @@
     <string name="bo_anu_listo">%1$s：每月往年度储备存 %2$s</string>
     <string name="bo_anu_quitar">删除</string>
     <string name="bo_intro_anio">用五个包看你的一年，数据来自你每天的记录。上限和目标为每月数额乘以 %1$d 个月；请在各月中修改。</string>
+    <string name="bo_pdf_intro">你的钱分阶段攀升：收入是山脚，支出让你站稳，储蓄保护你，投资让你成长，给予是山顶：分享你的成就。每个口袋都与其上限（支出）或目标对比。</string>
+    <string name="bo_pdf_meses">%1$d 个月的上限和目标。</string>
+    <string name="bo_pdf_anu">每年共 %1$s：每月往年度储备存 %2$s。</string>
+    <string name="bo_pdf_vacio">这段期间还没有记录。</string>
 </resources>

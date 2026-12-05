@@ -28,6 +28,10 @@
 "Graphique du bilan",
 "Entrées, sorties et votre solde cumulé"
 ],
+"montana": [
+"Ta montagne financière",
+"Les cinq sacs et chaque poche face à son plafond ou son objectif"
+],
 "salud": [
 "Fiches de santé financière",
 "Chaque indicateur avec son objectif, son état et quoi faire"
@@ -410,5 +414,6 @@
 "secRuta": "Mon itinéraire",
 "secBru": "Boussole 1·9·81",
 "secFin": "Ascension financière"
-}
+},
+"montana": "Ta montagne financière"
 }

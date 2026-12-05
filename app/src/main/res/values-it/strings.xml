@@ -3535,4 +3535,8 @@
     <string name="bo_anu_listo">%1$s: metti da parte %2$s ogni mese nella Riserva dell’anno</string>
     <string name="bo_anu_quitar">Togli</string>
     <string name="bo_intro_anio">Il tuo anno in cinque borse, con ciò che hai annotato giorno per giorno. Tetti e obiettivi sono quelli di ogni mese per %1$d mesi; si cambiano in ogni mese.</string>
+    <string name="bo_pdf_intro">Il tuo denaro sale per tappe: le Entrate sono la base, le Spese ti tengono in piedi, il Risparmio ti protegge, l’Investimento ti fa crescere e Dare è la vetta: condividere ciò che hai raggiunto. Ogni tasca si confronta con il suo tetto (spese) o il suo obiettivo.</string>
+    <string name="bo_pdf_meses">Tetti e obiettivi per %1$d mesi.</string>
+    <string name="bo_pdf_anu">Sommano %1$s all’anno: metti da parte %2$s ogni mese nella Riserva dell’anno.</string>
+    <string name="bo_pdf_vacio">Ancora nessun movimento in questo periodo.</string>
 </resources>

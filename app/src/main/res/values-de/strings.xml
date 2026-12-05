@@ -3535,4 +3535,8 @@
     <string name="bo_anu_listo">%1$s: leg jeden Monat %2$s in die Jahresrücklage</string>
     <string name="bo_anu_quitar">Entfernen</string>
     <string name="bo_intro_anio">Dein Jahr in fünf Taschen, aus dem, was du Tag für Tag eingetragen hast. Limits und Ziele sind die des Monats mal %1$d Monate; ändere sie im jeweiligen Monat.</string>
+    <string name="bo_pdf_intro">Dein Geld steigt in Etappen: Einnahmen sind der Fuß, Ausgaben halten dich auf den Beinen, Ersparnisse schützen dich, Investitionen lassen dich wachsen und Geben ist der Gipfel: teilen, was du erreicht hast. Jedes Fach wird mit seinem Limit (Ausgaben) oder Ziel verglichen.</string>
+    <string name="bo_pdf_meses">Limits und Ziele für %1$d Monate.</string>
+    <string name="bo_pdf_anu">Zusammen %1$s im Jahr: leg jeden Monat %2$s in die Jahresrücklage.</string>
+    <string name="bo_pdf_vacio">In diesem Zeitraum gibt es noch keine Buchungen.</string>
 </resources>

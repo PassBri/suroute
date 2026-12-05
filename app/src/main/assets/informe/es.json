@@ -28,6 +28,10 @@
 "Gráfica del balance general",
 "Entró, salió y tu saldo acumulado"
 ],
+"montana": [
+"Tu montaña financiera",
+"Los cinco bolsos y cada bolsillo frente a su tope o su meta"
+],
 "salud": [
 "Tarjetas de salud financiera",
 "Cada indicador con su meta, su estado y qué hacer"
@@ -410,5 +414,6 @@
 "secRuta": "Mi ruta",
 "secBru": "Brújula 1·9·81",
 "secFin": "Ascenso financiero"
-}
+},
+"montana": "Tu montaña financiera"
 }

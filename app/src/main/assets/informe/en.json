@@ -28,6 +28,10 @@
 "Balance chart",
 "Money in, money out and your running balance"
 ],
+"montana": [
+"Your financial mountain",
+"The five bags and each pocket against its cap or goal"
+],
 "salud": [
 "Financial health cards",
 "Each indicator with its target, status and what to do"
@@ -410,5 +414,6 @@
 "secRuta": "My route",
 "secBru": "Compass 1·9·81",
 "secFin": "Financial Ascent"
-}
+},
+"montana": "Your financial mountain"
 }

@@ -28,6 +28,10 @@
 "Grafico del bilancio",
 "Entrate, uscite e saldo cumulato"
 ],
+"montana": [
+"La tua montagna finanziaria",
+"Le cinque borse e ogni tasca rispetto al tetto o all’obiettivo"
+],
 "salud": [
 "Schede di salute finanziaria",
 "Ogni indicatore con obiettivo, stato e cosa fare"
@@ -410,5 +414,6 @@
 "secRuta": "Il mio percorso",
 "secBru": "Bussola 1·9·81",
 "secFin": "Ascesa finanziaria"
-}
+},
+"montana": "La tua montagna finanziaria"
 }

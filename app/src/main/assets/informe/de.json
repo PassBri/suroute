@@ -28,6 +28,10 @@
 "Bilanzdiagramm",
 "Ein- und Ausgänge und Ihr laufender Saldo"
 ],
+"montana": [
+"Dein finanzieller Berg",
+"Die fünf Taschen und jedes Fach im Vergleich zu Limit oder Ziel"
+],
 "salud": [
 "Karten zur finanziellen Gesundheit",
 "Jeder Indikator mit Ziel, Status und was zu tun ist"
@@ -410,5 +414,6 @@
 "secRuta": "Meine Route",
 "secBru": "Kompass 1·9·81",
 "secFin": "Finanzieller Aufstieg"
-}
+},
+"montana": "Dein finanzieller Berg"
 }

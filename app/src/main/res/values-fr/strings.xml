@@ -3535,4 +3535,8 @@
     <string name="bo_anu_listo">%1$s : mets de côté %2$s chaque mois dans la Réserve de l’année</string>
     <string name="bo_anu_quitar">Retirer</string>
     <string name="bo_intro_anio">Ton année en cinq sacs, avec ce que tu as noté jour après jour. Plafonds et objectifs : ceux de chaque mois fois %1$d mois ; modifie-les dans chaque mois.</string>
+    <string name="bo_pdf_intro">Ton argent monte par étapes : les Revenus sont la base, les Dépenses te font tenir, l’Épargne te protège, l’Investissement te fait grandir et Donner est le sommet : partager ce que tu as accompli. Chaque poche est comparée à son plafond (dépenses) ou à son objectif.</string>
+    <string name="bo_pdf_meses">Plafonds et objectifs sur %1$d mois.</string>
+    <string name="bo_pdf_anu">Elles font %1$s par an : mets de côté %2$s chaque mois dans la Réserve de l’année.</string>
+    <string name="bo_pdf_vacio">Aucun mouvement sur cette période pour l’instant.</string>
 </resources>

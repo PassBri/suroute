@@ -3535,4 +3535,8 @@
     <string name="bo_anu_listo">%1$s: set aside %2$s every month in the Yearly reserve</string>
     <string name="bo_anu_quitar">Remove</string>
     <string name="bo_intro_anio">Your year in five bags, from what you logged day by day. Caps and goals are each month\'s times %1$d months; change them in each month.</string>
+    <string name="bo_pdf_intro">Your money climbs in stages: Income is the base, Spending keeps you on your feet, Savings protect you, Investment helps you grow and Giving is the summit: sharing what you\'ve achieved. Each pocket is compared with its cap (spending) or its goal.</string>
+    <string name="bo_pdf_meses">Caps and goals for %1$d months.</string>
+    <string name="bo_pdf_anu">They add up to %1$s a year: set aside %2$s every month in the Yearly reserve.</string>
+    <string name="bo_pdf_vacio">No entries in this period yet.</string>
 </resources>

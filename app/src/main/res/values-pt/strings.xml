@@ -3535,4 +3535,8 @@
     <string name="bo_anu_listo">%1$s: separe %2$s todo mês na Reserva do ano</string>
     <string name="bo_anu_quitar">Remover</string>
     <string name="bo_intro_anio">Seu ano em cinco bolsas, com o que você anotou dia a dia. Tetos e metas são os de cada mês vezes %1$d meses; mude-os em cada mês.</string>
+    <string name="bo_pdf_intro">Seu dinheiro sobe por etapas: a Renda é a base, os Gastos te mantêm, a Poupança te protege, o Investimento te faz crescer e Doar é o cume: compartilhar o que conquistou. Cada bolso é comparado com seu teto (gastos) ou sua meta.</string>
+    <string name="bo_pdf_meses">Tetos e metas para %1$d meses.</string>
+    <string name="bo_pdf_anu">Somam %1$s por ano: separe %2$s todo mês na Reserva do ano.</string>
+    <string name="bo_pdf_vacio">Ainda não há movimentos neste período.</string>
 </resources>

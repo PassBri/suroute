@@ -3535,4 +3535,8 @@
     <string name="bo_anu_listo">%1$s：毎月 %2$s を年間の備えに</string>
     <string name="bo_anu_quitar">削除</string>
     <string name="bo_intro_anio">毎日の記録から見る、5つのバッグの1年。上限と目標は毎月の額 × %1$dか月分です。変更は各月で行います。</string>
+    <string name="bo_pdf_intro">お金は段階を追って登ります。収入は麓、支出は立っていること、貯蓄は身を守り、投資は成長させ、与えることが山頂です：手にしたものを分かち合う。各ポケットは上限（支出）または目標と比べます。</string>
+    <string name="bo_pdf_meses">%1$dか月分の上限と目標。</string>
+    <string name="bo_pdf_anu">年間で合計 %1$s：毎月 %2$s を年間の備えに。</string>
+    <string name="bo_pdf_vacio">この期間の記録はまだありません。</string>
 </resources>

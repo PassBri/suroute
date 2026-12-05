@@ -3544,4 +3544,8 @@
     <string name="bo_anu_listo">%1$s: aparta %2$s cada mes en la Reserva del año</string>
     <string name="bo_anu_quitar">Quitar</string>
     <string name="bo_intro_anio">Tu año en cinco bolsos, con lo que anotaste día a día. Los topes y metas son los de cada mes por %1$d meses; se cambian en cada mes.</string>
+    <string name="bo_pdf_intro">Tu dinero sube por etapas: Ingresos es la base, Gastos te sostiene, el Ahorro te protege, la Inversión te hace crecer y Dar es la cumbre: compartir lo logrado. Cada bolsillo se compara con su tope (gastos) o su meta.</string>
+    <string name="bo_pdf_meses">Topes y metas por %1$d meses.</string>
+    <string name="bo_pdf_anu">Al año suman %1$s: apartar %2$s cada mes en la Reserva del año.</string>
+    <string name="bo_pdf_vacio">Aún no hay movimientos en este periodo.</string>
 </resources>

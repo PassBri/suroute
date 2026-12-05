@@ -29954,6 +29954,314 @@
     }
    }
   },
+  "bo_pdf_anu": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مجموعها %1$@ في السنة: ادّخر %2$@ كل شهر في احتياطي العام."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zusammen %1$@ im Jahr: leg jeden Monat %2$@ in die Jahresrücklage."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "They add up to %1$@ a year: set aside %2$@ every month in the Yearly reserve."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Al año suman %1$@: apartar %2$@ cada mes en la Reserva del año."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elles font %1$@ par an : mets de côté %2$@ chaque mois dans la Réserve de l’année."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "साल में कुल %1$@: हर महीने %2$@ साल के रिज़र्व में रखें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sommano %1$@ all’anno: metti da parte %2$@ ogni mese nella Riserva dell’anno."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "年間で合計 %1$@：毎月 %2$@ を年間の備えに。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1년에 %1$@: 매달 %2$@을(를) 연간 적립금에."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Somam %1$@ por ano: separe %2$@ todo mês na Reserva do ano."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В год набегает %1$@: откладывайте %2$@ каждый месяц в резерв на год."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每年共 %1$@：每月往年度储备存 %2$@。"
+     }
+    }
+   }
+  },
+  "bo_pdf_intro": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مالك يصعد على مراحل: الدخل هو السفح، والمصروفات تُبقيك ثابتًا، والادخار يحميك، والاستثمار يُنمّيك، والعطاء هو القمة: مشاركة ما حققته. يُقارن كل جيب بحدّه (المصروفات) أو بهدفه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Geld steigt in Etappen: Einnahmen sind der Fuß, Ausgaben halten dich auf den Beinen, Ersparnisse schützen dich, Investitionen lassen dich wachsen und Geben ist der Gipfel: teilen, was du erreicht hast. Jedes Fach wird mit seinem Limit (Ausgaben) oder Ziel verglichen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your money climbs in stages: Income is the base, Spending keeps you on your feet, Savings protect you, Investment helps you grow and Giving is the summit: sharing what you've achieved. Each pocket is compared with its cap (spending) or its goal."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu dinero sube por etapas: Ingresos es la base, Gastos te sostiene, el Ahorro te protege, la Inversión te hace crecer y Dar es la cumbre: compartir lo logrado. Cada bolsillo se compara con su tope (gastos) o su meta."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ton argent monte par étapes : les Revenus sont la base, les Dépenses te font tenir, l’Épargne te protège, l’Investissement te fait grandir et Donner est le sommet : partager ce que tu as accompli. Chaque poche est comparée à son plafond (dépenses) ou à son objectif."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपका पैसा चरणों में चढ़ता है: आय तलहटी है, खर्च आपको टिकाए रखता है, बचत आपको बचाती है, निवेश आपको बढ़ाता है और देना शिखर है: जो पाया उसे बाँटना। हर जेब की तुलना उसकी सीमा (खर्च) या लक्ष्य से होती है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il tuo denaro sale per tappe: le Entrate sono la base, le Spese ti tengono in piedi, il Risparmio ti protegge, l’Investimento ti fa crescere e Dare è la vetta: condividere ciò che hai raggiunto. Ogni tasca si confronta con il suo tetto (spese) o il suo obiettivo."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "お金は段階を追って登ります。収入は麓、支出は立っていること、貯蓄は身を守り、投資は成長させ、与えることが山頂です：手にしたものを分かち合う。各ポケットは上限（支出）または目標と比べます。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "돈은 단계적으로 올라갑니다. 수입은 산기슭, 지출은 버티기, 저축은 나를 지키고, 투자는 성장시키며, 나눔은 정상이에요: 이룬 것을 나누는 것. 각 주머니는 한도(지출)나 목표와 비교해요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seu dinheiro sobe por etapas: a Renda é a base, os Gastos te mantêm, a Poupança te protege, o Investimento te faz crescer e Doar é o cume: compartilhar o que conquistou. Cada bolso é comparado com seu teto (gastos) ou sua meta."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ваши деньги поднимаются по этапам: Доходы — подножие, Расходы держат на ногах, Сбережения защищают, Инвестиции дают расти, а Отдавать — это вершина: делиться достигнутым. Каждый карман сравнивается с лимитом (расходы) или целью."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的钱分阶段攀升：收入是山脚，支出让你站稳，储蓄保护你，投资让你成长，给予是山顶：分享你的成就。每个口袋都与其上限（支出）或目标对比。"
+     }
+    }
+   }
+  },
+  "bo_pdf_meses": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحدود والأهداف لمدة %1$ld أشهر."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Limits und Ziele für %1$ld Monate."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Caps and goals for %1$ld months."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Topes y metas por %1$ld meses."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plafonds et objectifs sur %1$ld mois."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld महीनों की सीमाएँ और लक्ष्य।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tetti e obiettivi per %1$ld mesi."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ldか月分の上限と目標。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld개월의 한도와 목표."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tetos e metas para %1$ld meses."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Лимиты и цели за %1$ld мес."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld 个月的上限和目标。"
+     }
+    }
+   }
+  },
+  "bo_pdf_vacio": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا توجد حركات في هذه الفترة بعد."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In diesem Zeitraum gibt es noch keine Buchungen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No entries in this period yet."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aún no hay movimientos en este periodo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aucun mouvement sur cette période pour l’instant."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "इस अवधि में अभी कोई लेन-देन नहीं है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ancora nessun movimento in questo periodo."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "この期間の記録はまだありません。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이 기간에는 아직 기록이 없어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ainda não há movimentos neste período."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "За этот период пока нет операций."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "这段期间还没有记录。"
+     }
+    }
+   }
+  },
   "bo_porque": {
    "extractionState": "manual",
    "localizations": {

@@ -3535,4 +3535,8 @@
     <string name="bo_anu_listo">%1$s: 매달 %2$s을(를) 연간 적립금에</string>
     <string name="bo_anu_quitar">삭제</string>
     <string name="bo_intro_anio">매일 기록한 내용으로 보는 다섯 가방의 1년. 한도와 목표는 매달 금액 × %1$d개월이에요. 각 달에서 바꿀 수 있어요.</string>
+    <string name="bo_pdf_intro">돈은 단계적으로 올라갑니다. 수입은 산기슭, 지출은 버티기, 저축은 나를 지키고, 투자는 성장시키며, 나눔은 정상이에요: 이룬 것을 나누는 것. 각 주머니는 한도(지출)나 목표와 비교해요.</string>
+    <string name="bo_pdf_meses">%1$d개월의 한도와 목표.</string>
+    <string name="bo_pdf_anu">1년에 %1$s: 매달 %2$s을(를) 연간 적립금에.</string>
+    <string name="bo_pdf_vacio">이 기간에는 아직 기록이 없어요.</string>
 </resources>
