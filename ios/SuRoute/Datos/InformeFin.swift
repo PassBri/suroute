@@ -7,8 +7,8 @@ import WebKit
 @MainActor
 enum InformeFin {
     /// Las partes del informe y sus capítulos, en el orden en que se leen (igual que la web y Android).
-    static let partes = [["resumen", "balance", "meses", "grafica", "montana"], ["salud", "diagnostico"], ["patrimonio", "deudas", "fijos", "negocio"], ["habitos", "metas", "hitos"]]
-    static let secciones = partes.flatMap { $0 }
+    static let partes = [["resumen", "balance", "meses", "grafica", "montana"], ["salud", "diagnostico"], ["patrimonio", "deudas", "fijos", "negocio"], ["habitos", "plan", "metas", "hitos"]]
+    static let secciones = partes.flatMap { $0 }.filter { $0 != "plan" }   // el plan sale del análisis (se elige con «diagnostico»)
     private static let claveSecs = "informe_fin_secs"
     static var elegidas: Set<String> {
         get { let v = (UserDefaults.standard.string(forKey: claveSecs) ?? "").split(separator: ",").map(String.init).filter { secciones.contains($0) }; return v.isEmpty ? Set(secciones) : Set(v) }
@@ -306,13 +306,21 @@ enum InformeFin {
         }
 
         siguiente("diagnostico")
-        if si("diagnostico"), let d = DiagnosticoFin.de(r) { s += "<div class=\"dx-salto\"></div>" + h2(t("analisis")) + diagnosticoHtml(d, r) }
+        var anexo = ""
+        if si("diagnostico"), let d = DiagnosticoFin.de(r) {
+            // La lectura va aquí; lo que cuestan las deudas, el plan con los compromisos y el glosario van a sus capítulos
+            s += "<div class=\"dx-salto\"></div>" + h2(t("analisis")) + diagnosticoHtml(d, r, ["salud", "salud2"])
+            if let dz = trozos["deudas"], !dz.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { trozos["deudas"] = dz + diagnosticoHtml(d, r, ["deudas"]) }
+            let pl = diagnosticoHtml(d, r, ["plan", "compromisos"]); if !pl.isEmpty { trozos["plan"] = h2(t("planComp")) + pl }
+            let gl = diagnosticoHtml(d, r, ["glosario"]); if !gl.isEmpty { anexo = h2(t("anexo")) + gl }
+        }
         siguiente("")
         // Las cuatro partes, en orden lógico: dónde estás, qué tan sano estás, lo que tienes y debes, hacia dónde vas
         var cuerpo = "", nParte = 0
         for (i, ks) in partes.enumerated() { let hay = ks.compactMap { trozos[$0] }.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
             if hay.isEmpty { continue }; nParte += 1
             cuerpo += "<div class=\"parte\"><span>\(esc(L("inf_parte", nParte)))</span><b>\(esc(L("inf_parte_\(i + 1)")))</b></div>" + hay.joined() }
+        cuerpo += anexo   // el anexo (glosario y cómo se calcula), después de las cuatro partes
         var nH = 0, numerado = ""
         for (j, pz) in cuerpo.components(separatedBy: "§N§").enumerated() { if j > 0 { nH += 1; numerado += String(format: "%02d", nH) }; numerado += pz }
         s = doc + numerado
@@ -321,12 +329,12 @@ enum InformeFin {
     }
 
     /// El diagnóstico en HTML (las mismas clases dx-* de la web).
-    private static func diagnosticoHtml(_ d: DiagnosticoFin.Resultado, _ r: SaludFin.Resultado) -> String {
+    private static func diagnosticoHtml(_ d: DiagnosticoFin.Resultado, _ r: SaludFin.Resultado, _ tramos: [String]) -> String {
         let niv = ["solida", "estable", "fragil", "vulnerable"], niveles = DiagnosticoFin.lista("niveles")
         func u(_ k: String) -> String { esc(DiagnosticoFin.ui(k)) }
         func nv(_ i: Int) -> String { i < niveles.count ? niveles[i] : "" }
         func sem(_ e: SaludFin.Estado) -> String { e == .ok ? "<span class=\"dx-sem dx-s-ok\">✓</span>" : e == .medio ? "<span class=\"dx-sem dx-s-medio\">!</span>" : "<span class=\"dx-sem dx-s-bajo\">✕</span>" }
-        let h = "h3"; var s = "<div class=\"dx dx-pdf\">"
+        let h = "h3"; var s = "⟦salud⟧"   // por tramos, como la web: cada uno va a su capítulo del informe
         s += "<div class=\"dx-resumen\"><div class=\"dx-isf dx-\(niv[d.nivel])\"><b>\(d.isf)</b><small>\(u("de100"))</small><span>\(esc(nv(d.nivel)))</span></div><p>\(esc(d.resumen))</p></div>"
         s += "<\(h)>\(u("hDims"))</\(h)><div class=\"dx-dims\">"
         for x in d.dims { s += "<div class=\"dx-dim\"><div><b>\(esc(x.t))</b><span class=\"dx-nv dx-\(niv[x.idx])\">\(esc(nv(x.idx)))</span></div><div class=\"dx-riel\"><i class=\"dx-\(niv[x.idx])\" style=\"width:\(x.p)%\"></i></div><small>\(x.p) / 100</small></div>" }
@@ -350,12 +358,13 @@ enum InformeFin {
         s += "</div><\(h)>\(u("hMochilas"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaMochilas"))</p><div class=\"dx-moch\">"
         for m in d.mochilas { s += "<div class=\"dx-m\"><div><b>\(esc(m.nombre))</b>\(sem(m.ok ? .ok : .medio))</div><div class=\"dx-m-riel\"><i class=\"m-\(m.k)\" style=\"width:\(f1(min(100, m.v * 100)))%\"></i><em style=\"left:\(f1(m.ideal * 100))%\"></em></div><small>\(esc(m.txt))</small></div>" }
         s += "</div>"
+        s += "⟦dinero⟧"
         if !d.cats.isEmpty {
             s += "<\(h)>\(u("hCats"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaCats"))</p><div class=\"dx-tabla\"><table><thead><tr><th>\(u("colCategoria"))</th><th class=\"n\">\(u("colMes"))</th><th class=\"n\">\(u("colPctIng"))</th><th>\(u("colLectura"))</th></tr></thead><tbody>"
             for c in d.cats { s += "<tr class=\"\(c.alto ? "alto" : "")\"><th>\(esc(c.nombre))</th><td class=\"n\">\(Plata.texto(c.mes.rounded()))</td><td class=\"n\">\(pct(c.pctIng))\(c.tope.map { "<small>\(esc(DiagnosticoFin.ui("tope").replacingOccurrences(of: "{v}", with: pct($0))))</small>" } ?? "")</td><td>\(sem(c.alto ? .medio : .ok)) \(esc(c.txt))</td></tr>" }
             s += "</tbody></table></div>"
         }
-        s += "<\(h)>\(u("hTendencia"))</\(h)>"
+        s += "⟦salud2⟧<\(h)>\(u("hTendencia"))</\(h)>"
         if let tend = d.tendencia {
             s += "<div class=\"dx-kpis\">"
             for x in tend { let cls = x.v.map { ($0 >= 0) == x.subeBien ? "dx-up" : "dx-down" } ?? ""
@@ -366,18 +375,20 @@ enum InformeFin {
         s += "<\(h)>\(u("hEstres"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaEstres"))</p><div class=\"dx-estres\">"
         for e in d.estres { s += "<div>\(sem(e.estado))<span><b>\(esc(e.titulo))</b><small>\(esc(e.txt))</small></span></div>" }
         s += "</div>"
+        s += "⟦deudas⟧"
         if let di = d.deudas {
             s += "<\(h)>\(u("hDeudas"))</\(h)><div class=\"dx-kpis\"><div><span>\(u("deudaTotal"))</span><b>\(Plata.texto(di.total.rounded()))</b></div><div><span>\(u("deudaInt"))</span><b>\(Plata.texto(di.intMes.rounded()))</b></div></div>"
             s += "<div class=\"dx-tabla\"><table><thead><tr><th>\(u("colDeuda"))</th><th>\(u("colTipo"))</th><th class=\"n\">\(u("colDebes"))</th><th class=\"n\">\(u("colTasa"))</th><th class=\"n\">\(u("colCuota"))</th><th class=\"n\">\(u("colIntMes"))</th><th class=\"n\">\(u("colLibre"))</th></tr></thead><tbody>"
             for x in di.filas { s += "<tr><th>\(esc(x.nombre))</th><td>\(u(x.buena ? "buena" : "consumo"))</td><td class=\"n\">\(Plata.texto(x.saldo.rounded()))</td><td class=\"n\">\(x.tasa > 0 ? n1(x.tasa) + " %" : u("sinDato"))</td><td class=\"n\">\(x.cuota > 0 ? Plata.texto(x.cuota.rounded()) : "—")</td><td class=\"n\">\(x.tasa > 0 ? Plata.texto(x.intMes.rounded()) : "—")</td><td class=\"n\">\(esc(x.libreEn ?? "—"))</td></tr>" }
             s += "</tbody></table></div><p class=\"dx-ayuda\">\(esc(di.nota))</p>"
         }
+        s += "⟦metas⟧"
         if !d.metas.isEmpty {
             s += "<\(h)>\(u("hMetas"))</\(h)><div class=\"dx-tabla\"><table><thead><tr><th>\(u("colMeta"))</th><th class=\"n\">\(u("colAvance"))</th><th class=\"n\">\(u("colAporte"))</th><th>\(u("colEstado"))</th></tr></thead><tbody>"
             for m in d.metas { s += "<tr><th>\(esc(m.nombre))</th><td class=\"n\">\(pct(m.avance))</td><td class=\"n\">\(esc(m.aporte))</td><td>\(esc(m.estado))</td></tr>" }
             s += "</tbody></table></div>"; if !d.metasNota.isEmpty { s += "<p class=\"dx-ayuda\">\(esc(d.metasNota))</p>" }
         }
-        s += "<\(h)>\(u("hPlan"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaPlan"))</p>"
+        s += "⟦plan⟧<\(h)>\(u("hPlan"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaPlan"))</p>"
         for (hz, xs) in d.plan {
             s += "<div class=\"dx-hz\"><h5>\(esc(hz))</h5>"
             for x in xs { s += "<article class=\"dx-est\"><header><b>\(esc(x.titulo))</b><span class=\"dx-dimchip\">\(esc(x.dim))</span></header><p class=\"dx-por\">\(esc(x.por))</p><ol class=\"dx-pasos\">" + x.pasos.map { "<li><span class=\"dx-caja\"></span>\(esc($0))</li>" }.joined() + "</ol><p class=\"dx-mide\"><b>\(u("funciona"))</b> \(esc(x.mide))</p><p class=\"dx-fuente\">\(u("fuente")) \(esc(x.fuente))</p></article>" }
@@ -390,12 +401,18 @@ enum InformeFin {
         for x in d.escenarios { s += "<tr><th>\(esc(x.nombre))</th><td class=\"n\">\(Plata.texto(x.igual.rounded()))</td><td class=\"n\"><b>\(Plata.texto(x.plan.rounded()))</b></td><td class=\"n dx-up\">+ \(Plata.texto((x.plan - x.igual).rounded()))</td></tr>" }
         s += "</tbody></table></div><p class=\"dx-ayuda\">\(u("ayudaEscenarios"))</p><h5 class=\"dx-sub\">\(u("hEscalones"))</h5><p class=\"dx-ayuda\">\(esc(d.escalonesAyuda))</p><div class=\"dx-escalones\">"
         for x in d.escalones { s += "<div class=\"\(x.ok ? "ok" : "")\"><b>\(esc(x.t))</b><span>\(esc(x.mes))</span><small>\(esc(x.cap))</small>\(x.ok ? "<em>\(u("logrado"))</em>" : "")</div>" }
-        s += "</div><\(h)>\(u("hComp"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaComp"))</p><div class=\"dx-tabla\"><table><thead><tr><th>#</th><th>\(u("colComp"))</th><th>\(u("colFrec"))</th><th>\(u("colMetaC"))</th><th>\(u("colOk"))</th></tr></thead><tbody>"
+        s += "</div>⟦compromisos⟧<\(h)>\(u("hComp"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaComp"))</p><div class=\"dx-tabla\"><table><thead><tr><th>#</th><th>\(u("colComp"))</th><th>\(u("colFrec"))</th><th>\(u("colMetaC"))</th><th>\(u("colOk"))</th></tr></thead><tbody>"
         for (i, c) in d.compromisos.enumerated() { s += "<tr><td>\(i + 1)</td><td>\(esc(c.texto))</td><td>\(esc(c.frec))</td><td>\(esc(c.meta))</td><td><span class=\"dx-caja\"></span></td></tr>" }
         s += "</tbody></table></div><div class=\"dx-firmas\"><div><span></span><small>\(u("firma"))</small></div><div><span></span><small>\(u("fecha"))</small></div><div><span>\(esc(d.revision))</span><small>\(u("revision"))</small></div></div>"
-        s += "<div class=\"dx-conf\">\(esc(d.confianza))</div><\(h)>\(u("hGlosario"))</\(h)><dl class=\"dx-glos\">" + d.glosario.map { "<div><dt>\(esc($0.0))</dt><dd>\(esc($0.1))</dd></div>" }.joined() + "</dl>"
-        s += "<p class=\"dx-metodo\">\(esc(d.metodo))</p></div>"
-        return s
+        s += "⟦glosario⟧<div class=\"dx-conf\">\(esc(d.confianza))</div><\(h)>\(u("hGlosario"))</\(h)><dl class=\"dx-glos\">" + d.glosario.map { "<div><dt>\(esc($0.0))</dt><dd>\(esc($0.1))</dd></div>" }.joined() + "</dl>"
+        s += "<p class=\"dx-metodo\">\(esc(d.metodo))</p>"
+        var seg: [String: String] = [:], clave = ""
+        for (i, pz) in s.components(separatedBy: "⟦").enumerated() where i > 0 || !pz.isEmpty {
+            if i == 0 { continue }
+            guard let fin = pz.range(of: "⟧") else { seg[clave, default: ""] += "⟦" + pz; continue }
+            clave = String(pz[..<fin.lowerBound]); seg[clave, default: ""] += String(pz[fin.upperBound...]) }
+        let html = tramos.map { seg[$0] ?? "" }.joined()
+        return html.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "" : "<div class=\"dx dx-pdf\">\(html)</div>"
     }
 
     // MARK: PDF

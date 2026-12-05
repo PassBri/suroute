@@ -244,7 +244,11 @@
   window.NIVELES_DX = NIVELES; window.ETAPAS_DX = ETAPAS;
 
   /** El diagnóstico en HTML (en la pantalla y en el PDF usan las mismas clases dx-). */
-  window.diagnosticoHtml = (pref = "", { pdf = false } = {}) => {
+  /* El análisis se arma por tramos: en la pantalla van todos seguidos; en el PDF cada tramo va al capítulo que le toca
+   * (salud: lectura del estado · deudas: lo que cuestan · plan y compromisos: hacia dónde vas · glosario: anexo al final).
+   * «dinero» y «metas» ya están en sus capítulos del informe, así que el PDF no los repite. */
+  const TRAMOS_DX = ["salud", "dinero", "salud2", "deudas", "metas", "plan", "compromisos", "glosario"];
+  window.diagnosticoHtml = (pref = "", { pdf = false, tramos = null } = {}) => {
     const d = diagnostico(pref); if (!d) return "";
     const chip = idx => `<span class="dx-nv dx-${NIVELES[idx][0]}">${NIVELES[idx][1]}</span>`;
     const rubrica = `<div class="dx-rub" role="table" aria-label="Rúbrica de salud financiera">
@@ -254,7 +258,7 @@
     const etapas = `<ol class="dx-etapas">${ETAPAS.map(([t, a], i) => `<li class="${d.cumple[i] ? "hecha" : ""}${i === d.etapa ? " ahora" : ""}"><span>${d.cumple[i] ? "✓" : i + 1}</span><div><b>${t}</b><small>${a}</small></div>${i === d.etapa ? `<em>Estás aquí</em>` : ""}</li>`).join("")}</ol>`;
     const lista = (t, xs, cls) => xs.length ? `<div class="dx-lista ${cls}"><h5>${t}</h5><ul>${xs.map(x => `<li>${x}</li>`).join("")}</ul></div>` : "";
     const h = pdf ? "h3" : "h4";
-    return `<div class="dx${pdf ? " dx-pdf" : ""}">
+    const full = `⟦salud⟧
       <div class="dx-resumen"><div class="dx-isf dx-${d.nivelG?.[0] || "na"}"><b>${d.isf}</b><small>de 100</small><span>${d.nivelG?.[1] || ""}</span></div><p>${d.resumen}</p></div>
       <${h}>Tus cuatro dimensiones</${h}>${barras}
       <${h}>Rúbrica de evaluación</${h}><p class="dx-ayuda">Cada fila es una dimensión de tus finanzas y cada columna un nivel. La casilla marcada es donde estás hoy según tus datos.</p>${rubrica}
@@ -268,9 +272,9 @@
       <div class="dx-moch">${e.mochilas.map(m => `<div class="dx-m"><div><b>${m.t}</b>${sem(m.ok ? "ok" : "medio")}</div>
         <div class="dx-m-riel"><i class="m-${m.k}" style="width:${Math.min(100, m.v * 100).toFixed(1)}%"></i><em style="left:${m.ideal * 100}%"></em></div>
         <small>${P(m.v)} de tus ingresos · ideal ${m.tope ? "hasta" : "desde"} ${P(m.ideal)}${!m.ok && m.ajuste > 1 ? ` · ${m.tope ? "baja" : "sube"} ${plata(Math.round(m.ajuste))} al mes` : ""}</small></div>`).join("")}</div>
-      <${h}>En qué se va tu dinero</${h}><p class="dx-ayuda">Tus mayores gastos, cuánto pesan sobre tus ingresos y qué conviene revisar.</p>
+⟦dinero⟧      <${h}>En qué se va tu dinero</${h}><p class="dx-ayuda">Tus mayores gastos, cuánto pesan sobre tus ingresos y qué conviene revisar.</p>
       <div class="dx-tabla"><table><thead><tr><th>Categoría</th><th class="n">Al mes</th><th class="n">% del ingreso</th><th>Lectura</th></tr></thead><tbody>${e.cats.map(c => `<tr class="${c.alto ? "alto" : ""}"><th>${esc(c.n)}</th><td class="n">${plata(Math.round(c.m))}</td><td class="n">${P(c.pi)}${c.tope ? `<small>tope ${P(c.tope)}</small>` : ""}</td><td>${c.alto ? sem("medio") + " " + c.txt : sem("ok") + " Dentro de lo sano."}</td></tr>`).join("")}</tbody></table></div>
-      <${h}>Tendencia y estabilidad</${h}>${tend}
+⟦salud2⟧      <${h}>Tendencia y estabilidad</${h}>${tend}
       <div class="dx-par">${[
         e.mejor && e.peor && e.mejor !== e.peor ? `Tu mejor mes fue <b>${e.nomM(e.mejor.ym)}</b> (te quedaron ${plata(Math.round(e.mejor.t.disp))}) y el más difícil <b>${e.nomM(e.peor.ym)}</b> (${e.peor.t.disp < 0 ? "faltaron " + plata(Math.round(-e.peor.t.disp)) : "te quedaron " + plata(Math.round(e.peor.t.disp))}).` : "",
         e.cvIng != null ? `Tus ingresos son ${e.cvIng < 0.1 ? "muy estables" : e.cvIng < 0.25 ? "algo variables" : "muy variables"} (cambian ${P(e.cvIng)} de un mes a otro)${e.cvIng >= 0.25 ? ": con ingresos así, conviene un fondo de emergencia de 6 meses y presupuestar con tu mes más bajo" : ""}.` : "",
@@ -279,13 +283,13 @@
       ].filter(Boolean).join(" ")}</div>
       <${h}>Pruebas de resistencia</${h}><p class="dx-ayuda">Qué pasaría con tus finanzas si algo cambia. Así se ve qué tan preparado estás.</p>
       <div class="dx-estres">${e.estres.map(([t, x, k]) => `<div>${sem(k)}<span><b>${t}</b><small>${x}</small></span></div>`).join("")}</div>
-      ${e.deudaInfo ? `<${h}>Lo que te cuestan tus deudas</${h}><div class="dx-kpis"><div><span>Debes en total</span><b>${plata(Math.round(e.deudaInfo.total))}</b></div><div><span>Intereses al mes (aprox.)</span><b>${plata(Math.round(e.deudaInfo.intMes))}</b><small>${P(e.deudaInfo.intIng)} de tu ingreso</small></div><div><span>Tu deuda más cara</span><b>${e.deudaInfo.cara ? esc(e.deudaInfo.cara.nombre) : "—"}</b><small>${e.deudaInfo.cara ? e.deudaInfo.cara.tasa + " % anual" : ""}</small></div></div>
+⟦deudas⟧      ${e.deudaInfo ? `<${h}>Lo que te cuestan tus deudas</${h}><div class="dx-kpis"><div><span>Debes en total</span><b>${plata(Math.round(e.deudaInfo.total))}</b></div><div><span>Intereses al mes (aprox.)</span><b>${plata(Math.round(e.deudaInfo.intMes))}</b><small>${P(e.deudaInfo.intIng)} de tu ingreso</small></div><div><span>Tu deuda más cara</span><b>${e.deudaInfo.cara ? esc(e.deudaInfo.cara.nombre) : "—"}</b><small>${e.deudaInfo.cara ? e.deudaInfo.cara.tasa + " % anual" : ""}</small></div></div>
         <div class="dx-tabla"><table><thead><tr><th>Deuda</th><th>Tipo</th><th class="n">Debes hoy</th><th class="n">Interés anual</th><th class="n">Cuota</th><th class="n">Intereses al mes</th><th class="n">Libre en</th></tr></thead><tbody>
           ${e.deudaInfo.filas.map(x => `<tr><th>${esc(x.nombre)}</th><td>${x.buena ? "Buena · produce" : "Consumo"}</td><td class="n">${plata(Math.round(x.saldo))}</td><td class="n">${x.tasa ? x.tasa + " %" : "sin dato"}</td><td class="n">${x.cuota ? plata(Math.round(x.cuota)) : "—"}</td><td class="n">${x.tasa ? plata(Math.round(x.intM)) : "—"}</td><td class="n">${x.fin ? mesesDespues(x.fin) : "—"}</td></tr>`).join("")}</tbody></table></div>
         <p class="dx-ayuda">Cada mes pagas unos ${plata(Math.round(e.deudaInfo.intMes))} solo en intereses: dinero que no construye nada. ${e.deudaInfo.cara ? `Cada peso extra que abones a «${esc(e.deudaInfo.cara.nombre)}» te ahorra el ${e.deudaInfo.cara.tasa} % anual.` : ""}${e.deudaInfo.sinTasa.length ? ` Para calcular bien los intereses, anota la tasa de ${e.deudaInfo.sinTasa.map(n => "«" + esc(n) + "»").join(" y ")} en Salir de deudas.` : ""}</p>` : ""}
-      ${e.metas.length ? `<${h}>Tus metas financieras</${h}><div class="dx-tabla"><table><thead><tr><th>Meta</th><th class="n">Avance</th><th class="n">Aporte que pide</th><th>Estado</th></tr></thead><tbody>${e.metas.map(m => `<tr><th>${esc(m.nombre)}</th><td class="n">${Math.round(m.pct * 100)} %</td><td class="n">${m.irreal ? "—" : m.aporteMes ? plata(Math.ceil(m.aporteMes)) + "/mes" : "—"}</td><td>${m.irreal ? "Fecha irreal: ponle una nueva" : ({ lograda: "¡Lograda!", atiempo: "Vas a tiempo", atrasada: "Atrasada", vencida: "Se pasó la fecha", sinfecha: "Sin fecha" })[m.estado]}</td></tr>`).join("")}</tbody></table></div>
+⟦metas⟧      ${e.metas.length ? `<${h}>Tus metas financieras</${h}><div class="dx-tabla"><table><thead><tr><th>Meta</th><th class="n">Avance</th><th class="n">Aporte que pide</th><th>Estado</th></tr></thead><tbody>${e.metas.map(m => `<tr><th>${esc(m.nombre)}</th><td class="n">${Math.round(m.pct * 100)} %</td><td class="n">${m.irreal ? "—" : m.aporteMes ? plata(Math.ceil(m.aporteMes)) + "/mes" : "—"}</td><td>${m.irreal ? "Fecha irreal: ponle una nueva" : ({ lograda: "¡Lograda!", atiempo: "Vas a tiempo", atrasada: "Atrasada", vencida: "Se pasó la fecha", sinfecha: "Sin fecha" })[m.estado]}</td></tr>`).join("")}</tbody></table></div>
         <p class="dx-ayuda">${e.metas.some(m => m.irreal) ? "Las metas con fecha irreal piden todo de una vez y no se cuentan: muévelas a una fecha alcanzable. " : ""}${e.aporteMetas ? (e.aporteMetas <= e.margen ? `Tus metas piden ${plata(Math.round(e.aporteMetas))} al mes y tu margen (ahorro + lo libre) es de ${plata(Math.round(e.margen))}: caben.` : `Tus metas piden ${plata(Math.round(e.aporteMetas))} al mes, pero tu margen es de ${plata(Math.round(e.margen))}: ajusta fechas o prioriza una.`) : ""}</p>` : ""}`; })()}
-      ${(() => { const e = d.extra, H = { 1: "Este mes", 3: "En los próximos 3 meses", 12: "En los próximos 12 meses" };
+⟦plan⟧      ${(() => { const e = d.extra, H = { 1: "Este mes", 3: "En los próximos 3 meses", 12: "En los próximos 12 meses" };
         const plan = e.estrategias.filter(([, xs]) => xs.length).map(([hz, xs]) => `<div class="dx-hz"><h5>${H[hz]}</h5>${xs.map(x => `<article class="dx-est">
           <header><b>${esc(x.titulo)}</b><span class="dx-dimchip">${window.finContenido?.DIMS[x.dim] || ""}</span></header>
           <p class="dx-por">${x.por}</p><ol class="dx-pasos">${x.pasos.map(p => `<li><span class="dx-caja"></span>${p}</li>`).join("")}</ol>
@@ -303,14 +307,18 @@
       <p class="dx-ayuda">Hoy tus ingresos pasivos son ${plata(Math.round(r2.pasivoM))} al mes${r2.vidaM ? ` (${P(Math.min(1, r2.pasivoM / r2.vidaM))} de tu costo de vida)` : ""}. La libertad no es un salto: se sube por escalones.</p>
       <div class="dx-escalones">${r2.escalones.map(x => `<div class="${x.ok ? "ok" : ""}"><b>${P(x.p)} de tu vida</b><span>Ingreso pasivo de ${plata(Math.round(x.mes))} al mes</span><small>Requiere unos ${plata(Math.round(x.capital))} invertidos (regla del 4 %)</small>${x.ok ? "<em>✓ Logrado</em>" : ""}</div>`).join("")}</div>`; })()}
 
-      ${(() => { const e = d.extra; return `<${h}>Mis compromisos</${h}><p class="dx-ayuda">Compromisos elegidos según tu evaluación: concretos, medibles y con fecha. Lo que se escribe y se firma, se cumple más.</p>
+⟦compromisos⟧      ${(() => { const e = d.extra; return `<${h}>Mis compromisos</${h}><p class="dx-ayuda">Compromisos elegidos según tu evaluación: concretos, medibles y con fecha. Lo que se escribe y se firma, se cumple más.</p>
       <div class="dx-tabla"><table class="dx-comp-t"><thead><tr><th>#</th><th>Me comprometo a…</th><th>Cada cuánto</th><th>Meta</th><th>Cumplido</th></tr></thead><tbody>${e.compromisos.map((x, i) => `<tr><td>${i + 1}</td><td>${x.texto}</td><td>${esc(x.frec)}</td><td>${x.meta}</td><td><span class="dx-caja"></span></td></tr>`).join("")}</tbody></table></div>
       <div class="dx-firmas"><div><span></span><small>Mi firma</small></div><div><span></span><small>Fecha</small></div><div><span>${e.revision}</span><small>Próxima revisión</small></div></div>
-      <div class="dx-conf dx-c-${e.conf.nivel}"><b>Confiabilidad del análisis: ${e.conf.nivel}.</b> Se basa en ${e.conf.meses} ${e.conf.meses === 1 ? "mes" : "meses"} con movimientos y en ${e.conf.dias} días con algo anotado (${P(e.conf.pct)} de los días). ${e.conf.nivel === "alta" ? "Tus datos alcanzan para un diagnóstico sólido." : "Mientras más días registres, más exacto será este análisis."}</div>
+⟦glosario⟧      <div class="dx-conf dx-c-${e.conf.nivel}"><b>Confiabilidad del análisis: ${e.conf.nivel}.</b> Se basa en ${e.conf.meses} ${e.conf.meses === 1 ? "mes" : "meses"} con movimientos y en ${e.conf.dias} días con algo anotado (${P(e.conf.pct)} de los días). ${e.conf.nivel === "alta" ? "Tus datos alcanzan para un diagnóstico sólido." : "Mientras más días registres, más exacto será este análisis."}</div>
       <${h}>Glosario</${h}><dl class="dx-glos">${[["Flujo neto", "Lo que queda libre de lo que entra después de todo lo que sale."], ["Patrimonio neto", "Lo que tienes menos lo que debes."], ["Fondo de emergencia", "Dinero a la mano solo para imprevistos: de 3 a 6 meses de gastos fijos."],
         ["Ingreso pasivo", "El que llega sin cambiar tu tiempo por él: rentas, intereses, dividendos."], ["Deuda buena y mala", "Buena: produce o te hace crecer (negocio, estudio, vivienda). Mala: consumo que solo cuesta intereses."], ["Regla 50/30/20", "50 % para lo esencial, 30 % para gastos variables y 20 % para tu futuro."],
         ["Pagarse primero", "Apartar el ahorro el día que te pagan, antes de gastar."], ["Regla del 4 %", "Si retiras cada año el 4 % de tu dinero invertido, en la mayoría de escenarios históricos alcanza para toda la vida."]].map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join("")}</dl>`; })()}
       <p class="dx-metodo"><b>Cómo se calcula.</b> Cada dimensión se ubica en la rúbrica con los mismos criterios que describe su casilla (por ejemplo, gastos sobre ingresos, déficit, meses de fondo, cuotas de deuda, patrimonio frente a ingresos). El puntaje de 0 a 100 indica dónde estás dentro de ese nivel, según qué tan cerca están tus indicadores de su meta. Los niveles siguen los cortes de la FinHealth Network (80 y 40) con un nivel intermedio en 60. Referentes: regla 50/30/20 (Elizabeth Warren), fondo de emergencia de 3 a 6 meses, deuda ÷ ingreso por debajo del 36 % (CFPB), regla del 4 % (William Bengen) y el método Ruta a la Cima del libro Cima financiera.</p>
-    </div>`;
+    `;
+    const seg = {}, partes = full.split(/⟦(\w+)⟧/);
+    for (let j = 1; j < partes.length; j += 2) seg[partes[j]] = (seg[partes[j]] || "") + partes[j + 1];
+    const html = (tramos || TRAMOS_DX).map(k => seg[k] || "").join("");
+    return html.trim() ? `<div class="dx${pdf ? " dx-pdf" : ""}">${html}</div>` : "";
   };
 })();

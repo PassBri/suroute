@@ -1181,10 +1181,11 @@ const SECCIONES_INFORME = [
  *   1. Dónde estás: el resumen con tu índice, el balance, mes a mes, la gráfica y tu montaña (la foto de hoy).
  *   2. Qué tan sano estás: las tarjetas de cada indicador y enseguida el análisis (rúbrica, etapa y diagnóstico).
  *   3. Lo que tienes y lo que debes: patrimonio, deudas, cuentas fijas y negocio.
- *   4. Hacia dónde vas: costo de vida y plan de hábitos, metas e hitos.
+ *   4. Hacia dónde vas: costo de vida y hábitos, tu plan de acción con tus compromisos, metas e hitos.
+ *   Al final, el anexo (glosario y cómo se calcula) y las firmas.
  * Primero el dato, luego el juicio, después la estructura y al final el plan. */
 const PARTES_INFORME = [["Dónde estás", ["resumen", "balance", "meses", "grafica", "montana"]], ["Qué tan sano estás", ["salud", "diagnostico"]],
-  ["Lo que tienes y lo que debes", ["patrimonio", "deudas", "fijos", "negocio"]], ["Hacia dónde vas", ["habitos", "metas", "hitos"]]];
+  ["Lo que tienes y lo que debes", ["patrimonio", "deudas", "fijos", "negocio"]], ["Hacia dónde vas", ["habitos", "plan", "metas", "hitos"]]];
 /** Arma los capítulos en ese orden, con la portadilla de cada parte solo si la parte trae algo. */
 function partesInforme(bloque, h2) {
   let n = 0;
@@ -1382,7 +1383,12 @@ function informeFinanciero(opc = {}) {
               <div class="kpis"><div class="kpi"><span>Ventas</span><b>${plata(s.ven)}</b></div><div class="kpi"><span>Utilidad bruta</span><b>${plata(s.bruta)}</b></div><div class="kpi"><span>Utilidad operativa</span><b class="${s.util < 0 ? "neg" : ""}">${plata(s.util)}</b></div><div class="kpi"><span>Margen</span><b>${margen == null ? "—" : Math.round(margen * 100) + " %"}</b></div></div>
               ${tabla(["Concepto", "Periodo"], [tr(["Ventas", plata(s.ven)]), tr(["Costos de lo vendido", plata(s.cos)]), tr(["Gastos de operación", plata(s.gas)]), tr(["Inversión", plata(s.inv)]), tr(["Pago a ti", plata(s.pag)]), tr(["Flujo de caja", `<span class="${s.caja < 0 ? "neg" : ""}">${plata(s.caja)}</span>`], "total"),
                 tr(["Activos del negocio", plata(n.activos)]), tr(["Pasivos del negocio", plata(n.pasivos)]), tr(["Patrimonio del negocio", plata(n.activos - n.pasivos)], "total")])}</div>`; }).join(""); })() : ""}`;
-    bloque.diagnostico = () => `${si("diagnostico") ? (() => { const dx = window.diagnosticoHtml?.(pref, { pdf: true }); return dx ? `<div class="dx-salto"></div>${h2("Análisis de tu salud financiera")}${dx}` : ""; })() : ""}`;
+    // El análisis va por tramos: la lectura en «Qué tan sano estás», lo que cuestan las deudas en «Tus deudas», el plan en «Hacia dónde vas» y el glosario al final
+    const dxT = tramos => window.diagnosticoHtml?.(pref, { pdf: true, tramos }) || "";
+    bloque.diagnostico = () => si("diagnostico") ? (x => x ? `<div class="dx-salto"></div>${h2("Análisis de tu salud financiera")}${x}` : "")(dxT(["salud", "salud2"])) : "";
+    const deudasBase = bloque.deudas;
+    bloque.deudas = () => { const b = deudasBase(); return b.trim() && si("diagnostico") ? b + dxT(["deudas"]) : b; };
+    bloque.plan = () => si("diagnostico") ? (x => x ? `${h2("Tu plan y tus compromisos")}${x}` : "")(dxT(["plan", "compromisos"])) : "";
     const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
       <title>Análisis financiero · SuRoute · ${iso(hoyD)}</title><style>${css}${window.cssMontanaInforme || ""}${window.cssHabitosInforme || ""}</style></head><body>
       <div class="barra-acc"><button onclick="print()">Guardar como PDF o imprimir</button><button class="sec" onclick="close()">Cerrar</button></div>
@@ -1393,6 +1399,7 @@ function informeFinanciero(opc = {}) {
         : `<div class="banda"><img src="${logo}" alt="SuRoute · Summit Route"><div class="meta">Análisis financiero<br>${fecha}</div></div>`}
       <div class="cuerpo">
         ${partesInforme(bloque, h2)}
+        ${si("diagnostico") ? (x => x ? `${h2("Anexo: cómo leer este informe")}${x}` : "")(dxT(["glosario"])) : ""}
         ${window.controlFirmas ? `<section class="firmas-sec">${h2("Mis firmas")}${controlFirmas("fin", "Análisis financiero · " + periodo, fecha, "#1D4535")}</section>` : ""}
       </div>
       ${window.htmlContra ? htmlContra({ logo, sobre: "Sigue subiendo", lema: "Cada peso es un paso.<br>Tu libertad financiera<br>es una cumbre.",

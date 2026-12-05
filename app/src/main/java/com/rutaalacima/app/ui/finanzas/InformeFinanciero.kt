@@ -73,8 +73,8 @@ import kotlin.math.min
 object InformeFinanciero {
     /** Las partes del informe y sus capítulos, en el orden en que se leen (igual que la web y el iPhone). */
     val PARTES = listOf(listOf("resumen", "balance", "meses", "grafica", "montana"), listOf("salud", "diagnostico"),
-        listOf("patrimonio", "deudas", "fijos", "negocio"), listOf("habitos", "metas", "hitos"))
-    val SECCIONES = PARTES.flatten()
+        listOf("patrimonio", "deudas", "fijos", "negocio"), listOf("habitos", "plan", "metas", "hitos"))
+    val SECCIONES = PARTES.flatten() - "plan"   // el plan sale del análisis (se elige con «diagnostico»)
     private val IDIOMAS = setOf("es", "en", "pt", "fr", "de", "it", "zh", "ja", "ko", "ar", "hi", "ru")
     private const val PREFS = "informe_fin"
 
@@ -381,13 +381,20 @@ object InformeFinanciero {
         if (si("diagnostico")) {
             val dtx = textosDx(ctx)
             val dx = dtx?.let { diagnosticoDe(ctx, it, r, libro, anio, plata) }
-            if (dtx != null && dx != null) sb.append("<div class=\"dx-salto\"></div>").append(h2(tx.t("analisis"))).append(diagnosticoHtml(ctx, dtx, dx, r, plata))
+            if (dtx != null && dx != null) {
+                // La lectura va aquí; lo que cuestan las deudas, el plan con los compromisos y el glosario van a sus capítulos
+                sb.append("<div class=\"dx-salto\"></div>").append(h2(tx.t("analisis"))).append(diagnosticoHtml(ctx, dtx, dx, r, plata, listOf("salud", "salud2")))
+                trozos["deudas"]?.let { if (it.isNotBlank()) it.append(diagnosticoHtml(ctx, dtx, dx, r, plata, listOf("deudas"))) }
+                diagnosticoHtml(ctx, dtx, dx, r, plata, listOf("plan", "compromisos")).takeIf { it.isNotBlank() }?.let { trozos["plan"] = StringBuilder(h2(tx.t("planComp"))).append(it) }
+                diagnosticoHtml(ctx, dtx, dx, r, plata, listOf("glosario")).takeIf { it.isNotBlank() }?.let { trozos["anexo"] = StringBuilder(h2(tx.t("anexo"))).append(it) }
+            }
         }
         sb = doc
         // Las cuatro partes del informe, en orden lógico: dónde estás, qué tan sano estás, lo que tienes y debes, hacia dónde vas
         var nParte = 0
         PARTES.forEachIndexed { i, ks -> val hay = ks.mapNotNull { trozos[it]?.toString()?.takeIf { t -> t.isNotBlank() } }
             if (hay.isNotEmpty()) { sb.append("<div class=\"parte\"><span>${esc(ctx.getString(R.string.inf_parte, ++nParte))}</span><b>${esc(ctx.getString(listOf(R.string.inf_parte_1, R.string.inf_parte_2, R.string.inf_parte_3, R.string.inf_parte_4)[i]))}</b></div>"); hay.forEach { sb.append(it) } } }
+        trozos["anexo"]?.let { sb.append(it) }   // el anexo (glosario y cómo se calcula), después de las cuatro partes
         var nH = 0
         val numerado = Regex("§N§").replace(sb.toString()) { "%02d".format(++nH) }
         sb.clear(); sb.append(numerado)
@@ -401,12 +408,12 @@ object InformeFinanciero {
     }
 
     /** El diagnóstico en HTML para el PDF (las mismas clases dx-* de la web). */
-    private fun diagnosticoHtml(ctx: Context, tx: DiagnosticoFin.Textos, d: DiagnosticoFin.Resultado, r: Salud.Resultado, plata: (Double) -> String): String {
+    private fun diagnosticoHtml(ctx: Context, tx: DiagnosticoFin.Textos, d: DiagnosticoFin.Resultado, r: Salud.Resultado, plata: (Double) -> String, tramos: List<String>): String {
         val niv = listOf("solida", "estable", "fragil", "vulnerable"); val niveles = tx.lista("niveles")
         fun u(k: String) = esc(tx.ui(k))
         fun sem(e: Salud.Estado) = when (e) { Salud.Estado.OK -> "<span class=\"dx-sem dx-s-ok\">✓</span>"; Salud.Estado.MEDIO -> "<span class=\"dx-sem dx-s-medio\">!</span>"; else -> "<span class=\"dx-sem dx-s-bajo\">✕</span>" }
         fun pc(v: Double) = "${Math.round(v * 100)} %"
-        val h = "h3"; val sb = StringBuilder("<div class=\"dx dx-pdf\">")
+        val h = "h3"; val sb = StringBuilder("⟦salud⟧")   // por tramos, como la web: cada uno va a su capítulo del informe
         sb.append("<div class=\"dx-resumen\"><div class=\"dx-isf dx-${niv[d.nivel]}\"><b>${d.isf}</b><small>${u("de100")}</small><span>${esc(niveles[d.nivel])}</span></div><p>${esc(d.resumen)}</p></div>")
         sb.append("<$h>${u("hDims")}</$h><div class=\"dx-dims\">")
         d.dims.forEach { x -> sb.append("<div class=\"dx-dim\"><div><b>${esc(x.t)}</b><span class=\"dx-nv dx-${niv[x.idx]}\">${esc(niveles[x.idx])}</span></div><div class=\"dx-riel\"><i class=\"dx-${niv[x.idx]}\" style=\"width:${x.p}%\"></i></div><small>${x.p} / 100</small></div>") }
@@ -428,12 +435,13 @@ object InformeFinanciero {
         sb.append("</div><$h>${u("hMochilas")}</$h><p class=\"dx-ayuda\">${u("ayudaMochilas")}</p><div class=\"dx-moch\">")
         d.mochilas.forEach { m -> sb.append("<div class=\"dx-m\"><div><b>${esc(m.nombre)}</b>${sem(if (m.ok) Salud.Estado.OK else Salud.Estado.MEDIO)}</div><div class=\"dx-m-riel\"><i class=\"m-${m.k}\" style=\"width:${"%.1f".format(Locale.US, min(100.0, m.v * 100))}%\"></i><em style=\"left:${m.ideal * 100}%\"></em></div><small>${esc(m.txt)}</small></div>") }
         sb.append("</div>")
+        sb.append("⟦dinero⟧")
         if (d.cats.isNotEmpty()) {
             sb.append("<$h>${u("hCats")}</$h><p class=\"dx-ayuda\">${u("ayudaCats")}</p><div class=\"dx-tabla\"><table><thead><tr><th>${u("colCategoria")}</th><th class=\"n\">${u("colMes")}</th><th class=\"n\">${u("colPctIng")}</th><th>${u("colLectura")}</th></tr></thead><tbody>")
             d.cats.forEach { c -> sb.append("<tr class=\"${if (c.alto) "alto" else ""}\"><th>${esc(c.nombre)}</th><td class=\"n\">${plata(Math.round(c.mes).toDouble())}</td><td class=\"n\">${pc(c.pctIng)}${c.tope?.let { "<small>${esc(tx.ui("tope").replace("{v}", pc(it)))}</small>" } ?: ""}</td><td>${sem(if (c.alto) Salud.Estado.MEDIO else Salud.Estado.OK)} ${esc(c.txt)}</td></tr>") }
             sb.append("</tbody></table></div>")
         }
-        sb.append("<$h>${u("hTendencia")}</$h>")
+        sb.append("⟦salud2⟧<$h>${u("hTendencia")}</$h>")
         if (d.tendencia != null) { sb.append("<div class=\"dx-kpis\">")
             d.tendencia.forEach { t -> val v = t.v; sb.append("<div><span>${esc(t.nombre)}</span><b class=\"${if (v == null) "" else if ((v >= 0) == t.subeBien) "dx-up" else "dx-down"}\">${if (v == null) "—" else (if (v >= 0) "+" else "−") + pc(abs(v))}</b><small>${u("tendSub")}</small></div>") }
             sb.append("</div>") } else sb.append("<p class=\"dx-ayuda\">${u("tendFalta")}</p>")
@@ -441,6 +449,7 @@ object InformeFinanciero {
         sb.append("<$h>${u("hEstres")}</$h><p class=\"dx-ayuda\">${u("ayudaEstres")}</p><div class=\"dx-estres\">")
         d.estres.forEach { e -> sb.append("<div>${sem(e.estado)}<span><b>${esc(e.titulo)}</b><small>${esc(e.txt)}</small></span></div>") }
         sb.append("</div>")
+        sb.append("⟦deudas⟧")
         d.deudas?.let { di ->
             sb.append("<$h>${u("hDeudas")}</$h><div class=\"dx-kpis\"><div><span>${u("deudaTotal")}</span><b>${plata(Math.round(di.total).toDouble())}</b></div><div><span>${u("deudaInt")}</span><b>${plata(Math.round(di.intMes).toDouble())}</b><small>${esc(tx.ui("deudaIntPct").replace("{v}", pc(di.intPct)))}</small></div>")
             sb.append("<div><span>${u("deudaCara")}</span><b>${esc(di.cara ?: "—")}</b><small>${if (di.cara != null) esc(tx.ui("anual").replace("{v}", num(di.caraTasa))) else ""}</small></div></div>")
@@ -448,12 +457,13 @@ object InformeFinanciero {
             di.filas.forEach { x -> sb.append("<tr><th>${esc(x.nombre)}</th><td>${u(if (x.buena) "buena" else "consumo")}</td><td class=\"n\">${plata(Math.round(x.saldo).toDouble())}</td><td class=\"n\">${if (x.tasa > 0) "${num(x.tasa)} %" else u("sinDato")}</td><td class=\"n\">${if (x.cuota > 0) plata(Math.round(x.cuota).toDouble()) else "—"}</td><td class=\"n\">${if (x.tasa > 0) plata(Math.round(x.intMes).toDouble()) else "—"}</td><td class=\"n\">${esc(x.libreEn ?: "—")}</td></tr>") }
             sb.append("</tbody></table></div><p class=\"dx-ayuda\">${esc(di.nota)}</p>")
         }
+        sb.append("⟦metas⟧")
         if (d.metas.isNotEmpty()) {
             sb.append("<$h>${u("hMetas")}</$h><div class=\"dx-tabla\"><table><thead><tr><th>${u("colMeta")}</th><th class=\"n\">${u("colAvance")}</th><th class=\"n\">${u("colAporte")}</th><th>${u("colEstado")}</th></tr></thead><tbody>")
             d.metas.forEach { m -> sb.append("<tr><th>${esc(m.nombre)}</th><td class=\"n\">${pc(m.avance)}</td><td class=\"n\">${esc(m.aporte)}</td><td>${esc(m.estado)}</td></tr>") }
             sb.append("</tbody></table></div>"); if (d.metasNota.isNotBlank()) sb.append("<p class=\"dx-ayuda\">${esc(d.metasNota)}</p>")
         }
-        sb.append("<$h>${u("hPlan")}</$h><p class=\"dx-ayuda\">${u("ayudaPlan")}</p>")
+        sb.append("⟦plan⟧<$h>${u("hPlan")}</$h><p class=\"dx-ayuda\">${u("ayudaPlan")}</p>")
         d.plan.forEach { (hz, xs) -> sb.append("<div class=\"dx-hz\"><h5>${esc(hz)}</h5>")
             xs.forEach { x -> sb.append("<article class=\"dx-est\"><header><b>${esc(x.titulo)}</b><span class=\"dx-dimchip\">${esc(x.dim)}</span></header><p class=\"dx-por\">${esc(x.por)}</p><ol class=\"dx-pasos\">${x.pasos.joinToString("") { "<li><span class=\"dx-caja\"></span>${esc(it)}</li>" }}</ol>")
                 sb.append("<p class=\"dx-mide\"><b>${u("funciona")}</b> ${esc(x.mide)}</p><p class=\"dx-fuente\">${u("fuente")} ${esc(x.fuente)}</p></article>") }
@@ -466,12 +476,15 @@ object InformeFinanciero {
         d.escenarios.forEach { x -> sb.append("<tr><th>${esc(x.nombre)}</th><td class=\"n\">${plata(Math.round(x.igual).toDouble())}</td><td class=\"n\"><b>${plata(Math.round(x.plan).toDouble())}</b></td><td class=\"n dx-up\">+ ${plata(Math.round(x.plan - x.igual).toDouble())}</td></tr>") }
         sb.append("</tbody></table></div><p class=\"dx-ayuda\">${u("ayudaEscenarios")}</p><h5 class=\"dx-sub\">${u("hEscalones")}</h5><p class=\"dx-ayuda\">${esc(d.escalonesAyuda)}</p><div class=\"dx-escalones\">")
         d.escalones.forEach { x -> sb.append("<div class=\"${if (x.ok) "ok" else ""}\"><b>${esc(x.t)}</b><span>${esc(x.mes)}</span><small>${esc(x.cap)}</small>${if (x.ok) "<em>${u("logrado")}</em>" else ""}</div>") }
-        sb.append("</div><$h>${u("hComp")}</$h><p class=\"dx-ayuda\">${u("ayudaComp")}</p><div class=\"dx-tabla\"><table><thead><tr><th>#</th><th>${u("colComp")}</th><th>${u("colFrec")}</th><th>${u("colMetaC")}</th><th>${u("colOk")}</th></tr></thead><tbody>")
+        sb.append("</div>⟦compromisos⟧<$h>${u("hComp")}</$h><p class=\"dx-ayuda\">${u("ayudaComp")}</p><div class=\"dx-tabla\"><table><thead><tr><th>#</th><th>${u("colComp")}</th><th>${u("colFrec")}</th><th>${u("colMetaC")}</th><th>${u("colOk")}</th></tr></thead><tbody>")
         d.compromisos.forEachIndexed { i, c -> sb.append("<tr><td>${i + 1}</td><td>${esc(c.texto)}</td><td>${esc(c.frec)}</td><td>${esc(c.meta)}</td><td><span class=\"dx-caja\"></span></td></tr>") }
         sb.append("</tbody></table></div><div class=\"dx-firmas\"><div><span></span><small>${u("firma")}</small></div><div><span></span><small>${u("fecha")}</small></div><div><span>${esc(d.revision)}</span><small>${u("revision")}</small></div></div>")
-        sb.append("<div class=\"dx-conf\">${esc(d.confianza)}</div><$h>${u("hGlosario")}</$h><dl class=\"dx-glos\">${d.glosario.joinToString("") { (t, x) -> "<div><dt>${esc(t)}</dt><dd>${esc(x)}</dd></div>" }}</dl>")
-        sb.append("<p class=\"dx-metodo\">${esc(d.metodo)}</p></div>")
-        return sb.toString()
+        sb.append("⟦glosario⟧<div class=\"dx-conf\">${esc(d.confianza)}</div><$h>${u("hGlosario")}</$h><dl class=\"dx-glos\">${d.glosario.joinToString("") { (t, x) -> "<div><dt>${esc(t)}</dt><dd>${esc(x)}</dd></div>" }}</dl>")
+        sb.append("<p class=\"dx-metodo\">${esc(d.metodo)}</p>")
+        val partes = sb.split(Regex("⟦(\\w+)⟧")); val claves = Regex("⟦(\\w+)⟧").findAll(sb).map { it.groupValues[1] }.toList()
+        val seg = mutableMapOf<String, String>(); claves.forEachIndexed { i, k -> seg[k] = (seg[k] ?: "") + partes[i + 1] }
+        val html = tramos.joinToString("") { seg[it] ?: "" }
+        return if (html.isBlank()) "" else "<div class=\"dx dx-pdf\">$html</div>"
     }
 
     /** El Registro del periodo (año, mes, semana, día o todo) listo para «Guardar como PDF»: resumen por tipo,
