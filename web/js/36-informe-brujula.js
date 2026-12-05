@@ -50,7 +50,7 @@ function cssTapas(tema) {
  *  Así la tapa llena la hoja de la impresora y no queda encogida con bordes blancos. */
 function hojaPapel() {
   const pais = (String(navigator.language || "").split("-")[1] || (window.ascLocale || "").split("-")[1] || "").toUpperCase();
-  const carta = ["US", "CO", "MX", "CA", "CL", "VE", "PH", "GT", "CR", "PA", "DO", "SV", "HN", "NI", "PR", "BO", "PE", "EC", "UY", "PY", "AR"].includes(pais) || (!pais && /^es/i.test(navigator.language || ""));
+  const carta = ["US", "CO", "MX", "CA", "CL", "VE", "PH", "GT", "CR", "PA", "DO", "SV", "HN", "NI", "PR", "BO", "PE", "EC", "UY", "PY", "AR", "419"].includes(pais) || (!pais && /^es/i.test(navigator.language || ""));   // 419: español de Latinoamérica
   return carta ? { size: "letter", alto: "279mm" } : { size: "A4", alto: "297mm" };
 }
 window.hojaPapel = hojaPapel;

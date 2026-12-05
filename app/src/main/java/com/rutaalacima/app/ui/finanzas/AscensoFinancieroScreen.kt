@@ -690,7 +690,7 @@ fun colorMochila(m: Mochila): Color {
     }
 }
 
-private fun Color.luminanciaBaja() = (0.299f * red + 0.587f * green + 0.114f * blue) < 0.5f
+internal fun Color.luminanciaBaja() = (0.299f * red + 0.587f * green + 0.114f * blue) < 0.5f
 
 @Composable fun nombreTipo(t: Tipo, plural: Boolean = true): String = stringResource(
     when (t) { Tipo.ING -> if (plural) R.string.cu_ing else R.string.cu_ing1; Tipo.GAS -> if (plural) R.string.cu_gas else R.string.cu_gas1

@@ -73,7 +73,7 @@ object TapasInforme {
         .firmas-sec{break-inside:avoid;margin-top:26px}.firmas-sec h2{margin-top:0}"""
 
     /** La hoja: carta (Letter) en los países que la usan (Colombia, México, Estados Unidos…), A4 en los demás (igual que la web). */
-    val carta: Boolean get() = java.util.Locale.getDefault().country in setOf("US", "CO", "MX", "CA", "CL", "VE", "PH", "GT", "CR", "PA", "DO", "SV", "HN", "NI", "PR", "BO", "PE", "EC", "UY", "PY", "AR")
+    val carta: Boolean get() = java.util.Locale.getDefault().country in setOf("US", "CO", "MX", "CA", "CL", "VE", "PH", "GT", "CR", "PA", "DO", "SV", "HN", "NI", "PR", "BO", "PE", "EC", "UY", "PY", "AR", "419")
     /** Encabezado y pie de cada hoja (cajas de margen de @page) y las tapas sin márgenes. */
     private fun pagina(izq: String, der: String, acento: String): String {
         fun q(x: String) = x.replace("\"", "").replace("\\", "")

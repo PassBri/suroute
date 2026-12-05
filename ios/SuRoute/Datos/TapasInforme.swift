@@ -254,7 +254,7 @@ private final class Renderizador: UIPrintPageRenderer {
 
 /// La hoja del PDF: carta (Letter) en los países que la usan (Colombia, México, Estados Unidos…), A4 en los demás (igual que la web y Android).
 enum HojaPapel {
-    static let carta: Bool = ["US", "CO", "MX", "CA", "CL", "VE", "PH", "GT", "CR", "PA", "DO", "SV", "HN", "NI", "PR", "BO", "PE", "EC", "UY", "PY", "AR"].contains(Locale.current.region?.identifier ?? "")
+    static let carta: Bool = ["US", "CO", "MX", "CA", "CL", "VE", "PH", "GT", "CR", "PA", "DO", "SV", "HN", "NI", "PR", "BO", "PE", "EC", "UY", "PY", "AR", "419"].contains(Locale.current.region?.identifier ?? "")
     static var ancho: CGFloat { carta ? 612 : 595.2 }
     static var alto: CGFloat { carta ? 792 : 841.8 }
 }
