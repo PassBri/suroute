@@ -103,6 +103,7 @@ android {
 dependencies {
     // Fogatas en vivo: video y audio en tiempo real (LiveKit)
     implementation("io.livekit:livekit-android:2.5.0")
+    implementation("com.tom-roush:pdfbox-android:2.0.27.0")   // leer el texto del PDF del plan de pagos de una deuda
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)

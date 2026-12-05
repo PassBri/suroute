@@ -11,3 +11,9 @@
 
 # ---------- WorkManager: los Workers se crean por reflexión ----------
 -keep class * extends androidx.work.ListenableWorker { <init>(android.content.Context, androidx.work.WorkerParameters); }
+
+# Leer el PDF del plan de pagos de una deuda (pdfbox-android)
+-keep class com.tom_roush.pdfbox.** { *; }
+-keep class com.tom_roush.fontbox.** { *; }
+-dontwarn com.gemalto.jp2.**
+-dontwarn com.tom_roush.**

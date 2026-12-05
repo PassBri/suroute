@@ -21,7 +21,13 @@ object Deudas {
                      /** El saldo es el de esta fecha (y hora): solo los pagos posteriores lo bajan. Vacío: cuentan todos. */
                      val desde: String = "", val desdeT: Long = 0,
                      /** Crédito por cuotas: cuántas tiene, cuántas llevaba en [pagadasF] y el monto prestado (0: se estima). */
-                     val cuotas: Int = 0, val pagadas: Int = 0, val pagadasF: String = "", val pagadasT: Long = 0, val prestado: Double = 0.0)
+                     val cuotas: Int = 0, val pagadas: Int = 0, val pagadasF: String = "", val pagadasT: Long = 0, val prestado: Double = 0.0,
+                     /** «tarjeta» o «cuota» (vacío: cuota), el día de corte y el día de pago o vencimiento (0: sin escribir). */
+                     val producto: String = "", val corte: Int = 0, val pagoDia: Int = 0,
+                     /** El saldo día a día (lo que la persona ve en su extracto) y el plan de pagos (subido o generado), igual que la web. */
+                     val hist: List<Hist> = emptyList(), val plan: List<Cuota> = emptyList())
+    @Serializable data class Hist(val f: String, val s: Double, val n: String = "")
+    @Serializable data class Cuota(val n: Int, val f: String, val cap: Double = 0.0, val int: Double = 0.0, val seg: Double = 0.0, val pago: Double = 0.0, val saldo: Double = 0.0)
 
     @Serializable
     data class Datos(val metodo: String = "avalancha", val extra: Double = 0.0, val lista: List<Deuda> = emptyList())

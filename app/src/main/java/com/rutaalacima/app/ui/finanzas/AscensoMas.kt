@@ -578,6 +578,7 @@ private fun FilaDeuda(h: Deudas.Hoy, orden: Int, fin: Int?, plata: (Double) -> S
                 if (av.estimado) Text(stringResource(R.string.cu_prestado_estimado, plata(Math.round(av.prestado).toDouble())), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         } else if (h.actual > 0) Text(stringResource(R.string.cu_cuotas_ayuda), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+        DeudaMas(x, plata, vm)   // mejor día para pagar, saldo día a día y plan de pagos (igual que la web)
         Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             if (mover != null) {
                 IconButton(onClick = { mover(-1) }) { Icon(Icons.Filled.KeyboardArrowUp, stringResource(R.string.cu_subir)) }
