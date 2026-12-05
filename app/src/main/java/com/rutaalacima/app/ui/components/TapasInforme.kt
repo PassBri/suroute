@@ -83,7 +83,7 @@ object TapasInforme {
             @bottom-left{content:"Método Ruta a la Cima";font:400 7.5pt sans-serif;color:#5A666B;vertical-align:top;padding-top:3mm;border-top:.5pt solid #E8DCC4}
             @bottom-right{content:counter(page) " / " counter(pages);font:600 8pt sans-serif;color:$acento;vertical-align:top;padding-top:3mm;border-top:.5pt solid #E8DCC4}}
             @page tapa{margin:0;@top-left{content:none;border:0}@top-right{content:none;border:0}@bottom-left{content:none;border:0}@bottom-right{content:none;border:0}}
-            .tapa{page:tapa;width:100%;height:${if (carta) "278mm" else "296mm"};break-after:page}.tapa.contra{break-after:auto;break-before:page}"""
+            .tapa{page:tapa;width:100%;height:${if (carta) "279.2mm" else "296.8mm"};break-after:page}.tapa.contra{break-after:auto;break-before:page}"""
     }
 
     private fun logo(ctx: Context) = "data:image/svg+xml;base64," + Base64.encodeToString(asset(ctx, "logo-crema.svg").toByteArray(), Base64.NO_WRAP)

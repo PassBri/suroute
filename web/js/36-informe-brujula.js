@@ -51,7 +51,7 @@ function cssTapas(tema) {
 function hojaPapel() {
   const pais = (String(navigator.language || "").split("-")[1] || (window.ascLocale || "").split("-")[1] || "").toUpperCase();
   const carta = ["US", "CO", "MX", "CA", "CL", "VE", "PH", "GT", "CR", "PA", "DO", "SV", "HN", "NI", "PR", "BO", "PE", "EC", "UY", "PY", "AR", "419"].includes(pais) || (!pais && /^es/i.test(navigator.language || ""));   // 419: español de Latinoamérica
-  return carta ? { size: "letter", alto: "279mm" } : { size: "A4", alto: "297mm" };
+  return carta ? { size: "letter", alto: "279.2mm" } : { size: "A4", alto: "296.8mm" };
 }
 window.hojaPapel = hojaPapel;
 function paginaInforme(izq, der, acento = "#6B2A1A") {
@@ -62,7 +62,7 @@ function paginaInforme(izq, der, acento = "#6B2A1A") {
       @bottom-left{content:"Método Ruta a la Cima";font:400 7.5pt Roboto,sans-serif;color:#5A666B;vertical-align:top;padding-top:3mm;border-top:.5pt solid #E8DCC4}
       @bottom-right{content:counter(page) " / " counter(pages);font:600 8pt Roboto,sans-serif;color:${acento};vertical-align:top;padding-top:3mm;border-top:.5pt solid #E8DCC4}}
     @page tapa{margin:0;@top-left{content:none;border:0}@top-right{content:none;border:0}@bottom-left{content:none;border:0}@bottom-right{content:none;border:0}}
-    .tapa{page:tapa;width:100%;height:calc(var(--hoja-alto) - 1mm);min-height:0;break-after:page}.tapa.contra{break-after:auto;break-before:page}.tapa-in{padding:22mm 20mm 20mm}`;
+    .tapa{page:tapa;width:100%;height:var(--hoja-alto);min-height:0;max-height:var(--hoja-alto);break-after:page}.tapa.contra{break-after:auto;break-before:page}.tapa-in{padding:22mm 20mm 20mm}`;
 }
 const MAPA_TAPA = () => window.mapaOrientacion ? mapaOrientacion() : "";
 /** La portada: logo, título, una línea de apoyo, una cita y la ficha del documento. */
