@@ -244,6 +244,7 @@ struct DeudasVista: View {
     @State private var nueva = false
     @State private var editando: Deuda?
     @State private var pagando: Deuda?
+    @State private var masDe: Deuda?
     @State private var extra = ""
     var body: some View {
         let _ = a.version
@@ -289,6 +290,7 @@ struct DeudasVista: View {
                         HStack {
                             Button(L("cu_pagar")) { pagando = h.deuda }.buttonStyle(.borderedProminent).foregroundStyle(Tema.sobreColor).disabled(h.actual <= 0.005)
                             Spacer()
+                            Button { masDe = h.deuda } label: { Label(L("dp_tab_plan"), systemImage: "calendar") }.buttonStyle(.borderless).font(.subheadline)
                             Button { editando = h.deuda } label: { Image(systemName: "pencil") }.buttonStyle(.borderless).accessibilityLabel(L("editar"))
                         }
                     }
@@ -302,6 +304,7 @@ struct DeudasVista: View {
         .onAppear { let e = Deudas.extra; extra = e > 0 ? Plata.texto(e).filter { $0.isNumber || $0 == "," || $0 == "." } : "" }
         .sheet(isPresented: $nueva) { EditarDeuda(x: nil) }
         .sheet(item: $editando) { x in EditarDeuda(x: x) }
+        .sheet(item: $masDe) { x in DeudaPlanVista(id: x.id) }
         .sheet(item: $pagando) { x in
             let h = Deudas.hoy(Libro.todos()).first { $0.deuda.id == x.id }
             MontoHoja(titulo: L("cu_pagar_x", x.nombre), ayuda: L("cu_pagar_ayuda", Plata.texto(h?.actual ?? x.saldo))) { v in Deudas.pagar(x, v) }
