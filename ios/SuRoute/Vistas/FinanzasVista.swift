@@ -211,15 +211,13 @@ struct DiaFin: View {
                     Text("+ " + L("cu_nueva_categoria")).tag("__nueva")
                 }
                 .onChange(of: cat) { o, n in if n == "__nueva" { cat = o; nuevaCat = "" ; creandoCat = true } }
-                TextField(L("cu_concepto"), text: $concepto)
-                // El concepto sugiere lo que ya se usó en este bolsillo
+                // Los conceptos que ya se usaron en este bolsillo, en un menú junto al campo (sin botones que carguen la pantalla)
                 let sug = Bolsos.conceptos(tipo, cat)
-                if !sug.isEmpty {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 6) {
-                            Text(L("sug_usados")).font(.caption).foregroundStyle(Tema.tintaSuave)
-                            ForEach(sug, id: \.self) { n in Button(n) { concepto = n }.font(.footnote).buttonStyle(.bordered).tint(Tema.tinta) }
-                        }
+                HStack {
+                    TextField(L("cu_concepto"), text: $concepto)
+                    if !sug.isEmpty {
+                        Menu { ForEach(sug, id: \.self) { n in Button(n) { concepto = n } } } label: { Image(systemName: "clock.arrow.circlepath").frame(width: 44, height: 44) }
+                            .accessibilityLabel(L("sug_usados"))
                     }
                 }
                 if tipo == .aho, !MetasFin.lista().isEmpty {

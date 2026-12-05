@@ -458,8 +458,7 @@ DET["finanzas.d"] = f => {
           <label class="campo"><span>Concepto</span><input name="texto" maxlength="120" autocomplete="off" list="conceptosBol" placeholder="${{ ing: "Pago de la quincena", gas: "Mercado de la semana", aho: "Aporte al fondo", inv: "Curso de finanzas", gen: "Mercado para la señora Rosa" }[tipo]}"></label>
           <label class="asc-repite rep-tog" title="Se repite cada mes el día ${d.getDate()} (arriendo, salario, internet…)"><input type="checkbox" name="repite" aria-label="Se repite cada mes el día ${d.getDate()}">${ic("repetir")}<span class="rep-txt">Cada mes</span></label>
           <button class="btn lleno asc-agregar" type="submit" aria-label="Agregar">${ic("mas")}<span>Agregar</span></button>
-        </div><datalist id="conceptosBol">${sugeridos.map(x => `<option value="${esc(x)}"></option>`).join("")}</datalist>
-        ${sugeridos.length ? `<div class="asc-sugeridos" aria-label="Conceptos que ya usaste">${sugeridos.slice(0, 6).map(x => `<button type="button" class="chip-sug" data-acc="ascConcepto" data-arg="${esc(x)}">${esc(x)}</button>`).join("")}</div>` : ""}</form>
+        </div><datalist id="conceptosBol">${sugeridos.map(x => `<option value="${esc(x)}"></option>`).join("")}</datalist></form>
       <div class="asc-tabla"><table class="asc-movs"><thead><tr><th class="asa-col"><span class="oculto">Ordenar</span></th><th>Bolso</th><th>Bolsillo</th><th>Concepto</th><th class="num">Monto</th><th class="cada-mes" title="Se repite cada mes">${ic("repetir")}<span class="oculto">Se repite cada mes</span></th><th><span class="oculto">Recibos y quitar</span></th></tr></thead><tbody>
         ${movs.length ? movs.map(x => `<tr class="t-${x.t}${x.prog ? " prog" : ""}" data-mov="${esc(x.id)}"><td class="asa-col">${movs.length > 1 ? `<button type="button" class="asc-asa" data-mover-mov="${esc(x.id)}" data-dia="${f}" aria-label="Arrastrar para cambiar el orden (o usa las flechas)" title="Arrastrar para cambiar el orden">${ic("arrastrar")}</button>` : ""}</td><td><span class="pildora t-${x.t}">${ASC.TIPOS.find(y => y[0] === x.t)[2]}</span></td>
           <td><select data-acc-change="ascCat" data-arg="${f}|${x.id}" aria-label="Bolsillo">${[...categorias(x.t), ...(categorias(x.t).some(y => y[0] === x.c) ? [] : [catDe(x.t, x.c)])].map(([c, n]) => `<option value="${c}" ${c === x.c ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></td>
@@ -560,13 +559,10 @@ const mismoMov = (a, b) => a.t === b.t && Number(a.m) === Number(b.m) && a.c ===
 Object.assign(ACC, {
   ascOjo() { estado.ascOculto = !estado.ascOculto; pintarDetalle(); pintarLista(); },
   aprendeFinanzas() { ir("aprende"); estado.filtro = "finanzas"; pintarLista(); },
-  /** Al elegir el bolsillo, el concepto sugiere lo que ya se usó en él (sin volver a pintar el formulario). */
+  /** Al elegir el bolsillo, el campo Concepto sugiere al escribir lo que ya se usó en él (lista del navegador, sin botones que carguen la página). */
   ascCatElegida(el) {
     estado.ascCatNueva = el.value; const f = el.form, l = window.conceptosDe ? conceptosDe(estado.ascTipo || "gas", el.value) : [];
     const dl = f.querySelector("#conceptosBol"); if (dl) dl.innerHTML = l.map(x => `<option value="${esc(x)}"></option>`).join("");
-    let caja = f.querySelector(".asc-sugeridos");
-    if (!caja && l.length) { caja = Object.assign(document.createElement("div"), { className: "asc-sugeridos" }); caja.setAttribute("aria-label", "Conceptos que ya usaste"); f.append(caja); }
-    if (caja) caja.innerHTML = l.slice(0, 6).map(x => `<button type="button" class="chip-sug" data-acc="ascConcepto" data-arg="${esc(x)}">${esc(x)}</button>`).join("");
   },
   ascConcepto(el, txt) { const i = el.closest("form")?.querySelector('[name="texto"]'); if (i) { i.value = txt; i.focus(); } },
   ascTipo(_, t) { estado.ascTipo = t; pintarDetalle(); document.querySelector('.asc-nuevo [name="monto"]')?.focus(); },

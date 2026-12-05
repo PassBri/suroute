@@ -73,6 +73,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorType
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
@@ -1547,9 +1548,18 @@ private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo,
         // Concepto · Cada mes · Agregar, en una sola fila
         val repiteDesc = stringResource(R.string.cu_repite_dia, dia)
         Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            OutlinedTextField(nota, { nota = it.take(120) }, label = { Text(stringResource(R.string.cu_concepto)) }, singleLine = true,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { agregar() }),
-                modifier = Modifier.weight(1f))
+            // Los conceptos que ya se usaron en este bolsillo, en una lista dentro del campo (sin botones que carguen la pantalla)
+            val sug = remember(tipo, cat) { sugerir(tipo, cat) }
+            var verSug by remember { mutableStateOf(false) }
+            Box(Modifier.weight(1f)) {
+                OutlinedTextField(nota, { nota = it.take(120) }, label = { Text(stringResource(R.string.cu_concepto)) }, singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { agregar() }),
+                    trailingIcon = if (sug.isEmpty()) null else ({ IconButton({ verSug = true }) { Icon(Icons.Filled.History, stringResource(R.string.sug_usados)) } }),
+                    modifier = Modifier.fillMaxWidth())
+                DropdownMenu(verSug, { verSug = false }) {
+                    sug.forEach { n -> DropdownMenuItem(text = { Text(n, maxLines = 1) }, onClick = { nota = n; verSug = false }) }
+                }
+            }
             androidx.compose.material3.FilledTonalIconToggleButton(checked = repite, onCheckedChange = { repite = it },
                 modifier = Modifier.padding(top = 6.dp).size(48.dp).semantics { contentDescription = repiteDesc }) {
                 Icon(Icons.Filled.Repeat, null)
@@ -1557,13 +1567,6 @@ private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo,
             androidx.compose.material3.FilledIconButton(onClick = agregar, modifier = Modifier.padding(top = 6.dp).size(52.dp)) {
                 Icon(Icons.Filled.Add, stringResource(R.string.cu_agregar))
             }
-        }
-        // El concepto sugiere lo que ya se usó en este bolsillo
-        val sug = remember(tipo, cat) { sugerir(tipo, cat) }
-        if (sug.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(top = 6.dp).horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.sug_usados), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            sug.forEach { n -> androidx.compose.material3.SuggestionChip(onClick = { nota = n }, label = { Text(n, maxLines = 1) }) }
         }
         if (repite) Text(stringResource(R.string.cu_repite_dia, dia) + " · " + stringResource(R.string.cu_repite_ej),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp, start = 4.dp))
