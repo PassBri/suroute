@@ -6615,3 +6615,16 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
   .bl-tope { grid-column: 1; } .bl-acc { grid-column: 2; justify-self: end; }
 }
 @media (prefers-reduced-motion: reduce) { .bolso, .bl-barra i { transition: none; } }
+/* Gastos de una vez al año, dentro del bolso Ahorro */
+.bol-anu { margin: 4px 14px 0; padding: 12px; border-radius: 12px; background: color-mix(in srgb, var(--oro) 7%, var(--hoja)); border: 1px solid var(--linea); }
+.bol-anu h4 { margin: 0 0 2px; font-family: var(--font-titulo); font-size: 15px; }
+.bol-anu > p { margin: 0 0 8px; font-size: 13px; line-height: 1.5; }
+.bol-anu ul { list-style: none; margin: 0 0 6px; padding: 0; }
+.bol-anu li { display: grid; grid-template-columns: minmax(0, 1fr) auto 40px; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--linea); }
+.bol-anu li > div:first-child { display: grid; min-width: 0; } .bol-anu li small { color: var(--tinta-suave); font-size: 12px; }
+.bol-anu li .rb { width: 40px; height: 40px; } .bol-anu li .rb svg { width: 18px; height: 18px; }
+.bol-anu-tot { margin: 8px 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.bol-anu-form { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 8px; align-items: center; margin-top: 8px; }
+.bol-anu-form input, .bol-anu-form select { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--linea); border-radius: 10px; background: var(--fondo); color: var(--tinta); font: inherit; font-size: 16px; }
+@media (max-width: 640px) { .bol-anu-form { grid-template-columns: 1fr 1fr; } .bol-anu-form label:first-child, .bol-anu-form button { grid-column: 1 / -1; }
+  .bol-anu li { grid-template-columns: minmax(0, 1fr) 40px; } .bol-anu li .bl-cifra { grid-column: 1; grid-row: 2; text-align: left; } .bol-anu li .rb { grid-column: 2; grid-row: 1 / 3; } }

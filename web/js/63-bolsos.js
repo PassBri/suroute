@@ -30,6 +30,28 @@ function ponerTope(k, v) {
   const tp = topesFin(); if (v > 0) tp[k] = Math.round(v * 100) / 100; else delete tp[k];
   responder(ASC.WB, "fin#topes", Object.keys(tp).length ? JSON.stringify(tp) : "");
 }
+/* Gastos de una vez al año (fin#anuales: [{ id, n, m, mes }]): SOAT, tecnomecánica, matrícula, predial…
+ * Se dividen en 12: esa cuota es la meta sugerida del bolsillo «Reserva del año» (si la persona no puso otra). */
+function anualesFin() { try { const l = JSON.parse(respuesta("fin#anuales") || "[]"); return Array.isArray(l) ? l.filter(x => x && x.n && Number(x.m) > 0) : []; } catch { return []; } }
+const guardarAnuales = l => responder(ASC.WB, "fin#anuales", l.length ? JSON.stringify(l) : "");
+const cuotaReserva = () => Math.round(anualesFin().reduce((a, x) => a + Number(x.m), 0) / 12 * 100) / 100;
+function anualesHtml() {
+  const l = anualesFin(), mesHoy = hoyFecha().getMonth() + 1, total = l.reduce((a, x) => a + Number(x.m), 0);
+  const falta = mes => (mes - mesHoy + 12) % 12;
+  const filas = [...l].sort((a, b) => falta(a.mes) - falta(b.mes)).map(x => { const f = falta(x.mes);
+    return `<li><div><b>${esc(x.n)}</b><small>${f === 0 ? "Se paga este mes" : `Se paga en ${MESES[x.mes - 1].toLowerCase()} · faltan ${f} ${f === 1 ? "mes" : "meses"}`}</small></div>
+      <div class="bl-cifra"><b>${plata(Number(x.m))}</b><small>aparta ${plata(Number(x.m) / 12)} al mes</small></div>
+      <button type="button" class="rb" data-acc="bolAnualQuitar" data-arg="${esc(x.id)}" aria-label="Quitar ${esc(x.n)}" title="Quitar">${ic("borrar")}</button></li>`; }).join("");
+  return `<div class="bol-anu"><h4>Gastos de una vez al año</h4>
+    <p class="suave">SOAT, tecnomecánica, matrícula, predial… La app los divide en 12 y te dice cuánto apartar cada mes en la Reserva del año. Así, cuando llegan, la plata ya está.</p>
+    ${l.length ? `<ul>${filas}</ul><p class="bol-anu-tot">Al año: <b>${plata(total)}</b> · aparta <b>${plata(total / 12)}</b> cada mes en la Reserva del año</p>` : ""}
+    <form class="bol-anu-form" data-form="bolAnual">
+      <label><span class="oculto">¿Qué es?</span><input name="n" maxlength="40" required placeholder="SOAT, matrícula, predial…"></label>
+      <label><span class="oculto">Cuánto cuesta al año</span><input name="m" inputmode="decimal" autocomplete="off" required placeholder="Valor al año"></label>
+      <label><span class="oculto">Mes en que se paga</span><select name="mes">${MESES.map((n, i) => `<option value="${i + 1}"${i + 1 === mesHoy ? " selected" : ""}>${n}</option>`).join("")}</select></label>
+      <button class="btn mini lleno" type="submit">${ic("mas")} Agregar gasto del año</button></form></div>`;
+}
+
 window.bolsillosQuitados = bolsillosQuitados; window.guardarQuitados = guardarQuitados;
 
 /** El semáforo de un bolsillo: gastos frente a su tope; los demás, avance hacia su meta. */
@@ -62,14 +84,14 @@ window.bolsosHoja = function (ym, s) {
     <p class="suave">Cada bolso tiene bolsillos. Los de gastos llevan un <b>tope</b> (lo máximo del mes) y los demás una <b>meta</b>. En la nota de cada movimiento escribe el concepto: SOAT, cambio de aceite, matrícula…</p></details>`;
   const bolso = ([t, nombre, papel]) => {
     const cats = categorias(t), total = s[t] || 0, abierto = !!abiertos[t];
-    const suma = cats.reduce((a, [c]) => a + (tp[t + ":" + c] || 0), 0), esTope = t === "gas";
+    const suma = cats.reduce((a, [c]) => a + (tp[t + ":" + c] || (t + ":" + c === "aho:reserva" ? cuotaReserva() : 0)), 0), esTope = t === "gas";
     const filas = cats.map(([c, n, mo]) => {
-      const k = t + ":" + c, v = s.cat[k] || 0, tope = tp[k] || 0, e = estadoBolsillo(t, v, tope), otro = c === "otro";
+      const k = t + ":" + c, v = s.cat[k] || 0, auto = k === "aho:reserva" ? cuotaReserva() : 0, tope = tp[k] || auto, e = estadoBolsillo(t, v, tope), otro = c === "otro";
       return `<li class="bolsillo ${e.clase}">
         <div class="bl-nom">${mo ? `<i class="m-${mo}" title="Mochila ${mo}"></i>` : ""}<span>${esc(n)}</span></div>
         <div class="bl-cifra"><b>${plata(v)}</b>${tope ? `<small>de ${plata(tope)}</small>` : ""}</div>
-        <label class="bl-tope"><span class="oculto">${esTope ? "Tope" : "Meta"} de ${esc(n)} cada mes</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="${esTope ? "Tope" : "Meta"}"
-          value="${tope ? numAsc(tope) : ""}" data-acc-change="bolTope" data-arg="${k}"></label>
+        <label class="bl-tope"><span class="oculto">${esTope ? "Tope" : "Meta"} de ${esc(n)} cada mes</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="${auto && !tp[k] ? numAsc(auto) : esTope ? "Tope" : "Meta"}"
+          value="${tp[k] ? numAsc(tp[k]) : ""}" data-acc-change="bolTope" data-arg="${k}"></label>
         <span class="bl-acc"><button type="button" class="rb" data-acc="bolDuplicar" data-arg="${k}" aria-label="Duplicar ${esc(n)}" title="Duplicar">${ic("copiar")}</button>
           ${otro ? "" : `<button type="button" class="rb" data-acc="bolEliminar" data-arg="${k}" aria-label="Eliminar ${esc(n)}" title="Eliminar">${ic("borrar")}</button>`}</span>
         ${tope ? `<span class="bl-barra" role="img" aria-label="${Math.round(v / tope * 100)} % ${esTope ? "del tope" : "de la meta"}"><i style="width:${(e.pct * 100).toFixed(1)}%"></i></span>` : ""}</li>`;
@@ -79,7 +101,7 @@ window.bolsosHoja = function (ym, s) {
       <button type="button" class="bol-cab" data-acc="bolAbrir" data-arg="${t}" aria-expanded="${abierto}">
         <span class="bol-nom"><b>${nombre}</b><small>${papel}</small></span>
         <span class="bol-tot"><b>${plata(total)}</b>${suma ? `<small>${esTope ? "tope" : "meta"} ${plata(suma)}</small>` : ""}</span>${ic(abierto ? "arriba" : "abajo")}</button>
-      ${abierto ? `<ul class="bol-lista">${filas}</ul>
+      ${abierto ? `<ul class="bol-lista">${filas}</ul>${t === "aho" ? anualesHtml() : ""}
         <div class="bol-pie"><button type="button" class="btn mini" data-acc="ascCrearCat" data-arg="${t}">${ic("mas")} Agregar bolsillo</button>
           ${quitados.length ? `<button type="button" class="btn mini texto" data-acc="bolRecuperar" data-arg="${t}">${ic("deshacer")} Recuperar eliminados (${quitados.length})</button>` : ""}</div>` : ""}
     </section>`;
@@ -108,8 +130,23 @@ Object.assign(ACC, {
     guardarQuitados(t, [...l, c]);
     toast(`Eliminaste “${n}”. Lo que ya anotaste sigue guardado.`, { accion: "Deshacer", alHacer: () => guardarQuitados(t, bolsillosQuitados(t).filter(y => y !== c)) });
   },
+  bolAnualQuitar(_, id) {
+    const l = anualesFin(), x = l.find(y => y.id === id); if (!x) return;
+    guardarAnuales(l.filter(y => y.id !== id));
+    toast(`Quitaste “${x.n}”`, { accion: "Deshacer", alHacer: () => guardarAnuales([...anualesFin(), x]) });
+  },
   bolRecuperar(_, t) {
     const l = bolsillosQuitados(t); if (!l.length) return;
     guardarQuitados(t, []); toast(l.length === 1 ? `Recuperaste “${catDe(t, l[0])?.[1] || l[0]}”` : `Recuperaste ${l.length} bolsillos`);
+  },
+});
+
+window.FORMULARIOS = Object.assign(window.FORMULARIOS || {}, {
+  bolAnual(form, datos) {
+    const n = String(datos.get("n") || "").trim().slice(0, 40), m = Math.abs(montoFin(datos.get("m"))), mes = Math.min(12, Math.max(1, Number(datos.get("mes")) || 1));
+    if (!n) { form.querySelector('[name="n"]').focus(); return; }
+    if (!m) { toast("Escribe cuánto cuesta al año"); form.querySelector('[name="m"]').focus(); return; }
+    guardarAnuales([...anualesFin(), { id: "a" + nuevoId(), n, m: Math.round(m * 100) / 100, mes }]);
+    toast(`${n}: aparta ${plata(m / 12)} cada mes en la Reserva del año`);
   },
 });
