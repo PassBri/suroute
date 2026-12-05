@@ -31,7 +31,17 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.foundation.clickable
+import androidx.compose.material.icons.filled.Flag
+import androidx.compose.material.icons.filled.Landscape
+import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -78,7 +88,6 @@ import com.rutaalacima.app.AppContainer
 import com.rutaalacima.app.R
 import com.rutaalacima.app.domain.model.FraseLibro
 import com.rutaalacima.app.domain.model.FrasesDelDia
-import com.rutaalacima.app.ui.components.MapaOrientacion
 import com.rutaalacima.app.ui.components.rutaViewModel
 import com.rutaalacima.app.ui.theme.EstiloCita
 import com.rutaalacima.app.ui.theme.fondoPapel
@@ -137,12 +146,6 @@ private val MAGENTA = Color(0xFFB5307E)
 private val MAGENTA_OSC = Color(0xFFE07AB8)
 private val VERDE = Color(0xFF1D4535)
 
-/** Los puntos de control del mes: un recorrido que sube en zigzag de la salida (abajo) a la meta. */
-private fun puntos(n: Int): List<Offset> = (0 until n).map { i ->
-    val t = if (n == 1) 0f else i / (n - 1f); val fila = i / 6; val col = i % 6; val ida = fila % 2 == 0
-    Offset(150f + (if (ida) col else 5 - col) * 180f + 22f * sin(i * 1.7f), 730f - fila * 118f - 14f * cos(i * 1.3f) - t * 6f)
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FrasesScreen(onBack: () -> Unit, onAlto: () -> Unit = {}, financieras: Boolean = false) {
@@ -154,6 +157,8 @@ fun FrasesScreen(onBack: () -> Unit, onAlto: () -> Unit = {}, financieras: Boole
     var abierto by remember { mutableStateOf<LocalDate?>(null) }
     val mes = YearMonth.parse(mesTxt); val hoy = LocalDate.now()
     val abiertas = remember(fin, mesTxt, abiertasHoy, r, vm.version) { if (fin) vm.abiertasFin(mes.year, r) else vm.abiertasCamino(mes.year) }
+    val abiertasAnio = abiertas   // las abiertas son de todo el año del mes que se ve
+    val ctx = androidx.compose.ui.platform.LocalContext.current
     val lista = if (fin) vm.fin else vm.camino
     val dias = mes.lengthOfMonth()
     val leidas = (1..dias).map { mes.atDay(it) }.filter { FrasesDelDia.indice(it) in abiertas }
@@ -171,9 +176,10 @@ fun FrasesScreen(onBack: () -> Unit, onAlto: () -> Unit = {}, financieras: Boole
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item { com.rutaalacima.app.ui.alto.AltoInvitacion(onAbrir = onAlto) }
             item {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(!fin, { fin = false }, { Text(stringResource(R.string.fr_camino)) })
-                    FilterChip(fin, { fin = true }, { Text(stringResource(R.string.fr_fin)) })
+                // Selector de colección: botón segmentado de Material 3
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    SegmentedButton(!fin, { fin = false }, SegmentedButtonDefaults.itemShape(0, 2)) { Text(stringResource(R.string.fr_camino)) }
+                    SegmentedButton(fin, { fin = true }, SegmentedButtonDefaults.itemShape(1, 2)) { Text(stringResource(R.string.fr_fin)) }
                 }
             }
             item {
@@ -188,12 +194,16 @@ fun FrasesScreen(onBack: () -> Unit, onAlto: () -> Unit = {}, financieras: Boole
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.fr_mes_sig))
                     }
                 }
+                // Avance del mes: indicador lineal de Material 3
+                LinearProgressIndicator({ leidas.size / dias.toFloat() }, Modifier.fillMaxWidth().padding(top = 4.dp), color = mag, trackColor = MaterialTheme.colorScheme.outlineVariant, drawStopIndicator = {})
             }
             item {
                 // El mapa del mes: curvas de nivel y el recorrido (salida, un control por día y meta)
-                val pts = remember(dias) { puntos(dias) }
+                // Cada mes, una montaña del mundo (assets/mapas-mundo, la misma de la web y el iPhone)
+                val mapa = remember(mes.monthValue) { MapasMundo.de(ctx, mes.monthValue - 1) }
+                val pts = remember(dias, mes.monthValue) { mapa?.let { MapasMundo.puntos(dias, it.linea) } ?: emptyList() }
                 Box(Modifier.fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(16.dp)).border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))) {
-                    MapaOrientacion(Modifier.fillMaxSize(), conRuta = false)
+                    MapaMundoFondo(mes.monthValue - 1, Modifier.fillMaxSize())
                     Canvas(Modifier.fillMaxSize().pointerInput(mesTxt, fin) {
                         detectTapGestures { p ->
                             val e = max(size.width / 1200f, size.height / 800f); val ox = (size.width - 1200f * e) / 2; val oy = (size.height - 800f * e) / 2
@@ -207,14 +217,15 @@ fun FrasesScreen(onBack: () -> Unit, onAlto: () -> Unit = {}, financieras: Boole
                         val e = max(size.width / 1200f, size.height / 800f)
                         translate((size.width - 1200f * e) / 2, (size.height - 800f * e) / 2) {
                             scale(e, e, pivot = Offset.Zero) {
+                                if (pts.size < dias) return@scale
                                 for (k in 0 until dias - 1) {
                                     val a = pts[k]; val b = pts[k + 1]; val l = hypot(b.x - a.x, b.y - a.y).coerceAtLeast(1f)
                                     val u = Offset((b.x - a.x) / l, (b.y - a.y) / l)
-                                    drawLine(mag.copy(alpha = .85f), a + u * 46f, b - u * 46f, 5f)
+                                    if (l > 80f) drawLine(mag.copy(alpha = .85f), a + u * 40f, b - u * 40f, 5f)
                                 }
                                 val pinta = android.graphics.Paint().apply {
                                     color = android.graphics.Color.argb(255, (mag.red * 255).toInt(), (mag.green * 255).toInt(), (mag.blue * 255).toInt())
-                                    textSize = 44f; isFakeBoldText = true; isAntiAlias = true
+                                    textSize = 36f; isFakeBoldText = true; isAntiAlias = true; textAlign = android.graphics.Paint.Align.CENTER
                                 }
                                 for (k in 0 until dias) {
                                     val d = mes.atDay(k + 1); val p = pts[k]; val leida = FrasesDelDia.indice(d) in abiertas
@@ -223,13 +234,13 @@ fun FrasesScreen(onBack: () -> Unit, onAlto: () -> Unit = {}, financieras: Boole
                                     val c = if (futuro) mag.copy(alpha = .5f) else mag
                                     val fondo = if (oscuro) Color(0x9914191C) else Color(0x99FBF8EF)
                                     when (k) {
-                                        0 -> { val tri = Path().apply { moveTo(p.x, p.y - 44); lineTo(p.x + 38, p.y + 22); lineTo(p.x - 38, p.y + 22); close() }
+                                        0 -> { val tri = Path().apply { moveTo(p.x, p.y - 40); lineTo(p.x + 35, p.y + 20); lineTo(p.x - 35, p.y + 20); close() }
                                             drawPath(tri, if (leida) c else fondo); drawPath(tri, c, style = trazo) }
-                                        dias - 1 -> { drawCircle(if (leida) c else fondo, 30f, p); drawCircle(c, 30f, p, style = trazo); drawCircle(c, 42f, p, style = trazo) }
-                                        else -> { drawCircle(if (leida) c else fondo, 36f, p); drawCircle(c, 36f, p, style = trazo) }
+                                        dias - 1 -> { drawCircle(if (leida) c else fondo, 26f, p); drawCircle(c, 26f, p, style = trazo); drawCircle(c, 38f, p, style = trazo) }
+                                        else -> { drawCircle(if (leida) c else fondo, 32f, p); drawCircle(c, 32f, p, style = trazo) }
                                     }
                                     pinta.alpha = if (futuro) 128 else 255
-                                    drawContext.canvas.nativeCanvas.drawText("${k + 1}", p.x + 40f, p.y - 34f, pinta)
+                                    drawContext.canvas.nativeCanvas.drawText("${k + 1}", p.x, p.y - 46f, pinta)
                                 }
                             }
                         }
@@ -237,9 +248,18 @@ fun FrasesScreen(onBack: () -> Unit, onAlto: () -> Unit = {}, financieras: Boole
                 }
             }
             item {
-                Text(stringResource(if (fin) R.string.fr_ayuda_fin else R.string.fr_ayuda_camino), style = MaterialTheme.typography.bodySmall,
+                // La montaña del mes
+                MapasMundo.de(ctx, mes.monthValue - 1)?.let { m ->
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Icon(Icons.Outlined.Explore, null, Modifier.size(18.dp), tint = mag)
+                        Text(stringResource(R.string.fr_lugar, nombreMontana(ctx, m.c), java.text.NumberFormat.getIntegerInstance().format(m.alt)),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                Text(stringResource(if (fin) R.string.fr_ayuda_fin else R.string.fr_ayuda_camino), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            if (leidas.isNotEmpty()) item { Text(stringResource(R.string.fr_leidas_t), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             items(leidas.reversed(), key = { "$fin$it" }) { d ->
                 val f = lista.getOrNull(FrasesDelDia.indice(d)) ?: return@items
                 Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerLow).padding(12.dp),
@@ -253,6 +273,22 @@ fun FrasesScreen(onBack: () -> Unit, onAlto: () -> Unit = {}, financieras: Boole
                         Text("— ${f.libro}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
+            }
+            // Las cumbres del año: cada mes es una montaña; con un toque se va a ese mes
+            item { Text(stringResource(R.string.fr_cumbres_t, mes.year), Modifier.padding(top = 10.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            val hasta = if (mes.year == hoy.year) hoy.monthValue else 12
+            items((hasta downTo 1).toList(), key = { "cumbre-$it" }) { m ->
+                val ym = YearMonth.of(mes.year, m); val ab = abiertasAnio; val total = ym.lengthOfMonth()
+                val n = (1..total).count { FrasesDelDia.indice(ym.atDay(it)) in ab }
+                val mm = MapasMundo.de(ctx, m - 1)
+                ListItem(
+                    headlineContent = { Text(ym.atDay(1).format(DateTimeFormatter.ofPattern("LLLL")).replaceFirstChar { it.uppercase() } + (mm?.let { " · " + nombreMontana(ctx, it.c).substringBefore(" · ") } ?: "")) },
+                    supportingContent = { mm?.let { Text(nombreMontana(ctx, it.c).substringAfter(" · ", ""), maxLines = 1) } },
+                    leadingContent = { Box(Modifier.size(40.dp).clip(CircleShape).background(if (n == total) mag else MaterialTheme.colorScheme.surfaceContainerHigh), contentAlignment = Alignment.Center) {
+                        Icon(if (n == total) Icons.Filled.Flag else Icons.Filled.Landscape, null, tint = if (n == total) Color.White else mag) } },
+                    trailingContent = { Text("$n/$total", style = MaterialTheme.typography.labelLarge) },
+                    colors = ListItemDefaults.colors(containerColor = if (ym == mes) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent),
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable { mesTxt = ym.toString() })
             }
         }
     }
@@ -368,3 +404,7 @@ fun FraseFinancieraHoy() {
     }
     if (hoja) HojaFrase(true, hoy, f, leida, onAbrir = { vm.abrir(true, hoy) }) { hoja = false }
 }
+
+/** El nombre y el lugar de la montaña del mes, en el idioma de la app (mm_<clave>). */
+internal fun nombreMontana(ctx: android.content.Context, c: String): String =
+    ctx.resources.getIdentifier("mm_$c", "string", ctx.packageName).let { if (it != 0) ctx.getString(it) else c }

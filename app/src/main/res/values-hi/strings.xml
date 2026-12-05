@@ -3723,4 +3723,19 @@
     <string name="tm_sin_topes">अभी आपकी कोई सीमा नहीं है: महीने के पहाड़ पर «मेरे खर्च समायोजित करें» से सब एक साथ रखें, फिर यहाँ हर महीना उसकी सीमा के सामने दिखेगा।</string>
     <string name="tm_parcial">कुल अंतर में सिर्फ़ सीमा वाली जेबें गिनी जाती हैं।</string>
     <string name="tm_pasa">सीमा %1$s से पार</string>
+    <string name="mm_aconcagua">अकोंकागुआ · एंडीज़, अर्जेंटीना</string>
+    <string name="mm_kilimanjaro">किलिमंजारो · तंज़ानिया</string>
+    <string name="mm_montblanc">मों ब्लां · आल्प्स, फ़्रांस और इटली</string>
+    <string name="mm_fuji">माउंट फ़ूजी · होंशू, जापान</string>
+    <string name="mm_everest">एवरेस्ट · हिमालय, नेपाल और चीन</string>
+    <string name="mm_denali">डेनाली · अलास्का, संयुक्त राज्य</string>
+    <string name="mm_elbrus">एल्ब्रुस · कॉकस, रूस</string>
+    <string name="mm_paine">तोरेस देल पाइने · पैटागोनिया, चिली</string>
+    <string name="mm_santamarta">पीको क्रिस्तोबाल कोलोन · सिएरा नेवादा दे सांता मार्ता, कोलंबिया</string>
+    <string name="mm_chimborazo">चिम्बोराज़ो · एंडीज़, इक्वाडोर</string>
+    <string name="mm_aoraki">आओराकी · दक्षिणी आल्प्स, न्यूज़ीलैंड</string>
+    <string name="mm_cocuy">रितकुबा ब्लांको · सिएरा नेवादा देल कोकुई, कोलंबिया</string>
+    <string name="fr_lugar">%1$s · %2$s मी</string>
+    <string name="fr_leidas_t">इस महीने पढ़े गए</string>
+    <string name="fr_cumbres_t">%1$d के आपके शिखर</string>
 </resources>

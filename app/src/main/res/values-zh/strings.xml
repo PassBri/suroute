@@ -3723,4 +3723,19 @@
     <string name="tm_sin_topes">你还没有上限：在当月的山上用“调整我的支出”一次设好，这里就会显示每个月与上限的对比。</string>
     <string name="tm_parcial">总差额只计算有上限的口袋。</string>
     <string name="tm_pasa">超出上限 %1$s</string>
+    <string name="mm_aconcagua">阿空加瓜山 · 安第斯山脉，阿根廷</string>
+    <string name="mm_kilimanjaro">乞力马扎罗山 · 坦桑尼亚</string>
+    <string name="mm_montblanc">勃朗峰 · 阿尔卑斯山，法国和意大利</string>
+    <string name="mm_fuji">富士山 · 本州，日本</string>
+    <string name="mm_everest">珠穆朗玛峰 · 喜马拉雅山脉，尼泊尔和中国</string>
+    <string name="mm_denali">迪纳利山 · 阿拉斯加，美国</string>
+    <string name="mm_elbrus">厄尔布鲁士山 · 高加索，俄罗斯</string>
+    <string name="mm_paine">百内国家公园 · 巴塔哥尼亚，智利</string>
+    <string name="mm_santamarta">克里斯托瓦尔·科隆峰 · 圣玛尔塔内华达山脉，哥伦比亚</string>
+    <string name="mm_chimborazo">钦博拉索山 · 安第斯山脉，厄瓜多尔</string>
+    <string name="mm_aoraki">奥拉基山 · 南阿尔卑斯山，新西兰</string>
+    <string name="mm_cocuy">里塔库巴布兰科峰 · 科奎内华达山脉，哥伦比亚</string>
+    <string name="fr_lugar">%1$s · %2$s 米</string>
+    <string name="fr_leidas_t">本月已读</string>
+    <string name="fr_cumbres_t">%1$d 年的山峰</string>
 </resources>

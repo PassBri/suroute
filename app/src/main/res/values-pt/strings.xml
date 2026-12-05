@@ -3723,4 +3723,19 @@
     <string name="tm_sin_topes">Você ainda não tem tetos: com «Ajustar meus gastos», na sua montanha do mês, você os põe de uma vez e aqui verá cada mês frente ao teto.</string>
     <string name="tm_parcial">A diferença total conta só os bolsos com teto.</string>
     <string name="tm_pasa">Passou do teto em %1$s</string>
+    <string name="mm_aconcagua">Aconcágua · Andes, Argentina</string>
+    <string name="mm_kilimanjaro">Kilimanjaro · Tanzânia</string>
+    <string name="mm_montblanc">Mont Blanc · Alpes, França e Itália</string>
+    <string name="mm_fuji">Monte Fuji · Honshu, Japão</string>
+    <string name="mm_everest">Everest · Himalaia, Nepal e China</string>
+    <string name="mm_denali">Denali · Alasca, Estados Unidos</string>
+    <string name="mm_elbrus">Elbrus · Cáucaso, Rússia</string>
+    <string name="mm_paine">Torres del Paine · Patagônia, Chile</string>
+    <string name="mm_santamarta">Pico Cristóbal Colón · Serra Nevada de Santa Marta, Colômbia</string>
+    <string name="mm_chimborazo">Chimborazo · Andes, Equador</string>
+    <string name="mm_aoraki">Aoraki · Alpes do Sul, Nova Zelândia</string>
+    <string name="mm_cocuy">Ritacuba Blanco · Serra Nevada del Cocuy, Colômbia</string>
+    <string name="fr_lugar">%1$s · %2$s m</string>
+    <string name="fr_leidas_t">Lidas este mês</string>
+    <string name="fr_cumbres_t">Seus cumes de %1$d</string>
 </resources>

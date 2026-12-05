@@ -153436,6 +153436,83 @@
     }
    }
   },
+  "fr_cumbres_t": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قممك في %1$ld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Deine Gipfel %1$ld"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your summits of %1$ld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tus cumbres de %1$ld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tes sommets de %1$ld"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld के आपके शिखर"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le tue vette del %1$ld"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld年の頂"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld년의 정상"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seus cumes de %1$ld"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ваши вершины %1$ld года"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld 年的山峰"
+     }
+    }
+   }
+  },
   "fr_dia_n": {
    "extractionState": "manual",
    "localizations": {
@@ -154129,6 +154206,83 @@
     }
    }
   },
+  "fr_leidas_t": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المقروءة هذا الشهر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diesen Monat gelesen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Read this month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Leídas este mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lues ce mois-ci"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "इस महीने पढ़े गए"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lette questo mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今月読んだフレーズ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이번 달에 읽은 문장"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lidas este mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Прочитано в этом месяце"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "本月已读"
+     }
+    }
+   }
+  },
   "fr_llega": {
    "extractionState": "manual",
    "localizations": {
@@ -154279,6 +154433,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "这枚硬币将于 %1$@ 抛出。"
+     }
+    }
+   }
+  },
+  "fr_lugar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ · %2$@ م"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ · %2$@ m"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ · %2$@ m"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ · %2$@ m"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ · %2$@ m"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ · %2$@ मी"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ · %2$@ m"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ · %2$@ m"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ · %2$@ m"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ · %2$@ m"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ · %2$@ м"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ · %2$@ 米"
      }
     }
    }
@@ -209844,6 +210075,930 @@
      "stringUnit": {
       "state": "translated",
       "value": "已打开语录：%1$ld / 365"
+     }
+    }
+   }
+  },
+  "mm_aconcagua": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أكونكاغوا · الأنديز، الأرجنتين"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aconcagua · Anden, Argentinien"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aconcagua · Andes, Argentina"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aconcagua · Andes, Argentina"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aconcagua · Andes, Argentine"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अकोंकागुआ · एंडीज़, अर्जेंटीना"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aconcagua · Ande, Argentina"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "アコンカグア · アンデス山脈、アルゼンチン"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "아콩카과 · 안데스, 아르헨티나"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aconcágua · Andes, Argentina"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Аконкагуа · Анды, Аргентина"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "阿空加瓜山 · 安第斯山脉，阿根廷"
+     }
+    }
+   }
+  },
+  "mm_aoraki": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أوراكي · الألب الجنوبية، نيوزيلندا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aoraki · Südalpen, Neuseeland"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aoraki · Southern Alps, New Zealand"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aoraki · Alpes del Sur, Nueva Zelanda"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aoraki · Alpes du Sud, Nouvelle-Zélande"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आओराकी · दक्षिणी आल्प्स, न्यूज़ीलैंड"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aoraki · Alpi meridionali, Nuova Zelanda"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "アオラキ · サザンアルプス、ニュージーランド"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "아오라키 · 서던알프스, 뉴질랜드"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aoraki · Alpes do Sul, Nova Zelândia"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Аораки · Южные Альпы, Новая Зеландия"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "奥拉基山 · 南阿尔卑斯山，新西兰"
+     }
+    }
+   }
+  },
+  "mm_chimborazo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تشيمبورازو · الأنديز، الإكوادور"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chimborazo · Anden, Ecuador"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chimborazo · Andes, Ecuador"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chimborazo · Andes, Ecuador"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chimborazo · Andes, Équateur"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "चिम्बोराज़ो · एंडीज़, इक्वाडोर"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chimborazo · Ande, Ecuador"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "チンボラソ · アンデス山脈、エクアドル"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "침보라소 · 안데스, 에콰도르"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chimborazo · Andes, Equador"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Чимборасо · Анды, Эквадор"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "钦博拉索山 · 安第斯山脉，厄瓜多尔"
+     }
+    }
+   }
+  },
+  "mm_cocuy": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ريتاكوبا بلانكو · سييرا نيفادا ديل كوكوي، كولومبيا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ritacuba Blanco · Sierra Nevada del Cocuy, Kolumbien"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ritacuba Blanco · Sierra Nevada del Cocuy, Colombia"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ritacuba Blanco · Sierra Nevada del Cocuy, Colombia"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ritacuba Blanco · Sierra Nevada del Cocuy, Colombie"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "रितकुबा ब्लांको · सिएरा नेवादा देल कोकुई, कोलंबिया"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ritacuba Blanco · Sierra Nevada del Cocuy, Colombia"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "リタクバ・ブランコ · シエラネバダ・デル・ココイ、コロンビア"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "리타쿠바 블랑코 · 시에라네바다델코쿠이, 콜롬비아"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ritacuba Blanco · Serra Nevada del Cocuy, Colômbia"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ритакуба-Бланко · Сьерра-Невада-дель-Кокуй, Колумбия"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "里塔库巴布兰科峰 · 科奎内华达山脉，哥伦比亚"
+     }
+    }
+   }
+  },
+  "mm_denali": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "دينالي · ألاسكا، الولايات المتحدة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Denali · Alaska, USA"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Denali · Alaska, United States"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Denali · Alaska, Estados Unidos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Denali · Alaska, États-Unis"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "डेनाली · अलास्का, संयुक्त राज्य"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Denali · Alaska, Stati Uniti"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "デナリ · アラスカ、アメリカ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "데날리 · 알래스카, 미국"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Denali · Alasca, Estados Unidos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Денали · Аляска, США"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "迪纳利山 · 阿拉斯加，美国"
+     }
+    }
+   }
+  },
+  "mm_elbrus": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إلبروس · القوقاز، روسيا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elbrus · Kaukasus, Russland"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elbrus · Caucasus, Russia"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elbrus · Cáucaso, Rusia"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elbrouz · Caucase, Russie"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "एल्ब्रुस · कॉकस, रूस"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elbrus · Caucaso, Russia"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "エルブルス · コーカサス、ロシア"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "엘브루스 · 캅카스, 러시아"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elbrus · Cáucaso, Rússia"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Эльбрус · Кавказ, Россия"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "厄尔布鲁士山 · 高加索，俄罗斯"
+     }
+    }
+   }
+  },
+  "mm_everest": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إفرست · الهيمالايا، نيبال والصين"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mount Everest · Himalaya, Nepal und China"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Everest · Himalayas, Nepal and China"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Everest · Himalaya, Nepal y China"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Everest · Himalaya, Népal et Chine"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "एवरेस्ट · हिमालय, नेपाल और चीन"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Everest · Himalaya, Nepal e Cina"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "エベレスト · ヒマラヤ、ネパールと中国"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "에베레스트 · 히말라야, 네팔과 중국"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Everest · Himalaia, Nepal e China"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Эверест · Гималаи, Непал и Китай"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "珠穆朗玛峰 · 喜马拉雅山脉，尼泊尔和中国"
+     }
+    }
+   }
+  },
+  "mm_fuji": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جبل فوجي · هونشو، اليابان"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fuji · Honshu, Japan"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mount Fuji · Honshu, Japan"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Monte Fuji · Honshu, Japón"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mont Fuji · Honshu, Japon"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "माउंट फ़ूजी · होंशू, जापान"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Monte Fuji · Honshu, Giappone"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "富士山 · 本州、日本"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "후지산 · 혼슈, 일본"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Monte Fuji · Honshu, Japão"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Фудзи · Хонсю, Япония"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "富士山 · 本州，日本"
+     }
+    }
+   }
+  },
+  "mm_kilimanjaro": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كليمنجارو · تنزانيا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kilimandscharo · Tansania"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kilimanjaro · Tanzania"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kilimanjaro · Tanzania"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kilimandjaro · Tanzanie"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "किलिमंजारो · तंज़ानिया"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kilimangiaro · Tanzania"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "キリマンジャロ · タンザニア"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "킬리만자로 · 탄자니아"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kilimanjaro · Tanzânia"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Килиманджаро · Танзания"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "乞力马扎罗山 · 坦桑尼亚"
+     }
+    }
+   }
+  },
+  "mm_montblanc": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مون بلان · الألب، فرنسا وإيطاليا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mont Blanc · Alpen, Frankreich und Italien"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mont Blanc · Alps, France and Italy"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mont Blanc · Alpes, Francia e Italia"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mont Blanc · Alpes, France et Italie"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मों ब्लां · आल्प्स, फ़्रांस और इटली"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Monte Bianco · Alpi, Francia e Italia"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "モンブラン · アルプス、フランスとイタリア"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "몽블랑 · 알프스, 프랑스와 이탈리아"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mont Blanc · Alpes, França e Itália"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Монблан · Альпы, Франция и Италия"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "勃朗峰 · 阿尔卑斯山，法国和意大利"
+     }
+    }
+   }
+  },
+  "mm_paine": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "توريس ديل باين · باتاغونيا، تشيلي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Torres del Paine · Patagonien, Chile"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Torres del Paine · Patagonia, Chile"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Torres del Paine · Patagonia, Chile"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Torres del Paine · Patagonie, Chili"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "तोरेस देल पाइने · पैटागोनिया, चिली"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Torres del Paine · Patagonia, Cile"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "トーレス・デル・パイネ · パタゴニア、チリ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "토레스델파이네 · 파타고니아, 칠레"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Torres del Paine · Patagônia, Chile"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Торрес-дель-Пайне · Патагония, Чили"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "百内国家公园 · 巴塔哥尼亚，智利"
+     }
+    }
+   }
+  },
+  "mm_santamarta": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قمة كريستوبال كولون · سييرا نيفادا دي سانتا مارتا، كولومبيا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pico Cristóbal Colón · Sierra Nevada de Santa Marta, Kolumbien"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pico Cristóbal Colón · Sierra Nevada de Santa Marta, Colombia"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pico Cristóbal Colón · Sierra Nevada de Santa Marta, Colombia"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pic Cristóbal Colón · Sierra Nevada de Santa Marta, Colombie"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "पीको क्रिस्तोबाल कोलोन · सिएरा नेवादा दे सांता मार्ता, कोलंबिया"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pico Cristóbal Colón · Sierra Nevada de Santa Marta, Colombia"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "クリストバル・コロン峰 · シエラネバダ・デ・サンタマルタ、コロンビア"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "크리스토발콜론봉 · 시에라네바다데산타마르타, 콜롬비아"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pico Cristóbal Colón · Serra Nevada de Santa Marta, Colômbia"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Пик Кристобаль-Колон · Сьерра-Невада-де-Санта-Марта, Колумбия"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "克里斯托瓦尔·科隆峰 · 圣玛尔塔内华达山脉，哥伦比亚"
      }
     }
    }

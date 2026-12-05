@@ -48,81 +48,183 @@ function abrirFraseDia(tipo, d) {
   else Store.guardar("frases", { dias: [...new Set([...abiertas(anio), i])].sort((x, y) => x - y) }, String(anio));
 }
 
-/** Los puntos de control del mes: un recorrido que sube en zigzag de la salida (abajo a la izquierda) a la meta. */
-function puntosRecorrido(n) {
-  const pts = [];
-  for (let i = 0; i < n; i++) {
-    const t = n === 1 ? 0 : i / (n - 1), fila = Math.floor(i / 6), col = i % 6, ida = fila % 2 === 0;
-    const x = 150 + (ida ? col : 5 - col) * 180 + 22 * Math.sin(i * 1.7), y = 730 - fila * 118 - 14 * Math.cos(i * 1.3) - t * 6;
-    pts.push([Math.round(x), Math.round(y)]);
-  }
-  return pts;
+/* ----------------------------------------------------------------------
+ * Un mapa del mundo por mes (assets/mapas-mundo/mapas.json, el mismo de Android y el iPhone): cada mes se sube una
+ * montaña distinta, del Aconcagua al Ritacuba Blanco. El recorrido serpentea desde abajo y la meta (el último día)
+ * queda en la cumbre. Son mapas de orientación inspirados en cada montaña, no cartografía real.
+ * ---------------------------------------------------------------------- */
+const MM = { lista: null, cargando: false, cache: {} };
+async function cargarMapasMundo() {
+  if (MM.lista || MM.cargando) return; MM.cargando = true;
+  try { MM.lista = (await Contenido.json("mapas-mundo/mapas.json")).mapas; } catch { MM.lista = []; }
+  MM.cargando = false; pintarLista(); pintarDetalle();
 }
-/** El mapa del mes: curvas de nivel de fondo y el recorrido con un control por día. */
-function mapaBitacora(tipo, anio, mes) {
-  const hoy = hoyFecha(), dias = new Date(anio, mes + 1, 0).getDate(), ab = abiertasDe(tipo, anio), pts = puntosRecorrido(dias);
-  const fondo = window.mapaOrientacion ? mapaOrientacion(false).replace(/<svg[^>]*>/, "").replace("</svg>", "") : "";
+const mapaDelMes = mes => MM.lista?.[mes] || null;
+/** El fondo (papel, campo abierto, vegetación, agua, glaciares y curvas de nivel) y la forma del sendero de un mapa. */
+function mapaMundo(mes) {
+  if (MM.cache[mes]) return MM.cache[mes];
+  const m = mapaDelMes(mes); if (!m) return null;
+  const W = 1200, H = 800, P = 10, i = mes, f1 = n => Math.round(n * 10) / 10;
+  const altura = (x, y) => { let h = 0; for (const [cx, cy, a, s] of m.cerros) h += a * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * s * s));
+    return h + .045 * Math.sin(x * .012 + 1.3 + i) * Math.cos(y * .015 + .4 + i * .7) + .03 * Math.sin((x + y) * .02 + 2.1 + i * 1.3) + .02 * Math.cos(x * .031 - y * .011 + i); };
+  const cols = W / P + 1, filas = H / P + 1, g = new Float32Array(cols * filas);
+  for (let j = 0; j < filas; j++) for (let k = 0; k < cols; k++) g[j * cols + k] = altura(k * P, j * P);
+  let normal = "", indice = "";
+  for (let k = 1; k <= 22; k++) {
+    const lv = .03 + k * .045; let d = "";
+    for (let j = 0; j < filas - 1; j++) for (let q = 0; q < cols - 1; q++) {
+      const A = g[j * cols + q], B = g[j * cols + q + 1], C = g[(j + 1) * cols + q + 1], D = g[(j + 1) * cols + q];
+      const caso = (A > lv ? 8 : 0) | (B > lv ? 4 : 0) | (C > lv ? 2 : 0) | (D > lv ? 1 : 0); if (caso === 0 || caso === 15) continue;
+      const x = q * P, y = j * P, t = (u, v) => (lv - u) / (v - u);
+      const arr = [x + P * t(A, B), y], der = [x + P, y + P * t(B, C)], abj = [x + P * t(D, C), y + P], izq = [x, y + P * t(A, D)];
+      const tr = { 1: [[izq, abj]], 2: [[abj, der]], 3: [[izq, der]], 4: [[arr, der]], 5: [[izq, arr], [abj, der]], 6: [[arr, abj]], 7: [[izq, arr]],
+        8: [[izq, arr]], 9: [[arr, abj]], 10: [[izq, abj], [arr, der]], 11: [[arr, der]], 12: [[izq, der]], 13: [[abj, der]], 14: [[izq, abj]] }[caso];
+      for (const [u, v] of tr) d += `M${f1(u[0])} ${f1(u[1])}L${f1(v[0])} ${f1(v[1])}`;
+    }
+    if ((k + 1) % 5 === 0) indice += d; else normal += d;
+  }
+  const mancha = ([cx, cy, r, f]) => { const pts = [];
+    for (let k = 0; k < 28; k++) { const a = k / 28 * Math.PI * 2, rr = r * (1 + .2 * Math.sin(3 * a + f) + .1 * Math.sin(5 * a + f * 2.3)); pts.push([cx + rr * Math.cos(a), cy + rr * .8 * Math.sin(a)]); }
+    const md = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; let d = `M${md(pts[27], pts[0]).map(f1).join(" ")}`;
+    pts.forEach((p, k) => { const q = md(p, pts[(k + 1) % 28]); d += `Q${f1(p[0])} ${f1(p[1])} ${f1(q[0])} ${f1(q[1])}`; }); return d + "Z"; };
+  // El mar a un lado (norte u oeste), con la costa ondulada
+  let mar = "";
+  if (m.mar) { const [lado, an] = m.mar, pts = [];
+    if (lado === "n") { for (let x = 0; x <= W; x += 40) pts.push([x, an + 14 * Math.sin(x * .012 + i)]); mar = `M0 0H${W}` + pts.reverse().map(([x, y]) => `L${x} ${f1(y)}`).join("") + "Z"; }
+    else { for (let y = 0; y <= H; y += 40) pts.push([an + 14 * Math.sin(y * .015 + i), y]); mar = `M0 0` + pts.map(([x, y]) => `L${f1(x)} ${y}`).join("") + `L0 ${H}Z`; } }
+  const rio = m.rio?.length > 1 ? m.rio.reduce((d, p, k, l) => k === 0 ? `M${p[0]} ${p[1]}` : k === l.length - 1 ? d + `L${p[0]} ${p[1]}` : d + `Q${p[0]} ${p[1]} ${(p[0] + l[k + 1][0]) / 2} ${(p[1] + l[k + 1][1]) / 2}`, "") : "";
+  const fondo = `<rect class="om-fondo" width="${W}" height="${H}"/>${m.abierto.map(x => `<path class="om-abierto" d="${mancha(x)}"/>`).join("")}${m.veg.map(x => `<path class="om-veg" d="${mancha(x)}"/>`).join("")}
+    ${mar ? `<path class="om-agua om-mar" d="${mar}"/>` : ""}${rio ? `<path class="om-rio" d="${rio}"/>` : ""}${m.agua.map(x => `<path class="om-agua" d="${mancha(x)}"/>`).join("")}
+    ${(m.glaciar || []).map(x => `<path class="om-glaciar" d="${mancha(x)}"/>`).join("")}<path class="om-curva" d="${normal}"/><path class="om-curva om-indice" d="${indice}"/>`;
+  // El sendero: serpentea en filas desde abajo y la última fila termina en la cumbre
+  const [sx, sy] = m.cerros[0], izqM = m.mar?.[0] === "o" ? m.mar[1] + 80 : 110, derM = 1090, y0 = 720;
+  const R = Math.max(3, Math.floor((y0 - sy) / 125) + 1), ys = Array.from({ length: R }, (_, k) => y0 - k * (y0 - sy) / (R - 1));
+  const ultimo = sx > (izqM + derM) / 2 ? izqM : derM, lados = ys.map((_, k) => (R - 1 - k) % 2 === 0 ? ultimo : (ultimo === izqM ? derM : izqM));
+  const linea = [];
+  ys.forEach((y, k) => { if (k < R - 1) { linea.push([lados[k], y], [lados[k] === izqM ? derM : izqM, y]); } else linea.push([lados[k], y], [sx, sy]); });
+  MM.cache[mes] = { fondo, linea, m };
+  return MM.cache[mes];
+}
+/** Los puntos de control: [n] puntos repartidos a lo largo del sendero, del primero (salida) a la cumbre (meta). */
+function puntosRecorrido(n, linea) {
+  const seg = []; let L = 0;
+  for (let k = 0; k < linea.length - 1; k++) { const l = Math.hypot(linea[k + 1][0] - linea[k][0], linea[k + 1][1] - linea[k][1]); seg.push(l); L += l; }
+  return Array.from({ length: n }, (_, i) => {
+    let s = n === 1 ? L : i / (n - 1) * L, k = 0; while (k < seg.length - 1 && s > seg[k]) { s -= seg[k]; k++; }
+    const t = seg[k] ? Math.min(1, s / seg[k]) : 0, [x1, y1] = linea[k], [x2, y2] = linea[k + 1];
+    const extremo = i === 0 || i === n - 1;
+    return [Math.round(x1 + (x2 - x1) * t), Math.round(y1 + (y2 - y1) * t + (extremo ? 0 : 10 * Math.sin(i * 1.7)))];
+  });
+}
+/** El mapa del mes: el mapa del mundo de ese mes y el recorrido con un control por día. [sel]: el día elegido. */
+function mapaBitacora(tipo, anio, mes, sel = "") {
+  const mm = mapaMundo(mes);
+  if (!mm) { cargarMapasMundo(); return `<div class="bt-cargando cargando-marca" aria-hidden="true"></div>`; }
+  const hoy = hoyFecha(), dias = new Date(anio, mes + 1, 0).getDate(), ab = abiertasDe(tipo, anio), pts = puntosRecorrido(dias, mm.linea);
   let lineas = "", ctrls = "";
   for (let k = 0; k < dias - 1; k++) {
-    const [x1, y1] = pts[k], [x2, y2] = pts[k + 1], L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, r = 46;
-    lineas += `M${x1 + ux * r} ${y1 + uy * r}L${x2 - ux * r} ${y2 - uy * r}`;
+    const [x1, y1] = pts[k], [x2, y2] = pts[k + 1], L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, r = 40;
+    if (L > 2 * r) lineas += `M${x1 + ux * r} ${y1 + uy * r}L${x2 - ux * r} ${y2 - uy * r}`;
   }
   for (let k = 0; k < dias; k++) {
-    const d = new Date(anio, mes, k + 1), [x, y] = pts[k], i = fraseIndice(d), abierta = ab.has(i), futuro = d > hoy, esHoy = d.getTime() === hoy.getTime();
-    const forma = k === 0 ? `<path d="M${x} ${y - 44}L${x + 38} ${y + 22}L${x - 38} ${y + 22}Z"/>`
-      : k === dias - 1 ? `<circle cx="${x}" cy="${y}" r="30"/><circle cx="${x}" cy="${y}" r="42"/>` : `<circle cx="${x}" cy="${y}" r="36"/>`;
-    ctrls += `<a class="bt-ctrl${abierta ? " abierta" : ""}${futuro ? " futuro" : ""}${esHoy ? " hoy" : ""}" ${futuro ? "" : `data-sel="f:${iso(d)}" tabindex="0" role="button"`}
-      aria-label="${d.getDate()} de ${MESES[mes]}${abierta ? ", abierta" : futuro ? ", aún no llega" : ", por abrir"}">${forma}<text x="${x + 40}" y="${y - 34}">${k + 1}</text></a>`;
+    const d = new Date(anio, mes, k + 1), [x, y] = pts[k], i = fraseIndice(d), abierta = ab.has(i), futuro = d > hoy, esHoy = d.getTime() === hoy.getTime(), elegido = iso(d) === sel;
+    const forma = k === 0 ? `<path d="M${x} ${y - 40}L${x + 35} ${y + 20}L${x - 35} ${y + 20}Z"/>`
+      : k === dias - 1 ? `<circle cx="${x}" cy="${y}" r="26"/><circle cx="${x}" cy="${y}" r="38"/>` : `<circle cx="${x}" cy="${y}" r="32"/>`;
+    ctrls += `<a class="bt-ctrl${abierta ? " abierta" : ""}${futuro ? " futuro" : ""}${esHoy ? " hoy" : ""}${elegido ? " elegido" : ""}" ${futuro ? "" : `data-sel="f:${iso(d)}" tabindex="0" role="button"`}
+      aria-label="${d.getDate()} de ${MESES[mes]}${abierta ? ", abierta" : futuro ? ", aún no llega" : ", por abrir"}">${elegido ? `<circle class="bt-anillo" cx="${x}" cy="${y}" r="50"/>` : ""}${forma}<text x="${x}" y="${y - 46}">${k + 1}</text></a>`;
   }
-  return `<svg class="mapa-orientacion bitacora" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bitácora de ${MESES[mes]} ${anio}">
-    ${fondo}<g class="bt-ruta"><path d="${lineas}"/>${ctrls}</g></svg>`;
+  return `<svg class="mapa-orientacion bitacora" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bitácora de ${MESES[mes]} ${anio}: ${esc(mm.m.es)}">
+    ${mm.fondo}<g class="bt-ruta"><path d="${lineas}"/>${ctrls}</g></svg>`;
 }
-
-LISTAS.frases = function () {
-  const tipo = tipoFrase();
-  let h = cabLista("Mis frases", { buscar: false }) + `<div class="chips bt-chips">${[["ruta", "Del camino"], ["fin", "Financieras"]].map(([k, n]) =>
-    `<button class="chip" data-acc="fraseTipo" data-arg="${k}" aria-pressed="${tipo === k}">${n}</button>`).join("")}</div>`;
-  if (!Contenido.frases) { Contenido.cargarFrases(); return h + `<p class="vacio-mini cargando-marca">Cargando…</p>`; }
-  if (tipo === "fin" && !FF365.lista) { cargarFrasesFin(); return h + `<p class="vacio-mini cargando-marca">Cargando…</p>`; }
+/** El mes que se ve en la bitácora y lo abierto en él. */
+function bitacoraMes(tipo) {
   const hoy = hoyFecha(), [a, m] = (estado.btMes || iso(hoy).slice(0, 7)).split("-").map(Number), anio = a, mes = m - 1;
   const ab = abiertasDe(tipo, anio), dias = new Date(anio, mes + 1, 0).getDate();
   const hechas = Array.from({ length: dias }, (_, k) => new Date(anio, mes, k + 1)).filter(d => ab.has(fraseIndice(d)));
-  const esMesHoy = anio === hoy.getFullYear() && mes === hoy.getMonth();
-  h += `<div class="bt-cab"><button class="rb" data-acc="btMes" data-arg="-1" aria-label="Mes anterior">${ic("izq")}</button>
-      <div><b>${mayus(MESES[mes])} ${anio}</b><small>${tipo === "fin" ? "Bitácora financiera" : "Bitácora del camino"} · ${hechas.length} de ${dias} abiertas</small></div>
-      <button class="rb" data-acc="btMes" data-arg="1" aria-label="Mes siguiente" ${esMesHoy ? "disabled" : ""}>${ic("der")}</button></div>
-    <div class="bt-mapa ${tipo}">${mapaBitacora(tipo, anio, mes)}</div>
-    <p class="bt-ayuda">${tipo === "fin" ? "Cada punto de control es un día: lanza su moneda para leer la frase financiera." : "Cada punto de control es un día: abre su sobre para leer la frase."} Los rellenos ya los leíste; los punteados aún no llegan.</p><div class="items">`;
-  for (const d of hechas.reverse()) {
-    const fr = fraseDe(tipo, d); if (!fr) continue;
-    h += item("f:" + iso(d), av(String(d.getDate()), tipo === "fin" ? "#1D4535" : "var(--burdeos)"), `Día ${diaDelAnio(d) + 1}`, `${d.getDate()} ${MES_C[d.getMonth()]}`, esc(fr.t));
+  const llegaron = Math.min(dias, Math.max(0, Math.floor((hoy - new Date(anio, mes, 1)) / 864e5) + 1));
+  return { hoy, anio, mes, dias, hechas, llegaron, esMesHoy: anio === hoy.getFullYear() && mes === hoy.getMonth() };
+}
+/** La cabecera del mes (con flechas) y el avance: lo comparten la lista y el panel del mapa. */
+function bitacoraCab(tipo, b) {
+  const mm = mapaDelMes(b.mes);
+  return `<div class="bt-cab"><button class="rb" data-acc="btMes" data-arg="-1" aria-label="Mes anterior">${ic("izq")}</button>
+      <div><b>${mayus(MESES[b.mes])} ${b.anio}</b><small>${mm ? esc(mm.es.split(" · ")[0]) + " · " : ""}${b.hechas.length} de ${b.dias} ${tipo === "fin" ? "monedas" : "sobres"}</small></div>
+      <button class="rb" data-acc="btMes" data-arg="1" aria-label="Mes siguiente" ${b.esMesHoy ? "disabled" : ""}>${ic("der")}</button></div>
+    <div class="bt-avance" role="progressbar" aria-label="Frases abiertas del mes" aria-valuemin="0" aria-valuemax="${b.dias}" aria-valuenow="${b.hechas.length}"><span style="width:${(b.hechas.length / b.dias * 100).toFixed(1)}%"></span></div>`;
+}
+const btAyuda = tipo => `${tipo === "fin" ? "Cada punto de control es un día: lanza su moneda para leer la frase financiera." : "Cada punto de control es un día: abre su sobre para leer la frase."} Los rellenos ya los leíste; los punteados aún no llegan.`;
+
+LISTAS.frases = function () {
+  const tipo = tipoFrase();
+  let h = cabLista("Mis frases", { buscar: false }) + `<div class="bt-seg" role="group" aria-label="Colección">${[["ruta", "Del camino"], ["fin", "Financieras"]].map(([k, n]) =>
+    `<button type="button" data-acc="fraseTipo" data-arg="${k}" aria-pressed="${tipo === k}">${tipo === k ? ic("check") : ""}${n}</button>`).join("")}</div>`;
+  if (!Contenido.frases) { Contenido.cargarFrases(); return h + `<p class="vacio-mini cargando-marca">Cargando…</p>`; }
+  if (tipo === "fin" && !FF365.lista) { cargarFrasesFin(); return h + `<p class="vacio-mini cargando-marca">Cargando…</p>`; }
+  if (!MM.lista) cargarMapasMundo();
+  const b = bitacoraMes(tipo), sel = String(estado.sel || "").startsWith("f:") ? estado.sel.slice(2) : "";
+  // En el computador el mapa va grande en el panel derecho; en el teléfono se queda aquí
+  h += `<div class="bt-movil">${bitacoraCab(tipo, b)}<div class="bt-mapa ${tipo}">${mapaBitacora(tipo, b.anio, b.mes, sel)}</div>
+    ${mapaDelMes(b.mes) ? `<p class="bt-lugar">${ic("brujula")} ${esc(mapaDelMes(b.mes).es)} · ${numAsc(mapaDelMes(b.mes).alt)} m</p>` : ""}<p class="bt-ayuda">${btAyuda(tipo)}</p></div>`;
+  if (!b.hechas.length) h += `<p class="vacio-mini">Aún no has abierto frases este mes. Toca un punto del mapa para empezar.</p>`;
+  else {
+    h += `<h3 class="bt-sub">Leídas este mes</h3><div class="items">`;
+    for (const d of [...b.hechas].reverse()) {
+      const fr = fraseDe(tipo, d); if (!fr) continue;
+      h += item("f:" + iso(d), av(String(d.getDate()), tipo === "fin" ? "#1D4535" : "var(--burdeos)"), `Día ${diaDelAnio(d) + 1}`, `${d.getDate()} ${MES_C[d.getMonth()]}`, esc(fr.t));
+    }
+    h += `</div>`;
   }
-  return h + `</div>`;
+  return h + btCumbresAnio(tipo, b);
 };
-ACC.fraseTipo = (_, k) => { estado.fraseTipo = k; if (String(estado.sel).startsWith("f:")) pintarDetalle(); pintarLista(); };
+/** Las cumbres del año: cada mes es una montaña; se ve cuántas frases se abrieron y se cambia de mes con un toque. */
+function btCumbresAnio(tipo, b) {
+  if (!MM.lista?.length) return "";
+  const hasta = b.anio === b.hoy.getFullYear() ? b.hoy.getMonth() : 11, ab = abiertasDe(tipo, b.anio);
+  const filas = Array.from({ length: hasta + 1 }, (_, m) => {
+    const dias = new Date(b.anio, m + 1, 0).getDate(), n = Array.from({ length: dias }, (_, k) => new Date(b.anio, m, k + 1)).filter(d => ab.has(fraseIndice(d))).length, mm = MM.lista[m];
+    return `<li><button type="button" data-acc="btIr" data-arg="${b.anio}-${String(m + 1).padStart(2, "0")}" ${m === b.mes ? 'aria-current="true"' : ""}>
+      <span class="bt-ic${n === dias ? " cima" : ""}">${ic(n === dias ? "bandera" : "cumbre")}</span><span><b>${mayus(MESES[m])} · ${esc(mm.es.split(" · ")[0])}</b><small>${esc(mm.es.split(" · ").slice(1).join(" · "))}</small></span><em>${n}/${dias}</em></button></li>`;
+  }).reverse().join("");
+  return `<h3 class="bt-sub">Tus cumbres de ${b.anio}</h3><ul class="bt-cumbres">${filas}</ul>`;
+}
+ACC.btIr = (_, ym) => { estado.btMes = ym; pintarLista(); pintarDetalle(); };
+ACC.fraseTipo = (_, k) => { estado.fraseTipo = k; pintarDetalle(); pintarLista(); };
 ACC.btMes = (_, n) => {
   const hoy = hoyFecha(), [a, m] = (estado.btMes || iso(hoy).slice(0, 7)).split("-").map(Number), d = new Date(a, m - 1 + Number(n), 1);
-  estado.btMes = d > hoy ? iso(hoy).slice(0, 7) : iso(d).slice(0, 7); pintarLista();
+  estado.btMes = d > hoy ? iso(hoy).slice(0, 7) : iso(d).slice(0, 7); pintarLista(); pintarDetalle();
 };
 
+/** La tarjeta de la frase de un día: el sobre (del camino) o la moneda (financiera). */
+function tarjetaFrase(tipo, fecha) {
+  const d = deIso(fecha), hoy = hoyFecha(), futuro = d > hoy;
+  const abierta = abiertasDe(tipo, d.getFullYear()).has(fraseIndice(d)), fr = fraseDe(tipo, d) || { t: "", libro: "" };
+  const texto = `<p class="cita aparece">“${esc(fr.t)}”</p><p class="cita-libro aparece">${esc(fr.libro)}</p>`;
+  return tipo === "fin"
+    ? `<div class="hoja moneda-frase ${abierta ? "abierta" : ""}" id="tarjetaFrase"><div class="etiqueta">Frase financiera · ${fechaLarga(d)}</div>
+        <div class="moneda" aria-hidden="true">${monedaSvg()}</div>
+        <div id="contenidoFrase">${abierta ? texto : futuro ? `<p class="suave" style="margin-top:16px">Esta moneda se lanza el ${fechaLarga(d)}.</p>`
+          : `<p class="suave" style="margin:16px auto;max-width:36ch">Cada día una frase de la serie Ascenso financiero. Lanza la moneda y léela.</p><button class="btn lleno" data-acc="lanzarMoneda" data-arg="${fecha}">${ic("finanzas")} Lanzar la moneda</button>`}</div></div>`
+    : `<div class="hoja sobre-frase ${abierta ? "abierto" : ""}" id="tarjetaFrase"><div class="etiqueta">Frase del día · ${fechaLarga(d)}</div>
+        <div class="sobre" aria-hidden="true"><span class="sobre-solapa"></span><span class="sobre-cuerpo"></span></div>
+        <div id="contenidoFrase">${abierta ? texto : futuro ? `<p class="suave" style="margin-top:16px">Este sobre llega el ${fechaLarga(d)}.</p>`
+          : `<p class="suave" style="margin:16px auto;max-width:36ch">Cada día te espera una frase de los libros en su sobre. Ábrelo y léela.</p><button class="btn lleno" data-acc="abrirSobre" data-arg="${fecha}">${ic("frases")} Abrir el sobre</button>`}</div></div>`;
+}
 DET["frases.f"] = fecha => {
   const tipo = tipoFrase();
   if (!Contenido.frases) { Contenido.cargarFrases(); return vacio(); }
   if (tipo === "fin" && !FF365.lista) { cargarFrasesFin(); return vacio(); }
-  const d = deIso(fecha), hoy = hoyFecha(), esHoy = d.getTime() === hoy.getTime(), futuro = d > hoy;
-  const abierta = abiertasDe(tipo, d.getFullYear()).has(fraseIndice(d)), fr = fraseDe(tipo, d) || { t: "", libro: "" };
+  const d = deIso(fecha), hoy = hoyFecha(), esHoy = d.getTime() === hoy.getTime();
+  const b = bitacoraMes(tipo), mm = mapaDelMes(b.mes);
   const titulo = esHoy ? (tipo === "fin" ? "Frase financiera de hoy" : "Frase de hoy") : `Día ${diaDelAnio(d) + 1} del año`;
-  const texto = `<p class="cita aparece">“${esc(fr.t)}”</p><p class="cita-libro aparece">${esc(fr.libro)}</p>`;
-  const tarjeta = tipo === "fin"
-    ? `<div class="hoja moneda-frase ${abierta ? "abierta" : ""}" id="tarjetaFrase"><div class="etiqueta">Frase financiera</div>
-        <div class="moneda" aria-hidden="true">${monedaSvg()}</div>
-        <div id="contenidoFrase">${abierta ? texto : futuro ? `<p class="suave" style="margin-top:16px">Esta moneda se lanza el ${fechaLarga(d)}.</p>`
-          : `<p class="suave" style="margin:16px auto;max-width:36ch">Cada día una frase de la serie Ascenso financiero. Lanza la moneda y léela.</p><button class="btn lleno" data-acc="lanzarMoneda" data-arg="${fecha}">${ic("finanzas")} Lanzar la moneda</button>`}</div></div>`
-    : `<div class="hoja sobre-frase ${abierta ? "abierto" : ""}" id="tarjetaFrase"><div class="etiqueta">Frase del día</div>
-        <div class="sobre" aria-hidden="true"><span class="sobre-solapa"></span><span class="sobre-cuerpo"></span></div>
-        <div id="contenidoFrase">${abierta ? texto : futuro ? `<p class="suave" style="margin-top:16px">Este sobre llega el ${fechaLarga(d)}.</p>`
-          : `<p class="suave" style="margin:16px auto;max-width:36ch">Cada día te espera una frase de los libros en su sobre. Ábrelo y léela.</p><button class="btn lleno" data-acc="abrirSobre" data-arg="${fecha}">${ic("frases")} Abrir el sobre</button>`}</div></div>`;
-  return cab(av(String(d.getDate()), tipo === "fin" ? "#1D4535" : "var(--burdeos)"), titulo, fechaLarga(d)) + cuerpo(tarjeta, "max-width:640px");
+  // El mapa del mes ocupa el panel; la frase del día elegido va a su lado (o debajo, si no cabe)
+  return cab(av(String(d.getDate()), tipo === "fin" ? "#1D4535" : "var(--burdeos)"), titulo, fechaLarga(d)) + cuerpo(`<div class="bt-panel">
+    <section class="hoja bt-mapa-g" aria-label="Mapa del mes">
+      ${bitacoraCab(tipo, b)}
+      <div class="bt-mapa ${tipo}">${mapaBitacora(tipo, b.anio, b.mes, fecha)}</div>
+      <div class="bt-pie">${mm ? `<p class="bt-lugar">${ic("brujula")} <span><b>${esc(mm.es.split(" · ")[0])}</b> · ${esc(mm.es.split(" · ").slice(1).join(" · "))} · ${numAsc(mm.alt)} m</span></p>` : ""}
+        <ul class="bt-leyenda" aria-label="Leyenda"><li><i class="ab"></i>Leída</li><li><i class="po"></i>Por abrir</li><li><i class="fu"></i>Aún no llega</li><li><i class="me"></i>Meta en la cumbre</li></ul></div>
+    </section>
+    <div class="bt-frase">${tarjetaFrase(tipo, fecha)}</div></div>`, "max-width:1180px");
 };
 function revelarFrase(el, fecha, tipo, clase) {
   const d = deIso(fecha); el.disabled = true; navigator.vibrate?.(10);
@@ -134,4 +236,4 @@ ACC.abrirSobre = (el, fecha) => revelarFrase(el, fecha, "ruta", "abriendo");
 ACC.lanzarMoneda = (el, fecha) => revelarFrase(el, fecha, "fin", "girando");
 // La de antes (romper el sello) sigue funcionando: ahora abre el sobre
 ACC.romper = ACC.abrirSobre;
-Object.assign(window, { cargarFrasesFin, abiertasFin, FF365 });
+Object.assign(window, { cargarFrasesFin, abiertasFin, FF365, cargarMapasMundo, MM });

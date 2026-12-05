@@ -3723,4 +3723,19 @@
     <string name="tm_sin_topes">Du hast noch keine Limits: Mit „Ausgaben anpassen“ auf deinem Monatsberg setzt du alle auf einmal, und hier siehst du jeden Monat gegen sein Limit.</string>
     <string name="tm_parcial">Die Gesamtdifferenz zählt nur Fächer mit Limit.</string>
     <string name="tm_pasa">Limit um %1$s überschritten</string>
+    <string name="mm_aconcagua">Aconcagua · Anden, Argentinien</string>
+    <string name="mm_kilimanjaro">Kilimandscharo · Tansania</string>
+    <string name="mm_montblanc">Mont Blanc · Alpen, Frankreich und Italien</string>
+    <string name="mm_fuji">Fuji · Honshu, Japan</string>
+    <string name="mm_everest">Mount Everest · Himalaya, Nepal und China</string>
+    <string name="mm_denali">Denali · Alaska, USA</string>
+    <string name="mm_elbrus">Elbrus · Kaukasus, Russland</string>
+    <string name="mm_paine">Torres del Paine · Patagonien, Chile</string>
+    <string name="mm_santamarta">Pico Cristóbal Colón · Sierra Nevada de Santa Marta, Kolumbien</string>
+    <string name="mm_chimborazo">Chimborazo · Anden, Ecuador</string>
+    <string name="mm_aoraki">Aoraki · Südalpen, Neuseeland</string>
+    <string name="mm_cocuy">Ritacuba Blanco · Sierra Nevada del Cocuy, Kolumbien</string>
+    <string name="fr_lugar">%1$s · %2$s m</string>
+    <string name="fr_leidas_t">Diesen Monat gelesen</string>
+    <string name="fr_cumbres_t">Deine Gipfel %1$d</string>
 </resources>

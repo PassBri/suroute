@@ -3723,4 +3723,19 @@
     <string name="tm_sin_topes">You have no caps yet: with “Adjust my spending” on your month’s mountain you set them all at once, and here you’ll see each month against its cap.</string>
     <string name="tm_parcial">The total difference counts only pockets with a cap.</string>
     <string name="tm_pasa">Over the cap by %1$s</string>
+    <string name="mm_aconcagua">Aconcagua · Andes, Argentina</string>
+    <string name="mm_kilimanjaro">Kilimanjaro · Tanzania</string>
+    <string name="mm_montblanc">Mont Blanc · Alps, France and Italy</string>
+    <string name="mm_fuji">Mount Fuji · Honshu, Japan</string>
+    <string name="mm_everest">Everest · Himalayas, Nepal and China</string>
+    <string name="mm_denali">Denali · Alaska, United States</string>
+    <string name="mm_elbrus">Elbrus · Caucasus, Russia</string>
+    <string name="mm_paine">Torres del Paine · Patagonia, Chile</string>
+    <string name="mm_santamarta">Pico Cristóbal Colón · Sierra Nevada de Santa Marta, Colombia</string>
+    <string name="mm_chimborazo">Chimborazo · Andes, Ecuador</string>
+    <string name="mm_aoraki">Aoraki · Southern Alps, New Zealand</string>
+    <string name="mm_cocuy">Ritacuba Blanco · Sierra Nevada del Cocuy, Colombia</string>
+    <string name="fr_lugar">%1$s · %2$s m</string>
+    <string name="fr_leidas_t">Read this month</string>
+    <string name="fr_cumbres_t">Your summits of %1$d</string>
 </resources>

@@ -3723,4 +3723,19 @@
     <string name="tm_sin_topes">아직 한도가 없어요. 이번 달 산에서 ‘지출 조정’으로 한 번에 정하면 여기서 매달을 한도와 비교해 볼 수 있어요.</string>
     <string name="tm_parcial">전체 차이는 한도가 있는 주머니만 계산해요.</string>
     <string name="tm_pasa">한도를 %1$s 넘었어요</string>
+    <string name="mm_aconcagua">아콩카과 · 안데스, 아르헨티나</string>
+    <string name="mm_kilimanjaro">킬리만자로 · 탄자니아</string>
+    <string name="mm_montblanc">몽블랑 · 알프스, 프랑스와 이탈리아</string>
+    <string name="mm_fuji">후지산 · 혼슈, 일본</string>
+    <string name="mm_everest">에베레스트 · 히말라야, 네팔과 중국</string>
+    <string name="mm_denali">데날리 · 알래스카, 미국</string>
+    <string name="mm_elbrus">엘브루스 · 캅카스, 러시아</string>
+    <string name="mm_paine">토레스델파이네 · 파타고니아, 칠레</string>
+    <string name="mm_santamarta">크리스토발콜론봉 · 시에라네바다데산타마르타, 콜롬비아</string>
+    <string name="mm_chimborazo">침보라소 · 안데스, 에콰도르</string>
+    <string name="mm_aoraki">아오라키 · 서던알프스, 뉴질랜드</string>
+    <string name="mm_cocuy">리타쿠바 블랑코 · 시에라네바다델코쿠이, 콜롬비아</string>
+    <string name="fr_lugar">%1$s · %2$s m</string>
+    <string name="fr_leidas_t">이번 달에 읽은 문장</string>
+    <string name="fr_cumbres_t">%1$d년의 정상</string>
 </resources>

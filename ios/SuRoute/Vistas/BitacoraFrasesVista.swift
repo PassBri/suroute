@@ -117,13 +117,6 @@ struct MisFrasesVista: View {
     init(financieras: Bool = false) { _fin = State(initialValue: financieras) }
 
     private var magenta: Color { esquema == .dark ? Color(red: 0.88, green: 0.48, blue: 0.72) : Color(red: 0.71, green: 0.19, blue: 0.49) }
-    private static func puntos(_ n: Int) -> [CGPoint] {
-        (0..<n).map { i in
-            let t = n == 1 ? 0 : CGFloat(i) / CGFloat(n - 1), fila = i / 6, col = i % 6, ida = fila % 2 == 0
-            return CGPoint(x: 150 + CGFloat(ida ? col : 5 - col) * 180 + 22 * sin(CGFloat(i) * 1.7), y: 730 - CGFloat(fila) * 118 - 14 * cos(CGFloat(i) * 1.3) - t * 6)
-        }
-    }
-
     var body: some View {
         let _ = a.version
         let hoy = Fecha.cal.startOfDay(for: Date())
@@ -148,7 +141,13 @@ struct MisFrasesVista: View {
                     Button { mover(1) } label: { Image(systemName: "chevron.right").frame(width: 44, height: 44) }.disabled(esMesHoy).accessibilityLabel(L("fr_mes_sig"))
                 }
                 .buttonStyle(.borderless)
+                // Avance del mes
+                ProgressView(value: Double(leidas.count), total: Double(max(1, dias))).tint(magenta)
                 mapa(fechas, ab, hoy)
+                // La montaña del mes (un mapa del mundo distinto cada mes)
+                if let m = MapasMundo.de(Fecha.cal.component(.month, from: mes) - 1) {
+                    Label(L("fr_lugar", L("mm_" + m.c), m.alt.formatted()), systemImage: "safari").font(.caption).foregroundStyle(Tema.tintaSuave)
+                }
                 Text(L(fin ? "fr_ayuda_fin" : "fr_ayuda_camino")).font(.caption).foregroundStyle(Tema.tintaSuave)
             }
             ForEach(leidas.reversed(), id: \.self) { d in
@@ -169,6 +168,31 @@ struct MisFrasesVista: View {
                     .buttonStyle(.plain)
                 }
             }
+            // Las cumbres del año: cada mes es una montaña; con un toque se va a ese mes
+            Section(L("fr_cumbres_t", anio)) {
+                let hasta = anio == Fecha.cal.component(.year, from: hoy) ? Fecha.cal.component(.month, from: hoy) : 12
+                ForEach(Array((1...hasta).reversed()), id: \.self) { m in
+                    let ini = Fecha.cal.date(from: DateComponents(year: anio, month: m, day: 1))!
+                    let total = Fecha.cal.range(of: .day, in: .month, for: ini)?.count ?? 30
+                    let n = (0..<total).filter { ab.contains(Frases.indice(Fecha.cal.date(byAdding: .day, value: $0, to: ini)!)) }.count
+                    let nombre = MapasMundo.de(m - 1).map { L("mm_" + $0.c) } ?? ""
+                    Button { mes = ini } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: n == total ? "flag.fill" : "mountain.2.fill").font(.callout).foregroundStyle(n == total ? .white : magenta)
+                                .frame(width: 40, height: 40).background(n == total ? magenta : Tema.linea.opacity(0.5), in: Circle())
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(Fecha.nombreMes(m) + (nombre.isEmpty ? "" : " · " + (nombre.components(separatedBy: " · ").first ?? ""))).foregroundStyle(Tema.tinta)
+                                Text(nombre.components(separatedBy: " · ").dropFirst().joined(separator: " · ")).font(.caption).foregroundStyle(Tema.tintaSuave).lineLimit(1)
+                            }
+                            Spacer()
+                            Text("\(n)/\(total)").font(.caption.monospacedDigit()).foregroundStyle(Tema.tintaSuave)
+                        }
+                        .frame(minHeight: 44).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .listRowBackground(Fecha.cal.isDate(ini, equalTo: mes, toGranularity: .month) ? Tema.oro.opacity(0.18) : nil)
+                }
+            }
         }
         .scrollContentBackground(.hidden)
         .fondoPapel()
@@ -179,16 +203,18 @@ struct MisFrasesVista: View {
     }
 
     @ViewBuilder private func mapa(_ fechas: [Date], _ ab: Set<Int>, _ hoy: Date) -> some View {
-        let pts = Self.puntos(fechas.count), mag = magenta, oscuro = esquema == .dark
+        let mapaMes = MapasMundo.de(Fecha.cal.component(.month, from: mes) - 1)
+        let pts = MapasMundo.puntos(fechas.count, mapaMes?.linea ?? []), mag = magenta, oscuro = esquema == .dark
         GeometryReader { geo in
             Canvas { ctx, tam in
-                var fondo = ctx; MapaOrientacion.dibujar(&fondo, tam, oscuro: oscuro)
-                let (e, o) = MapaOrientacion.ajuste(tam)
+                var fondo = ctx; MapasMundo.dibujar(&fondo, tam, mapa: mapaMes, oscuro: oscuro)
+                guard pts.count == fechas.count else { return }
+                let (e, o) = MapasMundo.ajuste(tam)
                 ctx.translateBy(x: o.x, y: o.y); ctx.scaleBy(x: e, y: e)
                 for k in 0..<max(0, pts.count - 1) {
                     let a = pts[k], b = pts[k + 1], l = max(1, hypot(b.x - a.x, b.y - a.y)), ux = (b.x - a.x) / l, uy = (b.y - a.y) / l
-                    var p = Path(); p.move(to: CGPoint(x: a.x + ux * 46, y: a.y + uy * 46)); p.addLine(to: CGPoint(x: b.x - ux * 46, y: b.y - uy * 46))
-                    ctx.stroke(p, with: .color(mag.opacity(0.85)), lineWidth: 5)
+                    if l > 80 { var p = Path(); p.move(to: CGPoint(x: a.x + ux * 40, y: a.y + uy * 40)); p.addLine(to: CGPoint(x: b.x - ux * 40, y: b.y - uy * 40))
+                        ctx.stroke(p, with: .color(mag.opacity(0.85)), lineWidth: 5) }
                 }
                 for (k, d) in fechas.enumerated() {
                     let p = pts[k], leida = ab.contains(Frases.indice(d)), futuro = d > hoy, esHoy = Fecha.cal.isDate(d, inSameDayAs: hoy)
@@ -196,16 +222,16 @@ struct MisFrasesVista: View {
                     let trazo = StrokeStyle(lineWidth: esHoy ? 10 : 6, dash: futuro ? [10, 9] : [])
                     let relleno: GraphicsContext.Shading = leida ? .color(c) : .color(oscuro ? Color.black.opacity(0.45) : Color.white.opacity(0.6))
                     var forma = Path()
-                    if k == 0 { forma.move(to: CGPoint(x: p.x, y: p.y - 44)); forma.addLine(to: CGPoint(x: p.x + 38, y: p.y + 22)); forma.addLine(to: CGPoint(x: p.x - 38, y: p.y + 22)); forma.closeSubpath() }
-                    else { let r: CGFloat = k == fechas.count - 1 ? 30 : 36; forma.addEllipse(in: CGRect(x: p.x - r, y: p.y - r, width: 2 * r, height: 2 * r)) }
+                    if k == 0 { forma.move(to: CGPoint(x: p.x, y: p.y - 40)); forma.addLine(to: CGPoint(x: p.x + 35, y: p.y + 20)); forma.addLine(to: CGPoint(x: p.x - 35, y: p.y + 20)); forma.closeSubpath() }
+                    else { let r: CGFloat = k == fechas.count - 1 ? 26 : 32; forma.addEllipse(in: CGRect(x: p.x - r, y: p.y - r, width: 2 * r, height: 2 * r)) }
                     ctx.fill(forma, with: relleno); ctx.stroke(forma, with: .color(c), style: trazo)
-                    if k == fechas.count - 1 { ctx.stroke(Path(ellipseIn: CGRect(x: p.x - 42, y: p.y - 42, width: 84, height: 84)), with: .color(c), style: trazo) }
-                    ctx.draw(Text("\(k + 1)").font(.system(size: 44, weight: .bold)).foregroundColor(c), at: CGPoint(x: p.x + 52, y: p.y - 40))
+                    if k == fechas.count - 1 { ctx.stroke(Path(ellipseIn: CGRect(x: p.x - 38, y: p.y - 38, width: 76, height: 76)), with: .color(c), style: trazo) }
+                    ctx.draw(Text("\(k + 1)").font(.system(size: 36, weight: .bold)).foregroundColor(c), at: CGPoint(x: p.x, y: p.y - 58))
                 }
             }
             .contentShape(Rectangle())
             .gesture(SpatialTapGesture().onEnded { v in
-                let (e, o) = MapaOrientacion.ajuste(geo.size)
+                let (e, o) = MapasMundo.ajuste(geo.size)
                 let q = CGPoint(x: (v.location.x - o.x) / e, y: (v.location.y - o.y) / e)
                 if let k = pts.indices.min(by: { hypot(pts[$0].x - q.x, pts[$0].y - q.y) < hypot(pts[$1].x - q.x, pts[$1].y - q.y) }),
                    hypot(pts[k].x - q.x, pts[k].y - q.y) < 70, fechas[k] <= hoy { dia = fechas[k] }

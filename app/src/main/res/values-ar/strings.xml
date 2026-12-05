@@ -3727,4 +3727,19 @@
     <string name="tm_sin_topes">ليست لديك سقوف بعد: بـ«ضبط مصاريفي» في جبل الشهر تضعها كلها مرة واحدة، وسترى هنا كل شهر مقابل سقفه.</string>
     <string name="tm_parcial">الفرق الإجمالي يحسب الجيوب ذات السقف فقط.</string>
     <string name="tm_pasa">تجاوز السقف بـ %1$s</string>
+    <string name="mm_aconcagua">أكونكاغوا · الأنديز، الأرجنتين</string>
+    <string name="mm_kilimanjaro">كليمنجارو · تنزانيا</string>
+    <string name="mm_montblanc">مون بلان · الألب، فرنسا وإيطاليا</string>
+    <string name="mm_fuji">جبل فوجي · هونشو، اليابان</string>
+    <string name="mm_everest">إفرست · الهيمالايا، نيبال والصين</string>
+    <string name="mm_denali">دينالي · ألاسكا، الولايات المتحدة</string>
+    <string name="mm_elbrus">إلبروس · القوقاز، روسيا</string>
+    <string name="mm_paine">توريس ديل باين · باتاغونيا، تشيلي</string>
+    <string name="mm_santamarta">قمة كريستوبال كولون · سييرا نيفادا دي سانتا مارتا، كولومبيا</string>
+    <string name="mm_chimborazo">تشيمبورازو · الأنديز، الإكوادور</string>
+    <string name="mm_aoraki">أوراكي · الألب الجنوبية، نيوزيلندا</string>
+    <string name="mm_cocuy">ريتاكوبا بلانكو · سييرا نيفادا ديل كوكوي، كولومبيا</string>
+    <string name="fr_lugar">%1$s · %2$s م</string>
+    <string name="fr_leidas_t">المقروءة هذا الشهر</string>
+    <string name="fr_cumbres_t">قممك في %1$d</string>
 </resources>

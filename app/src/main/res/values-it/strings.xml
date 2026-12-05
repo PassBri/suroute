@@ -3723,4 +3723,19 @@
     <string name="tm_sin_topes">Non hai ancora limiti: con «Regola le mie spese», nella tua montagna del mese, li metti tutti insieme e qui vedrai ogni mese rispetto al suo limite.</string>
     <string name="tm_parcial">La differenza totale conta solo le tasche con limite.</string>
     <string name="tm_pasa">Limite superato di %1$s</string>
+    <string name="mm_aconcagua">Aconcagua · Ande, Argentina</string>
+    <string name="mm_kilimanjaro">Kilimangiaro · Tanzania</string>
+    <string name="mm_montblanc">Monte Bianco · Alpi, Francia e Italia</string>
+    <string name="mm_fuji">Monte Fuji · Honshu, Giappone</string>
+    <string name="mm_everest">Everest · Himalaya, Nepal e Cina</string>
+    <string name="mm_denali">Denali · Alaska, Stati Uniti</string>
+    <string name="mm_elbrus">Elbrus · Caucaso, Russia</string>
+    <string name="mm_paine">Torres del Paine · Patagonia, Cile</string>
+    <string name="mm_santamarta">Pico Cristóbal Colón · Sierra Nevada de Santa Marta, Colombia</string>
+    <string name="mm_chimborazo">Chimborazo · Ande, Ecuador</string>
+    <string name="mm_aoraki">Aoraki · Alpi meridionali, Nuova Zelanda</string>
+    <string name="mm_cocuy">Ritacuba Blanco · Sierra Nevada del Cocuy, Colombia</string>
+    <string name="fr_lugar">%1$s · %2$s m</string>
+    <string name="fr_leidas_t">Lette questo mese</string>
+    <string name="fr_cumbres_t">Le tue vette del %1$d</string>
 </resources>

@@ -160,7 +160,7 @@ function pintarDetalle() {
   const s = estado.sec, v = estado.sel;
   $("detalle").dataset.sec = s || "";          // para el estilo de cada sección (por ejemplo, Material 3 en finanzas)
   let h;
-  if (v === null) h = s === "evaluacion" && DET["evaluacion.m"] ? (estado.sel = "m:" + iso(hoyFecha()).slice(0, 7), DET["evaluacion.m"]()) : s === "coach" ? (estado.sel = "coach", DET.coach()) : s === "finanzas" ? (estado.sel = "b", DET["finanzas.b"]()) : s === "bienestar" ? (estado.sel = "hoy", DET["bienestar.hoy"]()) : s === "mensajes" ? vacioMensajes() : s === "mochila" ? (estado.sel = "inicio", DET["mochila.inicio"]()) : vacio();
+  if (v === null) h = s === "evaluacion" && DET["evaluacion.m"] ? (estado.sel = "m:" + iso(hoyFecha()).slice(0, 7), DET["evaluacion.m"]()) : s === "coach" ? (estado.sel = "coach", DET.coach()) : s === "finanzas" ? (estado.sel = "b", DET["finanzas.b"]()) : s === "bienestar" ? (estado.sel = "hoy", DET["bienestar.hoy"]()) : s === "mensajes" ? vacioMensajes() : s === "mochila" ? (estado.sel = "inicio", DET["mochila.inicio"]()) : s === "frases" && DET["frases.f"] ? (estado.sel = "f:" + iso(hoyFecha()), DET["frases.f"](iso(hoyFecha()))) : vacio();
   else {
     const [t, ...resto] = String(v).split(":"); const arg = resto.join(":");
     const f = DET[`${s}.${t}`] || DET[t];

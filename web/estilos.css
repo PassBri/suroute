@@ -6763,3 +6763,72 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .tm-tabla td.bien { color: var(--ok); }
 .tm-tabla td.suave { color: var(--tinta-suave); }
 .tm-nota { font-size: 13px; margin: 8px 2px 0; }
+
+/* ---------- Mis frases con un mapa del mundo por mes (Material 3): el mapa grande en el panel derecho ---------- */
+.mapa-orientacion .om-glaciar { fill: #EAF4FA; opacity: .95; stroke: #6FA6C8; stroke-width: 2; stroke-dasharray: 6 5; }
+.mapa-orientacion .om-rio { fill: none; stroke: #2D7FB8; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+.mapa-orientacion .om-mar { stroke-width: 3; }
+:root[data-theme="dark"] .mapa-orientacion .om-glaciar { fill: #2A343A; stroke: #6E9BB6; opacity: .9; } :root[data-theme="dark"] .mapa-orientacion .om-rio { stroke: #4F9DCC; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mapa-orientacion .om-glaciar { fill: #2A343A; stroke: #6E9BB6; opacity: .9; } :root:not([data-theme="light"]) .mapa-orientacion .om-rio { stroke: #4F9DCC; } }
+.bitacora .bt-ctrl text { font-size: 36px; text-anchor: middle; }
+.bitacora .bt-anillo { fill: none !important; stroke: #B5307E; stroke-width: 4 !important; stroke-dasharray: 3 7; opacity: .9; }
+.bitacora .bt-ctrl.elegido circle:not(.bt-anillo), .bitacora .bt-ctrl.elegido path { stroke-width: 10; }
+/* Selector de colección: botón segmentado de Material 3 */
+.bt-seg, .bt-cab, .bt-avance, .bt-movil, .bt-sub, .bt-cumbres { flex: none; }
+.bt-seg { display: grid; grid-template-columns: 1fr 1fr; margin: 0 12px 10px; border: 1px solid var(--linea); border-radius: 999px; overflow: hidden; }
+.bt-seg button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border: 0; background: none; color: var(--tinta); font: 500 14px/1 var(--font-ui, Roboto, sans-serif); cursor: pointer; }
+.bt-seg button + button { border-left: 1px solid var(--linea); }
+.bt-seg button[aria-pressed="true"] { background: var(--oro-suave); color: var(--tinta); }
+.bt-seg .i { width: 18px; height: 18px; }
+@media (hover: hover) and (pointer: fine) { .bt-seg button[aria-pressed="false"]:hover { background: rgb(var(--sombra) / .06); } }
+.bt-seg button:focus-visible { outline: 2px solid var(--burdeos); outline-offset: -2px; }
+/* Avance del mes: indicador lineal de Material 3 */
+.bt-avance { height: 4px; margin: 0 16px 10px; border-radius: 4px; background: var(--linea); overflow: hidden; }
+.bt-avance span { display: block; height: 100%; border-radius: 4px; background: #B5307E; transition: width .4s cubic-bezier(.2,0,0,1); }
+.bt-sub { margin: 14px 16px 4px; font: 500 14px/1.3 var(--font-ui, Roboto, sans-serif); color: var(--tinta-suave); letter-spacing: .01em; }
+.bt-lugar { display: flex; align-items: center; gap: 8px; margin: 10px 16px 0; font-size: 13px; color: var(--tinta-suave); }
+.bt-lugar .i { width: 18px; height: 18px; flex: none; color: #B5307E; }
+.bt-lugar b { color: var(--tinta); font-weight: 600; }
+.bt-cargando { width: 100%; height: 100%; }
+/* El panel derecho: mapa grande y la frase a su lado */
+.bt-panel { display: grid; gap: 16px; align-items: start; }
+/* La frase va arriba como una franja (moneda o sobre a la izquierda, la frase a la derecha) y el mapa ocupa todo el ancho */
+.bt-panel .bt-frase { order: -1; }
+@container (min-width: 640px) {
+  .bt-frase .sobre-frase, .bt-frase .moneda-frase { display: grid; grid-template-columns: 132px 1fr; grid-template-rows: auto 1fr; column-gap: 24px; align-items: center; text-align: left; padding: 20px 28px; }
+  .bt-frase .etiqueta { grid-column: 2; margin: 0; }
+  .bt-frase .moneda, .bt-frase .sobre { grid-column: 1; grid-row: 1 / span 2; margin: 0 auto; }
+  .bt-frase .moneda-frase.abierta .moneda { width: 96px; height: 96px; }
+  .bt-frase #contenidoFrase { grid-column: 2; }
+  .bt-frase #contenidoFrase .cita, .bt-frase #contenidoFrase .suave { margin-left: 0 !important; max-width: none !important; text-align: left; }
+  .bt-frase #contenidoFrase .cita { margin: 4px 0 2px; }
+  .bt-frase .cita-libro { text-align: left; margin: 0; }
+}
+.det-cuerpo:has(.bt-panel) { container-type: inline-size; }
+.bt-mapa-g { padding: 12px 0 14px; }
+.bt-mapa-g .bt-cab { padding-top: 0; }
+.bt-mapa-g .bt-mapa { margin: 0 14px; border-radius: 12px; box-shadow: none; }
+.bt-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 0 2px; }
+.bt-pie .bt-lugar { margin: 10px 14px 0; }
+.bt-leyenda { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 14px 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--tinta-suave); }
+.bt-leyenda li { display: inline-flex; align-items: center; gap: 6px; }
+.bt-leyenda i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #B5307E; }
+.bt-leyenda i.ab { background: #B5307E; } .bt-leyenda i.fu { border-style: dashed; opacity: .6; }
+.bt-leyenda i.me { box-shadow: 0 0 0 2px var(--hoja), 0 0 0 4px #B5307E; width: 8px; height: 8px; margin: 2px; }
+.bt-frase .hoja { margin: 0; }
+.bt-frase .cita { font-size: clamp(20px, 2vw, 25px); }
+/* En el computador el mapa va en el panel derecho; en el teléfono (o una ventana angosta) se queda en la lista */
+@media (min-width: 901px) { .bt-movil { display: none; } }
+@media (max-width: 900px) { .bt-mapa-g { display: none; } }
+/* Las cumbres del año: un mes por montaña, con su avance */
+.bt-cumbres { display: grid; gap: 2px; margin: 0 8px 16px; padding: 0; list-style: none; }
+.bt-cumbres button { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 6px 10px; border: 0; border-radius: 12px; background: none; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
+.bt-cumbres button[aria-current="true"] { background: var(--oro-suave); }
+@media (hover: hover) and (pointer: fine) { .bt-cumbres button:not([aria-current="true"]):hover { background: rgb(var(--sombra) / .06); } }
+.bt-cumbres button:focus-visible { outline: 2px solid var(--burdeos); outline-offset: -2px; }
+.bt-cumbres .bt-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--hoja-2); color: #B5307E; }
+.bt-cumbres .bt-ic svg { width: 26px; height: 26px; }
+.bt-cumbres .bt-ic.cima { background: #B5307E; color: #fff; }
+.bt-cumbres b { display: block; font-weight: 500; font-size: 14.5px; }
+.bt-cumbres small { display: block; font-size: 12.5px; color: var(--tinta-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bt-cumbres em { font-style: normal; font-size: 12.5px; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }

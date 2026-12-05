@@ -3725,4 +3725,19 @@
     <string name="tm_sin_topes">Лимитов пока нет: «Настроить расходы» на горе месяца задаёт их сразу, и здесь вы увидите каждый месяц рядом с лимитом.</string>
     <string name="tm_parcial">Общая разница учитывает только карманы с лимитом.</string>
     <string name="tm_pasa">Лимит превышен на %1$s</string>
+    <string name="mm_aconcagua">Аконкагуа · Анды, Аргентина</string>
+    <string name="mm_kilimanjaro">Килиманджаро · Танзания</string>
+    <string name="mm_montblanc">Монблан · Альпы, Франция и Италия</string>
+    <string name="mm_fuji">Фудзи · Хонсю, Япония</string>
+    <string name="mm_everest">Эверест · Гималаи, Непал и Китай</string>
+    <string name="mm_denali">Денали · Аляска, США</string>
+    <string name="mm_elbrus">Эльбрус · Кавказ, Россия</string>
+    <string name="mm_paine">Торрес-дель-Пайне · Патагония, Чили</string>
+    <string name="mm_santamarta">Пик Кристобаль-Колон · Сьерра-Невада-де-Санта-Марта, Колумбия</string>
+    <string name="mm_chimborazo">Чимборасо · Анды, Эквадор</string>
+    <string name="mm_aoraki">Аораки · Южные Альпы, Новая Зеландия</string>
+    <string name="mm_cocuy">Ритакуба-Бланко · Сьерра-Невада-дель-Кокуй, Колумбия</string>
+    <string name="fr_lugar">%1$s · %2$s м</string>
+    <string name="fr_leidas_t">Прочитано в этом месяце</string>
+    <string name="fr_cumbres_t">Ваши вершины %1$d года</string>
 </resources>
