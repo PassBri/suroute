@@ -27105,6 +27105,1084 @@
     }
    }
   },
+  "bo_anu_agregar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إضافة مصروف سنوي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jahresausgabe hinzufügen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Add yearly expense"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Agregar gasto del año"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajouter une dépense annuelle"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सालाना खर्च जोड़ें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aggiungi spesa annuale"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "年間の支出を追加"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "연간 지출 추가"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adicionar gasto do ano"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Добавить ежегодный расход"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "添加年度支出"
+     }
+    }
+   }
+  },
+  "bo_anu_cuota": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ادّخر %1$@ شهريًا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "leg %1$@ im Monat zurück"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "set aside %1$@ a month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "aparta %1$@ al mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mets de côté %1$@ par mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हर महीने %1$@ अलग रखें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "metti da parte %1$@ al mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "毎月 %1$@ を積み立て"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "매달 %1$@ 모으기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "separe %1$@ por mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "откладывайте %1$@ в месяц"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每月存 %1$@"
+     }
+    }
+   }
+  },
+  "bo_anu_este_mes": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تُدفع هذا الشهر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diesen Monat fällig"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Due this month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se paga este mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "À payer ce mois-ci"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "इस महीने देना है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si paga questo mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今月が支払い月"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이번 달에 내요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vence este mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Оплата в этом месяце"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "本月到期"
+     }
+    }
+   }
+  },
+  "bo_anu_falta": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تُدفع في %1$@ · بقي %2$ld أشهر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fällig im %1$@ · noch %2$ld Monate"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Due in %1$@ · %2$ld months to go"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se paga en %1$@ · faltan %2$ld meses"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "À payer en %1$@ · encore %2$ld mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ में देना है · %2$ld महीने बाकी"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si paga a %1$@ · mancano %2$ld mesi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@に支払い · あと%2$ldか月"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@에 내요 · %2$ld개월 남음"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vence em %1$@ · faltam %2$ld meses"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Оплата: %1$@ · осталось месяцев: %2$ld"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@到期 · 还有 %2$ld 个月"
+     }
+    }
+   }
+  },
+  "bo_anu_falta1": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تُدفع في %1$@ · بقي شهر واحد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fällig im %1$@ · noch 1 Monat"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Due in %1$@ · 1 month to go"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se paga en %1$@ · falta 1 mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "À payer en %1$@ · encore 1 mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ में देना है · 1 महीना बाकी"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si paga a %1$@ · manca 1 mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@に支払い · あと1か月"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@에 내요 · 1개월 남음"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vence em %1$@ · falta 1 mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Оплата: %1$@ · остался 1 месяц"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@到期 · 还有 1 个月"
+     }
+    }
+   }
+  },
+  "bo_anu_intro": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تأمين السيارة، الفحص الدوري، الرسوم الدراسية، ضريبة العقار… يقسمها التطبيق على 12 ويخبرك بما تدّخره كل شهر في احتياطي العام. هكذا، حين يحين موعدها، يكون المال جاهزًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kfz-Versicherung, TÜV, Schulgeld, Grundsteuer… Die App teilt sie durch 12 und sagt dir, wie viel du jeden Monat in die Jahresrücklage legen solltest. So ist das Geld da, wenn sie fällig werden."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Car insurance, inspection, tuition, property tax… The app splits them into 12 and tells you how much to set aside each month in the Yearly reserve. That way, when they arrive, the money is there."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "SOAT, tecnomecánica, matrícula, predial… La app los divide en 12 y te dice cuánto apartar cada mes en la Reserva del año. Así, cuando llegan, la plata ya está."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Assurance auto, contrôle technique, inscription, taxe foncière… L’app les divise en 12 et te dit combien mettre de côté chaque mois dans la Réserve de l’année. Ainsi, quand elles arrivent, l’argent est là."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "वाहन बीमा, फ़िटनेस जाँच, फ़ीस, संपत्ति कर… ऐप इन्हें 12 में बाँटकर बताता है कि हर महीने ‘साल का रिज़र्व’ में कितना अलग रखें। इस तरह जब भुगतान आए, पैसा पहले से तैयार हो।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Assicurazione auto, revisione, iscrizione, IMU… L’app le divide per 12 e ti dice quanto mettere da parte ogni mese nella Riserva dell’anno. Così, quando arrivano, i soldi ci sono già."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自賠責、車検、授業料、固定資産税…アプリが12で割り、毎月「年間の備え」にいくら積み立てればよいかを教えます。支払いの時には、お金がもう用意できています。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "자동차 보험, 정기 검사, 등록금, 재산세… 앱이 12로 나눠 매달 ‘연간 적립금’에 얼마를 모아야 하는지 알려 줘요. 그러면 낼 때가 됐을 때 돈이 이미 준비돼 있어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seguro do carro, vistoria, matrícula, IPTU… O app divide em 12 e diz quanto separar por mês na Reserva do ano. Assim, quando chegam, o dinheiro já está lá."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ОСАГО, техосмотр, оплата учёбы, налог на имущество… Приложение делит их на 12 и подсказывает, сколько откладывать каждый месяц в резерв на год. Так, когда придёт срок, деньги уже будут."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "车险、年检、学费、房产税……应用会把它们分成 12 份，告诉你每月该往「年度储备」里存多少。这样到期时，钱已经准备好了。"
+     }
+    }
+   }
+  },
+  "bo_anu_listo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: ادّخر %2$@ كل شهر في احتياطي العام"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: leg jeden Monat %2$@ in die Jahresrücklage"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: set aside %2$@ every month in the Yearly reserve"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: aparta %2$@ cada mes en la Reserva del año"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ : mets de côté %2$@ chaque mois dans la Réserve de l’année"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: हर महीने %2$@ साल के रिज़र्व में रखें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: metti da parte %2$@ ogni mese nella Riserva dell’anno"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@：毎月 %2$@ を年間の備えに"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: 매달 %2$@을(를) 연간 적립금에"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: separe %2$@ todo mês na Reserva do ano"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: откладывайте %2$@ каждый месяц в резерв на год"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@：每月往年度储备存 %2$@"
+     }
+    }
+   }
+  },
+  "bo_anu_mes": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شهر الدفع"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fälligkeitsmonat"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Month it's paid"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mes en que se paga"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mois du paiement"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "भुगतान का महीना"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mese del pagamento"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "支払う月"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "내는 달"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mês do pagamento"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Месяц оплаты"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "付款月份"
+     }
+    }
+   }
+  },
+  "bo_anu_nombre": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تأمين السيارة، الرسوم الدراسية، ضريبة العقار…"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kfz-Versicherung, Schulgeld, Grundsteuer…"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Car insurance, tuition, property tax…"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "SOAT, matrícula, predial…"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Assurance auto, inscription, taxe foncière…"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "वाहन बीमा, फ़ीस, संपत्ति कर…"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Assicurazione auto, iscrizione, IMU…"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自賠責、授業料、固定資産税…"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "자동차 보험, 등록금, 재산세…"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seguro do carro, matrícula, IPTU…"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ОСАГО, учёба, налог на имущество…"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "车险、学费、房产税……"
+     }
+    }
+   }
+  },
+  "bo_anu_quitado": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أزلت «%1$@»"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du hast „%1$@“ entfernt"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You removed “%1$@”"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quitaste «%1$@»"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu as retiré « %1$@ »"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपने “%1$@” हटाया"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hai tolto «%1$@»"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「%1$@」を削除しました"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "‘%1$@’을(를) 삭제했어요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Você removeu “%1$@”"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Вы удалили «%1$@»"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已删除「%1$@」"
+     }
+    }
+   }
+  },
+  "bo_anu_quitar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إزالة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Entfernen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remove"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quitar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Retirer"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हटाएँ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Togli"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "削除"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "삭제"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remover"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Удалить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "删除"
+     }
+    }
+   }
+  },
+  "bo_anu_tit": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مصروفات مرة في السنة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Einmal im Jahr"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Once-a-year expenses"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gastos de una vez al año"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dépenses annuelles"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "साल में एक बार के खर्च"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spese di una volta l’anno"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "年に一度の支出"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1년에 한 번 나가는 돈"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gastos de uma vez por ano"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ежегодные расходы"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每年一次的支出"
+     }
+    }
+   }
+  },
+  "bo_anu_total": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "في السنة: %1$@ · ادّخر %2$@ كل شهر في احتياطي العام"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pro Jahr: %1$@ · leg jeden Monat %2$@ in die Jahresrücklage"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Per year: %1$@ · set aside %2$@ every month in the Yearly reserve"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Al año: %1$@ · aparta %2$@ cada mes en la Reserva del año"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Par an : %1$@ · mets de côté %2$@ chaque mois dans la Réserve de l’année"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सालाना: %1$@ · हर महीने %2$@ साल के रिज़र्व में रखें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "All’anno: %1$@ · metti da parte %2$@ ogni mese nella Riserva dell’anno"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "年額：%1$@ · 毎月 %2$@ を年間の備えに"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1년: %1$@ · 매달 %2$@을(를) 연간 적립금에"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Por ano: %1$@ · separe %2$@ todo mês na Reserva do ano"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В год: %1$@ · откладывайте %2$@ каждый месяц в резерв на год"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每年：%1$@ · 每月往年度储备存 %2$@"
+     }
+    }
+   }
+  },
+  "bo_anu_valor": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المبلغ السنوي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Betrag pro Jahr"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Yearly amount"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Valor al año"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Montant annuel"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सालाना राशि"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Importo annuo"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "年額"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "연간 금액"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Valor por ano"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сумма в год"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每年金额"
+     }
+    }
+   }
+  },
   "bo_copia": {
    "extractionState": "manual",
    "localizations": {

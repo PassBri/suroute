@@ -3529,4 +3529,18 @@
     <string name="cu_cat_gas_diversion">Diversión</string>
     <string name="cu_cat_gas_compras">Compras personales</string>
     <string name="cu_cat_aho_reserva">Reserva del año</string>
+    <string name="bo_anu_tit">Gastos de una vez al año</string>
+    <string name="bo_anu_intro">SOAT, tecnomecánica, matrícula, predial… La app los divide en 12 y te dice cuánto apartar cada mes en la Reserva del año. Así, cuando llegan, la plata ya está.</string>
+    <string name="bo_anu_nombre">SOAT, matrícula, predial…</string>
+    <string name="bo_anu_valor">Valor al año</string>
+    <string name="bo_anu_mes">Mes en que se paga</string>
+    <string name="bo_anu_agregar">Agregar gasto del año</string>
+    <string name="bo_anu_este_mes">Se paga este mes</string>
+    <string name="bo_anu_falta">Se paga en %1$s · faltan %2$d meses</string>
+    <string name="bo_anu_falta1">Se paga en %1$s · falta 1 mes</string>
+    <string name="bo_anu_cuota">aparta %1$s al mes</string>
+    <string name="bo_anu_total">Al año: %1$s · aparta %2$s cada mes en la Reserva del año</string>
+    <string name="bo_anu_quitado">Quitaste «%1$s»</string>
+    <string name="bo_anu_listo">%1$s: aparta %2$s cada mes en la Reserva del año</string>
+    <string name="bo_anu_quitar">Quitar</string>
 </resources>

@@ -3524,4 +3524,18 @@
     <string name="cu_cat_gas_diversion">الترفيه</string>
     <string name="cu_cat_gas_compras">مشتريات شخصية</string>
     <string name="cu_cat_aho_reserva">احتياطي العام</string>
+    <string name="bo_anu_tit">مصروفات مرة في السنة</string>
+    <string name="bo_anu_intro">تأمين السيارة، الفحص الدوري، الرسوم الدراسية، ضريبة العقار… يقسمها التطبيق على 12 ويخبرك بما تدّخره كل شهر في احتياطي العام. هكذا، حين يحين موعدها، يكون المال جاهزًا.</string>
+    <string name="bo_anu_nombre">تأمين السيارة، الرسوم الدراسية، ضريبة العقار…</string>
+    <string name="bo_anu_valor">المبلغ السنوي</string>
+    <string name="bo_anu_mes">شهر الدفع</string>
+    <string name="bo_anu_agregar">إضافة مصروف سنوي</string>
+    <string name="bo_anu_este_mes">تُدفع هذا الشهر</string>
+    <string name="bo_anu_falta">تُدفع في %1$s · بقي %2$d أشهر</string>
+    <string name="bo_anu_falta1">تُدفع في %1$s · بقي شهر واحد</string>
+    <string name="bo_anu_cuota">ادّخر %1$s شهريًا</string>
+    <string name="bo_anu_total">في السنة: %1$s · ادّخر %2$s كل شهر في احتياطي العام</string>
+    <string name="bo_anu_quitado">أزلت «%1$s»</string>
+    <string name="bo_anu_listo">%1$s: ادّخر %2$s كل شهر في احتياطي العام</string>
+    <string name="bo_anu_quitar">إزالة</string>
 </resources>

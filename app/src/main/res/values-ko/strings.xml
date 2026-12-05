@@ -3520,4 +3520,18 @@
     <string name="cu_cat_gas_diversion">여가</string>
     <string name="cu_cat_gas_compras">개인 쇼핑</string>
     <string name="cu_cat_aho_reserva">연간 적립금</string>
+    <string name="bo_anu_tit">1년에 한 번 나가는 돈</string>
+    <string name="bo_anu_intro">자동차 보험, 정기 검사, 등록금, 재산세… 앱이 12로 나눠 매달 ‘연간 적립금’에 얼마를 모아야 하는지 알려 줘요. 그러면 낼 때가 됐을 때 돈이 이미 준비돼 있어요.</string>
+    <string name="bo_anu_nombre">자동차 보험, 등록금, 재산세…</string>
+    <string name="bo_anu_valor">연간 금액</string>
+    <string name="bo_anu_mes">내는 달</string>
+    <string name="bo_anu_agregar">연간 지출 추가</string>
+    <string name="bo_anu_este_mes">이번 달에 내요</string>
+    <string name="bo_anu_falta">%1$s에 내요 · %2$d개월 남음</string>
+    <string name="bo_anu_falta1">%1$s에 내요 · 1개월 남음</string>
+    <string name="bo_anu_cuota">매달 %1$s 모으기</string>
+    <string name="bo_anu_total">1년: %1$s · 매달 %2$s을(를) 연간 적립금에</string>
+    <string name="bo_anu_quitado">‘%1$s’을(를) 삭제했어요</string>
+    <string name="bo_anu_listo">%1$s: 매달 %2$s을(를) 연간 적립금에</string>
+    <string name="bo_anu_quitar">삭제</string>
 </resources>

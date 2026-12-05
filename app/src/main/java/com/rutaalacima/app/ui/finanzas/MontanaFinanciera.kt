@@ -112,7 +112,8 @@ private fun Bolso(t: Tipo, abierto: Boolean, s: Cuentas.Suma, libro: Libro, plat
     val ctxB = LocalContext.current
     val cats = Cuentas.categorias(t, libro.propias)
     val total = when (t) { Tipo.ING -> s.ing; Tipo.GAS -> s.gas; Tipo.AHO -> s.aho; Tipo.INV -> s.inv; Tipo.GEN -> s.gen }
-    val suma = cats.sumOf { libro.topes["${t.codigo}:${it.first}"] ?: 0.0 }
+    fun topeDe(c: String) = libro.topes["${t.codigo}:$c"] ?: if (t == Tipo.AHO && c == "reserva" && libro.cuotaReserva > 0) libro.cuotaReserva else 0.0
+    val suma = cats.sumOf { topeDe(it.first) }
     val forma = RoundedCornerShape(14.dp)
     Column(modifier.fillMaxWidth().clip(forma).border(1.dp, MaterialTheme.colorScheme.outlineVariant, forma).background(MaterialTheme.colorScheme.surface)) {
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(onClick = alTocar).padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -132,9 +133,10 @@ private fun Bolso(t: Tipo, abierto: Boolean, s: Cuentas.Suma, libro: Libro, plat
             Column(Modifier.padding(horizontal = 14.dp)) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 cats.forEachIndexed { i, (c, mo) ->
-                    Bolsillo(t, c, mo, s.categorias[t to c] ?: 0.0, libro.topes["${t.codigo}:$c"] ?: 0.0, plata, vm)
+                    Bolsillo(t, c, mo, s.categorias[t to c] ?: 0.0, topeDe(c), plata, vm, manual = libro.topes["${t.codigo}:$c"] ?: 0.0)
                     if (i < cats.lastIndex) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .6f))
                 }
+                if (t == Tipo.AHO) GastosDelAnio(libro, plata, vm)
                 var nuevo by remember { mutableStateOf(false) }
                 Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     TextButton(onClick = { nuevo = true }) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text(stringResource(R.string.bo_agregar)) }
@@ -149,7 +151,7 @@ private fun Bolso(t: Tipo, abierto: Boolean, s: Cuentas.Suma, libro: Libro, plat
 }
 
 @Composable
-private fun Bolsillo(t: Tipo, c: String, mo: Mochila?, v: Double, tope: Double, plata: (Double) -> String, vm: CuentasViewModel) {
+private fun Bolsillo(t: Tipo, c: String, mo: Mochila?, v: Double, tope: Double, plata: (Double) -> String, vm: CuentasViewModel, manual: Double = tope) {
     val ctx = LocalContext.current
     val nombre = nombreCategoria(t, c)
     val esGasto = t == Tipo.GAS
@@ -161,7 +163,7 @@ private fun Bolsillo(t: Tipo, c: String, mo: Mochila?, v: Double, tope: Double, 
         p >= .8 -> colorMochila(Mochila.AMARILLA)
         else -> colorMochila(Mochila.VERDE)
     }
-    var texto by remember(tope) { mutableStateOf(if (tope > 0) Cuentas.numero(tope) else "") }
+    var texto by remember(manual) { mutableStateOf(if (manual > 0) Cuentas.numero(manual) else "") }
     Column(Modifier.padding(vertical = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (mo != null) { Box(Modifier.size(8.dp).clip(CircleShape).background(colorMochila(mo))); Spacer(Modifier.width(8.dp)) }
@@ -172,9 +174,9 @@ private fun Bolsillo(t: Tipo, c: String, mo: Mochila?, v: Double, tope: Double, 
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
-            OutlinedTextField(texto, { texto = it.take(16) }, singleLine = true, placeholder = { Text(stringResource(if (esGasto) R.string.bo_tope else R.string.bo_meta), Modifier.fillMaxWidth(), textAlign = TextAlign.End) },
+            OutlinedTextField(texto, { texto = it.take(16) }, singleLine = true, placeholder = { Text(if (manual <= 0 && tope > 0) Cuentas.numero(tope) else stringResource(if (esGasto) R.string.bo_tope else R.string.bo_meta), Modifier.fillMaxWidth(), textAlign = TextAlign.End) },
                 textStyle = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.End), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                modifier = Modifier.weight(1f).onFocusChanged { f -> if (!f.isFocused) { val n = kotlin.math.abs(Finanzas.monto(texto)); if (n != tope) vm.ponerTope(t, c, n) } })
+                modifier = Modifier.weight(1f).onFocusChanged { f -> if (!f.isFocused) { val n = kotlin.math.abs(Finanzas.monto(texto)); if (n != manual) vm.ponerTope(t, c, n) } })
             IconButton(onClick = { vm.duplicarBolsillo(t, c, nombre) { i -> if (i == 1) ctx.getString(R.string.bo_copia) else ctx.getString(R.string.bo_copia_n, i) }
                 ?.let { com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(ctx.getString(R.string.bo_creado, it)) } }) {
                 Icon(Icons.Filled.ContentCopy, stringResource(R.string.bo_duplicar)) }
@@ -198,5 +200,63 @@ fun meAlcanza(ctx: android.content.Context, libro: Libro, ym: String, c: String,
         queda < 0 -> ctx.getString(R.string.bo_alc_pasado, nombre, plata(-queda))
         queda <= tope * .2 -> ctx.getString(R.string.bo_alc_ojo, nombre, plata(queda), plata(tope))
         else -> ctx.getString(R.string.bo_alc_ok, nombre, plata(queda), plata(tope))
+    }
+}
+
+/** Gastos de una vez al año (SOAT, matrícula, predial…): divididos en 12, dicen cuánto apartar cada mes en la Reserva del año. */
+@Composable
+private fun GastosDelAnio(libro: Libro, plata: (Double) -> String, vm: CuentasViewModel) {
+    val ctx = LocalContext.current
+    val mesHoy = java.time.LocalDate.now().monthValue
+    fun falta(mes: Int) = (mes - mesHoy + 12) % 12
+    fun nombreMes(mes: Int) = java.time.Month.of(mes).getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, java.util.Locale.getDefault())
+    var nombre by rememberSaveable { mutableStateOf("") }
+    var valor by rememberSaveable { mutableStateOf("") }
+    var mes by rememberSaveable { mutableStateOf(mesHoy) }
+    var menuMes by remember { mutableStateOf(false) }
+    val forma = RoundedCornerShape(12.dp)
+    Column(Modifier.padding(top = 4.dp).fillMaxWidth().clip(forma).background(MaterialTheme.colorScheme.surfaceContainer).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(stringResource(R.string.bo_anu_tit), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.bo_anu_intro), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        libro.anuales.sortedBy { falta(it.mes) }.forEach { x ->
+            val f = falta(x.mes)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(x.n, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                    Text(when (f) { 0 -> stringResource(R.string.bo_anu_este_mes); 1 -> stringResource(R.string.bo_anu_falta1, nombreMes(x.mes)); else -> stringResource(R.string.bo_anu_falta, nombreMes(x.mes), f) },
+                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(plata(x.m), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.bo_anu_cuota, plata(x.m / 12)), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                IconButton(onClick = {
+                    vm.quitarAnual(x.id)
+                    com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(ctx.getString(R.string.bo_anu_quitado, x.n), ctx.getString(R.string.cu_deshacer)) { vm.volverAnual(x) }
+                }) { Icon(Icons.Filled.DeleteOutline, stringResource(R.string.bo_anu_quitar)) }
+            }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .6f))
+        }
+        if (libro.anuales.isNotEmpty()) {
+            val total = libro.anuales.sumOf { it.m }
+            Text(stringResource(R.string.bo_anu_total, plata(total), plata(total / 12)), style = MaterialTheme.typography.bodyMedium)
+        }
+        OutlinedTextField(nombre, { nombre = it.take(40) }, singleLine = true, placeholder = { Text(stringResource(R.string.bo_anu_nombre)) }, modifier = Modifier.fillMaxWidth())
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(valor, { valor = it.take(16) }, singleLine = true, placeholder = { Text(stringResource(R.string.bo_anu_valor)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.weight(1f))
+            Box {
+                androidx.compose.material3.OutlinedButton(onClick = { menuMes = true }, modifier = Modifier.heightIn(min = 48.dp)) { Text(nombreMes(mes), maxLines = 1) }
+                androidx.compose.material3.DropdownMenu(menuMes, { menuMes = false }) {
+                    (1..12).forEach { m -> androidx.compose.material3.DropdownMenuItem(text = { Text(nombreMes(m)) }, onClick = { mes = m; menuMes = false }) }
+                }
+            }
+        }
+        val monto = kotlin.math.abs(Finanzas.monto(valor))
+        androidx.compose.material3.Button(enabled = nombre.isNotBlank() && monto > 0, onClick = {
+            vm.agregarAnual(nombre, monto, mes)
+            com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(ctx.getString(R.string.bo_anu_listo, nombre.trim(), plata(monto / 12)))
+            nombre = ""; valor = ""
+        }, modifier = Modifier.fillMaxWidth()) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.bo_anu_agregar)) }
     }
 }

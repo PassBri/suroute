@@ -3520,4 +3520,18 @@
     <string name="cu_cat_gas_diversion">Loisirs</string>
     <string name="cu_cat_gas_compras">Achats personnels</string>
     <string name="cu_cat_aho_reserva">Réserve de l’année</string>
+    <string name="bo_anu_tit">Dépenses annuelles</string>
+    <string name="bo_anu_intro">Assurance auto, contrôle technique, inscription, taxe foncière… L’app les divise en 12 et te dit combien mettre de côté chaque mois dans la Réserve de l’année. Ainsi, quand elles arrivent, l’argent est là.</string>
+    <string name="bo_anu_nombre">Assurance auto, inscription, taxe foncière…</string>
+    <string name="bo_anu_valor">Montant annuel</string>
+    <string name="bo_anu_mes">Mois du paiement</string>
+    <string name="bo_anu_agregar">Ajouter une dépense annuelle</string>
+    <string name="bo_anu_este_mes">À payer ce mois-ci</string>
+    <string name="bo_anu_falta">À payer en %1$s · encore %2$d mois</string>
+    <string name="bo_anu_falta1">À payer en %1$s · encore 1 mois</string>
+    <string name="bo_anu_cuota">mets de côté %1$s par mois</string>
+    <string name="bo_anu_total">Par an : %1$s · mets de côté %2$s chaque mois dans la Réserve de l’année</string>
+    <string name="bo_anu_quitado">Tu as retiré « %1$s »</string>
+    <string name="bo_anu_listo">%1$s : mets de côté %2$s chaque mois dans la Réserve de l’année</string>
+    <string name="bo_anu_quitar">Retirer</string>
 </resources>

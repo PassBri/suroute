@@ -3520,4 +3520,18 @@
     <string name="cu_cat_gas_diversion">Diversão</string>
     <string name="cu_cat_gas_compras">Compras pessoais</string>
     <string name="cu_cat_aho_reserva">Reserva do ano</string>
+    <string name="bo_anu_tit">Gastos de uma vez por ano</string>
+    <string name="bo_anu_intro">Seguro do carro, vistoria, matrícula, IPTU… O app divide em 12 e diz quanto separar por mês na Reserva do ano. Assim, quando chegam, o dinheiro já está lá.</string>
+    <string name="bo_anu_nombre">Seguro do carro, matrícula, IPTU…</string>
+    <string name="bo_anu_valor">Valor por ano</string>
+    <string name="bo_anu_mes">Mês do pagamento</string>
+    <string name="bo_anu_agregar">Adicionar gasto do ano</string>
+    <string name="bo_anu_este_mes">Vence este mês</string>
+    <string name="bo_anu_falta">Vence em %1$s · faltam %2$d meses</string>
+    <string name="bo_anu_falta1">Vence em %1$s · falta 1 mês</string>
+    <string name="bo_anu_cuota">separe %1$s por mês</string>
+    <string name="bo_anu_total">Por ano: %1$s · separe %2$s todo mês na Reserva do ano</string>
+    <string name="bo_anu_quitado">Você removeu “%1$s”</string>
+    <string name="bo_anu_listo">%1$s: separe %2$s todo mês na Reserva do ano</string>
+    <string name="bo_anu_quitar">Remover</string>
 </resources>

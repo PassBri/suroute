@@ -70,6 +70,13 @@ object Cuentas {
     fun escribirQuitados(m: Map<String, List<String>>): String = m.filterValues { it.isNotEmpty() }.let { if (it.isEmpty()) "" else json.encodeToString(kotlinx.serialization.builtins.MapSerializer(String.serializer(), ListSerializer(String.serializer())), it) }
     fun claveQuitados(t: Tipo) = "_q_" + t.codigo
 
+    /** fin#anuales: gastos de una vez al año (SOAT, matrícula…). Divididos en 12 dan la meta sugerida de la Reserva del año. */
+    @Serializable
+    data class Anual(val id: String, val n: String, val m: Double, val mes: Int)
+    fun leerAnuales(v: String?): List<Anual> = if (v.isNullOrBlank()) emptyList() else runCatching { json.decodeFromString(ListSerializer(Anual.serializer()), v) }
+        .getOrDefault(emptyList()).filter { it.n.isNotBlank() && it.m > 0 && it.mes in 1..12 }
+    fun escribirAnuales(l: List<Anual>): String = if (l.isEmpty()) "" else json.encodeToString(ListSerializer(Anual.serializer()), l)
+
     /** Categoría creada por la persona (fin#cats): código "u_…", nombre y, si es gasto, su mochila. */
     @Serializable
     data class Propia(val c: String, val n: String, val mo: String? = null)

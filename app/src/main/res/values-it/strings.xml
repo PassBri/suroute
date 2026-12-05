@@ -3520,4 +3520,18 @@
     <string name="cu_cat_gas_diversion">Svago</string>
     <string name="cu_cat_gas_compras">Acquisti personali</string>
     <string name="cu_cat_aho_reserva">Riserva dell’anno</string>
+    <string name="bo_anu_tit">Spese di una volta l’anno</string>
+    <string name="bo_anu_intro">Assicurazione auto, revisione, iscrizione, IMU… L’app le divide per 12 e ti dice quanto mettere da parte ogni mese nella Riserva dell’anno. Così, quando arrivano, i soldi ci sono già.</string>
+    <string name="bo_anu_nombre">Assicurazione auto, iscrizione, IMU…</string>
+    <string name="bo_anu_valor">Importo annuo</string>
+    <string name="bo_anu_mes">Mese del pagamento</string>
+    <string name="bo_anu_agregar">Aggiungi spesa annuale</string>
+    <string name="bo_anu_este_mes">Si paga questo mese</string>
+    <string name="bo_anu_falta">Si paga a %1$s · mancano %2$d mesi</string>
+    <string name="bo_anu_falta1">Si paga a %1$s · manca 1 mese</string>
+    <string name="bo_anu_cuota">metti da parte %1$s al mese</string>
+    <string name="bo_anu_total">All’anno: %1$s · metti da parte %2$s ogni mese nella Riserva dell’anno</string>
+    <string name="bo_anu_quitado">Hai tolto «%1$s»</string>
+    <string name="bo_anu_listo">%1$s: metti da parte %2$s ogni mese nella Riserva dell’anno</string>
+    <string name="bo_anu_quitar">Togli</string>
 </resources>

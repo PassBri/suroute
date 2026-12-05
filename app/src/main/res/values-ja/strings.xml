@@ -3520,4 +3520,18 @@
     <string name="cu_cat_gas_diversion">娯楽</string>
     <string name="cu_cat_gas_compras">個人の買い物</string>
     <string name="cu_cat_aho_reserva">年間の備え</string>
+    <string name="bo_anu_tit">年に一度の支出</string>
+    <string name="bo_anu_intro">自賠責、車検、授業料、固定資産税…アプリが12で割り、毎月「年間の備え」にいくら積み立てればよいかを教えます。支払いの時には、お金がもう用意できています。</string>
+    <string name="bo_anu_nombre">自賠責、授業料、固定資産税…</string>
+    <string name="bo_anu_valor">年額</string>
+    <string name="bo_anu_mes">支払う月</string>
+    <string name="bo_anu_agregar">年間の支出を追加</string>
+    <string name="bo_anu_este_mes">今月が支払い月</string>
+    <string name="bo_anu_falta">%1$sに支払い · あと%2$dか月</string>
+    <string name="bo_anu_falta1">%1$sに支払い · あと1か月</string>
+    <string name="bo_anu_cuota">毎月 %1$s を積み立て</string>
+    <string name="bo_anu_total">年額：%1$s · 毎月 %2$s を年間の備えに</string>
+    <string name="bo_anu_quitado">「%1$s」を削除しました</string>
+    <string name="bo_anu_listo">%1$s：毎月 %2$s を年間の備えに</string>
+    <string name="bo_anu_quitar">削除</string>
 </resources>

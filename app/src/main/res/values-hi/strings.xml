@@ -3520,4 +3520,18 @@
     <string name="cu_cat_gas_diversion">मनोरंजन</string>
     <string name="cu_cat_gas_compras">निजी खरीदारी</string>
     <string name="cu_cat_aho_reserva">साल का रिज़र्व</string>
+    <string name="bo_anu_tit">साल में एक बार के खर्च</string>
+    <string name="bo_anu_intro">वाहन बीमा, फ़िटनेस जाँच, फ़ीस, संपत्ति कर… ऐप इन्हें 12 में बाँटकर बताता है कि हर महीने ‘साल का रिज़र्व’ में कितना अलग रखें। इस तरह जब भुगतान आए, पैसा पहले से तैयार हो।</string>
+    <string name="bo_anu_nombre">वाहन बीमा, फ़ीस, संपत्ति कर…</string>
+    <string name="bo_anu_valor">सालाना राशि</string>
+    <string name="bo_anu_mes">भुगतान का महीना</string>
+    <string name="bo_anu_agregar">सालाना खर्च जोड़ें</string>
+    <string name="bo_anu_este_mes">इस महीने देना है</string>
+    <string name="bo_anu_falta">%1$s में देना है · %2$d महीने बाकी</string>
+    <string name="bo_anu_falta1">%1$s में देना है · 1 महीना बाकी</string>
+    <string name="bo_anu_cuota">हर महीने %1$s अलग रखें</string>
+    <string name="bo_anu_total">सालाना: %1$s · हर महीने %2$s साल के रिज़र्व में रखें</string>
+    <string name="bo_anu_quitado">आपने “%1$s” हटाया</string>
+    <string name="bo_anu_listo">%1$s: हर महीने %2$s साल के रिज़र्व में रखें</string>
+    <string name="bo_anu_quitar">हटाएँ</string>
 </resources>

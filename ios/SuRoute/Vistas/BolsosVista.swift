@@ -28,6 +28,13 @@ enum Bolsos {
         if let tope = topes()["\(t.rawValue):\(c)"] { ponerTope("\(t.rawValue):\(nuevo)", tope) }
         return n
     }
+    /// Gastos de una vez al año ("fin#anuales": [{id, n, m, mes}]); divididos en 12 dan la meta sugerida de la Reserva del año.
+    struct Anual: Codable, Hashable, Identifiable { var id: String; var n: String; var m: Double; var mes: Int }
+    static func anuales() -> [Anual] { (Fin.shared.json("fin#anuales", [Anual].self) ?? []).filter { !$0.n.isEmpty && $0.m > 0 && (1...12).contains($0.mes) } }
+    static func guardarAnuales(_ l: [Anual]) { Fin.shared.guardarJSON("fin#anuales", l.isEmpty ? nil : l) }
+    static var cuotaReserva: Double { (anuales().reduce(0) { $0 + $1.m } / 12 * 100).rounded() / 100 }
+    /// El tope o la meta de un bolsillo: el que puso la persona o, en la Reserva del año, la cuota de los gastos del año.
+    static func topeDe(_ t: TipoMov, _ c: String) -> Double { topes()["\(t.rawValue):\(c)"] ?? (t == .aho && c == "reserva" ? cuotaReserva : 0) }
     /// El número sin símbolo, con los separadores del idioma (para editar el tope).
     static func numero(_ v: Double) -> String { v.formatted(.number.precision(.fractionLength(0...2))) }
     /// Lo que suma un bolsillo en un periodo ("2026-11").
@@ -100,7 +107,7 @@ private struct BolsoFila: View {
     var body: some View {
         let cats = t.todasCategorias, tp = Bolsos.topes()
         let total = cats.reduce(0) { $0 + Bolsos.suma(ym, t, $1) }
-        let suma = cats.reduce(0) { $0 + (tp["\(t.rawValue):\($1)"] ?? 0) }
+        let suma = cats.reduce(0) { $0 + Bolsos.topeDe(t, $1) }
         VStack(spacing: 0) {
             Button(action: tocar) {
                 HStack(spacing: 10) {
@@ -123,9 +130,10 @@ private struct BolsoFila: View {
                 Divider()
                 VStack(spacing: 0) {
                     ForEach(cats, id: \.self) { c in
-                        BolsilloFila(t: t, c: c, v: Bolsos.suma(ym, t, c), tope: tp["\(t.rawValue):\(c)"] ?? 0)
+                        BolsilloFila(t: t, c: c, v: Bolsos.suma(ym, t, c), tope: Bolsos.topeDe(t, c), manual: tp["\(t.rawValue):\(c)"] ?? 0)
                         if c != cats.last { Divider() }
                     }
+                    if t == .aho { GastosDelAnio().padding(.top, 4) }
                     HStack {
                         Button { nuevo = true } label: { Label(L("bo_agregar"), systemImage: "plus") }
                         let q = Bolsos.quitados(t)
@@ -148,7 +156,7 @@ private struct BolsoFila: View {
 }
 
 private struct BolsilloFila: View {
-    let t: TipoMov, c: String, v: Double, tope: Double
+    let t: TipoMov, c: String, v: Double, tope: Double, manual: Double
     @State private var texto = ""
     @FocusState private var editando: Bool
     var body: some View {
@@ -165,11 +173,11 @@ private struct BolsilloFila: View {
                 }
             }
             HStack(spacing: 4) {
-                TextField(L(esGasto ? "bo_tope" : "bo_meta"), text: $texto).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
+                TextField(manual <= 0 && tope > 0 ? Bolsos.numero(tope) : L(esGasto ? "bo_tope" : "bo_meta"), text: $texto).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
                     .font(.body.monospacedDigit()).padding(.horizontal, 10).frame(minHeight: 40)
                     .background(Tema.hoja2, in: RoundedRectangle(cornerRadius: 10)).overlay(RoundedRectangle(cornerRadius: 10).stroke(Tema.linea))
                     .focused($editando)
-                    .onChange(of: editando) { _, e in if !e { let n = Plata.leer(texto); if n != tope { Bolsos.ponerTope("\(t.rawValue):\(c)", n) } } }
+                    .onChange(of: editando) { _, e in if !e { let n = Plata.leer(texto); if n != manual { Bolsos.ponerTope("\(t.rawValue):\(c)", n) } } }
                 Button { Bolsos.duplicar(t, c) } label: { Image(systemName: "plus.square.on.square").frame(width: 44, height: 44) }
                     .accessibilityLabel(L("bo_duplicar"))
                 if c != "otro" {
@@ -186,7 +194,58 @@ private struct BolsilloFila: View {
             }
         }
         .padding(.vertical, 10)
-        .onAppear { texto = tope > 0 ? Bolsos.numero(tope) : "" }
-        .onChange(of: tope) { _, n in if !editando { texto = n > 0 ? Bolsos.numero(n) : "" } }
+        .onAppear { texto = manual > 0 ? Bolsos.numero(manual) : "" }
+        .onChange(of: manual) { _, n in if !editando { texto = n > 0 ? Bolsos.numero(n) : "" } }
+    }
+}
+
+/// Gastos de una vez al año (SOAT, matrícula, predial…): divididos en 12, dicen cuánto apartar cada mes en la Reserva del año.
+private struct GastosDelAnio: View {
+    @State private var nombre = ""
+    @State private var valor = ""
+    @State private var mes = Fecha.cal.component(.month, from: Date())
+    var body: some View {
+        let l = Bolsos.anuales(), mesHoy = Fecha.cal.component(.month, from: Date())
+        let falta: (Int) -> Int = { ($0 - mesHoy + 12) % 12 }
+        VStack(alignment: .leading, spacing: 8) {
+            Text(L("bo_anu_tit")).font(Tema.serif(.subheadline, .semibold)).foregroundStyle(Tema.tinta)
+            Text(L("bo_anu_intro")).font(.footnote).foregroundStyle(Tema.tintaSuave)
+            ForEach(l.sorted { falta($0.mes) < falta($1.mes) }) { x in
+                let f = falta(x.mes), nm = Fecha.nombreMes(x.mes).lowercased()
+                HStack(alignment: .center, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(x.n).font(.subheadline.weight(.semibold)).foregroundStyle(Tema.tinta)
+                        Text(f == 0 ? L("bo_anu_este_mes") : f == 1 ? L("bo_anu_falta1", nm) : L("bo_anu_falta", nm, f)).font(.caption).foregroundStyle(Tema.tintaSuave)
+                    }
+                    Spacer()
+                    VStack(alignment: .trailing, spacing: 2) {
+                        Text(Plata.texto(x.m)).font(.subheadline.weight(.semibold).monospacedDigit()).foregroundStyle(Tema.tinta)
+                        Text(L("bo_anu_cuota", Plata.texto(x.m / 12))).font(.caption).foregroundStyle(Tema.tintaSuave)
+                    }
+                    Button { withAnimation { Bolsos.guardarAnuales(l.filter { $0.id != x.id }) } } label: { Image(systemName: "trash").frame(width: 44, height: 44) }
+                        .buttonStyle(.plain).foregroundStyle(Tema.tintaSuave).accessibilityLabel(L("bo_anu_quitar"))
+                }
+                Divider()
+            }
+            if !l.isEmpty {
+                let total = l.reduce(0) { $0 + $1.m }
+                Text(L("bo_anu_total", Plata.texto(total), Plata.texto(total / 12))).font(.subheadline.monospacedDigit()).foregroundStyle(Tema.tinta)
+            }
+            TextField(L("bo_anu_nombre"), text: $nombre).textFieldStyle(.roundedBorder)
+            HStack {
+                TextField(L("bo_anu_valor"), text: $valor).keyboardType(.decimalPad).textFieldStyle(.roundedBorder)
+                Picker(L("bo_anu_mes"), selection: $mes) { ForEach(1...12, id: \.self) { Text(Fecha.nombreMes($0)).tag($0) } }.pickerStyle(.menu)
+            }
+            Button {
+                let n = nombre.trimmingCharacters(in: .whitespaces), m = Plata.leer(valor)
+                guard !n.isEmpty, m > 0 else { return }
+                Bolsos.guardarAnuales(l + [Bolsos.Anual(id: "a" + String(Int(Date().timeIntervalSince1970 * 1000)), n: String(n.prefix(40)), m: (m * 100).rounded() / 100, mes: mes)])
+                nombre = ""; valor = ""
+            } label: { Label(L("bo_anu_agregar"), systemImage: "plus").frame(maxWidth: .infinity) }
+                .buttonStyle(.borderedProminent).foregroundStyle(Tema.sobreColor)
+                .disabled(nombre.trimmingCharacters(in: .whitespaces).isEmpty || Plata.leer(valor) <= 0)
+        }
+        .padding(12)
+        .background(Tema.oro.opacity(0.07), in: RoundedRectangle(cornerRadius: 12))
     }
 }

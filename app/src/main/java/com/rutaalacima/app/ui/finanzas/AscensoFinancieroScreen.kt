@@ -154,6 +154,9 @@ data class Libro(val dias: Map<String, List<Mov>> = emptyMap(), val moneda: Stri
     /** El tope (gastos) o la meta (los demás) de cada bolsillo cada mes: "gas:hogar" → monto. */
     val topes: Map<String, Double> by lazy { Cuentas.leerTopes(respuestas["fin#topes"]) }
     val quitados: Map<String, List<String>> by lazy { Cuentas.leerQuitados(respuestas["fin#quitados"]) }
+    val anuales: List<Cuentas.Anual> by lazy { Cuentas.leerAnuales(respuestas["fin#anuales"]) }
+    /** Lo que hay que apartar cada mes para los gastos del año: la meta sugerida de la Reserva del año. */
+    val cuotaReserva: Double by lazy { Math.round(anuales.sumOf { it.m } / 12 * 100) / 100.0 }
     val deudasDatos: com.rutaalacima.app.domain.model.Deudas.Datos by lazy { com.rutaalacima.app.domain.model.Deudas.leer(respuestas[com.rutaalacima.app.domain.model.Deudas.CLAVE]) }
     val deudas: List<com.rutaalacima.app.domain.model.Deudas.Hoy> by lazy { com.rutaalacima.app.domain.model.Deudas.hoy(deudasDatos, dias, hoy().toString()) }
     val metasDatos: List<com.rutaalacima.app.domain.model.MetasFin.Meta> by lazy { com.rutaalacima.app.domain.model.MetasFin.leer(respuestas[com.rutaalacima.app.domain.model.MetasFin.CLAVE]) }
@@ -447,6 +450,12 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
         val m = libro.value.quitados.toMutableMap(); m[t.codigo] = (m[t.codigo].orEmpty() + c).distinct()
         poner("fin#quitados", Cuentas.escribirQuitados(m))
     }
+    fun agregarAnual(n: String, m: Double, mes: Int) {
+        val x = Cuentas.Anual("a" + System.currentTimeMillis(), n.trim().take(40), Math.round(m * 100) / 100.0, mes.coerceIn(1, 12))
+        poner("fin#anuales", Cuentas.escribirAnuales(libro.value.anuales + x))
+    }
+    fun quitarAnual(id: String) = poner("fin#anuales", Cuentas.escribirAnuales(libro.value.anuales.filter { it.id != id }))
+    fun volverAnual(x: Cuentas.Anual) = poner("fin#anuales", Cuentas.escribirAnuales(libro.value.anuales + x))
     fun recuperarBolsillos(t: Tipo, solo: String? = null) {
         val m = libro.value.quitados.toMutableMap(); m[t.codigo] = if (solo == null) emptyList() else m[t.codigo].orEmpty() - solo
         poner("fin#quitados", Cuentas.escribirQuitados(m))

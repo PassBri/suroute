@@ -3520,4 +3520,18 @@
     <string name="cu_cat_gas_diversion">Fun</string>
     <string name="cu_cat_gas_compras">Personal shopping</string>
     <string name="cu_cat_aho_reserva">Yearly reserve</string>
+    <string name="bo_anu_tit">Once-a-year expenses</string>
+    <string name="bo_anu_intro">Car insurance, inspection, tuition, property tax… The app splits them into 12 and tells you how much to set aside each month in the Yearly reserve. That way, when they arrive, the money is there.</string>
+    <string name="bo_anu_nombre">Car insurance, tuition, property tax…</string>
+    <string name="bo_anu_valor">Yearly amount</string>
+    <string name="bo_anu_mes">Month it\'s paid</string>
+    <string name="bo_anu_agregar">Add yearly expense</string>
+    <string name="bo_anu_este_mes">Due this month</string>
+    <string name="bo_anu_falta">Due in %1$s · %2$d months to go</string>
+    <string name="bo_anu_falta1">Due in %1$s · 1 month to go</string>
+    <string name="bo_anu_cuota">set aside %1$s a month</string>
+    <string name="bo_anu_total">Per year: %1$s · set aside %2$s every month in the Yearly reserve</string>
+    <string name="bo_anu_quitado">You removed “%1$s”</string>
+    <string name="bo_anu_listo">%1$s: set aside %2$s every month in the Yearly reserve</string>
+    <string name="bo_anu_quitar">Remove</string>
 </resources>

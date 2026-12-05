@@ -3520,4 +3520,18 @@
     <string name="cu_cat_gas_diversion">娱乐</string>
     <string name="cu_cat_gas_compras">个人购物</string>
     <string name="cu_cat_aho_reserva">年度储备</string>
+    <string name="bo_anu_tit">每年一次的支出</string>
+    <string name="bo_anu_intro">车险、年检、学费、房产税……应用会把它们分成 12 份，告诉你每月该往「年度储备」里存多少。这样到期时，钱已经准备好了。</string>
+    <string name="bo_anu_nombre">车险、学费、房产税……</string>
+    <string name="bo_anu_valor">每年金额</string>
+    <string name="bo_anu_mes">付款月份</string>
+    <string name="bo_anu_agregar">添加年度支出</string>
+    <string name="bo_anu_este_mes">本月到期</string>
+    <string name="bo_anu_falta">%1$s到期 · 还有 %2$d 个月</string>
+    <string name="bo_anu_falta1">%1$s到期 · 还有 1 个月</string>
+    <string name="bo_anu_cuota">每月存 %1$s</string>
+    <string name="bo_anu_total">每年：%1$s · 每月往年度储备存 %2$s</string>
+    <string name="bo_anu_quitado">已删除「%1$s」</string>
+    <string name="bo_anu_listo">%1$s：每月往年度储备存 %2$s</string>
+    <string name="bo_anu_quitar">删除</string>
 </resources>

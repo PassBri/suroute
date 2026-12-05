@@ -3520,4 +3520,18 @@
     <string name="cu_cat_gas_diversion">Freizeit</string>
     <string name="cu_cat_gas_compras">Persönliche Einkäufe</string>
     <string name="cu_cat_aho_reserva">Jahresrücklage</string>
+    <string name="bo_anu_tit">Einmal im Jahr</string>
+    <string name="bo_anu_intro">Kfz-Versicherung, TÜV, Schulgeld, Grundsteuer… Die App teilt sie durch 12 und sagt dir, wie viel du jeden Monat in die Jahresrücklage legen solltest. So ist das Geld da, wenn sie fällig werden.</string>
+    <string name="bo_anu_nombre">Kfz-Versicherung, Schulgeld, Grundsteuer…</string>
+    <string name="bo_anu_valor">Betrag pro Jahr</string>
+    <string name="bo_anu_mes">Fälligkeitsmonat</string>
+    <string name="bo_anu_agregar">Jahresausgabe hinzufügen</string>
+    <string name="bo_anu_este_mes">Diesen Monat fällig</string>
+    <string name="bo_anu_falta">Fällig im %1$s · noch %2$d Monate</string>
+    <string name="bo_anu_falta1">Fällig im %1$s · noch 1 Monat</string>
+    <string name="bo_anu_cuota">leg %1$s im Monat zurück</string>
+    <string name="bo_anu_total">Pro Jahr: %1$s · leg jeden Monat %2$s in die Jahresrücklage</string>
+    <string name="bo_anu_quitado">Du hast „%1$s“ entfernt</string>
+    <string name="bo_anu_listo">%1$s: leg jeden Monat %2$s in die Jahresrücklage</string>
+    <string name="bo_anu_quitar">Entfernen</string>
 </resources>
