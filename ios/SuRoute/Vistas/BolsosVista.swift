@@ -7,6 +7,8 @@ import SwiftUI
 @MainActor
 enum Bolsos {
     static func topes() -> [String: Double] { Fin.shared.json("fin#topes", [String: Double].self) ?? [:] }
+    /// Bolsillos de gasto «fijo cada mes» (fin#fijosbol); sin elegir, las deudas. En el plan del informe no se recortan.
+    static func fijos() -> [String] { Fin.shared.json("fin#fijosbol", [String].self) ?? ["gas:deudas"] }
     static func ponerTope(_ k: String, _ v: Double) {
         var x = topes(); if v > 0 { x[k] = (v * 100).rounded() / 100 } else { x.removeValue(forKey: k) }
         Fin.shared.guardarJSON("fin#topes", x.isEmpty ? nil : x)
@@ -38,6 +40,7 @@ enum Bolsos {
     /// «Págate primero»: el porcentaje de lo que entra que va primero a ahorro e inversión ("fin#pagate"; 10 si no se eligió).
     static var pctPagate: Int { let v = Int(Almacen.shared.respuesta("fin#pagate")) ?? 0; return (1...50).contains(v) ? v : 10 }
     static func ponerPagate(_ p: Int) { Fin.shared.guardar("fin#pagate", String(p)) }
+    static func alternarFijo(_ k: String) { let l = fijos(); Fin.shared.guardarJSON("fin#fijosbol", l.contains(k) ? l.filter { $0 != k } : l + [k]) }
     /// Los conceptos que ya se usaron en un bolsillo (los más repetidos primero), para sugerirlos al anotar.
     static func conceptos(_ t: TipoMov, _ c: String) -> [String] {
         var cuenta: [String: Int] = [:]
@@ -195,6 +198,10 @@ private struct BolsilloFila: View {
                     .background(Tema.hoja2, in: RoundedRectangle(cornerRadius: 10)).overlay(RoundedRectangle(cornerRadius: 10).stroke(Tema.linea))
                     .focused($editando)
                     .onChange(of: editando) { _, e in if !e { let n = Plata.leer(texto); if n != manual { Bolsos.ponerTope("\(t.rawValue):\(c)", n) } } }
+                // «Fijo cada mes»: en el plan del informe este bolsillo no se recorta (por defecto, las deudas)
+                if t == .gas { let fijo = Bolsos.fijos().contains("gas:\(c)")
+                    Button { Bolsos.alternarFijo("gas:\(c)") } label: { Image(systemName: fijo ? "pin.fill" : "pin").foregroundStyle(fijo ? Tema.burdeos : Tema.tintaSuave).frame(width: 44, height: 44) }
+                        .accessibilityLabel(L("bo_fijo")).accessibilityValue(fijo ? L("bo_fijo_d") : "").accessibilityAddTraits(fijo ? .isSelected : []) }
                 Button { Bolsos.duplicar(t, c) } label: { Image(systemName: "plus.square.on.square").frame(width: 44, height: 44) }
                     .accessibilityLabel(L("bo_duplicar"))
                 if c != "otro" {

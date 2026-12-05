@@ -28799,6 +28799,160 @@
     }
    }
   },
+  "bo_fijo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ثابت كل شهر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jeden Monat fix"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fixed every month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fijo cada mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fixe chaque mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हर महीने तय"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fisso ogni mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "毎月固定"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "매달 고정"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fixo todo mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Фиксированный каждый месяц"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每月固定"
+     }
+    }
+   }
+  },
+  "bo_fijo_d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يُخفَّض في خطتك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wird in deinem Plan nicht gekürzt"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Not cut in your plan"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No se recorta en tu plan"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "N’est pas réduit dans ton plan"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपकी योजना में नहीं घटेगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Non si taglia nel tuo piano"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "プランで削らない"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "계획에서 줄이지 않아요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não é cortado no seu plano"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Не сокращается в вашем плане"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "在你的计划中不会削减"
+     }
+    }
+   }
+  },
   "bo_intro": {
    "extractionState": "manual",
    "localizations": {
@@ -161594,73 +161748,150 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "مصروفات السنة، شهريًا"
+      "value": "مصاريف مرة في السنة"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Jahresausgaben pro Monat"
+      "value": "Einmal im Jahr"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Yearly expenses, per month"
+      "value": "Once-a-year expenses"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Gastos del año, por mes"
+      "value": "Gastos de una vez al año"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Dépenses annuelles, par mois"
+      "value": "Dépenses annuelles"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "सालाना खर्च, हर महीने"
+      "value": "साल में एक बार के खर्च"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Spese annuali, al mese"
+      "value": "Spese una volta l’anno"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "年間支出（月あたり）"
+      "value": "年に一度の支出"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "연간 지출(월 기준)"
+      "value": "1년에 한 번 지출"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Gastos do ano, por mês"
+      "value": "Gastos de uma vez por ano"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ежегодные расходы в месяц"
+      "value": "Разовые годовые расходы"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "年度支出（每月）"
+      "value": "一年一次的开支"
+     }
+    }
+   }
+  },
+  "hb_anual_d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التأمين والرسوم الدراسية والضرائب… مقسومة على 12"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Versicherung, Studiengebühr, Grundsteuer… durch 12 geteilt"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Insurance, tuition, property tax… split into 12"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "SOAT, matrícula, predial… divididos en 12"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Assurance, inscription, taxe foncière… divisés par 12"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बीमा, फ़ीस, संपत्ति कर… 12 में बाँटे"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Assicurazione, iscrizione, tasse… divise per 12"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "保険、授業料、固定資産税…を12で割った額"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "보험, 등록금, 재산세… 12로 나눈 금액"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seguro, matrícula, IPTU… divididos em 12"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Страховка, учёба, налоги… разделённые на 12"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "保险、学费、房产税……分摊到 12 个月"
      }
     }
    }
@@ -162518,73 +162749,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "قسط ثابت"
+      "value": "ثابت كل شهر"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "feste Rate"
+      "value": "jeden Monat fix"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "fixed payment"
+      "value": "fixed monthly"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "cuota fija"
+      "value": "fijo cada mes"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "mensualité fixe"
+      "value": "fixe chaque mois"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "तय किस्त"
+      "value": "हर महीने तय"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "rata fissa"
+      "value": "fisso ogni mese"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "固定返済"
+      "value": "毎月固定"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "고정 상환"
+      "value": "매달 고정"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "parcela fixa"
+      "value": "fixo todo mês"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "фикс. платёж"
+      "value": "фикс. ежемесячно"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "固定还款"
+      "value": "每月固定"
      }
     }
    }
@@ -162826,73 +163057,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "يجب أن تتسع الأساسيات في 50% مما يدخل والمتغيرات في 30% (و20% الباقية لمستقبلك). إذا تجاوزت حقيبة حدها، ينخفض سقف كل جيب فيها بالنسبة نفسها؛ وتبقى أقساط الديون ثابتة."
+      "value": "يجب أن تتسع الأساسيات في 50% مما يدخل والمتغيرات في 30% (و20% الباقية لمستقبلك). إذا تجاوزت حقيبة حدها، ينخفض سقف كل جيب فيها بالنسبة نفسها. الجيوب المعلّمة «ثابت كل شهر» (الدبوس في جبلك) لا تُخفَّض."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Das Wesentliche sollte in 50 % der Einnahmen passen und das Variable in 30 % (die restlichen 20 % sind für deine Zukunft). Überschreitet ein Rucksack das, sinkt sein Limit für jedes Fach im gleichen Verhältnis; Kreditraten bleiben fest."
+      "value": "Das Wesentliche sollte in 50 % der Einnahmen passen und das Variable in 30 % (die restlichen 20 % sind für deine Zukunft). Überschreitet ein Rucksack das, sinkt sein Limit für jedes Fach im gleichen Verhältnis. Fächer mit „jeden Monat fix“ (die Nadel auf deinem Berg) werden nicht gekürzt."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Essentials should fit in 50% of what comes in and variable spending in 30% (the remaining 20% is for your future). If a backpack goes over, its cap drops for each pocket in the same proportion; debt payments stay fixed."
+      "value": "Essentials should fit in 50% of what comes in and variable spending in 30% (the remaining 20% is for your future). If a backpack goes over, its cap drops for each pocket in the same proportion. Pockets marked “fixed every month” (the pin on your mountain) are not cut."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Lo esencial debe caber en el 50 % de lo que entra y lo variable en el 30 % (el 20 % restante es para tu futuro). Si una mochila se pasa, su tope baja a cada bolsillo en la misma proporción; las cuotas de deudas quedan fijas."
+      "value": "Lo esencial debe caber en el 50 % de lo que entra y lo variable en el 30 % (el 20 % restante es para tu futuro). Si una mochila se pasa, su tope baja a cada bolsillo en la misma proporción. Los bolsillos marcados «fijo cada mes» (con el pin en tu montaña) no se recortan."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "L’essentiel doit tenir dans 50 % de ce qui rentre et le variable dans 30 % (les 20 % restants sont pour ton avenir). Si un sac dépasse, son plafond baisse pour chaque poche dans la même proportion ; les mensualités de dettes restent fixes."
+      "value": "L’essentiel doit tenir dans 50 % de ce qui rentre et le variable dans 30 % (les 20 % restants sont pour ton avenir). Si un sac dépasse, son plafond baisse pour chaque poche dans la même proportion . Les poches marquées « fixe chaque mois » (l’épingle sur ta montagne) ne sont pas réduites."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "ज़रूरी खर्च आय के 50% में और बदलते खर्च 30% में समाने चाहिए (बाकी 20% आपके भविष्य के लिए)। अगर कोई थैला सीमा से ऊपर जाए, तो उसकी हर जेब की सीमा उसी अनुपात में घटती है; कर्ज़ की किस्तें तय रहती हैं।"
+      "value": "ज़रूरी खर्च आय के 50% में और बदलते खर्च 30% में समाने चाहिए (बाकी 20% आपके भविष्य के लिए)। अगर कोई थैला सीमा से ऊपर जाए, तो उसकी हर जेब की सीमा उसी अनुपात में घटती है। «हर महीने तय» वाली जेबें (आपके पर्वत पर पिन) नहीं घटतीं।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "L’essenziale deve stare nel 50 % di ciò che entra e il variabile nel 30 % (il restante 20 % è per il tuo futuro). Se uno zaino sfora, il suo limite scende per ogni tasca nella stessa proporzione; le rate dei debiti restano fisse."
+      "value": "L’essenziale deve stare nel 50 % di ciò che entra e il variabile nel 30 % (il restante 20 % è per il tuo futuro). Se uno zaino sfora, il suo limite scende per ogni tasca nella stessa proporzione. Le tasche segnate «fisso ogni mese» (la puntina sulla tua montagna) non si tagliano."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "必需の支出は収入の50%、変動する支出は30%に収めましょう（残り20%は将来のため）。リュックが超えたら、各ポケットの上限を同じ割合で下げます。借金の返済額は固定です。"
+      "value": "必需の支出は収入の50%、変動する支出は30%に収めましょう（残り20%は将来のため）。リュックが超えたら、各ポケットの上限を同じ割合で下げます。「毎月固定」にしたポケット（山のピン）は削りません。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "필수 지출은 수입의 50%, 변동 지출은 30% 안에 들어가야 해요(나머지 20%는 미래를 위해). 가방이 넘치면 각 주머니의 한도를 같은 비율로 낮추고, 부채 상환액은 그대로 둡니다."
+      "value": "필수 지출은 수입의 50%, 변동 지출은 30% 안에 들어가야 해요(나머지 20%는 미래를 위해). 가방이 넘치면 각 주머니의 한도를 같은 비율로 낮춰요. ‘매달 고정’으로 표시한 주머니(산의 핀)는 줄이지 않아요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "O essencial deve caber em 50 % do que entra e o variável em 30 % (os 20 % restantes são para o seu futuro). Se uma mochila passa do limite, o teto baixa em cada bolso na mesma proporção; as parcelas de dívidas ficam fixas."
+      "value": "O essencial deve caber em 50 % do que entra e o variável em 30 % (os 20 % restantes são para o seu futuro). Se uma mochila passa do limite, o teto baixa em cada bolso na mesma proporção. Os bolsos marcados como «fixo todo mês» (o alfinete na sua montanha) não são cortados."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Необходимое должно укладываться в 50 % поступлений, переменное — в 30 % (оставшиеся 20 % — для вашего будущего). Если рюкзак выходит за предел, лимит каждого кармана снижается в той же пропорции; платежи по долгам остаются неизменными."
+      "value": "Необходимое должно укладываться в 50 % поступлений, переменное — в 30 % (оставшиеся 20 % — для вашего будущего). Если рюкзак выходит за предел, лимит каждого кармана снижается в той же пропорции. Карманы с отметкой «фиксированный каждый месяц» (булавка на вашей горе) не сокращаются."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "必需开支应控制在收入的 50% 以内，可变开支在 30% 以内（剩下的 20% 留给未来）。如果某个背包超出，其每个口袋的上限按同一比例下调；债务还款保持不变。"
+      "value": "必需开支应控制在收入的 50% 以内，可变开支在 30% 以内（剩下的 20% 留给未来）。如果某个背包超出，其每个口袋的上限按同一比例下调。标为“每月固定”的口袋（你的山上的图钉）不会削减。"
      }
     }
    }
@@ -163124,6 +163355,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "可变 · 黄色背包"
+     }
+    }
+   }
+  },
+  "hb_g_nota": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مع مصاريفك الثابتة لا تنزل هذه الحقيبة إلى %1$ld%%: راجع إحداها (الإيجار، باقة الهاتف، دَين)."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mit deinen Fixkosten kommt dieser Rucksack nicht auf %1$ld %%: Prüfe einen davon (Miete, Handyvertrag, einen Kredit)."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "With your fixed pockets this backpack can’t get down to %1$ld%%: review one of them (rent, phone plan, a debt)."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Con tus fijos esta mochila no alcanza a bajar al %1$ld %%: revisa uno de ellos (arriendo, plan de celular, una deuda)."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Avec tes dépenses fixes, ce sac ne peut pas descendre à %1$ld %% : revois-en une (loyer, forfait, une dette)."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "तय खर्चों के कारण यह थैला %1$ld%% तक नहीं आ पाता: इनमें से किसी एक की समीक्षा करें (किराया, फ़ोन प्लान, कोई कर्ज़)।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Con le tue spese fisse questo zaino non riesce a scendere al %1$ld %%: rivedine una (affitto, piano telefonico, un debito)."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "固定費があるため、このリュックは %1$ld%% まで下げられません。どれかを見直しましょう（家賃、携帯プラン、借金）。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "고정 지출 때문에 이 가방은 %1$ld%%까지 내려가지 않아요: 그중 하나를 점검하세요(월세, 휴대폰 요금제, 부채)."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Com seus fixos esta mochila não consegue baixar para %1$ld %%: revise um deles (aluguel, plano de celular, uma dívida)."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "С вашими фиксированными расходами этот рюкзак не опустится до %1$ld %%: пересмотрите один из них (аренда, тариф, долг)."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "有了这些固定开支，这个背包降不到 %1$ld%%：检查其中一项（房租、手机套餐、一笔债务）。"
      }
     }
    }

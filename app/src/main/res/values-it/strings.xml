@@ -3543,12 +3543,12 @@
     <string name="hb_costo_t">Il tuo costo della vita</string>
     <string name="hb_basico">Di base (l’essenziale)</string>
     <string name="hb_completo">Completo (essenziale + variabile)</string>
-    <string name="hb_anual">Spese annuali, al mese</string>
+    <string name="hb_anual">Spese una volta l’anno</string>
     <string name="hb_real">Costo della vita reale</string>
     <string name="hb_pct">È il %1$d %% di ciò che entra</string>
     <string name="hb_fondo">Il tuo fondo di emergenza copre %1$s mesi di essenziale (obiettivo: da 3 a 6).</string>
     <string name="hb_div_t">Come dividere le tue spese</string>
-    <string name="hb_div_d">L’essenziale deve stare nel 50 % di ciò che entra e il variabile nel 30 % (il restante 20 % è per il tuo futuro). Se uno zaino sfora, il suo limite scende per ogni tasca nella stessa proporzione; le rate dei debiti restano fisse.</string>
+    <string name="hb_div_d">L’essenziale deve stare nel 50 % di ciò che entra e il variabile nel 30 % (il restante 20 % è per il tuo futuro). Se uno zaino sfora, il suo limite scende per ogni tasca nella stessa proporzione. Le tasche segnate «fisso ogni mese» (la puntina sulla tua montagna) non si tagliano.</string>
     <string name="hb_c_bolsillo">Tasca</string>
     <string name="hb_c_real">Al mese</string>
     <string name="hb_c_pct">Del tuo reddito</string>
@@ -3672,5 +3672,9 @@
     <string name="hb_ideal">ideale fino al %1$d %%</string>
     <string name="hb_baja">riduci di %1$s</string>
     <string name="hb_va_bien">va bene</string>
-    <string name="hb_cuota_fija">rata fissa</string>
+    <string name="hb_cuota_fija">fisso ogni mese</string>
+    <string name="hb_anual_d">Assicurazione, iscrizione, tasse… divise per 12</string>
+    <string name="bo_fijo">Fisso ogni mese</string>
+    <string name="bo_fijo_d">Non si taglia nel tuo piano</string>
+    <string name="hb_g_nota">Con le tue spese fisse questo zaino non riesce a scendere al %1$d %%: rivedine una (affitto, piano telefonico, un debito).</string>
 </resources>

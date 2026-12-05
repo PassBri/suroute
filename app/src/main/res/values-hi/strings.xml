@@ -3543,12 +3543,12 @@
     <string name="hb_costo_t">आपकी जीवन-लागत</string>
     <string name="hb_basico">बुनियादी (ज़रूरी)</string>
     <string name="hb_completo">पूरी (ज़रूरी + बदलने वाले)</string>
-    <string name="hb_anual">सालाना खर्च, हर महीने</string>
+    <string name="hb_anual">साल में एक बार के खर्च</string>
     <string name="hb_real">असली जीवन-लागत</string>
     <string name="hb_pct">यह आय का %1$d%% है</string>
     <string name="hb_fondo">आपका आपात कोष ज़रूरी खर्चों के %1$s महीने संभालता है (लक्ष्य: 3 से 6)।</string>
     <string name="hb_div_t">अपने खर्च कैसे बाँटें</string>
-    <string name="hb_div_d">ज़रूरी खर्च आय के 50% में और बदलते खर्च 30% में समाने चाहिए (बाकी 20% आपके भविष्य के लिए)। अगर कोई थैला सीमा से ऊपर जाए, तो उसकी हर जेब की सीमा उसी अनुपात में घटती है; कर्ज़ की किस्तें तय रहती हैं।</string>
+    <string name="hb_div_d">ज़रूरी खर्च आय के 50% में और बदलते खर्च 30% में समाने चाहिए (बाकी 20% आपके भविष्य के लिए)। अगर कोई थैला सीमा से ऊपर जाए, तो उसकी हर जेब की सीमा उसी अनुपात में घटती है। «हर महीने तय» वाली जेबें (आपके पर्वत पर पिन) नहीं घटतीं।</string>
     <string name="hb_c_bolsillo">जेब</string>
     <string name="hb_c_real">हर महीने</string>
     <string name="hb_c_pct">आय का</string>
@@ -3672,5 +3672,9 @@
     <string name="hb_ideal">आदर्श %1$d%% तक</string>
     <string name="hb_baja">%1$s घटाएँ</string>
     <string name="hb_va_bien">ठीक है</string>
-    <string name="hb_cuota_fija">तय किस्त</string>
+    <string name="hb_cuota_fija">हर महीने तय</string>
+    <string name="hb_anual_d">बीमा, फ़ीस, संपत्ति कर… 12 में बाँटे</string>
+    <string name="bo_fijo">हर महीने तय</string>
+    <string name="bo_fijo_d">आपकी योजना में नहीं घटेगा</string>
+    <string name="hb_g_nota">तय खर्चों के कारण यह थैला %1$d%% तक नहीं आ पाता: इनमें से किसी एक की समीक्षा करें (किराया, फ़ोन प्लान, कोई कर्ज़)।</string>
 </resources>

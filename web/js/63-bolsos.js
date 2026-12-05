@@ -25,6 +25,10 @@ function guardarQuitados(t, l) {
   if (l.length) q[t] = l; else delete q[t];
   responder(ASC.WB, "fin#quitados", Object.keys(q).length ? JSON.stringify(q) : "");
 }
+/** Bolsillos de gasto marcados «fijo cada mes» (fin#fijosbol: ["gas:hogar", …]). Sin elegir, las deudas son fijas.
+ *  En «Cómo dividir tus gastos» del informe no se recortan: el ajuste se reparte entre los demás. */
+function fijosBolFin() { try { const v = JSON.parse(respuesta("fin#fijosbol") || "null"); return Array.isArray(v) ? v : ["gas:deudas"]; } catch { return ["gas:deudas"]; } }
+window.fijosBolFin = fijosBolFin;
 function topesFin() { try { return JSON.parse(respuesta("fin#topes") || "{}") || {}; } catch { return {}; } }
 function ponerTope(k, v) {
   const tp = topesFin(); if (v > 0) tp[k] = Math.round(v * 100) / 100; else delete tp[k];
@@ -167,7 +171,7 @@ window.bolsosHoja = function (ym, s, meses = 1, enAnio = false) {
         <div class="bl-cifra"><b>${plata(v)}</b>${tope ? `<small>de ${plata(tope)}</small>` : ""}</div>
         ${anual ? "" : `<label class="bl-tope"><span class="oculto">${esTope ? "Tope" : "Meta"} de ${esc(n)} cada mes</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="${auto && !tp[k] ? numAsc(auto) : esTope ? "Tope" : "Meta"}"
           value="${tp[k] ? numAsc(tp[k]) : ""}" data-acc-change="bolTope" data-arg="${k}"></label>`}
-        ${anual ? "" : `<span class="bl-acc"><button type="button" class="rb" data-acc="bolDuplicar" data-arg="${k}" aria-label="Duplicar ${esc(n)}" title="Duplicar">${ic("copiar")}</button>
+        ${anual ? "" : `<span class="bl-acc">${esTope ? (f => `<button type="button" class="rb bl-fijo${f ? " on" : ""}" data-acc="bolFijo" data-arg="${k}" aria-pressed="${f}" aria-label="${esc(n)}: fijo cada mes" title="${f ? "Fijo cada mes (no se recorta en el plan)" : "Marcar como fijo cada mes"}">${ic("pin")}</button>`)(fijosBolFin().includes(k)) : ""}<button type="button" class="rb" data-acc="bolDuplicar" data-arg="${k}" aria-label="Duplicar ${esc(n)}" title="Duplicar">${ic("copiar")}</button>
           ${otro ? "" : `<button type="button" class="rb" data-acc="bolEliminar" data-arg="${k}" aria-label="Eliminar ${esc(n)}" title="Eliminar">${ic("borrar")}</button>`}</span>`}
         ${tope ? `<span class="bl-barra" role="img" aria-label="${Math.round(v / tope * 100)} % ${esTope ? "del tope" : "de la meta"}"><i style="width:${(e.pct * 100).toFixed(1)}%"></i></span>` : ""}</li>`;
     }).join("");
@@ -189,6 +193,11 @@ window.bolsosHoja = function (ym, s, meses = 1, enAnio = false) {
 Object.assign(ACC, {
   bolPagate(el) { responder(ASC.WB, "fin#pagate", String(Number(el.value) || 10)); toast(`Te pagas primero el ${el.value} % de lo que entra`); },
   bolEstilo(_, k) { elegirEstiloBol(k); },
+  bolFijo(_, k) {
+    const l = fijosBolFin(), on = !l.includes(k), n = catDe(...k.split(":"))?.[1] || k;
+    responder(ASC.WB, "fin#fijosbol", JSON.stringify(on ? [...l, k] : l.filter(x => x !== k)));
+    toast(on ? `${n}: fijo cada mes. En tu plan no se recorta.` : `${n} ya no es fijo`);
+  },
   bolAbrir(_, t) { const a = estado.bolsosAbiertos || (estado.bolsosAbiertos = {}); a[t] = !a[t]; pintarDetalle(); },
   bolTope(el, k) {
     const v = Math.abs(montoFin(el.value)); ponerTope(k, v);

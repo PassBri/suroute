@@ -3545,12 +3545,12 @@
     <string name="hb_costo_t">Ваша стоимость жизни</string>
     <string name="hb_basico">Базовая (необходимое)</string>
     <string name="hb_completo">Полная (необходимое + переменное)</string>
-    <string name="hb_anual">Ежегодные расходы в месяц</string>
+    <string name="hb_anual">Разовые годовые расходы</string>
     <string name="hb_real">Реальная стоимость жизни</string>
     <string name="hb_pct">Это %1$d %% от доходов</string>
     <string name="hb_fondo">Резервного фонда хватит на %1$s мес. необходимых расходов (цель: от 3 до 6).</string>
     <string name="hb_div_t">Как распределить расходы</string>
-    <string name="hb_div_d">Необходимое должно укладываться в 50 % поступлений, переменное — в 30 % (оставшиеся 20 % — для вашего будущего). Если рюкзак выходит за предел, лимит каждого кармана снижается в той же пропорции; платежи по долгам остаются неизменными.</string>
+    <string name="hb_div_d">Необходимое должно укладываться в 50 % поступлений, переменное — в 30 % (оставшиеся 20 % — для вашего будущего). Если рюкзак выходит за предел, лимит каждого кармана снижается в той же пропорции. Карманы с отметкой «фиксированный каждый месяц» (булавка на вашей горе) не сокращаются.</string>
     <string name="hb_c_bolsillo">Карман</string>
     <string name="hb_c_real">В месяц</string>
     <string name="hb_c_pct">От дохода</string>
@@ -3674,5 +3674,9 @@
     <string name="hb_ideal">в идеале до %1$d %%</string>
     <string name="hb_baja">сократить на %1$s</string>
     <string name="hb_va_bien">в норме</string>
-    <string name="hb_cuota_fija">фикс. платёж</string>
+    <string name="hb_cuota_fija">фикс. ежемесячно</string>
+    <string name="hb_anual_d">Страховка, учёба, налоги… разделённые на 12</string>
+    <string name="bo_fijo">Фиксированный каждый месяц</string>
+    <string name="bo_fijo_d">Не сокращается в вашем плане</string>
+    <string name="hb_g_nota">С вашими фиксированными расходами этот рюкзак не опустится до %1$d %%: пересмотрите один из них (аренда, тариф, долг).</string>
 </resources>

@@ -24,6 +24,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
@@ -184,6 +186,11 @@ private fun Bolsillo(t: Tipo, c: String, mo: Mochila?, v: Double, tope: Double, 
             OutlinedTextField(texto, { texto = it.take(16) }, singleLine = true, placeholder = { Text(if (manual <= 0 && tope > 0) Cuentas.numero(tope) else stringResource(if (esGasto) R.string.bo_tope else R.string.bo_meta), Modifier.fillMaxWidth(), textAlign = TextAlign.End) },
                 textStyle = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.End), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.weight(1f).onFocusChanged { f -> if (!f.isFocused) { val n = kotlin.math.abs(Finanzas.monto(texto)); if (n != manual) vm.ponerTope(t, c, n) } })
+            // «Fijo cada mes»: en el plan del informe este bolsillo no se recorta (por defecto, las deudas)
+            if (esGasto) { val fijo = "gas:$c" in libro.fijosBol
+                IconToggleButton(fijo, { vm.alternarFijo("gas:$c", it) }) {
+                    Icon(Icons.Filled.PushPin, stringResource(R.string.bo_fijo) + (if (fijo) " · " + stringResource(R.string.bo_fijo_d) else ""),
+                        tint = if (fijo) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = .5f)) } }
             IconButton(onClick = { vm.duplicarBolsillo(t, c, nombre) { i -> if (i == 1) ctx.getString(R.string.bo_copia) else ctx.getString(R.string.bo_copia_n, i) }
                 ?.let { com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(ctx.getString(R.string.bo_creado, it)) } }) {
                 Icon(Icons.Filled.ContentCopy, stringResource(R.string.bo_duplicar)) }

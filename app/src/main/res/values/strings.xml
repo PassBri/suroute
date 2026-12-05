@@ -3552,12 +3552,12 @@
     <string name="hb_costo_t">Tu costo de vida</string>
     <string name="hb_basico">Básico (lo esencial)</string>
     <string name="hb_completo">Completo (esencial + variable)</string>
-    <string name="hb_anual">Gastos del año, por mes</string>
+    <string name="hb_anual">Gastos de una vez al año</string>
     <string name="hb_real">Costo de vida real</string>
     <string name="hb_pct">Es el %1$d %% de lo que entra</string>
     <string name="hb_fondo">Tu fondo de emergencia cubre %1$s meses de lo esencial (meta: de 3 a 6).</string>
     <string name="hb_div_t">Cómo dividir tus gastos</string>
-    <string name="hb_div_d">Lo esencial debe caber en el 50 % de lo que entra y lo variable en el 30 % (el 20 % restante es para tu futuro). Si una mochila se pasa, su tope baja a cada bolsillo en la misma proporción; las cuotas de deudas quedan fijas.</string>
+    <string name="hb_div_d">Lo esencial debe caber en el 50 % de lo que entra y lo variable en el 30 % (el 20 % restante es para tu futuro). Si una mochila se pasa, su tope baja a cada bolsillo en la misma proporción. Los bolsillos marcados «fijo cada mes» (con el pin en tu montaña) no se recortan.</string>
     <string name="hb_c_bolsillo">Bolsillo</string>
     <string name="hb_c_real">Al mes</string>
     <string name="hb_c_pct">De tu ingreso</string>
@@ -3681,5 +3681,9 @@
     <string name="hb_ideal">ideal hasta %1$d %%</string>
     <string name="hb_baja">baja %1$s</string>
     <string name="hb_va_bien">va bien</string>
-    <string name="hb_cuota_fija">cuota fija</string>
+    <string name="hb_cuota_fija">fijo cada mes</string>
+    <string name="hb_anual_d">SOAT, matrícula, predial… divididos en 12</string>
+    <string name="bo_fijo">Fijo cada mes</string>
+    <string name="bo_fijo_d">No se recorta en tu plan</string>
+    <string name="hb_g_nota">Con tus fijos esta mochila no alcanza a bajar al %1$d %%: revisa uno de ellos (arriendo, plan de celular, una deuda).</string>
 </resources>

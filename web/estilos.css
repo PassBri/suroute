@@ -6695,3 +6695,8 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .bp-escala li.ok { background: color-mix(in srgb, var(--m-verde) 14%, var(--hoja)); }
 .bp-escala li svg { position: absolute; top: 5px; right: 5px; width: 14px; height: 14px; color: var(--m-verde); }
 @media (max-width: 480px) { .bp-escala { grid-template-columns: 1fr 1fr; } }
+
+/* Bolsillo «fijo cada mes»: el pin queda encendido */
+.bl-fijo { opacity: .45; }
+.bl-fijo.on { opacity: 1; color: var(--burdeos); }
+@media (hover: hover) and (pointer: fine) { .bl-fijo:hover { opacity: 1; } }

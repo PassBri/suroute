@@ -3543,12 +3543,12 @@
     <string name="hb_costo_t">你的生活成本</string>
     <string name="hb_basico">基本（必需）</string>
     <string name="hb_completo">完整（必需 + 可变）</string>
-    <string name="hb_anual">年度支出（每月）</string>
+    <string name="hb_anual">一年一次的开支</string>
     <string name="hb_real">真实生活成本</string>
     <string name="hb_pct">占收入的 %1$d%%</string>
     <string name="hb_fondo">你的应急基金可支撑 %1$s 个月的必需开支（目标：3 到 6 个月）。</string>
     <string name="hb_div_t">如何分配你的支出</string>
-    <string name="hb_div_d">必需开支应控制在收入的 50% 以内，可变开支在 30% 以内（剩下的 20% 留给未来）。如果某个背包超出，其每个口袋的上限按同一比例下调；债务还款保持不变。</string>
+    <string name="hb_div_d">必需开支应控制在收入的 50% 以内，可变开支在 30% 以内（剩下的 20% 留给未来）。如果某个背包超出，其每个口袋的上限按同一比例下调。标为“每月固定”的口袋（你的山上的图钉）不会削减。</string>
     <string name="hb_c_bolsillo">口袋</string>
     <string name="hb_c_real">每月</string>
     <string name="hb_c_pct">占收入</string>
@@ -3672,5 +3672,9 @@
     <string name="hb_ideal">理想不超过 %1$d%%</string>
     <string name="hb_baja">减少 %1$s</string>
     <string name="hb_va_bien">良好</string>
-    <string name="hb_cuota_fija">固定还款</string>
+    <string name="hb_cuota_fija">每月固定</string>
+    <string name="hb_anual_d">保险、学费、房产税……分摊到 12 个月</string>
+    <string name="bo_fijo">每月固定</string>
+    <string name="bo_fijo_d">在你的计划中不会削减</string>
+    <string name="hb_g_nota">有了这些固定开支，这个背包降不到 %1$d%%：检查其中一项（房租、手机套餐、一笔债务）。</string>
 </resources>

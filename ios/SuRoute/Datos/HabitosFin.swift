@@ -27,18 +27,18 @@ enum HabitosFin {
         // Cómo dividir (igual que la web): lo esencial cabe en el 50 % de lo que entra y lo variable en el 30 %. Si una mochila se pasa,
         // el tope baja a cada bolsillo en la misma proporción; las cuotas de deudas quedan fijas.
         func mil(_ v: Double) -> Double { (v / 1000).rounded() * 1000 }
-        struct Fila { let c: String, nom: String, real: Double, verde: Bool; var tope = 0.0; var fija: Bool { c == "deudas" }; var exceso: Double { max(0, real - tope) } }
-        struct Grupo { let verde: Bool, cuota: Double, real: Double, limite: Double, filas: [Fila] }
-        let base = gasCats.map { c in Fila(c: c, nom: TipoMov.gas.nombreCat(c), real: ((cat["gas:\(c)"] ?? 0) / n).rounded(), verde: Mochilas.de(c) == "verde") }.filter { $0.real > 0 }
+        struct Fila { let c: String, nom: String, real: Double, verde: Bool, fija: Bool; var tope = 0.0; var exceso: Double { max(0, real - tope) } }
+        struct Grupo { let verde: Bool, cuota: Double, real: Double, limite: Double, filas: [Fila]; var topes: Double { filas.reduce(0) { $0 + $1.tope } } }
+        let base = gasCats.map { c in Fila(c: c, nom: TipoMov.gas.nombreCat(c), real: ((cat["gas:\(c)"] ?? 0) / n).rounded(), verde: Mochilas.de(c) == "verde", fija: Bolsos.fijos().contains("gas:\(c)")) }.filter { $0.real > 0 }
         let grupos: [Grupo] = [(true, 0.5), (false, 0.3)].map { v, cuota in
             var xs = base.filter { $0.verde == v }; let real = xs.reduce(0) { $0 + $1.real }, limite = cuota * ing, fijo = xs.filter { $0.fija }.reduce(0) { $0 + $1.real }
             let f = ing > 0 && real > limite ? max(0, limite - fijo) / max(1, real - fijo) : 1
-            for i in xs.indices { xs[i].tope = ing == 0 || xs[i].fija ? xs[i].real : mil(xs[i].real * f) }
+            for i in xs.indices { xs[i].tope = ing == 0 || xs[i].fija ? xs[i].real : mil(xs[i].real * max(f, 0.5)) }   // no se recorta más de la mitad de un bolsillo
             return Grupo(verde: v, cuota: cuota, real: real, limite: limite, filas: xs.sorted { $0.real > $1.real })
         }
         let filas = grupos.flatMap { $0.filas }
         var h = "<h3 class=\"hb-h\">\(g("hb_costo_t"))</h3><div class=\"hb-kpis\">"
-        for (k, v) in [("hb_basico", basico), ("hb_completo", completo), ("hb_anual", reserva)] { h += "<div><span>\(g(k))</span><b>\(esc(P(v.rounded())))</b></div>" }
+        for (k, v) in [("hb_basico", basico), ("hb_completo", completo), ("hb_anual", reserva)] { h += "<div><span>\(g(k))</span><b>\(esc(P(v.rounded())))</b>\(k == "hb_anual" ? "<small>\(g("hb_anual_d"))</small>" : "")</div>" }
         h += "<div class=\"real\"><span>\(g("hb_real"))</span><b>\(esc(P(real.rounded())))</b>\(ing > 0 ? "<small>\(g("hb_pct", pct(real / ing)))</small>" : "")</div></div>"
         h += "<p class=\"hb-nota\">\(g("hb_fondo", String(format: "%.1f", mesesFondo)))</p>"
         var k: [String] = []
@@ -56,7 +56,8 @@ enum HabitosFin {
                 + ["hb_c_real", "hb_c_pct", "hb_c_tope", "hb_c_ajuste"].map { "<th class=\"n\">\(g($0))</th>" }.joined() + "</tr></thead>"
             for gr in grupos where !gr.filas.isEmpty { let pasa = gr.real > gr.limite
                 h += "<tbody><tr class=\"hb-g\"><th>\(g(gr.verde ? "hb_g_verde" : "hb_g_amarilla")) <small>\(g("hb_ideal", pct(gr.cuota)))</small></th><td class=\"n\">\(esc(P(gr.real)))</td><td class=\"n \(pasa ? "mal" : "")\">\(pct(gr.real / ing)) %</td>"
-                    + "<td class=\"n\">\(esc(P(pasa ? mil(gr.limite) : gr.real)))</td><td class=\"n \(pasa ? "mal" : "bien")\">\(pasa ? g("hb_baja", P(mil(gr.real - gr.limite))) : g("hb_va_bien"))</td></tr>"
+                    + "<td class=\"n\">\(esc(P(gr.topes)))</td><td class=\"n \(pasa ? "mal" : "bien")\">\(pasa ? g("hb_baja", P(gr.real - gr.topes)) : g("hb_va_bien"))</td></tr>"
+                    + (pasa && gr.topes > gr.limite + 1000 ? "<tr class=\"hb-nota-f\"><td colspan=\"5\">\(g("hb_g_nota", pct(gr.cuota)))</td></tr>" : "")
                 for x in gr.filas {
                     h += "<tr><td>\(esc(x.nom))</td><td class=\"n\">\(esc(P(x.real)))</td><td class=\"n\">\(pct(x.real / ing)) %</td><td class=\"n\"><b>\(esc(P(x.tope)))</b></td>"
                         + "<td class=\"n \(x.exceso >= 1000 ? "mal" : "suave")\">\(x.fija ? g("hb_cuota_fija") : x.exceso >= 1000 ? g("hb_baja", P(x.exceso)) : "—")</td></tr>"

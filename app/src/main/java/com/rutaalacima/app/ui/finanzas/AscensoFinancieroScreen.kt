@@ -160,6 +160,8 @@ data class Libro(val dias: Map<String, List<Mov>> = emptyMap(), val moneda: Stri
     /** Los conceptos que ya se usaron en un bolsillo (los más repetidos primero), para sugerirlos al anotar. */
     fun conceptos(t: Tipo, c: String): List<String> = dias.entries.sortedByDescending { it.key }.take(400).flatMap { it.value }
         .filter { it.t == t.codigo && it.c == c && it.n.isNotBlank() && it.agenda == null }.groupingBy { it.n.trim() }.eachCount().entries.sortedByDescending { it.value }.take(8).map { it.key }
+    /** Bolsillos de gasto «fijo cada mes» (fin#fijosbol); sin elegir, las deudas. En el plan del informe no se recortan. */
+    val fijosBol: Set<String> by lazy { respuestas["fin#fijosbol"]?.let { v -> runCatching { kotlinx.serialization.json.Json.decodeFromString<List<String>>(v).toSet() }.getOrNull() } ?: setOf("gas:deudas") }
     val pctPagate: Int by lazy { respuestas["fin#pagate"]?.toIntOrNull()?.takeIf { it in 1..50 } ?: 10 }
     val anuales: List<Cuentas.Anual> by lazy { Cuentas.leerAnuales(respuestas["fin#anuales"]) }
     /** Lo que hay que apartar cada mes para los gastos del año: la meta sugerida de la Reserva del año. */
@@ -458,6 +460,7 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
         poner("fin#quitados", Cuentas.escribirQuitados(m))
     }
     fun ponerPagate(p: Int) = poner("fin#pagate", p.toString())
+    fun alternarFijo(k: String, fijo: Boolean) { val l = libro.value.fijosBol; poner("fin#fijosbol", kotlinx.serialization.json.Json.encodeToString(kotlinx.serialization.builtins.ListSerializer(kotlinx.serialization.builtins.serializer<String>()), (if (fijo) l + k else l - k).toList())) }
     private fun guardarEstilos(m: Map<String, Map<String, String>>) = poner("fin#estilos", if (m.isEmpty()) "" else
         kotlinx.serialization.json.Json.encodeToString(kotlinx.serialization.serializer<Map<String, Map<String, String>>>(), m))
     fun ponerEstilo(k: String, ic: String?, co: String?) {

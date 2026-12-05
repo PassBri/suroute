@@ -3543,12 +3543,12 @@
     <string name="hb_costo_t">Your cost of living</string>
     <string name="hb_basico">Basic (essentials)</string>
     <string name="hb_completo">Full (essentials + variable)</string>
-    <string name="hb_anual">Yearly expenses, per month</string>
+    <string name="hb_anual">Once-a-year expenses</string>
     <string name="hb_real">Real cost of living</string>
     <string name="hb_pct">That\'s %1$d %% of what comes in</string>
     <string name="hb_fondo">Your emergency fund covers %1$s months of essentials (goal: 3 to 6).</string>
     <string name="hb_div_t">How to split your spending</string>
-    <string name="hb_div_d">Essentials should fit in 50% of what comes in and variable spending in 30% (the remaining 20% is for your future). If a backpack goes over, its cap drops for each pocket in the same proportion; debt payments stay fixed.</string>
+    <string name="hb_div_d">Essentials should fit in 50% of what comes in and variable spending in 30% (the remaining 20% is for your future). If a backpack goes over, its cap drops for each pocket in the same proportion. Pockets marked “fixed every month” (the pin on your mountain) are not cut.</string>
     <string name="hb_c_bolsillo">Pocket</string>
     <string name="hb_c_real">Per month</string>
     <string name="hb_c_pct">Of your income</string>
@@ -3672,5 +3672,9 @@
     <string name="hb_ideal">ideal up to %1$d%%</string>
     <string name="hb_baja">cut %1$s</string>
     <string name="hb_va_bien">on track</string>
-    <string name="hb_cuota_fija">fixed payment</string>
+    <string name="hb_cuota_fija">fixed monthly</string>
+    <string name="hb_anual_d">Insurance, tuition, property tax… split into 12</string>
+    <string name="bo_fijo">Fixed every month</string>
+    <string name="bo_fijo_d">Not cut in your plan</string>
+    <string name="hb_g_nota">With your fixed pockets this backpack can’t get down to %1$d%%: review one of them (rent, phone plan, a debt).</string>
 </resources>

@@ -3543,12 +3543,12 @@
     <string name="hb_costo_t">나의 생활비</string>
     <string name="hb_basico">기본(필수)</string>
     <string name="hb_completo">전체(필수 + 변동)</string>
-    <string name="hb_anual">연간 지출(월 기준)</string>
+    <string name="hb_anual">1년에 한 번 지출</string>
     <string name="hb_real">실제 생활비</string>
     <string name="hb_pct">수입의 %1$d%%</string>
     <string name="hb_fondo">비상금으로 필수 지출 %1$s개월을 버틸 수 있어요(목표: 3~6개월).</string>
     <string name="hb_div_t">지출 나누는 법</string>
-    <string name="hb_div_d">필수 지출은 수입의 50%, 변동 지출은 30% 안에 들어가야 해요(나머지 20%는 미래를 위해). 가방이 넘치면 각 주머니의 한도를 같은 비율로 낮추고, 부채 상환액은 그대로 둡니다.</string>
+    <string name="hb_div_d">필수 지출은 수입의 50%, 변동 지출은 30% 안에 들어가야 해요(나머지 20%는 미래를 위해). 가방이 넘치면 각 주머니의 한도를 같은 비율로 낮춰요. ‘매달 고정’으로 표시한 주머니(산의 핀)는 줄이지 않아요.</string>
     <string name="hb_c_bolsillo">주머니</string>
     <string name="hb_c_real">월</string>
     <string name="hb_c_pct">수입 대비</string>
@@ -3672,5 +3672,9 @@
     <string name="hb_ideal">이상적: %1$d%% 이하</string>
     <string name="hb_baja">%1$s 줄이기</string>
     <string name="hb_va_bien">괜찮아요</string>
-    <string name="hb_cuota_fija">고정 상환</string>
+    <string name="hb_cuota_fija">매달 고정</string>
+    <string name="hb_anual_d">보험, 등록금, 재산세… 12로 나눈 금액</string>
+    <string name="bo_fijo">매달 고정</string>
+    <string name="bo_fijo_d">계획에서 줄이지 않아요</string>
+    <string name="hb_g_nota">고정 지출 때문에 이 가방은 %1$d%%까지 내려가지 않아요: 그중 하나를 점검하세요(월세, 휴대폰 요금제, 부채).</string>
 </resources>

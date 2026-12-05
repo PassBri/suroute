@@ -3543,12 +3543,12 @@
     <string name="hb_costo_t">あなたの生活費</string>
     <string name="hb_basico">基本（必需）</string>
     <string name="hb_completo">全体（必需＋変動）</string>
-    <string name="hb_anual">年間支出（月あたり）</string>
+    <string name="hb_anual">年に一度の支出</string>
     <string name="hb_real">実際の生活費</string>
     <string name="hb_pct">収入の %1$d%%</string>
     <string name="hb_fondo">緊急資金で必需の支出を %1$s か月まかなえます（目標：3〜6か月）。</string>
     <string name="hb_div_t">支出の分け方</string>
-    <string name="hb_div_d">必需の支出は収入の50%、変動する支出は30%に収めましょう（残り20%は将来のため）。リュックが超えたら、各ポケットの上限を同じ割合で下げます。借金の返済額は固定です。</string>
+    <string name="hb_div_d">必需の支出は収入の50%、変動する支出は30%に収めましょう（残り20%は将来のため）。リュックが超えたら、各ポケットの上限を同じ割合で下げます。「毎月固定」にしたポケット（山のピン）は削りません。</string>
     <string name="hb_c_bolsillo">ポケット</string>
     <string name="hb_c_real">月あたり</string>
     <string name="hb_c_pct">収入に対して</string>
@@ -3672,5 +3672,9 @@
     <string name="hb_ideal">理想は %1$d%% まで</string>
     <string name="hb_baja">%1$s 減らす</string>
     <string name="hb_va_bien">順調</string>
-    <string name="hb_cuota_fija">固定返済</string>
+    <string name="hb_cuota_fija">毎月固定</string>
+    <string name="hb_anual_d">保険、授業料、固定資産税…を12で割った額</string>
+    <string name="bo_fijo">毎月固定</string>
+    <string name="bo_fijo_d">プランで削らない</string>
+    <string name="hb_g_nota">固定費があるため、このリュックは %1$d%% まで下げられません。どれかを見直しましょう（家賃、携帯プラン、借金）。</string>
 </resources>

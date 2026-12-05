@@ -3547,12 +3547,12 @@
     <string name="hb_costo_t">تكلفة معيشتك</string>
     <string name="hb_basico">الأساسية (الضروريات)</string>
     <string name="hb_completo">الكاملة (الضروري + المتغيّر)</string>
-    <string name="hb_anual">مصروفات السنة، شهريًا</string>
+    <string name="hb_anual">مصاريف مرة في السنة</string>
     <string name="hb_real">تكلفة المعيشة الحقيقية</string>
     <string name="hb_pct">إنها %1$d٪ مما يدخل</string>
     <string name="hb_fondo">يغطي صندوق طوارئك %1$s أشهر من الضروريات (الهدف: من 3 إلى 6).</string>
     <string name="hb_div_t">كيف تقسّم مصروفاتك</string>
-    <string name="hb_div_d">يجب أن تتسع الأساسيات في 50% مما يدخل والمتغيرات في 30% (و20% الباقية لمستقبلك). إذا تجاوزت حقيبة حدها، ينخفض سقف كل جيب فيها بالنسبة نفسها؛ وتبقى أقساط الديون ثابتة.</string>
+    <string name="hb_div_d">يجب أن تتسع الأساسيات في 50% مما يدخل والمتغيرات في 30% (و20% الباقية لمستقبلك). إذا تجاوزت حقيبة حدها، ينخفض سقف كل جيب فيها بالنسبة نفسها. الجيوب المعلّمة «ثابت كل شهر» (الدبوس في جبلك) لا تُخفَّض.</string>
     <string name="hb_c_bolsillo">الجيب</string>
     <string name="hb_c_real">شهريًا</string>
     <string name="hb_c_pct">من دخلك</string>
@@ -3676,5 +3676,9 @@
     <string name="hb_ideal">المثالي حتى %1$d%%</string>
     <string name="hb_baja">خفّض %1$s</string>
     <string name="hb_va_bien">جيد</string>
-    <string name="hb_cuota_fija">قسط ثابت</string>
+    <string name="hb_cuota_fija">ثابت كل شهر</string>
+    <string name="hb_anual_d">التأمين والرسوم الدراسية والضرائب… مقسومة على 12</string>
+    <string name="bo_fijo">ثابت كل شهر</string>
+    <string name="bo_fijo_d">لا يُخفَّض في خطتك</string>
+    <string name="hb_g_nota">مع مصاريفك الثابتة لا تنزل هذه الحقيبة إلى %1$d%%: راجع إحداها (الإيجار، باقة الهاتف، دَين).</string>
 </resources>
