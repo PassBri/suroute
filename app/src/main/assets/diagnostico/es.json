@@ -105,7 +105,12 @@
   "ropa": "La ropa por encima del 5 % sugiere compras impulsivas: espera 72 horas antes de comprar.",
   "suscripciones": "Revisa cada suscripción: cancela las que no usaste el último mes.",
   "hormiga": "Los gastos hormiga parecen pequeños pero suman: anótalos una semana y ponles tope.",
-  "otro": "Mucho dinero en «Otro gasto» impide analizar: clasifica mejor esos movimientos."
+  "otro": "Mucho dinero en «Otro gasto» impide analizar: clasifica mejor esos movimientos.",
+  "hogar": "El hogar (vivienda y servicios) no debería pasar del 35 % de tus ingresos. Revisa arriendo, administración, planes de internet y celular o compartir gastos.",
+  "educacion": "Aparta cada mes la matrícula y los útiles para que no descuadren el mes en que llegan.",
+  "familia": "Hijos, mascotas y cuidado personal: ponle un tope mensual para que no crezca sin darte cuenta.",
+  "diversion": "La diversión por encima del 10 % merece un tope mensual: salidas y restaurantes con un presupuesto fijo.",
+  "compras": "Las compras personales por encima del 5 % sugieren compras impulsivas: espera 72 horas antes de comprar."
  },
  "glosario": [
   [

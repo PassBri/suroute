@@ -149,7 +149,11 @@ import java.util.Locale
 
 /** Todo el libro de cuentas: los movimientos de cada día (con los del control de antes) y la moneda. */
 data class Libro(val dias: Map<String, List<Mov>> = emptyMap(), val moneda: String = Cuentas.moneda(null), val respuestas: Map<String, String> = emptyMap()) {
-    val propias: Map<String, List<Cuentas.Propia>> by lazy { Cuentas.leerPropias(respuestas["fin#cats"]) + (Cuentas.MOCHILAS_PROPIAS to Cuentas.leerMochilas(respuestas["fin#mochilas"])) }
+    val propias: Map<String, List<Cuentas.Propia>> by lazy { Cuentas.leerPropias(respuestas["fin#cats"]) + (Cuentas.MOCHILAS_PROPIAS to Cuentas.leerMochilas(respuestas["fin#mochilas"])) +
+        Cuentas.leerQuitados(respuestas["fin#quitados"]).map { (t, l) -> "_q_$t" to l.map { Cuentas.Propia(it, "") } } }
+    /** El tope (gastos) o la meta (los demás) de cada bolsillo cada mes: "gas:hogar" → monto. */
+    val topes: Map<String, Double> by lazy { Cuentas.leerTopes(respuestas["fin#topes"]) }
+    val quitados: Map<String, List<String>> by lazy { Cuentas.leerQuitados(respuestas["fin#quitados"]) }
     val deudasDatos: com.rutaalacima.app.domain.model.Deudas.Datos by lazy { com.rutaalacima.app.domain.model.Deudas.leer(respuestas[com.rutaalacima.app.domain.model.Deudas.CLAVE]) }
     val deudas: List<com.rutaalacima.app.domain.model.Deudas.Hoy> by lazy { com.rutaalacima.app.domain.model.Deudas.hoy(deudasDatos, dias, hoy().toString()) }
     val metasDatos: List<com.rutaalacima.app.domain.model.MetasFin.Meta> by lazy { com.rutaalacima.app.domain.model.MetasFin.leer(respuestas[com.rutaalacima.app.domain.model.MetasFin.CLAVE]) }
@@ -417,8 +421,34 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
         val todas = libro.value.propias.toMutableMap()
         if (Cuentas.categorias(t, todas).none { it.first == cod })
             todas[t.codigo] = todas[t.codigo].orEmpty() + Cuentas.Propia(cod, n, if (t == Tipo.GAS) (if (verde) "verde" else "amarilla") else null)
-        poner("fin#cats", Cuentas.escribirPropias(todas - Cuentas.MOCHILAS_PROPIAS))
+        poner("fin#cats", Cuentas.escribirPropias(todas.filterKeys { !it.startsWith("_") }))
         return cod
+    }
+
+    // ---------------------------------------------------------------- La montaña: topes, duplicar, eliminar y recuperar bolsillos
+    fun ponerTope(t: Tipo, c: String, v: Double) {
+        val m = libro.value.topes.toMutableMap(); val k = "${t.codigo}:$c"
+        if (v > 0) m[k] = Math.round(v * 100) / 100.0 else m.remove(k)
+        poner("fin#topes", Cuentas.escribirTopes(m))
+    }
+    /** Crea una copia del bolsillo con su misma mochila y su mismo tope; devuelve su nombre. */
+    fun duplicarBolsillo(t: Tipo, c: String, nombre: String, copia: (Int) -> String): String? {
+        val l = libro.value; val usados = Cuentas.categorias(t, l.propias, conQuitados = true).map { it.first }.toSet()
+        val propiosN = l.propias[t.codigo].orEmpty().map { it.n }.toSet()
+        var i = 1; var n = "$nombre ${copia(i)}"; while (n in propiosN || Cuentas.codigoPropia(n) in usados) n = "$nombre ${copia(++i)}"
+        val verde = Cuentas.categorias(t, l.propias, conQuitados = true).firstOrNull { it.first == c }?.second == Mochila.VERDE
+        val cod = crearCategoria(t, n, verde) ?: return null
+        l.topes["${t.codigo}:$c"]?.let { tope -> val m = l.topes.toMutableMap(); m["${t.codigo}:$cod"] = tope; poner("fin#topes", Cuentas.escribirTopes(m)) }
+        return n
+    }
+    fun eliminarBolsillo(t: Tipo, c: String) {
+        if (c == "otro") return
+        val m = libro.value.quitados.toMutableMap(); m[t.codigo] = (m[t.codigo].orEmpty() + c).distinct()
+        poner("fin#quitados", Cuentas.escribirQuitados(m))
+    }
+    fun recuperarBolsillos(t: Tipo, solo: String? = null) {
+        val m = libro.value.quitados.toMutableMap(); m[t.codigo] = if (solo == null) emptyList() else m[t.codigo].orEmpty() - solo
+        poner("fin#quitados", Cuentas.escribirQuitados(m))
     }
 
     // ---------------------------------------------------------------- Deudas
@@ -1353,6 +1383,7 @@ private fun LazyListScope.mes(ym: YearMonth, libro: Libro, plata: (Double) -> St
     }
     if (libro.hitos.any { it.f.startsWith("$ym") }) item(key = "hitos-$ym") { HitosCard(libro, "$ym", stringResource(R.string.hi_de, mesFrase(ym.monthValue)), plata, vm) }
     item(key = "fijos") { FijosCard(libro, ym, plata, vm) }
+    item(key = "bolsos") { MontanaFinancieraCard(t, libro, plata, vm) }
     item(key = "mochilas") { MochilasCard(t, plata) }
     item(key = "cats") { CategoriasCard(t, plata, EscalaReg.MES, ym.atDay(1), ir) }
 }
@@ -1360,7 +1391,16 @@ private fun LazyListScope.mes(ym: YearMonth, libro: Libro, plata: (Double) -> St
 @OptIn(ExperimentalMaterial3Api::class)
 private fun LazyListScope.dia(f: LocalDate, libro: Libro, plata: (Double) -> String, ir: (NivelCuentas) -> Unit, vm: CuentasViewModel, avisos: SnackbarHostState) {
     val fs = f.toString(); val movs = libro.movs(fs); val s = Cuentas.sumar(movs); val ym = YearMonth.from(f); val mesS = libro.suma("$ym-")
-    item(key = "nuevo") { NuevoMovimiento(plata, f.dayOfMonth) { t, m, c, n, rep -> vm.agregar(fs, t, m, c, n, rep) } }
+    item(key = "nuevo") {
+        val ctx = LocalContext.current; val alcance = androidx.compose.runtime.rememberCoroutineScope()
+        NuevoMovimiento(plata, f.dayOfMonth) { t, m, c, n, rep ->
+            // «¿Me alcanza?»: si el bolsillo tiene tope, el aviso dice cuánto queda (igual que la web)
+            val aviso = if (t == Tipo.GAS && !rep) meAlcanza(ctx, libro, fs.take(7), c, m, libro.propias[t.codigo]?.firstOrNull { it.c == c }?.n
+                ?: ctx.resources.getIdentifier("cu_cat_gas_$c", "string", ctx.packageName).let { if (it != 0) ctx.getString(it) else c }, plata) else null
+            vm.agregar(fs, t, m, c, n, rep)
+            if (aviso != null) alcance.launch { avisos.currentSnackbarData?.dismiss(); avisos.showSnackbar(aviso, withDismissAction = true) }
+        }
+    }
     // Frecuentes: lo que más anotas, a un toque (como los «Pagos rápidos» de la banca)
     item(key = "frecuentes") {
         val xs = androidx.compose.runtime.remember(libro) { frecuentesDe(libro, hoy()) }

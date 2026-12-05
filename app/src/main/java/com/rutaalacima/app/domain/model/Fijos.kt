@@ -26,6 +26,7 @@ object Fijos {
     fun leer(v: String?): List<Fijo> = if (v.isNullOrBlank()) emptyList()
         else runCatching { json.decodeFromString(ser, v) }.getOrDefault(emptyList())
             .filter { it.m > 0 && Cuentas.Tipo.entries.any { t -> t.codigo == it.t } && Regex("\\d{4}-\\d{2}").matches(it.desde) }
+            .map { if (Cuentas.norm(it.t, it.c) != it.c) it.copy(c = Cuentas.norm(it.t, it.c)) else it }
     fun escribir(l: List<Fijo>): String = if (l.isEmpty()) "" else json.encodeToString(ser, l)
 
     /** El día del fijo en ese mes (el 31 cae el último día de los meses cortos). */

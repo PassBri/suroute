@@ -26797,6 +26797,2470 @@
     }
    }
   },
+  "bo_agregar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إضافة جيب"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fach hinzufügen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Add pocket"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Agregar bolsillo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajouter une poche"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "जेब जोड़ें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aggiungi tasca"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ポケットを追加"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주머니 추가"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adicionar bolso"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Добавить карман"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "添加口袋"
+     }
+    }
+   }
+  },
+  "bo_alc_ojo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "انتبه: بقي في %1$@ هذا الشهر %2$@ فقط من %3$@."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Achtung: In %1$@ bleiben diesen Monat nur %2$@ von %3$@."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Heads up: only %2$@ of %3$@ left in %1$@ this month."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ojo: en %1$@ te quedan %2$@ de %3$@ este mes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Attention : il ne te reste que %2$@ sur %3$@ dans %1$@ ce mois-ci."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ध्यान दें: इस महीने %1$@ में %3$@ में से सिर्फ़ %2$@ बचे हैं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Attenzione: in %1$@ ti restano %2$@ su %3$@ questo mese."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "注意：今月の %1$@ の残りは %3$@ 中 %2$@ だけです。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주의: 이번 달 %1$@에 %3$@ 중 %2$@만 남았어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Atenção: em %1$@ restam %2$@ de %3$@ este mês."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Внимание: в «%1$@» в этом месяце осталось только %2$@ из %3$@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "注意：本月 %1$@ 只剩 %2$@，共 %3$@。"
+     }
+    }
+   }
+  },
+  "bo_alc_ok": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تم التسجيل. بقي في %1$@ مبلغ %2$@ من %3$@."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eingetragen. In %1$@ bleiben %2$@ von %3$@."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Logged. %2$@ of %3$@ left in %1$@."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anotado. En %1$@ te quedan %2$@ de %3$@."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Noté. Il te reste %2$@ sur %3$@ dans %1$@."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "लिख लिया। %1$@ में %3$@ में से %2$@ बचे हैं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Annotato. In %1$@ ti restano %2$@ su %3$@."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "記録しました。%1$@ の残りは %3$@ 中 %2$@ です。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "기록했어요. %1$@에 %3$@ 중 %2$@ 남았어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anotado. Em %1$@ restam %2$@ de %3$@."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Записано. В «%1$@» осталось %2$@ из %3$@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已记录。%1$@ 还剩 %2$@，共 %3$@。"
+     }
+    }
+   }
+  },
+  "bo_alc_pasado": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تجاوز %1$@ حدّه بمقدار %2$@. للمتابعة، انقل مالًا من جيب أصفر أو انتظر الشهر القادم."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ hat sein Limit um %2$@ überschritten. Um weiterzumachen, nimm Geld aus einem gelben Fach oder warte bis nächsten Monat."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ went over its cap by %2$@. To keep going, move money from a yellow pocket or wait until next month."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ pasó su tope por %2$@. Para seguir, pasa plata de un bolsillo amarillo o espera al próximo mes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ a dépassé son plafond de %2$@. Pour continuer, prends de l’argent d’une poche jaune ou attends le mois prochain."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ अपनी सीमा से %2$@ ज़्यादा हो गई। आगे बढ़ने के लिए किसी पीली जेब से पैसे लें या अगले महीने तक रुकें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ ha superato il tetto di %2$@. Per continuare, sposta denaro da una tasca gialla o aspetta il mese prossimo."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ が上限を %2$@ 超えました。続けるには黄色のポケットからお金を移すか、来月まで待ちましょう。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@이(가) 한도를 %2$@ 넘었어요. 계속하려면 노란 주머니에서 돈을 옮기거나 다음 달까지 기다리세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ passou do teto em %2$@. Para continuar, passe dinheiro de um bolso amarelo ou espere o próximo mês."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "«%1$@» превысил лимит на %2$@. Чтобы продолжить, переложите деньги из жёлтого кармана или подождите до следующего месяца."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 超出上限 %2$@。要继续，请从黄色口袋转钱，或等到下个月。"
+     }
+    }
+   }
+  },
+  "bo_copia": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(نسخة)"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(Kopie)"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(copy)"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(copia)"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(copie)"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(प्रति)"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(copia)"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "（コピー）"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(사본)"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(cópia)"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(копия)"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "（副本）"
+     }
+    }
+   }
+  },
+  "bo_copia_n": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(نسخة %1$ld)"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(Kopie %1$ld)"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(copy %1$ld)"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(copia %1$ld)"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(copie %1$ld)"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(प्रति %1$ld)"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(copia %1$ld)"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "（コピー %1$ld）"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(사본 %1$ld)"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(cópia %1$ld)"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "(копия %1$ld)"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "（副本 %1$ld）"
+     }
+    }
+   }
+  },
+  "bo_creado": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تم إنشاء الجيب «%1$@»"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fach „%1$@“ erstellt"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pocket “%1$@” created"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bolsillo «%1$@» creado"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Poche « %1$@ » créée"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "जेब “%1$@” बनाई गई"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tasca «%1$@» creata"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ポケット「%1$@」を作成しました"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "‘%1$@’ 주머니를 만들었어요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bolso “%1$@” criado"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Карман «%1$@» создан"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已创建口袋「%1$@」"
+     }
+    }
+   }
+  },
+  "bo_de": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "من %1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "von %1$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "of %1$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "de %1$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "sur %1$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ में से"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "di %1$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 中"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "/ %1$@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "de %1$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "из %1$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "共 %1$@"
+     }
+    }
+   }
+  },
+  "bo_duplicar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تكرار"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Duplizieren"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Duplicate"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Duplicar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dupliquer"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "दोहराएँ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Duplica"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "複製"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "복제"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Duplicar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Дублировать"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "复制"
+     }
+    }
+   }
+  },
+  "bo_eliminado": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حذفت «%1$@». ما سجّلته من قبل ما زال محفوظًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du hast „%1$@“ gelöscht. Was du schon eingetragen hast, bleibt gespeichert."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You deleted “%1$@”. What you already logged is still saved."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eliminaste «%1$@». Lo que ya anotaste sigue guardado."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu as supprimé « %1$@ ». Ce que tu as déjà noté reste enregistré."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपने “%1$@” हटा दी। जो पहले लिखा था वह सुरक्षित है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hai eliminato «%1$@». Ciò che hai già annotato resta salvato."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「%1$@」を削除しました。記録済みの内容は残っています。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "‘%1$@’을(를) 삭제했어요. 이미 기록한 내용은 그대로 저장돼 있어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Você excluiu “%1$@”. O que já anotou continua salvo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Вы удалили «%1$@». Всё, что уже записано, сохранено."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你删除了「%1$@」。已记录的内容仍然保存着。"
+     }
+    }
+   }
+  },
+  "bo_eliminar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حذف"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Löschen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Delete"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eliminar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Supprimer"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हटाएँ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elimina"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "削除"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "삭제"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Excluir"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Удалить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "删除"
+     }
+    }
+   }
+  },
+  "bo_expl": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مالك يصعد كما تصعد أنت: على مراحل. ترتيب الجبل هو طريق النضج المالي."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Geld steigt wie du: in Etappen. Die Reihenfolge des Bergs ist der Weg zur finanziellen Reife."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your money climbs the way you do: in stages. The order of the mountain is the path to financial maturity."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu dinero sube como tú: por etapas. El orden de la montaña es la ruta de madurez financiera."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ton argent monte comme toi : par étapes. L’ordre de la montagne est le chemin de la maturité financière."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपका पैसा भी आपकी तरह चरणों में चढ़ता है। पर्वत का क्रम ही वित्तीय परिपक्वता का रास्ता है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il tuo denaro sale come te: per tappe. L’ordine della montagna è il percorso della maturità finanziaria."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "お金もあなたと同じように、段階を追って登ります。山の順番は、お金の成熟への道です。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "돈도 당신처럼 단계적으로 올라갑니다. 산의 순서가 곧 재정적 성숙의 길이에요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seu dinheiro sobe como você: por etapas. A ordem da montanha é o caminho da maturidade financeira."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ваши деньги поднимаются так же, как вы, — по этапам. Порядок горы — это путь к финансовой зрелости."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的钱和你一样，分阶段向上攀登。山的顺序就是财务成熟之路。"
+     }
+    }
+   }
+  },
+  "bo_intro": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "خمس حقائب، من السفح إلى القمة. ضع حدًّا لكل جيب من جيوب المصروفات وهدفًا للبقية: هكذا تعرف إن كان المال يكفي قبل أن تنفق."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fünf Taschen, vom Fuß bis zum Gipfel. Gib jeder Ausgabentasche ein Limit und den anderen ein Ziel: So weißt du vor dem Ausgeben, ob es reicht."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Five bags, from the base to the summit. Give each spending pocket a cap and the others a goal: you'll know if you can afford it before you spend."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cinco bolsos, de la base a la cumbre. Ponle tope a cada bolsillo de gastos y meta a los demás: así sabes si te alcanza antes de gastar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cinq sacs, de la base au sommet. Donne un plafond à chaque poche de dépenses et un objectif aux autres : tu sauras si tu peux te le permettre avant de dépenser."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "पाँच थैले, तलहटी से शिखर तक। खर्च की हर जेब की सीमा और बाकी का लक्ष्य तय करें: खर्च करने से पहले ही पता चलेगा कि पैसा पूरा पड़ेगा या नहीं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cinque borse, dalla base alla vetta. Dai un tetto a ogni tasca di spesa e un obiettivo alle altre: saprai se te lo puoi permettere prima di spendere."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "麓から山頂まで、5つのバッグ。支出のポケットには上限を、ほかには目標を。使う前に足りるかどうかがわかります。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "산기슭에서 정상까지, 다섯 개의 가방. 지출 주머니마다 한도를, 나머지에는 목표를 정하세요. 쓰기 전에 충분한지 알 수 있어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cinco bolsas, da base ao cume. Dê um teto a cada bolso de gastos e uma meta aos demais: assim você sabe se cabe no orçamento antes de gastar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Пять сумок — от подножия до вершины. Задайте лимит каждому карману расходов и цель остальным: так вы узнаете, хватит ли денег, ещё до покупки."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "五个包，从山脚到山顶。给每个支出口袋设上限，给其他口袋设目标：花钱之前就知道够不够。"
+     }
+    }
+   }
+  },
+  "bo_meta": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الهدف"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ziel"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Goal"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Objectif"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "लक्ष्य"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Obiettivo"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "目標"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "목표"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meta"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Цель"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "目标"
+     }
+    }
+   }
+  },
+  "bo_meta_tot": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الهدف %1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ziel %1$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "goal %1$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "meta %1$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "objectif %1$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "लक्ष्य %1$@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "obiettivo %1$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "目標 %1$@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "목표 %1$@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "meta %1$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "цель %1$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "目标 %1$@"
+     }
+    }
+   }
+  },
+  "bo_nota": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لكل حقيبة جيوب. لجيوب المصروفات حد (أقصى ما في الشهر) وللبقية هدف. اكتب في ملاحظة كل حركة البند: تأمين السيارة، تغيير الزيت، الرسوم الدراسية…"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jede Tasche hat Fächer. Ausgabenfächer haben ein Limit (das Maximum im Monat), die anderen ein Ziel. Schreib in die Notiz jeder Buchung, wofür: Kfz-Versicherung, Ölwechsel, Schulgeld…"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Each bag has pockets. Spending pockets have a cap (the most for the month) and the others a goal. In each entry's note, write what it was for: car insurance, oil change, tuition…"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cada bolso tiene bolsillos. Los de gastos llevan un tope (lo máximo del mes) y los demás una meta. En la nota de cada movimiento escribe el concepto: SOAT, cambio de aceite, matrícula…"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chaque sac a des poches. Celles des dépenses ont un plafond (le maximum du mois) et les autres un objectif. Dans la note de chaque mouvement, écris le motif : assurance auto, vidange, inscription…"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हर थैले में जेबें हैं। खर्च की जेबों की एक सीमा (महीने का अधिकतम) होती है और बाकी का एक लक्ष्य। हर लेन-देन के नोट में मद लिखें: वाहन बीमा, तेल बदलना, फ़ीस…"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ogni borsa ha delle tasche. Quelle di spesa hanno un tetto (il massimo del mese) e le altre un obiettivo. Nella nota di ogni movimento scrivi la voce: assicurazione auto, cambio olio, iscrizione…"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "バッグにはそれぞれポケットがあります。支出のポケットには上限（その月の最大額）、ほかには目標。各記録のメモに内容を書きましょう：自賠責、オイル交換、授業料…"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "가방마다 주머니가 있어요. 지출 주머니에는 한도(한 달 최대), 나머지에는 목표가 있어요. 각 기록의 메모에 항목을 적으세요: 자동차 보험, 엔진오일 교체, 등록금…"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cada bolsa tem bolsos. Os de gastos têm um teto (o máximo do mês) e os demais uma meta. Na nota de cada movimento escreva o conceito: seguro do carro, troca de óleo, matrícula…"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В каждой сумке есть карманы. У карманов расходов есть лимит (максимум за месяц), у остальных — цель. В заметке к каждой операции пишите статью: страховка авто, замена масла, оплата учёбы…"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每个包都有口袋。支出口袋有上限（每月最多），其他口袋有目标。在每笔记录的备注里写下用途：车险、换机油、学费……"
+     }
+    }
+   }
+  },
+  "bo_papel_aho": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحماية"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sich schützen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Protect yourself"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Protegerse"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se protéger"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "खुद को बचाना"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Proteggersi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "身を守る"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "나를 지키기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Proteger-se"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Защитить себя"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "保护自己"
+     }
+    }
+   }
+  },
+  "bo_papel_gas": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الثبات"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Auf den Beinen bleiben"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stay on your feet"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sostenerse"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tenir debout"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "टिके रहना"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Restare in piedi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "立っていること"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "버티기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Manter-se"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Держаться на ногах"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "站稳脚跟"
+     }
+    }
+   }
+  },
+  "bo_papel_gen": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "القمة · المشاركة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Der Gipfel · teilen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The summit · share"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La cumbre · compartir"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le sommet · partager"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "शिखर · बाँटना"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La vetta · condividere"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "山頂・分かち合う"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "정상 · 나누기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O cume · compartilhar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Вершина · делиться"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "山顶 · 分享"
+     }
+    }
+   }
+  },
+  "bo_papel_ing": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "السفح · ما يدخل"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Der Fuß · was hereinkommt"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The base · what comes in"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La base · lo que entra"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La base · ce qui entre"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "तलहटी · जो आता है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La base · ciò che entra"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "麓・入ってくるお金"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "산기슭 · 들어오는 돈"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A base · o que entra"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Подножие · что приходит"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "山脚 · 收入"
+     }
+    }
+   }
+  },
+  "bo_papel_inv": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "النمو"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wachsen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grow"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Crecer"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grandir"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बढ़ना"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Crescere"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "成長する"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "성장하기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Crescer"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Расти"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "成长"
+     }
+    }
+   }
+  },
+  "bo_paso_aho": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الادخار: الحماية. ملجأ للطوارئ ولمدفوعات كل عام."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ersparnisse: sich schützen. Eine Hütte für Notfälle und die jährlichen Zahlungen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Savings: protect yourself. A shelter for emergencies and the yearly payments."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ahorro: protegerse. Un refugio para las emergencias y los pagos de cada año."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Épargne : se protéger. Un refuge pour les urgences et les paiements de l’année."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बचत: खुद को बचाना। आपात स्थितियों और हर साल के भुगतानों के लिए एक आश्रय।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Risparmio: proteggersi. Un rifugio per le emergenze e i pagamenti dell’anno."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "貯蓄：身を守る。緊急時と毎年の支払いのための山小屋です。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "저축: 나를 지키기. 비상시와 매년 나가는 돈을 위한 대피소예요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Poupança: proteger-se. Um refúgio para as emergências e os pagamentos de cada ano."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сбережения: защитить себя. Убежище на случай непредвиденного и для ежегодных платежей."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "储蓄：保护自己。为紧急情况和每年的付款准备的避风港。"
+     }
+    }
+   }
+  },
+  "bo_paso_gas": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المصروفات: الثبات. أولًا عِش جيدًا دون أن تتجاوز أي حد."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ausgaben: auf den Beinen bleiben. Zuerst gut leben, ohne ein Limit zu überschreiten."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spending: stay on your feet. First live well, without going over any cap."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gastos: sostenerse. Primero vivir bien, sin pasarte de cada tope."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dépenses : tenir debout. D’abord bien vivre, sans dépasser aucun plafond."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "खर्च: टिके रहना। पहले अच्छे से जीना, किसी सीमा को पार किए बिना।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spese: restare in piedi. Prima vivere bene, senza superare nessun tetto."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "支出：立っていること。まずはよく暮らし、どの上限も超えないこと。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "지출: 버티기. 먼저 잘 살되, 어떤 한도도 넘지 않기."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gastos: manter-se. Primeiro viver bem, sem passar de nenhum teto."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Расходы: держаться на ногах. Сначала жить хорошо, не выходя за лимиты."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "支出：站稳脚跟。先好好生活，不超过任何上限。"
+     }
+    }
+   }
+  },
+  "bo_paso_gen": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "العطاء: القمة. شارك ما حققته. إنه السموّ نفسه في بوصلتك: للصعود معنى حين تأخذ الآخرين معك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Geben: der Gipfel. Teilen, was du erreicht hast. Es ist dieselbe Transzendenz wie in deinem Kompass: Der Aufstieg hat Sinn, wenn du andere mitnimmst."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Giving: the summit. Share what you've achieved. It's the same Transcendence as in your Compass: the climb means something when you take others with you."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dar: la cumbre. Compartir lo logrado. Es la misma Trascendencia de tu Brújula: subir tiene sentido cuando llevas a otros contigo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Donner : le sommet. Partager ce que tu as accompli. C’est la même Transcendance que dans ta Boussole : monter a du sens quand tu emmènes les autres."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "देना: शिखर। जो पाया उसे बाँटना। यह आपके कम्पास का वही ‘उत्कर्ष’ है: चढ़ाई का अर्थ तब है जब आप दूसरों को साथ ले चलें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dare: la vetta. Condividere ciò che hai raggiunto. È la stessa Trascendenza della tua Bussola: salire ha senso quando porti gli altri con te."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "与える：山頂。手にしたものを分かち合う。コンパスの「超越」と同じ意味です。誰かと一緒に登るから、登ることに意味があります。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "나눔: 정상. 이룬 것을 나누기. 나침반의 ‘초월’과 같은 의미예요. 다른 사람과 함께 오를 때 등반에 의미가 생깁니다."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Doar: o cume. Compartilhar o que conquistou. É a mesma Transcendência da sua Bússola: subir faz sentido quando você leva outros junto."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Отдавать: вершина. Делиться достигнутым. Это та же Трансцендентность, что и в вашем Компасе: подъём имеет смысл, когда вы ведёте других с собой."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "给予：山顶。分享你的成就。这和你的指南针中的「超越」是同一个意义：带着别人一起攀登，才有意义。"
+     }
+    }
+   }
+  },
+  "bo_paso_ing": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الدخل، السفح. ما يدخل يغذّي الصعود كله."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Einnahmen, der Fuß. Was hereinkommt, trägt den ganzen Aufstieg."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Income, the base. What comes in fuels the whole climb."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ingresos, la base. Lo que entra alimenta todo el ascenso."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Revenus, la base. Ce qui entre nourrit toute l’ascension."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आय, तलहटी। जो आता है, वही पूरी चढ़ाई को ताकत देता है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Entrate, la base. Ciò che entra alimenta tutta la salita."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "収入、麓。入ってくるお金が登山全体の力になります。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "수입, 산기슭. 들어오는 돈이 모든 등반의 힘이 됩니다."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Renda, a base. O que entra alimenta toda a subida."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Доходы, подножие. То, что приходит, питает весь подъём."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "收入，山脚。进来的钱为整个攀登提供动力。"
+     }
+    }
+   }
+  },
+  "bo_paso_inv": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الاستثمار: النمو. اجعل مالك وقدراتك تعمل لك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Investition: wachsen. Dein Geld und deine Fähigkeiten arbeiten lassen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Investment: grow. Put your money and your skills to work."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inversión: crecer. Poner a trabajar tu dinero y tus capacidades."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Investissement : grandir. Faire travailler ton argent et tes capacités."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "निवेश: बढ़ना। अपने पैसे और अपनी क्षमताओं को काम पर लगाना।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Investimento: crescere. Mettere al lavoro il tuo denaro e le tue capacità."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "投資：成長する。お金と自分の力を働かせます。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "투자: 성장하기. 돈과 능력이 일하게 하세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Investimento: crescer. Pôr seu dinheiro e suas capacidades para trabalhar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Инвестиции: расти. Заставить деньги и свои способности работать."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "投资：成长。让你的钱和能力为你工作。"
+     }
+    }
+   }
+  },
+  "bo_porque": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لماذا جبل؟"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Warum ein Berg?"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Why a mountain?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Por qué una montaña?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pourquoi une montagne ?"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "पर्वत ही क्यों?"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Perché una montagna?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "なぜ山なのか？"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "왜 산일까요?"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Por que uma montanha?"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Почему гора?"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "为什么是一座山？"
+     }
+    }
+   }
+  },
+  "bo_recuperados": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "استعدت الجيوب المحذوفة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du hast die gelöschten Fächer wiederhergestellt"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You restored the deleted pockets"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recuperaste los bolsillos eliminados"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu as récupéré les poches supprimées"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपने हटाई गई जेबें वापस ला दीं"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hai recuperato le tasche eliminate"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "削除したポケットを戻しました"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "삭제한 주머니를 복원했어요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Você recuperou os bolsos excluídos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Вы вернули удалённые карманы"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你恢复了已删除的口袋"
+     }
+    }
+   }
+  },
+  "bo_recuperar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "استعادة المحذوفة (%1$ld)"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gelöschte wiederherstellen (%1$ld)"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Restore deleted (%1$ld)"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recuperar eliminados (%1$ld)"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Récupérer les supprimées (%1$ld)"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हटाई गई वापस लाएँ (%1$ld)"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recupera eliminate (%1$ld)"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "削除したものを戻す（%1$ld）"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "삭제한 것 복원 (%1$ld)"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recuperar excluídos (%1$ld)"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Вернуть удалённые (%1$ld)"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "恢复已删除（%1$ld）"
+     }
+    }
+   }
+  },
+  "bo_titulo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جبلك المالي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein finanzieller Berg"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your financial mountain"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu montaña financiera"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ta montagne financière"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपका वित्तीय पर्वत"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La tua montagna finanziaria"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "あなたのお金の山"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "나의 재정 산"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sua montanha financeira"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ваша финансовая гора"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的财务之山"
+     }
+    }
+   }
+  },
+  "bo_tope": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Limit"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cap"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tope"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plafond"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सीमा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tetto"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한도"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Teto"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Лимит"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限"
+     }
+    }
+   }
+  },
+  "bo_tope_tot": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحد %1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Limit %1$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "cap %1$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "tope %1$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "plafond %1$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सीमा %1$@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "tetto %1$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限 %1$@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한도 %1$@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "teto %1$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "лимит %1$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限 %1$@"
+     }
+    }
+   }
+  },
   "borrar": {
    "extractionState": "manual",
    "localizations": {
@@ -68450,73 +70914,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "ادخار لهدف"
+      "value": "الأهداف"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sparen für ein Ziel"
+      "value": "Ziele"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Saving for a goal"
+      "value": "Goals"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ahorro para una meta"
+      "value": "Metas"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Épargne pour un objectif"
+      "value": "Objectifs"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "लक्ष्य के लिए बचत"
+      "value": "लक्ष्य"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Risparmio per un obiettivo"
+      "value": "Obiettivi"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "目標のための貯金"
+      "value": "目標"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "목표 저축"
+      "value": "목표"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Poupança para uma meta"
+      "value": "Metas"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Накопления на цель"
+      "value": "Цели"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "为目标储蓄"
+      "value": "目标"
      }
     }
    }
@@ -68594,6 +71058,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "其他储蓄"
+     }
+    }
+   }
+  },
+  "cu_cat_aho_reserva": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "احتياطي العام"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jahresrücklage"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Yearly reserve"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Reserva del año"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Réserve de l’année"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "साल का रिज़र्व"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Riserva dell’anno"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "年間の備え"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "연간 적립금"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Reserva do ano"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Резерв на год"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "年度储备"
      }
     }
    }
@@ -68829,79 +71370,310 @@
     }
    }
   },
+  "cu_cat_gas_compras": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مشتريات شخصية"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Persönliche Einkäufe"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Personal shopping"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Compras personales"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Achats personnels"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "निजी खरीदारी"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Acquisti personali"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "個人の買い物"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "개인 쇼핑"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Compras pessoais"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Личные покупки"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "个人购物"
+     }
+    }
+   }
+  },
   "cu_cat_gas_deudas": {
    "extractionState": "manual",
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "سداد الديون"
+      "value": "الديون"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Schuldentilgung"
+      "value": "Schulden"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Debt payments"
+      "value": "Debts"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pago de deudas"
+      "value": "Deudas"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Remboursement de dettes"
+      "value": "Dettes"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "कर्ज़ भुगतान"
+      "value": "कर्ज़"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pagamento debiti"
+      "value": "Debiti"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "借金の返済"
+      "value": "借金"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "부채 상환"
+      "value": "부채"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pagamento de dívidas"
+      "value": "Dívidas"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Погашение долгов"
+      "value": "Долги"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "还债"
+      "value": "债务"
+     }
+    }
+   }
+  },
+  "cu_cat_gas_diversion": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الترفيه"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Freizeit"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fun"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diversión"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Loisirs"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मनोरंजन"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Svago"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "娯楽"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "여가"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diversão"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Досуг"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "娱乐"
+     }
+    }
+   }
+  },
+  "cu_cat_gas_educacion": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تعليم الأسرة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bildung der Familie"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Family education"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Educación de la familia"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Éducation de la famille"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "परिवार की शिक्षा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Istruzione della famiglia"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "家族の教育"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "가족 교육"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Educação da família"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Образование семьи"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "家庭教育"
      }
     }
    }
@@ -68979,6 +71751,160 @@
      "stringUnit": {
       "state": "translated",
       "value": "娱乐"
+     }
+    }
+   }
+  },
+  "cu_cat_gas_familia": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الأسرة والرعاية"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Familie und Pflege"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Family and care"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Familia y cuidado"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Famille et soins"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "परिवार और देखभाल"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Famiglia e cura"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "家族とケア"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "가족과 돌봄"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Família e cuidado"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Семья и забота"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "家庭与照护"
+     }
+    }
+   }
+  },
+  "cu_cat_gas_hogar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المنزل"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zuhause"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Home"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hogar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Logement"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "घर"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Casa"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "住まい"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주거"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Casa"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Дом"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "居家"
      }
     }
    }
@@ -69682,73 +72608,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "قضية أو مؤسسة"
+      "value": "قضايا ومؤسسات"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Anliegen oder Stiftung"
+      "value": "Anliegen und Stiftungen"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Cause or charity"
+      "value": "Causes and foundations"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Causa o fundación"
+      "value": "Causas y fundaciones"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Cause ou fondation"
+      "value": "Causes et fondations"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "कोई उद्देश्य या संस्था"
+      "value": "उद्देश्य और संस्थाएँ"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Causa o fondazione"
+      "value": "Cause e fondazioni"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "活動・財団"
+      "value": "社会貢献・財団"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "대의 또는 재단"
+      "value": "공익과 재단"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Causa ou fundação"
+      "value": "Causas e fundações"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Благое дело или фонд"
+      "value": "Благие дела и фонды"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "公益或基金会"
+      "value": "公益与基金会"
      }
     }
    }
@@ -70067,73 +72993,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "مساعدة شخص"
+      "value": "أشخاص"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Hilfe für eine Person"
+      "value": "Menschen"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Helping someone"
+      "value": "People"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ayuda a una persona"
+      "value": "Personas"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Aide à une personne"
+      "value": "Personnes"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "किसी की मदद"
+      "value": "लोग"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Aiuto a una persona"
+      "value": "Persone"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "人への手助け"
+      "value": "人々"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "누군가 돕기"
+      "value": "사람들"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ajuda a uma pessoa"
+      "value": "Pessoas"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Помощь человеку"
+      "value": "Люди"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "帮助他人"
+      "value": "他人"
      }
     }
    }
@@ -70606,73 +73532,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "التعليم"
+      "value": "تكوينك"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Bildung"
+      "value": "Deine Weiterbildung"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Education"
+      "value": "Your training"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Educación"
+      "value": "Tu formación"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Formation"
+      "value": "Ta formation"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "शिक्षा"
+      "value": "आपकी पढ़ाई"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Formazione"
+      "value": "La tua formazione"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "教育"
+      "value": "あなたの学び"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "교육"
+      "value": "나의 배움"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Educação"
+      "value": "Sua formação"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Образование"
+      "value": "Ваше обучение"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "教育"
+      "value": "你的学习"
      }
     }
    }
@@ -70914,73 +73840,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "مشروعي"
+      "value": "مشروعك"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Mein Geschäft"
+      "value": "Dein Geschäft"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "My business"
+      "value": "Your business"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Mi negocio"
+      "value": "Tu negocio"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Mon entreprise"
+      "value": "Ton entreprise"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "मेरा व्यवसाय"
+      "value": "आपका व्यवसाय"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "La mia attività"
+      "value": "La tua attività"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "自分の事業"
+      "value": "あなたの事業"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "내 사업"
+      "value": "나의 사업"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Meu negócio"
+      "value": "Seu negócio"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Мой бизнес"
+      "value": "Ваш бизнес"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "我的生意"
+      "value": "你的事业"
      }
     }
    }

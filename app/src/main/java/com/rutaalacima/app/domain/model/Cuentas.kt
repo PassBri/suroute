@@ -46,16 +46,29 @@ object Cuentas {
     }
     enum class Mochila(val ideal: Double) { VERDE(0.5), AMARILLA(0.3), ROJA(0.2) }
 
-    /** Categorías por tipo (los códigos son los mismos de la web); la mochila solo aplica a gastos. */
+    /** Los bolsillos de cada bolso de la montaña (los códigos son los mismos de la web y el iPhone); la mochila solo aplica a gastos. */
     val CATEGORIAS: Map<Tipo, List<Pair<String, Mochila?>>> = mapOf(
         Tipo.ING to listOf("trabajo", "negocio", "ventas", "honorarios", "pasivo", "otro").map { it to null },
-        Tipo.GAS to listOf("alimentacion", "vivienda", "servicios", "transporte", "salud", "deudas").map { it to Mochila.VERDE } +
-            listOf("entretenimiento", "restaurantes", "ropa", "suscripciones", "hormiga", "otro").map { it to Mochila.AMARILLA },
-        Tipo.AHO to listOf("emergencia", "meta", "retiro", "otro").map { it to Mochila.ROJA },
-        Tipo.INV to listOf("educacion", "herramientas", "fondos", "negocio", "inmuebles", "otro").map { it to Mochila.ROJA },
-        // Generosidad: lo que das para ayudar a alguien (igual que la web)
-        Tipo.GEN to listOf("persona", "familia", "causa", "fe", "comunidad", "otro").map { it to null },
+        Tipo.GAS to listOf("hogar", "alimentacion", "transporte", "salud", "educacion", "familia", "deudas").map { it to Mochila.VERDE } +
+            listOf("diversion", "compras", "suscripciones", "hormiga", "otro").map { it to Mochila.AMARILLA },
+        Tipo.AHO to listOf("emergencia", "reserva", "meta", "retiro", "otro").map { it to Mochila.ROJA },
+        Tipo.INV to listOf("educacion", "negocio", "herramientas", "fondos", "inmuebles", "otro").map { it to Mochila.ROJA },
+        // Dar: lo que das para ayudar a alguien (igual que la web)
+        Tipo.GEN to listOf("familia", "persona", "causa", "fe", "comunidad", "otro").map { it to null },
     )
+    /** Los bolsillos de antes que se unieron en uno nuevo: lo anotado con ellos pasa solo a su bolsillo (igual que la web). */
+    private val ALIAS = mapOf("gas" to mapOf("vivienda" to "hogar", "servicios" to "hogar", "entretenimiento" to "diversion", "restaurantes" to "diversion", "ropa" to "compras"))
+    fun norm(t: String, c: String): String = ALIAS[t]?.get(c) ?: c
+
+    /** fin#topes: { "gas:hogar": 1500000, … } el tope (gastos) o la meta (los demás) de cada bolsillo cada mes. */
+    fun leerTopes(v: String?): Map<String, Double> = if (v.isNullOrBlank()) emptyMap() else runCatching {
+        json.decodeFromString(kotlinx.serialization.builtins.MapSerializer(String.serializer(), Double.serializer()), v) }.getOrDefault(emptyMap())
+    fun escribirTopes(m: Map<String, Double>): String = if (m.isEmpty()) "" else json.encodeToString(kotlinx.serialization.builtins.MapSerializer(String.serializer(), Double.serializer()), m)
+    /** fin#quitados: { gas: ["suscripciones"], … } bolsillos eliminados; viajan en propias["_q_gas"] para que categorias() los salte. */
+    fun leerQuitados(v: String?): Map<String, List<String>> = if (v.isNullOrBlank()) emptyMap() else runCatching {
+        json.decodeFromString(kotlinx.serialization.builtins.MapSerializer(String.serializer(), ListSerializer(String.serializer())), v) }.getOrDefault(emptyMap())
+    fun escribirQuitados(m: Map<String, List<String>>): String = m.filterValues { it.isNotEmpty() }.let { if (it.isEmpty()) "" else json.encodeToString(kotlinx.serialization.builtins.MapSerializer(String.serializer(), ListSerializer(String.serializer())), it) }
+    fun claveQuitados(t: Tipo) = "_q_" + t.codigo
 
     /** Categoría creada por la persona (fin#cats): código "u_…", nombre y, si es gasto, su mochila. */
     @Serializable
@@ -66,10 +79,11 @@ object Cuentas {
     fun escribirPropias(p: Map<String, List<Propia>>): String = json.encodeToString(serPropias, p)
 
     /** Las categorías de un tipo: las de siempre (sin "otro"), las propias y "otro" al final. */
-    fun categorias(t: Tipo, propias: Map<String, List<Propia>> = emptyMap()): List<Pair<String, Mochila?>> {
-        val base = CATEGORIAS.getValue(t)
+    fun categorias(t: Tipo, propias: Map<String, List<Propia>> = emptyMap(), conQuitados: Boolean = false): List<Pair<String, Mochila?>> {
+        val fuera = if (conQuitados) emptySet() else propias[claveQuitados(t)].orEmpty().map { it.c }.toSet()
+        val base = CATEGORIAS.getValue(t).filter { it.first !in fuera }
         val suyas = propias[t.codigo].orEmpty().map { it.c to (if (t == Tipo.GAS) (if (it.mo == "verde") Mochila.VERDE else Mochila.AMARILLA) else if (t == Tipo.ING || t == Tipo.GEN) null else Mochila.ROJA) }
-        val todas = base.filter { it.first != "otro" } + suyas + base.filter { it.first == "otro" }
+        val todas = base.filter { it.first != "otro" } + suyas.filter { it.first !in fuera } + base.filter { it.first == "otro" }
         if (t != Tipo.GAS) return todas
         // La mochila que la persona eligió para un gasto (fin#mochilas, igual que la web) va en propias["_mochilas"]
         val cambios = propias[MOCHILAS_PROPIAS].orEmpty().associate { it.c to (if (it.mo == "verde") Mochila.VERDE else Mochila.AMARILLA) }
@@ -87,7 +101,7 @@ object Cuentas {
     fun mochila(m: Mov, propias: Map<String, List<Propia>> = emptyMap()): Mochila? = when (Tipo.de(m.t)) {
         Tipo.ING, Tipo.GEN -> null
         Tipo.AHO, Tipo.INV -> Mochila.ROJA
-        Tipo.GAS -> categorias(Tipo.GAS, propias).firstOrNull { it.first == m.c }?.second ?: Mochila.AMARILLA
+        Tipo.GAS -> categorias(Tipo.GAS, propias, conQuitados = true).firstOrNull { it.first == m.c }?.second ?: Mochila.AMARILLA
     }
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -95,7 +109,7 @@ object Cuentas {
 
     fun leer(v: String?): List<Mov> =
         if (v.isNullOrBlank()) emptyList()
-        else runCatching { json.decodeFromString(ser, v) }.getOrDefault(emptyList()).filter { it.m.isFinite() && Tipo.entries.any { t -> t.codigo == it.t } }
+        else runCatching { json.decodeFromString(ser, v) }.getOrDefault(emptyList()).filter { it.m.isFinite() && Tipo.entries.any { t -> t.codigo == it.t } }.map { if (norm(it.t, it.c) != it.c) it.copy(c = norm(it.t, it.c)) else it }
 
     fun escribir(xs: List<Mov>): String {
         val l = xs.filter { it.agenda == null && !it.virtual }.map { it.copy(m = Math.round(it.m * 100) / 100.0, n = it.n.take(120)) }

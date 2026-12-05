@@ -191,8 +191,8 @@ object DiagnosticoFin {
             Moch(k, tx.ui(when (k) { "verde" -> "mochVerde"; "amarilla" -> "mochAmarilla"; else -> "mochRoja" }), v, ideal, ok,
                 llenar(tx.ui(if (tope) "mochTxtHasta" else "mochTxtDesde"), mapOf("v" to P(v), "ideal" to P(ideal))) + if (!ok && ajuste > 1) llenar(tx.ui(if (tope) "mochBaja" else "mochSube"), mapOf("v" to plata(ajuste))) else "")
         }
-        val topes = mapOf("vivienda" to 0.3, "alimentacion" to 0.15, "transporte" to 0.15, "servicios" to 0.1, "salud" to 0.1, "deudas" to 0.3, "entretenimiento" to 0.05,
-            "restaurantes" to 0.05, "ropa" to 0.05, "suscripciones" to 0.03, "hormiga" to 0.03, "otro" to 0.1)
+        val topes = mapOf("hogar" to 0.35, "alimentacion" to 0.15, "transporte" to 0.15, "salud" to 0.1, "educacion" to 0.15, "familia" to 0.1, "deudas" to 0.3,
+            "diversion" to 0.1, "compras" to 0.05, "suscripciones" to 0.03, "hormiga" to 0.03, "otro" to 0.1)
         val cats = gastosCat.take(8).map { (k, v) -> val c = k.second; val pi = v / s.ing; val tp = topes[c]
             Cat(nombreCat(Cuentas.Tipo.GAS, c), M(v), pi, tp, tp != null && pi > tp, if (tp != null && pi > tp) tx.s("topes", c) else tx.ui("sano")) }
 
@@ -220,7 +220,7 @@ object DiagnosticoFin {
         val vidaM = gasM + genM
         val metasMal = estados.count { it == MetasFin.Estado.ATRASADA || it == MetasFin.Estado.VENCIDA }
         val c = mapOf<String, Double>("ingM" to ingM, "gastoIng" to (gastoIng ?: 0.0), "deficitM" to deficitM, "amarilla" to amarilla, "excesoAm" to excesoAm, "excesoVe" to excesoVe,
-            "vivienda" to cat(Cuentas.Tipo.GAS, "vivienda") / s.ing, "hormiga" to hormiga, "hormigaM" to M(cat(Cuentas.Tipo.GAS, "hormiga")), "suscM" to M(cat(Cuentas.Tipo.GAS, "suscripciones")),
+            "vivienda" to cat(Cuentas.Tipo.GAS, "hogar") / s.ing, "hormiga" to hormiga, "hormigaM" to M(cat(Cuentas.Tipo.GAS, "hormiga")), "suscM" to M(cat(Cuentas.Tipo.GAS, "suscripciones")),
             "cons" to cons, "construyeM" to construyeM, "fondo" to fo, "fijosM" to fijosM, "emergencia" to emergencia, "falta1" to falta1, "falta3" to falta3,
             "malas" to malas.size.toDouble(), "nDeudas" to vivas.size.toDouble(), "deudaTotal" to r.pasivos, "extra" to deudasDatos.extra, "dti" to dti,
             "endeuda" to (endeuda?.takeIf { it.isFinite() } ?: 1.0), "tasaCara" to (cara?.deuda?.tasa ?: 0.0), "cuotaLibre" to (ordenPlan.firstOrNull()?.deuda?.minimo ?: 0.0),
@@ -303,7 +303,7 @@ object DiagnosticoFin {
     fun aplica(k: String, c: Map<String, Double>): Boolean { fun v(x: String) = c[x] ?: 0.0
         return when (k) {
             "siempre" -> true; "deficit" -> v("deficitM") > 0; "gastar_fragil" -> v("nivGastar") >= 2; "gastar_no_solida" -> v("nivGastar") >= 1; "gastar_bien" -> v("nivGastar") <= 1
-            "amarilla_alta" -> v("excesoAm") > 0; "hormiga" -> v("hormiga") > 0.03 || v("suscM") > 0; "fijos_altos" -> v("excesoVe") > 0 || v("vivienda") > 0.3
+            "amarilla_alta" -> v("excesoAm") > 0; "hormiga" -> v("hormiga") > 0.03 || v("suscM") > 0; "fijos_altos" -> v("excesoVe") > 0 || v("vivienda") > 0.35
             "ahorro_bajo" -> v("cons") < 0.2; "ahorro_en_camino" -> v("cons") > 0 && v("cons") < 0.2; "fondo_bajo" -> v("fondo") < 3; "fondo_sobra" -> v("fondo") > 6
             "ahorrar_fragil" -> v("nivAhorrar") >= 2; "ahorrar_o_gastar" -> v("nivAhorrar") >= 1 || v("nivGastar") >= 1; "deudas_consumo" -> v("malas") > 0
             "deber_fragil" -> v("nivDeber") >= 2 || v("malas") > 0; "deuda_cara" -> v("dti") > 0.3 || v("tasaCara") > 20; "tiene_deudas" -> v("nDeudas") > 0
