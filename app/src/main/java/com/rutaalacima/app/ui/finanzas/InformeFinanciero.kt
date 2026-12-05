@@ -641,15 +641,18 @@ fun DialogoInforme(libro: Libro, onCerrar: () -> Unit, onListo: () -> Unit, mesI
                         }
                     }
                 } }
-                if (secs.isEmpty()) Text(tx.t("eligeUna"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                if (secs.isEmpty() && porMeses && elegidos.isNotEmpty()) Text(ctx.getString(R.string.inf_solo_mes), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                else if (secs.isEmpty()) Text(tx.t("eligeUna"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 Spacer(Modifier.height(8.dp))
                 com.rutaalacima.app.ui.components.BotonFirmas("fin", conTexto = true)
             }
         },
         confirmButton = {
-            Button(enabled = secs.isNotEmpty() && (!porMeses || elegidos.isNotEmpty()), onClick = {
-                InformeFinanciero.recordar(ctx, secs)
-                InformeFinanciero.imprimir(ctx, libro, anio, secs, if (porMeses) elegidos.sorted() else null); onListo(); onCerrar()
+            // Con meses elegidos y nada marcado, se descarga lo esencial del mes: resumen, balance y el día a día
+            val efectivas = if (secs.isEmpty() && porMeses && elegidos.isNotEmpty()) setOf("resumen", "balance", "dias") else secs
+            Button(enabled = efectivas.isNotEmpty() && (!porMeses || elegidos.isNotEmpty()), onClick = {
+                if (secs.isNotEmpty()) InformeFinanciero.recordar(ctx, secs)
+                InformeFinanciero.imprimir(ctx, libro, anio, efectivas, if (porMeses) elegidos.sorted() else null); onListo(); onCerrar()
             }) { Icon(Icons.Filled.Download, null, Modifier.size(18.dp)); Text(" " + tx.t("descargar") + " (" + tx.t("nDeM", "n" to secs.size, "m" to InformeFinanciero.SECCIONES.size) + ")") }
         },
         dismissButton = { TextButton(onCerrar) { Text(tx.t("cancelar")) } })

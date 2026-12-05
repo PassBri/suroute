@@ -1478,10 +1478,14 @@ Object.assign(ACC, {
     const contar = () => {
       const k = cajas.filter(c => c.checked).length, porMes = d.querySelector("[name=pref]:checked")?.value === "meses", nm = d.querySelectorAll("[name=mes]:checked").length;
       n.textContent = `(${k} de ${cajas.length})`;
-      const falta = !k ? "Marca al menos una sección del contenido (o toca «Todo»)." : porMes && !nm ? "Elige al menos un mes." : "";
+      // Con meses elegidos y nada marcado, se descarga lo esencial del mes: resumen, balance y el día a día con cada movimiento
+      const soloMes = !k && porMes && nm > 0;
+      const falta = porMes && !nm ? "Elige al menos un mes." : !k && !soloMes ? "Marca al menos una sección del contenido (o toca «Todo»)." : "";
       // Si lleva solo una parte, se dice cuál, para que nadie espere el informe completo
       const pocas = !falta && k <= 3 && k < cajas.length ? `Solo llevará: ${cajas.filter(c => c.checked).map(c => c.closest("label").querySelector("b").textContent).join(", ")}. Toca «Todo» en Contenido para el informe completo.` : "";
-      aviso.textContent = falta || pocas; aviso.hidden = !(falta || pocas); aviso.classList.toggle("info", !falta && !!pocas); btnOk.disabled = !!falta;
+      const infoMes = soloMes ? "Sin secciones marcadas: llevará el resumen, el balance y el día a día con cada movimiento de los meses elegidos." : "";
+      aviso.textContent = falta || infoMes || pocas; aviso.hidden = !(falta || infoMes || pocas); aviso.classList.toggle("info", !falta); btnOk.disabled = !!falta;
+      n.textContent = soloMes ? "(el mes)" : `(${k} de ${cajas.length})`;
     };
     cajas.forEach(c => c.addEventListener("change", contar));
     // Elegir meses: se muestran al escoger esa opción; «Este mes» marca el actual
@@ -1498,8 +1502,10 @@ Object.assign(ACC, {
     d.querySelector("[data-firmas]").onclick = () => { d.close("cancelar"); ACC.firmasInforme(null, "fin"); };
     d.querySelector("form").addEventListener("submit", e => {
       if (e.submitter?.value !== "ok") return;
-      const sec = cajas.filter(c => c.checked).map(c => c.value); if (!sec.length) { e.preventDefault(); aviso.hidden = false; return; }
-      try { localStorage.setItem(CLAVE_INF_SEC, JSON.stringify({ sec, vistas: SECCIONES_INFORME.map(x => x[0]) })); } catch { /* sin almacenamiento */ }
+      const marcadas = cajas.filter(c => c.checked).map(c => c.value), porMesE = d.querySelector("[name=pref]:checked")?.value === "meses";
+      const sec = marcadas.length ? marcadas : porMesE ? ["resumen", "balance", "dias"] : [];
+      if (!sec.length) { e.preventDefault(); aviso.hidden = false; return; }
+      if (marcadas.length) try { localStorage.setItem(CLAVE_INF_SEC, JSON.stringify({ sec, vistas: SECCIONES_INFORME.map(x => x[0]) })); } catch { /* sin almacenamiento */ }
       const pref = d.querySelector("[name=pref]:checked")?.value || "";
       if (pref === "meses") { const ms = meses.filter(c => c.checked).map(c => c.value); if (!ms.length) { e.preventDefault(); toast("Elige al menos un mes"); return; } abrirInformeFin({ meses: ms, sec }); return; }
       abrirInformeFin({ pref, sec });

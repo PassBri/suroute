@@ -174956,6 +174956,83 @@
     }
    }
   },
+  "inf_solo_mes": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم تحدد أي قسم: سيتضمن الملخص والميزان واليوم بيوم مع كل حركة للأشهر المختارة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Keine Abschnitte markiert: Er enthält die Übersicht, die Bilanz und Tag für Tag jede Buchung der gewählten Monate."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No sections checked: it will include the summary, the balance and the day by day with every entry for the chosen months."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sin secciones marcadas: llevará el resumen, el balance y el día a día con cada movimiento de los meses elegidos."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aucune section cochée : il contiendra le résumé, le bilan et le jour après jour avec chaque mouvement des mois choisis."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "कोई भाग नहीं चुना: चुने गए महीनों का सार, बैलेंस और हर दिन का हर लेन-देन होगा।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nessuna sezione segnata: conterrà il riepilogo, il bilancio e il giorno per giorno con ogni movimento dei mesi scelti."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "項目を選んでいません：選んだ月の概要、収支、日ごとの各記録が入ります。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "선택한 항목이 없어요: 고른 달의 요약, 잔액, 일별 모든 기록이 들어가요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sem seções marcadas: levará o resumo, o balanço e o dia a dia com cada movimento dos meses escolhidos."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Разделы не выбраны: будут сводка, баланс и записи по дням за выбранные месяцы."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "未勾选任何部分：将包含所选月份的摘要、收支和每日每笔记录。"
+     }
+    }
+   }
+  },
   "ingresos": {
    "extractionState": "manual",
    "localizations": {

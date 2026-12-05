@@ -3696,4 +3696,5 @@
     <string name="inf_meses">الأشهر</string>
     <string name="inf_este_mes">هذا الشهر</string>
     <string name="inf_meses_nota">الأشهر التي عليها نقطة فيها حركات مسجّلة.</string>
+    <string name="inf_solo_mes">لم تحدد أي قسم: سيتضمن الملخص والميزان واليوم بيوم مع كل حركة للأشهر المختارة.</string>
 </resources>

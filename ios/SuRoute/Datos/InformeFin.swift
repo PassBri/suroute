@@ -519,21 +519,23 @@ struct InformeVista: View {
                     Button(InformeFin.t("todo")) { secs = Set(InformeFin.secciones); url = nil }.font(.caption)
                     Text("·").foregroundStyle(Tema.tintaSuave)
                     Button(InformeFin.t("nada")) { secs = []; url = nil }.font(.caption) }
-            } footer: { if secs.isEmpty { Text(InformeFin.t("eligeUna")).foregroundStyle(.red) } }
+            } footer: { if secs.isEmpty { if porMeses && !elegidos.isEmpty { Text(L("inf_solo_mes")) } else { Text(InformeFin.t("eligeUna")).foregroundStyle(.red) } } }
             Section {
                 if let url {
                     ShareLink(item: url) { Label(L("lb_pdf_ok"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity) }
                         .buttonStyle(.borderedProminent).foregroundStyle(Tema.sobreColor)
                 } else {
                     Button {
-                        armando = true; InformeFin.elegidas = secs
-                        Task { url = await InformeFin.pdf(anio: anio, secs: secs, meses: porMeses ? elegidos.sorted() : nil); armando = false }
+                        // Con meses elegidos y nada marcado, se descarga lo esencial del mes: resumen, balance y el día a día
+                        let efectivas: Set<String> = secs.isEmpty && porMeses && !elegidos.isEmpty ? ["resumen", "balance", "dias"] : secs
+                        armando = true; if !secs.isEmpty { InformeFin.elegidas = secs }
+                        Task { url = await InformeFin.pdf(anio: anio, secs: efectivas, meses: porMeses ? elegidos.sorted() : nil); armando = false }
                     } label: {
                         HStack { if armando { ProgressView() } else { Image(systemName: "arrow.down.circle") }
                             Text(InformeFin.t("descargar") + " (" + InformeFin.t("nDeM", ["n": secs.count, "m": InformeFin.secciones.count]) + ")") }
                         .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent).disabled(secs.isEmpty || armando)
+                    .buttonStyle(.borderedProminent).disabled((secs.isEmpty && !(porMeses && !elegidos.isEmpty)) || (porMeses && elegidos.isEmpty) || armando)
                 }
             }
         }

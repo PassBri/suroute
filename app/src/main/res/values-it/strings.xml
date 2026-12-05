@@ -3692,4 +3692,5 @@
     <string name="inf_meses">Mesi</string>
     <string name="inf_este_mes">Questo mese</string>
     <string name="inf_meses_nota">I mesi con il punto hanno movimenti annotati.</string>
+    <string name="inf_solo_mes">Nessuna sezione segnata: conterrà il riepilogo, il bilancio e il giorno per giorno con ogni movimento dei mesi scelti.</string>
 </resources>

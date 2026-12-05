@@ -3692,4 +3692,5 @@
     <string name="inf_meses">Mois</string>
     <string name="inf_este_mes">Ce mois-ci</string>
     <string name="inf_meses_nota">Les mois avec un point ont des mouvements notés.</string>
+    <string name="inf_solo_mes">Aucune section cochée : il contiendra le résumé, le bilan et le jour après jour avec chaque mouvement des mois choisis.</string>
 </resources>

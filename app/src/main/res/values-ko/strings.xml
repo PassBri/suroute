@@ -3692,4 +3692,5 @@
     <string name="inf_meses">월</string>
     <string name="inf_este_mes">이번 달</string>
     <string name="inf_meses_nota">점이 있는 달에는 기록이 있어요.</string>
+    <string name="inf_solo_mes">선택한 항목이 없어요: 고른 달의 요약, 잔액, 일별 모든 기록이 들어가요.</string>
 </resources>

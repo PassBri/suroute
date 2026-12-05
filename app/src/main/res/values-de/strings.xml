@@ -3692,4 +3692,5 @@
     <string name="inf_meses">Monate</string>
     <string name="inf_este_mes">Dieser Monat</string>
     <string name="inf_meses_nota">Monate mit Punkt haben Einträge.</string>
+    <string name="inf_solo_mes">Keine Abschnitte markiert: Er enthält die Übersicht, die Bilanz und Tag für Tag jede Buchung der gewählten Monate.</string>
 </resources>
