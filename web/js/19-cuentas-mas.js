@@ -1163,6 +1163,7 @@ const SECCIONES_INFORME = [
   ["meses", "Mes a mes", "Ingresos, gastos, ahorro, inversión y saldo de cada mes"],
   ["grafica", "Gráfica del balance general", "Entró, salió y tu saldo acumulado"],
   ["montana", "Tu montaña financiera", "Los cinco bolsos y cada bolsillo frente a su tope o su meta"],
+  ["habitos", "Costo de vida y hábitos", "Cuánto cuesta tu vida, cómo dividir tus gastos, en qué gastas de más y un plan de 4 semanas"],
   ["salud", "Tarjetas de salud financiera", "Cada indicador con su meta, su estado y qué hacer"],
   ["fijos", "Mis cuentas fijas", "Lo que se repite cada mes"],
   ["metas", "Metas financieras", "Cuánto llevas y cuánto falta"],
@@ -1316,7 +1317,7 @@ function informeFinanciero(opc = {}) {
     const grupos = GRUPOS_SALUD.map(([t, , nombres]) => { const xs = nombres.map(n => porNombre[n]).filter(Boolean); return !xs.length ? "" :
       `<div class="grupo">${t}</div><div class="tarjetas">${xs.map(tarjeta).join("")}</div>`; }).join("");
     const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-      <title>Análisis financiero · SuRoute · ${iso(hoyD)}</title><style>${css}${window.cssMontanaInforme || ""}</style></head><body>
+      <title>Análisis financiero · SuRoute · ${iso(hoyD)}</title><style>${css}${window.cssMontanaInforme || ""}${window.cssHabitosInforme || ""}</style></head><body>
       <div class="barra-acc"><button onclick="print()">Guardar como PDF o imprimir</button><button class="sec" onclick="close()">Cerrar</button></div>
       <div class="doc">
       ${window.htmlTapa ? htmlTapa({ logo, lado: "Ascenso financiero", sobre: "Informe de Ascenso financiero", titulo: "Análisis<br>financiero", anio: periodo,
@@ -1334,6 +1335,7 @@ function informeFinanciero(opc = {}) {
           tr(["Total", ...["ing", "gas", "aho", "inv", "gen", "disp"].map(k => plata(mm.reduce((a, x) => a + x[k], 0))), ""], "total")], "meses") : ""}
         ${si("grafica") && mm.length ? h2("Gráfica del balance general") + barras : ""}
         ${si("montana") && window.montanaInforme ? `${h2("Tu montaña financiera")}${montanaInforme(meses)}` : ""}
+        ${si("habitos") && window.habitosInforme ? `${h2("Costo de vida y hábitos")}${habitosInforme(meses)}` : ""}
         ${si("salud") ? `${h2("Salud financiera")}${grupos}
         ${h2("Qué hacer ahora")}${malos.length ? `<ol class="acciones-lista">${malos.map(x => `<li><div><b>${x.nombre}</b> · ${x.valor} ${pill(x.estado)}<br>${RECOMIENDA[x.nombre] || x.ayuda}</div></li>`).join("")}</ol>` : `<p>Todos tus indicadores están en su meta. Sigue igual y sube tu inversión.</p>`}` : ""}
         ${si("fijos") ? (() => { const fx = fijosDatos().filter(x => !x.hasta || x.hasta >= ymHoy); if (!fx.length) return h2("Mis cuentas fijas") + `<p class="vacio">No tienes cuentas fijas. Márcalas con «Se repite cada mes» al anotar un movimiento.</p>`;
@@ -1374,7 +1376,7 @@ function informeFinanciero(opc = {}) {
 }
 /* Tarjeta flotante al descargar: el periodo y qué secciones lleva el informe (se recuerda la última elección) */
 const CLAVE_INF_SEC = "suroute-informe-fin";
-const secInforme = () => { try { const v = JSON.parse(localStorage.getItem(CLAVE_INF_SEC) || "null"); if (Array.isArray(v) && v.length) return v; } catch { /* sin almacenamiento */ } return SECCIONES_INFORME.map(x => x[0]); };
+const secInforme = () => { try { const v = JSON.parse(localStorage.getItem(CLAVE_INF_SEC) || "null"); if (Array.isArray(v) && v.length) return v.includes("montana") ? v : [...v, "montana", "habitos"]; } catch { /* sin almacenamiento */ } return SECCIONES_INFORME.map(x => x[0]); };
 function abrirInformeFin(opc) {
   const html = informeFinanciero(opc), w = window.open("", "_blank");
   if (!w) {   // si el navegador bloquea la ventana, se descarga el archivo
