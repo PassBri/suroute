@@ -46,15 +46,23 @@ function cssTapas(tema) {
     .contra-frase p{margin:0;font:italic 500 19px/1.55 "Roboto Serif",Georgia,serif;color:#FBF4E6}.contra-frase cite{display:block;margin-top:10px;font:500 12px Roboto,sans-serif;font-style:normal;letter-spacing:.06em;color:#E8C98A}`;
 }
 /** Encabezado y pie de cada hoja (recuadros de margen de la página) y la hoja sin márgenes de las tapas. */
+/** La hoja de papel: carta (Letter) en los países que la usan (Colombia, México, Estados Unidos…), A4 en los demás.
+ *  Así la tapa llena la hoja de la impresora y no queda encogida con bordes blancos. */
+function hojaPapel() {
+  const pais = (String(navigator.language || "").split("-")[1] || (window.ascLocale || "").split("-")[1] || "").toUpperCase();
+  const carta = ["US", "CO", "MX", "CA", "CL", "VE", "PH", "GT", "CR", "PA", "DO", "SV", "HN", "NI", "PR", "BO", "PE", "EC", "UY", "PY", "AR"].includes(pais) || (!pais && /^es/i.test(navigator.language || ""));
+  return carta ? { size: "letter", alto: "279mm" } : { size: "A4", alto: "297mm" };
+}
+window.hojaPapel = hojaPapel;
 function paginaInforme(izq, der, acento = "#6B2A1A") {
-  const q = x => String(x).replace(/["\\]/g, "");
-  return `@page{size:A4;margin:18mm 16mm 18mm;
+  const q = x => String(x).replace(/["\\]/g, ""), hoja = hojaPapel();
+  return `:root{--hoja-alto:${hoja.alto}}@page{size:${hoja.size};margin:18mm 16mm 18mm;
       @top-left{content:"${q(izq)}";font:500 8pt Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#86683A;vertical-align:bottom;padding-bottom:3mm;border-bottom:.5pt solid #E8DCC4}
       @top-right{content:"${q(der)}";font:italic 500 8.5pt "Roboto Serif",Georgia,serif;color:${acento};vertical-align:bottom;padding-bottom:3mm;border-bottom:.5pt solid #E8DCC4}
       @bottom-left{content:"Método Ruta a la Cima";font:400 7.5pt Roboto,sans-serif;color:#5A666B;vertical-align:top;padding-top:3mm;border-top:.5pt solid #E8DCC4}
       @bottom-right{content:counter(page) " / " counter(pages);font:600 8pt Roboto,sans-serif;color:${acento};vertical-align:top;padding-top:3mm;border-top:.5pt solid #E8DCC4}}
     @page tapa{margin:0;@top-left{content:none;border:0}@top-right{content:none;border:0}@bottom-left{content:none;border:0}@bottom-right{content:none;border:0}}
-    .tapa{page:tapa;width:100%;height:296mm;min-height:0;break-after:page}.tapa.contra{break-after:auto;break-before:page}.tapa-in{padding:22mm 20mm 20mm}`;
+    .tapa{page:tapa;width:100%;height:calc(var(--hoja-alto) - 1mm);min-height:0;break-after:page}.tapa.contra{break-after:auto;break-before:page}.tapa-in{padding:22mm 20mm 20mm}`;
 }
 const MAPA_TAPA = () => window.mapaOrientacion ? mapaOrientacion() : "";
 /** La portada: logo, título, una línea de apoyo, una cita y la ficha del documento. */
@@ -342,7 +350,7 @@ async function informeBrujula() {
     ${cssTapas("burdeos")}${cssFirmas("#6B2A1A")}
     .cuerpo{padding-top:20px}
     @media (max-width:700px){.banda,.portada,.cuerpo{padding-left:18px;padding-right:18px}.kpis{grid-template-columns:1fr 1fr}.pa-grid{grid-template-columns:1fr}}
-    @media print{${pagina}.cuerpo{padding-top:0}body{background:#fff}.doc{margin:0;max-width:none;border-radius:0;box-shadow:none;overflow:visible}.control{overflow:visible}.barra-acc{display:none}.salto{break-before:page}.final{break-before:page;display:flex;flex-direction:column;min-height:246mm}.final .al-pie{margin-top:auto;padding-top:18px;break-inside:avoid}.final .al-pie .nota{margin-top:16px}.portada{padding-top:16px;padding-bottom:12px}h1{font-size:25px}.cumbre{margin-top:10px;padding:10px 16px;font-size:15.5px}h2{margin:16px 0 8px;font-size:17px}.kpi{padding:7px 10px}.ritmo{margin-top:8px;padding:8px 14px;font-size:12px}.ritmo p{margin:1px 0}.v9{max-width:150mm}.tapa h1{font-size:60px!important;line-height:1.02}.tapa blockquote{font-size:17px}.t9-pie b{font-size:11px}.t9.cum .t9-pie b{font-size:9.5px}
+    @media print{${pagina}.cuerpo{padding-top:0}body{background:#fff}.doc{margin:0;max-width:none;border-radius:0;box-shadow:none;overflow:visible}.control{overflow:visible}.barra-acc{display:none}.salto{break-before:page}.final{break-before:page;display:flex;flex-direction:column;min-height:calc(var(--hoja-alto,297mm) - 51mm)}.final .al-pie{margin-top:auto;padding-top:18px;break-inside:avoid}.final .al-pie .nota{margin-top:16px}.portada{padding-top:16px;padding-bottom:12px}h1{font-size:25px}.cumbre{margin-top:10px;padding:10px 16px;font-size:15.5px}h2{margin:16px 0 8px;font-size:17px}.kpi{padding:7px 10px}.ritmo{margin-top:8px;padding:8px 14px;font-size:12px}.ritmo p{margin:1px 0}.v9{max-width:150mm}.tapa h1{font-size:60px!important;line-height:1.02}.tapa blockquote{font-size:17px}.t9-pie b{font-size:11px}.t9.cum .t9-pie b{font-size:9.5px}
       .banda{padding:0 0 10px;border-radius:0}.banda img{height:34px}.portada{padding-top:12px!important;padding-bottom:0!important}h1{font-size:26px!important}.sobre{margin-bottom:2px}.ficha{margin-top:10px}.ficha div{padding:5px 10px}.cumbre{margin-top:10px!important;padding:2px 0 2px 14px!important;font-size:14.5px!important}.kpi{padding:6px 10px!important}.kpi b{font-size:18px!important}.barra{margin:8px 0 4px}.ritmo{padding:6px 12px!important;font-size:11.5px!important}.mis9 h2{margin-top:12px}.banda::after{left:0;right:0}.ficha div:first-child,.kpi:first-child{padding-left:0}.portada,.cuerpo{padding-left:0;padding-right:0}.portada{border-bottom:0}tr{break-inside:avoid}.kpis{grid-template-columns:repeat(4,1fr)}}`;
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brújula 1·9·81 · ${anio || "General"}</title><style>${css}</style></head><body>
     <div class="barra-acc"><button onclick="print()">Guardar como PDF</button><button class="sec" onclick="close()">Cerrar</button></div>

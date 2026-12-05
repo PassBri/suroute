@@ -163,7 +163,7 @@
         .barra-acc button{font:500 14px Roboto,sans-serif;padding:10px 20px;border-radius:999px;border:0;background:#6B2A1A;color:#fff;cursor:pointer;min-height:44px}.barra-acc button.sec{background:#fff;color:#6B2A1A}
         @media (max-width:700px){.banda,.portada,.cuerpo{padding-left:18px;padding-right:18px}.banda img{height:36px}h1{font-size:26px}
           ul.linea li:not(:last-child)::after{left:77px;top:58px}ul.linea li{grid-template-columns:44px 50px 1fr;gap:0 10px}.sello{width:40px;height:40px;margin-left:4px}}
-        @media print{body{background:#fff}.doc{margin:0;max-width:none;border-radius:0;box-shadow:none}.barra-acc{display:none}@page{size:A4;margin:12mm 0 14mm}
+        @media print{body{background:#fff}.doc{margin:0;max-width:none;border-radius:0;box-shadow:none}.barra-acc{display:none}@page{size:${window.hojaPapel ? hojaPapel().size : "A4"};margin:12mm 0 14mm}
           .banda{padding:16px 14mm}.portada,.cuerpo{padding-left:14mm;padding-right:14mm}}`;
       const anios = Object.keys(porAnio).sort().reverse();
       return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
