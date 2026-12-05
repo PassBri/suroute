@@ -3581,4 +3581,11 @@
     <string name="hb_k_deudas">الديون تأخذ %1$d٪ (الصحي: حتى 30٪). راجع خطتك في الخروج من الديون.</string>
     <string name="hb_k_topes">ضع حدًّا لكل جيب مصروفات: هكذا تعرف إن كان المال يكفي قبل أن تنفق.</string>
     <string name="hb_k_bien">أنت تُبلي حسنًا: حافظ على حدودك وزِد استثمارك شيئًا فشيئًا.</string>
+    <string name="pp_tit">ادفع لنفسك أولًا</string>
+    <string name="pp_txt">قبل أن تنفق، خصّص جزءًا مما يدخل للادخار والاستثمار. ابدأ بـ 5٪ وارتفع حتى 20٪ أو أكثر.</string>
+    <string name="pp_avance">%1$s من %2$s (%3$d٪ مما دخل)</string>
+    <string name="pp_listo">لقد دفعت لنفسك أولًا!</string>
+    <string name="pp_falta">بقي %1$s</string>
+    <string name="pp_sin">حين تسجّل دخلك سترى كم عليك أن تخصّص.</string>
+    <string name="pp_elegido">تدفع لنفسك أولًا %1$d٪ مما يدخل</string>
 </resources>

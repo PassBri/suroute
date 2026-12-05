@@ -47,9 +47,9 @@ window.habitosInforme = function (meses) {
       <li><b>Semana 2 · Baja 10 %:</b> no pases de ${plata(red(sem(x.real) * 0.9))}.</li>
       <li><b>Semana 3 · Baja 20 %:</b> no pases de ${plata(red(sem(x.real) * 0.8))}.</li>
       <li><b>Semana 4 · Fija tu tope:</b> ${plata(sem(meta))} por semana, ${plata(red(meta))} al mes.</li></ol></div>`; }).join("");
-  const faltaConstruir = Math.max(0, 0.2 - d.construye) * d.ing;
+  const pp = pctPagate() / 100, faltaConstruir = Math.max(0, 0.2 - d.construye) * d.ing;
   const habitos = `<h3 class="hb-h">Hábitos que te sostienen</h3><ul class="hb-l">
-    <li><b>Págate primero:</b> el día que recibes tu ingreso aparta ${plata(red(Math.max(d.ing * 0.2, d.ing * d.construye)))} para ahorro e inversión.</li>
+    <li><b>Págate primero:</b> el día que recibes tu ingreso aparta ${plata(red(d.ing * pp))} para ahorro e inversión.</li>
     <li><b>Regla de las 72 horas:</b> espera tres días antes de cualquier compra que no sea esencial.</li>
     <li><b>Revisión del domingo:</b> 10 minutos para mirar tu montaña y ajustar los topes de la semana.</li>
     <li>${d.anuales.length ? `<b>Gastos del año:</b> aparta ${plata(d.reserva)} al mes en la Reserva del año.` : `<b>Gastos del año:</b> registra el SOAT, la matrícula o el predial para que no te tomen por sorpresa.`}</li></ul>`;

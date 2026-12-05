@@ -3577,4 +3577,11 @@
     <string name="hb_k_deudas">Debts take %1$d %% (healthy: up to 30 %%). Check your plan in Get out of debt.</string>
     <string name="hb_k_topes">Give every spending pocket a cap: you\'ll know if you can afford it before you spend.</string>
     <string name="hb_k_bien">You\'re doing great: keep your caps and raise your investment little by little.</string>
+    <string name="pp_tit">Pay yourself first</string>
+    <string name="pp_txt">Before spending, set aside part of what comes in for savings and investment. Start with 5% and work up to 20% or more.</string>
+    <string name="pp_avance">%1$s of %2$s (%3$d %% of what came in)</string>
+    <string name="pp_listo">You\'ve paid yourself first!</string>
+    <string name="pp_falta">%1$s to go</string>
+    <string name="pp_sin">Once you log your income, you\'ll see how much to set aside.</string>
+    <string name="pp_elegido">You pay yourself first %1$d %% of what comes in</string>
 </resources>

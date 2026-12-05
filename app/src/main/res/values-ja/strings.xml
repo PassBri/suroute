@@ -3577,4 +3577,11 @@
     <string name="hb_k_deudas">借金が %1$d%%（健全：30%%まで）。「借金から抜け出す」でプランを確認しましょう。</string>
     <string name="hb_k_topes">支出のポケットすべてに上限を：使う前に足りるかがわかります。</string>
     <string name="hb_k_bien">とても順調です：上限を守り、少しずつ投資を増やしましょう。</string>
+    <string name="pp_tit">先に自分に払う</string>
+    <string name="pp_txt">使う前に、入ってきたお金の一部を貯蓄と投資に取り分けましょう。5%から始めて、20%以上を目指します。</string>
+    <string name="pp_avance">%2$s 中 %1$s（収入の %3$d%%）</string>
+    <string name="pp_listo">先に自分に払えました！</string>
+    <string name="pp_falta">あと %1$s</string>
+    <string name="pp_sin">収入を記録すると、取り分ける額がわかります。</string>
+    <string name="pp_elegido">収入の %1$d%% を先に自分に払います</string>
 </resources>

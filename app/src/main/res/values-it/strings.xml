@@ -3577,4 +3577,11 @@
     <string name="hb_k_deudas">I debiti prendono il %1$d %% (sano: fino al 30 %%). Rivedi il piano in Uscire dai debiti.</string>
     <string name="hb_k_topes">Dai un tetto a ogni tasca di spesa: saprai se te lo puoi permettere prima di spendere.</string>
     <string name="hb_k_bien">Vai benissimo: mantieni i tetti e aumenta gli investimenti poco a poco.</string>
+    <string name="pp_tit">Paga prima te stesso</string>
+    <string name="pp_txt">Prima di spendere, metti da parte una parte di ciò che entra per risparmio e investimento. Inizia con il 5 % e sali fino al 20 % o più.</string>
+    <string name="pp_avance">%1$s di %2$s (il %3$d %% di ciò che è entrato)</string>
+    <string name="pp_listo">Ti sei già pagato per primo!</string>
+    <string name="pp_falta">Mancano %1$s</string>
+    <string name="pp_sin">Quando annoterai le entrate, vedrai quanto mettere da parte.</string>
+    <string name="pp_elegido">Ti paghi per primo il %1$d %% di ciò che entra</string>
 </resources>

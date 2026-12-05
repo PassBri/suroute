@@ -35,6 +35,9 @@ enum Bolsos {
     static var cuotaReserva: Double { (anuales().reduce(0) { $0 + $1.m } / 12 * 100).rounded() / 100 }
     /// El tope o la meta de un bolsillo: el que puso la persona o, en la Reserva del año, la cuota de los gastos del año.
     static func topeDe(_ t: TipoMov, _ c: String) -> Double { topes()["\(t.rawValue):\(c)"] ?? (t == .aho && c == "reserva" ? cuotaReserva : 0) }
+    /// «Págate primero»: el porcentaje de lo que entra que va primero a ahorro e inversión ("fin#pagate"; 10 si no se eligió).
+    static var pctPagate: Int { let v = Int(Almacen.shared.respuesta("fin#pagate")) ?? 0; return (1...50).contains(v) ? v : 10 }
+    static func ponerPagate(_ p: Int) { Fin.shared.guardar("fin#pagate", String(p)) }
     /// El número sin símbolo, con los separadores del idioma (para editar el tope).
     static func numero(_ v: Double) -> String { v.formatted(.number.precision(.fractionLength(0...2))) }
     /// Lo que suma un bolsillo en un periodo ("2026-11").
@@ -81,6 +84,7 @@ struct MontanaFinancieraHoja: View {
                 .padding(12).frame(maxWidth: .infinity, alignment: .leading)
                 .background(Tema.burdeos.opacity(0.05), in: RoundedRectangle(cornerRadius: 14))
             }
+            PagatePrimero(ym: ym, anual: anual).padding(.top, 4)
             VStack(spacing: 8) {
                 ForEach(Array(orden.enumerated()), id: \.element) { i, t in
                     let esAbierto = abierto == t
@@ -290,7 +294,37 @@ extension Bolsos {
         let an = anuales()
         let anu = an.isEmpty ? "" : "<div class=\"mt-anu\"><h4>\(esc(L("bo_anu_tit")))</h4><p>\(esc(L("bo_pdf_anu", Plata.texto(an.reduce(0) { $0 + $1.m }), Plata.texto(cuotaReserva))))</p><table class=\"mt-t\"><tbody>"
             + an.map { "<tr><td>\(esc($0.n))</td><td class=\"suave\">\(esc(Fecha.nombreMes($0.mes)))</td><td class=\"n\">\(esc(Plata.texto($0.m)))</td><td class=\"n\">\(esc(L("bo_anu_cuota", Plata.texto($0.m / 12))))</td></tr>" }.joined() + "</tbody></table></div>"
-        return "<p>\(esc(L("bo_pdf_intro")))\(n > 1 ? " " + esc(L("bo_pdf_meses", n)) : "")</p><div class=\"mt-grid\"><div>\(svg)</div><div>"
+        let pp = pctPagate, ppMeta = (tot["ing"] ?? 0) * Double(pp) / 100, ppHecho = (tot["aho"] ?? 0) + (tot["inv"] ?? 0)
+        let pagate = "<div class=\"bol-pagate\"><div class=\"bp-cab\"><span>\(esc(L("pp_tit")))</span><span>\(pp) %</span></div><p>\(esc(L("pp_txt")))</p>"
+            + (ppMeta > 0 ? "<span class=\"bl-barra\"><i style=\"width:\(f(min(1, ppHecho / ppMeta) * 100))%\"></i></span><small>\(esc(L("pp_avance", Plata.texto(ppHecho), Plata.texto(ppMeta), pp)))</small>" : "") + "</div>"
+        return "<p>\(esc(L("bo_pdf_intro")))\(n > 1 ? " " + esc(L("bo_pdf_meses", n)) : "")</p>\(pagate)<div class=\"mt-grid\"><div>\(svg)</div><div>"
             + (bloques.isEmpty ? "<p class=\"vacio\">\(esc(L("bo_pdf_vacio")))</p>" : bloques) + "</div></div>\(anu)"
+    }
+}
+
+/// «Págate primero»: el primer bolsillo, antes de gastar (del 5 % al 30 % de lo que entra).
+private struct PagatePrimero: View {
+    let ym: String, anual: Bool
+    var body: some View {
+        let p = Bolsos.pctPagate, t = Movs.totales(ym), meta = t.ing * Double(p) / 100, hecho = t.aho + t.inv
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(L("pp_tit")).font(Tema.serif(.headline)).foregroundStyle(Tema.tinta)
+                Spacer()
+                if anual { Text("\(p) %").font(.subheadline.weight(.semibold)) }
+                else {
+                    Menu { ForEach([5, 10, 15, 20, 25, 30], id: \.self) { v in Button("\(v) %") { Bolsos.ponerPagate(v) } } }
+                        label: { Text("\(p) %").font(.subheadline.weight(.semibold)).padding(.horizontal, 12).frame(minHeight: 40).background(Tema.hoja, in: RoundedRectangle(cornerRadius: 10)).overlay(RoundedRectangle(cornerRadius: 10).stroke(Tema.linea)) }
+                }
+            }
+            Text(L("pp_txt")).font(.footnote).foregroundStyle(Tema.tintaSuave)
+            if meta > 0 {
+                GeometryReader { g in ZStack(alignment: .leading) { Capsule().fill(Tema.linea); Capsule().fill(hecho >= meta ? Color.dinamico(0x5E9C6E, 0x8CC796) : Tema.oro).frame(width: g.size.width * min(1, hecho / meta)) } }.frame(height: 6)
+                Text(L("pp_avance", Plata.texto(hecho), Plata.texto(meta), p) + " · " + (hecho >= meta ? L("pp_listo") : L("pp_falta", Plata.texto(meta - hecho)))).font(.footnote.monospacedDigit()).foregroundStyle(Tema.tinta)
+            } else { Text(L("pp_sin")).font(.footnote).foregroundStyle(Tema.tintaSuave) }
+        }
+        .padding(12)
+        .background(Tema.oro.opacity(0.07), in: RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Tema.oro.opacity(0.35)))
     }
 }

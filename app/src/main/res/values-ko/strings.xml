@@ -3577,4 +3577,11 @@
     <string name="hb_k_deudas">부채가 %1$d%%예요(건강: 30%%까지). ‘빚에서 벗어나기’에서 계획을 확인하세요.</string>
     <string name="hb_k_topes">지출 주머니마다 한도를 정하세요: 쓰기 전에 충분한지 알 수 있어요.</string>
     <string name="hb_k_bien">아주 잘하고 있어요: 한도를 지키고 투자를 조금씩 늘려 보세요.</string>
+    <string name="pp_tit">나에게 먼저 지급</string>
+    <string name="pp_txt">쓰기 전에 들어온 돈의 일부를 저축과 투자로 떼어 두세요. 5%로 시작해 20% 이상까지 올려 보세요.</string>
+    <string name="pp_avance">%2$s 중 %1$s(수입의 %3$d%%)</string>
+    <string name="pp_listo">나에게 먼저 지급했어요!</string>
+    <string name="pp_falta">%1$s 남음</string>
+    <string name="pp_sin">수입을 기록하면 얼마를 떼어 둘지 보여요.</string>
+    <string name="pp_elegido">수입의 %1$d%%를 나에게 먼저 지급해요</string>
 </resources>

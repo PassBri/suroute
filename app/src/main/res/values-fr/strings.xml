@@ -3577,4 +3577,11 @@
     <string name="hb_k_deudas">Les dettes prennent %1$d %% (sain : jusqu’à 30 %%). Revois ton plan dans Sortir des dettes.</string>
     <string name="hb_k_topes">Donne un plafond à chaque poche de dépenses : tu sauras si tu peux te le permettre avant de dépenser.</string>
     <string name="hb_k_bien">Tu t’en sors très bien : garde tes plafonds et augmente ton investissement peu à peu.</string>
+    <string name="pp_tit">Paie-toi d’abord</string>
+    <string name="pp_txt">Avant de dépenser, mets de côté une part de ce qui entre pour l’épargne et l’investissement. Commence à 5 % et monte jusqu’à 20 % ou plus.</string>
+    <string name="pp_avance">%1$s sur %2$s (%3$d %% de ce qui est entré)</string>
+    <string name="pp_listo">Tu t’es payé d’abord !</string>
+    <string name="pp_falta">Il manque %1$s</string>
+    <string name="pp_sin">Quand tu noteras tes revenus, tu verras combien mettre de côté.</string>
+    <string name="pp_elegido">Tu te paies d’abord %1$d %% de ce qui entre</string>
 </resources>

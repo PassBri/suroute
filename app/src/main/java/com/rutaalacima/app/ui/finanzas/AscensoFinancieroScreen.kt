@@ -154,6 +154,8 @@ data class Libro(val dias: Map<String, List<Mov>> = emptyMap(), val moneda: Stri
     /** El tope (gastos) o la meta (los demás) de cada bolsillo cada mes: "gas:hogar" → monto. */
     val topes: Map<String, Double> by lazy { Cuentas.leerTopes(respuestas["fin#topes"]) }
     val quitados: Map<String, List<String>> by lazy { Cuentas.leerQuitados(respuestas["fin#quitados"]) }
+    /** «Págate primero»: el porcentaje de lo que entra que va primero a ahorro e inversión (fin#pagate; 10 si no se eligió). */
+    val pctPagate: Int by lazy { respuestas["fin#pagate"]?.toIntOrNull()?.takeIf { it in 1..50 } ?: 10 }
     val anuales: List<Cuentas.Anual> by lazy { Cuentas.leerAnuales(respuestas["fin#anuales"]) }
     /** Lo que hay que apartar cada mes para los gastos del año: la meta sugerida de la Reserva del año. */
     val cuotaReserva: Double by lazy { Math.round(anuales.sumOf { it.m } / 12 * 100) / 100.0 }
@@ -450,6 +452,7 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
         val m = libro.value.quitados.toMutableMap(); m[t.codigo] = (m[t.codigo].orEmpty() + c).distinct()
         poner("fin#quitados", Cuentas.escribirQuitados(m))
     }
+    fun ponerPagate(p: Int) = poner("fin#pagate", p.toString())
     fun agregarAnual(n: String, m: Double, mes: Int) {
         val x = Cuentas.Anual("a" + System.currentTimeMillis(), n.trim().take(40), Math.round(m * 100) / 100.0, mes.coerceIn(1, 12))
         poner("fin#anuales", Cuentas.escribirAnuales(libro.value.anuales + x))

@@ -54,6 +54,17 @@ function anualesHtml() {
 
 window.bolsillosQuitados = bolsillosQuitados; window.guardarQuitados = guardarQuitados;
 
+/** «Págate primero»: la parte de lo que entra que va primero a ahorro e inversión (fin#pagate, del 5 % al 30 %; 10 % si no se elige). */
+const pctPagate = () => { const v = Number(respuesta("fin#pagate")); return v >= 1 && v <= 50 ? v : 10; };
+function pagateHtml(s, anual) {
+  const p = pctPagate(), meta = (s.ing || 0) * p / 100, hecho = (s.aho || 0) + (s.inv || 0), avance = meta ? Math.min(1, hecho / meta) : 0;
+  return `<div class="bol-pagate${meta && hecho >= meta ? " listo" : ""}"><div class="bp-cab"><b>Págate primero</b>
+      ${anual ? `<span>${p} %</span>` : `<label><span class="oculto">Porcentaje para pagarte primero</span><select data-acc-change="bolPagate">${[5, 10, 15, 20, 25, 30].map(v => `<option value="${v}"${v === p ? " selected" : ""}>${v} %</option>`).join("")}</select></label>`}</div>
+    <p>Antes de gastar, separa una parte de lo que entra para tu ahorro e inversión. Empieza con el 5 % y sube hasta el 20 % o más.</p>
+    ${meta ? `<span class="bl-barra"><i style="width:${(avance * 100).toFixed(1)}%"></i></span><small>${plata(hecho)} de ${plata(meta)} (el ${p} % de lo que entró) · ${hecho >= meta ? "¡Ya te pagaste primero!" : `te faltan ${plata(meta - hecho)}`}</small>` : `<small>Cuando anotes tus ingresos verás cuánto te toca separar.</small>`}</div>`;
+}
+window.pctPagate = pctPagate;
+
 /** El semáforo de un bolsillo: gastos frente a su tope; los demás, avance hacia su meta. */
 function estadoBolsillo(t, v, tope) {
   if (!tope) return { pct: 0, clase: "sin" };
@@ -109,10 +120,11 @@ window.bolsosHoja = function (ym, s, meses = 1, enAnio = false) {
   };
   return hoja(`<div class="moch-cab"><h3 style="margin:0">Tu montaña financiera</h3></div>
     <p class="suave" style="margin:4px 0 10px">${anual ? `Tu año en cinco bolsos, con lo que anotaste día a día. Los topes y metas son los de cada mes por ${meses} ${meses === 1 ? "mes" : "meses"}; se cambian en cada mes.` : "Cinco bolsos, de la base a la cumbre. Ponle tope a cada bolsillo de gastos y meta a los demás: así sabes si te alcanza antes de gastar."}</p>
-    ${porque}<div class="bol-monte">${BOLSOS.map(bolso).join("")}</div>`, "bolsos-hoja");
+    ${porque}${pagateHtml(s, anual)}<div class="bol-monte">${BOLSOS.map(bolso).join("")}</div>`, "bolsos-hoja");
 };
 
 Object.assign(ACC, {
+  bolPagate(el) { responder(ASC.WB, "fin#pagate", String(Number(el.value) || 10)); toast(`Te pagas primero el ${el.value} % de lo que entra`); },
   bolAbrir(_, t) { const a = estado.bolsosAbiertos || (estado.bolsosAbiertos = {}); a[t] = !a[t]; pintarDetalle(); },
   bolTope(el, k) {
     const v = Math.abs(montoFin(el.value)); ponerTope(k, v);
@@ -185,7 +197,7 @@ window.montanaInforme = function (meses) {
   const anuales = an.length ? `<div class="mt-anu"><h4>Gastos de una vez al año</h4><p>Al año suman <b>${plata(an.reduce((a, z) => a + z.m, 0))}</b>: apartar <b>${plata(reserva)}</b> cada mes en la Reserva del año.</p>
     <table class="mt-t"><tbody>${an.map(z => `<tr><td>${esc(z.n)}</td><td class="suave">${MESES[z.mes - 1]}</td><td class="n">${plata(z.m)}</td><td class="n">${plata(z.m / 12)} al mes</td></tr>`).join("")}</tbody></table></div>` : "";
   return `<p>Tu dinero sube por etapas: <b>Ingresos</b> es la base, <b>Gastos</b> te sostiene, el <b>Ahorro</b> te protege, la <b>Inversión</b> te hace crecer y <b>Dar</b> es la cumbre: compartir lo logrado. Cada bolsillo se compara con su tope (gastos) o su meta${n > 1 ? `, por ${n} meses` : ""}.</p>
-    <div class="mt-grid"><div>${svg}</div><div>${bloques || `<p class="vacio">Aún no hay movimientos en este periodo.</p>`}</div></div>${anuales}`;
+    ${pagateHtml(s, true)}<div class="mt-grid"><div>${svg}</div><div>${bloques || `<p class="vacio">Aún no hay movimientos en este periodo.</p>`}</div></div>${anuales}`;
 };
 window.cssMontanaInforme = `.mt-grid{display:grid;grid-template-columns:330px 1fr;gap:18px;align-items:start}.mt-svg{width:100%;height:auto}
   .mt-n{font:600 19px Roboto,sans-serif;fill:#1D2427}.mt-v{font:500 17px Roboto,sans-serif;fill:#5A666B}
@@ -195,4 +207,7 @@ window.cssMontanaInforme = `.mt-grid{display:grid;grid-template-columns:330px 1f
   .mt-bar{width:120px}.mt-bar span{display:inline-block;width:72px;height:6px;border-radius:9px;background:#EEF1F2;vertical-align:middle;overflow:hidden}.mt-bar i{display:block;height:100%}
   .mt-bar em{font-style:normal;font-size:11.5px;margin-left:6px;color:#5A666B}.mt-bar em.mal{color:#B3261E;font-weight:600}
   .mt-anu{break-inside:avoid;margin-top:10px;padding:12px 14px;border-radius:12px;background:#FBF6EC}.mt-anu h4{margin:0 0 4px;font:600 14px "Roboto Serif",Georgia,serif}.mt-anu p{margin:0 0 6px}
+  .bol-pagate{break-inside:avoid;margin:0 0 14px;padding:12px 14px;border-radius:12px;border:1px solid #DCCBA8;background:#FBF6EC;display:grid;gap:5px}
+  .bol-pagate .bp-cab{display:flex;justify-content:space-between;font:600 14px "Roboto Serif",Georgia,serif}.bol-pagate p{margin:0;color:#5A666B;font-size:12.5px}
+  .bol-pagate .bl-barra{display:block;height:6px;border-radius:9px;background:#EEF1F2;overflow:hidden}.bol-pagate .bl-barra i{display:block;height:100%;background:#86683A}.bol-pagate small{font-size:12px}
   @media (max-width:640px){.mt-grid{grid-template-columns:1fr}}`;

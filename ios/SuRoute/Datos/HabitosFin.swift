@@ -65,7 +65,7 @@ enum HabitosFin {
                 h += "</div>"
             }
         }
-        h += "<h3 class=\"hb-h\">\(g("hb_habitos_t"))</h3><ul class=\"hb-l\"><li>\(g("hb_h_pagate", P(red(max(ing * 0.2, ing * construye)))))</li><li>\(g("hb_h_72"))</li><li>\(g("hb_h_revision"))</li><li>\(Bolsos.anuales().isEmpty ? g("hb_h_sin_anuales") : g("hb_h_anuales", P(reserva)))</li></ul>"
+        h += "<h3 class=\"hb-h\">\(g("hb_habitos_t"))</h3><ul class=\"hb-l\"><li>\(g("hb_h_pagate", P(red(ing * Double(Bolsos.pctPagate) / 100))))</li><li>\(g("hb_h_72"))</li><li>\(g("hb_h_revision"))</li><li>\(Bolsos.anuales().isEmpty ? g("hb_h_sin_anuales") : g("hb_h_anuales", P(reserva)))</li></ul>"
         return h
     }
 }

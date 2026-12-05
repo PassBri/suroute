@@ -96,6 +96,8 @@ fun MontanaFinancieraCard(s: Cuentas.Suma, libro: Libro, plata: (Double) -> Stri
             }
         }
         Spacer(Modifier.height(10.dp))
+        PagatePrimero(s, libro, plata, vm, anual)
+        Spacer(Modifier.height(10.dp))
         // Más angostos hacia arriba, como la montaña; el bolso abierto ocupa todo el ancho
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             ORDEN.forEachIndexed { i, t ->
@@ -302,6 +304,40 @@ fun montanaInformeHtml(ctx: android.content.Context, libro: Libro, meses: List<S
     val anuales = if (an.isEmpty()) "" else "<div class=\"mt-anu\"><h4>${esc(ctx.getString(R.string.bo_anu_tit))}</h4><p>${esc(ctx.getString(R.string.bo_pdf_anu, plata(an.sumOf { it.m }), plata(libro.cuotaReserva)))}</p><table class=\"mt-t\"><tbody>" +
         an.joinToString("") { "<tr><td>${esc(it.n)}</td><td class=\"suave\">${esc(java.time.Month.of(it.mes).getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, java.util.Locale.getDefault()))}</td><td class=\"n\">${esc(plata(it.m))}</td><td class=\"n\">${esc(ctx.getString(R.string.bo_anu_cuota, plata(it.m / 12)))}</td></tr>" } +
         "</tbody></table></div>"
-    return "<p>${esc(ctx.getString(R.string.bo_pdf_intro))}${if (n > 1) " " + esc(ctx.getString(R.string.bo_pdf_meses, n)) else ""}</p><div class=\"mt-grid\"><div>$svg</div><div>" +
+    val pp = libro.pctPagate; val ppMeta = s.ing * pp / 100; val ppHecho = s.aho + s.inv
+    val pagate = "<div class=\"bol-pagate\"><div class=\"bp-cab\"><span>${esc(ctx.getString(R.string.pp_tit))}</span><span>$pp %</span></div><p>${esc(ctx.getString(R.string.pp_txt))}</p>" +
+        (if (ppMeta > 0) "<span class=\"bl-barra\"><i style=\"width:${f((ppHecho / ppMeta).coerceIn(0.0, 1.0) * 100)}%\"></i></span><small>${esc(ctx.getString(R.string.pp_avance, plata(ppHecho), plata(ppMeta), pp))}</small>" else "") + "</div>"
+    return "<p>${esc(ctx.getString(R.string.bo_pdf_intro))}${if (n > 1) " " + esc(ctx.getString(R.string.bo_pdf_meses, n)) else ""}</p>$pagate<div class=\"mt-grid\"><div>$svg</div><div>" +
         (if (bloques.isEmpty()) "<p class=\"vacio\">${esc(ctx.getString(R.string.bo_pdf_vacio))}</p>" else bloques.toString()) + "</div></div>$anuales"
+}
+
+/** «Págate primero»: el primer bolsillo, antes de gastar (del 5 % al 30 % de lo que entra). */
+@Composable
+private fun PagatePrimero(s: Cuentas.Suma, libro: Libro, plata: (Double) -> String, vm: CuentasViewModel, anual: Boolean) {
+    val ctx = LocalContext.current
+    val p = libro.pctPagate; val meta = s.ing * p / 100; val hecho = s.aho + s.inv
+    var menu by remember { mutableStateOf(false) }
+    val forma = RoundedCornerShape(14.dp)
+    Column(Modifier.fillMaxWidth().clip(forma).border(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = .4f), forma)
+        .background(MaterialTheme.colorScheme.tertiary.copy(alpha = .06f)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.pp_tit), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            if (anual) Text("$p %", style = MaterialTheme.typography.titleSmall)
+            else Box {
+                androidx.compose.material3.OutlinedButton(onClick = { menu = true }, modifier = Modifier.heightIn(min = 48.dp)) { Text("$p %") }
+                androidx.compose.material3.DropdownMenu(menu, { menu = false }) {
+                    listOf(5, 10, 15, 20, 25, 30).forEach { v -> androidx.compose.material3.DropdownMenuItem(text = { Text("$v %") }, onClick = {
+                        menu = false; vm.ponerPagate(v); com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(ctx.getString(R.string.pp_elegido, v)) }) }
+                }
+            }
+        }
+        Text(stringResource(R.string.pp_txt), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (meta > 0) {
+            Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
+                Box(Modifier.fillMaxWidth((hecho / meta).coerceIn(0.0, 1.0).toFloat()).fillMaxHeight().background(if (hecho >= meta) colorMochila(Mochila.VERDE) else MaterialTheme.colorScheme.tertiary))
+            }
+            Text(stringResource(R.string.pp_avance, plata(hecho), plata(meta), p) + " · " + if (hecho >= meta) stringResource(R.string.pp_listo) else stringResource(R.string.pp_falta, plata(meta - hecho)),
+                style = MaterialTheme.typography.labelMedium)
+        } else Text(stringResource(R.string.pp_sin), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
 }

@@ -3577,4 +3577,11 @@
     <string name="hb_k_deudas">As dívidas levam %1$d %% (saudável: até 30 %%). Revise seu plano em Sair das dívidas.</string>
     <string name="hb_k_topes">Dê um teto a cada bolso de gastos: assim você sabe se cabe antes de gastar.</string>
     <string name="hb_k_bien">Você vai muito bem: mantenha seus tetos e aumente seu investimento aos poucos.</string>
+    <string name="pp_tit">Pague-se primeiro</string>
+    <string name="pp_txt">Antes de gastar, separe parte do que entra para poupança e investimento. Comece com 5% e suba até 20% ou mais.</string>
+    <string name="pp_avance">%1$s de %2$s (%3$d %% do que entrou)</string>
+    <string name="pp_listo">Você já se pagou primeiro!</string>
+    <string name="pp_falta">Faltam %1$s</string>
+    <string name="pp_sin">Quando anotar sua renda, verá quanto separar.</string>
+    <string name="pp_elegido">Você se paga primeiro %1$d %% do que entra</string>
 </resources>

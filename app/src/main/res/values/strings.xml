@@ -3586,4 +3586,11 @@
     <string name="hb_k_deudas">Las deudas se llevan el %1$d %% (sano: hasta 30 %%). Revisa tu plan en Salir de deudas.</string>
     <string name="hb_k_topes">Ponle tope a cada bolsillo de gastos: así sabes si te alcanza antes de gastar.</string>
     <string name="hb_k_bien">Vas muy bien: mantén tus topes y sube tu inversión poco a poco.</string>
+    <string name="pp_tit">Págate primero</string>
+    <string name="pp_txt">Antes de gastar, separa una parte de lo que entra para tu ahorro e inversión. Empieza con el 5 % y sube hasta el 20 % o más.</string>
+    <string name="pp_avance">%1$s de %2$s (el %3$d %% de lo que entró)</string>
+    <string name="pp_listo">¡Ya te pagaste primero!</string>
+    <string name="pp_falta">Te faltan %1$s</string>
+    <string name="pp_sin">Cuando anotes tus ingresos verás cuánto te toca separar.</string>
+    <string name="pp_elegido">Te pagas primero el %1$d %% de lo que entra</string>
 </resources>

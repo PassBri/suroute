@@ -74,7 +74,7 @@ fun habitosInformeHtml(ctx: Context, libro: Libro, meses: List<String>, plata: (
             sb.append("</div>")
         }
     }
-    sb.append("<h3 class=\"hb-h\">${g(R.string.hb_habitos_t)}</h3><ul class=\"hb-l\"><li>${g(R.string.hb_h_pagate, plata(red(max(ing * .2, ing * construye))))}</li><li>${g(R.string.hb_h_72)}</li><li>${g(R.string.hb_h_revision)}</li>" +
+    sb.append("<h3 class=\"hb-h\">${g(R.string.hb_habitos_t)}</h3><ul class=\"hb-l\"><li>${g(R.string.hb_h_pagate, plata(red(ing * libro.pctPagate / 100)))}</li><li>${g(R.string.hb_h_72)}</li><li>${g(R.string.hb_h_revision)}</li>" +
         "<li>${if (libro.anuales.isNotEmpty()) g(R.string.hb_h_anuales, plata(reserva)) else g(R.string.hb_h_sin_anuales)}</li></ul>")
     return sb.toString()
 }

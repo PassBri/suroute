@@ -3577,4 +3577,11 @@
     <string name="hb_k_deudas">债务占 %1$d%%（健康：最多 30%%）。在「摆脱债务」中查看你的计划。</string>
     <string name="hb_k_topes">给每个支出口袋设上限：花钱之前就知道够不够。</string>
     <string name="hb_k_bien">你做得很好：保持上限，逐步增加投资。</string>
+    <string name="pp_tit">先付钱给自己</string>
+    <string name="pp_txt">花钱之前，先把收入的一部分存起来用于储蓄和投资。从 5% 开始，逐步提高到 20% 或更多。</string>
+    <string name="pp_avance">%1$s / %2$s（收入的 %3$d%%）</string>
+    <string name="pp_listo">你已经先付钱给自己了！</string>
+    <string name="pp_falta">还差 %1$s</string>
+    <string name="pp_sin">记录收入后，你会看到该存多少。</string>
+    <string name="pp_elegido">你先付给自己收入的 %1$d%%</string>
 </resources>

@@ -3577,4 +3577,11 @@
     <string name="hb_k_deudas">कर्ज़ %1$d%% ले रहे हैं (स्वस्थ: 30%% तक)। ‘कर्ज़ से बाहर’ में अपनी योजना देखें।</string>
     <string name="hb_k_topes">खर्च की हर जेब की सीमा तय करें: खर्च करने से पहले पता चलेगा कि पैसा पूरा पड़ेगा या नहीं।</string>
     <string name="hb_k_bien">आप बहुत अच्छा कर रहे हैं: सीमाएँ बनाए रखें और निवेश धीरे-धीरे बढ़ाएँ।</string>
+    <string name="pp_tit">पहले खुद को भुगतान करें</string>
+    <string name="pp_txt">खर्च करने से पहले, आय का कुछ हिस्सा बचत और निवेश के लिए अलग रखें। 5% से शुरू करें और 20% या उससे ज़्यादा तक बढ़ाएँ।</string>
+    <string name="pp_avance">%2$s में से %1$s (आय का %3$d%%)</string>
+    <string name="pp_listo">आपने पहले खुद को भुगतान कर दिया!</string>
+    <string name="pp_falta">%1$s बाकी</string>
+    <string name="pp_sin">आय लिखने पर दिखेगा कि कितना अलग रखना है।</string>
+    <string name="pp_elegido">आप आय का %1$d%% पहले खुद को देते हैं</string>
 </resources>

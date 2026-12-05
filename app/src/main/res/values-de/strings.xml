@@ -3577,4 +3577,11 @@
     <string name="hb_k_deudas">Schulden nehmen %1$d %% (gesund: bis 30 %%). Prüf deinen Plan unter Raus aus den Schulden.</string>
     <string name="hb_k_topes">Gib jedem Ausgabenfach ein Limit: So weißt du vor dem Ausgeben, ob es reicht.</string>
     <string name="hb_k_bien">Du machst das sehr gut: Halte deine Limits und erhöhe deine Investitionen nach und nach.</string>
+    <string name="pp_tit">Bezahl dich zuerst</string>
+    <string name="pp_txt">Bevor du ausgibst, leg einen Teil deiner Einnahmen für Sparen und Investieren zurück. Fang mit 5 % an und steigere dich auf 20 % oder mehr.</string>
+    <string name="pp_avance">%1$s von %2$s (%3$d %% der Einnahmen)</string>
+    <string name="pp_listo">Du hast dich zuerst bezahlt!</string>
+    <string name="pp_falta">Noch %1$s</string>
+    <string name="pp_sin">Sobald du Einnahmen einträgst, siehst du, wie viel du zurücklegen solltest.</string>
+    <string name="pp_elegido">Du bezahlst dich zuerst mit %1$d %% deiner Einnahmen</string>
 </resources>
