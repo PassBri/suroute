@@ -225,7 +225,7 @@ function tarjetaFrase(tipo, fecha) {
         <div id="contenidoFrase">${abierta ? texto : futuro ? `<p class="suave" style="margin-top:16px">Esta moneda se lanza el ${fechaLarga(d)}.</p>`
           : `<p class="suave" style="margin:16px auto;max-width:36ch">Cada día una frase de la serie Ascenso financiero. Lanza la moneda y léela.</p><button class="btn lleno" data-acc="lanzarMoneda" data-arg="${fecha}">${ic("finanzas")} Lanzar la moneda</button>`}</div></div>`
     : `<div class="hoja sobre-frase ${abierta ? "abierto" : ""}" id="tarjetaFrase"><div class="etiqueta">Frase del día · ${fechaLarga(d)}</div>
-        <div class="sobre" aria-hidden="true"><span class="sobre-solapa"></span><span class="sobre-cuerpo"></span></div>
+        <div class="sobre" aria-hidden="true"><span class="sobre-cuerpo"></span><span class="sobre-solapa"></span><img class="sobre-sello" src="sello.png" alt="" width="64" height="64" decoding="async"></div>
         <div id="contenidoFrase">${abierta ? texto : futuro ? `<p class="suave" style="margin-top:16px">Este sobre llega el ${fechaLarga(d)}.</p>`
           : `<p class="suave" style="margin:16px auto;max-width:36ch">Cada día te espera una frase de los libros en su sobre. Ábrelo y léela.</p><button class="btn lleno" data-acc="abrirSobre" data-arg="${fecha}">${ic("frases")} Abrir el sobre</button>`}</div></div>`;
 }

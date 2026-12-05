@@ -296,15 +296,19 @@ struct SobreFrase: View, Animatable {
             ctx.fill(Path(roundedRect: CGRect(origin: .zero, size: s), cornerRadius: 10), with: .linearGradient(Gradient(colors: [Color(red: 0.97, green: 0.94, blue: 0.87), Color(red: 0.92, green: 0.86, blue: 0.74)]), startPoint: .zero, endPoint: CGPoint(x: w, y: h)))
             var base = Path(); base.move(to: CGPoint(x: 0, y: h * 0.36)); base.addLine(to: CGPoint(x: w / 2, y: h * 0.78)); base.addLine(to: CGPoint(x: w, y: h * 0.36)); base.addLine(to: CGPoint(x: w, y: h)); base.addLine(to: CGPoint(x: 0, y: h)); base.closeSubpath()
             ctx.fill(base, with: .color(Color(red: 0.9, green: 0.83, blue: 0.69)))
-            let pico = h * 0.64 * (1 - 2 * min(1, p))
+            let pico = h * 0.62 * (1 - 2 * min(1, p))
             var solapa = Path(); solapa.move(to: .zero); solapa.addLine(to: CGPoint(x: w, y: 0)); solapa.addLine(to: CGPoint(x: w / 2, y: pico)); solapa.closeSubpath()
+            ctx.fill(solapa.offsetBy(dx: 0, dy: 3), with: .color(Color(red: 0.31, green: 0.22, blue: 0.07).opacity(0.2)))
             ctx.fill(solapa, with: .color(p < 0.5 ? Color(red: 0.89, green: 0.81, blue: 0.66) : Color(red: 0.85, green: 0.76, blue: 0.59)))
-            if p < 0.5 {
-                let r = 15 * (1 - p * 2)
-                ctx.fill(Path(ellipseIn: CGRect(x: w / 2 - r, y: pico * 0.58 - r, width: 2 * r, height: 2 * r)), with: .color(Tema.burdeos))
-            }
         }
         .frame(width: 168, height: 108)
+        // El sello de lacre de SuRoute en la punta de la solapa (igual que la web y Android); al abrirlo se parte y cae
+        .overlay(alignment: .top) {
+            Image("Sello").resizable().scaledToFit().frame(width: 56, height: 56)
+                .shadow(color: Color(red: 0.24, green: 0.06, blue: 0.03).opacity(0.45), radius: 4, y: 3)
+                .scaleEffect(1 - 0.3 * min(1, p)).rotationEffect(.degrees(-14 * Double(min(1, p))))
+                .offset(y: 34 + 14 * min(1, p)).opacity(Double(1 - min(1, p * 1.6)))
+        }
         .shadow(color: .black.opacity(0.18), radius: 8, y: 6)
         .accessibilityHidden(true)
     }

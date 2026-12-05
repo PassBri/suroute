@@ -331,17 +331,23 @@ private fun HojaFrase(fin: Boolean, d: LocalDate, f: FraseLibro?, yaAbierta: Boo
 /** El sobre color papel con su lacre burdeos; la solapa se levanta al abrirlo (p: 0 cerrado → 1 abierto). */
 @Composable
 private fun Sobre(p: Float) {
-    Canvas(Modifier.size(width = 168.dp, height = 108.dp)) {
-        val w = size.width; val h = size.height; val rr = 10.dp.toPx()
-        drawRoundRect(Brush.linearGradient(listOf(Color(0xFFF7EFDD), Color(0xFFEADBBC))), cornerRadius = androidx.compose.ui.geometry.CornerRadius(rr))
-        drawPath(Path().apply { moveTo(0f, h * .36f); lineTo(w / 2, h * .78f); lineTo(w, h * .36f); lineTo(w, h); lineTo(0f, h); close() }, Color(0xFFE6D4B0))
-        // La solapa: de triángulo hacia abajo (cerrado) a triángulo hacia arriba (abierto)
-        val pico = h * .64f * (1 - 2 * p)
-        drawPath(Path().apply { moveTo(0f, 0f); lineTo(w, 0f); lineTo(w / 2, pico); close() }, if (p < .5f) Color(0xFFE2CFA8) else Color(0xFFD9C397))
-        if (p < .5f) {
-            drawCircle(Brush.radialGradient(listOf(Color(0xFFA3412B), Color(0xFF6B2A1A)), center = Offset(w / 2 - 4, pico * .58f - 4), radius = 18.dp.toPx()),
-                15.dp.toPx() * (1 - p * 2), Offset(w / 2, pico * .58f))
+    // El sobre marfil con el sello de lacre de SuRoute en la punta de la solapa (igual que la web y el iPhone); al abrirlo, el sello se parte y cae
+    val sello = androidx.compose.ui.res.painterResource(R.drawable.logo_sello)
+    Box(Modifier.size(width = 168.dp, height = 108.dp)) {
+        Canvas(Modifier.fillMaxSize()) {
+            val w = size.width; val h = size.height; val rr = 10.dp.toPx()
+            drawRoundRect(Brush.radialGradient(listOf(Color(0xFFFBF5E8), Color(0xFFEFE2C5), Color(0xFFE6D5B2)), center = Offset(w * .3f, h * .2f), radius = w),
+                cornerRadius = androidx.compose.ui.geometry.CornerRadius(rr))
+            drawPath(Path().apply { moveTo(0f, h * .36f); lineTo(w / 2, h * .78f); lineTo(w, h * .36f); lineTo(w, h); lineTo(0f, h); close() },
+                Brush.linearGradient(listOf(Color(0xFFE3D0A8), Color(0xFFF2E6CC)), start = Offset(0f, h), end = Offset(w, h * .4f)))
+            // La solapa: de triángulo hacia abajo (cerrado) a triángulo hacia arriba (abierto), con su sombra
+            val pico = h * .62f * (1 - 2 * p)
+            val solapa = Path().apply { moveTo(0f, 0f); lineTo(w, 0f); lineTo(w / 2, pico); close() }
+            translate(0f, 3.dp.toPx()) { drawPath(solapa, Color(0x33503812)) }
+            drawPath(solapa, Brush.verticalGradient(listOf(Color(0xFFF4EAD3), if (p < .5f) Color(0xFFE5D3AC) else Color(0xFFD9C397)), endY = maxOf(1f, kotlin.math.abs(pico))))
         }
+        if (p < 1f) androidx.compose.foundation.Image(sello, null, Modifier.align(Alignment.TopCenter).padding(top = 34.dp).size(56.dp)
+            .graphicsLayer { alpha = 1f - minOf(1f, p * 1.6f); translationY = 14.dp.toPx() * p; rotationZ = -14f * p; scaleX = 1f - .3f * p; scaleY = 1f - .3f * p; shadowElevation = 6.dp.toPx(); shape = CircleShape; clip = false })
     }
 }
 

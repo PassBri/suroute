@@ -214,9 +214,15 @@ struct DiagnosticoSecciones: View {
             ForEach(d.escenarios) { e in GridRow { Text(e.nombre).bold(); Text(Plata.texto(e.igual)); Text(Plata.texto(e.plan)).bold().foregroundStyle(Tema.ok) }.font(.caption) }
         } } header: { Text(D.ui("hEscenarios")) } footer: { Text(D.ui("ayudaEscenarios")) }
 
-        Section { ForEach(d.escalones) { e in VStack(alignment: .leading, spacing: 2) {
-            Text(e.t + (e.ok ? "  " + D.ui("logrado") : "")).font(.subheadline.weight(.semibold)).foregroundStyle(e.ok ? Tema.ok : Tema.tinta)
-            Text(e.mes).font(.caption); Text(e.cap).font(.caption2).foregroundStyle(Tema.tintaSuave) } }
+        // Una escalera de pasos alcanzables, cada uno con su tiempo (igual que la web)
+        Section { let ahora = d.escalones.firstIndex { !$0.ok }
+            ForEach(Array(d.escalones.enumerated()), id: \.offset) { i, e in VStack(alignment: .leading, spacing: 2) {
+            Text((e.ok ? "✓  " : "\(i + 1).  ") + e.t + (e.ok ? "  " + D.ui("logrado") : i == ahora ? " · " + D.ui("eAhora") : "")).font(.subheadline.weight(.semibold)).foregroundStyle(e.ok ? Tema.ok : Tema.tinta)
+            Text(e.mes).font(.caption)
+            if !e.cap.isEmpty { Text(e.cap).font(.caption2).foregroundStyle(Tema.tintaSuave) }
+            if !e.ritmo.isEmpty { Text(e.ritmo).font(.caption2) }
+            if !e.plan.isEmpty { Text(e.plan).font(.caption2).foregroundStyle(Tema.ok) } }
+            .listRowBackground(i == ahora ? Tema.oro.opacity(0.15) : nil) }
         } header: { Text(D.ui("hEscalones")) } footer: { Text(d.escalonesAyuda) }
 
         Section { ForEach(Array(d.compromisos.enumerated()), id: \.offset) { i, c in

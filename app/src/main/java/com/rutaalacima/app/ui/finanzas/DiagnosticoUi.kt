@@ -380,9 +380,14 @@ fun DiagnosticoCard(r: Salud.Resultado, libro: Libro, anio: Int?, plata: (Double
         Text(tx.ui("ayudaEscenarios"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(tx.ui("hEscalones"), Modifier.padding(top = 12.dp), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
         Text(d.escalonesAyuda, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        d.escalones.forEach { e -> Caja(if (e.ok) ST_OK.copy(alpha = 0.1f) else Color.Transparent) {
-            Text(e.t + if (e.ok) "  " + tx.ui("logrado") else "", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-            Text(e.mes, style = MaterialTheme.typography.bodySmall); Text(e.cap, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) } }
+        // Una escalera de pasos alcanzables, cada uno con su tiempo (igual que la web)
+        val ahora = d.escalones.indexOfFirst { !it.ok }
+        d.escalones.forEachIndexed { i, e -> Caja(if (e.ok) ST_OK.copy(alpha = 0.1f) else if (i == ahora) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent) {
+            Text("${if (e.ok) "✓" else "${i + 1}."}  ${e.t}" + if (e.ok) "  " + tx.ui("logrado") else if (i == ahora) " · " + tx.ui("eAhora") else "", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+            Text(e.mes, style = MaterialTheme.typography.bodySmall)
+            if (e.cap.isNotEmpty()) Text(e.cap, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (e.ritmo.isNotEmpty()) Text(e.ritmo, style = MaterialTheme.typography.labelMedium)
+            if (e.plan.isNotEmpty()) Text(e.plan, style = MaterialTheme.typography.labelMedium, color = ST_OK) } }
         // Compromisos
         Subtitulo(tx.ui("hComp"), tx.ui("ayudaComp"))
         d.compromisos.forEachIndexed { i, c -> Caja {

@@ -6835,3 +6835,28 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .bt-items { display: flex; flex-direction: column; }
 :root[data-theme="dark"] .bitacora .bt-ctrl text { stroke: rgb(20 25 28 / .9); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bitacora .bt-ctrl text { stroke: rgb(20 25 28 / .9); } }
+/* Escalones hacia la libertad: una escalera de pasos alcanzables, cada uno con su tiempo */
+.dx-escalera { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.dx-escalera li { display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--linea); border-radius: 12px; background: var(--hoja); }
+.dx-escalera li > div > span, .dx-escalera li > div > small { display: block; }
+.dx-escalera b { font-weight: 600; } .dx-escalera span { font-size: 13.5px; } .dx-escalera small { font-size: 12.5px; color: var(--tinta-suave); margin-top: 2px; }
+.dx-escalera small.dx-t { color: var(--tinta); }
+.dx-escalera .dx-n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; background: var(--hoja-2); color: var(--tinta-suave); }
+.dx-escalera li.ok { background: color-mix(in srgb, var(--st-ok) 10%, transparent); border-color: color-mix(in srgb, var(--st-ok) 45%, transparent); }
+.dx-escalera li.ok .dx-n { background: var(--st-ok); color: #fff; }
+.dx-escalera li.ahora { border-color: var(--oro); background: color-mix(in srgb, var(--oro) 12%, var(--hoja)); }
+.dx-escalera li.ahora .dx-n { background: var(--burdeos); color: #fff; }
+.dx-escalera em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--burdeos); white-space: nowrap; } .dx-escalera li.ok em { color: var(--st-ok); }
+@media (max-width: 600px) { .dx-escalera li { grid-template-columns: 32px 1fr; } .dx-escalera em { grid-column: 2; } }
+/* El sobre con el sello de lacre de SuRoute: papel marfil con fibra, solapa con su sombra y el sello en la punta; al abrirlo el sello se parte */
+.sobre { width: 200px; height: 128px; perspective: 600px; }
+.sobre-cuerpo { background: radial-gradient(120% 90% at 30% 20%, #FBF5E8, #EFE2C5 70%, #E6D5B2); box-shadow: 0 14px 24px -14px rgb(var(--sombra) / .55), 0 2px 4px rgb(var(--sombra) / .12), inset 0 0 0 1px rgb(134 104 58 / .22); }
+.sobre-cuerpo::before { background: linear-gradient(35deg, #E3D0A8, #F2E6CC); }
+.sobre-cuerpo::after { background: linear-gradient(-35deg, #E3D0A8, #F2E6CC); }
+.sobre-solapa { height: 62%; background: linear-gradient(180deg, #F4EAD3, #E5D3AC); filter: drop-shadow(0 3px 3px rgb(90 63 18 / .28)); }
+.sobre-solapa::after { content: none; }
+.sobre-sello { position: absolute; left: 50%; top: 62%; width: 64px; height: 64px; margin: -40px 0 0 -32px; z-index: 3; border-radius: 50%; filter: drop-shadow(0 4px 5px rgb(60 15 8 / .45)); transition: transform .5s cubic-bezier(.2,0,0,1), opacity .4s; pointer-events: none; }
+.sobre-frase.abriendo .sobre-sello, .sobre-frase.abierto .sobre-sello { opacity: 0; transform: translateY(14px) scale(.7) rotate(-14deg); }
+.sobre-frase.abierto .sobre { height: 64px; }
+@media (prefers-reduced-motion: reduce) { .sobre-sello { transition: none; } }
+.bt-frase .sobre { width: 168px; height: 108px; } .bt-frase .sobre-sello { width: 56px; height: 56px; margin: -34px 0 0 -28px; }

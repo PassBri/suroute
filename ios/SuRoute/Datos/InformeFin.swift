@@ -421,9 +421,14 @@ enum InformeFin {
         s += "<h5 class=\"dx-sub\">\(u("hEscenarios"))</h5><div class=\"dx-tabla\"><table><thead><tr><th>\(u("colDentro"))</th><th class=\"n\">\(u("colIgual"))</th><th class=\"n\">\(u("colPlan"))</th><th class=\"n\">\(u("colDif"))</th></tr></thead><tbody>"
         s += "<tr><th>\(u("hoy"))</th><td class=\"n\">\(Plata.texto(d.netoHoy.rounded()))</td><td class=\"n\">\(Plata.texto(d.netoHoy.rounded()))</td><td class=\"n\">—</td></tr>"
         for x in d.escenarios { s += "<tr><th>\(esc(x.nombre))</th><td class=\"n\">\(Plata.texto(x.igual.rounded()))</td><td class=\"n\"><b>\(Plata.texto(x.plan.rounded()))</b></td><td class=\"n dx-up\">+ \(Plata.texto((x.plan - x.igual).rounded()))</td></tr>" }
-        s += "</tbody></table></div><p class=\"dx-ayuda\">\(u("ayudaEscenarios"))</p><h5 class=\"dx-sub\">\(u("hEscalones"))</h5><p class=\"dx-ayuda\">\(esc(d.escalonesAyuda))</p><div class=\"dx-escalones\">"
-        for x in d.escalones { s += "<div class=\"\(x.ok ? "ok" : "")\"><b>\(esc(x.t))</b><span>\(esc(x.mes))</span><small>\(esc(x.cap))</small>\(x.ok ? "<em>\(u("logrado"))</em>" : "")</div>" }
-        s += "</div>⟦compromisos⟧<\(h)>\(u("hComp"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaComp"))</p><div class=\"dx-tabla\"><table><thead><tr><th>#</th><th>\(u("colComp"))</th><th>\(u("colFrec"))</th><th>\(u("colMetaC"))</th><th>\(u("colOk"))</th></tr></thead><tbody>"
+        s += "</tbody></table></div><p class=\"dx-ayuda\">\(u("ayudaEscenarios"))</p><h5 class=\"dx-sub\">\(u("hEscalones"))</h5><p class=\"dx-ayuda\">\(esc(d.escalonesAyuda))</p><ol class=\"dx-escalera\">"
+        let ahoraE = d.escalones.firstIndex { !$0.ok }
+        for (i, x) in d.escalones.enumerated() {
+            s += "<li class=\"\(x.ok ? "ok" : i == ahoraE ? "ahora" : "")\"><span class=\"dx-n\">\(x.ok ? "✓" : "\(i + 1)")</span><div><b>\(esc(x.t))</b><span>\(esc(x.mes))</span>"
+                + (x.cap.isEmpty ? "" : "<small>\(esc(x.cap))</small>") + (x.ritmo.isEmpty ? "" : "<small class=\"dx-t\">\(esc(x.ritmo))</small>") + (x.plan.isEmpty ? "" : "<small class=\"dx-t\">\(esc(x.plan))</small>")
+                + "</div>\(x.ok ? "<em>\(u("logrado"))</em>" : i == ahoraE ? "<em>\(u("eAhora"))</em>" : "")</li>"
+        }
+        s += "</ol>⟦compromisos⟧<\(h)>\(u("hComp"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaComp"))</p><div class=\"dx-tabla\"><table><thead><tr><th>#</th><th>\(u("colComp"))</th><th>\(u("colFrec"))</th><th>\(u("colMetaC"))</th><th>\(u("colOk"))</th></tr></thead><tbody>"
         for (i, c) in d.compromisos.enumerated() { s += "<tr><td>\(i + 1)</td><td>\(esc(c.texto))</td><td>\(esc(c.frec))</td><td>\(esc(c.meta))</td><td><span class=\"dx-caja\"></span></td></tr>" }
         s += "</tbody></table></div><div class=\"dx-firmas\"><div><span></span><small>\(u("firma"))</small></div><div><span></span><small>\(u("fecha"))</small></div><div><span>\(esc(d.revision))</span><small>\(u("revision"))</small></div></div>"
         s += "⟦glosario⟧<div class=\"dx-conf\">\(esc(d.confianza))</div><\(h)>\(u("hGlosario"))</\(h)><dl class=\"dx-glos\">" + d.glosario.map { "<div><dt>\(esc($0.0))</dt><dd>\(esc($0.1))</dd></div>" }.joined() + "</dl>"
