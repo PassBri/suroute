@@ -231,28 +231,28 @@ window.FORMULARIOS = Object.assign(window.FORMULARIOS || {}, {
 /* ---------- La montaña en el PDF (análisis financiero) ----------
  * Un dibujo de la montaña con lo de cada bolso y, al lado, cada bolsillo frente a su tope o su meta del periodo
  * (los del mes por los meses del informe). Usa lo que se anotó día a día: nada se llena dos veces. */
-/** La montaña del informe: una sola silueta limpia con cinco estratos (de la base, Ingresos, a la cumbre, Dar) y una bandera fina.
- *  Igual en Android e iPhone (assets/informe/montana.svg se genera desde aquí). bolsos: [{t, nombre, v, color}] en el orden de BOLSOS (cumbre primero). */
+/** La montaña del informe: una cordillera plana en grises, con su cara de luz y su cara de sombra, y un sendero burdeos que sube
+ *  por cinco campamentos (de la base, Ingresos, a la cumbre, Dar) hasta la bandera. Igual en Android e iPhone
+ *  (assets/informe/montana.svg se genera desde aquí). bolsos: [{t, nombre, v, color}] en el orden de BOLSOS (cumbre primero). */
 function svgMontana(bolsos, ing) {
-  const pico = "M70 330 L232 122 L250 134 L300 40 L358 138 L374 128 L520 330 Z";
-  const derecha = [[300, 40], [358, 138], [374, 128], [520, 330]];
-  const borde = y => { let x = 300; for (let i = 1; i < derecha.length; i++) { const [x1, y1] = derecha[i - 1], [x2, y2] = derecha[i];
-    if ((y - y1) * (y - y2) <= 0 && y1 !== y2) x = Math.max(x, x1 + (x2 - x1) * (y - y1) / (y2 - y1)); } return x; };
-  const cortes = [40, 104, 164, 222, 276, 330];
+  // Campamentos de arriba abajo: Dar (cumbre), Inversión, Ahorro, Gastos, Ingresos
+  const paradas = [[330, 46], [352, 120], [290, 184], [372, 244], [300, 300]];
   const fmtP = v => ing > 0 ? Math.round(v / ing * 100) + " % de lo que entra" : "";
+  const sendero = "M262 330 " + paradas.slice().reverse().map(([x, y]) => `L${x} ${y}`).join(" ");
   return `<svg viewBox="0 0 720 344" class="mt-svg" role="img" aria-label="Tu montaña financiera: de la base, Ingresos, a la cumbre, Dar">
-    <defs><clipPath id="mtPico"><path d="${pico}"/></clipPath></defs>
-    <g clip-path="url(#mtPico)">
-      ${bolsos.map((b, i) => `<rect x="0" y="${cortes[i]}" width="720" height="${cortes[i + 1] - cortes[i]}" fill="${b.color}"/>`).join("")}
-      ${cortes.slice(1, -1).map(y => `<line x1="0" x2="720" y1="${y}" y2="${y}" stroke="#FFFFFF" stroke-width="3"/>`).join("")}
-      <path d="M300 40 L520 330 L318 330 Z" fill="#FFFFFF" opacity=".08"/>
-    </g>
-    <line x1="40" x2="548" y1="330.5" y2="330.5" stroke="#CFC6B4" stroke-width="1"/>
-    <path d="M300 40 V16" stroke="#3A3530" stroke-width="1.4" stroke-linecap="round"/><path d="M300.7 16 l13 4.5 -13 4.5 z" fill="#6B2A1A"/>
-    ${bolsos.map((b, i) => { const ym = (cortes[i] + cortes[i + 1]) / 2, xe = borde(ym) + 10, p = b.t === "ing" ? "la base de todo" : fmtP(b.v);
-      return `<path d="M${xe} ${ym} H568" stroke="#C9CFD1" stroke-width=".8"/><circle cx="${xe}" cy="${ym}" r="2.6" fill="${b.color}"/>
-        <text x="580" y="${ym - 7}" class="mt-n">${esc(b.nombre)}</text><text x="580" y="${ym + 12}" class="mt-v">${plata(b.v)}</text>
-        <text x="580" y="${ym + 26}" class="mt-p">${p}</text>`; }).join("")}
+    <path d="M30 330 L160 176 L206 214 L250 168 L330 330 Z" fill="#E6E8E9"/><path d="M364 330 L450 204 L486 230 L524 172 L566 240 L574 330 Z" fill="#E6E8E9"/>
+    <path d="M250 168 L232 196 L262 190 Z" fill="#F4F5F5"/><path d="M524 172 L510 196 L536 192 Z" fill="#F4F5F5"/>
+    <path d="M88 330 L214 226 L256 262 L300 330 Z" fill="#CDD1D3"/><path d="M400 330 L466 266 L532 330 Z" fill="#CDD1D3"/>
+    <path d="M140 330 L330 40 L318 330 Z" fill="#A3AAAE"/><path d="M330 40 L520 330 L318 330 Z" fill="#7A8287"/>
+    <path d="M330 40 L262 144 L300 150 L276 214 L318 206 Z" fill="#B8BEC1"/><path d="M330 40 L372 150 L346 158 L392 236 L360 230 L330 40 Z" fill="#6C7479"/>
+    <path d="M330 40 L318 70 L326 66 L332 76 L338 64 L344 70 Z" fill="#FFFFFF" opacity=".9"/>
+    <line x1="20" x2="560" y1="330.5" y2="330.5" stroke="#CFC6B4" stroke-width="1"/>
+    <path d="${sendero}" fill="none" stroke="#8A2E1D" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M330 41 V14" stroke="#3A3530" stroke-width="1.6" stroke-linecap="round"/><path d="M331 14 h20 l-6 6 6 6 h-20 z" fill="#8A2E1D"/>
+    ${bolsos.map((b, i) => { const [x, y] = paradas[i], p = b.t === "ing" ? "la base de todo" : fmtP(b.v);
+      return `<path d="M${x + 9} ${y} H568" stroke="#B9C0C3" stroke-width=".8" stroke-dasharray="2 3"/><circle cx="${x}" cy="${y}" r="6" fill="#FFFFFF" stroke="${b.color}" stroke-width="3"/>
+        <text x="580" y="${y - 7}" class="mt-n">${esc(b.nombre)}</text><text x="580" y="${y + 12}" class="mt-v">${plata(b.v)}</text>
+        <text x="580" y="${y + 26}" class="mt-p">${p}</text>`; }).join("")}
   </svg>`;
 }
 window.montanaInforme = function (meses) {
