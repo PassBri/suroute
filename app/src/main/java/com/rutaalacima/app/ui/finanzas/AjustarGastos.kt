@@ -92,7 +92,7 @@ fun AjustarGastosDialogo(libro: Libro, plata: (Double) -> String, vm: CuentasVie
     // Se marcan los bolsillos sin tope; un tope que ya puso la persona solo cambia si lo marca
     var marcados by remember(aj) { mutableStateOf(aj?.filas?.filter { it.act == 0.0 }?.map { it.c }?.toSet() ?: emptySet()) }
     // Cada tope sugerido se puede cambiar: el texto que escribe la persona, y su valor para las sumas
-    var textos by remember(aj) { mutableStateOf(aj?.filas?.associate { it.c to Math.round(it.sug).toString() } ?: emptyMap()) }
+    var textos by remember(aj) { mutableStateOf<Map<String, String>>(aj?.filas?.associate { it.c to Math.round(it.sug).toString() } ?: emptyMap()) }
     fun valor(c: String) = textos[c]?.filter { it.isDigit() }?.toDoubleOrNull() ?: 0.0
     AlertDialog(onDismissRequest = onCerrar, title = { Text(stringResource(R.string.aj_t)) },
         text = {
