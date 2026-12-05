@@ -1441,18 +1441,28 @@ Object.assign(ACC, {
         <p class="suave dif-nota-mes">Los meses con punto tienen movimientos anotados.</p></fieldset>
       <fieldset class="dif-secs"><legend>Contenido <span><button type="button" class="enlace" data-todas="1">Todo</button> · <button type="button" class="enlace" data-todas="0">Nada</button></span></legend>
         ${PARTES_INFORME.map(([pt, ks], n) => `<p class="dif-parte"><span>Parte ${n + 1}</span>${pt}</p>` + SECCIONES_INFORME.filter(x => ks.includes(x[0])).map(([k, t, ay]) => `<label class="dif-sec"><input type="checkbox" name="sec" value="${k}" ${elegidas.includes(k) ? "checked" : ""}><span><b>${t}</b><small>${ay}</small></span></label>`).join("")).join("")}</fieldset>
-      <p class="dif-aviso" hidden>Elige al menos una sección.</p>
       <p class="dif-firmas"><button type="button" class="enlace" data-firmas>${ic("editar")} Firmas y nombre del titular</button></p>
-      <div class="botones"><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit" autofocus>${ic("descargar")} Descargar <span class="dif-n"></span></button></div></form>`;
+      <p class="dif-aviso" role="status" hidden></p><div class="botones"><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit" autofocus>${ic("descargar")} Descargar <span class="dif-n"></span></button></div></form>`;
     document.body.append(d); d.showModal();
     const cajas = [...d.querySelectorAll("[name=sec]")], n = d.querySelector(".dif-n"), aviso = d.querySelector(".dif-aviso");
-    const contar = () => { const k = cajas.filter(c => c.checked).length; n.textContent = `(${k} de ${cajas.length})`; aviso.hidden = k > 0; };
-    contar(); cajas.forEach(c => c.addEventListener("change", contar));
+    // El botón se apaga y dice por qué cuando falta algo: una sección de contenido o, al elegir meses, un mes
+    const btnOk = d.querySelector("button[value=ok]");
+    const contar = () => {
+      const k = cajas.filter(c => c.checked).length, porMes = d.querySelector("[name=pref]:checked")?.value === "meses", nm = d.querySelectorAll("[name=mes]:checked").length;
+      n.textContent = `(${k} de ${cajas.length})`;
+      const falta = !k ? "Marca al menos una sección del contenido (o toca «Todo»)." : porMes && !nm ? "Elige al menos un mes." : "";
+      aviso.textContent = falta; aviso.hidden = !falta; btnOk.disabled = !!falta;
+    };
+    cajas.forEach(c => c.addEventListener("change", contar));
     // Elegir meses: se muestran al escoger esa opción; «Este mes» marca el actual
     const fsMeses = d.querySelector(".dif-meses"), meses = [...d.querySelectorAll("[name=mes]")];
-    d.querySelectorAll("[name=pref]").forEach(r => r.addEventListener("change", () => { fsMeses.hidden = r.value !== "meses" || !r.checked; }));
-    d.querySelector("[data-mes-hoy]").onclick = () => meses.forEach(c => { c.checked = c.value === ymHoyD; });
-    d.querySelector("[data-mes-nada]").onclick = () => meses.forEach(c => { c.checked = false; });
+    d.querySelectorAll("[name=pref]").forEach(r => r.addEventListener("change", () => { fsMeses.hidden = r.value !== "meses" || !r.checked;
+      if (!fsMeses.hidden && !meses.some(c => c.checked)) meses.forEach(c => { c.checked = c.value === ymHoyD; });   // arranca con este mes
+      contar(); }));
+    meses.forEach(c => c.addEventListener("change", contar));
+    d.querySelector("[data-mes-hoy]").onclick = () => { meses.forEach(c => { c.checked = c.value === ymHoyD; }); contar(); };
+    d.querySelector("[data-mes-nada]").onclick = () => { meses.forEach(c => { c.checked = false; }); contar(); };
+    contar();
     d.querySelectorAll("[data-todas]").forEach(b => b.onclick = () => { cajas.forEach(c => { c.checked = b.dataset.todas === "1"; }); contar(); });
     d.querySelector("[data-cerrar]").onclick = () => d.close("cancelar");
     d.querySelector("[data-firmas]").onclick = () => { d.close("cancelar"); ACC.firmasInforme(null, "fin"); };
