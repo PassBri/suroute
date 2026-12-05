@@ -3550,12 +3550,12 @@
     <string name="hb_div_t">So teilst du deine Ausgaben auf</string>
     <string name="hb_div_d">Das Wesentliche sollte in 50 % der Einnahmen passen und das Variable in 30 % (die restlichen 20 % sind für deine Zukunft). Überschreitet ein Rucksack das, sinkt sein Limit für jedes Fach im gleichen Verhältnis. Fächer mit „jeden Monat fix“ (die Nadel auf deinem Berg) werden nicht gekürzt.</string>
     <string name="hb_c_bolsillo">Fach</string>
-    <string name="hb_c_real">Pro Monat</string>
-    <string name="hb_c_pct">Vom Einkommen</string>
+    <string name="hb_c_real">Im Zeitraum</string>
+    <string name="hb_c_pct">Der Einnahmen</string>
     <string name="hb_c_sano">Gesund</string>
     <string name="hb_c_tope">Vorgeschlagenes Limit</string>
     <string name="hb_demas_t">Wo du zu viel ausgibst</string>
-    <string name="hb_demas_item">%1$s: %2$s zu viel im Monat (%3$s im Jahr).</string>
+    <string name="hb_demas_item">%1$s: hat %2$d %% der Einnahmen genommen (%3$s). Mit einem Limit von %4$d %% wären es %5$s gewesen: %6$s zu viel im Zeitraum.</string>
     <string name="hb_demas_no">Beide Rucksäcke bleiben im gesunden Bereich. Gut so!</string>
     <string name="hb_plan_t">4-Wochen-Plan für deine Gewohnheiten</string>
     <string name="hb_sem1">Woche 1 · Beobachten: Trag jede Ausgabe ein, ohne etwas zu ändern (etwa %1$s pro Woche).</string>
@@ -3677,4 +3677,7 @@
     <string name="bo_fijo">Jeden Monat fix</string>
     <string name="bo_fijo_d">Wird in deinem Plan nicht gekürzt</string>
     <string name="hb_g_nota">Mit deinen Fixkosten kommt dieser Rucksack nicht auf %1$d %%: Prüfe einen davon (Miete, Handyvertrag, einen Kredit).</string>
+    <string name="hb_div_base">Mit dem, was du im Berichtszeitraum notiert hast (Monate mit Daten: %1$d). Da sich dein Einkommen jeden Monat ändert, ist jedes Limit ein Anteil der Einnahmen.</string>
+    <string name="hb_costo_base">Monatsdurchschnitt des Zeitraums (Monate mit Daten: %1$d).</string>
+    <string name="hb_plan_d">Für deine variablen Ausgaben, die zu hoch sind, mit deinem Monatsdurchschnitt (Monate mit Daten: %1$d). Das Wesentliche (Miete, Gesundheit, Steuern) passt man durch Nachverhandeln an, nicht Woche für Woche.</string>
 </resources>

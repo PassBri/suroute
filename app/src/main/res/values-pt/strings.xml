@@ -3550,12 +3550,12 @@
     <string name="hb_div_t">Como dividir seus gastos</string>
     <string name="hb_div_d">O essencial deve caber em 50 % do que entra e o variável em 30 % (os 20 % restantes são para o seu futuro). Se uma mochila passa do limite, o teto baixa em cada bolso na mesma proporção. Os bolsos marcados como «fixo todo mês» (o alfinete na sua montanha) não são cortados.</string>
     <string name="hb_c_bolsillo">Bolso</string>
-    <string name="hb_c_real">Por mês</string>
-    <string name="hb_c_pct">Da sua renda</string>
+    <string name="hb_c_real">No período</string>
+    <string name="hb_c_pct">Do que entrou</string>
     <string name="hb_c_sano">Saudável</string>
     <string name="hb_c_tope">Teto sugerido</string>
     <string name="hb_demas_t">Onde você gasta demais</string>
-    <string name="hb_demas_item">%1$s: %2$s a mais por mês (%3$s por ano).</string>
+    <string name="hb_demas_item">%1$s: levou %2$d %% do que entrou (%3$s). Com um teto de %4$d %% teria sido %5$s: %6$s a mais no período.</string>
     <string name="hb_demas_no">Suas duas mochilas cabem no saudável. Muito bem!</string>
     <string name="hb_plan_t">Plano de 4 semanas para ajustar seus hábitos</string>
     <string name="hb_sem1">Semana 1 · Observe: anote cada gasto sem mudar nada (cerca de %1$s por semana).</string>
@@ -3677,4 +3677,7 @@
     <string name="bo_fijo">Fixo todo mês</string>
     <string name="bo_fijo_d">Não é cortado no seu plano</string>
     <string name="hb_g_nota">Com seus fixos esta mochila não consegue baixar para %1$d %%: revise um deles (aluguel, plano de celular, uma dívida).</string>
+    <string name="hb_div_base">Com o que você anotou no período do relatório (meses com dados: %1$d). Como sua renda muda a cada mês, cada teto é uma parte do que entra.</string>
+    <string name="hb_costo_base">Média mensal do período (meses com dados: %1$d).</string>
+    <string name="hb_plan_d">Para seus gastos variáveis que passam do limite, com sua média mensal (meses com dados: %1$d). O essencial (aluguel, saúde, impostos) se ajusta renegociando, não semana a semana.</string>
 </resources>

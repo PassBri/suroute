@@ -3559,12 +3559,12 @@
     <string name="hb_div_t">Cómo dividir tus gastos</string>
     <string name="hb_div_d">Lo esencial debe caber en el 50 % de lo que entra y lo variable en el 30 % (el 20 % restante es para tu futuro). Si una mochila se pasa, su tope baja a cada bolsillo en la misma proporción. Los bolsillos marcados «fijo cada mes» (con el pin en tu montaña) no se recortan.</string>
     <string name="hb_c_bolsillo">Bolsillo</string>
-    <string name="hb_c_real">Al mes</string>
-    <string name="hb_c_pct">De tu ingreso</string>
+    <string name="hb_c_real">En el periodo</string>
+    <string name="hb_c_pct">De lo que entró</string>
     <string name="hb_c_sano">Sano</string>
     <string name="hb_c_tope">Tope sugerido</string>
     <string name="hb_demas_t">En qué gastas de más</string>
-    <string name="hb_demas_item">%1$s: %2$s de más al mes (%3$s al año).</string>
+    <string name="hb_demas_item">%1$s: se llevó el %2$d %% de lo que entró (%3$s). Con un tope del %4$d %% habría sido %5$s: %6$s de más en el periodo.</string>
     <string name="hb_demas_no">Tus dos mochilas caben en lo sano. ¡Bien!</string>
     <string name="hb_plan_t">Plan de 4 semanas para ajustar tus hábitos</string>
     <string name="hb_sem1">Semana 1 · Observa: anota cada gasto sin cambiar nada (unos %1$s por semana).</string>
@@ -3686,4 +3686,7 @@
     <string name="bo_fijo">Fijo cada mes</string>
     <string name="bo_fijo_d">No se recorta en tu plan</string>
     <string name="hb_g_nota">Con tus fijos esta mochila no alcanza a bajar al %1$d %%: revisa uno de ellos (arriendo, plan de celular, una deuda).</string>
+    <string name="hb_div_base">Con lo que anotaste en el periodo del informe (meses con datos: %1$d). Como tu ingreso cambia cada mes, cada tope es una parte de lo que entra.</string>
+    <string name="hb_costo_base">Promedio al mes del periodo (meses con datos: %1$d).</string>
+    <string name="hb_plan_d">Para tus gastos variables que se pasan, con tu promedio al mes (meses con datos: %1$d). Lo esencial (arriendo, salud, impuestos) se ajusta renegociando, no semana a semana.</string>
 </resources>

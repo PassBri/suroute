@@ -3550,12 +3550,12 @@
     <string name="hb_div_t">Come dividere le tue spese</string>
     <string name="hb_div_d">L’essenziale deve stare nel 50 % di ciò che entra e il variabile nel 30 % (il restante 20 % è per il tuo futuro). Se uno zaino sfora, il suo limite scende per ogni tasca nella stessa proporzione. Le tasche segnate «fisso ogni mese» (la puntina sulla tua montagna) non si tagliano.</string>
     <string name="hb_c_bolsillo">Tasca</string>
-    <string name="hb_c_real">Al mese</string>
-    <string name="hb_c_pct">Del tuo reddito</string>
+    <string name="hb_c_real">Nel periodo</string>
+    <string name="hb_c_pct">Di ciò che è entrato</string>
     <string name="hb_c_sano">Sano</string>
     <string name="hb_c_tope">Tetto suggerito</string>
     <string name="hb_demas_t">Dove spendi troppo</string>
-    <string name="hb_demas_item">%1$s: %2$s in più al mese (%3$s all’anno).</string>
+    <string name="hb_demas_item">%1$s: si è preso il %2$d %% di ciò che è entrato (%3$s). Con un limite del %4$d %% sarebbe stato %5$s: %6$s in più nel periodo.</string>
     <string name="hb_demas_no">I tuoi due zaini stanno nel sano. Bene!</string>
     <string name="hb_plan_t">Piano di 4 settimane per regolare le tue abitudini</string>
     <string name="hb_sem1">Settimana 1 · Osserva: annota ogni spesa senza cambiare nulla (circa %1$s a settimana).</string>
@@ -3677,4 +3677,7 @@
     <string name="bo_fijo">Fisso ogni mese</string>
     <string name="bo_fijo_d">Non si taglia nel tuo piano</string>
     <string name="hb_g_nota">Con le tue spese fisse questo zaino non riesce a scendere al %1$d %%: rivedine una (affitto, piano telefonico, un debito).</string>
+    <string name="hb_div_base">Con ciò che hai annotato nel periodo del rapporto (mesi con dati: %1$d). Poiché il tuo reddito cambia ogni mese, ogni limite è una parte di ciò che entra.</string>
+    <string name="hb_costo_base">Media mensile del periodo (mesi con dati: %1$d).</string>
+    <string name="hb_plan_d">Per le tue spese variabili che sforano, con la tua media mensile (mesi con dati: %1$d). L’essenziale (affitto, salute, tasse) si aggiusta rinegoziando, non settimana per settimana.</string>
 </resources>

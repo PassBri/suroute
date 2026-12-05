@@ -3550,12 +3550,12 @@
     <string name="hb_div_t">Comment répartir tes dépenses</string>
     <string name="hb_div_d">L’essentiel doit tenir dans 50 % de ce qui rentre et le variable dans 30 % (les 20 % restants sont pour ton avenir). Si un sac dépasse, son plafond baisse pour chaque poche dans la même proportion . Les poches marquées « fixe chaque mois » (l’épingle sur ta montagne) ne sont pas réduites.</string>
     <string name="hb_c_bolsillo">Poche</string>
-    <string name="hb_c_real">Par mois</string>
-    <string name="hb_c_pct">De ton revenu</string>
+    <string name="hb_c_real">Sur la période</string>
+    <string name="hb_c_pct">De ce qui est rentré</string>
     <string name="hb_c_sano">Sain</string>
     <string name="hb_c_tope">Plafond suggéré</string>
     <string name="hb_demas_t">Où tu dépenses trop</string>
-    <string name="hb_demas_item">%1$s : %2$s de trop par mois (%3$s par an).</string>
+    <string name="hb_demas_item">%1$s : a pris %2$d %% de ce qui est rentré (%3$s). Avec un plafond de %4$d %%, cela aurait été %5$s : %6$s de trop sur la période.</string>
     <string name="hb_demas_no">Tes deux sacs tiennent dans le sain. Bravo !</string>
     <string name="hb_plan_t">Plan de 4 semaines pour ajuster tes habitudes</string>
     <string name="hb_sem1">Semaine 1 · Observe : note chaque dépense sans rien changer (environ %1$s par semaine).</string>
@@ -3677,4 +3677,7 @@
     <string name="bo_fijo">Fixe chaque mois</string>
     <string name="bo_fijo_d">N’est pas réduit dans ton plan</string>
     <string name="hb_g_nota">Avec tes dépenses fixes, ce sac ne peut pas descendre à %1$d %% : revois-en une (loyer, forfait, une dette).</string>
+    <string name="hb_div_base">Avec ce que tu as noté sur la période du rapport (mois avec données : %1$d). Comme ton revenu change chaque mois, chaque plafond est une part de ce qui rentre.</string>
+    <string name="hb_costo_base">Moyenne mensuelle de la période (mois avec données : %1$d).</string>
+    <string name="hb_plan_d">Pour tes dépenses variables qui dépassent, avec ta moyenne mensuelle (mois avec données : %1$d). L’essentiel (loyer, santé, impôts) s’ajuste en renégociant, pas semaine après semaine.</string>
 </resources>

@@ -3550,12 +3550,12 @@
     <string name="hb_div_t">如何分配你的支出</string>
     <string name="hb_div_d">必需开支应控制在收入的 50% 以内，可变开支在 30% 以内（剩下的 20% 留给未来）。如果某个背包超出，其每个口袋的上限按同一比例下调。标为“每月固定”的口袋（你的山上的图钉）不会削减。</string>
     <string name="hb_c_bolsillo">口袋</string>
-    <string name="hb_c_real">每月</string>
+    <string name="hb_c_real">期间内</string>
     <string name="hb_c_pct">占收入</string>
     <string name="hb_c_sano">健康</string>
     <string name="hb_c_tope">建议上限</string>
     <string name="hb_demas_t">你在哪些方面花太多</string>
-    <string name="hb_demas_item">%1$s：每月多花 %2$s（每年 %3$s）。</string>
+    <string name="hb_demas_item">%1$s：占了收入的 %2$d%%（%3$s）。按 %4$d%% 的上限应为 %5$s：期间多花了 %6$s。</string>
     <string name="hb_demas_no">你的两个背包都在健康范围内。很好！</string>
     <string name="hb_plan_t">4 周习惯调整计划</string>
     <string name="hb_sem1">第 1 周 · 观察：记录每笔支出，什么都不改（每周约 %1$s）。</string>
@@ -3677,4 +3677,7 @@
     <string name="bo_fijo">每月固定</string>
     <string name="bo_fijo_d">在你的计划中不会削减</string>
     <string name="hb_g_nota">有了这些固定开支，这个背包降不到 %1$d%%：检查其中一项（房租、手机套餐、一笔债务）。</string>
+    <string name="hb_div_base">根据你在报告期内记录的数据（有数据的月份：%1$d）。由于收入每月不同，每个上限都是收入的一个比例。</string>
+    <string name="hb_costo_base">期间的月平均（有数据的月份：%1$d）。</string>
+    <string name="hb_plan_d">针对超出的可变开支，按你的月平均计算（有数据的月份：%1$d）。必需开支（房租、医疗、税）靠重新谈判来调整，而不是逐周调整。</string>
 </resources>

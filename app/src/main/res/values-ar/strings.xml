@@ -3554,12 +3554,12 @@
     <string name="hb_div_t">كيف تقسّم مصروفاتك</string>
     <string name="hb_div_d">يجب أن تتسع الأساسيات في 50% مما يدخل والمتغيرات في 30% (و20% الباقية لمستقبلك). إذا تجاوزت حقيبة حدها، ينخفض سقف كل جيب فيها بالنسبة نفسها. الجيوب المعلّمة «ثابت كل شهر» (الدبوس في جبلك) لا تُخفَّض.</string>
     <string name="hb_c_bolsillo">الجيب</string>
-    <string name="hb_c_real">شهريًا</string>
-    <string name="hb_c_pct">من دخلك</string>
+    <string name="hb_c_real">في الفترة</string>
+    <string name="hb_c_pct">مما دخل</string>
     <string name="hb_c_sano">الصحي</string>
     <string name="hb_c_tope">الحد المقترح</string>
     <string name="hb_demas_t">أين تنفق أكثر من اللازم</string>
-    <string name="hb_demas_item">%1$s: %2$s زيادة في الشهر (%3$s في السنة).</string>
+    <string name="hb_demas_item">%1$s: أخذ %2$d%% مما دخل (%3$s). بسقف %4$d%% كان سيكون %5$s: %6$s زيادة في الفترة.</string>
     <string name="hb_demas_no">حقيبتاك ضمن الحد الصحي. أحسنت!</string>
     <string name="hb_plan_t">خطة 4 أسابيع لضبط عاداتك</string>
     <string name="hb_sem1">الأسبوع 1 · راقب: سجّل كل مصروف دون تغيير شيء (نحو %1$s في الأسبوع).</string>
@@ -3681,4 +3681,7 @@
     <string name="bo_fijo">ثابت كل شهر</string>
     <string name="bo_fijo_d">لا يُخفَّض في خطتك</string>
     <string name="hb_g_nota">مع مصاريفك الثابتة لا تنزل هذه الحقيبة إلى %1$d%%: راجع إحداها (الإيجار، باقة الهاتف، دَين).</string>
+    <string name="hb_div_base">بناءً على ما سجّلته في فترة التقرير (أشهر فيها بيانات: %1$d). لأن دخلك يتغير كل شهر، كل سقف هو نسبة مما يدخل.</string>
+    <string name="hb_costo_base">المتوسط الشهري للفترة (أشهر فيها بيانات: %1$d).</string>
+    <string name="hb_plan_d">لمصاريفك المتغيرة التي تتجاوز الحد، بمتوسطك الشهري (أشهر فيها بيانات: %1$d). الأساسيات (الإيجار، الصحة، الضرائب) تُعدَّل بإعادة التفاوض، لا أسبوعًا بأسبوع.</string>
 </resources>

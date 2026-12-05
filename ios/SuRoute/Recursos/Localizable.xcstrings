@@ -162210,31 +162210,31 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "من دخلك"
+      "value": "مما دخل"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Vom Einkommen"
+      "value": "Der Einnahmen"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Of your income"
+      "value": "Of what came in"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "De tu ingreso"
+      "value": "De lo que entró"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "De ton revenu"
+      "value": "De ce qui est rentré"
      }
     },
     "hi": {
@@ -162246,31 +162246,31 @@
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Del tuo reddito"
+      "value": "Di ciò che è entrato"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "収入に対して"
+      "value": "収入比"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "수입 대비"
+      "value": "들어온 돈 대비"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Da sua renda"
+      "value": "Do que entrou"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "От дохода"
+      "value": "От поступлений"
      }
     },
     "zh-Hans": {
@@ -162287,73 +162287,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "شهريًا"
+      "value": "في الفترة"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pro Monat"
+      "value": "Im Zeitraum"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Per month"
+      "value": "In the period"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Al mes"
+      "value": "En el periodo"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Par mois"
+      "value": "Sur la période"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "हर महीने"
+      "value": "अवधि में"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Al mese"
+      "value": "Nel periodo"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "月あたり"
+      "value": "期間中"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "월"
+      "value": "기간 동안"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Por mês"
+      "value": "No período"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "В месяц"
+      "value": "За период"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "每月"
+      "value": "期间内"
      }
     }
    }
@@ -162666,6 +162666,83 @@
     }
    }
   },
+  "hb_costo_base": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المتوسط الشهري للفترة (أشهر فيها بيانات: %1$ld)."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Monatsdurchschnitt des Zeitraums (Monate mit Daten: %1$ld)."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Monthly average for the period (months with data: %1$ld)."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Promedio al mes del periodo (meses con datos: %1$ld)."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Moyenne mensuelle de la période (mois avec données : %1$ld)."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अवधि का मासिक औसत (डेटा वाले महीने: %1$ld)।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Media mensile del periodo (mesi con dati: %1$ld)."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "期間の月平均（データのある月：%1$ld）。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "기간의 월평균(데이터가 있는 달: %1$ld)."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Média mensal do período (meses com dados: %1$ld)."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Среднее за месяц по периоду (месяцев с данными: %1$ld)."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "期间的月平均（有数据的月份：%1$ld）。"
+     }
+    }
+   }
+  },
   "hb_costo_t": {
    "extractionState": "manual",
    "localizations": {
@@ -162826,73 +162903,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@: %2$@ زيادة في الشهر (%3$@ في السنة)."
+      "value": "%1$@: أخذ %2$ld%% مما دخل (%3$@). بسقف %4$ld%% كان سيكون %5$@: %6$@ زيادة في الفترة."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@: %2$@ zu viel im Monat (%3$@ im Jahr)."
+      "value": "%1$@: hat %2$ld %% der Einnahmen genommen (%3$@). Mit einem Limit von %4$ld %% wären es %5$@ gewesen: %6$@ zu viel im Zeitraum."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@: %2$@ too much a month (%3$@ a year)."
+      "value": "%1$@: took %2$ld%% of what came in (%3$@). With a %4$ld%% cap it would have been %5$@: %6$@ too much in the period."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@: %2$@ de más al mes (%3$@ al año)."
+      "value": "%1$@: se llevó el %2$ld %% de lo que entró (%3$@). Con un tope del %4$ld %% habría sido %5$@: %6$@ de más en el periodo."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@ : %2$@ de trop par mois (%3$@ par an)."
+      "value": "%1$@ : a pris %2$ld %% de ce qui est rentré (%3$@). Avec un plafond de %4$ld %%, cela aurait été %5$@ : %6$@ de trop sur la période."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@: हर महीने %2$@ ज़्यादा (साल में %3$@)।"
+      "value": "%1$@: आय का %2$ld%% (%3$@) गया। %4$ld%% की सीमा पर यह %5$@ होता: अवधि में %6$@ ज़्यादा।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@: %2$@ in più al mese (%3$@ all’anno)."
+      "value": "%1$@: si è preso il %2$ld %% di ciò che è entrato (%3$@). Con un limite del %4$ld %% sarebbe stato %5$@: %6$@ in più nel periodo."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@：月 %2$@ の使いすぎ（年 %3$@）。"
+      "value": "%1$@：収入の %2$ld%%（%3$@）を使いました。上限 %4$ld%% なら %5$@：期間中 %6$@ の使いすぎです。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@: 매달 %2$@ 초과(1년 %3$@)."
+      "value": "%1$@: 들어온 돈의 %2$ld%%(%3$@)를 썼어요. 한도 %4$ld%%였다면 %5$@: 기간 동안 %6$@ 초과예요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@: %2$@ a mais por mês (%3$@ por ano)."
+      "value": "%1$@: levou %2$ld %% do que entrou (%3$@). Com um teto de %4$ld %% teria sido %5$@: %6$@ a mais no período."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@: на %2$@ больше в месяц (%3$@ в год)."
+      "value": "%1$@: ушло %2$ld %% поступлений (%3$@). При лимите %4$ld %% было бы %5$@: на %6$@ больше за период."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@：每月多花 %2$@（每年 %3$@）。"
+      "value": "%1$@：占了收入的 %2$ld%%（%3$@）。按 %4$ld%% 的上限应为 %5$@：期间多花了 %6$@。"
      }
     }
    }
@@ -163047,6 +163124,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "你在哪些方面花太多"
+     }
+    }
+   }
+  },
+  "hb_div_base": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بناءً على ما سجّلته في فترة التقرير (أشهر فيها بيانات: %1$ld). لأن دخلك يتغير كل شهر، كل سقف هو نسبة مما يدخل."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mit dem, was du im Berichtszeitraum notiert hast (Monate mit Daten: %1$ld). Da sich dein Einkommen jeden Monat ändert, ist jedes Limit ein Anteil der Einnahmen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Using what you recorded in the report period (months with data: %1$ld). Since your income changes each month, each cap is a share of what comes in."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Con lo que anotaste en el periodo del informe (meses con datos: %1$ld). Como tu ingreso cambia cada mes, cada tope es una parte de lo que entra."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Avec ce que tu as noté sur la période du rapport (mois avec données : %1$ld). Comme ton revenu change chaque mois, chaque plafond est une part de ce qui rentre."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "रिपोर्ट अवधि में आपने जो दर्ज किया उसके आधार पर (डेटा वाले महीने: %1$ld)। आपकी आय हर महीने बदलती है, इसलिए हर सीमा आय का एक हिस्सा है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Con ciò che hai annotato nel periodo del rapporto (mesi con dati: %1$ld). Poiché il tuo reddito cambia ogni mese, ogni limite è una parte di ciò che entra."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "レポート期間に記録した内容から（データのある月：%1$ld）。収入は毎月変わるので、各上限は収入に対する割合です。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "보고서 기간에 기록한 내용으로 계산해요(데이터가 있는 달: %1$ld). 수입이 매달 달라서 각 한도는 들어오는 돈의 비율이에요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Com o que você anotou no período do relatório (meses com dados: %1$ld). Como sua renda muda a cada mês, cada teto é uma parte do que entra."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "По тому, что вы записали за период отчёта (месяцев с данными: %1$ld). Поскольку доход меняется каждый месяц, каждый лимит — это доля поступлений."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "根据你在报告期内记录的数据（有数据的月份：%1$ld）。由于收入每月不同，每个上限都是收入的一个比例。"
      }
     }
    }
@@ -164741,6 +164895,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "占收入的 %1$ld%%"
+     }
+    }
+   }
+  },
+  "hb_plan_d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لمصاريفك المتغيرة التي تتجاوز الحد، بمتوسطك الشهري (أشهر فيها بيانات: %1$ld). الأساسيات (الإيجار، الصحة، الضرائب) تُعدَّل بإعادة التفاوض، لا أسبوعًا بأسبوع."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Für deine variablen Ausgaben, die zu hoch sind, mit deinem Monatsdurchschnitt (Monate mit Daten: %1$ld). Das Wesentliche (Miete, Gesundheit, Steuern) passt man durch Nachverhandeln an, nicht Woche für Woche."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "For your variable spending that goes over, using your monthly average (months with data: %1$ld). Essentials (rent, health, taxes) are adjusted by renegotiating, not week by week."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Para tus gastos variables que se pasan, con tu promedio al mes (meses con datos: %1$ld). Lo esencial (arriendo, salud, impuestos) se ajusta renegociando, no semana a semana."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pour tes dépenses variables qui dépassent, avec ta moyenne mensuelle (mois avec données : %1$ld). L’essentiel (loyer, santé, impôts) s’ajuste en renégociant, pas semaine après semaine."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सीमा से ऊपर जाने वाले बदलते खर्चों के लिए, आपके मासिक औसत से (डेटा वाले महीने: %1$ld)। ज़रूरी खर्च (किराया, स्वास्थ्य, कर) हफ़्ते-दर-हफ़्ते नहीं, फिर से बातचीत करके घटते हैं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Per le tue spese variabili che sforano, con la tua media mensile (mesi con dati: %1$ld). L’essenziale (affitto, salute, tasse) si aggiusta rinegoziando, non settimana per settimana."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限を超えた変動費について、月平均で計算します（データのある月：%1$ld）。必需費（家賃、医療、税金）は週ごとではなく、見直し交渉で調整します。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한도를 넘는 변동 지출에 대해 월평균으로 계산해요(데이터가 있는 달: %1$ld). 필수 지출(월세, 건강, 세금)은 주 단위가 아니라 재협상으로 조정해요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Para seus gastos variáveis que passam do limite, com sua média mensal (meses com dados: %1$ld). O essencial (aluguel, saúde, impostos) se ajusta renegociando, não semana a semana."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Для переменных расходов, которые выходят за лимит, по вашему среднему за месяц (месяцев с данными: %1$ld). Необходимое (аренда, здоровье, налоги) корректируется пересмотром условий, а не по неделям."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "针对超出的可变开支，按你的月平均计算（有数据的月份：%1$ld）。必需开支（房租、医疗、税）靠重新谈判来调整，而不是逐周调整。"
      }
     }
    }

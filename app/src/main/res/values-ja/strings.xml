@@ -3550,12 +3550,12 @@
     <string name="hb_div_t">支出の分け方</string>
     <string name="hb_div_d">必需の支出は収入の50%、変動する支出は30%に収めましょう（残り20%は将来のため）。リュックが超えたら、各ポケットの上限を同じ割合で下げます。「毎月固定」にしたポケット（山のピン）は削りません。</string>
     <string name="hb_c_bolsillo">ポケット</string>
-    <string name="hb_c_real">月あたり</string>
-    <string name="hb_c_pct">収入に対して</string>
+    <string name="hb_c_real">期間中</string>
+    <string name="hb_c_pct">収入比</string>
     <string name="hb_c_sano">健全</string>
     <string name="hb_c_tope">おすすめ上限</string>
     <string name="hb_demas_t">使いすぎているところ</string>
-    <string name="hb_demas_item">%1$s：月 %2$s の使いすぎ（年 %3$s）。</string>
+    <string name="hb_demas_item">%1$s：収入の %2$d%%（%3$s）を使いました。上限 %4$d%% なら %5$s：期間中 %6$s の使いすぎです。</string>
     <string name="hb_demas_no">2つのリュックとも健全な範囲です。いいですね！</string>
     <string name="hb_plan_t">習慣を整える4週間プラン</string>
     <string name="hb_sem1">1週目・観察：何も変えずにすべての支出を記録（週およそ %1$s）。</string>
@@ -3677,4 +3677,7 @@
     <string name="bo_fijo">毎月固定</string>
     <string name="bo_fijo_d">プランで削らない</string>
     <string name="hb_g_nota">固定費があるため、このリュックは %1$d%% まで下げられません。どれかを見直しましょう（家賃、携帯プラン、借金）。</string>
+    <string name="hb_div_base">レポート期間に記録した内容から（データのある月：%1$d）。収入は毎月変わるので、各上限は収入に対する割合です。</string>
+    <string name="hb_costo_base">期間の月平均（データのある月：%1$d）。</string>
+    <string name="hb_plan_d">上限を超えた変動費について、月平均で計算します（データのある月：%1$d）。必需費（家賃、医療、税金）は週ごとではなく、見直し交渉で調整します。</string>
 </resources>

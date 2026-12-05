@@ -3550,12 +3550,12 @@
     <string name="hb_div_t">How to split your spending</string>
     <string name="hb_div_d">Essentials should fit in 50% of what comes in and variable spending in 30% (the remaining 20% is for your future). If a backpack goes over, its cap drops for each pocket in the same proportion. Pockets marked “fixed every month” (the pin on your mountain) are not cut.</string>
     <string name="hb_c_bolsillo">Pocket</string>
-    <string name="hb_c_real">Per month</string>
-    <string name="hb_c_pct">Of your income</string>
+    <string name="hb_c_real">In the period</string>
+    <string name="hb_c_pct">Of what came in</string>
     <string name="hb_c_sano">Healthy</string>
     <string name="hb_c_tope">Suggested cap</string>
     <string name="hb_demas_t">Where you overspend</string>
-    <string name="hb_demas_item">%1$s: %2$s too much a month (%3$s a year).</string>
+    <string name="hb_demas_item">%1$s: took %2$d%% of what came in (%3$s). With a %4$d%% cap it would have been %5$s: %6$s too much in the period.</string>
     <string name="hb_demas_no">Both backpacks fit within healthy limits. Well done!</string>
     <string name="hb_plan_t">4-week plan to adjust your habits</string>
     <string name="hb_sem1">Week 1 · Observe: log every expense without changing anything (about %1$s a week).</string>
@@ -3677,4 +3677,7 @@
     <string name="bo_fijo">Fixed every month</string>
     <string name="bo_fijo_d">Not cut in your plan</string>
     <string name="hb_g_nota">With your fixed pockets this backpack can’t get down to %1$d%%: review one of them (rent, phone plan, a debt).</string>
+    <string name="hb_div_base">Using what you recorded in the report period (months with data: %1$d). Since your income changes each month, each cap is a share of what comes in.</string>
+    <string name="hb_costo_base">Monthly average for the period (months with data: %1$d).</string>
+    <string name="hb_plan_d">For your variable spending that goes over, using your monthly average (months with data: %1$d). Essentials (rent, health, taxes) are adjusted by renegotiating, not week by week.</string>
 </resources>

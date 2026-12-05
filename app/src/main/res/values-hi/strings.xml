@@ -3550,12 +3550,12 @@
     <string name="hb_div_t">अपने खर्च कैसे बाँटें</string>
     <string name="hb_div_d">ज़रूरी खर्च आय के 50% में और बदलते खर्च 30% में समाने चाहिए (बाकी 20% आपके भविष्य के लिए)। अगर कोई थैला सीमा से ऊपर जाए, तो उसकी हर जेब की सीमा उसी अनुपात में घटती है। «हर महीने तय» वाली जेबें (आपके पर्वत पर पिन) नहीं घटतीं।</string>
     <string name="hb_c_bolsillo">जेब</string>
-    <string name="hb_c_real">हर महीने</string>
+    <string name="hb_c_real">अवधि में</string>
     <string name="hb_c_pct">आय का</string>
     <string name="hb_c_sano">स्वस्थ</string>
     <string name="hb_c_tope">सुझाई सीमा</string>
     <string name="hb_demas_t">आप कहाँ ज़्यादा खर्च करते हैं</string>
-    <string name="hb_demas_item">%1$s: हर महीने %2$s ज़्यादा (साल में %3$s)।</string>
+    <string name="hb_demas_item">%1$s: आय का %2$d%% (%3$s) गया। %4$d%% की सीमा पर यह %5$s होता: अवधि में %6$s ज़्यादा।</string>
     <string name="hb_demas_no">आपके दोनों थैले सेहतमंद सीमा में हैं। बढ़िया!</string>
     <string name="hb_plan_t">आदतें सुधारने की 4 हफ़्ते की योजना</string>
     <string name="hb_sem1">हफ़्ता 1 · देखें: कुछ बदले बिना हर खर्च लिखें (हफ़्ते में लगभग %1$s)।</string>
@@ -3677,4 +3677,7 @@
     <string name="bo_fijo">हर महीने तय</string>
     <string name="bo_fijo_d">आपकी योजना में नहीं घटेगा</string>
     <string name="hb_g_nota">तय खर्चों के कारण यह थैला %1$d%% तक नहीं आ पाता: इनमें से किसी एक की समीक्षा करें (किराया, फ़ोन प्लान, कोई कर्ज़)।</string>
+    <string name="hb_div_base">रिपोर्ट अवधि में आपने जो दर्ज किया उसके आधार पर (डेटा वाले महीने: %1$d)। आपकी आय हर महीने बदलती है, इसलिए हर सीमा आय का एक हिस्सा है।</string>
+    <string name="hb_costo_base">अवधि का मासिक औसत (डेटा वाले महीने: %1$d)।</string>
+    <string name="hb_plan_d">सीमा से ऊपर जाने वाले बदलते खर्चों के लिए, आपके मासिक औसत से (डेटा वाले महीने: %1$d)। ज़रूरी खर्च (किराया, स्वास्थ्य, कर) हफ़्ते-दर-हफ़्ते नहीं, फिर से बातचीत करके घटते हैं।</string>
 </resources>
