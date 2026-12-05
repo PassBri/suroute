@@ -17,10 +17,10 @@
 /* ---------- Categorías propias ---------- */
 function catsPropias() { try { return JSON.parse(respuesta("fin#cats") || "{}") || {}; } catch { return {}; } }
 /** Las categorías de un tipo: las de siempre (sin "otro") + las propias + "otro" al final. */
-function categorias(t) {
-  const base = ASC.CAT[t], otro = base.find(x => x[0] === "otro");
+function categorias(t, conQuitadas = false) {
+  const base = ASC.CAT[t], otro = base.find(x => x[0] === "otro"), fuera = conQuitadas ? [] : bolsillosQuitados(t);
   const propias = (catsPropias()[t] || []).map(x => [x.c, x.n, t === "gas" ? (x.mo || "amarilla") : undefined]);
-  const todas = [...base.filter(x => x[0] !== "otro"), ...propias, otro];
+  const todas = [...base.filter(x => x[0] !== "otro"), ...propias, otro].filter(x => !fuera.includes(x[0]));
   if (t !== "gas") return todas;
   // La mochila de cada gasto la puede cambiar la persona (fin#mochilas: { categoría: "verde" | "amarilla" })
   const mo = mochilasPropias();
@@ -1075,8 +1075,8 @@ Object.assign(ACC, {
   },
   ascCrearCat(_, t) {
     const tipo = ASC.CAT[t] ? t : "gas";
-    const v = ventanaCuenta(`<h3 style="margin-top:0">Nueva categoría</h3><form class="form" id="nuevaCat">
-      ${campo("Tipo", `<select name="t">${ASC.TIPOS.map(([k, , u]) => `<option value="${k}" ${k === tipo ? "selected" : ""}>${u}</option>`).join("")}</select>`)}
+    const v = ventanaCuenta(`<h3 style="margin-top:0">Nuevo bolsillo</h3><form class="form" id="nuevaCat">
+      ${campo("Bolso", `<select name="t">${ASC.TIPOS.map(([k, , u]) => `<option value="${k}" ${k === tipo ? "selected" : ""}>${u}</option>`).join("")}</select>`)}
       ${campo("Nombre", `<input name="n" maxlength="40" required placeholder="Mascotas, Gimnasio, Regalos…">`)}
       <div class="campo" data-solo-gasto><span>Mochila</span><select name="mo"><option value="verde">Verde · lo esencial</option><option value="amarilla" selected>Amarilla · gastos variables</option></select></div>
       <div class="botones"><button class="btn" type="button" data-cerrar>Cancelar</button><button class="btn lleno" type="submit">Crear</button></div></form>`, v => {
@@ -1084,7 +1084,7 @@ Object.assign(ACC, {
       v.querySelector("[data-cerrar]").onclick = () => v.remove();
       v.querySelector("#nuevaCat").onsubmit = e => {
         e.preventDefault(); const d = new FormData(e.target), c = crearCategoria(d.get("t"), d.get("n"), d.get("mo"));
-        if (!c) return; v.remove(); estado.ascTipo = d.get("t"); estado.ascCatNueva = c; toast(`Categoría “${String(d.get("n")).trim()}” creada`);
+        if (!c) return; v.remove(); estado.ascTipo = d.get("t"); estado.ascCatNueva = c; toast(`Bolsillo “${String(d.get("n")).trim()}” creado`);
       };
     });
   },

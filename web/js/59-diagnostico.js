@@ -173,15 +173,15 @@
     const mochilas = [["verde", "Mochila verde · lo esencial", verde, 0.5, true], ["amarilla", "Mochila amarilla · gastos variables", amarilla, 0.3, true], ["roja", "Mochila roja · tu futuro", roja, 0.2, false]]
       .map(([k, t, v, ideal, tope]) => ({ k, t, v, ideal, ajuste: (tope ? Math.max(0, v - ideal) : Math.max(0, ideal - v)) * ingM, ok: tope ? v <= ideal + 0.02 : v >= ideal - 0.02, tope }));
     // Categorías de gasto: cuánto pesan sobre el ingreso y qué decir de cada una
-    const TOPES = { vivienda: [0.3, "La vivienda no debería pasar del 30 % de tus ingresos. Si se pasa, revisa arriendo, administración o compartir gastos."],
+    const TOPES = { hogar: [0.35, "El hogar (vivienda y servicios) no debería pasar del 35 % de tus ingresos. Si se pasa, revisa arriendo, administración, planes de internet y celular o compartir gastos."],
       alimentacion: [0.15, "La comida de la casa suele quedar entre el 10 y el 15 %. Planear el menú y hacer lista de mercado baja este rubro."],
-      transporte: [0.15, "El transporte sano está por debajo del 15 %. Mira seguros, combustible, parqueaderos o alternativas como compartir viaje."],
-      servicios: [0.1, "Los servicios básicos suelen estar cerca del 5 al 10 %. Revisa planes de internet y celular que no uses completos."],
+      transporte: [0.15, "El transporte sano está por debajo del 15 %. Mira seguros, combustible, parqueaderos o alternativas como compartir viaje. Aparta cada mes lo del SOAT y la tecnomecánica."],
       salud: [0.1, "La salud es prioridad; si pesa mucho, revisa si te conviene un seguro o plan complementario."],
+      educacion: [0.15, "La educación de la familia es esencial; aparta cada mes la matrícula y los útiles para que no descuadren el mes en que llegan."],
+      familia: [0.1, "Hijos, mascotas y cuidado personal: ponle un tope mensual para que no crezca sin darte cuenta."],
       deudas: [0.3, "Los pagos de deuda por encima del 30 % de tu ingreso frenan todo lo demás. Prioriza cerrar las de consumo."],
-      entretenimiento: [0.05, "El entretenimiento por encima del 5 % merece un tope mensual: diviértete con un presupuesto fijo."],
-      restaurantes: [0.05, "Comer fuera por encima del 5 % es de los gastos más fáciles de bajar sin sacrificar mucho."],
-      ropa: [0.05, "La ropa por encima del 5 % sugiere compras impulsivas: espera 72 horas antes de comprar."],
+      diversion: [0.1, "La diversión por encima del 10 % merece un tope mensual: salidas y restaurantes con un presupuesto fijo."],
+      compras: [0.05, "Las compras personales por encima del 5 % sugieren compras impulsivas: espera 72 horas antes de comprar."],
       suscripciones: [0.03, "Revisa cada suscripción: cancela las que no usaste el último mes."],
       hormiga: [0.03, "Los gastos hormiga parecen pequeños pero suman: anótalos una semana y ponles tope."],
       otro: [0.1, "Mucho dinero en «Otro gasto» impide analizar: clasifica mejor esos movimientos."] };
@@ -208,7 +208,7 @@
       const ord = { avalancha: (a, b) => b.r - a.r || a.b - b.b, bola: (a, b) => a.b - b.b, flujo: (a, b) => (a.min > 0 ? a.b / a.min : Infinity) - (b.min > 0 ? b.b / b.min : Infinity) || b.r - a.r,
         hibrido: (a, b) => { const q = d => d.b <= 3 * (d.min + Math.max(0, ex)); return (q(b) - q(a)) || (q(a) ? a.b - b.b : b.r - a.r || a.b - b.b); }, propio: (a, b) => a.k - b.k }[dd.metodo] || ((a, b) => b.r - a.r);
       return xs.sort(ord)[0]?.x || null; })();
-    const c = { niv: Object.fromEntries(dims.map(x => [x.k, x.idx])), ingM, gastoIng: r.gastoIng ?? 0, deficitM, amarilla, excesoAm, excesoVe, vivienda: (s.cat["gas:vivienda"] || 0) / s.ing,
+    const c = { niv: Object.fromEntries(dims.map(x => [x.k, x.idx])), ingM, gastoIng: r.gastoIng ?? 0, deficitM, amarilla, excesoAm, excesoVe, vivienda: (s.cat["gas:hogar"] || 0) / s.ing,
       hormiga, hormigaM: M(s.cat["gas:hormiga"] || 0), suscM: M(s.cat["gas:suscripciones"] || 0), cons: r.tasaConstruye ?? 0, construyeM, fondo: r.fondo ?? 0, fijosM, emergencia, falta1, falta3,
       malas: malas.length, nDeudas: deudas.length, deudaTotal: r.pasivos || 0, libreEn: plan?.meses ? mesesDespues(plan.meses) : null, metodo: dd.metodo, objetivo: objetivo?.nombre, extra: Number(dd.extra) || 0,
       dti: r.dti ?? 0, endeuda: Number.isFinite(r.endeuda) ? r.endeuda ?? 0 : 1, cara: cara?.nombre, tasaCara: Number(cara?.tasa) || 0,

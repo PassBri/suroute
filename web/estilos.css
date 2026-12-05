@@ -6569,3 +6569,49 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .moneda.mini { width: 41px; height: 41px; margin: 0; flex: none; filter: drop-shadow(0 2px 3px rgb(var(--sombra) / .3)); }
 .bt-chips { padding: 0 12px 6px; }
 .moneda-frase .btn.lleno { background: #1D4535; border-color: #1D4535; color: #fff; }
+
+/* Tu montaña financiera: cinco bolsos de la base a la cumbre, más angostos hacia arriba (como la montaña) */
+.bol-info { margin: 0 0 12px; }
+.bol-info > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--linea); background: var(--hoja); color: var(--tinta-suave); font-size: 13px; cursor: pointer; user-select: none; }
+.bol-info > summary::-webkit-details-marker { display: none; }
+.bol-info > summary svg { width: 18px; height: 18px; color: var(--oro); }
+.bol-info[open] > summary { color: var(--tinta); border-color: var(--oro); background: color-mix(in srgb, var(--oro) 10%, var(--hoja)); }
+.bol-info p { margin: 10px 2px 0; font-size: 14px; line-height: 1.55; }
+.bol-ruta { margin: 8px 0 0; padding-left: 22px; font-size: 14px; line-height: 1.55; display: grid; gap: 4px; }
+.bol-monte { display: grid; gap: 8px; }
+.bolso { border: 1px solid var(--linea); border-radius: 14px; background: var(--hoja); transition: margin .3s cubic-bezier(.2,0,0,1); }
+.bolso.b-gen { margin-inline: 12%; } .bolso.b-inv { margin-inline: 9%; } .bolso.b-aho { margin-inline: 6%; } .bolso.b-gas { margin-inline: 3%; }
+.bolso.abierto { margin-inline: 0; box-shadow: 0 6px 18px rgb(var(--sombra) / .10); }
+.bol-cab { display: grid; grid-template-columns: 12px 1fr auto 20px; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 10px 14px;
+  background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 14px; }
+.bol-cab::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--c-gas); }
+.b-ing .bol-cab::before { background: var(--c-ing); } .b-aho .bol-cab::before { background: var(--c-aho); }
+.b-inv .bol-cab::before { background: var(--c-inv); } .b-gen .bol-cab::before { background: var(--c-gen); }
+.bol-cab svg { width: 20px; height: 20px; color: var(--tinta-suave); }
+.bol-nom, .bol-tot { display: grid; gap: 1px; } .bol-tot { text-align: right; }
+.bol-nom b { font-family: var(--font-titulo); font-size: 16px; } .bol-nom small, .bol-tot small { color: var(--tinta-suave); font-size: 12px; }
+.bol-tot b { font-variant-numeric: tabular-nums; }
+.bol-lista { list-style: none; margin: 0; padding: 0 14px; border-top: 1px solid var(--linea); }
+.bolsillo { display: grid; grid-template-columns: minmax(0, 1fr) auto 130px auto; align-items: center; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid var(--linea); }
+.bolsillo:last-child { border-bottom: 0; }
+.bl-nom { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; }
+.bl-nom span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bl-nom i { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.bl-cifra { display: grid; text-align: right; font-variant-numeric: tabular-nums; font-size: 14px; } .bl-cifra small { color: var(--tinta-suave); font-size: 12px; }
+.bl-tope input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--linea); border-radius: 10px; background: var(--fondo); color: var(--tinta);
+  font: inherit; font-size: 16px; text-align: right; font-variant-numeric: tabular-nums; }
+.bl-tope input:focus-visible { outline: 2px solid var(--oro); outline-offset: 1px; }
+.bl-acc { display: flex; } .bl-acc .rb { width: 40px; height: 40px; } .bl-acc svg { width: 18px; height: 18px; }
+.bl-barra { grid-column: 1 / -1; height: 5px; border-radius: 9px; background: color-mix(in srgb, var(--tinta) 8%, var(--linea)); overflow: hidden; }
+.bl-barra i { display: block; height: 100%; border-radius: 9px; background: var(--m-verde); transition: width .4s cubic-bezier(.2,0,0,1); }
+.bolsillo.cerca .bl-barra i { background: var(--m-amarilla); } .bolsillo.pasado .bl-barra i { background: var(--burdeos); }
+.bolsillo.pasado .bl-cifra b { color: var(--burdeos); }
+.bolsillo.avance .bl-barra i, .bolsillo.logrado .bl-barra i { background: var(--oro); }
+.bol-pie { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px 14px; }
+@media (max-width: 640px) {
+  .bolso.b-gen { margin-inline: 8%; } .bolso.b-inv { margin-inline: 6%; } .bolso.b-aho { margin-inline: 4%; } .bolso.b-gas { margin-inline: 2%; }
+  .bolsillo { grid-template-columns: minmax(0, 1fr) auto; }
+  .bl-tope { grid-column: 1; } .bl-acc { grid-column: 2; justify-self: end; }
+}
+@media (prefers-reduced-motion: reduce) { .bolso, .bl-barra i { transition: none; } }

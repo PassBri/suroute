@@ -14,14 +14,17 @@ const ASC = {
   TIPOS: [["ing", "Ingresos", "Ingreso"], ["gas", "Gastos", "Gasto"], ["aho", "Ahorro", "Ahorro"], ["inv", "Inversión", "Inversión"], ["gen", "Dar", "Dar"]],
   /** Categorías por tipo: [código, nombre, mochila] (la mochila solo aplica a gastos; ahorro e inversión son la roja). */
   CAT: {
+    // Los bolsillos de cada bolso de la montaña (igual en Android e iPhone). Los gastos llevan su mochila: verde (esencial) o amarilla (variable).
     ing: [["trabajo", "Trabajo o salario"], ["negocio", "Negocio"], ["ventas", "Ventas"], ["honorarios", "Honorarios"], ["pasivo", "Ingreso pasivo"], ["otro", "Otro ingreso"]],
-    gas: [["alimentacion", "Alimentación", "verde"], ["vivienda", "Vivienda", "verde"], ["servicios", "Servicios básicos", "verde"], ["transporte", "Transporte", "verde"],
-      ["salud", "Salud", "verde"], ["deudas", "Pago de deudas", "verde"], ["entretenimiento", "Entretenimiento", "amarilla"], ["restaurantes", "Restaurantes", "amarilla"],
-      ["ropa", "Ropa y accesorios", "amarilla"], ["suscripciones", "Suscripciones", "amarilla"], ["hormiga", "Gastos hormiga", "amarilla"], ["otro", "Otro gasto", "amarilla"]],
-    aho: [["emergencia", "Fondo de emergencia"], ["meta", "Ahorro para una meta"], ["retiro", "Retiro"], ["otro", "Otro ahorro"]],
-    gen: [["persona", "Ayuda a una persona"], ["familia", "Apoyo a la familia"], ["causa", "Causa o fundación"], ["fe", "Diezmo u ofrenda"], ["comunidad", "Mi comunidad"], ["otro", "Otra ayuda"]],
-    inv: [["educacion", "Educación"], ["herramientas", "Herramientas de trabajo"], ["fondos", "Fondos y acciones"], ["negocio", "Mi negocio"], ["inmuebles", "Bienes raíces"], ["otro", "Otra inversión"]],
+    gas: [["hogar", "Hogar", "verde"], ["alimentacion", "Alimentación", "verde"], ["transporte", "Transporte", "verde"], ["salud", "Salud", "verde"],
+      ["educacion", "Educación de la familia", "verde"], ["familia", "Familia y cuidado", "verde"], ["deudas", "Deudas", "verde"],
+      ["diversion", "Diversión", "amarilla"], ["compras", "Compras personales", "amarilla"], ["suscripciones", "Suscripciones", "amarilla"], ["hormiga", "Gastos hormiga", "amarilla"], ["otro", "Otro gasto", "amarilla"]],
+    aho: [["emergencia", "Fondo de emergencia"], ["reserva", "Reserva del año"], ["meta", "Metas"], ["retiro", "Retiro"], ["otro", "Otro ahorro"]],
+    gen: [["familia", "Familia"], ["persona", "Personas"], ["causa", "Causas y fundaciones"], ["fe", "Fe (diezmo u ofrenda)"], ["comunidad", "Comunidad"], ["otro", "Otra ayuda"]],
+    inv: [["educacion", "Tu formación"], ["negocio", "Tu negocio"], ["herramientas", "Herramientas de trabajo"], ["fondos", "Fondos y acciones"], ["inmuebles", "Bienes raíces"], ["otro", "Otra inversión"]],
   },
+  /** Los bolsillos de antes que se unieron en uno nuevo: lo anotado con ellos pasa solo a su bolsillo. */
+  ALIAS: { gas: { vivienda: "hogar", servicios: "hogar", entretenimiento: "diversion", restaurantes: "diversion", ropa: "compras" } },
   MOCHILAS: [["verde", "Mochila verde", "Lo esencial", 0.5], ["amarilla", "Mochila amarilla", "Gastos variables", 0.3], ["roja", "Mochila roja", "Ahorro e inversión", 0.2]],
   /** Moneda por país y, si no se sabe el país, por idioma (los 12 de la app). */
   POR_PAIS: { CO: "COP", MX: "MXN", AR: "ARS", CL: "CLP", PE: "PEN", EC: "USD", VE: "VES", BO: "BOB", PY: "PYG", UY: "UYU", GT: "GTQ", CR: "CRC", DO: "DOP", PA: "USD", SV: "USD", HN: "HNL",
@@ -67,14 +70,15 @@ document.addEventListener("change", e => { if (estado.ascOculto && String(e.targ
 const nombreMoneda = c => { try { return new Intl.DisplayNames([ascLocale], { type: "currency" }).of(c); } catch { return c; } };
 
 /** Movimientos guardados de un día. */
-function movsGuardados(f) { try { const v = JSON.parse(respuesta(claveMov(f)) || "[]"); return Array.isArray(v) ? v.filter(x => x && ASC.CAT[x.t] && Number.isFinite(Number(x.m))) : []; } catch { return []; } }
+const normCat = (t, c) => ASC.ALIAS[t]?.[c] || c;
+function movsGuardados(f) { try { const v = JSON.parse(respuesta(claveMov(f)) || "[]"); return Array.isArray(v) ? v.filter(x => x && ASC.CAT[x.t] && Number.isFinite(Number(x.m))).map(x => ({ ...x, c: normCat(x.t, x.c) })) : []; } catch { return []; } }
 /** Los del día con los montos del control financiero de antes (se muestran como movimientos y se pueden editar). */
 function movsDe(f) {
   const ag = Store.get("agenda", f) || {}, viejos = [["ingresos", "ing", "otro"], ["gastos", "gas", "otro"], ["ahorro", "aho", "otro"], ["inversion", "inv", "otro"]]
     .map(([k, t, c]) => ({ id: "ag-" + k, t, c, m: Math.abs(montoFin(ag[k])), n: "Registro del día", ag: k })).filter(x => x.m);
   const g = movsGuardados(f), fijos = (window.fijosEn?.(f) || []).filter(v => !g.some(y => y.fx === v.fx));   // los fijos del mes que no se cambiaron a mano
   const futuro = f > iso(hoyFecha());
-  const todos = [...viejos, ...fijos, ...g.map(y => futuro && y.fx ? { ...y, prog: true } : y)];   // un fijo cambiado en un mes que no llega: programado
+  const todos = [...viejos, ...fijos.map(x => ({ ...x, c: normCat(x.t, x.c) })), ...g.map(y => futuro && y.fx ? { ...y, prog: true } : y)];   // un fijo cambiado en un mes que no llega: programado
   return ordenDia(f, todos);
 }
 /** El orden que eligió la persona para las filas del día (se arrastran con el asa). Los fijos se ubican
@@ -96,7 +100,7 @@ function guardarMovs(f, xs) {
     ...(cap != null ? { cap: Math.round(Number(cap) * 100) / 100 } : {}), ...(ab ? { ab } : {}), ...(meta ? { meta } : {}) }));   // meta: la meta financiera a la que va; cap: lo que bajó la deuda; ab: abono a capital
   return responder(ASC.WB, claveMov(f), l.length ? JSON.stringify(l) : "");
 }
-const catDe = (t, c) => (window.categorias ? categorias(t) : ASC.CAT[t] || []).find(x => x[0] === c) || ASC.CAT[t]?.at(-1);
+const catDe = (t, c) => (window.categorias ? categorias(t, true) : ASC.CAT[t] || []).find(x => x[0] === normCat(t, c)) || ASC.CAT[t]?.at(-1);
 const mochilaDe = x => x.t === "gas" ? (catDe("gas", x.c)?.[2] || "amarilla") : x.t === "aho" || x.t === "inv" ? "roja" : null;
 
 /** Suma de movimientos: totales por tipo, por mochila y por categoría. */
@@ -181,7 +185,7 @@ function porCategoria(s) {
   Object.entries(s.cat).forEach(([k, v]) => { const [t, c] = k.split(":"); if (t === "ing" || !(v > 0)) return; const kk = t + ":" + (catDe(t, c)?.[0] || c); m[kk] = (m[kk] || 0) + v; });
   const l = Object.entries(m).sort((a, b) => b[1] - a[1]);
   const hoyI = iso(hoyFecha()), [escR, fR] = estado.sel === "b" ? ["todo", hoyI] : regDesdeSel();
-  const cab = `<div class="cab-lista-btn"><h3 style="margin:0">¿A dónde fue tu dinero?</h3><button class="btn mini" data-acc="ascCrearCat" data-arg="gas">${ic("mas")} Crear categoría</button></div>`;
+  const cab = `<div class="cab-lista-btn"><h3 style="margin:0">¿A dónde fue tu dinero?</h3><button class="btn mini" data-acc="ascCrearCat" data-arg="gas">${ic("mas")} Agregar bolsillo</button></div>`;
   const usadas = new Set(l.map(([k]) => k));
   const sinMovs = ["gas", "aho", "inv", "gen"].flatMap(t => (catsPropias()[t] || []).map(x => [t + ":" + x.c, x.n])).filter(([k]) => !usadas.has(k));
   const pieVacias = sinMovs.length ? `<p class="cat-vacias">${ic("info")}<span>Sin movimientos todavía: <b>${sinMovs.map(([, n]) => esc(n)).join(", ")}</b>. Anota un gasto con esa categoría y aparecerá aquí. <button class="enlace" data-sel="d:${hoyI}">Anotar hoy</button></span></p>` : "";
@@ -436,7 +440,7 @@ DET["finanzas.m"] = arg => {
     `<button class="hoja asc-sube reg-entrada" data-sel="r:mes,${ym}-01"><span>Registro de ${MESES[m - 1]}</span><b>Ver cada movimiento, día por día</b><small>Entró ${plata(t.ing)} · gastos ${plata(t.gas)} · ahorro ${plata(t.aho)} · inversión ${plata(t.inv)}</small>${ic("der")}</button>` +
     hoja(`<div class="cab-lista-btn"><h3 style="margin:0">Día a día</h3><span class="botones-mini">${movsPropiosMes(ant).length ? `<button class="btn mini" data-acc="ascTraerMes" data-arg="${ym}" title="Copia los movimientos de ${MESES[(m + 10) % 12]} al mismo día de ${MESES[m - 1]}; los fijos ya se repiten solos">${ic("copiar")} Traer de ${MESES[(m + 10) % 12]}</button>` : ""}${movsPropiosMes(ym).length ? `<button class="btn mini" data-acc="ascDuplicarMes" data-arg="${ym}" title="Copia los movimientos de ${MESES[m - 1]} al mismo día de ${MESES[m % 12]}; los fijos ya se repiten solos">${ic("copiar")} Duplicar al mes siguiente</button>` : ""}<button class="btn mini lleno" data-sel="d:${hoyI.startsWith(ym) ? hoyI : ym + "-01"}">${ic("mas")} Registrar</button></span></div>
       ${filas.length ? grafica(filas) + tablaPeriodos(filas, "Día", t) : `<p class="suave">Aún no hay movimientos en ${MESES[m - 1]}.</p>`}`) +
-    (window.hitosHoja?.(ym, `Hitos de ${MESES[m - 1]}`) || "") + fijosHoja(ym) + mochilas(t) + porCategoria(t), "max-width:980px");
+    (window.hitosHoja?.(ym, `Hitos de ${MESES[m - 1]}`) || "") + fijosHoja(ym) + (window.bolsosHoja?.(ym, t) || "") + mochilas(t) + porCategoria(t), "max-width:980px");
 };
 DET["finanzas.d"] = f => {
   if (window.finBloqueado?.()) return pantallaBloqueo();
@@ -454,9 +458,9 @@ DET["finanzas.d"] = f => {
           <label class="asc-repite rep-tog" title="Se repite cada mes el día ${d.getDate()} (arriendo, salario, internet…)"><input type="checkbox" name="repite" aria-label="Se repite cada mes el día ${d.getDate()}">${ic("repetir")}<span class="rep-txt">Cada mes</span></label>
           <button class="btn lleno asc-agregar" type="submit" aria-label="Agregar">${ic("mas")}<span>Agregar</span></button>
         </div></form>
-      <div class="asc-tabla"><table class="asc-movs"><thead><tr><th class="asa-col"><span class="oculto">Ordenar</span></th><th>Tipo</th><th>Categoría</th><th>Concepto</th><th class="num">Monto</th><th class="cada-mes" title="Se repite cada mes">${ic("repetir")}<span class="oculto">Se repite cada mes</span></th><th><span class="oculto">Recibos y quitar</span></th></tr></thead><tbody>
+      <div class="asc-tabla"><table class="asc-movs"><thead><tr><th class="asa-col"><span class="oculto">Ordenar</span></th><th>Bolso</th><th>Bolsillo</th><th>Concepto</th><th class="num">Monto</th><th class="cada-mes" title="Se repite cada mes">${ic("repetir")}<span class="oculto">Se repite cada mes</span></th><th><span class="oculto">Recibos y quitar</span></th></tr></thead><tbody>
         ${movs.length ? movs.map(x => `<tr class="t-${x.t}${x.prog ? " prog" : ""}" data-mov="${esc(x.id)}"><td class="asa-col">${movs.length > 1 ? `<button type="button" class="asc-asa" data-mover-mov="${esc(x.id)}" data-dia="${f}" aria-label="Arrastrar para cambiar el orden (o usa las flechas)" title="Arrastrar para cambiar el orden">${ic("arrastrar")}</button>` : ""}</td><td><span class="pildora t-${x.t}">${ASC.TIPOS.find(y => y[0] === x.t)[2]}</span></td>
-          <td><select data-acc-change="ascCat" data-arg="${f}|${x.id}" aria-label="Categoría">${categorias(x.t).map(([c, n]) => `<option value="${c}" ${c === x.c ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></td>
+          <td><select data-acc-change="ascCat" data-arg="${f}|${x.id}" aria-label="Bolsillo">${categorias(x.t).map(([c, n]) => `<option value="${c}" ${c === x.c ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></td>
           <td><input value="${esc(x.n || "")}" data-acc-change="ascNota" data-arg="${f}|${x.id}" maxlength="120" placeholder="Concepto" aria-label="Concepto">${x.t === "gas" && (x.c === "deudas" || x.d) && !x.ag && deudasLista.length ? `<select class="paga-deuda${x.d ? "" : " sin"}" data-acc-change="ascDeudaDe" data-arg="${f}|${x.id}" aria-label="Deuda que paga"><option value="">¿Qué deuda paga?</option>${deudasLista.map(y => `<option value="${y.id}" ${x.d === y.id ? "selected" : ""}>Paga: ${esc(y.nombre)}</option>`).join("")}</select>` : ""}${(x.t === "aho" || x.t === "inv") && !x.ag && metasLista.length ? `<select class="paga-deuda${x.meta ? "" : " sin"}" data-acc-change="ascMetaDe" data-arg="${f}|${x.id}" aria-label="Meta financiera"><option value="">¿Para qué meta?</option>${metasLista.map(y => `<option value="${y.id}" ${x.meta === y.id ? "selected" : ""}>Meta: ${esc(y.nombre)}</option>`).join("")}</select>` : ""}</td>
           <td class="num"> <input class="num" inputmode="decimal" value="${esc(numAsc(x.m))}" data-acc-change="ascMonto" data-arg="${f}|${x.id}" aria-label="Monto"></td>
           <td class="cada-mes">${x.ag ? "" : `<label class="rep-tog" title="${x.prog ? "Programado: cuenta el día que llegue" : `Se repite cada mes el día ${d.getDate()}`}"><input type="checkbox" ${x.fx ? "checked" : ""} data-acc-change="ascRepite" data-arg="${f}|${x.id}" aria-label="Se repite cada mes el día ${d.getDate()}${x.prog ? " · programado: cuenta el día que llegue" : ""}">${ic("repetir")}</label>`}</td>
@@ -608,7 +612,7 @@ window.FORMULARIOS = Object.assign(window.FORMULARIOS || {}, {
       const l = fijosDatos(); l.push({ id: "f" + nuevoId(), t, m, c: datos.get("cat") || "otro", n: texto, dia: Number(f.slice(8)), desde: f.slice(0, 7), hasta: "", saltar: [] });
       guardarFijos(l); form.reset(); toast(`Quedó fijo: ${plata(m)} cada mes el día ${Number(f.slice(8))}`);
     } else { guardarMovs(f, [...movsGuardados(f), { id: "m" + nuevoId(), t, m, c: datos.get("cat") || "otro", n: texto }]);
-      form.reset(); toast(`${ASC.TIPOS.find(y => y[0] === t)[2]} de ${plata(m)} anotado`); }
+      form.reset(); toast(window.meAlcanza?.(f.slice(0, 7), t, datos.get("cat") || "otro") || `${ASC.TIPOS.find(y => y[0] === t)[2]} de ${plata(m)} anotado`); }
     setTimeout(() => document.querySelector('.asc-nuevo [name="monto"]')?.focus(), 50);
   },
 });
