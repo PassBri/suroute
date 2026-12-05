@@ -63,6 +63,7 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -162,7 +163,7 @@ data class Libro(val dias: Map<String, List<Mov>> = emptyMap(), val moneda: Stri
     fun conceptos(t: Tipo, c: String): List<String> = dias.entries.sortedByDescending { it.key }.take(400).flatMap { it.value }
         .filter { it.t == t.codigo && it.c == c && it.n.isNotBlank() && it.agenda == null }.groupingBy { it.n.trim() }.eachCount().entries.sortedByDescending { it.value }.take(8).map { it.key }
     /** Bolsillos de gasto «fijo cada mes» (fin#fijosbol); sin elegir, las deudas. En el plan del informe no se recortan. */
-    val fijosBol: Set<String> by lazy { respuestas["fin#fijosbol"]?.let { v -> runCatching { kotlinx.serialization.json.Json.decodeFromString<List<String>>(v).toSet() }.getOrNull() } ?: setOf("gas:deudas") }
+    val fijosBol: Set<String> by lazy { respuestas["fin#fijosbol"]?.let { v -> runCatching { kotlinx.serialization.json.Json.decodeFromString(kotlinx.serialization.serializer<List<String>>(), v).toSet() }.getOrNull() } ?: setOf("gas:deudas") }
     val pctPagate: Int by lazy { respuestas["fin#pagate"]?.toIntOrNull()?.takeIf { it in 1..50 } ?: 10 }
     val anuales: List<Cuentas.Anual> by lazy { Cuentas.leerAnuales(respuestas["fin#anuales"]) }
     /** Lo que hay que apartar cada mes para los gastos del año: la meta sugerida de la Reserva del año. */
@@ -461,7 +462,7 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
         poner("fin#quitados", Cuentas.escribirQuitados(m))
     }
     fun ponerPagate(p: Int) = poner("fin#pagate", p.toString())
-    fun alternarFijo(k: String, fijo: Boolean) { val l = libro.value.fijosBol; poner("fin#fijosbol", kotlinx.serialization.json.Json.encodeToString(kotlinx.serialization.builtins.ListSerializer(kotlinx.serialization.builtins.serializer<String>()), (if (fijo) l + k else l - k).toList())) }
+    fun alternarFijo(k: String, fijo: Boolean) { val l = libro.value.fijosBol; poner("fin#fijosbol", kotlinx.serialization.json.Json.encodeToString(kotlinx.serialization.serializer<List<String>>(), (if (fijo) l + k else l - k).toList())) }
     private fun guardarEstilos(m: Map<String, Map<String, String>>) = poner("fin#estilos", if (m.isEmpty()) "" else
         kotlinx.serialization.json.Json.encodeToString(kotlinx.serialization.serializer<Map<String, Map<String, String>>>(), m))
     fun ponerEstilo(k: String, ic: String?, co: String?) {
@@ -782,7 +783,7 @@ fun AscensoFinancieroScreen(inicial: String?, onBack: () -> Unit, onAprende: () 
             val ctxB = androidx.compose.ui.platform.LocalContext.current; val listoB = stringResource(R.string.cu_informe_pdf)
             val perfilB by vm.perfil.collectAsStateWithLifecycle(initialValue = com.rutaalacima.app.data.local.PerfilEntity())
             var dlgInforme by remember { mutableStateOf(false) }
-            if (dlgInforme) DialogoInforme(libro, onCerrar = { dlgInforme = false }, mesInicial = (nivel as? NivelCuentas.Mes)?.ym?.toString()) { com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(listoB) }
+            if (dlgInforme) DialogoInforme(libro, onCerrar = { dlgInforme = false }, mesInicial = (nivel as? NivelCuentas.Mes)?.ym?.toString(), onListo = { com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(listoB) })
             BarraFinanzas(nivel, libro, plata, ir, nacimiento = perfilB.anioNacimiento, vida = perfilB.esperanzaVida ?: 100, onInforme = { dlgInforme = true }) { verdeR ->
                 // Herramientas (antes en la barra de arriba): deshacer, rehacer, ocultar montos, candado y descargar el análisis
                 BotonRiel(ICONO_REGISTRO, stringResource(R.string.reg_abrir), nivel is NivelCuentas.RegistroN, verdeR) { ir(registroDesde(nivel)) }
