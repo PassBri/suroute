@@ -22,6 +22,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -142,16 +143,18 @@ object InformeFinanciero {
         "liquidez" -> num(1.2); "libertad", "liqcorr", "rotneg" -> num(1.0); "fondo" -> ctx.getString(R.string.cu_meses_x, "3–6"); "netoing" -> ctx.getString(R.string.cu_meta_anio); else -> ""
     }
 
-    fun html(ctx: Context, libro: Libro, anio: Int?, secs: Set<String>, titular: String = ""): String {
+    fun html(ctx: Context, libro: Libro, anio: Int?, secs: Set<String>, titular: String = "", elegidos: List<String>? = null): String {
         val tx = textos(ctx); val si = { k: String -> k in secs }
         val plata: (Double) -> String = { Cuentas.formato(it, libro.moneda) }
-        val r = libro.salud(anio)
+        val sel = elegidos?.distinct()?.sorted()?.takeIf { it.isNotEmpty() }   // los meses que la persona eligió
+        val r = libro.salud(anio, sel?.toSet())
         val d = libro.deudasDatos; val lista = libro.deudas; val plan = Deudas.plan(lista, d.metodo, d.extra)
         val hoy = LocalDate.now(); val ymHoy = YearMonth.from(hoy).toString()
         val conMovs = libro.dias.keys.filter { libro.dias[it].orEmpty().isNotEmpty() && it <= hoy.toString() }.sorted()
-        val meses = if (anio != null) (1..12).map { "%d-%02d".format(anio, it) }.filter { it <= ymHoy }
+        val meses = if (sel != null) sel else if (anio != null) (1..12).map { "%d-%02d".format(anio, it) }.filter { it <= ymHoy }
             else conMovs.map { it.take(7) }.distinct().takeLast(12)
-        val periodo = when { anio != null -> tx.t("anio", "a" to anio); meses.isEmpty() -> tx.t("sinMovs")
+        val periodo = when { sel != null -> if (sel.size == 1) nomMes(sel[0]) else if (sel.size <= 3) sel.joinToString(" · ") { nomMes(it) } else "${nomMes(sel.first())} – ${nomMes(sel.last())} · " + tx.t("mesesN", "n" to sel.size)
+            anio != null -> tx.t("anio", "a" to anio); meses.isEmpty() -> tx.t("sinMovs")
             else -> "${nomMes(meses.first())} – ${nomMes(meses.last())} · " + if (meses.size == 1) tx.t("mes1") else tx.t("mesesN", "n" to meses.size) }
         val fecha = hoy.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG))
         val est = mapOf(Salud.Estado.OK to Triple(ctx.getString(R.string.cu_est_ok), "#1E7B4A", "#E3F2E9"), Salud.Estado.MEDIO to Triple(ctx.getString(R.string.cu_est_medio), "#8A5A00", "#FBEFD8"),
@@ -556,17 +559,22 @@ object InformeFinanciero {
         TapasInforme.imprimir(ctx, "SuRoute-registro-$f") { p -> registroHtml(ctx, libro, e, f, cat, p.nombre) }
 
     /** Abre el diálogo de impresión del sistema con el análisis (ahí se elige «Guardar como PDF»). */
-    fun imprimir(ctx: Context, libro: Libro, anio: Int? = null, secs: Set<String> = SECCIONES.toSet()) =
-        TapasInforme.imprimir(ctx, "SuRoute-analisis-${LocalDate.now()}") { p -> html(ctx, libro, anio, secs, p.nombre) }
+    fun imprimir(ctx: Context, libro: Libro, anio: Int? = null, secs: Set<String> = SECCIONES.toSet(), meses: List<String>? = null) =
+        TapasInforme.imprimir(ctx, "SuRoute-analisis-${LocalDate.now()}") { p -> html(ctx, libro, anio, secs, p.nombre, meses) }
 }
 
 /** Tarjeta flotante al descargar: el periodo y qué secciones lleva el análisis (se recuerda la última elección). */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun DialogoInforme(libro: Libro, onCerrar: () -> Unit, onListo: () -> Unit) {
+fun DialogoInforme(libro: Libro, onCerrar: () -> Unit, onListo: () -> Unit, mesInicial: String? = null) {
     val ctx = LocalContext.current
     val tx = remember { InformeFinanciero.textos(ctx) }
     var anio by remember { mutableStateOf<Int?>(null) }
+    // «Elegir meses»: uno, varios o los que quiera (llega con el mes que se estaba viendo)
+    var porMeses by remember { mutableStateOf(mesInicial != null) }
+    var elegidos by remember { mutableStateOf(listOfNotNull(mesInicial).toSet()) }
+    val ymHoy = remember { YearMonth.now().toString() }
+    val conDatos = remember(libro) { libro.dias.filterValues { it.isNotEmpty() }.keys.map { it.take(7) }.toSet() }
     var secs by remember { mutableStateOf(InformeFinanciero.elegidas(ctx)) }
     val anios = remember(libro) { libro.anios.sortedDescending() }
     AlertDialog(onDismissRequest = onCerrar,
@@ -576,8 +584,25 @@ fun DialogoInforme(libro: Libro, onCerrar: () -> Unit, onListo: () -> Unit) {
                 Text(tx.t("dlgAyuda"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(tx.t("periodo"), Modifier.padding(top = 12.dp, bottom = 4.dp), style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(anio == null, { anio = null }, { Text(tx.t("ultimos12")) })
-                    anios.forEach { a -> FilterChip(anio == a, { anio = a }, { Text(tx.t("anio", "a" to a)) }) }
+                    FilterChip(anio == null && !porMeses, { anio = null; porMeses = false }, { Text(tx.t("ultimos12")) })
+                    anios.forEach { a -> FilterChip(anio == a && !porMeses, { anio = a; porMeses = false }, { Text(tx.t("anio", "a" to a)) }) }
+                    FilterChip(porMeses, { porMeses = true; anio = null }, { Text(ctx.getString(R.string.inf_elegir_meses)) }, leadingIcon = { Icon(Icons.Filled.CalendarMonth, null, Modifier.size(18.dp)) })
+                }
+                if (porMeses) {
+                    Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(ctx.getString(R.string.inf_meses), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
+                        TextButton({ elegidos = setOf(ymHoy) }) { Text(ctx.getString(R.string.inf_este_mes)) }
+                        TextButton({ elegidos = emptySet() }) { Text(tx.t("nada")) }
+                    }
+                    anios.forEach { a ->
+                        Text("$a", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 4.dp))
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            (1..12).map { "%d-%02d".format(a, it) }.forEach { ym -> val on = ym in elegidos
+                                FilterChip(on, { elegidos = if (on) elegidos - ym else elegidos + ym }, enabled = ym <= ymHoy,
+                                    label = { Text(YearMonth.parse(ym).month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.getDefault()) + if (ym in conDatos) " •" else "") }) }
+                        }
+                    }
+                    Text(ctx.getString(R.string.inf_meses_nota), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(tx.t("contenido"), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
@@ -603,9 +628,9 @@ fun DialogoInforme(libro: Libro, onCerrar: () -> Unit, onListo: () -> Unit) {
             }
         },
         confirmButton = {
-            Button(enabled = secs.isNotEmpty(), onClick = {
+            Button(enabled = secs.isNotEmpty() && (!porMeses || elegidos.isNotEmpty()), onClick = {
                 InformeFinanciero.recordar(ctx, secs)
-                InformeFinanciero.imprimir(ctx, libro, anio, secs); onListo(); onCerrar()
+                InformeFinanciero.imprimir(ctx, libro, anio, secs, if (porMeses) elegidos.sorted() else null); onListo(); onCerrar()
             }) { Icon(Icons.Filled.Download, null, Modifier.size(18.dp)); Text(" " + tx.t("descargar") + " (" + tx.t("nDeM", "n" to secs.size, "m" to InformeFinanciero.SECCIONES.size) + ")") }
         },
         dismissButton = { TextButton(onCerrar) { Text(tx.t("cancelar")) } })

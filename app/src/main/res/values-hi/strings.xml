@@ -3688,4 +3688,8 @@
     <string name="fx_no_aplica">इस महीने लागू नहीं</string>
     <string name="fx_anio">साल में %1$s</string>
     <string name="hb_fijos_p">तय %1$s</string>
+    <string name="inf_elegir_meses">महीने चुनें</string>
+    <string name="inf_meses">महीने</string>
+    <string name="inf_este_mes">इस महीने</string>
+    <string name="inf_meses_nota">बिंदु वाले महीनों में लेन-देन दर्ज हैं।</string>
 </resources>

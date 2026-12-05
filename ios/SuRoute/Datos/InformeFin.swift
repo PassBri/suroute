@@ -79,15 +79,16 @@ enum InformeFin {
     }
 
     // MARK: HTML
-    static func html(anio: Int?, secs: Set<String>) -> String {
+    static func html(anio: Int?, secs: Set<String>, meses elegidos: [String]? = nil) -> String {
+        let sel = elegidos.flatMap { $0.isEmpty ? nil : Array(Set($0)).sorted() }   // los meses que la persona eligió
         func si(_ k: String) -> Bool { secs.contains(k) }
-        let r = SaludFin.de(Almacen.shared, anio: anio), det = r.det
+        let r = SaludFin.de(Almacen.shared, anio: anio, meses: sel.map(Set.init)), det = r.det
         let todos = Libro.todos(), lista = Deudas.hoy(todos), vivas = lista.filter { $0.actual > 0 }
         let plan = Deudas.planFin(lista, metodo: Deudas.metodo, extra: Deudas.extra)
         let hoy = Fecha.iso(), ymHoy = String(hoy.prefix(7))
         let conMovs = Movs.dias("").filter { $0 <= hoy }
-        let meses: [String] = anio.map { a in (1...12).map { String(format: "%d-%02d", a, $0) }.filter { $0 <= ymHoy } } ?? Array(Array(Set(conMovs.map { String($0.prefix(7)) })).sorted().suffix(12))
-        let periodo = anio.map { t("anio", ["a": $0]) } ?? (meses.isEmpty ? t("sinMovs") : "\(nomMes(meses.first!)) – \(nomMes(meses.last!)) · " + (meses.count == 1 ? t("mes1") : t("mesesN", ["n": meses.count])))
+        let meses: [String] = sel ?? anio.map { a in (1...12).map { String(format: "%d-%02d", a, $0) }.filter { $0 <= ymHoy } } ?? Array(Array(Set(conMovs.map { String($0.prefix(7)) })).sorted().suffix(12))
+        let periodo = sel.map { s in s.count == 1 ? nomMes(s[0]) : s.count <= 3 ? s.map(nomMes).joined(separator: " · ") : "\(nomMes(s.first!)) – \(nomMes(s.last!)) · " + t("mesesN", ["n": s.count]) } ?? anio.map { t("anio", ["a": $0]) } ?? (meses.isEmpty ? t("sinMovs") : "\(nomMes(meses.first!)) – \(nomMes(meses.last!)) · " + (meses.count == 1 ? t("mes1") : t("mesesN", ["n": meses.count])))
         let est: [SaludFin.Estado: (String, String, String)] = [.ok: (L("cu_est_ok"), "#1E7B4A", "#E3F2E9"), .medio: (L("cu_est_medio"), "#8A5A00", "#FBEFD8"), .bajo: (L("cu_est_bajo"), "#B3261E", "#FBE4E2"), .na: ("—", "#5A666B", "#EEF1F2")]
         func pill(_ e: SaludFin.Estado, _ txt: String? = nil) -> String { let x = est[e]!; return "<span class=\"pill\" style=\"color:\(x.1);background:\(x.2)\">\(esc(txt ?? x.0))</span>" }
         let nivelColor = r.isf.map { $0 >= 80 ? "#1E7B4A" : $0 >= 60 ? "#2E7D52" : $0 >= 40 ? "#B7791F" : "#B3261E" } ?? "#5A666B"
@@ -417,15 +418,15 @@ enum InformeFin {
 
     // MARK: PDF
     /// Convierte el HTML en un PDF A4 paginado (WebKit + UIPrintPageRenderer).
-    static func pdf(anio: Int?, secs: Set<String>) async -> URL? {
-        let r = SaludFin.de(Almacen.shared, anio: anio), pf = Perfil(Almacen.shared)
+    static func pdf(anio: Int?, secs: Set<String>, meses: [String]? = nil) async -> URL? {
+        let r = SaludFin.de(Almacen.shared, anio: anio, meses: meses.flatMap { $0.isEmpty ? nil : Set($0) }), pf = Perfil(Almacen.shared)
         let nivel = r.isf.map { $0 >= 80 ? "cu_nivel_excelente" : $0 >= 60 ? "cu_nivel_buena" : $0 >= 40 ? "cu_nivel_moderada" : "cu_nivel_riesgo" }
-        let periodo = anio.map { t("anio", ["a": $0]) } ?? t("ultimos12")
+        let periodo = meses.flatMap { $0.isEmpty ? nil : $0.sorted() }.map { s in s.count == 1 ? nomMes(s[0]) : "\(nomMes(s.first!)) – \(nomMes(s.last!)) · " + t("mesesN", ["n": s.count]) } ?? anio.map { t("anio", ["a": $0]) } ?? t("ultimos12")
         let T = TapasInforme.self
         let p = TapasInforme.Portada(lado: T.t("ascenso"), sobre: T.t("infFin"), titulo: T.t("tituloFin"), anio: periodo,
             citaTit: nivel.map { T.t("tuNivel", ["n": L($0)]) } ?? T.t("partida"), cita: esc(nivel.map { L($0 + "_d") } ?? T.t("partidaTxt")),
             ficha: [(T.t("titular"), pf.nombre.isEmpty ? "—" : pf.nombre), (T.t("emitido"), T.hoyLargo), (T.t("isf"), r.isf.map { "\($0) %" } ?? "—"), (T.t("patrimonio"), Plata.texto(r.neto))])
-        return await T.pdf(T.conFirmas(html(anio: anio, secs: secs), sec: "fin", doc: "\(t("titulo")) · \(periodo)", acento: "#1D4535"), nombre: "SuRoute-analisis-financiero.pdf", tema: .verde,
+        return await T.pdf(T.conFirmas(html(anio: anio, secs: secs, meses: meses), sec: "fin", doc: "\(t("titulo")) · \(periodo)", acento: "#1D4535"), nombre: "SuRoute-analisis-financiero.pdf", tema: .verde,
                            cab: ("SuRoute · \(T.t("ascenso")) · \(periodo)", t("titulo")), portada: p, contra: T.contraFin("msjFin"))
     }
 }
@@ -434,6 +435,9 @@ enum InformeFin {
 struct InformeVista: View {
     @Environment(Almacen.self) private var a
     @State private var anio: Int? = nil
+    // «Elegir meses»: uno, varios o los que quiera
+    @State private var porMeses = false
+    @State private var elegidos: Set<String> = []
     @State private var secs: Set<String> = InformeFin.elegidas
     @State private var url: URL?
     @State private var armando = false
@@ -452,6 +456,31 @@ struct InformeVista: View {
                     ForEach((Fecha.anio - 4...Fecha.anio).reversed(), id: \.self) { y in Text(InformeFin.t("anio", ["a": y])).tag(Int?.some(y)) }
                 }
                 .pickerStyle(.menu)
+                .disabled(porMeses)
+                Toggle(isOn: $porMeses.animation()) { Label(L("inf_elegir_meses"), systemImage: "calendar") }
+                    .onChange(of: porMeses) { _, v in url = nil; if v && elegidos.isEmpty { elegidos = [String(Fecha.iso().prefix(7))] } }
+            }
+            if porMeses {
+                Section {
+                    ForEach((Fecha.anio - 2...Fecha.anio).reversed(), id: \.self) { y in
+                        Text(String(y)).font(.subheadline.weight(.semibold))
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 4), spacing: 6) {
+                            ForEach(1...12, id: \.self) { m in
+                                let ym = String(format: "%d-%02d", y, m), on = elegidos.contains(ym), futuro = ym > String(Fecha.iso().prefix(7))
+                                Button { if on { elegidos.remove(ym) } else { elegidos.insert(ym) }; url = nil } label: {
+                                    Text(String(Fecha.nombreMes(m).prefix(3)) + (Movs.dias(ym).isEmpty ? "" : " •")).font(.subheadline).frame(maxWidth: .infinity, minHeight: 44)
+                                        .background(on ? Tema.burdeos : Color.clear, in: .rect(cornerRadius: 12))
+                                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Tema.tintaSuave.opacity(0.3)))
+                                        .foregroundStyle(on ? Color.white : Tema.tinta)
+                                }.buttonStyle(.plain).disabled(futuro).opacity(futuro ? 0.35 : 1)
+                                .accessibilityAddTraits(on ? .isSelected : [])
+                            }
+                        }
+                    }
+                } header: {
+                    HStack { Text(L("inf_meses")); Spacer()
+                        Button(L("inf_este_mes")) { elegidos = [String(Fecha.iso().prefix(7))]; url = nil }.font(.caption) }
+                } footer: { Text(L("inf_meses_nota")) }
             }
             Section {
                 // Agrupadas por las cuatro partes del informe, en el orden en que se imprimen
@@ -477,7 +506,7 @@ struct InformeVista: View {
                 } else {
                     Button {
                         armando = true; InformeFin.elegidas = secs
-                        Task { url = await InformeFin.pdf(anio: anio, secs: secs); armando = false }
+                        Task { url = await InformeFin.pdf(anio: anio, secs: secs, meses: porMeses ? elegidos.sorted() : nil); armando = false }
                     } label: {
                         HStack { if armando { ProgressView() } else { Image(systemName: "arrow.down.circle") }
                             Text(InformeFin.t("descargar") + " (" + InformeFin.t("nDeM", ["n": secs.count, "m": InformeFin.secciones.count]) + ")") }

@@ -183,7 +183,7 @@ data class Libro(val dias: Map<String, List<Mov>> = emptyMap(), val moneda: Stri
     val minutosCierre get() = respuestas["fin#cierre"]?.toIntOrNull()?.takeIf { it in listOf(1, 5, 15) } ?: 5
     /** Cifrado de extremo a extremo activo (fin#llave guarda la llave envuelta con el código). */
     val cifrado get() = respuestas["fin#cifrado"] == "1" && !respuestas["fin#llave"].isNullOrBlank()
-    fun salud(anio: Int?) = com.rutaalacima.app.domain.model.Salud.de(dias, anio, deudas, activos, propias)
+    fun salud(anio: Int?, meses: Set<String>? = null) = com.rutaalacima.app.domain.model.Salud.de(dias, anio, deudas, activos, propias, soloMeses = meses)
     /** La misma salud financiera sin deudas: para ver cuántos puntos le quitan. */
     val saludSinDeudas by lazy { com.rutaalacima.app.domain.model.Salud.de(dias, null, deudas, activos, propias, sinDeudas = true) }
     /** Fijos programados de los días que aún no llegan (hasta diciembre): se ven y se cambian, no suman. */
@@ -781,7 +781,7 @@ fun AscensoFinancieroScreen(inicial: String?, onBack: () -> Unit, onAprende: () 
             val ctxB = androidx.compose.ui.platform.LocalContext.current; val listoB = stringResource(R.string.cu_informe_pdf)
             val perfilB by vm.perfil.collectAsStateWithLifecycle(initialValue = com.rutaalacima.app.data.local.PerfilEntity())
             var dlgInforme by remember { mutableStateOf(false) }
-            if (dlgInforme) DialogoInforme(libro, onCerrar = { dlgInforme = false }) { com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(listoB) }
+            if (dlgInforme) DialogoInforme(libro, onCerrar = { dlgInforme = false }, mesInicial = (nivel as? NivelCuentas.Mes)?.ym?.toString()) { com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(listoB) }
             BarraFinanzas(nivel, libro, plata, ir, nacimiento = perfilB.anioNacimiento, vida = perfilB.esperanzaVida ?: 100, onInforme = { dlgInforme = true }) { verdeR ->
                 // Herramientas (antes en la barra de arriba): deshacer, rehacer, ocultar montos, candado y descargar el análisis
                 BotonRiel(ICONO_REGISTRO, stringResource(R.string.reg_abrir), nivel is NivelCuentas.RegistroN, verdeR) { ir(registroDesde(nivel)) }

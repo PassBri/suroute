@@ -175,15 +175,17 @@ object Salud {
      */
     fun de(dias: Map<String, List<Cuentas.Mov>>, anio: Int?, deudas: List<Deudas.Hoy>, activos: List<Patrimonio.Activo>,
            propias: Map<String, List<Cuentas.Propia>> = emptyMap(), anioActual: Int = java.time.LocalDate.now().year,
-           sinDeudas: Boolean = false): Resultado {
+           sinDeudas: Boolean = false, soloMeses: Set<String>? = null): Resultado {
         val fechas = dias.keys.sorted()
-        val rango = if (anio != null) fechas.filter { it.startsWith("$anio-") }
+        // soloMeses: los meses que la persona eligió al descargar el informe ("aaaa-mm")
+        val sel = soloMeses?.takeIf { anio == null && it.isNotEmpty() }
+        val rango = if (sel != null) fechas.filter { it.take(7) in sel } else if (anio != null) fechas.filter { it.startsWith("$anio-") }
             else { val ms = fechas.map { it.take(7) }.distinct().takeLast(12).toSet(); fechas.filter { it.take(7) in ms } }
         val s = Cuentas.sumar(rango.flatMap { dias[it].orEmpty() }, propias)
         val meses = rango.map { it.take(7) }.distinct().size.coerceAtLeast(1)
-        val corte = if (anio != null) "$anio-12-31" else "9999-12-31"
+        val corte = if (sel != null) sel.max() + "-31" else if (anio != null) "$anio-12-31" else "9999-12-31"
         val hasta = Cuentas.sumar(fechas.filter { it <= corte }.flatMap { dias[it].orEmpty() }, propias)
-        val actual = anio == null || anio == anioActual
+        val actual = if (sel != null) sel.any { it.startsWith("$anioActual-") } else anio == null || anio == anioActual
         val pasivoIng = s.categorias[Cuentas.Tipo.ING to "pasivo"] ?: 0.0
         val fijos = s.mochilas[Cuentas.Mochila.VERDE] ?: 0.0
         val variables = s.mochilas[Cuentas.Mochila.AMARILLA] ?: 0.0

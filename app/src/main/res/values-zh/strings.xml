@@ -3688,4 +3688,8 @@
     <string name="fx_no_aplica">本月不适用</string>
     <string name="fx_anio">全年 %1$s</string>
     <string name="hb_fijos_p">固定 %1$s</string>
+    <string name="inf_elegir_meses">选择月份</string>
+    <string name="inf_meses">月份</string>
+    <string name="inf_este_mes">本月</string>
+    <string name="inf_meses_nota">带圆点的月份有记录。</string>
 </resources>

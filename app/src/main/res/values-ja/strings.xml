@@ -3688,4 +3688,8 @@
     <string name="fx_no_aplica">今月は対象外</string>
     <string name="fx_anio">年間 %1$s</string>
     <string name="hb_fijos_p">固定 %1$s</string>
+    <string name="inf_elegir_meses">月を選ぶ</string>
+    <string name="inf_meses">月</string>
+    <string name="inf_este_mes">今月</string>
+    <string name="inf_meses_nota">点のある月は記録があります。</string>
 </resources>

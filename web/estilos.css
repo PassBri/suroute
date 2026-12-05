@@ -6708,3 +6708,19 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .fx-enlaces b { color: var(--tinta); }
 .asc-fijos .fx-ok { display: inline-flex; align-items: center; gap: 4px; color: var(--st-ok, #2E7D52); font-size: 13px; white-space: nowrap; }
 .asc-fijos .fx-ok .i { width: 16px; height: 16px; fill: currentColor; }
+
+/* Descargar el análisis: elegir uno o varios meses */
+.dif-meses { border: 0; padding: 0; margin: 4px 0 0; display: grid; gap: 6px; }
+.dif-meses legend { display: flex; justify-content: space-between; width: 100%; font: 600 11px Roboto, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); }
+.dif-meses legend span { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 13px; }
+.dif-anio { margin: 4px 0 0; font: 600 13px var(--font-titulo, Georgia, serif); }
+.dif-mes-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.dif-mes { position: relative; display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--linea); border-radius: 12px; cursor: pointer; font-size: 14px; }
+.dif-mes input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.dif-mes.hay span::after { content: ""; display: block; width: 5px; height: 5px; margin: 3px auto 0; border-radius: 50%; background: var(--oro, #C9973B); }
+.dif-mes:has(input:checked) { background: var(--burdeos); border-color: var(--burdeos); color: #fff; }
+.dif-mes:has(input:disabled) { opacity: .35; cursor: default; }
+.dif-mes:has(input:focus-visible) { outline: 2px solid var(--burdeos); outline-offset: 2px; }
+.dif-nota-mes { margin: 0; font-size: 12px; }
+.dif-chip .i { width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; fill: currentColor; }
+@media (max-width: 420px) { .dif-mes-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

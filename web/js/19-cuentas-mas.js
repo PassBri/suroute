@@ -172,11 +172,13 @@ const ESCALAS = {
 function saludDe(pref, { sinDeudas = false } = {}) {
   const dias = diasConMovs();
   let rango;
+  const sel = !pref && window.mesesInforme?.length ? window.mesesInforme : null;   // meses elegidos al descargar el informe
   if (pref) rango = dias.filter(f => f.startsWith(pref));
+  else if (sel) rango = dias.filter(f => sel.includes(f.slice(0, 7)));
   else { const meses = [...new Set(dias.map(f => f.slice(0, 7)))].sort().slice(-12); rango = dias.filter(f => meses.includes(f.slice(0, 7))); }
   const s = sumar(rango.flatMap(movsDe)), nMeses = Math.max(1, new Set(rango.map(f => f.slice(0, 7))).size), mes = v => v / nMeses;
-  const corte = pref ? pref.slice(0, 4) + "-12-31" : "9999-12-31", hasta = sumar(dias.filter(f => f <= corte).flatMap(movsDe));
-  const actual = !pref || pref.startsWith(String(new Date().getFullYear()));
+  const corte = pref ? pref.slice(0, 4) + "-12-31" : sel ? sel.at(-1) + "-31" : "9999-12-31", hasta = sumar(dias.filter(f => f <= corte).flatMap(movsDe));
+  const actual = sel ? sel.some(y => y.startsWith(String(new Date().getFullYear()))) : !pref || pref.startsWith(String(new Date().getFullYear()));
   const pasivoIng = s.cat["ing:pasivo"] || 0, ingAct = s.ing - pasivoIng;
   // Sin deudas: no hay saldo ni cuotas, y lo que hoy se va en pagos de deuda queda libre
   const pagosDeuda = sinDeudas ? (s.cat["gas:deudas"] || 0) : 0;
@@ -1201,14 +1203,16 @@ function partesInforme(bloque, h2) {
 /** El análisis financiero en HTML listo para «Guardar como PDF». opc.pref: "" (últimos 12 meses) o "aaaa-"; opc.sec: las secciones elegidas. */
 function informeFinanciero(opc = {}) {
   const oculto = estado.ascOculto; estado.ascOculto = false;
+  // opc.meses: los meses que la persona eligió ("aaaa-mm"); todo el informe se calcula solo con ellos
+  window.mesesInforme = opc.meses?.length ? [...new Set(opc.meses)].sort() : null;
   try {
     const pref = opc.pref || "", si = k => !opc.sec || opc.sec.includes(k);
     const r = saludDe(pref), dd = deudasDatos(), lista = deudasHoy(), plan = planDeudas(lista, dd.metodo, dd.extra), act = activosDatos();
     const led = sumar(diasConMovs().flatMap(movsDe)).construido, hoyD = hoyFecha(), ymHoy = iso(hoyD).slice(0, 7);
     // Los meses del informe: los últimos 12 con movimientos, o los del año elegido (hasta el mes actual)
-    const meses = pref ? Array.from({ length: 12 }, (_, k) => `${pref}${String(k + 1).padStart(2, "0")}`).filter(m => m <= ymHoy) : (r.mesesLista || []);
+    const meses = window.mesesInforme ? window.mesesInforme : pref ? Array.from({ length: 12 }, (_, k) => `${pref}${String(k + 1).padStart(2, "0")}`).filter(m => m <= ymHoy) : (r.mesesLista || []);
     const nomMes = ym => `${MESES[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
-    const periodo = pref ? `Año ${pref.slice(0, 4)}` : meses.length ? `${mayus(nomMes(meses[0]))} – ${nomMes(meses.at(-1))} · ${meses.length} ${meses.length === 1 ? "mes" : "meses"}` : "Sin movimientos";
+    const periodo = window.mesesInforme ? (meses.length === 1 ? mayus(nomMes(meses[0])) : meses.length <= 3 ? meses.map(m => mayus(nomMes(m))).join(" · ") : `${meses.length} meses elegidos · ${mayus(nomMes(meses[0]))} – ${nomMes(meses.at(-1))}`) : pref ? `Año ${pref.slice(0, 4)}` : meses.length ? `${mayus(nomMes(meses[0]))} – ${nomMes(meses.at(-1))} · ${meses.length} ${meses.length === 1 ? "mes" : "meses"}` : "Sin movimientos";
     const fecha = hoyD.toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
     const EST = { ok: ["Bien", "#1E7B4A", "#E3F2E9"], medio: ["Atención", "#8A5A00", "#FBEFD8"], bajo: ["Por mejorar", "#B3261E", "#FBE4E2"], na: ["—", "#5A666B", "#EEF1F2"] };
     const pill = e => `<span class="pill" style="color:${EST[e][1]};background:${EST[e][2]}">${EST[e][0]}</span>`;
@@ -1407,7 +1411,7 @@ function informeFinanciero(opc = {}) {
         firma: "Nos vemos en la cumbre." }) : ""}
       </div></body></html>`;
     return html;
-  } finally { estado.ascOculto = oculto; }
+  } finally { estado.ascOculto = oculto; window.mesesInforme = null; }
 }
 /* Tarjeta flotante al descargar: el periodo y qué secciones lleva el informe (se recuerda la última elección) */
 const CLAVE_INF_SEC = "suroute-informe-fin";
@@ -1422,14 +1426,19 @@ function abrirInformeFin(opc) {
   toast("Análisis listo: usa «Guardar como PDF» para descargarlo");
 }
 Object.assign(ACC, {
-  ascInforme() {
+  ascInforme(_, arg) {
     document.getElementById("dlgInfFin")?.remove();
-    const elegidas = secInforme(), hoyA = new Date().getFullYear();
+    const opc = arg && /^\d{4}-\d{2}$/.test(arg) ? { meses: [arg] } : null;   // desde un mes: llega con ese mes elegido
+    const elegidas = secInforme(), hoyA = new Date().getFullYear(), ymHoyD = iso(hoyFecha()).slice(0, 7), conDatos = new Set(diasConMovs().map(f => f.slice(0, 7)));
     const anios = [...new Set([...diasConMovs().map(f => Number(f.slice(0, 4))), hoyA])].sort((a, b) => b - a);
     const d = document.createElement("dialog"); d.id = "dlgInfFin"; d.className = "dlg-inf dlg-inf-fin";
     d.innerHTML = `<form method="dialog"><div class="dif-cab"><h3>Descargar el análisis financiero</h3><button type="button" class="rb" data-cerrar aria-label="Cerrar">${ic("cerrar")}</button></div>
       <p class="suave">Elige el periodo y lo que quieres que lleve. Se abre listo para «Guardar como PDF».</p>
-      <fieldset class="dif-periodo"><legend>Periodo</legend>${[["", "Últimos 12 meses"], ...anios.map(a => [a + "-", "Año " + a])].map(([v, t], i) => `<label class="dif-chip"><input type="radio" name="pref" value="${v}" ${i ? "" : "checked"}><span>${t}</span></label>`).join("")}</fieldset>
+      <fieldset class="dif-periodo"><legend>Periodo</legend>${[["", "Últimos 12 meses"], ...anios.map(a => [a + "-", "Año " + a]), ["meses", "Elegir meses"]].map(([v, t], i) => `<label class="dif-chip"><input type="radio" name="pref" value="${v}" ${(opc?.meses ? v === "meses" : !i) ? "checked" : ""}><span>${v === "meses" ? ic("calendario") : ""}${t}</span></label>`).join("")}</fieldset>
+      <fieldset class="dif-meses" ${opc?.meses ? "" : "hidden"}><legend>Meses <span><button type="button" class="enlace" data-mes-hoy>Este mes</button> · <button type="button" class="enlace" data-mes-nada>Ninguno</button></span></legend>
+        ${anios.map(a => `<p class="dif-anio">${a}</p><div class="dif-mes-grid">${MESES.map((m, k) => { const ym = `${a}-${String(k + 1).padStart(2, "0")}`, hay = conDatos.has(ym), fut = ym > ymHoyD;
+          return `<label class="dif-mes${hay ? " hay" : ""}"><input type="checkbox" name="mes" value="${ym}" ${fut ? "disabled" : ""} ${opc?.meses?.includes(ym) ? "checked" : ""}><span>${MES_C[k]}</span></label>`; }).join("")}</div>`).join("")}
+        <p class="suave dif-nota-mes">Los meses con punto tienen movimientos anotados.</p></fieldset>
       <fieldset class="dif-secs"><legend>Contenido <span><button type="button" class="enlace" data-todas="1">Todo</button> · <button type="button" class="enlace" data-todas="0">Nada</button></span></legend>
         ${PARTES_INFORME.map(([pt, ks], n) => `<p class="dif-parte"><span>Parte ${n + 1}</span>${pt}</p>` + SECCIONES_INFORME.filter(x => ks.includes(x[0])).map(([k, t, ay]) => `<label class="dif-sec"><input type="checkbox" name="sec" value="${k}" ${elegidas.includes(k) ? "checked" : ""}><span><b>${t}</b><small>${ay}</small></span></label>`).join("")).join("")}</fieldset>
       <p class="dif-aviso" hidden>Elige al menos una sección.</p>
@@ -1439,6 +1448,11 @@ Object.assign(ACC, {
     const cajas = [...d.querySelectorAll("[name=sec]")], n = d.querySelector(".dif-n"), aviso = d.querySelector(".dif-aviso");
     const contar = () => { const k = cajas.filter(c => c.checked).length; n.textContent = `(${k} de ${cajas.length})`; aviso.hidden = k > 0; };
     contar(); cajas.forEach(c => c.addEventListener("change", contar));
+    // Elegir meses: se muestran al escoger esa opción; «Este mes» marca el actual
+    const fsMeses = d.querySelector(".dif-meses"), meses = [...d.querySelectorAll("[name=mes]")];
+    d.querySelectorAll("[name=pref]").forEach(r => r.addEventListener("change", () => { fsMeses.hidden = r.value !== "meses" || !r.checked; }));
+    d.querySelector("[data-mes-hoy]").onclick = () => meses.forEach(c => { c.checked = c.value === ymHoyD; });
+    d.querySelector("[data-mes-nada]").onclick = () => meses.forEach(c => { c.checked = false; });
     d.querySelectorAll("[data-todas]").forEach(b => b.onclick = () => { cajas.forEach(c => { c.checked = b.dataset.todas === "1"; }); contar(); });
     d.querySelector("[data-cerrar]").onclick = () => d.close("cancelar");
     d.querySelector("[data-firmas]").onclick = () => { d.close("cancelar"); ACC.firmasInforme(null, "fin"); };
@@ -1446,7 +1460,9 @@ Object.assign(ACC, {
       if (e.submitter?.value !== "ok") return;
       const sec = cajas.filter(c => c.checked).map(c => c.value); if (!sec.length) { e.preventDefault(); aviso.hidden = false; return; }
       try { localStorage.setItem(CLAVE_INF_SEC, JSON.stringify(sec)); } catch { /* sin almacenamiento */ }
-      abrirInformeFin({ pref: d.querySelector("[name=pref]:checked")?.value || "", sec });
+      const pref = d.querySelector("[name=pref]:checked")?.value || "";
+      if (pref === "meses") { const ms = meses.filter(c => c.checked).map(c => c.value); if (!ms.length) { e.preventDefault(); toast("Elige al menos un mes"); return; } abrirInformeFin({ meses: ms, sec }); return; }
+      abrirInformeFin({ pref, sec });
     });
     d.addEventListener("close", () => d.remove());
   },

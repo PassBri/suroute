@@ -3692,4 +3692,8 @@
     <string name="fx_no_aplica">لا ينطبق هذا الشهر</string>
     <string name="fx_anio">في السنة %1$s</string>
     <string name="hb_fijos_p">ثابتة %1$s</string>
+    <string name="inf_elegir_meses">اختر الأشهر</string>
+    <string name="inf_meses">الأشهر</string>
+    <string name="inf_este_mes">هذا الشهر</string>
+    <string name="inf_meses_nota">الأشهر التي عليها نقطة فيها حركات مسجّلة.</string>
 </resources>

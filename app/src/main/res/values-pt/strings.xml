@@ -3688,4 +3688,8 @@
     <string name="fx_no_aplica">Não se aplica este mês</string>
     <string name="fx_anio">no ano %1$s</string>
     <string name="hb_fijos_p">fixos %1$s</string>
+    <string name="inf_elegir_meses">Escolher meses</string>
+    <string name="inf_meses">Meses</string>
+    <string name="inf_este_mes">Este mês</string>
+    <string name="inf_meses_nota">Os meses com ponto têm movimentos anotados.</string>
 </resources>

@@ -15,9 +15,11 @@ enum SaludFin {
         var neto: Double { activos - pasivos } }
     static let fijas = ["hogar", "alimentacion", "transporte", "salud", "educacion", "familia", "deudas"]
 
-    static func de(_ a: Almacen, anio: Int?) -> Resultado {
+    static func de(_ a: Almacen, anio: Int?, meses elegidos: Set<String>? = nil) -> Resultado {
         let todas = Movs.dias("").filter { $0 <= Fecha.iso() }
-        let rango: [String] = anio.map { y in todas.filter { $0.hasPrefix("\(y)-") } } ?? {
+        // elegidos: los meses que la persona eligió al descargar el informe ("aaaa-mm")
+        let sel = anio == nil ? elegidos.flatMap { $0.isEmpty ? nil : $0 } : nil
+        let rango: [String] = sel.map { s in todas.filter { s.contains(String($0.prefix(7))) } } ?? anio.map { y in todas.filter { $0.hasPrefix("\(y)-") } } ?? {
             let ms = Array(Set(todas.map { String($0.prefix(7)) })).sorted().suffix(12)
             return todas.filter { ms.contains(String($0.prefix(7))) }
         }()
@@ -39,7 +41,7 @@ enum SaludFin {
             }
         } }
         let meses = Double(max(1, Set(rango.map { $0.prefix(7) }).count))
-        let actual = anio == nil || anio == Fecha.anio
+        let actual = sel.map { s in s.contains { $0.hasPrefix("\(Fecha.anio)-") } } ?? (anio == nil || anio == Fecha.anio)
         let egresos = gas + aho + inv + gen
         let ds = actual ? Deudas.hoy(Libro.todos()).filter { $0.actual > 0 } : []
         let pasivos = ds.reduce(0) { $0 + $1.actual }, buenas = ds.filter { $0.deuda.buena }.reduce(0) { $0 + $1.actual }

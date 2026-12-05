@@ -3688,4 +3688,8 @@
     <string name="fx_no_aplica">Not this month</string>
     <string name="fx_anio">in the year %1$s</string>
     <string name="hb_fijos_p">fixed %1$s</string>
+    <string name="inf_elegir_meses">Choose months</string>
+    <string name="inf_meses">Months</string>
+    <string name="inf_este_mes">This month</string>
+    <string name="inf_meses_nota">Months with a dot have recorded entries.</string>
 </resources>

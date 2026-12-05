@@ -3688,4 +3688,8 @@
     <string name="fx_no_aplica">Nicht in diesem Monat</string>
     <string name="fx_anio">im Jahr %1$s</string>
     <string name="hb_fijos_p">fix %1$s</string>
+    <string name="inf_elegir_meses">Monate wählen</string>
+    <string name="inf_meses">Monate</string>
+    <string name="inf_este_mes">Dieser Monat</string>
+    <string name="inf_meses_nota">Monate mit Punkt haben Einträge.</string>
 </resources>

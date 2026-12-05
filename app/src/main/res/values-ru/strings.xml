@@ -3690,4 +3690,8 @@
     <string name="fx_no_aplica">Не в этом месяце</string>
     <string name="fx_anio">за год %1$s</string>
     <string name="hb_fijos_p">фикс. %1$s</string>
+    <string name="inf_elegir_meses">Выбрать месяцы</string>
+    <string name="inf_meses">Месяцы</string>
+    <string name="inf_este_mes">Этот месяц</string>
+    <string name="inf_meses_nota">В месяцах с точкой есть записи.</string>
 </resources>
