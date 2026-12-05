@@ -239,7 +239,7 @@
     const bien = seccionDia("bienestar", cabSec("bienestar", "Bienestar", pd ? `${pd.cumplidos} de 6 hábitos de salud cumplidos` : "Sin registro de este día", nota(pBien)) +
       `<div class="ev-clima">${cl ? `${typeof climaSvg === "function" ? climaSvg(b.clima) : ""}<div><b>${cl.n}</b>${b.emo ? `<span>${esc(b.emo)}${b.int ? ` · intensidad ${b.int} de 5` : ""}</span>` : ""}</div>` : `<span class="suave">Clima interior sin anotar.</span>`}
         ${ag.energia ? `<div class="ev-energia"><span>Energía</span><b>${ag.energia} de 5</b></div>` : ""}</div>
-      <ul class="ev-filas ev-pilares">${SALUD_PILARES.map(([k, n, meta]) => `<li>${pil[k] == null ? `<span class="ev-res na">${ic("menos") || "–"}</span>` : res(pil[k] >= .99)}<span class="ev-t">${n}</span><small>${valorPil[k]} · meta ${meta}</small></li>`).join("")}</ul>`);
+      <ul class="ev-filas ev-pilares">${SALUD_PILARES.map(([k, n, meta]) => `<li>${pil[k] == null ? `<span class="ev-res na" aria-label="Sin dato">–</span>` : res(pil[k] >= .99)}<span class="ev-t">${n}</span><small>${valorPil[k]} · meta ${meta}</small></li>`).join("")}</ul>`);
     const cierre = futuro ? "" : seccionDia("cierre", cabSec("tema", "Cierre del día", "Lo que salió y lo que aprendiste") + `<div class="form ev-form">${ca("victorias", "Victorias de hoy")}${ca("aprendizaje", "Aprendizaje")}${ca("gratitud", "Gratitud")}${ca("notas", "Notas")}</div>`);
     return cab(av(d.getDate(), "var(--burdeos)"), `Evaluación del día`, fecha, botonInforme(`d:${f}`)) + cuerpo(
       hoja(`<div class="ev-resumen">${anillo(puntaje, "Puntaje del día")}<div><h3>Puntaje del día</h3><p class="suave">${futuro ? "Este día aún no llega: evalúalo cuando lo vivas." : lectura(puntaje)}</p>

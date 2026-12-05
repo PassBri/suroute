@@ -96,7 +96,7 @@ function cabLista(titulo, { chips = [], buscar = true, nuevo = null } = {}) {
     ${chips.length ? `<div class="chips">${chips.map(([k, n]) => `<button class="chip" data-filtro="${k}" aria-pressed="${estado.filtro === k}">${n}</button>`).join("")}</div>` : ""}</div>`;
 }
 const item = (sel, avatar, titulo, hora, sub, extra = "") =>
-  `<button class="item" data-sel="${esc(sel)}" aria-selected="${estado.sel === sel}">${avatar}<span class="txt">
+  `<button class="item" data-sel="${esc(sel)}"${estado.sel === sel ? ' aria-current="true"' : ""}>${avatar}<span class="txt">
      <span class="t1"><span>${titulo}</span><span class="hora">${hora}</span></span>
      <span class="t2"><span>${sub}</span>${extra}</span></span></button>`;
 /** El apodo, cuando ya cargó su módulo (la lista se puede pintar antes al arrancar). */

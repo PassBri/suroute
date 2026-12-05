@@ -311,7 +311,7 @@ object InformeFinanciero {
         if (si("fijos")) {
             sb.append(h2(tx.t("fijos")))
             val fx = libro.fijos.filter { it.hasta.isEmpty() || it.hasta >= ymHoy }
-            if (fx.isEmpty()) sb.append("<p class=\"vacio\">${esc(tx.t("fijosVacio"))}</p>")
+            if (fx.isEmpty()) sb.clear()   // sin cuentas fijas, el capítulo no sale
             else {
                 val nT = { t: String -> s(ctx, "cu_${t}1").let { if (it.startsWith("cu_")) s(ctx, "cu_$t") else it } }
                 val filas = fx.sortedWith(compareBy({ it.t }, { it.dia })).map { x -> val cat = nomCat(Cuentas.Tipo.de(x.t), x.c)
@@ -340,7 +340,7 @@ object InformeFinanciero {
             sb.append(h2(tx.t("hitos")))
             val desde = meses.firstOrNull()?.let { "$it-01" } ?: "0000"
             val hs = libro.hitos.filter { if (anio != null) it.f.startsWith("$anio") else it.f >= desde || !it.ok }.sortedBy { it.f }
-            if (hs.isEmpty()) sb.append("<p class=\"vacio\">${esc(tx.t("hitosVacio"))}</p>")
+            if (hs.isEmpty()) sb.clear()   // sin hitos en el periodo, el capítulo no sale
             else hs.forEach { h -> sb.append("<div class=\"hit\"><i style=\"background:${if (h.ok) "#1E7B4A" else "#86683A"}\">${if (h.ok) "✓" else "◷"}</i><div><b>${esc(h.t)}</b><br><small>${esc(tx.t(if (h.ok) "logrado" else "planeado", "f" to fechaLarga(h.f)))}${h.n?.takeIf { it.isNotBlank() }?.let { " · " + esc(it) } ?: ""}</small></div><span class=\"n\">${h.m?.let { plata(it) } ?: ""}</span></div>") }
         }
 
@@ -384,7 +384,7 @@ object InformeFinanciero {
         if (si("negocio")) {
             sb.append(h2(tx.t("negocio")))
             val ns = Negocio.lista(libro.respuestas)
-            if (ns.isEmpty()) sb.append("<p class=\"vacio\">${esc(tx.t("negVacio"))}</p>")
+            if (ns.isEmpty()) sb.clear()   // sin negocio, el capítulo no sale
             ns.forEach { n ->
                 val c = Negocio.cifras(meses.flatMap { Negocio.movs(libro.respuestas, n.id, it) }); val b = Negocio.bal(libro.respuestas, n.id)
                 val act = b.a.sumOf { it.m }; val pas = b.p.sumOf { it.m }; val margen = if (c.ven > 0) c.util / c.ven else null

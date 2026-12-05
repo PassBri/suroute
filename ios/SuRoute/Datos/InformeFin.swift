@@ -242,7 +242,7 @@ enum InformeFin {
         if si("fijos") {
             s += h2(t("fijos"))
             let fx = Fijos.lista().filter { $0.hasta.isEmpty || $0.hasta >= ymHoy }
-            if fx.isEmpty { s += "<p class=\"vacio\">\(esc(t("fijosVacio")))</p>" }
+            if fx.isEmpty { s = "" }   // sin cuentas fijas, el capítulo no sale
             else {
                 func nT(_ x: String) -> String { L("cu_\(x)1").hasPrefix("cu_") ? L("cu_" + x) : L("cu_\(x)1") }
                 let filas = fx.sorted { ($0.t, $0.dia) < ($1.t, $1.dia) }.map { x in let cat = nomCat(x.t, x.c)
@@ -273,7 +273,7 @@ enum InformeFin {
                 let ok: Bool = { if case .bool(let b)? = d["ok"] { return b }; return true }()
                 return (f, tt, ok, d["m"]?.numero, d.t("n")) }
                 .filter { h in anio.map { h.0.hasPrefix("\($0)") } ?? (h.0 >= (meses.first ?? "0000") + "-01" || !h.2) }.sorted { $0.0 < $1.0 }
-            if hs.isEmpty { s += "<p class=\"vacio\">\(esc(t("hitosVacio")))</p>" }
+            if hs.isEmpty { s = "" }   // sin hitos en el periodo, el capítulo no sale
             for h in hs {
                 let fl = Fecha.de(h.0).map { $0.formatted(date: .long, time: .omitted) } ?? h.0
                 s += "<div class=\"hit\"><i style=\"background:\(h.2 ? "#1E7B4A" : "#86683A")\">\(h.2 ? "✓" : "◷")</i><div><b>\(esc(h.1))</b><br><small>\(esc(t(h.2 ? "logrado" : "planeado", ["f": fl])))\(h.4.isEmpty ? "" : " · " + esc(h.4))</small></div><span class=\"n\">\(h.3.map { Plata.texto($0) } ?? "")</span></div>"
@@ -315,7 +315,7 @@ enum InformeFin {
         if si("negocio") {
             s += h2(t("negocio"))
             let ns = Negocios.lista()
-            if ns.isEmpty { s += "<p class=\"vacio\">\(esc(t("negVacio")))</p>" }
+            if ns.isEmpty { s = "" }   // sin negocio, el capítulo no sale
             for n in ns {
                 let c = Negocios.cifras(meses.flatMap { Negocios.movs(n.id, $0) }), margen: Double? = c.ven > 0 ? c.util / c.ven : nil
                 s += "<div class=\"neg-c\"><h3>\(esc(n.n))</h3>\((n.g ?? "").isEmpty ? "" : "<small>\(esc(n.g!))</small>")<div class=\"kpis\">"
