@@ -30,7 +30,9 @@ class CuentasTest {
 
     @Test fun guardaYLeeIgualQueLaWeb() {
         val txt = Cuentas.escribir(dia)
-        assertEquals(dia, Cuentas.leer(txt))
+        // Un bolsillo de antes (restaurantes) se lee ya en su bolsillo nuevo (diversión); lo demás queda igual
+        assertEquals(dia.map { it.copy(c = Cuentas.norm(it.t, it.c)) }, Cuentas.leer(txt))
+        assertEquals("diversion", Cuentas.leer(txt)[2].c)
         // El mismo JSON que escribe la web
         val web = """[{"id":"m1","t":"gas","m":12.5,"c":"hormiga","n":"Café"}]"""
         assertEquals(listOf(Mov("m1", "gas", 12.5, "hormiga", "Café")), Cuentas.leer(web))
