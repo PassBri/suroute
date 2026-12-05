@@ -892,6 +892,7 @@ DET["finanzas.deudas"] = () => {
               <span class="linea-tiempo"><i style="width:${Math.max(3, x.avance.k / x.avance.n * 100)}%"></i></span>
               ${x.minimo ? `<p>Has pagado <b>${plata(Math.round(x.avance.pagadoTotal))}</b>: ${plata(Math.round(x.avance.capital))} a capital y ${plata(Math.round(x.avance.intereses))} a intereses. Debes <b>${plata(x.actual)}</b>.${x.avance.estimado ? ` <small>Prestado estimado: ${plata(Math.round(x.avance.prestado))} (con la cuota, la tasa y el plazo).</small>` : ""}</p>` : `<p class="suave">Escribe la cuota para ver cuánto va a capital y cuánto a intereses.</p>`}</div>`
               : x.actual > 0 ? `<p class="suave dt-sin-cuotas">Escribe cuántas cuotas tiene el crédito y cuántas llevas para ver cuántas te faltan y cuánto has pagado a capital e intereses.</p>` : ""}
+            ${window.deudaMasHtml?.(x) || ""}
             <div class="dt-campos"><label><span>Debes hoy</span><input class="num" inputmode="decimal" value="${esc(numAsc(x.actual))}" data-acc-change="pasivoCampo" data-arg="${x.id}|valor" aria-label="Lo que debes hoy de ${esc(x.nombre)}" style="width:130px"></label><label><span>Interés anual</span><span class="dt-input"><input class="num" inputmode="decimal" value="${esc(numAsc(Number(x.tasa) || 0))}" data-acc-change="deudaCampo" data-arg="${x.id}|tasa" aria-label="Interés anual de ${esc(x.nombre)}"> %</span></label>
               <label><span>Pago mínimo</span><input class="num" inputmode="decimal" value="${x.minimoPropio ? esc(numAsc(x.minimoPropio)) : ""}" placeholder="${x.cuotaAuto ? esc(numAsc(x.minimo)) : "0"}" data-acc-change="deudaCampo" data-arg="${x.id}|minimo" aria-label="Pago mínimo de ${esc(x.nombre)}"></label>
               <label><span>N.º de cuotas</span><input class="num" inputmode="numeric" value="${x.cuotas ? esc(String(x.cuotas)) : ""}" placeholder="—" data-acc-change="deudaCampo" data-arg="${x.id}|cuotas" aria-label="Número de cuotas del crédito ${esc(x.nombre)}"></label>
@@ -976,7 +977,9 @@ Object.assign(ACC, {
     if (k < 0 || j < 0 || j >= d.lista.length) return; [d.lista[k], d.lista[j]] = [d.lista[j], d.lista[k]]; guardarDeudas(d); },
   deudaExtra(el) { const d = deudasDatos(); d.extra = Math.abs(montoFin(el.value)); guardarDeudas(d); },
   deudaCampo(el, arg) { const [id, k] = arg.split("|"), d = deudasDatos(), x = d.lista.find(y => y.id === id); if (!x) return;
-    x[k] = k === "cuotas" || k === "pagadas" ? Math.round(Math.abs(montoFin(el.value))) : Math.abs(montoFin(el.value));
+    if (k === "producto") x[k] = el.value === "tarjeta" ? "tarjeta" : "cuota";
+    else if (k === "corte" || k === "pagoDia") { const v = Math.round(Math.abs(montoFin(el.value))); if (v >= 1 && v <= 31) x[k] = v; else delete x[k]; }
+    else x[k] = k === "cuotas" || k === "pagadas" ? Math.round(Math.abs(montoFin(el.value))) : Math.abs(montoFin(el.value));
     if (k === "pagadas") { x.pagadasF = iso(hoyFecha()); x.pagadasT = nuevoId(); }      // las de hoy en adelante se suman solas con los pagos anotados
     guardarDeudas(d); },
   deudaQuitar(_, id) { const d = deudasDatos(), x = d.lista.find(y => y.id === id); if (!x) return; d.lista = d.lista.filter(y => y.id !== id); guardarDeudas(d);
