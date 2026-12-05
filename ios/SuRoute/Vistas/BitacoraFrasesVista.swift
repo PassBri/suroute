@@ -205,7 +205,7 @@ struct MisFrasesVista: View {
     @ViewBuilder private func mapa(_ fechas: [Date], _ ab: Set<Int>, _ hoy: Date) -> some View {
         let mapaMes = MapasMundo.de(Fecha.cal.component(.month, from: mes) - 1)
         let rec = mapaMes.map { MapasMundo.recorrido($0, mes: Fecha.cal.component(.month, from: mes) - 1, n: fechas.count) }
-        let pts = rec?.pts ?: [], mag = magenta, oscuro = esquema == .dark
+        let pts = rec?.pts ?? [], mag = magenta, oscuro = esquema == .dark
         GeometryReader { geo in
             Canvas { ctx, tam in
                 var fondo = ctx; MapasMundo.dibujar(&fondo, tam, mapa: mapaMes, oscuro: oscuro)
