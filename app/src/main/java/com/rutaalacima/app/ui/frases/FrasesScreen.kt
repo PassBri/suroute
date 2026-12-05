@@ -201,7 +201,8 @@ fun FrasesScreen(onBack: () -> Unit, onAlto: () -> Unit = {}, financieras: Boole
                 // El mapa del mes: curvas de nivel y el recorrido (salida, un control por día y meta)
                 // Cada mes, una montaña del mundo (assets/mapas-mundo, la misma de la web y el iPhone)
                 val mapa = remember(mes.monthValue) { MapasMundo.de(ctx, mes.monthValue - 1) }
-                val pts = remember(dias, mes.monthValue) { mapa?.let { MapasMundo.puntos(dias, it.linea) } ?: emptyList() }
+                val rec = remember(dias, mes.monthValue) { mapa?.let { MapasMundo.recorrido(it, mes.monthValue - 1, dias) } }
+                val pts = rec?.pts ?: emptyList()
                 Box(Modifier.fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(16.dp)).border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))) {
                     MapaMundoFondo(mes.monthValue - 1, Modifier.fillMaxSize())
                     Canvas(Modifier.fillMaxSize().pointerInput(mesTxt, fin) {
@@ -240,7 +241,8 @@ fun FrasesScreen(onBack: () -> Unit, onAlto: () -> Unit = {}, financieras: Boole
                                         else -> { drawCircle(if (leida) c else fondo, 32f, p); drawCircle(c, 32f, p, style = trazo) }
                                     }
                                     pinta.alpha = if (futuro) 128 else 255
-                                    drawContext.canvas.nativeCanvas.drawText("${k + 1}", p.x, p.y - 46f, pinta)
+                                    val et = rec?.etq?.getOrNull(k) ?: Offset(p.x, p.y - 46f)
+                                    drawContext.canvas.nativeCanvas.drawText("${k + 1}", et.x, et.y, pinta)
                                 }
                             }
                         }

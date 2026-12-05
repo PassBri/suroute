@@ -31,7 +31,7 @@ import kotlin.math.sin
  * una montaña distinta (assets/mapas-mundo/mapas.json). El recorrido serpentea desde abajo y la meta, el último día,
  * queda en la cumbre. Son mapas de orientación inspirados en cada montaña, no cartografía real. */
 
-class MapaMundo(val c: String, val alt: Int, val fondo: Fondo, val linea: List<Offset>) {
+class MapaMundo(val c: String, val alt: Int, val fondo: Fondo, val meta: Offset, val mar: Pair<String, Float>?) {
     class Fondo(val abierto: List<Path>, val veg: List<Path>, val agua: List<Path>, val glaciar: List<Path>, val mar: Path?, val rio: Path?, val curvas: Path, val indice: Path)
 }
 
@@ -97,28 +97,47 @@ object MapasMundo {
         val rio = if (rioP.size > 1) Path().apply { moveTo(rioP[0][0], rioP[0][1])
             for (k in 1 until rioP.size) { val p = rioP[k]; if (k == rioP.size - 1) lineTo(p[0], p[1]) else quadraticTo(p[0], p[1], (p[0] + rioP[k + 1][0]) / 2, (p[1] + rioP[k + 1][1]) / 2) } } else null
         val fondo = MapaMundo.Fondo(m.filas("abierto").map(::mancha), m.filas("veg").map(::mancha), m.filas("agua").map(::mancha), m.filas("glaciar").map(::mancha), mar, rio, normal, indice)
-        // El sendero: serpentea en filas desde abajo y la última fila termina en la cumbre
-        val sx = cerros[0][0]; val sy = cerros[0][1]
-        val izqM = if (marJ?.getString(0) == "o") marJ.getDouble(1).toFloat() + 80f else 110f; val derM = 1090f; val y0 = 720f
-        val r = max(3, ((y0 - sy) / 125f).toInt() + 1)
-        val ys = (0 until r).map { y0 - it * (y0 - sy) / (r - 1) }
-        val ultimo = if (sx > (izqM + derM) / 2) izqM else derM
-        val lados = ys.indices.map { k -> if ((r - 1 - k) % 2 == 0) ultimo else if (ultimo == izqM) derM else izqM }
-        val linea = mutableListOf<Offset>()
-        ys.forEachIndexed { k, y -> if (k < r - 1) { linea += Offset(lados[k], y); linea += Offset(if (lados[k] == izqM) derM else izqM, y) } else { linea += Offset(lados[k], y); linea += Offset(sx, sy) } }
-        return MapaMundo(m.getString("c"), m.optInt("alt"), fondo, linea).also { cache[mes] = it }
+        val marInfo = marJ?.let { it.getString(0) to it.getDouble(1).toFloat() }
+        return MapaMundo(m.getString("c"), m.optInt("alt"), fondo, Offset(cerros[0][0], cerros[0][1]), marInfo).also { cache[mes] = it }
     }
 
-    /** Los puntos de control: [n] puntos repartidos a lo largo del sendero, de la salida a la cumbre. */
-    fun puntos(n: Int, linea: List<Offset>): List<Offset> {
-        val seg = (0 until linea.size - 1).map { hypot(linea[it + 1].x - linea[it].x, linea[it + 1].y - linea[it].y) }; val total = seg.sum()
-        return (0 until n).map { i ->
-            var s = if (n == 1) total else i / (n - 1f) * total; var k = 0
-            while (k < seg.size - 1 && s > seg[k]) { s -= seg[k]; k++ }
-            val t = if (seg[k] > 0) min(1f, s / seg[k]) else 0f; val a = linea[k]; val b = linea[k + 1]
-            val extremo = i == 0 || i == n - 1
-            Offset(Math.round(a.x + (b.x - a.x) * t).toFloat(), Math.round(a.y + (b.y - a.y) * t + if (extremo) 0f else 10f * sin(i * 1.7f)).toFloat())
+    /** El recorrido de orientación del mes (igual que la web): la salida abajo, [n] − 2 controles sueltos por el terreno y la
+     *  meta en la cumbre; el orden une cada control con el más cercano y luego deshace los cruces (2-opt). Con una semilla fija
+     *  por mes, cada día queda siempre en el mismo sitio. Devuelve los puntos y dónde va cada número. */
+    class Recorrido(val pts: List<Offset>, val etq: List<Offset>)
+    private val recCache = HashMap<String, Recorrido>()
+    fun recorrido(mapa: MapaMundo, mes: Int, n: Int): Recorrido = recCache.getOrPut("$mes:$n") {
+        var sem = ((mes + 1) * 7919L + n * 31L) and 0xFFFFFFFFL
+        fun azar(): Double { sem = (sem * 1664525L + 1013904223L) and 0xFFFFFFFFL; return sem / 4294967296.0 }
+        val izq = if (mapa.mar?.first == "o") mapa.mar.second + 70f else 90f; val arr = if (mapa.mar?.first == "n") mapa.mar.second + 70f else 90f
+        val meta = mapa.meta; val salida = Offset(Math.round(160 + azar() * 880).toFloat(), 715f)
+        val pts = mutableListOf(salida, meta)
+        fun dist(p: Offset, q: Offset) = hypot(p.x - q.x, p.y - q.y)
+        var dmin = 150f; var intentos = 0
+        while (pts.size < n && intentos < 20000) {
+            intentos++
+            val p = Offset(Math.round(izq + azar() * (1110 - izq)).toFloat(), Math.round(arr + azar() * (735 - arr)).toFloat())
+            if (pts.all { dist(p, it) >= dmin }) pts += p
+            if (intentos % 1500 == 0) dmin *= .92f
         }
+        val sueltos = pts.drop(2).toMutableList(); val ruta = mutableListOf(salida)
+        while (sueltos.isNotEmpty()) { val u = ruta.last(); var k = 0; sueltos.forEachIndexed { i, q -> if (dist(u, q) < dist(u, sueltos[k])) k = i }; ruta += sueltos.removeAt(k) }
+        ruta += meta
+        var vuelta = 0; var mejoro = true
+        while (mejoro && vuelta < 60) {
+            mejoro = false; vuelta++
+            for (i in 1 until ruta.size - 2) for (j in i + 1 until ruta.size - 1)
+                if (dist(ruta[i - 1], ruta[i]) + dist(ruta[j], ruta[j + 1]) > dist(ruta[i - 1], ruta[j]) + dist(ruta[i], ruta[j + 1]) + .01f) {
+                    val tramo = ruta.subList(i, j + 1).reversed(); for (t in tramo.indices) ruta[i + t] = tramo[t]; mejoro = true }
+        }
+        val etq = ruta.mapIndexed { k, p ->
+            var vx = 0f; var vy = 0f
+            for (q in listOfNotNull(ruta.getOrNull(k - 1), ruta.getOrNull(k + 1))) { val l = dist(p, q).takeIf { it > 0 } ?: 1f; vx += (q.x - p.x) / l; vy += (q.y - p.y) / l }
+            var dx = -vx; var dy = -vy; var l = hypot(dx, dy)
+            if (l < .3f) { dx = if (vy != 0f) vy else 1f; dy = -vx; l = hypot(dx, dy).takeIf { it > 0 } ?: 1f }
+            Offset(Math.round((p.x + dx / l * 62).coerceIn(30f, 1170f)).toFloat(), Math.round((p.y + dy / l * 62 + 12).coerceIn(40f, 785f)).toFloat())
+        }
+        Recorrido(ruta, etq)
     }
 }
 

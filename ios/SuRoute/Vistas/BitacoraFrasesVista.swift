@@ -204,7 +204,8 @@ struct MisFrasesVista: View {
 
     @ViewBuilder private func mapa(_ fechas: [Date], _ ab: Set<Int>, _ hoy: Date) -> some View {
         let mapaMes = MapasMundo.de(Fecha.cal.component(.month, from: mes) - 1)
-        let pts = MapasMundo.puntos(fechas.count, mapaMes?.linea ?? []), mag = magenta, oscuro = esquema == .dark
+        let rec = mapaMes.map { MapasMundo.recorrido($0, mes: Fecha.cal.component(.month, from: mes) - 1, n: fechas.count) }
+        let pts = rec?.pts ?: [], mag = magenta, oscuro = esquema == .dark
         GeometryReader { geo in
             Canvas { ctx, tam in
                 var fondo = ctx; MapasMundo.dibujar(&fondo, tam, mapa: mapaMes, oscuro: oscuro)
@@ -226,7 +227,7 @@ struct MisFrasesVista: View {
                     else { let r: CGFloat = k == fechas.count - 1 ? 26 : 32; forma.addEllipse(in: CGRect(x: p.x - r, y: p.y - r, width: 2 * r, height: 2 * r)) }
                     ctx.fill(forma, with: relleno); ctx.stroke(forma, with: .color(c), style: trazo)
                     if k == fechas.count - 1 { ctx.stroke(Path(ellipseIn: CGRect(x: p.x - 38, y: p.y - 38, width: 76, height: 76)), with: .color(c), style: trazo) }
-                    ctx.draw(Text("\(k + 1)").font(.system(size: 36, weight: .bold)).foregroundColor(c), at: CGPoint(x: p.x, y: p.y - 58))
+                    ctx.draw(Text("\(k + 1)").font(.system(size: 36, weight: .bold)).foregroundColor(c), at: (rec?.etq.indices.contains(k) ?? false) ? CGPoint(x: rec!.etq[k].x, y: rec!.etq[k].y - 12) : CGPoint(x: p.x, y: p.y - 58))
                 }
             }
             .contentShape(Rectangle())

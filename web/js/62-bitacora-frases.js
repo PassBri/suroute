@@ -96,31 +96,51 @@ function mapaMundo(mes) {
   const fondo = `<rect class="om-fondo" width="${W}" height="${H}"/>${m.abierto.map(x => `<path class="om-abierto" d="${mancha(x)}"/>`).join("")}${m.veg.map(x => `<path class="om-veg" d="${mancha(x)}"/>`).join("")}
     ${mar ? `<path class="om-agua om-mar" d="${mar}"/>` : ""}${rio ? `<path class="om-rio" d="${rio}"/>` : ""}${m.agua.map(x => `<path class="om-agua" d="${mancha(x)}"/>`).join("")}
     ${(m.glaciar || []).map(x => `<path class="om-glaciar" d="${mancha(x)}"/>`).join("")}<path class="om-curva" d="${normal}"/><path class="om-curva om-indice" d="${indice}"/>`;
-  // El sendero: serpentea en filas desde abajo y la última fila termina en la cumbre
-  const [sx, sy] = m.cerros[0], izqM = m.mar?.[0] === "o" ? m.mar[1] + 80 : 110, derM = 1090, y0 = 720;
-  const R = Math.max(3, Math.floor((y0 - sy) / 125) + 1), ys = Array.from({ length: R }, (_, k) => y0 - k * (y0 - sy) / (R - 1));
-  const ultimo = sx > (izqM + derM) / 2 ? izqM : derM, lados = ys.map((_, k) => (R - 1 - k) % 2 === 0 ? ultimo : (ultimo === izqM ? derM : izqM));
-  const linea = [];
-  ys.forEach((y, k) => { if (k < R - 1) { linea.push([lados[k], y], [lados[k] === izqM ? derM : izqM, y]); } else linea.push([lados[k], y], [sx, sy]); });
-  MM.cache[mes] = { fondo, linea, m };
+  MM.cache[mes] = { fondo, m };
   return MM.cache[mes];
 }
-/** Los puntos de control: [n] puntos repartidos a lo largo del sendero, del primero (salida) a la cumbre (meta). */
-function puntosRecorrido(n, linea) {
-  const seg = []; let L = 0;
-  for (let k = 0; k < linea.length - 1; k++) { const l = Math.hypot(linea[k + 1][0] - linea[k][0], linea[k + 1][1] - linea[k][1]); seg.push(l); L += l; }
-  return Array.from({ length: n }, (_, i) => {
-    let s = n === 1 ? L : i / (n - 1) * L, k = 0; while (k < seg.length - 1 && s > seg[k]) { s -= seg[k]; k++; }
-    const t = seg[k] ? Math.min(1, s / seg[k]) : 0, [x1, y1] = linea[k], [x2, y2] = linea[k + 1];
-    const extremo = i === 0 || i === n - 1;
-    return [Math.round(x1 + (x2 - x1) * t), Math.round(y1 + (y2 - y1) * t + (extremo ? 0 : 10 * Math.sin(i * 1.7)))];
+/** El recorrido de orientación del mes (igual en Android y el iPhone): la salida abajo, [n − 2] controles sueltos por el
+ *  terreno (separados entre sí) y la meta en la cumbre. El orden une cada control con el más cercano y luego deshace los
+ *  cruces (2-opt), así los tramos cambian de dirección y de largo como en un mapa de verdad. Con una semilla fija por mes,
+ *  cada día queda siempre en el mismo sitio. Devuelve los puntos y dónde va cada número (al lado del círculo, fuera de las líneas). */
+function recorridoMes(mes, n) {
+  const clave = mes + ":" + n; MM.rec ??= {}; if (MM.rec[clave]) return MM.rec[clave];
+  const m = mapaDelMes(mes); if (!m) return null;
+  let sem = (mes + 1) * 7919 + n * 31 >>> 0;
+  const azar = () => (sem = (Math.imul(sem, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const izq = m.mar?.[0] === "o" ? m.mar[1] + 70 : 90, arr = m.mar?.[0] === "n" ? m.mar[1] + 70 : 90;
+  const meta = [m.cerros[0][0], m.cerros[0][1]], salida = [Math.round(160 + azar() * 880), 715];
+  const pts = [salida, meta], dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+  let dmin = 150, intentos = 0;
+  while (pts.length < n && intentos < 20000) {
+    intentos++; const p = [Math.round(izq + azar() * (1110 - izq)), Math.round(arr + azar() * (735 - arr))];
+    if (pts.every(q => dist(p, q) >= dmin)) pts.push(p);
+    if (intentos % 1500 === 0) dmin *= .92;
+  }
+  // Orden: del más cercano al más cercano desde la salida, y la meta al final
+  const sueltos = pts.slice(2), ruta = [salida];
+  while (sueltos.length) { const u = ruta[ruta.length - 1]; let k = 0; sueltos.forEach((q, i) => { if (dist(u, q) < dist(u, sueltos[k])) k = i; }); ruta.push(sueltos.splice(k, 1)[0]); }
+  ruta.push(meta);
+  // Sin cruces: 2-opt con la salida y la meta fijas
+  for (let vuelta = 0, mejoro = true; mejoro && vuelta < 60; vuelta++) {
+    mejoro = false;
+    for (let i = 1; i < ruta.length - 2; i++) for (let j = i + 1; j < ruta.length - 1; j++)
+      if (dist(ruta[i - 1], ruta[i]) + dist(ruta[j], ruta[j + 1]) > dist(ruta[i - 1], ruta[j]) + dist(ruta[i], ruta[j + 1]) + .01) { ruta.splice(i, j - i + 1, ...ruta.slice(i, j + 1).reverse()); mejoro = true; }
+  }
+  // El número de cada control, del lado contrario a sus dos tramos
+  const etq = ruta.map((p, k) => {
+    const v = [0, 0];
+    for (const q of [ruta[k - 1], ruta[k + 1]]) if (q) { const L = dist(p, q) || 1; v[0] += (q[0] - p[0]) / L; v[1] += (q[1] - p[1]) / L; }
+    let dx = -v[0], dy = -v[1], L = Math.hypot(dx, dy); if (L < .3) { dx = v[1] || 1; dy = -v[0]; L = Math.hypot(dx, dy) || 1; }
+    return [Math.round(Math.min(1170, Math.max(30, p[0] + dx / L * 62))), Math.round(Math.min(785, Math.max(40, p[1] + dy / L * 62 + 12)))];
   });
+  return (MM.rec[clave] = { pts: ruta, etq });
 }
 /** El mapa del mes: el mapa del mundo de ese mes y el recorrido con un control por día. [sel]: el día elegido. */
 function mapaBitacora(tipo, anio, mes, sel = "") {
   const mm = mapaMundo(mes);
   if (!mm) { cargarMapasMundo(); return `<div class="bt-cargando cargando-marca" aria-hidden="true"></div>`; }
-  const hoy = hoyFecha(), dias = new Date(anio, mes + 1, 0).getDate(), ab = abiertasDe(tipo, anio), pts = puntosRecorrido(dias, mm.linea);
+  const hoy = hoyFecha(), dias = new Date(anio, mes + 1, 0).getDate(), ab = abiertasDe(tipo, anio), rec = recorridoMes(mes, dias), pts = rec.pts;
   let lineas = "", ctrls = "";
   for (let k = 0; k < dias - 1; k++) {
     const [x1, y1] = pts[k], [x2, y2] = pts[k + 1], L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, r = 40;
@@ -131,7 +151,7 @@ function mapaBitacora(tipo, anio, mes, sel = "") {
     const forma = k === 0 ? `<path d="M${x} ${y - 40}L${x + 35} ${y + 20}L${x - 35} ${y + 20}Z"/>`
       : k === dias - 1 ? `<circle cx="${x}" cy="${y}" r="26"/><circle cx="${x}" cy="${y}" r="38"/>` : `<circle cx="${x}" cy="${y}" r="32"/>`;
     ctrls += `<a class="bt-ctrl${abierta ? " abierta" : ""}${futuro ? " futuro" : ""}${esHoy ? " hoy" : ""}${elegido ? " elegido" : ""}" ${futuro ? "" : `data-sel="f:${iso(d)}" tabindex="0" role="button"`}
-      aria-label="${d.getDate()} de ${MESES[mes]}${abierta ? ", abierta" : futuro ? ", aún no llega" : ", por abrir"}">${elegido ? `<circle class="bt-anillo" cx="${x}" cy="${y}" r="50"/>` : ""}${forma}<text x="${x}" y="${y - 46}">${k + 1}</text></a>`;
+      aria-label="${d.getDate()} de ${MESES[mes]}${abierta ? ", abierta" : futuro ? ", aún no llega" : ", por abrir"}">${elegido ? `<circle class="bt-anillo" cx="${x}" cy="${y}" r="50"/>` : ""}${forma}<text x="${rec.etq[k][0]}" y="${rec.etq[k][1]}">${k + 1}</text></a>`;
   }
   return `<svg class="mapa-orientacion bitacora" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bitácora de ${MESES[mes]} ${anio}: ${esc(mm.m.es)}">
     ${mm.fondo}<g class="bt-ruta"><path d="${lineas}"/>${ctrls}</g></svg>`;
