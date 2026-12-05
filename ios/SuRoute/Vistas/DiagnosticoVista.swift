@@ -221,7 +221,8 @@ struct DiagnosticoSecciones: View {
             Text(e.mes).font(.caption)
             if !e.cap.isEmpty { Text(e.cap).font(.caption2).foregroundStyle(Tema.tintaSuave) }
             if !e.ritmo.isEmpty { Text(e.ritmo).font(.caption2) }
-            if !e.plan.isEmpty { Text(e.plan).font(.caption2).foregroundStyle(Tema.ok) } }
+            if !e.plan.isEmpty { Text(e.plan).font(.caption2).foregroundStyle(Tema.ok) }
+            if !e.nota.isEmpty { Text(e.nota).font(.caption2).foregroundStyle(Tema.tintaSuave) } }
             .listRowBackground(i == ahora ? Tema.oro.opacity(0.15) : nil) }
         } header: { Text(D.ui("hEscalones")) } footer: { Text(d.escalonesAyuda) }
 

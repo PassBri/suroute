@@ -499,7 +499,7 @@ object InformeFinanciero {
         sb.append("</tbody></table></div><p class=\"dx-ayuda\">${u("ayudaEscenarios")}</p><h5 class=\"dx-sub\">${u("hEscalones")}</h5><p class=\"dx-ayuda\">${esc(d.escalonesAyuda)}</p><ol class=\"dx-escalera\">")
         val ahoraE = d.escalones.indexOfFirst { !it.ok }
         d.escalones.forEachIndexed { i, x -> sb.append("<li class=\"${if (x.ok) "ok" else if (i == ahoraE) "ahora" else ""}\"><span class=\"dx-n\">${if (x.ok) "✓" else "${i + 1}"}</span><div><b>${esc(x.t)}</b><span>${esc(x.mes)}</span>" +
-            (if (x.cap.isNotEmpty()) "<small>${esc(x.cap)}</small>" else "") + (if (x.ritmo.isNotEmpty()) "<small class=\"dx-t\">${esc(x.ritmo)}</small>" else "") + (if (x.plan.isNotEmpty()) "<small class=\"dx-t\">${esc(x.plan)}</small>" else "") +
+            (if (x.cap.isNotEmpty()) "<small>${esc(x.cap)}</small>" else "") + (if (x.ritmo.isNotEmpty()) "<small class=\"dx-t\">${esc(x.ritmo)}</small>" else "") + (if (x.plan.isNotEmpty()) "<small class=\"dx-t\">${esc(x.plan)}</small>" else "") + (if (x.nota.isNotEmpty()) "<small>${esc(x.nota)}</small>" else "") +
             "</div>${if (x.ok) "<em>${u("logrado")}</em>" else if (i == ahoraE) "<em>${u("eAhora")}</em>" else ""}</li>") }
         sb.append("</ol>⟦compromisos⟧<$h>${u("hComp")}</$h><p class=\"dx-ayuda\">${u("ayudaComp")}</p><div class=\"dx-tabla\"><table><thead><tr><th>#</th><th>${u("colComp")}</th><th>${u("colFrec")}</th><th>${u("colMetaC")}</th><th>${u("colOk")}</th></tr></thead><tbody>")
         d.compromisos.forEachIndexed { i, c -> sb.append("<tr><td>${i + 1}</td><td>${esc(c.texto)}</td><td>${esc(c.frec)}</td><td>${esc(c.meta)}</td><td><span class=\"dx-caja\"></span></td></tr>") }

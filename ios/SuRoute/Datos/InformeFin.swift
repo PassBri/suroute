@@ -425,7 +425,7 @@ enum InformeFin {
         let ahoraE = d.escalones.firstIndex { !$0.ok }
         for (i, x) in d.escalones.enumerated() {
             s += "<li class=\"\(x.ok ? "ok" : i == ahoraE ? "ahora" : "")\"><span class=\"dx-n\">\(x.ok ? "✓" : "\(i + 1)")</span><div><b>\(esc(x.t))</b><span>\(esc(x.mes))</span>"
-                + (x.cap.isEmpty ? "" : "<small>\(esc(x.cap))</small>") + (x.ritmo.isEmpty ? "" : "<small class=\"dx-t\">\(esc(x.ritmo))</small>") + (x.plan.isEmpty ? "" : "<small class=\"dx-t\">\(esc(x.plan))</small>")
+                + (x.cap.isEmpty ? "" : "<small>\(esc(x.cap))</small>") + (x.ritmo.isEmpty ? "" : "<small class=\"dx-t\">\(esc(x.ritmo))</small>") + (x.plan.isEmpty ? "" : "<small class=\"dx-t\">\(esc(x.plan))</small>") + (x.nota.isEmpty ? "" : "<small>\(esc(x.nota))</small>")
                 + "</div>\(x.ok ? "<em>\(u("logrado"))</em>" : i == ahoraE ? "<em>\(u("eAhora"))</em>" : "")</li>"
         }
         s += "</ol>⟦compromisos⟧<\(h)>\(u("hComp"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaComp"))</p><div class=\"dx-tabla\"><table><thead><tr><th>#</th><th>\(u("colComp"))</th><th>\(u("colFrec"))</th><th>\(u("colMetaC"))</th><th>\(u("colOk"))</th></tr></thead><tbody>"

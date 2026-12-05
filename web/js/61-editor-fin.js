@@ -6,7 +6,7 @@
  * en la tabla fin_contenido; «Restaurar» vuelve a lo precargado en la app. Los textos admiten {variables}.
  * ========================================================================= */
 (function () {
-  const TIPOS = [["estrategias", "Estrategias del plan de acción"], ["compromisos", "Compromisos"], ["estres", "Pruebas de resistencia"]];
+  const TIPOS = [["estrategias", "Estrategias del plan de acción"], ["compromisos", "Compromisos"], ["estres", "Pruebas de resistencia"], ["escalones", "Escalones hacia la libertad"]];
   const EDF = { tipo: "estrategias", lista: null, sucio: false, abierto: null, ocupado: false };
   const F = () => window.finContenido;
   const copia = x => JSON.parse(JSON.stringify(x));
@@ -35,12 +35,20 @@
       <div class="edf-fila">${campo2("Cada cuánto", txt(i, "frec", x.frec))}${campo2("Meta", txt(i, "meta", x.meta))}
         ${campo2("Prioridad", `<input type="number" min="0" max="200" data-edf="${i}|prio" value="${Number(x.prio) || 0}">`)}</div>
       ${campo2("Cuándo aplica", `<select data-edf="${i}|cuando">${opts(cuando, x.cuando)}</select>`)}`;
+    else if (EDF.tipo === "escalones") cuerpoF = `
+      ${campo2("Título del escalón", txt(i, "titulo", x.titulo))}
+      <div class="edf-fila">${campo2("Qué mide", `<select data-edf="${i}|tipo">${opts(Object.entries(f.TIPOS_ESCALON), x.tipo)}</select>`)}
+        ${campo2("Valor", `<input type="number" min="0" step="0.5" data-edf="${i}|valor" value="${Number(x.valor) || 0}">`, "Meses, porcentaje o pesos según lo que mide")}</div>
+      <div class="edf-fila">${campo2("Se muestra desde el puntaje", `<input type="number" min="0" max="100" data-edf="${i}|desde" value="${Number(x.desde) || 0}">`)}
+        ${campo2("hasta el puntaje", `<input type="number" min="0" max="100" data-edf="${i}|hasta" value="${x.hasta == null ? 100 : Number(x.hasta)}">`, "Puntaje de salud financiera de 0 a 100: Vulnerable bajo 40, Frágil 40–59, Estable 60–79, Sólida 80 o más")}</div>
+      ${campo2("Nota (opcional)", txt(i, "nota", x.nota, 2), "Un consejo corto que se muestra bajo el escalón")}`;
     else cuerpoF = `
       ${campo2("Título del escenario", txt(i, "titulo", x.titulo))}
       <div class="edf-fila">${campo2("Tipo de prueba", `<select data-edf="${i}|tipo">${opts(Object.entries(f.TIPOS_ESTRES), x.tipo)}</select>`)}
         ${campo2("Valor", `<input type="number" min="0" max="100" step="0.5" data-edf="${i}|valor" value="${Number(x.valor) || 0}">`, "Porcentaje, puntos o meses según el tipo")}</div>`;
     const titulo = x.titulo || x.texto || "(sin texto)", chips = EDF.tipo === "estrategias" ? `<small>${esc(f.DIMS[x.dim] || "")} · ${({ 1: "este mes", 3: "3 meses", 12: "12 meses" })[x.h] || ""} · prioridad ${x.prio || 0}</small>`
-      : EDF.tipo === "compromisos" ? `<small>prioridad ${x.prio || 0} · ${esc(f.CUANDO[x.cuando]?.[0] || "")}</small>` : `<small>${esc(f.TIPOS_ESTRES[x.tipo] || "")}</small>`;
+      : EDF.tipo === "compromisos" ? `<small>prioridad ${x.prio || 0} · ${esc(f.CUANDO[x.cuando]?.[0] || "")}</small>`
+      : EDF.tipo === "escalones" ? `<small>${esc(f.TIPOS_ESCALON[x.tipo] || "")} · puntaje ${Number(x.desde) || 0} a ${x.hasta == null ? 100 : Number(x.hasta)}</small>` : `<small>${esc(f.TIPOS_ESTRES[x.tipo] || "")}</small>`;
     return `<details class="edf-item${x.activo === false ? " inactivo" : ""}" ${EDF.abierto === i ? "open" : ""} data-edf-i="${i}">
       <summary><span><b>${esc(titulo)}</b>${chips}</span>${x.activo === false ? `<em>Inactiva</em>` : ""}${ic("abajo")}</summary>
       <div class="edf-form">${activo}${cuerpoF}
@@ -52,13 +60,13 @@
     if (!EDF.lista) cargarLista();
     const pers = f.personalizado(EDF.tipo);
     const vars = Object.entries(f.VARS).map(([k, [t]]) => `<li><code>{${k}}</code><span>${esc(t)}</span></li>`).join("");
-    return hoja(`<p class="suave" style="margin-top:0">Lo que edites aquí cambia el diagnóstico de todas las personas: su plan de acción, sus compromisos y sus pruebas de resistencia. Cada elemento aparece solo cuando se cumple su condición «Cuándo aplica».</p>
+    return hoja(`<p class="suave" style="margin-top:0">Lo que edites aquí cambia el diagnóstico de todas las personas: su plan de acción, sus compromisos, sus pruebas de resistencia y sus escalones hacia la libertad (cada escalón aparece según el puntaje de salud financiera). Cada elemento aparece solo cuando se cumple su condición «Cuándo aplica».</p>
       <div class="mod-tabs" role="tablist">${TIPOS.map(([k, t]) => `<button role="tab" aria-selected="${EDF.tipo === k}" data-acc="edfTipo" data-arg="${k}">${t}</button>`).join("")}</div>
       <div class="edf-barra"><span class="edf-estado ${pers ? "pers" : ""}">${pers ? "Personalizado" : "Predeterminado"} · ${EDF.lista.length} ${EDF.lista.length === 1 ? "elemento" : "elementos"}${EDF.sucio ? " · <b>cambios sin guardar</b>" : ""}</span>
         <button class="btn mini" data-acc="edfAgregar">${ic("mas")} Agregar</button>
         <button class="btn mini" data-acc="edfRestaurar" ${pers || EDF.sucio ? "" : "disabled"}>Restaurar lo predeterminado</button>
         <button class="btn mini lleno" data-acc="edfGuardar" ${EDF.sucio && !EDF.ocupado ? "" : "disabled"}>${EDF.ocupado ? "Guardando…" : "Guardar cambios"}</button></div>
-      ${EDF.tipo !== "estres" ? `<details class="edf-vars"><summary>Variables que puedes usar en los textos</summary><p class="suave">Escríbelas entre llaves; se reemplazan con las cifras de cada persona.</p><ul>${vars}</ul></details>` : ""}
+      ${EDF.tipo !== "estres" && EDF.tipo !== "escalones" ? `<details class="edf-vars"><summary>Variables que puedes usar en los textos</summary><p class="suave">Escríbelas entre llaves; se reemplazan con las cifras de cada persona.</p><ul>${vars}</ul></details>` : ""}
       <div class="edf-lista">${EDF.lista.map(formItem).join("")}</div>
       <p class="suave" style="font-size:12.5px">Después de guardar, mira el resultado en Ascenso financiero › Salud financiera › Diagnóstico, o descarga el análisis en PDF.</p>`, "edf");
   };
@@ -78,7 +86,7 @@
   const alCambiar = e => {
     const el = e.target.closest?.("[data-edf]"); if (!el || !EDF.lista) return;
     const [i, k] = el.dataset.edf.split("|"), x = EDF.lista[Number(i)]; if (!x) return;
-    x[k] = k === "activo" ? el.checked : k === "pasos" ? el.value.split("\n").map(t => t.trim()).filter(Boolean) : ["h", "prio", "valor"].includes(k) ? Number(el.value) : el.value;
+    x[k] = k === "activo" ? el.checked : k === "pasos" ? el.value.split("\n").map(t => t.trim()).filter(Boolean) : ["h", "prio", "valor", "desde", "hasta"].includes(k) ? Number(el.value) : el.value;
     EDF.abierto = Number(i);
     if (!EDF.sucio) { EDF.sucio = true; const b = document.querySelector('[data-acc="edfGuardar"]'); if (b) b.disabled = false; const r = document.querySelector('[data-acc="edfRestaurar"]'); if (r) r.disabled = false;
       const s = document.querySelector(".edf-estado"); if (s && !s.innerHTML.includes("sin guardar")) s.insertAdjacentHTML("beforeend", " · <b>cambios sin guardar</b>"); }
@@ -91,7 +99,7 @@
     edfTipo(_, k) { if (k === EDF.tipo || !confirmarSalir()) return; EDF.tipo = k; cargarLista(); pintarDetalle(); },
     edfAgregar() {
       const base = EDF.tipo === "estrategias" ? { dim: "gastar", h: 1, prio: 50, cuando: "siempre", titulo: "Nueva estrategia", fuente: "", por: "", pasos: [], mide: "" }
-        : EDF.tipo === "compromisos" ? { prio: 50, cuando: "siempre", texto: "Nuevo compromiso", frec: "Cada mes", meta: "" } : { tipo: "baja_ingreso", valor: 10, titulo: "Nuevo escenario" };
+        : EDF.tipo === "compromisos" ? { prio: 50, cuando: "siempre", texto: "Nuevo compromiso", frec: "Cada mes", meta: "" } : EDF.tipo === "escalones" ? { tipo: "pasivo_vida", valor: 10, desde: 0, hasta: 100, nota: "", titulo: "Nuevo escalón" } : { tipo: "baja_ingreso", valor: 10, titulo: "Nuevo escenario" };
       EDF.lista.unshift({ id: nuevoId(), activo: true, ...base }); EDF.abierto = 0; EDF.sucio = true; pintarDetalle();
     },
     edfDuplicar(_, i) { const x = EDF.lista[Number(i)]; if (!x) return; EDF.lista.splice(Number(i) + 1, 0, { ...copia(x), id: nuevoId(), titulo: x.titulo ? x.titulo + " (copia)" : x.titulo }); EDF.abierto = Number(i) + 1; EDF.sucio = true; pintarDetalle(); },

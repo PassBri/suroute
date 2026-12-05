@@ -387,7 +387,8 @@ fun DiagnosticoCard(r: Salud.Resultado, libro: Libro, anio: Int?, plata: (Double
             Text(e.mes, style = MaterialTheme.typography.bodySmall)
             if (e.cap.isNotEmpty()) Text(e.cap, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (e.ritmo.isNotEmpty()) Text(e.ritmo, style = MaterialTheme.typography.labelMedium)
-            if (e.plan.isNotEmpty()) Text(e.plan, style = MaterialTheme.typography.labelMedium, color = ST_OK) } }
+            if (e.plan.isNotEmpty()) Text(e.plan, style = MaterialTheme.typography.labelMedium, color = ST_OK)
+            if (e.nota.isNotEmpty()) Text(e.nota, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) } }
         // Compromisos
         Subtitulo(tx.ui("hComp"), tx.ui("ayudaComp"))
         d.compromisos.forEachIndexed { i, c -> Caja {

@@ -34,7 +34,7 @@ enum DiagnosticoFin {
     struct Estrategia: Identifiable { let titulo, dim, por: String; let pasos: [String]; let mide, fuente: String; var id: String { titulo } }
     struct Hito: Identifiable { let fecha, txt, cuando: String; var id: String { fecha + txt } }
     struct Escenario: Identifiable { let nombre: String; let igual, plan: Double; var id: String { nombre } }
-    struct Escalon: Identifiable { let t, mes, cap: String; let ok: Bool; var ritmo = "", plan = ""; var id: String { t } }
+    struct Escalon: Identifiable { let t, mes, cap: String; let ok: Bool; var ritmo = "", plan = "", nota = ""; var id: String { t } }
     struct Compromiso: Identifiable { let texto, frec, meta: String; var id: String { texto } }
     struct Resultado {
         let isf, nivel: Int; let resumen: String; let dims: [Dim]; let etapas: [Etapa]; let porDim: [(String, String)]
@@ -308,17 +308,36 @@ enum DiagnosticoFin {
                            ritmo: ok ? "" : construyeM > 0 ? llenar(ui("eRitmo"), ["a": Plata.texto(construyeM), "t": cuandoE(mesesA(cap, construyeM))]) : ui("eSinInv"),
                            plan: ok || aPlan <= construyeM ? "" : llenar(ui("ePlan"), ["a": Plata.texto(aPlan), "t": cuandoE(mesesA(cap, aPlan))]))
         }
-        var escalones: [Escalon] = []
-        if fijosM > 0 { escalones.append(Escalon(t: ui("eColT"), mes: llenar(ui("eColMes"), ["v": Plata.texto(3 * fijosM)]), cap: emergencia > 0 ? llenar(ui("eColHoy"), ["v": Plata.texto(emergencia)]) : ui("eColNada"),
-            ok: falta3 <= 0, ritmo: falta3 <= 0 ? "" : ahoM > 0 ? llenar(ui("eColRitmo"), ["a": Plata.texto(ahoM), "t": cuandoE(Int((falta3 / ahoM).rounded(.up)))]) : ui("eSinAhorro"))) }
-        escalones.append(malas.isEmpty ? Escalon(t: ui("eDeuT"), mes: ui("eDeuNo"), cap: "", ok: true)
-            : Escalon(t: ui("eDeuT"), mes: llenar(ui("eDeuMes"), ["v": Plata.texto(malas.reduce(0) { $0 + $1.deuda.minimo })]), cap: llenar(ui("eDeuDebes"), ["v": Plata.texto(malas.reduce(0) { $0 + $1.actual })]), ok: false,
-                      ritmo: plan?.meses.map { llenar(ui("eDeuPlan"), ["t": cuandoE($0)]) } ?? ui("eDeuSinPlan")))
-        if vidaLib > 0 {
-            escalones.append(pasivo(ui("ePrimT"), mil(vidaLib * 0.02), ui("ePrimMas")))
-            escalones += [pasivo(llenar(ui("escT"), ["p": P(0.1)]), vidaLib * 0.1), pasivo(llenar(ui("escT"), ["p": P(0.25)]), vidaLib * 0.25), pasivo(ui("eLibT"), vidaLib)]
+        // El catálogo de escalones (assets/diagnostico, el mismo de la web y Android): solo los que corresponden a tu puntaje de salud financiera
+        func deudasE(_ t: String, _ xs: [Deudas.Hoy], _ no: String) -> Escalon {
+            xs.isEmpty ? Escalon(t: t, mes: ui(no), cap: "", ok: true)
+                : Escalon(t: t, mes: llenar(ui("eDeuMes"), ["v": Plata.texto(xs.reduce(0) { $0 + $1.deuda.minimo })]), cap: llenar(ui("eDeuDebes"), ["v": Plata.texto(xs.reduce(0) { $0 + $1.actual })]), ok: false,
+                          ritmo: plan?.meses.map { llenar(ui("eDeuPlan"), ["t": cuandoE($0)]) } ?? ui("eDeuSinPlan"))
         }
-        let escAyuda = llenar(ui("ayudaEscalones2"), ["v": Plata.texto(pasivoM), "p": P(vidaLib > 0 ? min(1, pasivoM / vidaLib) : 0), "c": Plata.texto(vidaLib)])
+        let catalogo = (textos["escalones"] as? [[String: Any]] ?? []).filter { activo($0) && Double(isf) >= num($0, "desde") && Double(isf) <= (($0["hasta"] as? NSNumber)?.doubleValue ?? 100) }
+        let escalones: [Escalon] = catalogo.compactMap { x in
+            let v = num(x, "valor"), t = x["titulo"] as? String ?? ""
+            var e: Escalon?
+            switch x["tipo"] as? String ?? "" {
+            case "sin_deficit": e = Escalon(t: t, mes: deficitM > 0 ? llenar(ui("eDefMes"), ["v": Plata.texto(deficitM)]) : ui("eDefOk"), cap: "", ok: deficitM <= 0, ritmo: deficitM > 0 ? ui("eDefRitmo") : "")
+            case "fondo":
+                if fijosM > 0 && v > 0 { let obj = v * fijosM, falta = max(0, obj - emergencia)
+                    e = Escalon(t: t, mes: v == 1 ? llenar(ui("eFonMes1"), ["v": Plata.texto(obj)]) : llenar(ui("eFonMes"), ["n": N1(v), "v": Plata.texto(obj)]),
+                                cap: emergencia > 0 ? llenar(ui("eColHoy"), ["v": Plata.texto(emergencia)]) : ui("eColNada"), ok: falta <= 0,
+                                ritmo: falta <= 0 ? "" : ahoM > 0 ? llenar(ui("eColRitmo"), ["a": Plata.texto(ahoM), "t": cuandoE(Int((falta / ahoM).rounded(.up)))]) : ui("eSinAhorro")) }
+            case "ahorro": e = Escalon(t: t, mes: llenar(ui("eAhoMes"), ["v": Plata.texto(ingM * v / 100)]), cap: llenar(ui("eAhoHoy"), ["p": P(cons), "v": Plata.texto(construyeM)]), ok: cons * 100 >= v - 0.01,
+                                       ritmo: cons * 100 >= v ? "" : llenar(ui("eAhoRitmo"), ["t": cuandoE(Int((v - cons * 100).rounded(.up)))]))
+            case "deudas_consumo": e = deudasE(t, malas, "eDeuNo")
+            case "deudas_todas": e = deudasE(t, vivas, "eTodNo")
+            case "pasivo_vida": if vidaLib > 0 && v > 0 { e = pasivo(t, v < 5 ? mil(vidaLib * v / 100) : vidaLib * v / 100) }
+            case "pasivo_monto": if v > 0 { e = pasivo(t, v) }
+            default: break
+            }
+            if let n = x["nota"] as? String, !n.trimmingCharacters(in: .whitespaces).isEmpty { e?.nota = n }
+            return e
+        }
+        let escAyuda = llenar(ui("ayudaEscalones2"), ["v": Plata.texto(pasivoM), "p": P(vidaLib > 0 ? min(1, pasivoM / vidaLib) : 0), "c": Plata.texto(vidaLib)]) + "\n\n"
+            + llenar(ui("ayudaPuntaje"), ["isf": "\(isf)", "nivel": nivelG < niveles.count ? niveles[nivelG] : ""])
         let pct = Double(det.diasConAlgo) / Double(max(1, det.diasPeriodo))
         let conf = lm.count >= 6 && pct >= 0.3 ? "confAlta" : lm.count >= 3 ? "confMedia" : "confBaja"
         let confianza = llenar(ui("conf"), ["n": ui(conf)]) + " " + llenar(ui("confTxt"), ["m": "\(lm.count)", "d": "\(det.diasConAlgo)", "p": P(pct)]) + " " + ui(conf == "confAlta" ? "confBien" : "confMas")

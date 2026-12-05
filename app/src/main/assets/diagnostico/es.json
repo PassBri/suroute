@@ -364,7 +364,17 @@
   "eMes1": "en 1 mes",
   "eAnios": "en {n} años",
   "eAhora": "Tu escalón de ahora",
-  "ayudaEscalones2": "Hoy tus ingresos pasivos son {v} al mes ({p} de tu costo de vida sin cuotas de deuda, {c} al mes). La libertad no es un salto: se sube escalón por escalón. Primero el colchón y salir de deudas; luego tu dinero empieza a trabajar. Los tiempos suponen que lo invertido rinde un 4 % al año por encima de la inflación."
+  "ayudaEscalones2": "Hoy tus ingresos pasivos son {v} al mes ({p} de tu costo de vida sin cuotas de deuda, {c} al mes). La libertad no es un salto: se sube escalón por escalón. Primero el colchón y salir de deudas; luego tu dinero empieza a trabajar. Los tiempos suponen que lo invertido rinde un 4 % al año por encima de la inflación.",
+  "eDefOk": "Entra más de lo que sale",
+  "eDefMes": "Hoy salen {v} más de lo que entra cada mes",
+  "eDefRitmo": "Recorta ese valor, empezando por la mochila amarilla",
+  "eFonMes1": "1 mes de lo básico: {v}",
+  "eFonMes": "{n} meses de lo básico: {v}",
+  "eAhoMes": "Apartar {v} al mes para ahorro e inversión",
+  "eAhoHoy": "Hoy apartas el {p} ({v})",
+  "eAhoRitmo": "Subiendo un punto por mes: {t}",
+  "eTodNo": "No tienes deudas",
+  "ayudaPuntaje": "Tu puntaje de salud financiera es {isf} de 100 ({nivel}): estos escalones se eligen según él y cambian solos cuando tu puntaje sube o baja."
  },
  "estrategias": [
   {
@@ -1262,5 +1272,167 @@
   "flujo": "flujo de caja (primero la que libera más cuota)",
   "hibrido": "híbrido (primero las que cierras en 3 meses, luego avalancha)",
   "propio": "tu propio orden"
- }
+ },
+ "escalones": [
+  {
+   "id": "g-deficit",
+   "titulo": "Cubre tus gastos sin déficit",
+   "tipo": "sin_deficit",
+   "valor": 0,
+   "desde": 0,
+   "hasta": 59,
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "g-fondo1",
+   "titulo": "Colchón de 1 mes",
+   "tipo": "fondo",
+   "valor": 1,
+   "desde": 0,
+   "hasta": 59,
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "g-aho5",
+   "titulo": "Aparta el 5 % de lo que entra",
+   "tipo": "ahorro",
+   "valor": 5,
+   "desde": 0,
+   "hasta": 49,
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "g-aho10",
+   "titulo": "Aparta el 10 % de lo que entra",
+   "tipo": "ahorro",
+   "valor": 10,
+   "desde": 0,
+   "hasta": 69,
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "g-fondo3",
+   "titulo": "Colchón de emergencia de 3 meses",
+   "tipo": "fondo",
+   "valor": 3,
+   "desde": 0,
+   "hasta": 79,
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "g-consumo",
+   "titulo": "Libre de deudas de consumo",
+   "tipo": "deudas_consumo",
+   "valor": 0,
+   "desde": 0,
+   "hasta": 100,
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "g-aho20",
+   "titulo": "Aparta el 20 % de lo que entra",
+   "tipo": "ahorro",
+   "valor": 20,
+   "desde": 30,
+   "hasta": 100,
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "g-pasivo1",
+   "titulo": "Tu primer ingreso pasivo",
+   "tipo": "pasivo_vida",
+   "valor": 2,
+   "desde": 30,
+   "hasta": 100,
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "g-fondo6",
+   "titulo": "Fondo de 6 meses",
+   "tipo": "fondo",
+   "valor": 6,
+   "desde": 50,
+   "hasta": 100,
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "g-vida10",
+   "titulo": "10 % de tu vida",
+   "tipo": "pasivo_vida",
+   "valor": 10,
+   "desde": 40,
+   "hasta": 100,
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "g-todas",
+   "titulo": "Libre de todas tus deudas",
+   "tipo": "deudas_todas",
+   "valor": 0,
+   "desde": 60,
+   "hasta": 100,
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "g-vida25",
+   "titulo": "25 % de tu vida",
+   "tipo": "pasivo_vida",
+   "valor": 25,
+   "desde": 50,
+   "hasta": 100,
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "g-aho30",
+   "titulo": "Aparta el 30 % de lo que entra",
+   "tipo": "ahorro",
+   "valor": 30,
+   "desde": 70,
+   "hasta": 100,
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "g-vida50",
+   "titulo": "50 % de tu vida",
+   "tipo": "pasivo_vida",
+   "valor": 50,
+   "desde": 70,
+   "hasta": 100,
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "g-vida75",
+   "titulo": "75 % de tu vida",
+   "tipo": "pasivo_vida",
+   "valor": 75,
+   "desde": 80,
+   "hasta": 100,
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "g-libertad",
+   "titulo": "Libertad: 100 % de tu vida",
+   "tipo": "pasivo_vida",
+   "valor": 100,
+   "desde": 60,
+   "hasta": 100,
+   "nota": "",
+   "activo": true
+  }
+ ]
 }

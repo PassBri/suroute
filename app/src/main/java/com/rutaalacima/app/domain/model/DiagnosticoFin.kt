@@ -47,7 +47,7 @@ object DiagnosticoFin {
     data class Estrategia(val titulo: String, val dim: String, val por: String, val pasos: List<String>, val mide: String, val fuente: String)
     data class Hito(val fecha: String, val txt: String, val cuando: String)
     data class Escenario(val nombre: String, val igual: Double, val plan: Double)
-    data class Escalon(val t: String, val mes: String, val cap: String, val ok: Boolean, val ritmo: String = "", val plan: String = "")
+    data class Escalon(val t: String, val mes: String, val cap: String, val ok: Boolean, val ritmo: String = "", val plan: String = "", val nota: String = "")
     data class Compromiso(val texto: String, val frec: String, val meta: String)
     data class Resultado(
         val isf: Int, val nivel: Int, val resumen: String, val dims: List<Dim>, val etapas: List<Etapa>, val porDim: List<Pair<String, String>>,
@@ -277,22 +277,33 @@ object DiagnosticoFin {
         fun cuandoE(k: Int?) = when { k == 0 -> tx.ui("eYa"); k == null -> tx.ui("eLejos"); k == 1 -> tx.ui("eMes1"); k < 24 -> llenar(tx.ui("eMeses"), mapOf("n" to "$k"))
             else -> llenar(tx.ui("eAnios"), mapOf("n" to "${Math.round(k / 12.0)}")) }
         fun mil(v: Double) = maxOf(10000.0, Math.round(v / 10000) * 10000.0)
-        val escalones = buildList {
-            if (fijosM > 0) add(Escalon(tx.ui("eColT"), llenar(tx.ui("eColMes"), mapOf("v" to plata(3 * fijosM))), if (emergencia > 0) llenar(tx.ui("eColHoy"), mapOf("v" to plata(emergencia))) else tx.ui("eColNada"),
-                falta3 <= 0, if (falta3 <= 0) "" else if (ahoM > 0) llenar(tx.ui("eColRitmo"), mapOf("a" to plata(ahoM), "t" to cuandoE(ceil(falta3 / ahoM).toInt()))) else tx.ui("eSinAhorro")))
-            add(if (malas.isNotEmpty()) Escalon(tx.ui("eDeuT"), llenar(tx.ui("eDeuMes"), mapOf("v" to plata(malas.sumOf { it.deuda.minimo }))), llenar(tx.ui("eDeuDebes"), mapOf("v" to plata(malas.sumOf { it.actual }))), false,
-                    plan?.meses?.let { llenar(tx.ui("eDeuPlan"), mapOf("t" to cuandoE(it))) } ?: tx.ui("eDeuSinPlan"))
-                else Escalon(tx.ui("eDeuT"), tx.ui("eDeuNo"), "", true))
-            fun pasivo(t: String, mes: Double, extra: String = ""): Escalon { val cap = mes * 12 / 0.04; val ok = pasivoM >= mes
-                return Escalon(t, llenar(tx.ui("escMes"), mapOf("v" to plata(mes))) + extra, llenar(tx.ui("escCap"), mapOf("v" to plata(cap))), vidaLib > 0 && ok,
-                    if (ok) "" else if (construyeM > 0) llenar(tx.ui("eRitmo"), mapOf("a" to plata(construyeM), "t" to cuandoE(mesesA(cap, construyeM)))) else tx.ui("eSinInv"),
-                    if (ok || aPlan <= construyeM) "" else llenar(tx.ui("ePlan"), mapOf("a" to plata(aPlan), "t" to cuandoE(mesesA(cap, aPlan))))) }
-            if (vidaLib > 0) {
-                add(pasivo(tx.ui("ePrimT"), mil(vidaLib * 0.02), tx.ui("ePrimMas")))
-                add(pasivo(llenar(tx.ui("escT"), mapOf("p" to P(0.1))), vidaLib * 0.1)); add(pasivo(llenar(tx.ui("escT"), mapOf("p" to P(0.25))), vidaLib * 0.25)); add(pasivo(tx.ui("eLibT"), vidaLib))
-            }
+        // El catálogo de escalones (assets/diagnostico, el mismo de la web): solo los que corresponden a tu puntaje de salud financiera
+        fun pasivo(t: String, mes: Double): Escalon { val cap = mes * 12 / 0.04; val ok = pasivoM >= mes
+            return Escalon(t, llenar(tx.ui("escMes"), mapOf("v" to plata(mes))), llenar(tx.ui("escCap"), mapOf("v" to plata(cap))), vidaLib > 0 && ok,
+                if (ok) "" else if (construyeM > 0) llenar(tx.ui("eRitmo"), mapOf("a" to plata(construyeM), "t" to cuandoE(mesesA(cap, construyeM)))) else tx.ui("eSinInv"),
+                if (ok || aPlan <= construyeM) "" else llenar(tx.ui("ePlan"), mapOf("a" to plata(aPlan), "t" to cuandoE(mesesA(cap, aPlan))))) }
+        fun deudasE(t: String, xs: List<com.rutaalacima.app.domain.model.Deudas.Hoy>, no: String) = if (xs.isEmpty()) Escalon(t, tx.ui(no), "", true)
+            else Escalon(t, llenar(tx.ui("eDeuMes"), mapOf("v" to plata(xs.sumOf { it.deuda.minimo }))), llenar(tx.ui("eDeuDebes"), mapOf("v" to plata(xs.sumOf { it.actual }))), false,
+                plan?.meses?.let { llenar(tx.ui("eDeuPlan"), mapOf("t" to cuandoE(it))) } ?: tx.ui("eDeuSinPlan"))
+        val escalones = tx.arr("escalones").map { it.jsonObject }.filter { it.bool("activo") != false && isf >= it.num("desde") && isf <= ((it["hasta"] as? JsonPrimitive)?.doubleOrNull ?: 100.0) }.mapNotNull { x ->
+            val v = x.num("valor"); val t = x.str("titulo")
+            when (x.str("tipo")) {
+                "sin_deficit" -> Escalon(t, if (deficitM > 0) llenar(tx.ui("eDefMes"), mapOf("v" to plata(deficitM))) else tx.ui("eDefOk"), "", deficitM <= 0, if (deficitM > 0) tx.ui("eDefRitmo") else "")
+                "fondo" -> if (fijosM <= 0 || v <= 0) null else { val obj = v * fijosM; val falta = maxOf(0.0, obj - emergencia)
+                    Escalon(t, if (v == 1.0) llenar(tx.ui("eFonMes1"), mapOf("v" to plata(obj))) else llenar(tx.ui("eFonMes"), mapOf("n" to N1(v), "v" to plata(obj))),
+                        if (emergencia > 0) llenar(tx.ui("eColHoy"), mapOf("v" to plata(emergencia))) else tx.ui("eColNada"), falta <= 0,
+                        if (falta <= 0) "" else if (ahoM > 0) llenar(tx.ui("eColRitmo"), mapOf("a" to plata(ahoM), "t" to cuandoE(ceil(falta / ahoM).toInt()))) else tx.ui("eSinAhorro")) }
+                "ahorro" -> Escalon(t, llenar(tx.ui("eAhoMes"), mapOf("v" to plata(ingM * v / 100))), llenar(tx.ui("eAhoHoy"), mapOf("p" to P(cons), "v" to plata(construyeM))), cons * 100 >= v - 0.01,
+                    if (cons * 100 >= v) "" else llenar(tx.ui("eAhoRitmo"), mapOf("t" to cuandoE(ceil(v - cons * 100).toInt()))))
+                "deudas_consumo" -> deudasE(t, malas, "eDeuNo")
+                "deudas_todas" -> deudasE(t, vivas, "eTodNo")
+                "pasivo_vida" -> if (vidaLib > 0 && v > 0) pasivo(t, if (v < 5) mil(vidaLib * v / 100) else vidaLib * v / 100) else null
+                "pasivo_monto" -> if (v > 0) pasivo(t, v) else null
+                else -> null
+            }?.let { e -> x.str("nota").takeIf { it.isNotBlank() }?.let { e.copy(nota = it) } ?: e }
         }
-        val escAyuda = llenar(tx.ui("ayudaEscalones2"), mapOf("v" to plata(pasivoM), "p" to P(if (vidaLib > 0) minOf(1.0, pasivoM / vidaLib) else 0.0), "c" to plata(vidaLib)))
+        val escAyuda = llenar(tx.ui("ayudaEscalones2"), mapOf("v" to plata(pasivoM), "p" to P(if (vidaLib > 0) minOf(1.0, pasivoM / vidaLib) else 0.0), "c" to plata(vidaLib))) + "\n\n" +
+            llenar(tx.ui("ayudaPuntaje"), mapOf("isf" to "$isf", "nivel" to tx.lista("niveles").getOrElse(nivelG) { "" }))
         // Confiabilidad
         val pct = diasConAlgo.toDouble() / diasPeriodo.coerceAtLeast(1)
         val conf = when { lm.size >= 6 && pct >= 0.3 -> "confAlta"; lm.size >= 3 -> "confMedia"; else -> "confBaja" }

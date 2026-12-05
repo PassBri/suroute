@@ -123,13 +123,26 @@
   const e = (id, tipo, valor, titulo) => ({ id, tipo, valor, titulo, activo: true });
   const ESTRES = [e("e1", "sin_ingreso", 0, "Si dejaras de recibir ingresos"), e("e2", "baja_ingreso", 20, "Si tus ingresos bajaran un 20 %"), e("e3", "sube_gasto", 10, "Si tus gastos subieran un 10 %"),
     e("e4", "sube_tasa", 5, "Si las tasas de interés subieran 5 puntos"), e("e5", "gasto_imprevisto", 1, "Si te llegara un gasto imprevisto de un mes de gastos fijos")];
-  const BASE = { estrategias: ESTRATEGIAS, compromisos: COMPROMISOS, estres: ESTRES };
+  /** Escalones hacia la libertad financiera: cada uno aparece solo si el puntaje de salud financiera (0–100) está entre «desde» y «hasta».
+   *  El tipo decide el cálculo (qué se mide, cuánto falta y en cuánto tiempo se llega); el valor es meses, porcentaje o pesos según el tipo. */
+  const TIPOS_ESCALON = { sin_deficit: "Cubrir los gastos sin déficit", fondo: "Fondo de emergencia de… (meses)", ahorro: "Ahorro + inversión del… (%)", deudas_consumo: "Libre de deudas de consumo",
+    deudas_todas: "Libre de todas las deudas", pasivo_vida: "Ingreso pasivo del… (% de tu costo de vida)", pasivo_monto: "Ingreso pasivo de… (pesos al mes)" };
+  const g = (id, titulo, tipo, valor, desde, hasta) => ({ id, titulo, tipo, valor, desde, hasta, nota: "", activo: true });
+  const ESCALONES = [
+    g("g-deficit", "Cubre tus gastos sin déficit", "sin_deficit", 0, 0, 59), g("g-fondo1", "Colchón de 1 mes", "fondo", 1, 0, 59), g("g-aho5", "Aparta el 5 % de lo que entra", "ahorro", 5, 0, 49),
+    g("g-aho10", "Aparta el 10 % de lo que entra", "ahorro", 10, 0, 69), g("g-fondo3", "Colchón de emergencia de 3 meses", "fondo", 3, 0, 79), g("g-consumo", "Libre de deudas de consumo", "deudas_consumo", 0, 0, 100),
+    g("g-aho20", "Aparta el 20 % de lo que entra", "ahorro", 20, 30, 100), g("g-pasivo1", "Tu primer ingreso pasivo", "pasivo_vida", 2, 30, 100), g("g-fondo6", "Fondo de 6 meses", "fondo", 6, 50, 100),
+    g("g-vida10", "10 % de tu vida", "pasivo_vida", 10, 40, 100), g("g-todas", "Libre de todas tus deudas", "deudas_todas", 0, 60, 100), g("g-vida25", "25 % de tu vida", "pasivo_vida", 25, 50, 100),
+    g("g-aho30", "Aparta el 30 % de lo que entra", "ahorro", 30, 70, 100), g("g-vida50", "50 % de tu vida", "pasivo_vida", 50, 70, 100), g("g-vida75", "75 % de tu vida", "pasivo_vida", 75, 80, 100),
+    g("g-libertad", "Libertad: 100 % de tu vida", "pasivo_vida", 100, 60, 100),
+  ];
+  const BASE = { estrategias: ESTRATEGIAS, compromisos: COMPROMISOS, estres: ESTRES, escalones: ESCALONES };
 
   /* ---------- Lo guardado por la moderación (tabla fin_contenido) ---------- */
   const CACHE = "suroute-fin-contenido";
   let guardado = (() => { try { return JSON.parse(localStorage.getItem(CACHE) || "{}") || {}; } catch { return {}; } })();
   const lista = k => Array.isArray(guardado[k]) && guardado[k].length ? guardado[k] : BASE[k];
-  window.finContenido = { BASE, VARS, CUANDO, DIMS, TIPOS_ESTRES, lista, personalizado: k => Array.isArray(guardado[k]) && guardado[k].length > 0 };
+  window.finContenido = { BASE, VARS, CUANDO, DIMS, TIPOS_ESTRES, TIPOS_ESCALON, lista, personalizado: k => Array.isArray(guardado[k]) && guardado[k].length > 0 };
   async function cargar() {
     try { const sb = Store?.nube?.sb; if (!sb) return; const { data, error } = await sb.from("fin_contenido").select("clave, valor"); if (error || !data) return;
       guardado = Object.fromEntries(data.map(x => [x.clave, x.valor])); try { localStorage.setItem(CACHE, JSON.stringify(guardado)); } catch { /* sin almacenamiento */ } } catch { /* sin conexión: queda lo que había */ }
