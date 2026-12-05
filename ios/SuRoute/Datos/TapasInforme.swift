@@ -40,7 +40,7 @@ enum TapasInforme {
         let c = t.c
         return """
         *{box-sizing:border-box}html,body{margin:0;padding:0;background:\(c.tf)}
-        .tapa{--tf:\(c.tf);--ta:\(c.ta);--tv:\(c.tv);--tg:\(c.tg);--trgb:\(c.trgb);position:relative;overflow:hidden;background:var(--tf);color:#F3EDE0;display:flex;width:595px;height:841px;font-family:-apple-system,sans-serif}
+        .tapa{--tf:\(c.tf);--ta:\(c.ta);--tv:\(c.tv);--tg:\(c.tg);--trgb:\(c.trgb);position:relative;overflow:hidden;background:var(--tf);color:#F3EDE0;display:flex;width:\(Int(HojaPapel.ancho))px;height:\(Int(HojaPapel.alto) - 1)px;font-family:-apple-system,sans-serif}
         .tapa-mapa{position:absolute;inset:0}.tapa-mapa svg{width:100%;height:100%;display:block}
         .tapa-mapa::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 48%,rgba(\(c.trgb.replacingOccurrences(of: " ", with: ",")),.88) 0,rgba(\(c.trgb.replacingOccurrences(of: " ", with: ",")),.55) 55%,rgba(\(c.trgb.replacingOccurrences(of: " ", with: ",")),.15) 100%)}
         .tapa .om-fondo{fill:var(--tf)}.tapa .om-abierto{fill:var(--ta);opacity:.9}.tapa .om-veg{fill:var(--tv);opacity:.9}.tapa .om-agua{fill:var(--tg);stroke:#C9973B;stroke-width:1.6;stroke-opacity:.5}
@@ -73,7 +73,7 @@ enum TapasInforme {
     }
     private static func doc(_ t: Tema, _ cuerpo: String) -> String {
         let idioma = Locale.current.language.languageCode?.identifier ?? "es"
-        return "<!doctype html><html lang=\"\(idioma)\"\(idioma == "ar" ? " dir=\"rtl\"" : "")><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=595\"><style>\(css(t))</style></head><body>\(cuerpo)</body></html>"
+        return "<!doctype html><html lang=\"\(idioma)\"\(idioma == "ar" ? " dir=\"rtl\"" : "")><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=\(Int(HojaPapel.ancho))\"><style>\(css(t))</style></head><body>\(cuerpo)</body></html>"
     }
     /// [titulo], [cita] y [lema] pueden llevar <br>; lo demás se escapa.
     static func portada(_ t: Tema, _ p: Portada) -> String {
@@ -193,7 +193,7 @@ final class PdfDeHtml: NSObject, WKNavigationDelegate {
         defer { PdfDeHtml.vivos.removeAll { $0 === self }; web = nil }
         let final = PDFDocument()
         for p in partes {
-            let w = WKWebView(frame: CGRect(x: 0, y: 0, width: 595, height: 842)); w.navigationDelegate = self; web = w
+            let w = WKWebView(frame: CGRect(x: 0, y: 0, width: HojaPapel.ancho, height: HojaPapel.alto)); w.navigationDelegate = self; web = w
             let ok = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in carga = c; w.loadHTMLString(p.html, baseURL: nil) }
             guard ok else { continue }
             try? await Task.sleep(nanoseconds: 300_000_000)
@@ -208,7 +208,7 @@ final class PdfDeHtml: NSObject, WKNavigationDelegate {
     private func dibujar(_ w: WKWebView, _ p: Parte) -> Data? {
         let r = Renderizador(); r.cab = p.cab; r.acento = p.acento
         r.addPrintFormatter(w.viewPrintFormatter(), startingAtPageAt: 0)
-        let papel = CGRect(x: 0, y: 0, width: 595.2, height: 841.8)
+        let papel = CGRect(x: 0, y: 0, width: HojaPapel.ancho, height: HojaPapel.alto)
         r.setValue(NSValue(cgRect: papel), forKey: "paperRect")
         r.setValue(NSValue(cgRect: p.margen ? papel.insetBy(dx: 42, dy: 30) : papel), forKey: "printableRect")
         if p.cab != nil { r.headerHeight = 26; r.footerHeight = 26 }
@@ -250,4 +250,11 @@ private final class Renderizador: UIPrintPageRenderer {
         texto("Método Ruta a la Cima", .systemFont(ofSize: 6.5), .gray, en: CGRect(x: r.minX, y: r.minY + 7, width: r.width / 2, height: 12), derecha: false)
         texto("\(i + 1) / \(max(total, i + 1))", .systemFont(ofSize: 7, weight: .semibold), acento, en: CGRect(x: r.midX, y: r.minY + 7, width: r.width / 2, height: 12), derecha: true)
     }
+}
+
+/// La hoja del PDF: carta (Letter) en los países que la usan (Colombia, México, Estados Unidos…), A4 en los demás (igual que la web y Android).
+enum HojaPapel {
+    static let carta: Bool = ["US", "CO", "MX", "CA", "CL", "VE", "PH", "GT", "CR", "PA", "DO", "SV", "HN", "NI", "PR", "BO", "PE", "EC", "UY", "PY", "AR"].contains(Locale.current.region?.identifier ?? "")
+    static var ancho: CGFloat { carta ? 612 : 595.2 }
+    static var alto: CGFloat { carta ? 792 : 841.8 }
 }

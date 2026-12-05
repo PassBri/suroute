@@ -72,16 +72,18 @@ object TapasInforme {
         .control tbody td{height:74px;font:500 13px Georgia,serif;color:#1D2427}.control td.fi img{display:block;max-height:58px;max-width:100%;margin:0 auto}
         .firmas-sec{break-inside:avoid;margin-top:26px}.firmas-sec h2{margin-top:0}"""
 
+    /** La hoja: carta (Letter) en los países que la usan (Colombia, México, Estados Unidos…), A4 en los demás (igual que la web). */
+    val carta: Boolean get() = java.util.Locale.getDefault().country in setOf("US", "CO", "MX", "CA", "CL", "VE", "PH", "GT", "CR", "PA", "DO", "SV", "HN", "NI", "PR", "BO", "PE", "EC", "UY", "PY", "AR")
     /** Encabezado y pie de cada hoja (cajas de margen de @page) y las tapas sin márgenes. */
     private fun pagina(izq: String, der: String, acento: String): String {
         fun q(x: String) = x.replace("\"", "").replace("\\", "")
-        return """@page{size:A4;margin:18mm 16mm 18mm;
+        return """@page{size:${if (carta) "letter" else "A4"};margin:18mm 16mm 18mm;
             @top-left{content:"${q(izq)}";font:500 8pt sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#86683A;vertical-align:bottom;padding-bottom:3mm;border-bottom:.5pt solid #E8DCC4}
             @top-right{content:"${q(der)}";font:italic 500 8.5pt Georgia,serif;color:$acento;vertical-align:bottom;padding-bottom:3mm;border-bottom:.5pt solid #E8DCC4}
             @bottom-left{content:"Método Ruta a la Cima";font:400 7.5pt sans-serif;color:#5A666B;vertical-align:top;padding-top:3mm;border-top:.5pt solid #E8DCC4}
             @bottom-right{content:counter(page) " / " counter(pages);font:600 8pt sans-serif;color:$acento;vertical-align:top;padding-top:3mm;border-top:.5pt solid #E8DCC4}}
             @page tapa{margin:0;@top-left{content:none;border:0}@top-right{content:none;border:0}@bottom-left{content:none;border:0}@bottom-right{content:none;border:0}}
-            .tapa{page:tapa;width:100%;height:296mm;break-after:page}.tapa.contra{break-after:auto;break-before:page}"""
+            .tapa{page:tapa;width:100%;height:${if (carta) "278mm" else "296mm"};break-after:page}.tapa.contra{break-after:auto;break-before:page}"""
     }
 
     private fun logo(ctx: Context) = "data:image/svg+xml;base64," + Base64.encodeToString(asset(ctx, "logo-crema.svg").toByteArray(), Base64.NO_WRAP)
@@ -168,7 +170,7 @@ object TapasInforme {
             w.webViewClient = object : WebViewClient() {
                 override fun onPageFinished(view: WebView, url: String?) {
                     val pm = ctx.getSystemService(Context.PRINT_SERVICE) as PrintManager
-                    pm.print(nombre, view.createPrintDocumentAdapter(nombre), PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build())
+                    pm.print(nombre, view.createPrintDocumentAdapter(nombre), PrintAttributes.Builder().setMediaSize(if (carta) PrintAttributes.MediaSize.NA_LETTER else PrintAttributes.MediaSize.ISO_A4).build())
                 }
             }
             w.loadDataWithBaseURL(null, html, "text/html", "utf-8", null)
