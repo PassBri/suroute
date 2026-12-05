@@ -1,0 +1,91 @@
+"use strict";
+/* ======================================================================
+ * Costo de vida y hábitos (para el PDF del análisis; igual que HabitosFin.kt en Android y Habitos.swift en iPhone).
+ * Todo sale de lo anotado día a día, de los topes de la montaña y de los gastos del año:
+ *   · tu costo de vida (básico, completo y con los gastos del año) y cuántos meses te cubre el fondo de emergencia;
+ *   · cómo dividir tus gastos: cada bolsillo frente a lo sano para tu ingreso y el tope sugerido;
+ *   · en qué gastas de más (al mes y al año);
+ *   · un plan de 4 semanas para ajustar los bolsillos que más se pasan, hábitos que sostienen y consejos para ti.
+ * ====================================================================== */
+
+/** Las cifras del periodo: por mes, para cualquier informe. */
+function habitosDatos(meses) {
+  const hoyI = iso(hoyFecha()), dias = diasConMovs().filter(f => f <= hoyI && meses.some(m => f.startsWith(m)));
+  const n = Math.max(1, new Set(dias.map(f => f.slice(0, 7))).size);   // por mes: solo los meses con algo anotado
+  const s = sumar(dias.flatMap(movsDe));
+  const ing = s.ing / n, verde = s.mochila.verde / n, amarilla = s.mochila.amarilla / n, reserva = cuotaReserva();
+  const fondo = sumar(diasConMovs().filter(f => f <= hoyI).flatMap(movsDe)).cat["aho:emergencia"] || 0;
+  // Cómo dividir (con las cifras reales del periodo, no con promedios): lo esencial (mochila verde) debe caber en el 50 % de lo que
+  // entró y lo variable (amarilla) en el 30 %. Como el ingreso cambia cada mes, cada tope es una parte de lo que entra.
+  // Si una mochila se pasa, el tope baja a cada uno de sus bolsillos en la misma proporción; si cabe, el tope es lo que ya gastas.
+  const mil = v => Math.round(v / 1000) * 1000, ingT = s.ing;
+  // La parte de cada bolsillo que viene de tus cuentas fijas (lo que se anotó solo cada mes) no se recorta
+  const fxB = window.fijosPorBolsillo ? fijosPorBolsillo([...new Set(meses)]) : {};
+  const base = categorias("gas", true).map(([c, nom]) => { const real = Math.round(s.cat["gas:" + c] || 0); return { c, nom, real, fijoP: Math.min(real, Math.round(fxB[c] || 0)), moch: catDe("gas", c)?.[2] || "amarilla" }; }).filter(x => x.real > 0);
+  const grupos = [["verde", 0.5], ["amarilla", 0.3]].map(([m, cuota]) => {
+    const xs = base.filter(x => (x.moch === "verde") === (m === "verde")), real = xs.reduce((a, x) => a + x.real, 0), limite = cuota * ingT;
+    // Los bolsillos marcados «fijo cada mes» (por defecto las deudas) no se recortan: el ajuste se reparte entre los demás
+    const fijos = fijosBolFin(), fijo = xs.reduce((a, x) => a + (fijos.includes("gas:" + x.c) ? x.real : x.fijoP), 0);
+    const f = ingT && real > limite ? Math.max(0, limite - fijo) / Math.max(1, real - fijo) : 1;
+    xs.forEach(x => { x.fija = fijos.includes("gas:" + x.c); x.tope = !ingT || x.fija || x.fijoP >= x.real ? x.real : x.fijoP + mil((x.real - x.fijoP) * Math.max(f, 0.5)); if (x.fijoP >= x.real) x.fija = true; x.exceso = Math.max(0, x.real - x.tope); x.pct = ingT ? x.real / ingT : 0; x.pTope = ingT ? x.tope / ingT : 0; });
+    // (en un plan no se recorta más de la mitad de un bolsillo)
+    const topes = xs.reduce((a, x) => a + x.tope, 0);
+    return { m, cuota, real, limite, topes, filas: xs.sort((p, q) => q.real - p.real) };
+  });
+  const filas = grupos.flatMap(g => g.filas);
+  return { n, ing, ingT, verde, amarilla, reserva, fondo, filas, grupos, construye: ing ? (s.aho + s.inv) / n / ing : 0, deudas: (s.cat["gas:deudas"] || 0) / n,
+    basico: verde, completo: verde + amarilla, real: verde + amarilla + reserva, anuales: anualesFin(), conTopes: Object.keys(topesFin()).some(k => k.startsWith("gas:")) };
+}
+
+window.habitosInforme = function (meses) {
+  const d = habitosDatos(meses), P = v => Math.round(v * 100) + " %";
+  if (!d.ing && !d.completo) return `<p class="vacio">Anota tus ingresos y gastos de cada día para ver tu costo de vida y tu plan de hábitos.</p>`;
+  const mesesFondo = d.basico ? d.fondo / d.basico : 0;
+  const costo = `<h3 class="hb-h">Tu costo de vida</h3><p class="hb-nota">Promedio al mes del periodo (meses con datos: ${d.n}).</p>
+    <div class="hb-kpis"><div><span>Básico (lo esencial)</span><b>${plata(Math.round(d.basico))}</b></div><div><span>Completo (esencial + variable)</span><b>${plata(Math.round(d.completo))}</b></div>
+      <div><span>Gastos de una vez al año</span><b>${plata(Math.round(d.reserva))}</b><small>SOAT, matrícula, predial… divididos en 12</small></div><div class="real"><span>Costo de vida real</span><b>${plata(Math.round(d.real))}</b>${d.ing ? `<small>Es el ${P(d.real / d.ing)} de lo que entra</small>` : ""}</div></div>
+    <p class="hb-nota">Tu fondo de emergencia cubre <b>${(Math.round(mesesFondo * 10) / 10).toLocaleString(ascLocale)} meses</b> de lo esencial (meta: de 3 a 6).</p>`;
+  const division = d.ingT ? `<h3 class="hb-h">Cómo dividir tus gastos</h3><p class="hb-nota">Con lo que anotaste en el periodo del informe (meses con datos: ${d.n}). Como tu ingreso cambia cada mes, cada tope es una parte de lo que entra. Lo esencial debe caber en el 50 % de lo que entra y lo variable en el 30 % (el 20 % restante es para tu futuro). Si una mochila se pasa, su tope baja a cada bolsillo en la misma proporción; tus cuentas fijas y los bolsillos marcados «fijo cada mes» (con el pin en tu montaña) no se recortan.</p>
+    <table class="hb-t"><thead><tr><th>Bolsillo</th><th class="n">En el periodo</th><th class="n">De lo que entró</th><th class="n">Tope sugerido</th><th class="n">Ajuste</th></tr></thead>
+    ${d.grupos.filter(g => g.filas.length).map(g => { const pasa = g.real > g.limite;
+      return `<tbody><tr class="hb-g"><th>${g.m === "verde" ? "Lo esencial · mochila verde" : "Lo variable · mochila amarilla"} <small>ideal hasta ${P(g.cuota)}</small></th><td class="n">${plata(g.real)}</td><td class="n ${pasa ? "mal" : ""}">${P(g.real / d.ingT)}</td><td class="n">${plata(g.topes)}</td><td class="n ${pasa ? "mal" : "bien"}">${pasa ? "baja " + plata(g.real - g.topes) : "va bien"}</td></tr>
+        ${pasa && g.topes > g.limite + 1000 ? `<tr class="hb-nota-f"><td colspan="5">Con tus fijos esta mochila no alcanza a bajar al ${P(g.cuota)}: revisa uno de ellos (arriendo, plan de celular, una deuda).</td></tr>` : ""}
+        ${g.filas.map(x => `<tr><td>${esc(x.nom)}${x.fijoP && !x.fija ? `<small class="suave"> · fijos ${plata(x.fijoP)}</small>` : ""}</td><td class="n">${plata(x.real)}</td><td class="n">${P(x.pct)}</td><td class="n"><b>${plata(x.tope)}</b> <small class="suave">${P(x.pTope)}</small></td><td class="n ${x.exceso >= 1000 ? "mal" : "suave"}">${x.fija ? "fijo cada mes" : x.exceso >= 1000 ? "baja " + plata(x.exceso) : "—"}</td></tr>`).join("")}</tbody>`; }).join("")}</table>` : "";
+  const demas = d.filas.filter(x => x.exceso >= 1000).sort((a, b) => b.exceso - a.exceso);
+  const enDemas = d.ingT ? `<h3 class="hb-h">En qué gastas de más</h3>${demas.length ? `<ul class="hb-l">${demas.map(x => `<li><b>${esc(x.nom)}</b>: se llevó el ${P(x.pct)} de lo que entró (${plata(x.real)}). Con un tope del ${P(x.pTope)} habría sido ${plata(x.tope)}: ${plata(x.exceso)} de más en el periodo.</li>`).join("")}</ul>` : `<p>Tus dos mochilas caben en lo sano. ¡Bien!</p>`}` : "";
+  // Plan de 4 semanas: solo para gastos variables (mochila amarilla) que se pasan; lo esencial se ajusta renegociando, no semana a semana.
+  // Las cifras semanales salen del promedio de los meses con datos.
+  const sem = v => Math.round(v / d.n / 4.33 / 100) * 100, red = v => Math.round(v / 100) * 100;
+  const plan = demas.filter(x => x.moch !== "verde").slice(0, 3).map(x => { const meta = x.tope;
+    return `<div class="hb-plan"><h4>${esc(x.nom)}</h4><ol>
+      <li><b>Semana 1 · Observa:</b> anota cada gasto de ${esc(x.nom.toLowerCase())} sin cambiar nada (unos ${plata(sem(x.real))} por semana).</li>
+      <li><b>Semana 2 · Baja 10 %:</b> no pases de ${plata(red(sem(x.real) * 0.9))}.</li>
+      <li><b>Semana 3 · Baja 20 %:</b> no pases de ${plata(red(sem(x.real) * 0.8))}.</li>
+      <li><b>Semana 4 · Fija tu tope:</b> ${plata(sem(meta))} por semana, ${plata(red(meta / d.n))} al mes.</li></ol></div>`; }).join("");
+  const pp = pctPagate() / 100, faltaConstruir = Math.max(0, 0.2 - d.construye) * d.ing;
+  const habitos = `<h3 class="hb-h">Hábitos que te sostienen</h3><ul class="hb-l">
+    <li><b>Págate primero:</b> el día que recibes tu ingreso aparta ${plata(red(d.ing * pp))} para ahorro e inversión.</li>
+    <li><b>Regla de las 72 horas:</b> espera tres días antes de cualquier compra que no sea esencial.</li>
+    <li><b>Revisión del domingo:</b> 10 minutos para mirar tu montaña y ajustar los topes de la semana.</li>
+    <li>${d.anuales.length ? `<b>Gastos del año:</b> aparta ${plata(d.reserva)} al mes en la Reserva del año.` : `<b>Gastos del año:</b> registra el SOAT, la matrícula o el predial para que no te tomen por sorpresa.`}</li></ul>`;
+  const k = [];
+  if (d.ing && d.real > d.ing) k.push(`Tu vida cuesta ${plata(Math.round(d.real - d.ing))} más de lo que entra cada mes. Empieza por la mochila amarilla y por un fijo que puedas negociar.`);
+  if (d.ing && d.verde / d.ing > 0.5) k.push(`Lo esencial se lleva el ${P(d.verde / d.ing)} (sano: hasta 50 %). Renegocia un fijo: arriendo, plan de celular o una deuda.`);
+  if (d.ing && d.amarilla / d.ing > 0.3) k.push(`Lo variable se lleva el ${P(d.amarilla / d.ing)} (sano: hasta 30 %). Pon topes a Diversión, Compras y Gastos hormiga.`);
+  if (d.ing && d.construye < 0.2) k.push(`Construyes el ${P(d.construye)} de lo que entra (meta: 20 %). Aparta ${plata(red(faltaConstruir))} más cada mes.`);
+  if (d.basico && mesesFondo < 3) k.push(`Llena tu fondo de emergencia: te faltan ${plata(Math.round(3 * d.basico - d.fondo))} para cubrir 3 meses de lo esencial.`);
+  if (d.ing && d.deudas / d.ing > 0.3) k.push(`Las deudas se llevan el ${P(d.deudas / d.ing)} (sano: hasta 30 %). Revisa tu plan en Salir de deudas.`);
+  if (!d.conTopes) k.push("Ponle tope a cada bolsillo de gastos: así sabes si te alcanza antes de gastar.");
+  if (!k.length) k.push("Vas muy bien: mantén tus topes y sube tu inversión poco a poco.");
+  const consejos = `<h3 class="hb-h">Consejos para ti</h3><ul class="hb-l">${k.map(x => `<li>${x}</li>`).join("")}</ul>`;
+  return costo + consejos + division + enDemas + (plan ? `<h3 class="hb-h">Plan de 4 semanas para ajustar tus hábitos</h3><p class="hb-nota">Para tus gastos variables que se pasan, con tu promedio al mes (meses con datos: ${d.n}). Lo esencial (arriendo, salud, impuestos) se ajusta renegociando, no semana a semana.</p><div class="hb-planes">${plan}</div>` : "") + habitos;
+};
+window.cssHabitosInforme = `.hb-h{font:600 15px "Roboto Serif",Georgia,serif;color:#1D4535;margin:18px 0 8px;break-after:avoid}
+  .hb-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.hb-kpis div{border:1px solid #DCE2E4;border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+  .hb-kpis span{font-size:11.5px;color:#5A666B}.hb-kpis b{font:600 16px Roboto,sans-serif;font-variant-numeric:tabular-nums}.hb-kpis small{font-size:11.5px;color:#5A666B}
+  .hb-kpis .real{background:#F3EDE0;border-color:#C9AE84}.hb-nota{margin:8px 0;color:#3A4448}
+  .hb-t{width:100%;border-collapse:collapse;font-size:12.5px}.hb-t th{text-align:left;font-weight:600;color:#5A666B;border-bottom:1px solid #DCE2E4;padding:5px 6px}
+  .hb-t td{padding:5px 6px;border-bottom:1px solid #EEF1F2}.hb-t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.hb-t td.mal{color:#B3261E;font-weight:600}.hb-t td.bien{color:#2E7D52}.hb-t td.suave{color:#8A9498}.hb-t .hb-g th,.hb-t .hb-g td{padding-top:12px;border-bottom:1px solid #CFC6B4;font-weight:600}.hb-t .hb-g th{font:600 13px "Roboto Serif",Georgia,serif}.hb-t .hb-g small{font:400 11px Roboto,sans-serif;color:#5A666B;margin-left:6px}.hb-t tbody tr:not(.hb-g) td:first-child{padding-left:18px}.hb-t tr.hb-nota-f td{color:#8A5A12;font-size:12px;background:#FBF6EC}
+  .hb-l{margin:0;padding-left:20px;display:grid;gap:5px}.hb-planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+  .hb-plan{break-inside:avoid;border:1px solid #DCE2E4;border-radius:12px;padding:10px 12px}.hb-plan h4{margin:0 0 4px;font:600 14px "Roboto Serif",Georgia,serif}.hb-plan ol{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12.5px}
+  @media (max-width:640px){.hb-kpis{grid-template-columns:1fr 1fr}}`;
