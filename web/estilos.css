@@ -6795,7 +6795,7 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 /* La frase va arriba como una franja (moneda o sobre a la izquierda, la frase a la derecha) y el mapa ocupa todo el ancho */
 .bt-panel .bt-frase { order: -1; }
 @container (min-width: 640px) {
-  .bt-frase .sobre-frase, .bt-frase .moneda-frase { display: grid; grid-template-columns: 132px 1fr; grid-template-rows: auto 1fr; column-gap: 24px; align-items: center; text-align: left; padding: 20px 28px; }
+  .bt-frase .sobre-frase, .bt-frase .moneda-frase { display: grid; grid-template-columns: 168px 1fr; grid-template-rows: auto 1fr; column-gap: 24px; align-items: center; text-align: left; padding: 20px 28px; }
   .bt-frase .etiqueta { grid-column: 2; margin: 0; }
   .bt-frase .moneda, .bt-frase .sobre { grid-column: 1; grid-row: 1 / span 2; margin: 0 auto; }
   .bt-frase .moneda-frase.abierta .moneda { width: 96px; height: 96px; }
@@ -6832,3 +6832,6 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .bt-cumbres b { display: block; font-weight: 500; font-size: 14.5px; }
 .bt-cumbres small { display: block; font-size: 12.5px; color: var(--tinta-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bt-cumbres em { font-style: normal; font-size: 12.5px; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.bt-items { display: flex; flex-direction: column; }
+:root[data-theme="dark"] .bitacora .bt-ctrl text { stroke: rgb(20 25 28 / .9); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bitacora .bt-ctrl text { stroke: rgb(20 25 28 / .9); } }

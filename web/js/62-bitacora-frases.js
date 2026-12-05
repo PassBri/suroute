@@ -163,18 +163,18 @@ LISTAS.frases = function () {
   if (!MM.lista) cargarMapasMundo();
   const b = bitacoraMes(tipo), sel = String(estado.sel || "").startsWith("f:") ? estado.sel.slice(2) : "";
   // En el computador el mapa va grande en el panel derecho; en el teléfono se queda aquí
-  h += `<div class="bt-movil">${bitacoraCab(tipo, b)}<div class="bt-mapa ${tipo}">${mapaBitacora(tipo, b.anio, b.mes, sel)}</div>
+  h += `<div class="items bt-items"><div class="bt-movil">${bitacoraCab(tipo, b)}<div class="bt-mapa ${tipo}">${mapaBitacora(tipo, b.anio, b.mes, sel)}</div>
     ${mapaDelMes(b.mes) ? `<p class="bt-lugar">${ic("brujula")} ${esc(mapaDelMes(b.mes).es)} · ${numAsc(mapaDelMes(b.mes).alt)} m</p>` : ""}<p class="bt-ayuda">${btAyuda(tipo)}</p></div>`;
   if (!b.hechas.length) h += `<p class="vacio-mini">Aún no has abierto frases este mes. Toca un punto del mapa para empezar.</p>`;
   else {
-    h += `<h3 class="bt-sub">Leídas este mes</h3><div class="items">`;
+    h += `<h3 class="bt-sub">Leídas este mes</h3><div class="bt-leidas">`;
     for (const d of [...b.hechas].reverse()) {
       const fr = fraseDe(tipo, d); if (!fr) continue;
       h += item("f:" + iso(d), av(String(d.getDate()), tipo === "fin" ? "#1D4535" : "var(--burdeos)"), `Día ${diaDelAnio(d) + 1}`, `${d.getDate()} ${MES_C[d.getMonth()]}`, esc(fr.t));
     }
     h += `</div>`;
   }
-  return h + btCumbresAnio(tipo, b);
+  return h + btCumbresAnio(tipo, b) + `</div>`;
 };
 /** Las cumbres del año: cada mes es una montaña; se ve cuántas frases se abrieron y se cambia de mes con un toque. */
 function btCumbresAnio(tipo, b) {
