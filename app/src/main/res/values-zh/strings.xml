@@ -3709,4 +3709,18 @@
     <string name="aj_dif_menos">按这些上限，你每月会比现在少花 %1$s：这就是你腾出来用于储蓄、还债或投资的钱。</string>
     <string name="aj_dif_mas">上限合计比你的平均值每月多 %1$s，因为本月的固定账单比以前高。</string>
     <string name="aj_dif_igual">建议的上限与你现在的开支几乎相同。</string>
+    <string name="tm_t">每月上限一览</string>
+    <string name="tm_c_tope">每月上限</string>
+    <string name="tm_c_tope_t">期间上限</string>
+    <string name="tm_c_dif">差额</string>
+    <string name="tm_sin">无上限</string>
+    <string name="tm_mas">▲ 超出 %1$s</string>
+    <string name="tm_menos">低于 %1$s</string>
+    <string name="tm_justo">刚好</string>
+    <string name="tm_nota">每个口袋的月上限，以及你在这 %1$d 个月中每月的支出。期间上限 = 月上限 × %1$d。</string>
+    <string name="tm_pasados">标有 ▲：口袋超出上限共 %1$d 次。</string>
+    <string name="tm_ninguno">没有口袋超出上限。</string>
+    <string name="tm_sin_topes">你还没有上限：在当月的山上用“调整我的支出”一次设好，这里就会显示每个月与上限的对比。</string>
+    <string name="tm_parcial">总差额只计算有上限的口袋。</string>
+    <string name="tm_pasa">超出上限 %1$s</string>
 </resources>

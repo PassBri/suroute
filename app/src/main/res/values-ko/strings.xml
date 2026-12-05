@@ -3709,4 +3709,18 @@
     <string name="aj_dif_menos">이 한도라면 지금보다 매달 %1$s 덜 쓰게 돼요: 저축, 부채 상환, 투자에 쓸 수 있는 돈이에요.</string>
     <string name="aj_dif_mas">한도 합계가 평균보다 매달 %1$s 많아요. 이번 달 고정 지출이 예전보다 크기 때문이에요.</string>
     <string name="aj_dif_igual">제안 한도가 지금 지출과 거의 같아요.</string>
+    <string name="tm_t">월별 한도</string>
+    <string name="tm_c_tope">월 한도</string>
+    <string name="tm_c_tope_t">기간 한도</string>
+    <string name="tm_c_dif">차이</string>
+    <string name="tm_sin">한도 없음</string>
+    <string name="tm_mas">▲ %1$s 초과</string>
+    <string name="tm_menos">%1$s 미만</string>
+    <string name="tm_justo">딱 맞음</string>
+    <string name="tm_nota">주머니마다 월 한도와 %1$d개월 동안 매달 쓴 금액이에요. 기간 한도는 월 한도 × %1$d예요.</string>
+    <string name="tm_pasados">▲ 표시: 주머니가 한도를 넘은 횟수 %1$d번.</string>
+    <string name="tm_ninguno">한도를 넘은 주머니가 없어요.</string>
+    <string name="tm_sin_topes">아직 한도가 없어요. 이번 달 산에서 ‘지출 조정’으로 한 번에 정하면 여기서 매달을 한도와 비교해 볼 수 있어요.</string>
+    <string name="tm_parcial">전체 차이는 한도가 있는 주머니만 계산해요.</string>
+    <string name="tm_pasa">한도를 %1$s 넘었어요</string>
 </resources>

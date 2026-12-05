@@ -77,6 +77,7 @@ fun habitosInformeHtml(ctx: Context, libro: Libro, meses: List<String>, plata: (
             sb.append("</tbody>")
         }
         sb.append("</table>")
+        sb.append(topesMesHtml(ctx, libro, meses))   // tus topes mes a mes (igual que la web)
         val demas = filas.filter { it.exceso >= 1000 }.sortedByDescending { it.exceso }
         sb.append("<h3 class=\"hb-h\">${g(R.string.hb_demas_t)}</h3>")
         sb.append(if (demas.isEmpty()) "<p>${g(R.string.hb_demas_no)}</p>" else "<ul class=\"hb-l\">${demas.joinToString("") { "<li>${g(R.string.hb_demas_item, it.nom, pct(it.real / ingT), plata(it.real), pct(it.tope / ingT), plata(it.tope), plata(it.exceso))}</li>" }}</ul>")

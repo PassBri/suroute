@@ -6752,3 +6752,14 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .aj-t .aj-in:focus-visible { outline: 2px solid var(--burdeos); outline-offset: 1px; border-color: var(--burdeos); }
 .aj-t .aj-suma { white-space: normal; }
 @media (max-width: 520px) { .aj-t .aj-in { width: 7.5em; padding: 6px 8px; } .aj-t td:first-child label span { overflow-wrap: anywhere; } }
+.tm-tabla table { min-width: 1080px; font-size: 13px; }
+.tm-tabla th, .tm-tabla td { padding: 8px 9px; }
+.tm-tabla tbody th, .tm-tabla tfoot th, .tm-tabla thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--hoja); box-shadow: 1px 0 0 var(--linea); }
+.tm-tabla thead th:first-child { background: var(--hoja-2); z-index: 2; }
+.tm-tabla tfoot th, .tm-tabla tfoot td { font-weight: 600; border-top: 2px solid var(--linea); border-bottom: 0; }
+.tm-tabla td.mal { color: #B3261E; font-weight: 600; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tm-tabla td.mal { color: #F0B3A1; } }
+:root[data-theme="dark"] .tm-tabla td.mal { color: #F0B3A1; }
+.tm-tabla td.bien { color: var(--ok); }
+.tm-tabla td.suave { color: var(--tinta-suave); }
+.tm-nota { font-size: 13px; margin: 8px 2px 0; }

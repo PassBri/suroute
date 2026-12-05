@@ -3711,4 +3711,18 @@
     <string name="aj_dif_menos">С этими лимитами вы тратили бы на %1$s в месяц меньше, чем сейчас: это деньги для сбережений, долгов или инвестиций.</string>
     <string name="aj_dif_mas">Лимиты в сумме на %1$s в месяц больше вашего среднего, потому что фиксированные расходы этого месяца выше, чем раньше.</string>
     <string name="aj_dif_igual">Предложенные лимиты почти равны вашим нынешним расходам.</string>
+    <string name="tm_t">Ваши лимиты по месяцам</string>
+    <string name="tm_c_tope">Лимит в месяц</string>
+    <string name="tm_c_tope_t">Лимит за период</string>
+    <string name="tm_c_dif">Разница</string>
+    <string name="tm_sin">без лимита</string>
+    <string name="tm_mas">▲ на %1$s больше</string>
+    <string name="tm_menos">на %1$s меньше</string>
+    <string name="tm_justo">ровно</string>
+    <string name="tm_nota">Каждый карман с месячным лимитом и расходами за каждый из %1$d мес. Лимит за период — месячный лимит × %1$d.</string>
+    <string name="tm_pasados">Отмечено ▲: %1$d раз карман превысил лимит.</string>
+    <string name="tm_ninguno">Ни один карман не превысил лимит.</string>
+    <string name="tm_sin_topes">Лимитов пока нет: «Настроить расходы» на горе месяца задаёт их сразу, и здесь вы увидите каждый месяц рядом с лимитом.</string>
+    <string name="tm_parcial">Общая разница учитывает только карманы с лимитом.</string>
+    <string name="tm_pasa">Лимит превышен на %1$s</string>
 </resources>

@@ -3709,4 +3709,18 @@
     <string name="aj_dif_menos">この上限なら今より月に %1$s 少なく使えます：それが貯蓄・返済・投資に回せる額です。</string>
     <string name="aj_dif_mas">上限の合計は平均より月に %1$s 多くなります。今月の固定費が以前より高いためです。</string>
     <string name="aj_dif_igual">提案の上限は今の支出とほぼ同じです。</string>
+    <string name="tm_t">月ごとの上限</string>
+    <string name="tm_c_tope">月の上限</string>
+    <string name="tm_c_tope_t">期間の上限</string>
+    <string name="tm_c_dif">差額</string>
+    <string name="tm_sin">上限なし</string>
+    <string name="tm_mas">▲ %1$s超過</string>
+    <string name="tm_menos">%1$s下回る</string>
+    <string name="tm_justo">ちょうど</string>
+    <string name="tm_nota">各ポケットの月の上限と、%1$dか月それぞれの支出。期間の上限は月の上限×%1$dです。</string>
+    <string name="tm_pasados">▲印：ポケットが上限を超えたのは%1$d回です。</string>
+    <string name="tm_ninguno">上限を超えたポケットはありません。</string>
+    <string name="tm_sin_topes">まだ上限がありません。その月の山で「支出を調整」を使えば一度に設定でき、ここで毎月を上限と比べられます。</string>
+    <string name="tm_parcial">合計の差額は上限のあるポケットだけを数えます。</string>
+    <string name="tm_pasa">上限を%1$s超えました</string>
 </resources>

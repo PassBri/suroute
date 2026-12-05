@@ -3718,4 +3718,18 @@
     <string name="aj_dif_menos">Con estos topes gastarías %1$s menos al mes que hoy: es lo que liberas para ahorro, deudas o inversión.</string>
     <string name="aj_dif_mas">Los topes suman %1$s más al mes que tu promedio, porque tus cuentas fijas de este mes son mayores que antes.</string>
     <string name="aj_dif_igual">Los topes sugeridos son casi lo mismo que gastas hoy.</string>
+    <string name="tm_t">Tus topes mes a mes</string>
+    <string name="tm_c_tope">Tope al mes</string>
+    <string name="tm_c_tope_t">Tope del periodo</string>
+    <string name="tm_c_dif">Diferencia</string>
+    <string name="tm_sin">sin tope</string>
+    <string name="tm_mas">▲ %1$s de más</string>
+    <string name="tm_menos">%1$s por debajo</string>
+    <string name="tm_justo">justo</string>
+    <string name="tm_nota">Cada bolsillo con su tope del mes y lo que gastaste en cada uno de tus %1$d meses. El tope del periodo es el del mes por %1$d.</string>
+    <string name="tm_pasados">Marcados con ▲: %1$d veces que un bolsillo pasó su tope.</string>
+    <string name="tm_ninguno">Ningún bolsillo pasó su tope.</string>
+    <string name="tm_sin_topes">Todavía no tienes topes: con «Ajustar mis gastos», en tu montaña del mes, los pones de una vez y aquí verás cada mes frente a su tope.</string>
+    <string name="tm_parcial">La diferencia total cuenta solo los bolsillos con tope.</string>
+    <string name="tm_pasa">Pasó el tope por %1$s</string>
 </resources>

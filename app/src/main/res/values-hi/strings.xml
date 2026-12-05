@@ -3709,4 +3709,18 @@
     <string name="aj_dif_menos">इन सीमाओं से आप हर महीने आज से %1$s कम खर्च करेंगे: यही बचत, कर्ज़ या निवेश के लिए बचता है।</string>
     <string name="aj_dif_mas">सीमाओं का जोड़ आपके औसत से हर महीने %1$s ज़्यादा है, क्योंकि इस महीने के तय खर्च पहले से ज़्यादा हैं।</string>
     <string name="aj_dif_igual">सुझाई गई सीमाएँ लगभग आपके आज के खर्च जितनी हैं।</string>
+    <string name="tm_t">महीने-दर-महीने आपकी सीमाएँ</string>
+    <string name="tm_c_tope">मासिक सीमा</string>
+    <string name="tm_c_tope_t">अवधि की सीमा</string>
+    <string name="tm_c_dif">अंतर</string>
+    <string name="tm_sin">कोई सीमा नहीं</string>
+    <string name="tm_mas">▲ %1$s ज़्यादा</string>
+    <string name="tm_menos">%1$s कम</string>
+    <string name="tm_justo">ठीक</string>
+    <string name="tm_nota">हर जेब उसकी मासिक सीमा के साथ, और आपके %1$d महीनों में हर महीने का खर्च। अवधि की सीमा = मासिक सीमा × %1$d।</string>
+    <string name="tm_pasados">▲ वाले: %1$d बार किसी जेब ने सीमा पार की।</string>
+    <string name="tm_ninguno">किसी जेब ने सीमा पार नहीं की।</string>
+    <string name="tm_sin_topes">अभी आपकी कोई सीमा नहीं है: महीने के पहाड़ पर «मेरे खर्च समायोजित करें» से सब एक साथ रखें, फिर यहाँ हर महीना उसकी सीमा के सामने दिखेगा।</string>
+    <string name="tm_parcial">कुल अंतर में सिर्फ़ सीमा वाली जेबें गिनी जाती हैं।</string>
+    <string name="tm_pasa">सीमा %1$s से पार</string>
 </resources>

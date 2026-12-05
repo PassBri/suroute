@@ -69,6 +69,7 @@ enum HabitosFin {
                 h += "</tbody>"
             }
             h += "</table>"
+            h += TopesMes.html(meses)   // tus topes mes a mes (igual que la web)
             let demas = filas.filter { $0.exceso >= 1000 }.sorted { $0.exceso > $1.exceso }
             h += "<h3 class=\"hb-h\">\(g("hb_demas_t"))</h3>"
             h += demas.isEmpty ? "<p>\(g("hb_demas_no"))</p>" : "<ul class=\"hb-l\">" + demas.map { "<li>\(g("hb_demas_item", $0.nom, pct($0.real / ingT), P($0.real), pct($0.tope / ingT), P($0.tope), P($0.exceso)))</li>" }.joined() + "</ul>"

@@ -3709,4 +3709,18 @@
     <string name="aj_dif_menos">Mit diesen Limits gäbst du %1$s weniger pro Monat aus als heute: Das machst du frei für Sparen, Schulden oder Investieren.</string>
     <string name="aj_dif_mas">Die Limits liegen %1$s pro Monat über deinem Durchschnitt, weil deine Fixkosten diesen Monat höher sind als früher.</string>
     <string name="aj_dif_igual">Die vorgeschlagenen Limits entsprechen fast deinen heutigen Ausgaben.</string>
+    <string name="tm_t">Deine Limits Monat für Monat</string>
+    <string name="tm_c_tope">Limit pro Monat</string>
+    <string name="tm_c_tope_t">Limit im Zeitraum</string>
+    <string name="tm_c_dif">Differenz</string>
+    <string name="tm_sin">kein Limit</string>
+    <string name="tm_mas">▲ %1$s darüber</string>
+    <string name="tm_menos">%1$s darunter</string>
+    <string name="tm_justo">genau</string>
+    <string name="tm_nota">Jedes Fach mit seinem Monatslimit und dem, was du in jedem deiner %1$d Monate ausgegeben hast. Das Limit im Zeitraum ist das Monatslimit mal %1$d.</string>
+    <string name="tm_pasados">Mit ▲ markiert: %1$d-mal hat ein Fach sein Limit überschritten.</string>
+    <string name="tm_ninguno">Kein Fach hat sein Limit überschritten.</string>
+    <string name="tm_sin_topes">Du hast noch keine Limits: Mit „Ausgaben anpassen“ auf deinem Monatsberg setzt du alle auf einmal, und hier siehst du jeden Monat gegen sein Limit.</string>
+    <string name="tm_parcial">Die Gesamtdifferenz zählt nur Fächer mit Limit.</string>
+    <string name="tm_pasa">Limit um %1$s überschritten</string>
 </resources>

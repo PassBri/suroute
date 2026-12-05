@@ -3709,4 +3709,18 @@
     <string name="aj_dif_menos">Con questi limiti spenderesti %1$s in meno al mese di oggi: è ciò che liberi per risparmio, debiti o investimenti.</string>
     <string name="aj_dif_mas">I limiti sommano %1$s in più al mese della tua media, perché le spese fisse di questo mese sono più alte di prima.</string>
     <string name="aj_dif_igual">I limiti suggeriti sono quasi ciò che spendi oggi.</string>
+    <string name="tm_t">I tuoi limiti mese per mese</string>
+    <string name="tm_c_tope">Limite al mese</string>
+    <string name="tm_c_tope_t">Limite del periodo</string>
+    <string name="tm_c_dif">Differenza</string>
+    <string name="tm_sin">senza limite</string>
+    <string name="tm_mas">▲ %1$s in più</string>
+    <string name="tm_menos">%1$s sotto</string>
+    <string name="tm_justo">giusto</string>
+    <string name="tm_nota">Ogni tasca con il suo limite del mese e quanto hai speso in ciascuno dei tuoi %1$d mesi. Il limite del periodo è quello del mese per %1$d.</string>
+    <string name="tm_pasados">Segnati con ▲: %1$d volte che una tasca ha superato il limite.</string>
+    <string name="tm_ninguno">Nessuna tasca ha superato il limite.</string>
+    <string name="tm_sin_topes">Non hai ancora limiti: con «Regola le mie spese», nella tua montagna del mese, li metti tutti insieme e qui vedrai ogni mese rispetto al suo limite.</string>
+    <string name="tm_parcial">La differenza totale conta solo le tasche con limite.</string>
+    <string name="tm_pasa">Limite superato di %1$s</string>
 </resources>

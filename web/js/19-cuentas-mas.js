@@ -1412,7 +1412,7 @@ function informeFinanciero(opc = {}) {
     bloque.deudas = () => { const b = deudasBase(); return b.trim() && si("diagnostico") ? b + dxT(["deudas"]) : b; };
     bloque.plan = () => si("diagnostico") ? (x => x ? `${h2("Tu plan y tus compromisos")}${x}` : "")(dxT(["plan", "compromisos"])) : "";
     const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-      <title>Análisis financiero · SuRoute · ${iso(hoyD)}</title><style>${css}${window.cssMontanaInforme || ""}${window.cssHabitosInforme || ""}</style></head><body>
+      <title>Análisis financiero · SuRoute · ${iso(hoyD)}</title><style>${css}${window.cssMontanaInforme || ""}${window.cssHabitosInforme || ""}${window.cssTopesMes || ""}</style></head><body>
       <div class="barra-acc"><button onclick="print()">Guardar como PDF o imprimir</button><button class="sec" onclick="close()">Cerrar</button></div>
       <div class="doc">
       ${window.htmlTapa ? htmlTapa({ logo, lado: "Ascenso financiero", sobre: "Informe de Ascenso financiero", titulo: "Análisis<br>financiero", anio: periodo,

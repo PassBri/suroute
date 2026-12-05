@@ -32,3 +32,8 @@
 .parte{display:flex;align-items:baseline;gap:12px;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid #C9AE84;break-after:avoid}.parte:first-child{margin-top:6px}
 .parte span{font:600 11px Roboto,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6B2A1A}.parte b{font:600 22px "Roboto Serif",Georgia,serif;color:#1D4535}
 .sub-h{font:600 14px "Roboto Serif",Georgia,serif;color:#1D4535;margin:16px 0 6px}table.movs-dia td,table.movs-dia th{padding:5px 6px;font-size:12px;text-align:left}table.movs-dia .n{text-align:right}table.movs-dia tbody th{width:44px}
+
+/* Tus topes mes a mes (igual que window.cssTopesMes en la web) */
+.tm-t{width:100%;border-collapse:collapse;font-size:9px;font-variant-numeric:tabular-nums}.tm-t th,.tm-t td{padding:4px 2px;border-bottom:1px solid #EEF1F2;white-space:nowrap}
+  .tm-t thead th{color:#5A666B;font-weight:600;border-bottom:1px solid #DCE2E4}.tm-t th{text-align:left}.tm-t tbody th{font-weight:500}.tm-t .n{text-align:right}.tm-t td.mal{color:#B3261E;font-weight:600}.tm-t td.bien{color:#2E7D52}.tm-t td.suave{color:#8A9498}
+  .tm-t tfoot th,.tm-t tfoot td{border-top:1px solid #CFC6B4;border-bottom:0;font-weight:600;padding-top:6px}.tm-pdf{break-inside:avoid}

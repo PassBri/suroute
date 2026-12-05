@@ -78,7 +78,8 @@ window.habitosInforme = function (meses) {
   if (!d.conTopes) k.push("Ponle tope a cada bolsillo de gastos: así sabes si te alcanza antes de gastar.");
   if (!k.length) k.push("Vas muy bien: mantén tus topes y sube tu inversión poco a poco.");
   const consejos = `<h3 class="hb-h">Consejos para ti</h3><ul class="hb-l">${k.map(x => `<li>${x}</li>`).join("")}</ul>`;
-  return costo + consejos + division + enDemas + (plan ? `<h3 class="hb-h">Plan de 4 semanas para ajustar tus hábitos</h3><p class="hb-nota">Para tus gastos variables que se pasan, con tu promedio al mes (meses con datos: ${d.n}). Lo esencial (arriendo, salud, impuestos) se ajusta renegociando, no semana a semana.</p><div class="hb-planes">${plan}</div>` : "") + habitos;
+  const tm = topesMesTabla(meses, true);
+  return costo + consejos + division + (tm ? `<h3 class="hb-h">Tus topes mes a mes</h3>${tm}` : "") + enDemas + (plan ? `<h3 class="hb-h">Plan de 4 semanas para ajustar tus hábitos</h3><p class="hb-nota">Para tus gastos variables que se pasan, con tu promedio al mes (meses con datos: ${d.n}). Lo esencial (arriendo, salud, impuestos) se ajusta renegociando, no semana a semana.</p><div class="hb-planes">${plan}</div>` : "") + habitos;
 };
 window.cssHabitosInforme = `.hb-h{font:600 15px "Roboto Serif",Georgia,serif;color:#1D4535;margin:18px 0 8px;break-after:avoid}
   .hb-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.hb-kpis div{border:1px solid #DCE2E4;border-radius:12px;padding:10px 12px;display:grid;gap:2px}
@@ -89,3 +90,43 @@ window.cssHabitosInforme = `.hb-h{font:600 15px "Roboto Serif",Georgia,serif;col
   .hb-l{margin:0;padding-left:20px;display:grid;gap:5px}.hb-planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
   .hb-plan{break-inside:avoid;border:1px solid #DCE2E4;border-radius:12px;padding:10px 12px}.hb-plan h4{margin:0 0 4px;font:600 14px "Roboto Serif",Georgia,serif}.hb-plan ol{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12.5px}
   @media (max-width:640px){.hb-kpis{grid-template-columns:1fr 1fr}}`;
+
+/* ----------------------------------------------------------------------
+ * Tus topes mes a mes (igual que TopesMes.kt en Android y TopesMesVista.swift en iPhone):
+ * cada bolsillo de gastos en una fila, sus meses en columnas y su tope al lado. El tope es el de cada mes (Ajusta tus gastos);
+ * el del periodo es ese tope por los meses que ya pasaron. Lo que pasó el tope se marca con ▲ (no solo con color).
+ * ---------------------------------------------------------------------- */
+function topesMesDatos(meses) {
+  const hoyYm = iso(hoyFecha()).slice(0, 7);
+  const ms = [...new Set(meses)].sort().filter(m => m <= hoyYm).slice(-12);
+  const tp = topesFin(), sumas = ms.map(m => totalesDe(m + "-"));
+  const filas = categorias("gas", true).map(([c, nom]) => {
+    const v = sumas.map(s => Math.round(s.cat["gas:" + c] || 0)), tope = tp["gas:" + c] || 0, tot = v.reduce((a, x) => a + x, 0);
+    return { c, nom, v, tope, tot, topeT: tope * ms.length };
+  }).filter(x => x.tot || x.tope).sort((a, b) => b.tot - a.tot);
+  const conTope = filas.filter(x => x.tope);
+  return { ms, filas, n: ms.length, conTope: conTope.length,
+    porMes: ms.map((_, i) => filas.reduce((a, x) => a + x.v[i], 0)), topeMes: conTope.reduce((a, x) => a + x.tope, 0),
+    tot: filas.reduce((a, x) => a + x.tot, 0), topeT: conTope.reduce((a, x) => a + x.topeT, 0), totConTope: conTope.reduce((a, x) => a + x.tot, 0) };
+}
+/** La tabla: en la pantalla del año (con desplazamiento) o en el PDF (cifras cortas para que quepan 12 meses). */
+function topesMesTabla(meses, pdf = false) {
+  const d = topesMesDatos(meses), $ = pdf ? plataCorta : plata;   // en el PDF todo en cifras cortas para que quepan los 12 meses
+  if (!d.n || !d.filas.length) return "";
+  const MC = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+  const cab = m => `${MC[Number(m.slice(5)) - 1]}${d.ms.some(x => x.slice(0, 4) !== d.ms[0].slice(0, 4)) ? " " + m.slice(2, 4) : ""}`;
+  const celda = (v, tope) => { const pasa = tope && v > tope; return `<td class="n${pasa ? " mal" : v ? "" : " suave"}"${pasa ? ` title="Pasó el tope por ${plata(v - tope)}"` : ""}>${v ? plataCorta(v) + (pasa ? " ▲" : "") : "—"}</td>`; };
+  const dif = (tope, tot) => { if (!tope) return `<td class="n suave">sin tope</td>`; const x = tope - tot;
+    return `<td class="n ${x < 0 ? "mal" : "bien"}">${Math.abs(x) < 1000 ? "justo" : x < 0 ? "▲ " + $(-x) + (pdf ? " más" : " de más") : $(x) + (pdf ? " menos" : " por debajo")}</td>`; };
+  const pasados = d.filas.reduce((a, x) => a + (x.tope ? x.v.filter(v => v > x.tope).length : 0), 0);
+  const nota = d.conTope ? `Cada bolsillo con su tope del mes y lo que gastaste en cada uno de tus ${d.n} ${d.n === 1 ? "mes" : "meses"}. El tope del periodo es el del mes por ${d.n}. ${pasados ? `Marcados con ▲: ${pasados} ${pasados === 1 ? "vez" : "veces"} que un bolsillo pasó su tope.` : "Ningún bolsillo pasó su tope."}`
+    : "Todavía no tienes topes: con «Ajustar mis gastos», en tu montaña del mes, los pones de una vez y aquí verás cada mes frente a su tope.";
+  return `<div class="${pdf ? "tm-pdf" : "asc-tabla tm-tabla"}"><table class="tm-t"><thead><tr><th>Bolsillo</th><th class="n">${pdf ? "Tope/mes" : "Tope al mes"}</th>${d.ms.map(m => `<th class="n">${cab(m)}</th>`).join("")}<th class="n">Total</th><th class="n">${pdf ? "Tope total" : "Tope del periodo"}</th><th class="n">Diferencia</th></tr></thead>
+    <tbody>${d.filas.map(x => `<tr><th scope="row">${esc(x.nom)}</th><td class="n">${x.tope ? $(x.tope) : "—"}</td>${x.v.map(v => celda(v, x.tope)).join("")}<td class="n"><b>${$(x.tot)}</b></td><td class="n">${x.tope ? $(x.topeT) : "—"}</td>${dif(x.tope, x.tot)}</tr>`).join("")}</tbody>
+    <tfoot><tr><th scope="row">Total</th><td class="n">${d.topeMes ? $(d.topeMes) : "—"}</td>${d.porMes.map(v => celda(v, d.conTope === d.filas.length ? d.topeMes : 0)).join("")}<td class="n"><b>${$(d.tot)}</b></td><td class="n">${d.topeT ? $(d.topeT) : "—"}</td>${d.conTope ? dif(d.topeT, d.totConTope) : `<td class="n"></td>`}</tr></tfoot></table></div>
+    <p class="${pdf ? "hb-nota" : "suave tm-nota"}">${nota}${d.conTope && d.conTope < d.filas.length ? " La diferencia total cuenta solo los bolsillos con tope." : ""}</p>`;
+}
+window.topesMesHoja = (meses, titulo) => { const t = topesMesTabla(meses); return t ? hoja(`<div class="cab-lista-btn"><h3 style="margin:0">${titulo}</h3><button type="button" class="btn mini" data-acc="bolAjustar">${ic("grafica")} Ajustar mis gastos</button></div>${t}`) : ""; };
+window.cssTopesMes = `.tm-t{width:100%;border-collapse:collapse;font-size:9px;font-variant-numeric:tabular-nums}.tm-t th,.tm-t td{padding:4px 2px;border-bottom:1px solid #EEF1F2;white-space:nowrap}
+  .tm-t thead th{color:#5A666B;font-weight:600;border-bottom:1px solid #DCE2E4}.tm-t th{text-align:left}.tm-t tbody th{font-weight:500}.tm-t .n{text-align:right}.tm-t td.mal{color:#B3261E;font-weight:600}.tm-t td.bien{color:#2E7D52}.tm-t td.suave{color:#8A9498}
+  .tm-t tfoot th,.tm-t tfoot td{border-top:1px solid #CFC6B4;border-bottom:0;font-weight:600;padding-top:6px}.tm-pdf{break-inside:avoid}`;

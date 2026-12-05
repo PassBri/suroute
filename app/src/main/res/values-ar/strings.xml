@@ -3713,4 +3713,18 @@
     <string name="aj_dif_menos">بهذه السقوف ستنفق %1$s أقل شهريًا من اليوم: هذا ما توفّره للادخار أو الديون أو الاستثمار.</string>
     <string name="aj_dif_mas">مجموع السقوف أعلى من متوسطك بـ %1$s شهريًا، لأن مصاريفك الثابتة هذا الشهر أعلى من قبل.</string>
     <string name="aj_dif_igual">السقوف المقترحة تقارب ما تنفقه اليوم.</string>
+    <string name="tm_t">سقوفك شهرًا بشهر</string>
+    <string name="tm_c_tope">سقف الشهر</string>
+    <string name="tm_c_tope_t">سقف الفترة</string>
+    <string name="tm_c_dif">الفرق</string>
+    <string name="tm_sin">بلا سقف</string>
+    <string name="tm_mas">▲ %1$s زيادة</string>
+    <string name="tm_menos">%1$s أقل</string>
+    <string name="tm_justo">تمامًا</string>
+    <string name="tm_nota">كل جيب بسقفه الشهري وما أنفقته في كل شهر من أشهرك الـ %1$d. سقف الفترة هو سقف الشهر × %1$d.</string>
+    <string name="tm_pasados">المعلَّم بـ ▲: تجاوز جيبٌ سقفه %1$d مرة.</string>
+    <string name="tm_ninguno">لم يتجاوز أي جيب سقفه.</string>
+    <string name="tm_sin_topes">ليست لديك سقوف بعد: بـ«ضبط مصاريفي» في جبل الشهر تضعها كلها مرة واحدة، وسترى هنا كل شهر مقابل سقفه.</string>
+    <string name="tm_parcial">الفرق الإجمالي يحسب الجيوب ذات السقف فقط.</string>
+    <string name="tm_pasa">تجاوز السقف بـ %1$s</string>
 </resources>

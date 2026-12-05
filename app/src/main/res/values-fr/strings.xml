@@ -3709,4 +3709,18 @@
     <string name="aj_dif_menos">Avec ces plafonds tu dépenserais %1$s de moins par mois qu’aujourd’hui : c’est ce que tu libères pour l’épargne, les dettes ou l’investissement.</string>
     <string name="aj_dif_mas">Les plafonds font %1$s de plus par mois que ta moyenne, car tes dépenses fixes de ce mois sont plus élevées qu’avant.</string>
     <string name="aj_dif_igual">Les plafonds suggérés sont presque ce que tu dépenses aujourd’hui.</string>
+    <string name="tm_t">Tes plafonds mois par mois</string>
+    <string name="tm_c_tope">Plafond du mois</string>
+    <string name="tm_c_tope_t">Plafond de la période</string>
+    <string name="tm_c_dif">Écart</string>
+    <string name="tm_sin">sans plafond</string>
+    <string name="tm_mas">▲ %1$s de trop</string>
+    <string name="tm_menos">%1$s en dessous</string>
+    <string name="tm_justo">pile</string>
+    <string name="tm_nota">Chaque poche avec son plafond du mois et ce que tu as dépensé chacun de tes %1$d mois. Le plafond de la période est celui du mois fois %1$d.</string>
+    <string name="tm_pasados">Marqués ▲ : %1$d fois où une poche a dépassé son plafond.</string>
+    <string name="tm_ninguno">Aucune poche n’a dépassé son plafond.</string>
+    <string name="tm_sin_topes">Tu n’as pas encore de plafonds : avec « Ajuster mes dépenses », sur ta montagne du mois, tu les fixes d’un coup et tu verras ici chaque mois face à son plafond.</string>
+    <string name="tm_parcial">L’écart total ne compte que les poches avec plafond.</string>
+    <string name="tm_pasa">Plafond dépassé de %1$s</string>
 </resources>

@@ -48,6 +48,7 @@ struct FinanzasVista: View {
                                     if m > 1 { Divider() }
                                 }
                             }
+                            TopesMesHoja(meses: (1...12).map { String(format: "%04d-%02d", anio, $0) })
                             MontanaFinancieraHoja(ym: String(anio), meses: anio < Fecha.anio ? 12 : Fecha.mes, anual: true)
                             NavigationLink(value: RutaFin.negocios) {
                                 Hoja {

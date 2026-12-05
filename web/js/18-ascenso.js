@@ -423,6 +423,7 @@ DET["finanzas.a"] = arg => {
   return cab(avAsc(), String(a), "Ascenso financiero · el año mes a mes", navPeriodo("a:" + (a - 1), "a:" + (a + 1), String(a)) + ojoAsc()) + cuerpo(
     migasAsc([["Balance general", "b"], [String(a), ""]]) + cifras(t) +
     hoja(`<div class="cab-lista-btn"><h3 style="margin:0">Mes a mes</h3><span class="suave" style="font-size:13px">Toca un mes para ver sus días</span></div>${grafica(filas)}${tablaPeriodos(filas, "Mes", t)}`) +
+    (window.topesMesHoja?.(filas.map(f => f.sel.slice(2)), "Tus topes mes a mes") || "") +
     (window.hitosHoja?.(String(a), `Hitos de ${a}`) || "") + saludResumen(a + "-") + (window.bolsosHoja?.(String(a), t, a < hoy.getFullYear() ? 12 : a > hoy.getFullYear() ? 12 : hoy.getMonth() + 1, true) || "") + mochilas(t) + porCategoria(t), "max-width:980px");
 };
 DET["finanzas.m"] = arg => {

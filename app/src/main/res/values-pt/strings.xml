@@ -3709,4 +3709,18 @@
     <string name="aj_dif_menos">Com esses tetos você gastaria %1$s a menos por mês que hoje: é o que você libera para poupança, dívidas ou investimento.</string>
     <string name="aj_dif_mas">Os tetos somam %1$s a mais por mês que sua média, porque suas contas fixas deste mês são maiores que antes.</string>
     <string name="aj_dif_igual">Os tetos sugeridos são quase o que você gasta hoje.</string>
+    <string name="tm_t">Seus tetos mês a mês</string>
+    <string name="tm_c_tope">Teto do mês</string>
+    <string name="tm_c_tope_t">Teto do período</string>
+    <string name="tm_c_dif">Diferença</string>
+    <string name="tm_sin">sem teto</string>
+    <string name="tm_mas">▲ %1$s a mais</string>
+    <string name="tm_menos">%1$s abaixo</string>
+    <string name="tm_justo">no limite</string>
+    <string name="tm_nota">Cada bolso com seu teto do mês e o que você gastou em cada um dos seus %1$d meses. O teto do período é o do mês vezes %1$d.</string>
+    <string name="tm_pasados">Marcados com ▲: %1$d vezes que um bolso passou do teto.</string>
+    <string name="tm_ninguno">Nenhum bolso passou do teto.</string>
+    <string name="tm_sin_topes">Você ainda não tem tetos: com «Ajustar meus gastos», na sua montanha do mês, você os põe de uma vez e aqui verá cada mês frente ao teto.</string>
+    <string name="tm_parcial">A diferença total conta só os bolsos com teto.</string>
+    <string name="tm_pasa">Passou do teto em %1$s</string>
 </resources>
