@@ -6748,3 +6748,7 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .aj-t .aj-tot th, .aj-t .aj-tot td { padding-top: 12px; border-top: 2px solid var(--linea); border-bottom: 0; font-weight: 600; }
 .aj-t .aj-dif td { border-bottom: 0; padding-top: 4px; font-size: 14px; color: var(--tinta); }
 @media (max-width: 520px) { .aj-t .aj-tot > :is(:nth-child(2), :nth-child(4)) { display: none; } }
+.aj-t .aj-in { width: 9.5em; min-height: 40px; padding: 6px 10px; border: 1px solid var(--linea); border-radius: 10px; background: var(--hoja); color: var(--tinta); font: 600 16px Roboto, sans-serif; text-align: right; font-variant-numeric: tabular-nums; }
+.aj-t .aj-in:focus-visible { outline: 2px solid var(--burdeos); outline-offset: 1px; border-color: var(--burdeos); }
+.aj-t .aj-suma { white-space: normal; }
+@media (max-width: 520px) { .aj-t .aj-in { width: 7.5em; padding: 6px 8px; } .aj-t td:first-child label span { overflow-wrap: anywhere; } }

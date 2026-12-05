@@ -3695,11 +3695,12 @@
     <string name="inf_solo_mes">Keine Abschnitte markiert: Er enthält die Übersicht, die Bilanz und Tag für Tag jede Buchung der gewählten Monate.</string>
     <string name="aj_btn">Ausgaben anpassen</string>
     <string name="aj_t">Passe deine Ausgaben an</string>
-    <string name="aj_d">Monatslimits für jedes Fach, mit deinem Durchschnitt aus %1$d Monaten mit Daten: das Wesentliche bis 50 %% der Einnahmen, das Variable bis 30 %%. Fixkosten und angeheftete Fächer werden nicht gekürzt.</string>
+    <string name="aj_d">Monatslimits für jedes Fach, mit deinem Durchschnitt aus %1$d Monaten mit Daten: das Wesentliche bis 50 %% der Einnahmen, das Variable bis 30 %%. Fixkosten und angeheftete Fächer werden nicht gekürzt. Du kannst jedes Limit vor dem Übernehmen ändern.</string>
     <string name="aj_suma">Du gibst %1$s aus · vorgeschlagen %2$s von %3$s möglichen pro Monat</string>
     <string name="aj_fila">Durchschnitt %1$s · aktuelles Limit %2$s</string>
     <string name="aj_sin">kein Limit</string>
-    <string name="aj_nota">Fächer ohne Limit sind markiert. Ein Limit, das du schon gesetzt hast, ändert sich nur, wenn du es markierst. Danach warnt dich „Reicht es?“ beim Eintragen mit diesen Limits.</string>
+    <string name="aj_campo">Monatslimit für %1$s</string>
+    <string name="aj_nota">Fächer ohne Limit und die, die du änderst, sind markiert. Ein Limit, das du schon gesetzt hast, ändert sich nur, wenn du es markierst. Danach warnt dich „Reicht es?“ beim Eintragen mit diesen Limits.</string>
     <string name="aj_aplicar">%1$d übernehmen</string>
     <string name="aj_listo">Fertig: %1$d Limits übernommen.</string>
     <string name="aj_vacio">Trag mindestens einen Monat Einnahmen und Ausgaben ein, damit wir Limits vorschlagen können.</string>

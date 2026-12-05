@@ -3695,11 +3695,12 @@
     <string name="inf_solo_mes">No sections checked: it will include the summary, the balance and the day by day with every entry for the chosen months.</string>
     <string name="aj_btn">Adjust my spending</string>
     <string name="aj_t">Adjust your spending</string>
-    <string name="aj_d">Monthly caps for each pocket, using your average of %1$d months with data: essentials up to 50%% of what comes in and variable spending up to 30%%. Your fixed bills and pinned pockets are not cut.</string>
+    <string name="aj_d">Monthly caps for each pocket, using your average of %1$d months with data: essentials up to 50%% of what comes in and variable spending up to 30%%. Your fixed bills and pinned pockets are not cut. You can change any cap before applying it.</string>
     <string name="aj_suma">You spend %1$s · suggested %2$s of %3$s possible per month</string>
     <string name="aj_fila">Average %1$s · current cap %2$s</string>
     <string name="aj_sin">no cap</string>
-    <string name="aj_nota">Pockets without a cap are checked. A cap you already set only changes if you check it. Then, when you record an expense, “Is it enough?” warns you with these caps.</string>
+    <string name="aj_campo">%1$s monthly cap</string>
+    <string name="aj_nota">Pockets without a cap and the ones you change are checked. A cap you already set only changes if you check it. Then, when you record an expense, “Is it enough?” warns you with these caps.</string>
     <string name="aj_aplicar">Apply %1$d</string>
     <string name="aj_listo">Done: %1$d caps applied.</string>
     <string name="aj_vacio">Record at least one month of income and spending so we can suggest caps.</string>

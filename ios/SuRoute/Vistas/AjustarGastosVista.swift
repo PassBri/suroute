@@ -46,6 +46,13 @@ struct AjustarGastosHoja: View {
     @Environment(\.dismiss) private var cerrar
     @State private var aj: AjusteGastos.Resultado? = nil
     @State private var marcados: Set<String> = []
+    /// Cada tope sugerido se puede cambiar: el texto que escribe la persona, y su valor para las sumas
+    @State private var textos: [String: String] = [:]
+    private func valor(_ c: String) -> Double { Double((textos[c] ?? "").filter { $0.isASCII && $0.isNumber }) ?? 0 }
+    private func campo(_ c: String) -> Binding<String> {
+        Binding(get: { textos[c] ?? "" }, set: { t in let limpio = String(t.filter { $0.isASCII && $0.isNumber }.prefix(12))
+            if limpio != textos[c] { textos[c] = limpio; marcados.insert(c) } })
+    }
     var body: some View {
         NavigationStack {
             Group {
@@ -55,21 +62,28 @@ struct AjustarGastosHoja: View {
                         ForEach([true, false], id: \.self) { verde in
                             let xs = aj.filas.filter { $0.verde == verde }
                             if !xs.isEmpty {
-                                let suma = xs.reduce(0) { $0 + $1.sug }, lim = verde ? aj.limVerde : aj.limAmarilla
+                                let suma = xs.reduce(0) { $0 + valor($1.c) }, lim = verde ? aj.limVerde : aj.limAmarilla
                                 Section {
                                     ForEach(xs) { x in
-                                        Button { if marcados.contains(x.c) { marcados.remove(x.c) } else { marcados.insert(x.c) } } label: {
-                                            HStack(spacing: 10) {
-                                                Image(systemName: marcados.contains(x.c) ? "checkmark.square.fill" : "square").foregroundStyle(Tema.burdeos).font(.title3)
-                                                VStack(alignment: .leading, spacing: 2) {
-                                                    Text(x.nom + (x.fija ? " · " + L("hb_cuota_fija") : "")).foregroundStyle(Tema.tinta)
-                                                    Text(L("aj_fila", Plata.texto(x.prom), x.act > 0 ? Plata.texto(x.act) : L("aj_sin"))).font(.caption).foregroundStyle(Tema.tintaSuave)
-                                                }
-                                                Spacer()
-                                                Text(Plata.texto(x.sug)).font(.body.weight(.semibold).monospacedDigit()).foregroundStyle(Tema.tinta)
-                                            }.frame(minHeight: 44).contentShape(Rectangle())
-                                        }.buttonStyle(.plain)
-                                        .accessibilityAddTraits(marcados.contains(x.c) ? .isSelected : [])
+                                        // La casilla y el nombre marcan; el campo de la derecha cambia el tope (fuera del botón para poder escribir)
+                                        HStack(spacing: 10) {
+                                            Button { if marcados.contains(x.c) { marcados.remove(x.c) } else { marcados.insert(x.c) } } label: {
+                                                HStack(spacing: 10) {
+                                                    Image(systemName: marcados.contains(x.c) ? "checkmark.square.fill" : "square").foregroundStyle(Tema.burdeos).font(.title3)
+                                                    VStack(alignment: .leading, spacing: 2) {
+                                                        Text(x.nom + (x.fija ? " · " + L("hb_cuota_fija") : "")).foregroundStyle(Tema.tinta)
+                                                        Text(L("aj_fila", Plata.texto(x.prom), x.act > 0 ? Plata.texto(x.act) : L("aj_sin"))).font(.caption).foregroundStyle(Tema.tintaSuave)
+                                                    }
+                                                    Spacer(minLength: 4)
+                                                }.frame(minHeight: 44).contentShape(Rectangle())
+                                            }.buttonStyle(.borderless)
+                                            .accessibilityAddTraits(marcados.contains(x.c) ? .isSelected : [])
+                                            TextField("", text: campo(x.c)).keyboardType(.numberPad).multilineTextAlignment(.trailing)
+                                                .font(.body.weight(.semibold).monospacedDigit()).foregroundStyle(Tema.tinta)
+                                                .frame(width: 110).padding(.vertical, 6).padding(.horizontal, 8)
+                                                .background(RoundedRectangle(cornerRadius: 8).stroke(Tema.tintaSuave.opacity(0.4)))
+                                                .accessibilityLabel(L("aj_campo", x.nom))
+                                        }
                                     }
                                 } header: {
                                     VStack(alignment: .leading, spacing: 2) {
@@ -81,7 +95,7 @@ struct AjustarGastosHoja: View {
                             }
                         }
                         // Lo que gasta hoy frente a lo sugerido, y la diferencia
-                        let p = aj.filas.reduce(0) { $0 + $1.prom }, sg = aj.filas.reduce(0) { $0 + $1.sug }, dif = p - sg
+                        let p = aj.filas.reduce(0) { $0 + $1.prom }, sg = aj.filas.reduce(0) { $0 + valor($1.c) }, dif = p - sg
                         Section {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(L("aj_total", Plata.texto(p), Plata.texto(sg))).font(.subheadline.weight(.semibold))
@@ -98,10 +112,11 @@ struct AjustarGastosHoja: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(L("cancelar")) { cerrar() } }
                 if let aj { ToolbarItem(placement: .confirmationAction) {
-                    Button(L("aj_aplicar", marcados.count)) {
-                        Bolsos.ponerTopes(Dictionary(uniqueKeysWithValues: aj.filas.filter { marcados.contains($0.c) }.map { ($0.c, $0.sug) }))
+                    let listos = aj.filas.filter { marcados.contains($0.c) && valor($0.c) > 0 }
+                    Button(L("aj_aplicar", listos.count)) {
+                        Bolsos.ponerTopes(Dictionary(uniqueKeysWithValues: listos.map { ($0.c, valor($0.c)) }))
                         cerrar()
-                    }.disabled(marcados.isEmpty)
+                    }.disabled(listos.isEmpty)
                 } }
             }
         }
@@ -109,6 +124,7 @@ struct AjustarGastosHoja: View {
             aj = AjusteGastos.calcular()
             // Se marcan los bolsillos sin tope; un tope que ya puso la persona solo cambia si lo marca
             marcados = Set(aj?.filas.filter { $0.act == 0 }.map(\.c) ?? [])
+            textos = Dictionary(uniqueKeysWithValues: (aj?.filas ?? []).map { ($0.c, String(Int($0.sug))) })
         }
     }
 }

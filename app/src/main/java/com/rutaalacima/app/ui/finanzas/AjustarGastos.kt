@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -15,6 +17,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -27,6 +30,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.rutaalacima.app.R
@@ -84,6 +91,9 @@ fun AjustarGastosDialogo(libro: Libro, plata: (Double) -> String, vm: CuentasVie
     val aj = remember(libro) { ajusteGastos(ctx, libro) }
     // Se marcan los bolsillos sin tope; un tope que ya puso la persona solo cambia si lo marca
     var marcados by remember(aj) { mutableStateOf(aj?.filas?.filter { it.act == 0.0 }?.map { it.c }?.toSet() ?: emptySet()) }
+    // Cada tope sugerido se puede cambiar: el texto que escribe la persona, y su valor para las sumas
+    var textos by remember(aj) { mutableStateOf(aj?.filas?.associate { it.c to Math.round(it.sug).toString() } ?: emptyMap()) }
+    fun valor(c: String) = textos[c]?.filter { it.isDigit() }?.toDoubleOrNull() ?: 0.0
     AlertDialog(onDismissRequest = onCerrar, title = { Text(stringResource(R.string.aj_t)) },
         text = {
             if (aj == null) Text(stringResource(R.string.aj_vacio))
@@ -92,7 +102,7 @@ fun AjustarGastosDialogo(libro: Libro, plata: (Double) -> String, vm: CuentasVie
                 listOf(true, false).forEach { verde ->
                     val xs = aj.filas.filter { it.verde == verde }
                     if (xs.isNotEmpty()) {
-                        val suma = xs.sumOf { it.sug }; val lim = if (verde) aj.limVerde else aj.limAmarilla
+                        val suma = xs.sumOf { valor(it.c) }; val lim = if (verde) aj.limVerde else aj.limAmarilla
                         item {
                             Column(Modifier.padding(top = 14.dp, bottom = 4.dp)) {
                                 Text(stringResource(if (verde) R.string.hb_g_verde else R.string.hb_g_amarilla), style = MaterialTheme.typography.titleSmall)
@@ -110,14 +120,19 @@ fun AjustarGastosDialogo(libro: Libro, plata: (Double) -> String, vm: CuentasVie
                                     Text(stringResource(R.string.aj_fila, plata(x.prom), if (x.act > 0) plata(x.act) else stringResource(R.string.aj_sin)),
                                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
-                                Text(plata(x.sug), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                                val etiqueta = stringResource(R.string.aj_campo, x.nom)
+                                OutlinedTextField(textos[x.c] ?: "", { t -> val limpio = t.filter { it.isDigit() }.take(12)
+                                        textos = textos + (x.c to limpio); marcados = marcados + x.c },
+                                    Modifier.width(124.dp).semantics { contentDescription = etiqueta }, singleLine = true,
+                                    textStyle = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold, textAlign = TextAlign.End),
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), supportingText = null)
                             }
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .6f))
                         }
                     }
                 }
                 // Lo que gasta hoy frente a lo sugerido, y la diferencia
-                item { val p = aj.filas.sumOf { it.prom }; val sg = aj.filas.sumOf { it.sug }; val dif = p - sg
+                item { val p = aj.filas.sumOf { it.prom }; val sg = aj.filas.sumOf { valor(it.c) }; val dif = p - sg
                     Column(Modifier.padding(top = 12.dp)) {
                         Text(stringResource(R.string.aj_total, plata(p), plata(sg)), style = MaterialTheme.typography.titleSmall)
                         Text(if (kotlin.math.abs(dif) < 1000) stringResource(R.string.aj_dif_igual) else if (dif > 0) stringResource(R.string.aj_dif_menos, plata(dif)) else stringResource(R.string.aj_dif_mas, plata(-dif)),
@@ -127,10 +142,11 @@ fun AjustarGastosDialogo(libro: Libro, plata: (Double) -> String, vm: CuentasVie
             }
         },
         confirmButton = {
-            if (aj != null) Button(enabled = marcados.isNotEmpty(), onClick = {
-                vm.ponerTopes(aj.filas.filter { it.c in marcados }.associate { it.c to it.sug })
-                com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(ctx.getString(R.string.aj_listo, marcados.size)); onCerrar()
-            }) { Text(stringResource(R.string.aj_aplicar, marcados.size)) }
+            val listos = aj?.filas?.filter { it.c in marcados && valor(it.c) > 0 }.orEmpty()
+            if (aj != null) Button(enabled = listos.isNotEmpty(), onClick = {
+                vm.ponerTopes(listos.associate { it.c to valor(it.c) })
+                com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(ctx.getString(R.string.aj_listo, listos.size)); onCerrar()
+            }) { Text(stringResource(R.string.aj_aplicar, listos.size)) }
             else TextButton(onCerrar) { Text(stringResource(R.string.aj_entendido)) }
         },
         dismissButton = { if (aj != null) TextButton(onCerrar) { Text(stringResource(android.R.string.cancel)) } })

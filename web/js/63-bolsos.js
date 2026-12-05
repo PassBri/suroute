@@ -205,30 +205,44 @@ Object.assign(ACC, {
     const filas = dd.ingT ? dd.grupos.flatMap(g => g.filas.map(x => { const fm = fijoMes(x.c), prom = Math.round(x.real / dd.n);
       const variable = Math.max(0, x.tope - x.fijoP) / dd.n, sug = x.fija && !x.fijoP ? Math.max(prom, fm) : fm + variable;
       return { ...x, verde: g.m === "verde", prom, sug: Math.max(1000, mil(sug)), act: tp["gas:" + x.c] || 0 }; })) : [];
+    const GR = [["verde", "Lo esencial · hasta 50 %", 0.5], ["amarilla", "Lo variable · hasta 30 %", 0.3]];
+    const lim = cuota => Math.round(cuota * dd.ingT / dd.n / 1000) * 1000;
     const d = document.createElement("dialog"); d.id = "dlgAjustar"; d.className = "dlg-inf dlg-ajustar";
-    const fila = x => `<tr><td><label><input type="checkbox" name="aj" value="${esc(x.c)}" data-v="${x.sug}" ${x.act ? "" : "checked"}><span>${esc(x.nom)}${x.fija ? ' <small class="suave">· fijo</small>' : ""}</span></label></td>
-      <td class="n">${plata(x.prom)}</td><td class="n"><b>${plata(x.sug)}</b></td><td class="n ${x.act && x.act !== x.sug ? "" : "suave"}">${x.act ? plata(x.act) : "sin tope"}</td></tr>`;
+    // Cada tope sugerido es editable: al cambiarlo se marca para aplicar y se recalculan las sumas y la diferencia
+    const fila = x => `<tr><td><label><input type="checkbox" name="aj" value="${esc(x.c)}" ${x.act ? "" : "checked"}><span>${esc(x.nom)}${x.fija ? ' <small class="suave">· fijo</small>' : ""}</span></label></td>
+      <td class="n">${plata(x.prom)}</td><td class="n"><input class="aj-in" type="text" inputmode="numeric" autocomplete="off" data-c="${esc(x.c)}" data-m="${x.verde ? "verde" : "amarilla"}" value="${numAsc(x.sug)}" aria-label="Tope de ${esc(x.nom)} al mes"></td>
+      <td class="n ${x.act && x.act !== x.sug ? "" : "suave"}">${x.act ? plata(x.act) : "sin tope"}</td></tr>`;
     d.innerHTML = `<form method="dialog"><div class="dif-cab"><h3>Ajusta tus gastos</h3><button type="button" class="rb" data-cerrar aria-label="Cerrar">${ic("cerrar")}</button></div>
-      ${filas.length ? `<p class="suave">Topes del mes para cada bolsillo, con tu promedio de ${dd.n} ${dd.n === 1 ? "mes" : "meses"} con datos: lo esencial hasta el 50 % de lo que entra y lo variable hasta el 30 %. Tus cuentas fijas y los bolsillos con pin no se recortan.</p>
+      ${filas.length ? `<p class="suave">Topes del mes para cada bolsillo, con tu promedio de ${dd.n} ${dd.n === 1 ? "mes" : "meses"} con datos: lo esencial hasta el 50 % de lo que entra y lo variable hasta el 30 %. Tus cuentas fijas y los bolsillos con pin no se recortan. Puedes cambiar cualquier tope antes de aplicarlo.</p>
       <table class="aj-t"><thead><tr><th>Bolsillo</th><th class="n">Promedio al mes</th><th class="n">Tope sugerido</th><th class="n">Tope actual</th></tr></thead>
-        ${[["verde", "Lo esencial · hasta 50 %", 0.5], ["amarilla", "Lo variable · hasta 30 %", 0.3]].map(([m, t, cuota]) => { const xs = filas.filter(x => x.verde === (m === "verde")); if (!xs.length) return "";
-          const suma = xs.reduce((a, x) => a + x.sug, 0), lim = Math.round(cuota * dd.ingT / dd.n / 1000) * 1000;
-          return `<tbody><tr class="aj-g"><th colspan="4">${t}<small class="aj-suma ${suma > lim + 1000 ? "mal" : ""}">Gastas ${plata(xs.reduce((a, x) => a + x.prom, 0))} · sugerido ${plata(suma)} de ${plata(lim)} posibles al mes</small></th></tr>${xs.map(fila).join("")}
-            ${suma > lim + 1000 ? `<tr class="aj-aviso"><td colspan="4">Con tus fijos esta mochila no alcanza a bajar al ${Math.round(cuota * 100)} %: revisa uno de ellos (arriendo, plan de celular, una deuda).</td></tr>` : ""}</tbody>`; }).join("")}
-        ${(() => { const p = filas.reduce((a, x) => a + x.prom, 0), sg = filas.reduce((a, x) => a + x.sug, 0), dif = p - sg;
-          return `<tfoot><tr class="aj-tot"><th>Total al mes</th><td class="n">${plata(p)}</td><td class="n"><b>${plata(sg)}</b></td><td class="n"></td></tr>
-            <tr class="aj-dif"><td colspan="4">${Math.abs(dif) < 1000 ? "Los topes sugeridos son casi lo mismo que gastas hoy." : dif > 0 ? `Con estos topes gastarías <b>${plata(dif)} menos al mes</b> que hoy: es lo que liberas para ahorro, deudas o inversión.` : `Los topes suman <b>${plata(-dif)} más al mes</b> que tu promedio, porque tus cuentas fijas de este mes son mayores que antes.`}</td></tr></tfoot>`; })()}</table>
-      <p class="suave aj-nota">Se marcan los bolsillos sin tope. Un tope que ya pusiste solo cambia si lo marcas. Luego, al anotar un gasto, «¿me alcanza?» te avisa con estos topes.</p>
+        ${GR.map(([m, t, cuota]) => { const xs = filas.filter(x => x.verde === (m === "verde")); if (!xs.length) return "";
+          return `<tbody><tr class="aj-g"><th colspan="4">${t}<small class="aj-suma" data-suma="${m}"></small></th></tr>${xs.map(fila).join("")}
+            <tr class="aj-aviso" data-aviso="${m}" hidden><td colspan="4">Con tus fijos esta mochila no alcanza a bajar al ${Math.round(cuota * 100)} %: revisa uno de ellos (arriendo, plan de celular, una deuda).</td></tr></tbody>`; }).join("")}
+        <tfoot><tr class="aj-tot"><th>Total al mes</th><td class="n">${plata(filas.reduce((a, x) => a + x.prom, 0))}</td><td class="n"><b data-tot></b></td><td class="n"></td></tr>
+          <tr class="aj-dif"><td colspan="4" data-dif></td></tr></tfoot></table>
+      <p class="suave aj-nota">Se marcan los bolsillos sin tope y los que cambies. Un tope que ya pusiste solo cambia si lo marcas. Luego, al anotar un gasto, «¿me alcanza?» te avisa con estos topes.</p>
       <div class="botones"><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit">Aplicar <span class="aj-n"></span></button></div>`
       : `<p>Anota al menos un mes de ingresos y gastos para sugerirte topes.</p><div class="botones"><button class="btn lleno" value="cancelar" type="submit">Entendido</button></div>`}</form>`;
     document.body.append(d); d.showModal();
     d.querySelector("[data-cerrar]").onclick = () => d.close();
-    const cajas = [...d.querySelectorAll("[name=aj]")], n = d.querySelector(".aj-n"), bt = d.querySelector("button[value=ok]");
-    const contar = () => { const k = cajas.filter(c => c.checked).length; if (n) n.textContent = `${k} ${k === 1 ? "tope" : "topes"}`; if (bt) bt.disabled = !k; };
-    cajas.forEach(c => c.addEventListener("change", contar)); contar();
+    const cajas = [...d.querySelectorAll("[name=aj]")], ins = [...d.querySelectorAll(".aj-in")], n = d.querySelector(".aj-n"), bt = d.querySelector("button[value=ok]");
+    const valor = c => Math.abs(montoFin(ins.find(i => i.dataset.c === c)?.value || "")) || 0;
+    const recalcular = () => {
+      for (const [m, , cuota] of GR) { const el = d.querySelector(`[data-suma="${m}"]`); if (!el) continue;
+        const xs = filas.filter(x => x.verde === (m === "verde")), suma = xs.reduce((a, x) => a + valor(x.c), 0), l = lim(cuota);
+        el.textContent = `Gastas ${plata(xs.reduce((a, x) => a + x.prom, 0))} · topes ${plata(suma)} de ${plata(l)} posibles al mes`;
+        el.classList.toggle("mal", suma > l + 1000); d.querySelector(`[data-aviso="${m}"]`).hidden = suma <= l + 1000; }
+      const p = filas.reduce((a, x) => a + x.prom, 0), sg = filas.reduce((a, x) => a + valor(x.c), 0), dif = p - sg, tot = d.querySelector("[data-tot]"), df = d.querySelector("[data-dif]");
+      if (tot) tot.textContent = plata(sg);
+      if (df) df.innerHTML = Math.abs(dif) < 1000 ? "Los topes son casi lo mismo que gastas hoy." : dif > 0 ? `Con estos topes gastarías <b>${plata(dif)} menos al mes</b> que hoy: es lo que liberas para ahorro, deudas o inversión.` : `Los topes suman <b>${plata(-dif)} más al mes</b> que tu promedio${filas.some(x => x.fija) ? ", sobre todo por tus cuentas fijas" : ""}.`;
+      const k = cajas.filter(c => c.checked).length; if (n) n.textContent = `${k} ${k === 1 ? "tope" : "topes"}`; if (bt) bt.disabled = !k;
+    };
+    ins.forEach(i => { i.addEventListener("input", () => { const c = cajas.find(x => x.value === i.dataset.c); if (c) c.checked = true; recalcular(); });
+      i.addEventListener("change", () => { const v = Math.abs(montoFin(i.value)); if (v) i.value = numAsc(v); }); });
+    cajas.forEach(c => c.addEventListener("change", recalcular)); recalcular();
     d.querySelector("form").addEventListener("submit", e => {
       if (e.submitter?.value !== "ok") return;
-      const l = cajas.filter(c => c.checked); l.forEach(c => ponerTope("gas:" + c.value, Number(c.dataset.v)));
+      const l = cajas.filter(c => c.checked && valor(c.value) > 0); l.forEach(c => ponerTope("gas:" + c.value, valor(c.value)));
       toast(`Listo: ${l.length} ${l.length === 1 ? "tope aplicado" : "topes aplicados"}. «¿Me alcanza?» te avisará al anotar.`); pintarDetalle();
     });
     d.addEventListener("close", () => d.remove());

@@ -3695,11 +3695,12 @@
     <string name="inf_solo_mes">Aucune section cochée : il contiendra le résumé, le bilan et le jour après jour avec chaque mouvement des mois choisis.</string>
     <string name="aj_btn">Ajuster mes dépenses</string>
     <string name="aj_t">Ajuste tes dépenses</string>
-    <string name="aj_d">Plafonds du mois pour chaque poche, avec ta moyenne de %1$d mois avec données : l’essentiel jusqu’à 50 %% de ce qui rentre et le variable jusqu’à 30 %%. Tes dépenses fixes et les poches épinglées ne sont pas réduites.</string>
+    <string name="aj_d">Plafonds du mois pour chaque poche, avec ta moyenne de %1$d mois avec données : l’essentiel jusqu’à 50 %% de ce qui rentre et le variable jusqu’à 30 %%. Tes dépenses fixes et les poches épinglées ne sont pas réduites. Tu peux modifier chaque plafond avant de l’appliquer.</string>
     <string name="aj_suma">Tu dépenses %1$s · suggéré %2$s sur %3$s possibles par mois</string>
     <string name="aj_fila">Moyenne %1$s · plafond actuel %2$s</string>
     <string name="aj_sin">sans plafond</string>
-    <string name="aj_nota">Les poches sans plafond sont cochées. Un plafond déjà fixé ne change que si tu le coches. Ensuite, en notant une dépense, « ça passe ? » te prévient avec ces plafonds.</string>
+    <string name="aj_campo">Plafond mensuel de %1$s</string>
+    <string name="aj_nota">Les poches sans plafond et celles que tu modifies sont cochées. Un plafond déjà fixé ne change que si tu le coches. Ensuite, en notant une dépense, « ça passe ? » te prévient avec ces plafonds.</string>
     <string name="aj_aplicar">Appliquer %1$d</string>
     <string name="aj_listo">C’est fait : %1$d plafonds appliqués.</string>
     <string name="aj_vacio">Note au moins un mois de revenus et de dépenses pour qu’on te suggère des plafonds.</string>

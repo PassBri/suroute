@@ -3695,11 +3695,12 @@
     <string name="inf_solo_mes">未勾选任何部分：将包含所选月份的摘要、收支和每日每笔记录。</string>
     <string name="aj_btn">调整我的开支</string>
     <string name="aj_t">调整你的开支</string>
-    <string name="aj_d">根据你 %1$d 个有数据月份的平均值，为每个口袋设定月上限：必需开支不超过收入的 50%%，可变开支不超过 30%%。固定账单和已固定的口袋不会削减。</string>
+    <string name="aj_d">根据你 %1$d 个有数据月份的平均值，为每个口袋设定月上限：必需开支不超过收入的 50%%，可变开支不超过 30%%。固定账单和已固定的口袋不会削减。 应用前可以修改任何上限。</string>
     <string name="aj_suma">你花 %1$s · 建议 %2$s，每月可用 %3$s</string>
     <string name="aj_fila">平均 %1$s · 当前上限 %2$s</string>
     <string name="aj_sin">无上限</string>
-    <string name="aj_nota">没有上限的口袋已勾选。你已设定的上限只有勾选后才会改变。之后记录支出时，“够不够？”会按这些上限提醒你。</string>
+    <string name="aj_campo">%1$s 的月上限</string>
+    <string name="aj_nota">没有上限的口袋和你修改过的口袋会被勾选。你已设定的上限只有勾选后才会改变。之后记录支出时，“够不够？”会按这些上限提醒你。</string>
     <string name="aj_aplicar">应用 %1$d 个</string>
     <string name="aj_listo">完成：已应用 %1$d 个上限。</string>
     <string name="aj_vacio">至少记录一个月的收入和支出，才能为你建议上限。</string>

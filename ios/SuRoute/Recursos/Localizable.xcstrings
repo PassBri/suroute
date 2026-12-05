@@ -2465,79 +2465,156 @@
     }
    }
   },
+  "aj_campo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سقف %1$@ الشهري"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Monatslimit für %1$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ monthly cap"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tope de %1$@ al mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plafond mensuel de %1$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ की मासिक सीमा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Limite mensile di %1$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@の月の上限"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 월 한도"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Teto de %1$@ no mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Месячный лимит: %1$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 的月上限"
+     }
+    }
+   }
+  },
   "aj_d": {
    "extractionState": "manual",
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "سقوف الشهر لكل جيب، بمتوسط %1$ld أشهر فيها بيانات: الأساسيات حتى 50%% مما يدخل والمتغيرات حتى 30%%. لا تُخفَّض مصاريفك الثابتة ولا الجيوب المثبّتة."
+      "value": "سقوف الشهر لكل جيب، بمتوسط %1$ld أشهر فيها بيانات: الأساسيات حتى 50%% مما يدخل والمتغيرات حتى 30%%. لا تُخفَّض مصاريفك الثابتة ولا الجيوب المثبّتة. يمكنك تغيير أي سقف قبل تطبيقه."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Monatslimits für jedes Fach, mit deinem Durchschnitt aus %1$ld Monaten mit Daten: das Wesentliche bis 50 %% der Einnahmen, das Variable bis 30 %%. Fixkosten und angeheftete Fächer werden nicht gekürzt."
+      "value": "Monatslimits für jedes Fach, mit deinem Durchschnitt aus %1$ld Monaten mit Daten: das Wesentliche bis 50 %% der Einnahmen, das Variable bis 30 %%. Fixkosten und angeheftete Fächer werden nicht gekürzt. Du kannst jedes Limit vor dem Übernehmen ändern."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Monthly caps for each pocket, using your average of %1$ld months with data: essentials up to 50%% of what comes in and variable spending up to 30%%. Your fixed bills and pinned pockets are not cut."
+      "value": "Monthly caps for each pocket, using your average of %1$ld months with data: essentials up to 50%% of what comes in and variable spending up to 30%%. Your fixed bills and pinned pockets are not cut. You can change any cap before applying it."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Topes del mes para cada bolsillo, con tu promedio de %1$ld meses con datos: lo esencial hasta el 50 %% de lo que entra y lo variable hasta el 30 %%. Tus cuentas fijas y los bolsillos con pin no se recortan."
+      "value": "Topes del mes para cada bolsillo, con tu promedio de %1$ld meses con datos: lo esencial hasta el 50 %% de lo que entra y lo variable hasta el 30 %%. Tus cuentas fijas y los bolsillos con pin no se recortan. Puedes cambiar cualquier tope antes de aplicarlo."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Plafonds du mois pour chaque poche, avec ta moyenne de %1$ld mois avec données : l’essentiel jusqu’à 50 %% de ce qui rentre et le variable jusqu’à 30 %%. Tes dépenses fixes et les poches épinglées ne sont pas réduites."
+      "value": "Plafonds du mois pour chaque poche, avec ta moyenne de %1$ld mois avec données : l’essentiel jusqu’à 50 %% de ce qui rentre et le variable jusqu’à 30 %%. Tes dépenses fixes et les poches épinglées ne sont pas réduites. Tu peux modifier chaque plafond avant de l’appliquer."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "डेटा वाले %1$ld महीनों के औसत से हर जेब की मासिक सीमा: ज़रूरी खर्च आय के 50%% तक और बदलते खर्च 30%% तक। तय खर्च और पिन वाली जेबें नहीं घटतीं।"
+      "value": "डेटा वाले %1$ld महीनों के औसत से हर जेब की मासिक सीमा: ज़रूरी खर्च आय के 50%% तक और बदलते खर्च 30%% तक। तय खर्च और पिन वाली जेबें नहीं घटतीं। लागू करने से पहले आप कोई भी सीमा बदल सकते हैं।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Limiti del mese per ogni tasca, con la tua media di %1$ld mesi con dati: l’essenziale fino al 50 %% di ciò che entra e il variabile fino al 30 %%. Le spese fisse e le tasche con la puntina non si tagliano."
+      "value": "Limiti del mese per ogni tasca, con la tua media di %1$ld mesi con dati: l’essenziale fino al 50 %% di ciò che entra e il variabile fino al 30 %%. Le spese fisse e le tasche con la puntina non si tagliano. Puoi cambiare ogni limite prima di applicarlo."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "データのある %1$ld か月の平均から各ポケットの月の上限を出します：必需費は収入の50%%まで、変動費は30%%まで。固定費とピン留めしたポケットは削りません。"
+      "value": "データのある %1$ld か月の平均から各ポケットの月の上限を出します：必需費は収入の50%%まで、変動費は30%%まで。固定費とピン留めしたポケットは削りません。 適用する前にどの上限も変更できます。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "데이터가 있는 %1$ld개월 평균으로 주머니별 월 한도를 정해요: 필수 지출은 수입의 50%%까지, 변동 지출은 30%%까지. 고정 지출과 핀 고정한 주머니는 줄이지 않아요."
+      "value": "데이터가 있는 %1$ld개월 평균으로 주머니별 월 한도를 정해요: 필수 지출은 수입의 50%%까지, 변동 지출은 30%%까지. 고정 지출과 핀 고정한 주머니는 줄이지 않아요. 적용하기 전에 어떤 한도든 바꿀 수 있어요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tetos do mês para cada bolso, com sua média de %1$ld meses com dados: o essencial até 50 %% do que entra e o variável até 30 %%. Suas contas fixas e os bolsos com alfinete não são cortados."
+      "value": "Tetos do mês para cada bolso, com sua média de %1$ld meses com dados: o essencial até 50 %% do que entra e o variável até 30 %%. Suas contas fixas e os bolsos com alfinete não são cortados. Você pode mudar qualquer teto antes de aplicar."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Месячные лимиты для каждого кармана по среднему за %1$ld мес. с данными: необходимое до 50 %% поступлений, переменное до 30 %%. Фиксированные расходы и закреплённые карманы не сокращаются."
+      "value": "Месячные лимиты для каждого кармана по среднему за %1$ld мес. с данными: необходимое до 50 %% поступлений, переменное до 30 %%. Фиксированные расходы и закреплённые карманы не сокращаются. Любой лимит можно изменить до применения."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "根据你 %1$ld 个有数据月份的平均值，为每个口袋设定月上限：必需开支不超过收入的 50%%，可变开支不超过 30%%。固定账单和已固定的口袋不会削减。"
+      "value": "根据你 %1$ld 个有数据月份的平均值，为每个口袋设定月上限：必需开支不超过收入的 50%%，可变开支不超过 30%%。固定账单和已固定的口袋不会削减。 应用前可以修改任何上限。"
      }
     }
    }
@@ -3010,73 +3087,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "الجيوب التي بلا سقف محددة. السقف الذي وضعته لا يتغير إلا إذا حددته. وعند تسجيل مصروف، ينبّهك «هل يكفي؟» بهذه السقوف."
+      "value": "تُحدَّد الجيوب التي بلا سقف والتي تغيّرها. السقف الذي وضعته لا يتغير إلا إذا حددته. وعند تسجيل مصروف، ينبّهك «هل يكفي؟» بهذه السقوف."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Fächer ohne Limit sind markiert. Ein Limit, das du schon gesetzt hast, ändert sich nur, wenn du es markierst. Danach warnt dich „Reicht es?“ beim Eintragen mit diesen Limits."
+      "value": "Fächer ohne Limit und die, die du änderst, sind markiert. Ein Limit, das du schon gesetzt hast, ändert sich nur, wenn du es markierst. Danach warnt dich „Reicht es?“ beim Eintragen mit diesen Limits."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pockets without a cap are checked. A cap you already set only changes if you check it. Then, when you record an expense, “Is it enough?” warns you with these caps."
+      "value": "Pockets without a cap and the ones you change are checked. A cap you already set only changes if you check it. Then, when you record an expense, “Is it enough?” warns you with these caps."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Se marcan los bolsillos sin tope. Un tope que ya pusiste solo cambia si lo marcas. Luego, al anotar un gasto, «¿me alcanza?» te avisa con estos topes."
+      "value": "Se marcan los bolsillos sin tope y los que cambies. Un tope que ya pusiste solo cambia si lo marcas. Luego, al anotar un gasto, «¿me alcanza?» te avisa con estos topes."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Les poches sans plafond sont cochées. Un plafond déjà fixé ne change que si tu le coches. Ensuite, en notant une dépense, « ça passe ? » te prévient avec ces plafonds."
+      "value": "Les poches sans plafond et celles que tu modifies sont cochées. Un plafond déjà fixé ne change que si tu le coches. Ensuite, en notant une dépense, « ça passe ? » te prévient avec ces plafonds."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "बिना सीमा वाली जेबें चुनी हुई हैं। आपकी पहले से रखी सीमा तभी बदलेगी जब आप उसे चुनें। फिर खर्च दर्ज करते समय «क्या पूरा पड़ेगा?» इन सीमाओं से बताएगा।"
+      "value": "बिना सीमा वाली और आपकी बदली हुई जेबें चुनी जाती हैं। आपकी पहले से रखी सीमा तभी बदलेगी जब आप उसे चुनें। फिर खर्च दर्ज करते समय «क्या पूरा पड़ेगा?» इन सीमाओं से बताएगा।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Le tasche senza limite sono spuntate. Un limite che hai già messo cambia solo se lo spunti. Poi, quando annoti una spesa, «mi basta?» ti avvisa con questi limiti."
+      "value": "Sono spuntate le tasche senza limite e quelle che cambi. Un limite che hai già messo cambia solo se lo spunti. Poi, quando annoti una spesa, «mi basta?» ti avvisa con questi limiti."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "上限のないポケットにチェックが入っています。設定済みの上限はチェックしたときだけ変わります。支出を記録すると「足りる？」がこの上限で知らせます。"
+      "value": "上限のないポケットと変更したポケットにチェックが入ります。設定済みの上限はチェックしたときだけ変わります。支出を記録すると「足りる？」がこの上限で知らせます。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "한도가 없는 주머니가 선택돼 있어요. 이미 정한 한도는 선택할 때만 바뀌어요. 이후 지출을 기록하면 ‘충분할까?’가 이 한도로 알려줘요."
+      "value": "한도가 없는 주머니와 바꾼 주머니가 선택돼요. 이미 정한 한도는 선택할 때만 바뀌어요. 이후 지출을 기록하면 ‘충분할까?’가 이 한도로 알려줘요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Os bolsos sem teto vêm marcados. Um teto que você já pôs só muda se você marcar. Depois, ao anotar um gasto, «dá para pagar?» avisa com esses tetos."
+      "value": "Vêm marcados os bolsos sem teto e os que você mudar. Um teto que você já pôs só muda se você marcar. Depois, ao anotar um gasto, «dá para pagar?» avisa com esses tetos."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Карманы без лимита отмечены. Уже заданный лимит меняется, только если вы его отметите. Потом при записи расхода «Хватит?» предупредит по этим лимитам."
+      "value": "Отмечены карманы без лимита и те, что вы изменили. Уже заданный лимит меняется, только если вы его отметите. Потом при записи расхода «Хватит?» предупредит по этим лимитам."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "没有上限的口袋已勾选。你已设定的上限只有勾选后才会改变。之后记录支出时，“够不够？”会按这些上限提醒你。"
+      "value": "没有上限的口袋和你修改过的口袋会被勾选。你已设定的上限只有勾选后才会改变。之后记录支出时，“够不够？”会按这些上限提醒你。"
      }
     }
    }

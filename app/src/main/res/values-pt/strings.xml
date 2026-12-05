@@ -3695,11 +3695,12 @@
     <string name="inf_solo_mes">Sem seções marcadas: levará o resumo, o balanço e o dia a dia com cada movimento dos meses escolhidos.</string>
     <string name="aj_btn">Ajustar meus gastos</string>
     <string name="aj_t">Ajuste seus gastos</string>
-    <string name="aj_d">Tetos do mês para cada bolso, com sua média de %1$d meses com dados: o essencial até 50 %% do que entra e o variável até 30 %%. Suas contas fixas e os bolsos com alfinete não são cortados.</string>
+    <string name="aj_d">Tetos do mês para cada bolso, com sua média de %1$d meses com dados: o essencial até 50 %% do que entra e o variável até 30 %%. Suas contas fixas e os bolsos com alfinete não são cortados. Você pode mudar qualquer teto antes de aplicar.</string>
     <string name="aj_suma">Você gasta %1$s · sugerido %2$s de %3$s possíveis por mês</string>
     <string name="aj_fila">Média %1$s · teto atual %2$s</string>
     <string name="aj_sin">sem teto</string>
-    <string name="aj_nota">Os bolsos sem teto vêm marcados. Um teto que você já pôs só muda se você marcar. Depois, ao anotar um gasto, «dá para pagar?» avisa com esses tetos.</string>
+    <string name="aj_campo">Teto de %1$s no mês</string>
+    <string name="aj_nota">Vêm marcados os bolsos sem teto e os que você mudar. Um teto que você já pôs só muda se você marcar. Depois, ao anotar um gasto, «dá para pagar?» avisa com esses tetos.</string>
     <string name="aj_aplicar">Aplicar %1$d</string>
     <string name="aj_listo">Pronto: %1$d tetos aplicados.</string>
     <string name="aj_vacio">Anote pelo menos um mês de receitas e gastos para sugerirmos tetos.</string>
