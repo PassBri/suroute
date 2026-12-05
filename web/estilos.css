@@ -6383,6 +6383,8 @@ body.gr-pantalla .fb-barra { display: none; }
 .dif-periodo .dif-chip input:focus-visible + span { outline: 2px solid var(--burdeos); outline-offset: 2px; }
 .dif-secs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .dif-secs legend { grid-column: 1 / -1; }
+.dif-parte { grid-column: 1 / -1; margin: 8px 0 0; font: 600 13px var(--font-titulo, Georgia, serif); color: var(--tinta); }
+.dif-parte span { margin-right: 8px; font: 600 10.5px Roboto, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--burdeos); }
 .dif-sec { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--linea); border-radius: 12px; cursor: pointer; min-height: 44px; }
 .dif-sec:has(input:checked) { border-color: color-mix(in srgb, var(--burdeos) 45%, transparent); background: var(--burdeos-suave, var(--hoja-2)); }
 .dif-sec input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--burdeos); flex: none; }

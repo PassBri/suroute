@@ -3550,7 +3550,7 @@
     <string name="hb_pct">Это %1$d %% от доходов</string>
     <string name="hb_fondo">Резервного фонда хватит на %1$s мес. необходимых расходов (цель: от 3 до 6).</string>
     <string name="hb_div_t">Как распределить расходы</string>
-    <string name="hb_div_d">Каждый карман в сравнении со здоровой долей вашего дохода и предлагаемый лимит.</string>
+    <string name="hb_div_d">Необходимое должно укладываться в 50 % поступлений, переменное — в 30 % (оставшиеся 20 % — для вашего будущего). Если рюкзак выходит за предел, лимит каждого кармана снижается в той же пропорции; платежи по долгам остаются неизменными.</string>
     <string name="hb_c_bolsillo">Карман</string>
     <string name="hb_c_real">В месяц</string>
     <string name="hb_c_pct">От дохода</string>
@@ -3558,7 +3558,7 @@
     <string name="hb_c_tope">Предлагаемый лимит</string>
     <string name="hb_demas_t">Где вы тратите лишнее</string>
     <string name="hb_demas_item">%1$s: на %2$s больше в месяц (%3$s в год).</string>
-    <string name="hb_demas_no">Ни один карман не выходит за норму. Отлично!</string>
+    <string name="hb_demas_no">Оба рюкзака в здоровых пределах. Отлично!</string>
     <string name="hb_plan_t">4-недельный план по настройке привычек</string>
     <string name="hb_sem1">Неделя 1 · Наблюдайте: записывайте каждый расход, ничего не меняя (около %1$s в неделю).</string>
     <string name="hb_sem2">Неделя 2 · Минус 10 %%: не больше %1$s.</string>
@@ -3668,4 +3668,11 @@
     <string name="bo_pdf_c_pct">От поступлений</string>
     <string name="bo_pdf_c_tope">Лимит или цель</string>
     <string name="bo_pdf_c_avance">Прогресс</string>
+    <string name="hb_c_ajuste">Корректировка</string>
+    <string name="hb_g_verde">Необходимое · зелёный рюкзак</string>
+    <string name="hb_g_amarilla">Переменное · жёлтый рюкзак</string>
+    <string name="hb_ideal">в идеале до %1$d %%</string>
+    <string name="hb_baja">сократить на %1$s</string>
+    <string name="hb_va_bien">в норме</string>
+    <string name="hb_cuota_fija">фикс. платёж</string>
 </resources>

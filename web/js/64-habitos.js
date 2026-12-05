@@ -7,8 +7,6 @@
  *   · en qué gastas de más (al mes y al año);
  *   · un plan de 4 semanas para ajustar los bolsillos que más se pasan, hábitos que sostienen y consejos para ti.
  * ====================================================================== */
-/** Lo sano de cada bolsillo de gasto, como parte del ingreso (los mismos del diagnóstico). */
-const SANO_GASTO = { hogar: 0.35, alimentacion: 0.15, transporte: 0.15, salud: 0.1, educacion: 0.15, familia: 0.1, deudas: 0.3, diversion: 0.1, compras: 0.05, suscripciones: 0.03, hormiga: 0.03, otro: 0.1 };
 
 /** Las cifras del periodo: por mes, para cualquier informe. */
 function habitosDatos(meses) {
@@ -17,12 +15,20 @@ function habitosDatos(meses) {
   const s = sumar(dias.flatMap(movsDe));
   const ing = s.ing / n, verde = s.mochila.verde / n, amarilla = s.mochila.amarilla / n, reserva = cuotaReserva();
   const fondo = sumar(diasConMovs().filter(f => f <= hoyI).flatMap(movsDe)).cat["aho:emergencia"] || 0;
-  const filas = categorias("gas", true).map(([c, nom]) => {
-    const real = (s.cat["gas:" + c] || 0) / n, sano = SANO_GASTO[c] ?? 0.1, limite = sano * ing, tope = topesFin()["gas:" + c] || 0;
-    return { c, nom, real, pct: ing ? real / ing : 0, sano, exceso: ing ? Math.max(0, real - limite) : 0, tope,
-      sugerido: ing ? Math.round(Math.min(real || limite, limite) / 1000) * 1000 || Math.round(limite) : tope };
-  }).filter(x => x.real > 0 || x.tope > 0);
-  return { n, ing, verde, amarilla, reserva, fondo, filas, construye: ing ? (s.aho + s.inv) / n / ing : 0, deudas: (s.cat["gas:deudas"] || 0) / n,
+  // Cómo dividir: lo esencial (mochila verde) debe caber en el 50 % de lo que entra y lo variable (amarilla) en el 30 %.
+  // Si una mochila se pasa, el tope baja a cada uno de sus bolsillos en la misma proporción; si cabe, el tope es lo que ya gastas.
+  const mil = v => Math.round(v / 1000) * 1000;
+  const base = categorias("gas", true).map(([c, nom]) => ({ c, nom, real: Math.round((s.cat["gas:" + c] || 0) / n), moch: catDe("gas", c)?.[2] || "amarilla" })).filter(x => x.real > 0);
+  const grupos = [["verde", 0.5], ["amarilla", 0.3]].map(([m, cuota]) => {
+    const xs = base.filter(x => (x.moch === "verde") === (m === "verde")), real = xs.reduce((a, x) => a + x.real, 0), limite = cuota * ing;
+    // Las cuotas de deudas no se pueden recortar de un mes a otro: quedan fijas y el ajuste se reparte entre los demás bolsillos
+    const fijo = xs.filter(x => x.c === "deudas").reduce((a, x) => a + x.real, 0);
+    const f = ing && real > limite ? Math.max(0, limite - fijo) / Math.max(1, real - fijo) : 1;
+    xs.forEach(x => { x.fija = x.c === "deudas"; x.tope = !ing || x.fija ? x.real : mil(x.real * f); x.exceso = Math.max(0, x.real - x.tope); x.pct = ing ? x.real / ing : 0; });
+    return { m, cuota, real, limite, filas: xs.sort((p, q) => q.real - p.real) };
+  });
+  const filas = grupos.flatMap(g => g.filas);
+  return { n, ing, verde, amarilla, reserva, fondo, filas, grupos, construye: ing ? (s.aho + s.inv) / n / ing : 0, deudas: (s.cat["gas:deudas"] || 0) / n,
     basico: verde, completo: verde + amarilla, real: verde + amarilla + reserva, anuales: anualesFin(), conTopes: Object.keys(topesFin()).some(k => k.startsWith("gas:")) };
 }
 
@@ -31,17 +37,19 @@ window.habitosInforme = function (meses) {
   if (!d.ing && !d.completo) return `<p class="vacio">Anota tus ingresos y gastos de cada día para ver tu costo de vida y tu plan de hábitos.</p>`;
   const mesesFondo = d.basico ? d.fondo / d.basico : 0;
   const costo = `<h3 class="hb-h">Tu costo de vida</h3>
-    <div class="hb-kpis"><div><span>Básico (lo esencial)</span><b>${plata(d.basico)}</b></div><div><span>Completo (esencial + variable)</span><b>${plata(d.completo)}</b></div>
-      <div><span>Gastos del año, por mes</span><b>${plata(d.reserva)}</b></div><div class="real"><span>Costo de vida real</span><b>${plata(d.real)}</b>${d.ing ? `<small>Es el ${P(d.real / d.ing)} de lo que entra</small>` : ""}</div></div>
+    <div class="hb-kpis"><div><span>Básico (lo esencial)</span><b>${plata(Math.round(d.basico))}</b></div><div><span>Completo (esencial + variable)</span><b>${plata(Math.round(d.completo))}</b></div>
+      <div><span>Gastos del año, por mes</span><b>${plata(Math.round(d.reserva))}</b></div><div class="real"><span>Costo de vida real</span><b>${plata(Math.round(d.real))}</b>${d.ing ? `<small>Es el ${P(d.real / d.ing)} de lo que entra</small>` : ""}</div></div>
     <p class="hb-nota">Tu fondo de emergencia cubre <b>${(Math.round(mesesFondo * 10) / 10).toLocaleString(ascLocale)} meses</b> de lo esencial (meta: de 3 a 6).</p>`;
-  const division = d.ing ? `<h3 class="hb-h">Cómo dividir tus gastos</h3><p class="hb-nota">Cada bolsillo frente a lo sano para tu ingreso, y el tope que te sugerimos.</p>
-    <table class="hb-t"><thead><tr><th>Bolsillo</th><th class="n">Al mes</th><th class="n">De tu ingreso</th><th class="n">Sano</th><th class="n">Tope sugerido</th></tr></thead><tbody>
-    ${d.filas.sort((a, b) => b.real - a.real).map(x => `<tr class="${x.exceso > 0 ? "alto" : ""}"><td>${esc(x.nom)}</td><td class="n">${plata(x.real)}</td><td class="n">${P(x.pct)}</td><td class="n">${P(x.sano)}</td><td class="n"><b>${plata(x.sugerido)}</b></td></tr>`).join("")}</tbody></table>` : "";
-  const demas = d.filas.filter(x => x.exceso > 0).sort((a, b) => b.exceso - a.exceso);
-  const enDemas = d.ing ? `<h3 class="hb-h">En qué gastas de más</h3>${demas.length ? `<ul class="hb-l">${demas.map(x => `<li><b>${esc(x.nom)}</b>: ${plata(x.exceso)} de más al mes (${plata(x.exceso * 12)} al año).</li>`).join("")}</ul>` : `<p>Ningún bolsillo pasa de lo sano. ¡Bien!</p>`}` : "";
+  const division = d.ing ? `<h3 class="hb-h">Cómo dividir tus gastos</h3><p class="hb-nota">Lo esencial debe caber en el 50 % de lo que entra y lo variable en el 30 % (el 20 % restante es para tu futuro). Si una mochila se pasa, su tope baja a cada bolsillo en la misma proporción; las cuotas de deudas quedan fijas.</p>
+    <table class="hb-t"><thead><tr><th>Bolsillo</th><th class="n">Al mes</th><th class="n">De tu ingreso</th><th class="n">Tope sugerido</th><th class="n">Ajuste</th></tr></thead>
+    ${d.grupos.filter(g => g.filas.length).map(g => { const pasa = g.real > g.limite;
+      return `<tbody><tr class="hb-g"><th>${g.m === "verde" ? "Lo esencial · mochila verde" : "Lo variable · mochila amarilla"} <small>ideal hasta ${P(g.cuota)}</small></th><td class="n">${plata(g.real)}</td><td class="n ${pasa ? "mal" : ""}">${P(g.real / d.ing)}</td><td class="n">${plata(pasa ? Math.round(g.limite / 1000) * 1000 : g.real)}</td><td class="n ${pasa ? "mal" : "bien"}">${pasa ? "baja " + plata(Math.round((g.real - g.limite) / 1000) * 1000) : "va bien"}</td></tr>
+        ${g.filas.map(x => `<tr><td>${esc(x.nom)}</td><td class="n">${plata(x.real)}</td><td class="n">${P(x.pct)}</td><td class="n"><b>${plata(x.tope)}</b></td><td class="n ${x.exceso >= 1000 ? "mal" : "suave"}">${x.fija ? "cuota fija" : x.exceso >= 1000 ? "baja " + plata(x.exceso) : "—"}</td></tr>`).join("")}</tbody>`; }).join("")}</table>` : "";
+  const demas = d.filas.filter(x => x.exceso >= 1000).sort((a, b) => b.exceso - a.exceso);
+  const enDemas = d.ing ? `<h3 class="hb-h">En qué gastas de más</h3>${demas.length ? `<ul class="hb-l">${demas.map(x => `<li><b>${esc(x.nom)}</b>: ${plata(x.exceso)} de más al mes (${plata(x.exceso * 12)} al año).</li>`).join("")}</ul>` : `<p>Tus dos mochilas caben en lo sano. ¡Bien!</p>`}` : "";
   // Plan de 4 semanas para los (hasta) tres bolsillos que más se pasan
   const sem = v => Math.round(v / 4.33 / 100) * 100, red = v => Math.round(v / 100) * 100;
-  const plan = demas.slice(0, 3).map(x => { const meta = Math.max(x.sano * d.ing, x.real * 0.75);
+  const plan = demas.slice(0, 3).map(x => { const meta = x.tope;
     return `<div class="hb-plan"><h4>${esc(x.nom)}</h4><ol>
       <li><b>Semana 1 · Observa:</b> anota cada gasto de ${esc(x.nom.toLowerCase())} sin cambiar nada (unos ${plata(sem(x.real))} por semana).</li>
       <li><b>Semana 2 · Baja 10 %:</b> no pases de ${plata(red(sem(x.real) * 0.9))}.</li>
@@ -54,11 +62,11 @@ window.habitosInforme = function (meses) {
     <li><b>Revisión del domingo:</b> 10 minutos para mirar tu montaña y ajustar los topes de la semana.</li>
     <li>${d.anuales.length ? `<b>Gastos del año:</b> aparta ${plata(d.reserva)} al mes en la Reserva del año.` : `<b>Gastos del año:</b> registra el SOAT, la matrícula o el predial para que no te tomen por sorpresa.`}</li></ul>`;
   const k = [];
-  if (d.ing && d.real > d.ing) k.push(`Tu vida cuesta ${plata(d.real - d.ing)} más de lo que entra cada mes. Empieza por la mochila amarilla y por un fijo que puedas negociar.`);
+  if (d.ing && d.real > d.ing) k.push(`Tu vida cuesta ${plata(Math.round(d.real - d.ing))} más de lo que entra cada mes. Empieza por la mochila amarilla y por un fijo que puedas negociar.`);
   if (d.ing && d.verde / d.ing > 0.5) k.push(`Lo esencial se lleva el ${P(d.verde / d.ing)} (sano: hasta 50 %). Renegocia un fijo: arriendo, plan de celular o una deuda.`);
   if (d.ing && d.amarilla / d.ing > 0.3) k.push(`Lo variable se lleva el ${P(d.amarilla / d.ing)} (sano: hasta 30 %). Pon topes a Diversión, Compras y Gastos hormiga.`);
   if (d.ing && d.construye < 0.2) k.push(`Construyes el ${P(d.construye)} de lo que entra (meta: 20 %). Aparta ${plata(red(faltaConstruir))} más cada mes.`);
-  if (d.basico && mesesFondo < 3) k.push(`Llena tu fondo de emergencia: te faltan ${plata(3 * d.basico - d.fondo)} para cubrir 3 meses de lo esencial.`);
+  if (d.basico && mesesFondo < 3) k.push(`Llena tu fondo de emergencia: te faltan ${plata(Math.round(3 * d.basico - d.fondo))} para cubrir 3 meses de lo esencial.`);
   if (d.ing && d.deudas / d.ing > 0.3) k.push(`Las deudas se llevan el ${P(d.deudas / d.ing)} (sano: hasta 30 %). Revisa tu plan en Salir de deudas.`);
   if (!d.conTopes) k.push("Ponle tope a cada bolsillo de gastos: así sabes si te alcanza antes de gastar.");
   if (!k.length) k.push("Vas muy bien: mantén tus topes y sube tu inversión poco a poco.");
@@ -70,7 +78,7 @@ window.cssHabitosInforme = `.hb-h{font:600 15px "Roboto Serif",Georgia,serif;col
   .hb-kpis span{font-size:11.5px;color:#5A666B}.hb-kpis b{font:600 16px Roboto,sans-serif;font-variant-numeric:tabular-nums}.hb-kpis small{font-size:11.5px;color:#5A666B}
   .hb-kpis .real{background:#F3EDE0;border-color:#C9AE84}.hb-nota{margin:8px 0;color:#3A4448}
   .hb-t{width:100%;border-collapse:collapse;font-size:12.5px}.hb-t th{text-align:left;font-weight:600;color:#5A666B;border-bottom:1px solid #DCE2E4;padding:5px 6px}
-  .hb-t td{padding:5px 6px;border-bottom:1px solid #EEF1F2}.hb-t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.hb-t tr.alto td{color:#B3261E}
+  .hb-t td{padding:5px 6px;border-bottom:1px solid #EEF1F2}.hb-t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.hb-t td.mal{color:#B3261E;font-weight:600}.hb-t td.bien{color:#2E7D52}.hb-t td.suave{color:#8A9498}.hb-t .hb-g th,.hb-t .hb-g td{padding-top:12px;border-bottom:1px solid #CFC6B4;font-weight:600}.hb-t .hb-g th{font:600 13px "Roboto Serif",Georgia,serif}.hb-t .hb-g small{font:400 11px Roboto,sans-serif;color:#5A666B;margin-left:6px}.hb-t tbody tr:not(.hb-g) td:first-child{padding-left:18px}
   .hb-l{margin:0;padding-left:20px;display:grid;gap:5px}.hb-planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
   .hb-plan{break-inside:avoid;border:1px solid #DCE2E4;border-radius:12px;padding:10px 12px}.hb-plan h4{margin:0 0 4px;font:600 14px "Roboto Serif",Georgia,serif}.hb-plan ol{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12.5px}
   @media (max-width:640px){.hb-kpis{grid-template-columns:1fr 1fr}}`;

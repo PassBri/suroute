@@ -3548,7 +3548,7 @@
     <string name="hb_pct">É %1$d %% do que entra</string>
     <string name="hb_fondo">Seu fundo de emergência cobre %1$s meses do essencial (meta: de 3 a 6).</string>
     <string name="hb_div_t">Como dividir seus gastos</string>
-    <string name="hb_div_d">Cada bolso frente ao que é saudável para sua renda, e o teto que sugerimos.</string>
+    <string name="hb_div_d">O essencial deve caber em 50 % do que entra e o variável em 30 % (os 20 % restantes são para o seu futuro). Se uma mochila passa do limite, o teto baixa em cada bolso na mesma proporção; as parcelas de dívidas ficam fixas.</string>
     <string name="hb_c_bolsillo">Bolso</string>
     <string name="hb_c_real">Por mês</string>
     <string name="hb_c_pct">Da sua renda</string>
@@ -3556,7 +3556,7 @@
     <string name="hb_c_tope">Teto sugerido</string>
     <string name="hb_demas_t">Onde você gasta demais</string>
     <string name="hb_demas_item">%1$s: %2$s a mais por mês (%3$s por ano).</string>
-    <string name="hb_demas_no">Nenhum bolso passa do saudável. Muito bem!</string>
+    <string name="hb_demas_no">Suas duas mochilas cabem no saudável. Muito bem!</string>
     <string name="hb_plan_t">Plano de 4 semanas para ajustar seus hábitos</string>
     <string name="hb_sem1">Semana 1 · Observe: anote cada gasto sem mudar nada (cerca de %1$s por semana).</string>
     <string name="hb_sem2">Semana 2 · Reduza 10 %%: não passe de %1$s.</string>
@@ -3666,4 +3666,11 @@
     <string name="bo_pdf_c_pct">Do que entra</string>
     <string name="bo_pdf_c_tope">Limite ou meta</string>
     <string name="bo_pdf_c_avance">Progresso</string>
+    <string name="hb_c_ajuste">Ajuste</string>
+    <string name="hb_g_verde">O essencial · mochila verde</string>
+    <string name="hb_g_amarilla">O variável · mochila amarela</string>
+    <string name="hb_ideal">ideal até %1$d %%</string>
+    <string name="hb_baja">baixe %1$s</string>
+    <string name="hb_va_bien">vai bem</string>
+    <string name="hb_cuota_fija">parcela fixa</string>
 </resources>

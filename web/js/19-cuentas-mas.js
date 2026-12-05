@@ -1431,7 +1431,7 @@ Object.assign(ACC, {
       <p class="suave">Elige el periodo y lo que quieres que lleve. Se abre listo para «Guardar como PDF».</p>
       <fieldset class="dif-periodo"><legend>Periodo</legend>${[["", "Últimos 12 meses"], ...anios.map(a => [a + "-", "Año " + a])].map(([v, t], i) => `<label class="dif-chip"><input type="radio" name="pref" value="${v}" ${i ? "" : "checked"}><span>${t}</span></label>`).join("")}</fieldset>
       <fieldset class="dif-secs"><legend>Contenido <span><button type="button" class="enlace" data-todas="1">Todo</button> · <button type="button" class="enlace" data-todas="0">Nada</button></span></legend>
-        ${SECCIONES_INFORME.map(([k, t, ay]) => `<label class="dif-sec"><input type="checkbox" name="sec" value="${k}" ${elegidas.includes(k) ? "checked" : ""}><span><b>${t}</b><small>${ay}</small></span></label>`).join("")}</fieldset>
+        ${PARTES_INFORME.map(([pt, ks], n) => `<p class="dif-parte"><span>Parte ${n + 1}</span>${pt}</p>` + SECCIONES_INFORME.filter(x => ks.includes(x[0])).map(([k, t, ay]) => `<label class="dif-sec"><input type="checkbox" name="sec" value="${k}" ${elegidas.includes(k) ? "checked" : ""}><span><b>${t}</b><small>${ay}</small></span></label>`).join("")).join("")}</fieldset>
       <p class="dif-aviso" hidden>Elige al menos una sección.</p>
       <p class="dif-firmas"><button type="button" class="enlace" data-firmas>${ic("editar")} Firmas y nombre del titular</button></p>
       <div class="botones"><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit" autofocus>${ic("descargar")} Descargar <span class="dif-n"></span></button></div></form>`;

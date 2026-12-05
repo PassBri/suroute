@@ -3552,7 +3552,7 @@
     <string name="hb_pct">إنها %1$d٪ مما يدخل</string>
     <string name="hb_fondo">يغطي صندوق طوارئك %1$s أشهر من الضروريات (الهدف: من 3 إلى 6).</string>
     <string name="hb_div_t">كيف تقسّم مصروفاتك</string>
-    <string name="hb_div_d">كل جيب مقارنةً بالنسبة الصحية لدخلك، والحد الذي نقترحه.</string>
+    <string name="hb_div_d">يجب أن تتسع الأساسيات في 50% مما يدخل والمتغيرات في 30% (و20% الباقية لمستقبلك). إذا تجاوزت حقيبة حدها، ينخفض سقف كل جيب فيها بالنسبة نفسها؛ وتبقى أقساط الديون ثابتة.</string>
     <string name="hb_c_bolsillo">الجيب</string>
     <string name="hb_c_real">شهريًا</string>
     <string name="hb_c_pct">من دخلك</string>
@@ -3560,7 +3560,7 @@
     <string name="hb_c_tope">الحد المقترح</string>
     <string name="hb_demas_t">أين تنفق أكثر من اللازم</string>
     <string name="hb_demas_item">%1$s: %2$s زيادة في الشهر (%3$s في السنة).</string>
-    <string name="hb_demas_no">لا يتجاوز أي جيب النسبة الصحية. أحسنت!</string>
+    <string name="hb_demas_no">حقيبتاك ضمن الحد الصحي. أحسنت!</string>
     <string name="hb_plan_t">خطة 4 أسابيع لضبط عاداتك</string>
     <string name="hb_sem1">الأسبوع 1 · راقب: سجّل كل مصروف دون تغيير شيء (نحو %1$s في الأسبوع).</string>
     <string name="hb_sem2">الأسبوع 2 · خفّض 10٪: لا تتجاوز %1$s.</string>
@@ -3670,4 +3670,11 @@
     <string name="bo_pdf_c_pct">مما يدخل</string>
     <string name="bo_pdf_c_tope">الحد أو الهدف</string>
     <string name="bo_pdf_c_avance">التقدم</string>
+    <string name="hb_c_ajuste">التعديل</string>
+    <string name="hb_g_verde">الأساسيات · الحقيبة الخضراء</string>
+    <string name="hb_g_amarilla">المتغيرات · الحقيبة الصفراء</string>
+    <string name="hb_ideal">المثالي حتى %1$d%%</string>
+    <string name="hb_baja">خفّض %1$s</string>
+    <string name="hb_va_bien">جيد</string>
+    <string name="hb_cuota_fija">قسط ثابت</string>
 </resources>

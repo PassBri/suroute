@@ -454,10 +454,14 @@ struct InformeVista: View {
                 .pickerStyle(.menu)
             }
             Section {
-                ForEach(InformeFin.secciones, id: \.self) { k in
-                    let (t, ay) = InformeFin.sec(k)
-                    Toggle(isOn: Binding(get: { secs.contains(k) }, set: { if $0 { secs.insert(k) } else { secs.remove(k) }; url = nil })) {
-                        VStack(alignment: .leading, spacing: 2) { Text(t).font(.subheadline.weight(.medium)); Text(ay).font(.caption).foregroundStyle(Tema.tintaSuave) }
+                // Agrupadas por las cuatro partes del informe, en el orden en que se imprimen
+                ForEach(Array(InformeFin.partes.enumerated()), id: \.offset) { i, ks in
+                    Text(L("inf_parte", i + 1) + " · " + L("inf_parte_\(i + 1)")).font(.footnote.weight(.semibold)).foregroundStyle(Tema.burdeos)
+                    ForEach(ks.filter { InformeFin.secciones.contains($0) }, id: \.self) { k in
+                        let (t, ay) = InformeFin.sec(k)
+                        Toggle(isOn: Binding(get: { secs.contains(k) }, set: { if $0 { secs.insert(k) } else { secs.remove(k) }; url = nil })) {
+                            VStack(alignment: .leading, spacing: 2) { Text(t).font(.subheadline.weight(.medium)); Text(ay).font(.caption).foregroundStyle(Tema.tintaSuave) }
+                        }
                     }
                 }
             } header: {

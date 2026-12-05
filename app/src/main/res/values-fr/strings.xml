@@ -3548,7 +3548,7 @@
     <string name="hb_pct">C’est %1$d %% de ce qui entre</string>
     <string name="hb_fondo">Ton fonds d’urgence couvre %1$s mois d’essentiel (objectif : de 3 à 6).</string>
     <string name="hb_div_t">Comment répartir tes dépenses</string>
-    <string name="hb_div_d">Chaque poche face à ce qui est sain pour ton revenu, et le plafond que nous suggérons.</string>
+    <string name="hb_div_d">L’essentiel doit tenir dans 50 % de ce qui rentre et le variable dans 30 % (les 20 % restants sont pour ton avenir). Si un sac dépasse, son plafond baisse pour chaque poche dans la même proportion ; les mensualités de dettes restent fixes.</string>
     <string name="hb_c_bolsillo">Poche</string>
     <string name="hb_c_real">Par mois</string>
     <string name="hb_c_pct">De ton revenu</string>
@@ -3556,7 +3556,7 @@
     <string name="hb_c_tope">Plafond suggéré</string>
     <string name="hb_demas_t">Où tu dépenses trop</string>
     <string name="hb_demas_item">%1$s : %2$s de trop par mois (%3$s par an).</string>
-    <string name="hb_demas_no">Aucune poche ne dépasse le niveau sain. Bravo !</string>
+    <string name="hb_demas_no">Tes deux sacs tiennent dans le sain. Bravo !</string>
     <string name="hb_plan_t">Plan de 4 semaines pour ajuster tes habitudes</string>
     <string name="hb_sem1">Semaine 1 · Observe : note chaque dépense sans rien changer (environ %1$s par semaine).</string>
     <string name="hb_sem2">Semaine 2 · Baisse de 10 %% : ne dépasse pas %1$s.</string>
@@ -3666,4 +3666,11 @@
     <string name="bo_pdf_c_pct">De ce qui rentre</string>
     <string name="bo_pdf_c_tope">Plafond ou objectif</string>
     <string name="bo_pdf_c_avance">Avancement</string>
+    <string name="hb_c_ajuste">Ajustement</string>
+    <string name="hb_g_verde">L’essentiel · sac vert</string>
+    <string name="hb_g_amarilla">Le variable · sac jaune</string>
+    <string name="hb_ideal">idéal jusqu’à %1$d %%</string>
+    <string name="hb_baja">baisse de %1$s</string>
+    <string name="hb_va_bien">ça va</string>
+    <string name="hb_cuota_fija">mensualité fixe</string>
 </resources>

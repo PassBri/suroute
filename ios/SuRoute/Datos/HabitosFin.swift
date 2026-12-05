@@ -4,9 +4,6 @@ import Foundation
 /// costo de vida, cómo dividir los gastos, en qué se gasta de más, plan de 4 semanas, hábitos y consejos.
 @MainActor
 enum HabitosFin {
-    /// Lo sano de cada bolsillo de gasto, como parte del ingreso (los mismos del diagnóstico).
-    static let sano: [String: Double] = ["hogar": 0.35, "alimentacion": 0.15, "transporte": 0.15, "salud": 0.1, "educacion": 0.15, "familia": 0.1, "deudas": 0.3,
-                                         "diversion": 0.1, "compras": 0.05, "suscripciones": 0.03, "hormiga": 0.03, "otro": 0.1]
     static func html(_ meses: [String]) -> String {
         func esc(_ s: String) -> String { s.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;") }
         func g(_ k: String, _ a: CVarArg...) -> String { esc(String(format: L(k), arguments: a)) }
@@ -27,14 +24,22 @@ enum HabitosFin {
         if ing == 0 && completo == 0 { return "<p class=\"vacio\">\(g("hb_vacio"))</p>" }
         let construye = ing > 0 ? ((tot["aho"] ?? 0) + (tot["inv"] ?? 0)) / n / ing : 0
         let deudas = (cat["gas:deudas"] ?? 0) / n, mesesFondo = basico > 0 ? fondo / basico : 0
-        let filas: [(nom: String, real: Double, sano: Double, exceso: Double, sugerido: Double)] = gasCats.compactMap { c in
-            let r = (cat["gas:\(c)"] ?? 0) / n; guard r > 0 else { return nil }
-            let s = sano[c] ?? 0.1, lim = s * ing
-            return (TipoMov.gas.nombreCat(c), r, s, ing > 0 ? max(0, r - lim) : 0, ing > 0 ? max(lim > 0 ? 1000 : 0, (min(r, lim) / 1000).rounded() * 1000) : 0)
+        // Cómo dividir (igual que la web): lo esencial cabe en el 50 % de lo que entra y lo variable en el 30 %. Si una mochila se pasa,
+        // el tope baja a cada bolsillo en la misma proporción; las cuotas de deudas quedan fijas.
+        func mil(_ v: Double) -> Double { (v / 1000).rounded() * 1000 }
+        struct Fila { let c: String, nom: String, real: Double, verde: Bool; var tope = 0.0; var fija: Bool { c == "deudas" }; var exceso: Double { max(0, real - tope) } }
+        struct Grupo { let verde: Bool, cuota: Double, real: Double, limite: Double, filas: [Fila] }
+        let base = gasCats.map { c in Fila(c: c, nom: TipoMov.gas.nombreCat(c), real: ((cat["gas:\(c)"] ?? 0) / n).rounded(), verde: Mochilas.de(c) == "verde") }.filter { $0.real > 0 }
+        let grupos: [Grupo] = [(true, 0.5), (false, 0.3)].map { v, cuota in
+            var xs = base.filter { $0.verde == v }; let real = xs.reduce(0) { $0 + $1.real }, limite = cuota * ing, fijo = xs.filter { $0.fija }.reduce(0) { $0 + $1.real }
+            let f = ing > 0 && real > limite ? max(0, limite - fijo) / max(1, real - fijo) : 1
+            for i in xs.indices { xs[i].tope = ing == 0 || xs[i].fija ? xs[i].real : mil(xs[i].real * f) }
+            return Grupo(verde: v, cuota: cuota, real: real, limite: limite, filas: xs.sorted { $0.real > $1.real })
         }
+        let filas = grupos.flatMap { $0.filas }
         var h = "<h3 class=\"hb-h\">\(g("hb_costo_t"))</h3><div class=\"hb-kpis\">"
-        for (k, v) in [("hb_basico", basico), ("hb_completo", completo), ("hb_anual", reserva)] { h += "<div><span>\(g(k))</span><b>\(esc(P(v)))</b></div>" }
-        h += "<div class=\"real\"><span>\(g("hb_real"))</span><b>\(esc(P(real)))</b>\(ing > 0 ? "<small>\(g("hb_pct", pct(real / ing)))</small>" : "")</div></div>"
+        for (k, v) in [("hb_basico", basico), ("hb_completo", completo), ("hb_anual", reserva)] { h += "<div><span>\(g(k))</span><b>\(esc(P(v.rounded())))</b></div>" }
+        h += "<div class=\"real\"><span>\(g("hb_real"))</span><b>\(esc(P(real.rounded())))</b>\(ing > 0 ? "<small>\(g("hb_pct", pct(real / ing)))</small>" : "")</div></div>"
         h += "<p class=\"hb-nota\">\(g("hb_fondo", String(format: "%.1f", mesesFondo)))</p>"
         var k: [String] = []
         if ing > 0 && real > ing { k.append(g("hb_k_deficit", P(real - ing))) }
@@ -48,18 +53,24 @@ enum HabitosFin {
         h += "<h3 class=\"hb-h\">\(g("hb_consejos_t"))</h3><ul class=\"hb-l\">" + k.map { "<li>\($0)</li>" }.joined() + "</ul>"
         if ing > 0 {
             h += "<h3 class=\"hb-h\">\(g("hb_div_t"))</h3><p class=\"hb-nota\">\(g("hb_div_d"))</p><table class=\"hb-t\"><thead><tr><th>\(g("hb_c_bolsillo"))</th>"
-                + ["hb_c_real", "hb_c_pct", "hb_c_sano", "hb_c_tope"].map { "<th class=\"n\">\(g($0))</th>" }.joined() + "</tr></thead><tbody>"
-            for x in filas.sorted(by: { $0.real > $1.real }) {
-                h += "<tr class=\"\(x.exceso > 0 ? "alto" : "")\"><td>\(esc(x.nom))</td><td class=\"n\">\(esc(P(x.real)))</td><td class=\"n\">\(pct(x.real / ing)) %</td><td class=\"n\">\(pct(x.sano)) %</td><td class=\"n\"><b>\(esc(P(x.sugerido)))</b></td></tr>"
+                + ["hb_c_real", "hb_c_pct", "hb_c_tope", "hb_c_ajuste"].map { "<th class=\"n\">\(g($0))</th>" }.joined() + "</tr></thead>"
+            for gr in grupos where !gr.filas.isEmpty { let pasa = gr.real > gr.limite
+                h += "<tbody><tr class=\"hb-g\"><th>\(g(gr.verde ? "hb_g_verde" : "hb_g_amarilla")) <small>\(g("hb_ideal", pct(gr.cuota)))</small></th><td class=\"n\">\(esc(P(gr.real)))</td><td class=\"n \(pasa ? "mal" : "")\">\(pct(gr.real / ing)) %</td>"
+                    + "<td class=\"n\">\(esc(P(pasa ? mil(gr.limite) : gr.real)))</td><td class=\"n \(pasa ? "mal" : "bien")\">\(pasa ? g("hb_baja", P(mil(gr.real - gr.limite))) : g("hb_va_bien"))</td></tr>"
+                for x in gr.filas {
+                    h += "<tr><td>\(esc(x.nom))</td><td class=\"n\">\(esc(P(x.real)))</td><td class=\"n\">\(pct(x.real / ing)) %</td><td class=\"n\"><b>\(esc(P(x.tope)))</b></td>"
+                        + "<td class=\"n \(x.exceso >= 1000 ? "mal" : "suave")\">\(x.fija ? g("hb_cuota_fija") : x.exceso >= 1000 ? g("hb_baja", P(x.exceso)) : "—")</td></tr>"
+                }
+                h += "</tbody>"
             }
-            h += "</tbody></table>"
-            let demas = filas.filter { $0.exceso > 0 }.sorted { $0.exceso > $1.exceso }
+            h += "</table>"
+            let demas = filas.filter { $0.exceso >= 1000 }.sorted { $0.exceso > $1.exceso }
             h += "<h3 class=\"hb-h\">\(g("hb_demas_t"))</h3>"
             h += demas.isEmpty ? "<p>\(g("hb_demas_no"))</p>" : "<ul class=\"hb-l\">" + demas.map { "<li>\(g("hb_demas_item", $0.nom, P($0.exceso), P($0.exceso * 12)))</li>" }.joined() + "</ul>"
             if !demas.isEmpty {
                 func sem(_ v: Double) -> Double { red(v / 4.33) }
                 h += "<h3 class=\"hb-h\">\(g("hb_plan_t"))</h3><div class=\"hb-planes\">"
-                for x in demas.prefix(3) { let meta = max(x.sano * ing, x.real * 0.75)
+                for x in demas.prefix(3) { let meta = x.tope
                     h += "<div class=\"hb-plan\"><h4>\(esc(x.nom))</h4><ol><li>\(g("hb_sem1", P(sem(x.real))))</li><li>\(g("hb_sem2", P(red(sem(x.real) * 0.9))))</li><li>\(g("hb_sem3", P(red(sem(x.real) * 0.8))))</li><li>\(g("hb_sem4", P(sem(meta)), P(red(meta))))</li></ol></div>"
                 }
                 h += "</div>"

@@ -161665,6 +161665,83 @@
     }
    }
   },
+  "hb_baja": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "خفّض %1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ weniger"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "cut %1$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "baja %1$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "baisse de %1$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ घटाएँ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "riduci di %1$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 減らす"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 줄이기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "baixe %1$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "сократить на %1$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "减少 %1$@"
+     }
+    }
+   }
+  },
   "hb_basico": {
    "extractionState": "manual",
    "localizations": {
@@ -161738,6 +161815,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "基本（必需）"
+     }
+    }
+   }
+  },
+  "hb_c_ajuste": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التعديل"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anpassung"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adjustment"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajuste"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajustement"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "समायोजन"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aggiustamento"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "調整"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "조정"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajuste"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Корректировка"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "调整"
      }
     }
    }
@@ -162358,6 +162512,83 @@
     }
    }
   },
+  "hb_cuota_fija": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قسط ثابت"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "feste Rate"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "fixed payment"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "cuota fija"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mensualité fixe"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "तय किस्त"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "rata fissa"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "固定返済"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "고정 상환"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "parcela fixa"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "фикс. платёж"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "固定还款"
+     }
+    }
+   }
+  },
   "hb_demas_item": {
    "extractionState": "manual",
    "localizations": {
@@ -162441,73 +162672,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "لا يتجاوز أي جيب النسبة الصحية. أحسنت!"
+      "value": "حقيبتاك ضمن الحد الصحي. أحسنت!"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Kein Fach liegt über dem gesunden Anteil. Sehr gut!"
+      "value": "Beide Rucksäcke bleiben im gesunden Bereich. Gut so!"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "No pocket goes over the healthy level. Well done!"
+      "value": "Both backpacks fit within healthy limits. Well done!"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ningún bolsillo pasa de lo sano. ¡Bien!"
+      "value": "Tus dos mochilas caben en lo sano. ¡Bien!"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Aucune poche ne dépasse le niveau sain. Bravo !"
+      "value": "Tes deux sacs tiennent dans le sain. Bravo !"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "कोई जेब स्वस्थ सीमा पार नहीं करती। बहुत बढ़िया!"
+      "value": "आपके दोनों थैले सेहतमंद सीमा में हैं। बढ़िया!"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Nessuna tasca supera il livello sano. Ottimo!"
+      "value": "I tuoi due zaini stanno nel sano. Bene!"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "健全な割合を超えるポケットはありません。すばらしい！"
+      "value": "2つのリュックとも健全な範囲です。いいですね！"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "건강한 비율을 넘는 주머니가 없어요. 잘하고 있어요!"
+      "value": "두 가방 모두 건강한 범위 안이에요. 잘했어요!"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Nenhum bolso passa do saudável. Muito bem!"
+      "value": "Suas duas mochilas cabem no saudável. Muito bem!"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ни один карман не выходит за норму. Отлично!"
+      "value": "Оба рюкзака в здоровых пределах. Отлично!"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "没有口袋超出健康比例，做得好！"
+      "value": "你的两个背包都在健康范围内。很好！"
      }
     }
    }
@@ -162595,73 +162826,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "كل جيب مقارنةً بالنسبة الصحية لدخلك، والحد الذي نقترحه."
+      "value": "يجب أن تتسع الأساسيات في 50% مما يدخل والمتغيرات في 30% (و20% الباقية لمستقبلك). إذا تجاوزت حقيبة حدها، ينخفض سقف كل جيب فيها بالنسبة نفسها؛ وتبقى أقساط الديون ثابتة."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Jedes Fach im Vergleich zum gesunden Anteil deines Einkommens und das vorgeschlagene Limit."
+      "value": "Das Wesentliche sollte in 50 % der Einnahmen passen und das Variable in 30 % (die restlichen 20 % sind für deine Zukunft). Überschreitet ein Rucksack das, sinkt sein Limit für jedes Fach im gleichen Verhältnis; Kreditraten bleiben fest."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Each pocket against what's healthy for your income, and the cap we suggest."
+      "value": "Essentials should fit in 50% of what comes in and variable spending in 30% (the remaining 20% is for your future). If a backpack goes over, its cap drops for each pocket in the same proportion; debt payments stay fixed."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Cada bolsillo frente a lo sano para tu ingreso, y el tope que te sugerimos."
+      "value": "Lo esencial debe caber en el 50 % de lo que entra y lo variable en el 30 % (el 20 % restante es para tu futuro). Si una mochila se pasa, su tope baja a cada bolsillo en la misma proporción; las cuotas de deudas quedan fijas."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Chaque poche face à ce qui est sain pour ton revenu, et le plafond que nous suggérons."
+      "value": "L’essentiel doit tenir dans 50 % de ce qui rentre et le variable dans 30 % (les 20 % restants sont pour ton avenir). Si un sac dépasse, son plafond baisse pour chaque poche dans la même proportion ; les mensualités de dettes restent fixes."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "हर जेब आपकी आय के हिसाब से स्वस्थ हिस्से के मुकाबले, और हमारी सुझाई सीमा।"
+      "value": "ज़रूरी खर्च आय के 50% में और बदलते खर्च 30% में समाने चाहिए (बाकी 20% आपके भविष्य के लिए)। अगर कोई थैला सीमा से ऊपर जाए, तो उसकी हर जेब की सीमा उसी अनुपात में घटती है; कर्ज़ की किस्तें तय रहती हैं।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ogni tasca rispetto a ciò che è sano per il tuo reddito, e il tetto che ti suggeriamo."
+      "value": "L’essenziale deve stare nel 50 % di ciò che entra e il variabile nel 30 % (il restante 20 % è per il tuo futuro). Se uno zaino sfora, il suo limite scende per ogni tasca nella stessa proporzione; le rate dei debiti restano fisse."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "各ポケットを収入に対する健全な割合と比べ、おすすめの上限を示します。"
+      "value": "必需の支出は収入の50%、変動する支出は30%に収めましょう（残り20%は将来のため）。リュックが超えたら、各ポケットの上限を同じ割合で下げます。借金の返済額は固定です。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "각 주머니를 수입 대비 건강한 비율과 비교하고, 권장 한도를 보여 줘요."
+      "value": "필수 지출은 수입의 50%, 변동 지출은 30% 안에 들어가야 해요(나머지 20%는 미래를 위해). 가방이 넘치면 각 주머니의 한도를 같은 비율로 낮추고, 부채 상환액은 그대로 둡니다."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Cada bolso frente ao que é saudável para sua renda, e o teto que sugerimos."
+      "value": "O essencial deve caber em 50 % do que entra e o variável em 30 % (os 20 % restantes são para o seu futuro). Se uma mochila passa do limite, o teto baixa em cada bolso na mesma proporção; as parcelas de dívidas ficam fixas."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Каждый карман в сравнении со здоровой долей вашего дохода и предлагаемый лимит."
+      "value": "Необходимое должно укладываться в 50 % поступлений, переменное — в 30 % (оставшиеся 20 % — для вашего будущего). Если рюкзак выходит за предел, лимит каждого кармана снижается в той же пропорции; платежи по долгам остаются неизменными."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "每个口袋与适合你收入的健康比例对比，以及建议上限。"
+      "value": "必需开支应控制在收入的 50% 以内，可变开支在 30% 以内（剩下的 20% 留给未来）。如果某个背包超出，其每个口袋的上限按同一比例下调；债务还款保持不变。"
      }
     }
    }
@@ -162816,6 +163047,160 @@
      "stringUnit": {
       "state": "translated",
       "value": "你的应急基金可支撑 %1$@ 个月的必需开支（目标：3 到 6 个月）。"
+     }
+    }
+   }
+  },
+  "hb_g_amarilla": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المتغيرات · الحقيبة الصفراء"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Das Variable · gelber Rucksack"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Variable · yellow backpack"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lo variable · mochila amarilla"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le variable · sac jaune"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बदलते खर्च · पीला थैला"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il variabile · zaino giallo"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "変動 · 黄色のリュック"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "변동 · 노란 가방"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O variável · mochila amarela"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Переменное · жёлтый рюкзак"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "可变 · 黄色背包"
+     }
+    }
+   }
+  },
+  "hb_g_verde": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الأساسيات · الحقيبة الخضراء"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Das Wesentliche · grüner Rucksack"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Essentials · green backpack"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lo esencial · mochila verde"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L’essentiel · sac vert"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ज़रूरी · हरा थैला"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L’essenziale · zaino verde"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "必需 · 緑のリュック"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "필수 · 초록 가방"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O essencial · mochila verde"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Необходимое · зелёный рюкзак"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "必需 · 绿色背包"
      }
     }
    }
@@ -163278,6 +163663,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "支撑你的习惯"
+     }
+    }
+   }
+  },
+  "hb_ideal": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المثالي حتى %1$ld%%"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ideal bis %1$ld %%"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ideal up to %1$ld%%"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ideal hasta %1$ld %%"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "idéal jusqu’à %1$ld %%"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आदर्श %1$ld%% तक"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ideale fino al %1$ld %%"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "理想は %1$ld%% まで"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이상적: %1$ld%% 이하"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ideal até %1$ld %%"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "в идеале до %1$ld %%"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "理想不超过 %1$ld%%"
      }
     }
    }
@@ -164433,6 +164895,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "第 4 周 · 定下上限：每周 %1$@，每月 %2$@。"
+     }
+    }
+   }
+  },
+  "hb_va_bien": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جيد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "passt"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "on track"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "va bien"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ça va"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ठीक है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "va bene"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "順調"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "괜찮아요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "vai bem"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "в норме"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "良好"
      }
     }
    }

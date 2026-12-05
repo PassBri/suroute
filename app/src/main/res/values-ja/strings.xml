@@ -3548,7 +3548,7 @@
     <string name="hb_pct">収入の %1$d%%</string>
     <string name="hb_fondo">緊急資金で必需の支出を %1$s か月まかなえます（目標：3〜6か月）。</string>
     <string name="hb_div_t">支出の分け方</string>
-    <string name="hb_div_d">各ポケットを収入に対する健全な割合と比べ、おすすめの上限を示します。</string>
+    <string name="hb_div_d">必需の支出は収入の50%、変動する支出は30%に収めましょう（残り20%は将来のため）。リュックが超えたら、各ポケットの上限を同じ割合で下げます。借金の返済額は固定です。</string>
     <string name="hb_c_bolsillo">ポケット</string>
     <string name="hb_c_real">月あたり</string>
     <string name="hb_c_pct">収入に対して</string>
@@ -3556,7 +3556,7 @@
     <string name="hb_c_tope">おすすめ上限</string>
     <string name="hb_demas_t">使いすぎているところ</string>
     <string name="hb_demas_item">%1$s：月 %2$s の使いすぎ（年 %3$s）。</string>
-    <string name="hb_demas_no">健全な割合を超えるポケットはありません。すばらしい！</string>
+    <string name="hb_demas_no">2つのリュックとも健全な範囲です。いいですね！</string>
     <string name="hb_plan_t">習慣を整える4週間プラン</string>
     <string name="hb_sem1">1週目・観察：何も変えずにすべての支出を記録（週およそ %1$s）。</string>
     <string name="hb_sem2">2週目・10%%減らす：%1$s を超えない。</string>
@@ -3666,4 +3666,11 @@
     <string name="bo_pdf_c_pct">収入比</string>
     <string name="bo_pdf_c_tope">上限か目標</string>
     <string name="bo_pdf_c_avance">進み具合</string>
+    <string name="hb_c_ajuste">調整</string>
+    <string name="hb_g_verde">必需 · 緑のリュック</string>
+    <string name="hb_g_amarilla">変動 · 黄色のリュック</string>
+    <string name="hb_ideal">理想は %1$d%% まで</string>
+    <string name="hb_baja">%1$s 減らす</string>
+    <string name="hb_va_bien">順調</string>
+    <string name="hb_cuota_fija">固定返済</string>
 </resources>

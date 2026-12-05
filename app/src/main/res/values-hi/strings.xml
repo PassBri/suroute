@@ -3548,7 +3548,7 @@
     <string name="hb_pct">यह आय का %1$d%% है</string>
     <string name="hb_fondo">आपका आपात कोष ज़रूरी खर्चों के %1$s महीने संभालता है (लक्ष्य: 3 से 6)।</string>
     <string name="hb_div_t">अपने खर्च कैसे बाँटें</string>
-    <string name="hb_div_d">हर जेब आपकी आय के हिसाब से स्वस्थ हिस्से के मुकाबले, और हमारी सुझाई सीमा।</string>
+    <string name="hb_div_d">ज़रूरी खर्च आय के 50% में और बदलते खर्च 30% में समाने चाहिए (बाकी 20% आपके भविष्य के लिए)। अगर कोई थैला सीमा से ऊपर जाए, तो उसकी हर जेब की सीमा उसी अनुपात में घटती है; कर्ज़ की किस्तें तय रहती हैं।</string>
     <string name="hb_c_bolsillo">जेब</string>
     <string name="hb_c_real">हर महीने</string>
     <string name="hb_c_pct">आय का</string>
@@ -3556,7 +3556,7 @@
     <string name="hb_c_tope">सुझाई सीमा</string>
     <string name="hb_demas_t">आप कहाँ ज़्यादा खर्च करते हैं</string>
     <string name="hb_demas_item">%1$s: हर महीने %2$s ज़्यादा (साल में %3$s)।</string>
-    <string name="hb_demas_no">कोई जेब स्वस्थ सीमा पार नहीं करती। बहुत बढ़िया!</string>
+    <string name="hb_demas_no">आपके दोनों थैले सेहतमंद सीमा में हैं। बढ़िया!</string>
     <string name="hb_plan_t">आदतें सुधारने की 4 हफ़्ते की योजना</string>
     <string name="hb_sem1">हफ़्ता 1 · देखें: कुछ बदले बिना हर खर्च लिखें (हफ़्ते में लगभग %1$s)।</string>
     <string name="hb_sem2">हफ़्ता 2 · 10%% घटाएँ: %1$s से ज़्यादा नहीं।</string>
@@ -3666,4 +3666,11 @@
     <string name="bo_pdf_c_pct">आय का</string>
     <string name="bo_pdf_c_tope">सीमा या लक्ष्य</string>
     <string name="bo_pdf_c_avance">प्रगति</string>
+    <string name="hb_c_ajuste">समायोजन</string>
+    <string name="hb_g_verde">ज़रूरी · हरा थैला</string>
+    <string name="hb_g_amarilla">बदलते खर्च · पीला थैला</string>
+    <string name="hb_ideal">आदर्श %1$d%% तक</string>
+    <string name="hb_baja">%1$s घटाएँ</string>
+    <string name="hb_va_bien">ठीक है</string>
+    <string name="hb_cuota_fija">तय किस्त</string>
 </resources>

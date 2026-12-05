@@ -14,10 +14,6 @@ import kotlin.math.roundToInt
  * costo de vida, cómo dividir los gastos, en qué se gasta de más, plan de 4 semanas, hábitos y consejos.
  * Todo sale de lo anotado día a día, de los topes de la montaña y de los gastos del año. */
 
-/** Lo sano de cada bolsillo de gasto, como parte del ingreso (los mismos del diagnóstico). */
-private val SANO = mapOf("hogar" to .35, "alimentacion" to .15, "transporte" to .15, "salud" to .1, "educacion" to .15, "familia" to .1, "deudas" to .3,
-    "diversion" to .1, "compras" to .05, "suscripciones" to .03, "hormiga" to .03, "otro" to .1)
-
 fun habitosInformeHtml(ctx: Context, libro: Libro, meses: List<String>, plata: (Double) -> String): String {
     fun esc(t: String) = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
     fun g(id: Int, vararg a: Any) = esc(ctx.getString(id, *a))
@@ -36,15 +32,23 @@ fun habitosInformeHtml(ctx: Context, libro: Libro, meses: List<String>, plata: (
     val construye = if (ing > 0) (s.aho + s.inv) / n / ing else 0.0
     val deudas = (s.categorias[Tipo.GAS to "deudas"] ?: 0.0) / n
     val mesesFondo = if (basico > 0) fondo / basico else 0.0
-    data class Fila(val nom: String, val real: Double, val sano: Double, val exceso: Double, val sugerido: Double)
-    val filas = Cuentas.categorias(Tipo.GAS, libro.propias, conQuitados = true).map { (c, _) ->
-        val r = (s.categorias[Tipo.GAS to c] ?: 0.0) / n; val sano = SANO[c] ?: .1; val lim = sano * ing
-        Fila(nom(c), r, sano, if (ing > 0) max(0.0, r - lim) else 0.0, if (ing > 0) (Math.round(min(if (r > 0) r else lim, lim) / 1000) * 1000.0).takeIf { it > 0 } ?: lim else libro.topes["gas:$c"] ?: 0.0)
-    }.filter { it.real > 0 }
+    // Cómo dividir (igual que la web): lo esencial cabe en el 50 % de lo que entra y lo variable en el 30 %. Si una mochila se pasa,
+    // el tope baja a cada bolsillo en la misma proporción; las cuotas de deudas quedan fijas.
+    class Fila(val c: String, val nom: String, val real: Double, val verde: Boolean) { var tope = 0.0; val fija get() = c == "deudas"; val exceso get() = max(0.0, real - tope) }
+    fun mil(v: Double) = Math.round(v / 1000) * 1000.0
+    val base = Cuentas.categorias(Tipo.GAS, libro.propias, conQuitados = true).map { (c, mo) -> Fila(c, nom(c), Math.round((s.categorias[Tipo.GAS to c] ?: 0.0) / n).toDouble(), mo == Mochila.VERDE) }.filter { it.real > 0 }
+    data class Grupo(val verde: Boolean, val cuota: Double, val real: Double, val limite: Double, val filas: List<Fila>)
+    val grupos = listOf(true to .5, false to .3).map { (v, cuota) ->
+        val xs = base.filter { it.verde == v }; val real = xs.sumOf { it.real }; val limite = cuota * ing; val fijo = xs.filter { it.fija }.sumOf { it.real }
+        val f = if (ing > 0 && real > limite) max(0.0, limite - fijo) / max(1.0, real - fijo) else 1.0
+        xs.forEach { it.tope = if (ing == 0.0 || it.fija) it.real else mil(it.real * f) }
+        Grupo(v, cuota, real, limite, xs.sortedByDescending { it.real })
+    }
+    val filas = grupos.flatMap { it.filas }
     val sb = StringBuilder()
     sb.append("<h3 class=\"hb-h\">${g(R.string.hb_costo_t)}</h3><div class=\"hb-kpis\">")
-    listOf(R.string.hb_basico to basico, R.string.hb_completo to completo, R.string.hb_anual to reserva).forEach { (id, v) -> sb.append("<div><span>${g(id)}</span><b>${esc(plata(v))}</b></div>") }
-    sb.append("<div class=\"real\"><span>${g(R.string.hb_real)}</span><b>${esc(plata(real))}</b>${if (ing > 0) "<small>${g(R.string.hb_pct, pct(real / ing))}</small>" else ""}</div></div>")
+    listOf(R.string.hb_basico to basico, R.string.hb_completo to completo, R.string.hb_anual to reserva).forEach { (id, v) -> sb.append("<div><span>${g(id)}</span><b>${esc(plata(Math.round(v).toDouble()))}</b></div>") }
+    sb.append("<div class=\"real\"><span>${g(R.string.hb_real)}</span><b>${esc(plata(Math.round(real).toDouble()))}</b>${if (ing > 0) "<small>${g(R.string.hb_pct, pct(real / ing))}</small>" else ""}</div></div>")
     sb.append("<p class=\"hb-nota\">${g(R.string.hb_fondo, "%.1f".format(mesesFondo))}</p>")
     // Consejos
     val k = mutableListOf<String>()
@@ -59,16 +63,22 @@ fun habitosInformeHtml(ctx: Context, libro: Libro, meses: List<String>, plata: (
     sb.append("<h3 class=\"hb-h\">${g(R.string.hb_consejos_t)}</h3><ul class=\"hb-l\">${k.joinToString("") { "<li>$it</li>" }}</ul>")
     if (ing > 0) {
         sb.append("<h3 class=\"hb-h\">${g(R.string.hb_div_t)}</h3><p class=\"hb-nota\">${g(R.string.hb_div_d)}</p><table class=\"hb-t\"><thead><tr><th>${g(R.string.hb_c_bolsillo)}</th>" +
-            listOf(R.string.hb_c_real, R.string.hb_c_pct, R.string.hb_c_sano, R.string.hb_c_tope).joinToString("") { "<th class=\"n\">${g(it)}</th>" } + "</tr></thead><tbody>")
-        filas.sortedByDescending { it.real }.forEach { x -> sb.append("<tr class=\"${if (x.exceso > 0) "alto" else ""}\"><td>${esc(x.nom)}</td><td class=\"n\">${esc(plata(x.real))}</td><td class=\"n\">${pct(x.real / ing)} %</td><td class=\"n\">${pct(x.sano)} %</td><td class=\"n\"><b>${esc(plata(x.sugerido))}</b></td></tr>") }
-        sb.append("</tbody></table>")
-        val demas = filas.filter { it.exceso > 0 }.sortedByDescending { it.exceso }
+            listOf(R.string.hb_c_real, R.string.hb_c_pct, R.string.hb_c_tope, R.string.hb_c_ajuste).joinToString("") { "<th class=\"n\">${g(it)}</th>" } + "</tr></thead>")
+        grupos.filter { it.filas.isNotEmpty() }.forEach { gr -> val pasa = gr.real > gr.limite
+            sb.append("<tbody><tr class=\"hb-g\"><th>${g(if (gr.verde) R.string.hb_g_verde else R.string.hb_g_amarilla)} <small>${g(R.string.hb_ideal, pct(gr.cuota))}</small></th><td class=\"n\">${esc(plata(gr.real))}</td><td class=\"n ${if (pasa) "mal" else ""}\">${pct(gr.real / ing)} %</td>" +
+                "<td class=\"n\">${esc(plata(if (pasa) mil(gr.limite) else gr.real))}</td><td class=\"n ${if (pasa) "mal" else "bien"}\">${if (pasa) g(R.string.hb_baja, plata(mil(gr.real - gr.limite))) else g(R.string.hb_va_bien)}</td></tr>")
+            gr.filas.forEach { x -> sb.append("<tr><td>${esc(x.nom)}</td><td class=\"n\">${esc(plata(x.real))}</td><td class=\"n\">${pct(x.real / ing)} %</td><td class=\"n\"><b>${esc(plata(x.tope))}</b></td>" +
+                "<td class=\"n ${if (x.exceso >= 1000) "mal" else "suave"}\">${if (x.fija) g(R.string.hb_cuota_fija) else if (x.exceso >= 1000) g(R.string.hb_baja, plata(x.exceso)) else "—"}</td></tr>") }
+            sb.append("</tbody>")
+        }
+        sb.append("</table>")
+        val demas = filas.filter { it.exceso >= 1000 }.sortedByDescending { it.exceso }
         sb.append("<h3 class=\"hb-h\">${g(R.string.hb_demas_t)}</h3>")
         sb.append(if (demas.isEmpty()) "<p>${g(R.string.hb_demas_no)}</p>" else "<ul class=\"hb-l\">${demas.joinToString("") { "<li>${g(R.string.hb_demas_item, it.nom, plata(it.exceso), plata(it.exceso * 12))}</li>" }}</ul>")
         if (demas.isNotEmpty()) {
             fun sem(v: Double) = red(v / 4.33)
             sb.append("<h3 class=\"hb-h\">${g(R.string.hb_plan_t)}</h3><div class=\"hb-planes\">")
-            demas.take(3).forEach { x -> val meta = max(x.sano * ing, x.real * .75)
+            demas.take(3).forEach { x -> val meta = x.tope
                 sb.append("<div class=\"hb-plan\"><h4>${esc(x.nom)}</h4><ol><li>${g(R.string.hb_sem1, plata(sem(x.real)))}</li><li>${g(R.string.hb_sem2, plata(red(sem(x.real) * .9)))}</li>" +
                     "<li>${g(R.string.hb_sem3, plata(red(sem(x.real) * .8)))}</li><li>${g(R.string.hb_sem4, plata(sem(meta)), plata(red(meta)))}</li></ol></div>") }
             sb.append("</div>")

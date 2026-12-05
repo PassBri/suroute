@@ -584,7 +584,10 @@ fun DialogoInforme(libro: Libro, onCerrar: () -> Unit, onListo: () -> Unit) {
                     TextButton({ secs = InformeFinanciero.SECCIONES.toSet() }) { Text(tx.t("todo")) }
                     TextButton({ secs = emptySet() }) { Text(tx.t("nada")) }
                 }
-                InformeFinanciero.SECCIONES.forEach { k ->
+                // Agrupadas por las cuatro partes del informe, en el orden en que se imprimen
+                InformeFinanciero.PARTES.forEachIndexed { i, ks -> Text(ctx.getString(R.string.inf_parte, i + 1) + " · " + ctx.getString(listOf(R.string.inf_parte_1, R.string.inf_parte_2, R.string.inf_parte_3, R.string.inf_parte_4)[i]),
+                    Modifier.padding(top = 10.dp, bottom = 2.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                ks.filter { it in InformeFinanciero.SECCIONES }.forEach { k ->
                     val (t, ay) = tx.sec(k); val on = k in secs
                     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Checkbox) { secs = if (on) secs - k else secs + k }, verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(on, null)
@@ -593,7 +596,7 @@ fun DialogoInforme(libro: Libro, onCerrar: () -> Unit, onListo: () -> Unit) {
                             Text(ay, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
-                }
+                } }
                 if (secs.isEmpty()) Text(tx.t("eligeUna"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 Spacer(Modifier.height(8.dp))
                 com.rutaalacima.app.ui.components.BotonFirmas("fin", conTexto = true)
