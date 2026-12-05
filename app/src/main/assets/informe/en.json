@@ -32,6 +32,10 @@
 "Your financial mountain",
 "The five bags and each pocket against its cap or goal"
 ],
+"habitos": [
+"Cost of living and habits",
+"What your life costs, how to split your spending, where you overspend and a 4-week plan"
+],
 "salud": [
 "Financial health cards",
 "Each indicator with its target, status and what to do"
@@ -415,5 +419,6 @@
 "secBru": "Compass 1·9·81",
 "secFin": "Financial Ascent"
 },
-"montana": "Your financial mountain"
+"montana": "Your financial mountain",
+"habitos": "Cost of living and habits"
 }

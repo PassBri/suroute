@@ -32,6 +32,10 @@
 "Tu montaña financiera",
 "Los cinco bolsos y cada bolsillo frente a su tope o su meta"
 ],
+"habitos": [
+"Costo de vida y hábitos",
+"Cuánto cuesta tu vida, cómo dividir tus gastos, en qué gastas de más y un plan de 4 semanas"
+],
 "salud": [
 "Tarjetas de salud financiera",
 "Cada indicador con su meta, su estado y qué hacer"
@@ -415,5 +419,6 @@
 "secBru": "Brújula 1·9·81",
 "secFin": "Ascenso financiero"
 },
-"montana": "Tu montaña financiera"
+"montana": "Tu montaña financiera",
+"habitos": "Costo de vida y hábitos"
 }

@@ -32,6 +32,10 @@
 "Ta montagne financière",
 "Les cinq sacs et chaque poche face à son plafond ou son objectif"
 ],
+"habitos": [
+"Coût de la vie et habitudes",
+"Ce que coûte ta vie, comment répartir tes dépenses, où tu dépenses trop et un plan de 4 semaines"
+],
 "salud": [
 "Fiches de santé financière",
 "Chaque indicateur avec son objectif, son état et quoi faire"
@@ -415,5 +419,6 @@
 "secBru": "Boussole 1·9·81",
 "secFin": "Ascension financière"
 },
-"montana": "Ta montagne financière"
+"montana": "Ta montagne financière",
+"habitos": "Coût de la vie et habitudes"
 }

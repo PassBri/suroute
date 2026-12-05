@@ -32,6 +32,10 @@
 "Dein finanzieller Berg",
 "Die fünf Taschen und jedes Fach im Vergleich zu Limit oder Ziel"
 ],
+"habitos": [
+"Lebenshaltungskosten und Gewohnheiten",
+"Was dein Leben kostet, wie du Ausgaben aufteilst, wo du zu viel ausgibst und ein 4-Wochen-Plan"
+],
 "salud": [
 "Karten zur finanziellen Gesundheit",
 "Jeder Indikator mit Ziel, Status und was zu tun ist"
@@ -415,5 +419,6 @@
 "secBru": "Kompass 1·9·81",
 "secFin": "Finanzieller Aufstieg"
 },
-"montana": "Dein finanzieller Berg"
+"montana": "Dein finanzieller Berg",
+"habitos": "Lebenshaltungskosten und Gewohnheiten"
 }

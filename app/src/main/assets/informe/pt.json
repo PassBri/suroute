@@ -32,6 +32,10 @@
 "Sua montanha financeira",
 "As cinco bolsas e cada bolso frente ao seu teto ou meta"
 ],
+"habitos": [
+"Custo de vida e hábitos",
+"Quanto custa sua vida, como dividir seus gastos, onde gasta demais e um plano de 4 semanas"
+],
 "salud": [
 "Cartões de saúde financeira",
 "Cada indicador com sua meta, seu estado e o que fazer"
@@ -415,5 +419,6 @@
 "secBru": "Bússola 1·9·81",
 "secFin": "Ascensão financeira"
 },
-"montana": "Sua montanha financeira"
+"montana": "Sua montanha financeira",
+"habitos": "Custo de vida e hábitos"
 }

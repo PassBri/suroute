@@ -6,7 +6,7 @@ import WebKit
 /// Los textos están en informe/<idioma>.json (los mismos archivos de Android).
 @MainActor
 enum InformeFin {
-    static let secciones = ["resumen", "balance", "meses", "grafica", "montana", "salud", "fijos", "metas", "hitos", "deudas", "patrimonio", "negocio", "diagnostico"]
+    static let secciones = ["resumen", "balance", "meses", "grafica", "montana", "habitos", "salud", "fijos", "metas", "hitos", "deudas", "patrimonio", "negocio", "diagnostico"]
     private static let claveSecs = "informe_fin_secs"
     static var elegidas: Set<String> {
         get { let v = (UserDefaults.standard.string(forKey: claveSecs) ?? "").split(separator: ",").map(String.init).filter { secciones.contains($0) }; return v.isEmpty ? Set(secciones) : Set(v) }
@@ -181,6 +181,7 @@ enum InformeFin {
         }
 
         if si("montana") { s += h2(t("montana")) + Bolsos.informeHtml(meses) }
+        if si("habitos") { s += h2(t("habitos")) + Habitos.html(meses) }
 
         if si("salud") {
             s += h2(t("salud"))

@@ -156044,6 +156044,2932 @@
     }
    }
   },
+  "hb_anual": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مصروفات السنة، شهريًا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jahresausgaben pro Monat"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Yearly expenses, per month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gastos del año, por mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dépenses annuelles, par mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सालाना खर्च, हर महीने"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spese annuali, al mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "年間支出（月あたり）"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "연간 지출(월 기준)"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gastos do ano, por mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ежегодные расходы в месяц"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "年度支出（每月）"
+     }
+    }
+   }
+  },
+  "hb_basico": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الأساسية (الضروريات)"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grundbedarf (das Wesentliche)"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Basic (essentials)"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Básico (lo esencial)"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De base (l’essentiel)"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बुनियादी (ज़रूरी)"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Di base (l’essenziale)"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "基本（必需）"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "기본(필수)"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Básico (o essencial)"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Базовая (необходимое)"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "基本（必需）"
+     }
+    }
+   }
+  },
+  "hb_c_bolsillo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الجيب"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fach"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pocket"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bolsillo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Poche"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "जेब"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tasca"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ポケット"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주머니"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bolso"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Карман"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "口袋"
+     }
+    }
+   }
+  },
+  "hb_c_pct": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "من دخلك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vom Einkommen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Of your income"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De tu ingreso"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De ton revenu"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आय का"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Del tuo reddito"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "収入に対して"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "수입 대비"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Da sua renda"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "От дохода"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "占收入"
+     }
+    }
+   }
+  },
+  "hb_c_real": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شهريًا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pro Monat"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Per month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Al mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Par mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हर महीने"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Al mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "月あたり"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "월"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Por mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В месяц"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每月"
+     }
+    }
+   }
+  },
+  "hb_c_sano": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصحي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gesund"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Healthy"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sano"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sain"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "स्वस्थ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sano"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "健全"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "건강"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Saudável"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Норма"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "健康"
+     }
+    }
+   }
+  },
+  "hb_c_tope": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحد المقترح"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vorgeschlagenes Limit"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Suggested cap"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tope sugerido"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plafond suggéré"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सुझाई सीमा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tetto suggerito"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "おすすめ上限"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "권장 한도"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Teto sugerido"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Предлагаемый лимит"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "建议上限"
+     }
+    }
+   }
+  },
+  "hb_completo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الكاملة (الضروري + المتغيّر)"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gesamt (Wesentliches + Variables)"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Full (essentials + variable)"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Completo (esencial + variable)"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Complet (essentiel + variable)"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "पूरी (ज़रूरी + बदलने वाले)"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Completo (essenziale + variabile)"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "全体（必需＋変動）"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "전체(필수 + 변동)"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Completo (essencial + variável)"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Полная (необходимое + переменное)"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "完整（必需 + 可变）"
+     }
+    }
+   }
+  },
+  "hb_consejos_t": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نصائح لك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tipps für dich"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tips for you"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Consejos para ti"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conseils pour toi"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपके लिए सुझाव"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Consigli per te"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "あなたへのアドバイス"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "나를 위한 조언"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conselhos para você"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Советы для вас"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "给你的建议"
+     }
+    }
+   }
+  },
+  "hb_costo_t": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تكلفة معيشتك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Deine Lebenshaltungskosten"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your cost of living"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu costo de vida"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ton coût de la vie"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपकी जीवन-लागत"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il tuo costo della vita"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "あなたの生活費"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "나의 생활비"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seu custo de vida"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ваша стоимость жизни"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的生活成本"
+     }
+    }
+   }
+  },
+  "hb_demas_item": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: %2$@ زيادة في الشهر (%3$@ في السنة)."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: %2$@ zu viel im Monat (%3$@ im Jahr)."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: %2$@ too much a month (%3$@ a year)."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: %2$@ de más al mes (%3$@ al año)."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ : %2$@ de trop par mois (%3$@ par an)."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: हर महीने %2$@ ज़्यादा (साल में %3$@)।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: %2$@ in più al mese (%3$@ all’anno)."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@：月 %2$@ の使いすぎ（年 %3$@）。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: 매달 %2$@ 초과(1년 %3$@)."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: %2$@ a mais por mês (%3$@ por ano)."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: на %2$@ больше в месяц (%3$@ в год)."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@：每月多花 %2$@（每年 %3$@）。"
+     }
+    }
+   }
+  },
+  "hb_demas_no": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يتجاوز أي جيب النسبة الصحية. أحسنت!"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kein Fach liegt über dem gesunden Anteil. Sehr gut!"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No pocket goes over the healthy level. Well done!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ningún bolsillo pasa de lo sano. ¡Bien!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aucune poche ne dépasse le niveau sain. Bravo !"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "कोई जेब स्वस्थ सीमा पार नहीं करती। बहुत बढ़िया!"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nessuna tasca supera il livello sano. Ottimo!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "健全な割合を超えるポケットはありません。すばらしい！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "건강한 비율을 넘는 주머니가 없어요. 잘하고 있어요!"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nenhum bolso passa do saudável. Muito bem!"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ни один карман не выходит за норму. Отлично!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "没有口袋超出健康比例，做得好！"
+     }
+    }
+   }
+  },
+  "hb_demas_t": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أين تنفق أكثر من اللازم"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wo du zu viel ausgibst"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Where you overspend"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En qué gastas de más"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Où tu dépenses trop"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आप कहाँ ज़्यादा खर्च करते हैं"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dove spendi troppo"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "使いすぎているところ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "과하게 쓰는 곳"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Onde você gasta demais"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Где вы тратите лишнее"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你在哪些方面花太多"
+     }
+    }
+   }
+  },
+  "hb_div_d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كل جيب مقارنةً بالنسبة الصحية لدخلك، والحد الذي نقترحه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jedes Fach im Vergleich zum gesunden Anteil deines Einkommens und das vorgeschlagene Limit."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Each pocket against what's healthy for your income, and the cap we suggest."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cada bolsillo frente a lo sano para tu ingreso, y el tope que te sugerimos."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chaque poche face à ce qui est sain pour ton revenu, et le plafond que nous suggérons."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हर जेब आपकी आय के हिसाब से स्वस्थ हिस्से के मुकाबले, और हमारी सुझाई सीमा।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ogni tasca rispetto a ciò che è sano per il tuo reddito, e il tetto che ti suggeriamo."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "各ポケットを収入に対する健全な割合と比べ、おすすめの上限を示します。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "각 주머니를 수입 대비 건강한 비율과 비교하고, 권장 한도를 보여 줘요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cada bolso frente ao que é saudável para sua renda, e o teto que sugerimos."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Каждый карман в сравнении со здоровой долей вашего дохода и предлагаемый лимит."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每个口袋与适合你收入的健康比例对比，以及建议上限。"
+     }
+    }
+   }
+  },
+  "hb_div_t": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كيف تقسّم مصروفاتك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "So teilst du deine Ausgaben auf"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "How to split your spending"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cómo dividir tus gastos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comment répartir tes dépenses"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अपने खर्च कैसे बाँटें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Come dividere le tue spese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "支出の分け方"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "지출 나누는 법"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Como dividir seus gastos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Как распределить расходы"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "如何分配你的支出"
+     }
+    }
+   }
+  },
+  "hb_fondo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يغطي صندوق طوارئك %1$@ أشهر من الضروريات (الهدف: من 3 إلى 6)."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Notgroschen deckt %1$@ Monate Grundbedarf (Ziel: 3 bis 6)."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your emergency fund covers %1$@ months of essentials (goal: 3 to 6)."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu fondo de emergencia cubre %1$@ meses de lo esencial (meta: de 3 a 6)."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ton fonds d’urgence couvre %1$@ mois d’essentiel (objectif : de 3 à 6)."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपका आपात कोष ज़रूरी खर्चों के %1$@ महीने संभालता है (लक्ष्य: 3 से 6)।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il tuo fondo di emergenza copre %1$@ mesi di essenziale (obiettivo: da 3 a 6)."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "緊急資金で必需の支出を %1$@ か月まかなえます（目標：3〜6か月）。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "비상금으로 필수 지출 %1$@개월을 버틸 수 있어요(목표: 3~6개월)."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seu fundo de emergência cobre %1$@ meses do essencial (meta: de 3 a 6)."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Резервного фонда хватит на %1$@ мес. необходимых расходов (цель: от 3 до 6)."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的应急基金可支撑 %1$@ 个月的必需开支（目标：3 到 6 个月）。"
+     }
+    }
+   }
+  },
+  "hb_h_72": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قاعدة 72 ساعة: انتظر ثلاثة أيام قبل أي شراء غير ضروري."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "72-Stunden-Regel: Warte drei Tage vor jedem nicht notwendigen Kauf."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "72-hour rule: wait three days before any non-essential purchase."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Regla de las 72 horas: espera tres días antes de cualquier compra que no sea esencial."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Règle des 72 heures : attends trois jours avant tout achat non essentiel."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "72 घंटे का नियम: गैर-ज़रूरी खरीदारी से पहले तीन दिन रुकें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Regola delle 72 ore: aspetta tre giorni prima di qualsiasi acquisto non essenziale."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "72時間ルール：必需でない買い物は3日待つ。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "72시간 규칙: 필수가 아닌 구매는 사흘 기다리세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Regra das 72 horas: espere três dias antes de qualquer compra não essencial."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Правило 72 часов: ждите три дня перед любой необязательной покупкой."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "72 小时规则：任何非必需的购买先等三天。"
+     }
+    }
+   }
+  },
+  "hb_h_anuales": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مصروفات السنة: خصّص %1$@ شهريًا في احتياطي العام."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jahresausgaben: Leg monatlich %1$@ in die Jahresrücklage."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Yearly expenses: set aside %1$@ a month in the Yearly reserve."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gastos del año: aparta %1$@ al mes en la Reserva del año."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dépenses annuelles : mets %1$@ de côté par mois dans la Réserve de l’année."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सालाना खर्च: हर महीने %1$@ साल के रिज़र्व में रखें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spese annuali: metti da parte %1$@ al mese nella Riserva dell’anno."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "年間の支出：毎月 %1$@ を年間の備えに。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "연간 지출: 매달 %1$@을(를) 연간 적립금에."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gastos do ano: separe %1$@ por mês na Reserva do ano."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ежегодные расходы: откладывайте %1$@ в месяц в резерв на год."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "年度支出：每月往年度储备存 %1$@。"
+     }
+    }
+   }
+  },
+  "hb_h_pagate": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ادفع لنفسك أولًا: يوم استلام دخلك، خصّص %1$@ للادخار والاستثمار."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bezahl dich zuerst: Leg am Zahltag %1$@ für Sparen und Investieren zurück."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pay yourself first: on payday, set aside %1$@ for savings and investment."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Págate primero: el día que recibes tu ingreso aparta %1$@ para ahorro e inversión."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Paie-toi d’abord : le jour où tu reçois ton revenu, mets %1$@ de côté pour l’épargne et l’investissement."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "पहले खुद को भुगतान करें: आय मिलने वाले दिन %1$@ बचत और निवेश के लिए अलग रखें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Paga prima te stesso: il giorno in cui ricevi il reddito, metti da parte %1$@ per risparmio e investimento."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "先に自分に払う：収入を受け取った日に、貯蓄と投資のために %1$@ を取り分ける。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "나에게 먼저 지급: 수입이 들어온 날 %1$@을(를) 저축과 투자로 떼어 두세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pague-se primeiro: no dia em que recebe, separe %1$@ para poupança e investimento."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сначала заплатите себе: в день зарплаты откладывайте %1$@ на сбережения и инвестиции."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "先付钱给自己：发薪当天就拿出 %1$@ 用于储蓄和投资。"
+     }
+    }
+   }
+  },
+  "hb_h_revision": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مراجعة الأحد: 10 دقائق لتنظر إلى جبلك وتضبط حدود الأسبوع."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sonntags-Check: 10 Minuten, um deinen Berg anzusehen und die Limits der Woche anzupassen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sunday review: 10 minutes to look at your mountain and adjust the week's caps."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Revisión del domingo: 10 minutos para mirar tu montaña y ajustar los topes de la semana."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bilan du dimanche : 10 minutes pour regarder ta montagne et ajuster les plafonds de la semaine."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "रविवार की समीक्षा: 10 मिनट अपना पर्वत देखें और हफ़्ते की सीमाएँ ठीक करें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Revisione della domenica: 10 minuti per guardare la tua montagna e regolare i tetti della settimana."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "日曜日の見直し：10分であなたの山を見て、今週の上限を調整する。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "일요일 점검: 10분 동안 나의 산을 보고 이번 주 한도를 조정하세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Revisão de domingo: 10 minutos para olhar sua montanha e ajustar os tetos da semana."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Воскресный обзор: 10 минут, чтобы посмотреть на свою гору и поправить лимиты недели."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "周日回顾：用 10 分钟看看你的山，调整本周上限。"
+     }
+    }
+   }
+  },
+  "hb_h_sin_anuales": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مصروفات السنة: سجّل تأمين السيارة أو الرسوم الدراسية أو ضريبة العقار كي لا تفاجئك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jahresausgaben: Trag Kfz-Versicherung, Schulgeld oder Grundsteuer ein, damit sie dich nicht überraschen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Yearly expenses: log car insurance, tuition or property tax so they don't catch you off guard."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gastos del año: registra el SOAT, la matrícula o el predial para que no te tomen por sorpresa."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dépenses annuelles : note l’assurance auto, l’inscription ou la taxe foncière pour ne pas être surpris."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सालाना खर्च: वाहन बीमा, फ़ीस या संपत्ति कर लिखें, ताकि ये अचानक न आएँ।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spese annuali: registra assicurazione auto, iscrizione o IMU perché non ti colgano di sorpresa."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "年間の支出：自賠責、授業料、固定資産税を記録して、不意打ちを防ぎましょう。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "연간 지출: 자동차 보험, 등록금, 재산세를 기록해 갑자기 당황하지 않게 하세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gastos do ano: registre o seguro do carro, a matrícula ou o IPTU para não ser pego de surpresa."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ежегодные расходы: запишите ОСАГО, оплату учёбы или налог на имущество, чтобы они не застали врасплох."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "年度支出：记下车险、学费或房产税，免得措手不及。"
+     }
+    }
+   }
+  },
+  "hb_habitos_t": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عادات تسندك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gewohnheiten, die dich tragen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Habits that keep you going"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hábitos que te sostienen"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les habitudes qui te portent"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आदतें जो आपको सँभालती हैं"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abitudini che ti sostengono"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "あなたを支える習慣"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "나를 지탱하는 습관"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hábitos que te sustentam"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Привычки, которые поддерживают"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "支撑你的习惯"
+     }
+    }
+   }
+  },
+  "hb_k_amarilla": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المتغيّر يأخذ %1$ld٪ (الصحي: حتى 30٪). ضع حدودًا للترفيه والمشتريات والمصروفات الصغيرة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Variables nimmt %1$ld %% (gesund: bis 30 %%). Setz Limits für Freizeit, Einkäufe und Kleinausgaben."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Variable spending takes %1$ld %% (healthy: up to 30 %%). Set caps on Fun, Shopping and Small daily spends."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lo variable se lleva el %1$ld %% (sano: hasta 30 %%). Pon topes a Diversión, Compras y Gastos hormiga."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le variable prend %1$ld %% (sain : jusqu’à 30 %%). Mets des plafonds à Loisirs, Achats et Petites dépenses."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बदलने वाले खर्च %1$ld%% ले रहे हैं (स्वस्थ: 30%% तक)। मनोरंजन, खरीदारी और छोटे खर्चों की सीमा तय करें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il variabile prende il %1$ld %% (sano: fino al 30 %%). Metti tetti a Svago, Acquisti e Spese formica."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "変動が %1$ld%%（健全：30%%まで）。娯楽、買い物、ちょこちょこ出費に上限を。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "변동 지출이 %1$ld%%예요(건강: 30%%까지). 여가, 쇼핑, 소소한 지출에 한도를 정하세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O variável leva %1$ld %% (saudável: até 30 %%). Ponha tetos em Diversão, Compras e Gastos formiga."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Переменное забирает %1$ld %% (норма: до 30 %%). Задайте лимиты для досуга, покупок и мелких трат."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "可变开支占 %1$ld%%（健康：最多 30%%）。给娱乐、购物和小额消费设上限。"
+     }
+    }
+   }
+  },
+  "hb_k_bien": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أنت تُبلي حسنًا: حافظ على حدودك وزِد استثمارك شيئًا فشيئًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du machst das sehr gut: Halte deine Limits und erhöhe deine Investitionen nach und nach."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You're doing great: keep your caps and raise your investment little by little."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vas muy bien: mantén tus topes y sube tu inversión poco a poco."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu t’en sors très bien : garde tes plafonds et augmente ton investissement peu à peu."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आप बहुत अच्छा कर रहे हैं: सीमाएँ बनाए रखें और निवेश धीरे-धीरे बढ़ाएँ।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vai benissimo: mantieni i tetti e aumenta gli investimenti poco a poco."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "とても順調です：上限を守り、少しずつ投資を増やしましょう。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "아주 잘하고 있어요: 한도를 지키고 투자를 조금씩 늘려 보세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Você vai muito bem: mantenha seus tetos e aumente seu investimento aos poucos."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "У вас отлично получается: держите лимиты и понемногу увеличивайте инвестиции."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你做得很好：保持上限，逐步增加投资。"
+     }
+    }
+   }
+  },
+  "hb_k_construye": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تبني %1$ld٪ مما يدخل (الهدف: 20٪). خصّص %2$@ إضافية كل شهر."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du baust %1$ld %% deiner Einnahmen auf (Ziel: 20 %%). Leg jeden Monat %2$@ mehr zurück."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You build %1$ld %% of what comes in (goal: 20 %%). Set aside %2$@ more each month."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Construyes el %1$ld %% de lo que entra (meta: 20 %%). Aparta %2$@ más cada mes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu construis %1$ld %% de ce qui entre (objectif : 20 %%). Mets %2$@ de plus de côté chaque mois."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आप आय का %1$ld%% जोड़ रहे हैं (लक्ष्य: 20%%)। हर महीने %2$@ और अलग रखें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Costruisci il %1$ld %% di ciò che entra (obiettivo: 20 %%). Metti da parte %2$@ in più ogni mese."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "収入の %1$ld%% を積み上げています（目標：20%%）。毎月あと %2$@ 取り分けましょう。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "수입의 %1$ld%%를 쌓고 있어요(목표: 20%%). 매달 %2$@ 더 떼어 두세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Você constrói %1$ld %% do que entra (meta: 20 %%). Separe %2$@ a mais por mês."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Вы накапливаете %1$ld %% доходов (цель: 20 %%). Откладывайте ещё %2$@ в месяц."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你积累了收入的 %1$ld%%（目标：20%%）。每月多存 %2$@。"
+     }
+    }
+   }
+  },
+  "hb_k_deficit": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تكلّفك حياتك %1$@ أكثر مما يدخل كل شهر. ابدأ بالحقيبة الصفراء وبمصروف ثابت يمكنك التفاوض عليه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Leben kostet %1$@ mehr, als monatlich hereinkommt. Fang beim gelben Rucksack und bei einem verhandelbaren Fixkosten-Posten an."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your life costs %1$@ more than what comes in each month. Start with the yellow backpack and a fixed cost you can negotiate."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu vida cuesta %1$@ más de lo que entra cada mes. Empieza por la mochila amarilla y por un fijo que puedas negociar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ta vie coûte %1$@ de plus que ce qui entre chaque mois. Commence par le sac jaune et par une charge fixe que tu peux négocier."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपकी ज़िंदगी हर महीने आय से %1$@ ज़्यादा खर्च करती है। पीले बैग और किसी ऐसे तय खर्च से शुरू करें जिस पर मोलभाव हो सके।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La tua vita costa %1$@ in più di ciò che entra ogni mese. Inizia dallo zaino giallo e da una spesa fissa che puoi negoziare."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "毎月、収入より %1$@ 多くかかっています。黄色いリュックと、交渉できる固定費から始めましょう。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "매달 들어오는 돈보다 %1$@ 더 쓰고 있어요. 노란 배낭과 협상할 수 있는 고정비부터 시작하세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sua vida custa %1$@ a mais do que entra por mês. Comece pela mochila amarela e por um gasto fixo que possa negociar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ваша жизнь обходится на %1$@ дороже ваших доходов каждый месяц. Начните с жёлтого рюкзака и с постоянного расхода, который можно пересмотреть."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的生活每月比收入多花 %1$@。先从黄色背包和一项可协商的固定支出开始。"
+     }
+    }
+   }
+  },
+  "hb_k_deudas": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الديون تأخذ %1$ld٪ (الصحي: حتى 30٪). راجع خطتك في الخروج من الديون."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Schulden nehmen %1$ld %% (gesund: bis 30 %%). Prüf deinen Plan unter Raus aus den Schulden."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Debts take %1$ld %% (healthy: up to 30 %%). Check your plan in Get out of debt."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Las deudas se llevan el %1$ld %% (sano: hasta 30 %%). Revisa tu plan en Salir de deudas."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les dettes prennent %1$ld %% (sain : jusqu’à 30 %%). Revois ton plan dans Sortir des dettes."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "कर्ज़ %1$ld%% ले रहे हैं (स्वस्थ: 30%% तक)। ‘कर्ज़ से बाहर’ में अपनी योजना देखें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I debiti prendono il %1$ld %% (sano: fino al 30 %%). Rivedi il piano in Uscire dai debiti."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "借金が %1$ld%%（健全：30%%まで）。「借金から抜け出す」でプランを確認しましょう。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "부채가 %1$ld%%예요(건강: 30%%까지). ‘빚에서 벗어나기’에서 계획을 확인하세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "As dívidas levam %1$ld %% (saudável: até 30 %%). Revise seu plano em Sair das dívidas."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Долги забирают %1$ld %% (норма: до 30 %%). Проверьте план в разделе «Выбраться из долгов»."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "债务占 %1$ld%%（健康：最多 30%%）。在「摆脱债务」中查看你的计划。"
+     }
+    }
+   }
+  },
+  "hb_k_fondo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "املأ صندوق الطوارئ: ينقصك %1$@ لتغطية 3 أشهر من الضروريات."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Füll deinen Notgroschen: Dir fehlen %1$@ für 3 Monate Grundbedarf."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fill your emergency fund: you need %1$@ more to cover 3 months of essentials."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Llena tu fondo de emergencia: te faltan %1$@ para cubrir 3 meses de lo esencial."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remplis ton fonds d’urgence : il te manque %1$@ pour couvrir 3 mois d’essentiel."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अपना आपात कोष भरें: ज़रूरी खर्चों के 3 महीनों के लिए %1$@ और चाहिए।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Riempi il fondo di emergenza: ti mancano %1$@ per coprire 3 mesi di essenziale."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "緊急資金を満たしましょう：必需の3か月分まであと %1$@ です。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "비상금을 채우세요: 필수 지출 3개월분까지 %1$@ 남았어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Complete seu fundo de emergência: faltam %1$@ para cobrir 3 meses do essencial."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Пополните резервный фонд: до 3 месяцев необходимого не хватает %1$@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "补足应急基金：还差 %1$@ 才够 3 个月的必需开支。"
+     }
+    }
+   }
+  },
+  "hb_k_topes": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ضع حدًّا لكل جيب مصروفات: هكذا تعرف إن كان المال يكفي قبل أن تنفق."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gib jedem Ausgabenfach ein Limit: So weißt du vor dem Ausgeben, ob es reicht."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Give every spending pocket a cap: you'll know if you can afford it before you spend."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ponle tope a cada bolsillo de gastos: así sabes si te alcanza antes de gastar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Donne un plafond à chaque poche de dépenses : tu sauras si tu peux te le permettre avant de dépenser."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "खर्च की हर जेब की सीमा तय करें: खर्च करने से पहले पता चलेगा कि पैसा पूरा पड़ेगा या नहीं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dai un tetto a ogni tasca di spesa: saprai se te lo puoi permettere prima di spendere."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "支出のポケットすべてに上限を：使う前に足りるかがわかります。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "지출 주머니마다 한도를 정하세요: 쓰기 전에 충분한지 알 수 있어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dê um teto a cada bolso de gastos: assim você sabe se cabe antes de gastar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Задайте лимит каждому карману расходов: так вы узнаете, хватит ли денег, ещё до покупки."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "给每个支出口袋设上限：花钱之前就知道够不够。"
+     }
+    }
+   }
+  },
+  "hb_k_verde": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الضروريات تأخذ %1$ld٪ (الصحي: حتى 50٪). أعد التفاوض على مصروف ثابت: الإيجار أو باقة الهاتف أو دين."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Das Wesentliche nimmt %1$ld %% (gesund: bis 50 %%). Verhandle einen Fixposten neu: Miete, Handytarif oder einen Kredit."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Essentials take %1$ld %% (healthy: up to 50 %%). Renegotiate a fixed cost: rent, phone plan or a debt."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lo esencial se lleva el %1$ld %% (sano: hasta 50 %%). Renegocia un fijo: arriendo, plan de celular o una deuda."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L’essentiel prend %1$ld %% (sain : jusqu’à 50 %%). Renégocie une charge fixe : loyer, forfait mobile ou une dette."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ज़रूरी खर्च %1$ld%% ले रहे हैं (स्वस्थ: 50%% तक)। किसी तय खर्च पर फिर से बात करें: किराया, फ़ोन प्लान या कोई कर्ज़।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L’essenziale prende il %1$ld %% (sano: fino al 50 %%). Rinegozia una spesa fissa: affitto, piano telefonico o un debito."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "必需が %1$ld%%（健全：50%%まで）。家賃、スマホのプラン、借金などの固定費を見直しましょう。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "필수 지출이 %1$ld%%예요(건강: 50%%까지). 월세, 휴대폰 요금제, 대출 같은 고정비를 다시 협상하세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O essencial leva %1$ld %% (saudável: até 50 %%). Renegocie um fixo: aluguel, plano de celular ou uma dívida."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Необходимое забирает %1$ld %% (норма: до 50 %%). Пересмотрите постоянный расход: аренду, тариф связи или долг."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "必需开支占 %1$ld%%（健康：最多 50%%）。重新协商一项固定支出：房租、手机套餐或一笔债务。"
+     }
+    }
+   }
+  },
+  "hb_pct": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إنها %1$ld٪ مما يدخل"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Das sind %1$ld %% deiner Einnahmen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "That's %1$ld %% of what comes in"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Es el %1$ld %% de lo que entra"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "C’est %1$ld %% de ce qui entre"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "यह आय का %1$ld%% है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "È il %1$ld %% di ciò che entra"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "収入の %1$ld%%"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "수입의 %1$ld%%"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "É %1$ld %% do que entra"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Это %1$ld %% от доходов"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "占收入的 %1$ld%%"
+     }
+    }
+   }
+  },
+  "hb_plan_t": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "خطة 4 أسابيع لضبط عاداتك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4-Wochen-Plan für deine Gewohnheiten"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4-week plan to adjust your habits"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plan de 4 semanas para ajustar tus hábitos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plan de 4 semaines pour ajuster tes habitudes"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आदतें सुधारने की 4 हफ़्ते की योजना"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Piano di 4 settimane per regolare le tue abitudini"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "習慣を整える4週間プラン"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "습관을 바꾸는 4주 계획"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plano de 4 semanas para ajustar seus hábitos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4-недельный план по настройке привычек"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4 周习惯调整计划"
+     }
+    }
+   }
+  },
+  "hb_real": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تكلفة المعيشة الحقيقية"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Echte Lebenshaltungskosten"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Real cost of living"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Costo de vida real"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Coût de la vie réel"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "असली जीवन-लागत"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Costo della vita reale"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "実際の生活費"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "실제 생활비"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Custo de vida real"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Реальная стоимость жизни"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "真实生活成本"
+     }
+    }
+   }
+  },
+  "hb_sem1": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الأسبوع 1 · راقب: سجّل كل مصروف دون تغيير شيء (نحو %1$@ في الأسبوع)."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Woche 1 · Beobachten: Trag jede Ausgabe ein, ohne etwas zu ändern (etwa %1$@ pro Woche)."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Week 1 · Observe: log every expense without changing anything (about %1$@ a week)."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semana 1 · Observa: anota cada gasto sin cambiar nada (unos %1$@ por semana)."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semaine 1 · Observe : note chaque dépense sans rien changer (environ %1$@ par semaine)."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हफ़्ता 1 · देखें: कुछ बदले बिना हर खर्च लिखें (हफ़्ते में लगभग %1$@)।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Settimana 1 · Osserva: annota ogni spesa senza cambiare nulla (circa %1$@ a settimana)."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1週目・観察：何も変えずにすべての支出を記録（週およそ %1$@）。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1주 · 관찰: 아무것도 바꾸지 말고 모든 지출을 기록(주당 약 %1$@)."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semana 1 · Observe: anote cada gasto sem mudar nada (cerca de %1$@ por semana)."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Неделя 1 · Наблюдайте: записывайте каждый расход, ничего не меняя (около %1$@ в неделю)."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "第 1 周 · 观察：记录每笔支出，什么都不改（每周约 %1$@）。"
+     }
+    }
+   }
+  },
+  "hb_sem2": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الأسبوع 2 · خفّض 10٪: لا تتجاوز %1$@."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Woche 2 · 10 %% weniger: nicht mehr als %1$@."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Week 2 · Cut 10 %%: don't go over %1$@."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semana 2 · Baja 10 %%: no pases de %1$@."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semaine 2 · Baisse de 10 %% : ne dépasse pas %1$@."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हफ़्ता 2 · 10%% घटाएँ: %1$@ से ज़्यादा नहीं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Settimana 2 · Riduci del 10 %%: non superare %1$@."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2週目・10%%減らす：%1$@ を超えない。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2주 · 10%% 줄이기: %1$@을(를) 넘지 않기."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semana 2 · Reduza 10 %%: não passe de %1$@."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Неделя 2 · Минус 10 %%: не больше %1$@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "第 2 周 · 减少 10%%：不超过 %1$@。"
+     }
+    }
+   }
+  },
+  "hb_sem3": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الأسبوع 3 · خفّض 20٪: لا تتجاوز %1$@."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Woche 3 · 20 %% weniger: nicht mehr als %1$@."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Week 3 · Cut 20 %%: don't go over %1$@."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semana 3 · Baja 20 %%: no pases de %1$@."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semaine 3 · Baisse de 20 %% : ne dépasse pas %1$@."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हफ़्ता 3 · 20%% घटाएँ: %1$@ से ज़्यादा नहीं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Settimana 3 · Riduci del 20 %%: non superare %1$@."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3週目・20%%減らす：%1$@ を超えない。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3주 · 20%% 줄이기: %1$@을(를) 넘지 않기."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semana 3 · Reduza 20 %%: não passe de %1$@."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Неделя 3 · Минус 20 %%: не больше %1$@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "第 3 周 · 减少 20%%：不超过 %1$@。"
+     }
+    }
+   }
+  },
+  "hb_sem4": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الأسبوع 4 · ثبّت حدّك: %1$@ في الأسبوع، %2$@ في الشهر."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Woche 4 · Limit festlegen: %1$@ pro Woche, %2$@ im Monat."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Week 4 · Set your cap: %1$@ a week, %2$@ a month."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semana 4 · Fija tu tope: %1$@ por semana, %2$@ al mes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semaine 4 · Fixe ton plafond : %1$@ par semaine, %2$@ par mois."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हफ़्ता 4 · सीमा तय करें: हफ़्ते में %1$@, महीने में %2$@।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Settimana 4 · Fissa il tetto: %1$@ a settimana, %2$@ al mese."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4週目・上限を決める：週 %1$@、月 %2$@。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4주 · 한도 정하기: 주 %1$@, 월 %2$@."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semana 4 · Fixe seu teto: %1$@ por semana, %2$@ por mês."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Неделя 4 · Задайте лимит: %1$@ в неделю, %2$@ в месяц."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "第 4 周 · 定下上限：每周 %1$@，每月 %2$@。"
+     }
+    }
+   }
+  },
+  "hb_vacio": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سجّل دخلك ومصروفاتك كل يوم لترى تكلفة معيشتك وخطة عاداتك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trage jeden Tag deine Einnahmen und Ausgaben ein, um deine Lebenshaltungskosten und deinen Gewohnheitsplan zu sehen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Log your income and spending each day to see your cost of living and your habits plan."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anota tus ingresos y gastos de cada día para ver tu costo de vida y tu plan de hábitos."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Note tes revenus et dépenses de chaque jour pour voir ton coût de la vie et ton plan d’habitudes."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अपने रोज़ के आय-व्यय लिखें, ताकि आपकी जीवन-लागत और आदतों की योजना दिख सके।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Annota entrate e spese di ogni giorno per vedere il tuo costo della vita e il tuo piano di abitudini."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "毎日の収入と支出を記録すると、生活費と習慣プランが見えます。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "매일 수입과 지출을 기록하면 생활비와 습관 계획을 볼 수 있어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anote suas receitas e gastos de cada dia para ver seu custo de vida e seu plano de hábitos."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Записывайте доходы и расходы каждый день, чтобы увидеть стоимость жизни и план привычек."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "记录每天的收入和支出，就能看到你的生活成本和习惯计划。"
+     }
+    }
+   }
+  },
   "hecha": {
    "extractionState": "manual",
    "localizations": {

@@ -71,7 +71,7 @@ import kotlin.math.min
  * en assets/informe/estilo.css (los usa también el iPhone).
  */
 object InformeFinanciero {
-    val SECCIONES = listOf("resumen", "balance", "meses", "grafica", "montana", "salud", "fijos", "metas", "hitos", "deudas", "patrimonio", "negocio", "diagnostico")
+    val SECCIONES = listOf("resumen", "balance", "meses", "grafica", "montana", "habitos", "salud", "fijos", "metas", "hitos", "deudas", "patrimonio", "negocio", "diagnostico")
     private val IDIOMAS = setOf("es", "en", "pt", "fr", "de", "it", "zh", "ja", "ko", "ar", "hi", "ru")
     private const val PREFS = "informe_fin"
 
@@ -249,6 +249,8 @@ object InformeFinanciero {
 
         // La montaña financiera: los cinco bolsos y sus bolsillos frente a topes y metas
         if (si("montana")) { sb.append(h2(tx.t("montana"))); sb.append(montanaInformeHtml(ctx, libro, meses, plata)) }
+        // Costo de vida, cómo dividir los gastos, en qué se gasta de más, plan de 4 semanas, hábitos y consejos
+        if (si("habitos")) { sb.append(h2(tx.t("habitos"))); sb.append(habitosInformeHtml(ctx, libro, meses, plata)) }
 
         // Tarjetas de salud y qué hacer
         if (si("salud")) {

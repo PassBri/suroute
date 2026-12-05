@@ -32,6 +32,10 @@
 "La tua montagna finanziaria",
 "Le cinque borse e ogni tasca rispetto al tetto o all’obiettivo"
 ],
+"habitos": [
+"Costo della vita e abitudini",
+"Quanto costa la tua vita, come dividere le spese, dove spendi troppo e un piano di 4 settimane"
+],
 "salud": [
 "Schede di salute finanziaria",
 "Ogni indicatore con obiettivo, stato e cosa fare"
@@ -415,5 +419,6 @@
 "secBru": "Bussola 1·9·81",
 "secFin": "Ascesa finanziaria"
 },
-"montana": "La tua montagna finanziaria"
+"montana": "La tua montagna finanziaria",
+"habitos": "Costo della vita e abitudini"
 }
