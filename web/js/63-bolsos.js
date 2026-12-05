@@ -52,6 +52,62 @@ function anualesHtml() {
       <button class="btn mini lleno" type="submit">${ic("mas")} Agregar gasto del año</button></form></div>`;
 }
 
+/* ---------- Color e ícono de cada bolsillo (fin#estilos: { "gas:hogar": { ic, co } }) ----------
+ * Íconos de Material (Material Symbols); los mismos nombres en Android (Icons.Filled) e iPhone (SF Symbols equivalentes). */
+const ICONOS_BOL = "account_balance,bolt,build,celebration,child_care,church,coffee,credit_card,directions_bus,directions_car,family_restroom,favorite,fitness_center,flight,home,local_gas_station,medical_services,more_horiz,payments,pets,phone_iphone,receipt_long,restaurant,savings,school,shopping_bag,shopping_cart,sports_esports,store,subscriptions,trending_up,volunteer_activism,water_drop,wifi,work".split(",");
+const COLORES_BOL = ["#6B2A1A", "#A0522D", "#86683A", "#6B7A2F", "#4C7A5A", "#2F6B4A", "#2F5D7C", "#3E5868", "#6A4A7E", "#9C4A6B"];
+const ICONO_BASE = { "ing:trabajo": "work", "ing:negocio": "store", "ing:ventas": "payments", "ing:honorarios": "receipt_long", "ing:pasivo": "trending_up",
+  "gas:hogar": "home", "gas:alimentacion": "shopping_cart", "gas:transporte": "directions_car", "gas:salud": "medical_services", "gas:educacion": "school", "gas:familia": "family_restroom",
+  "gas:deudas": "credit_card", "gas:diversion": "celebration", "gas:compras": "shopping_bag", "gas:suscripciones": "subscriptions", "gas:hormiga": "coffee",
+  "aho:emergencia": "savings", "aho:reserva": "receipt_long", "aho:meta": "flight", "aho:retiro": "account_balance",
+  "inv:educacion": "school", "inv:negocio": "store", "inv:herramientas": "build", "inv:fondos": "trending_up", "inv:inmuebles": "home",
+  "gen:familia": "family_restroom", "gen:persona": "volunteer_activism", "gen:causa": "favorite", "gen:fe": "church", "gen:comunidad": "volunteer_activism" };
+const COLOR_TIPO = { ing: "#2F6B4A", gas: "#6B2A1A", aho: "#2F5D7C", inv: "#6A4A7E", gen: "#A0522D" };
+function estilosBol() { try { return JSON.parse(respuesta("fin#estilos") || "{}") || {}; } catch { return {}; } }
+function estiloBol(t, c) { const e = estilosBol()[t + ":" + c] || {}; return { ic: ICONOS_BOL.includes(e.ic) ? e.ic : ICONO_BASE[t + ":" + c] || "more_horiz", co: COLORES_BOL.includes(e.co) ? e.co : COLOR_TIPO[t] || "#5A666B" }; }
+function ponerEstiloBol(k, cambio) {
+  const todos = estilosBol(), e = { ...(todos[k] || {}), ...cambio }; Object.keys(e).forEach(x => e[x] == null && delete e[x]);
+  if (Object.keys(e).length) todos[k] = e; else delete todos[k];
+  responder(ASC.WB, "fin#estilos", Object.keys(todos).length ? JSON.stringify(todos) : "");
+}
+const chipBol = (t, c, extra = "") => { const e = estiloBol(t, c); return `<span class="bl-ic" style="--c:${e.co}" aria-hidden="true"${extra}><span class="msr">${e.ic}</span></span>`; };
+window.chipBol = chipBol; window.estiloBol = estiloBol;
+/** La ventana para elegir el color y el ícono de un bolsillo. */
+function elegirEstiloBol(k) {
+  const [t, c] = k.split(":"), n = catDe(t, c)?.[1] || c;
+  document.getElementById("dlgEstilo")?.remove();
+  const d = document.createElement("dialog"); d.id = "dlgEstilo"; d.className = "dlg-estilo";
+  const pinta = () => { const e = estiloBol(t, c);
+    d.innerHTML = `<div class="de-cab"><span class="bl-ic grande" style="--c:${e.co}"><span class="msr">${e.ic}</span></span><h3>${esc(n)}</h3><button type="button" class="rb" data-cerrar aria-label="Cerrar">${ic("cerrar")}</button></div>
+      <p class="de-t">Color</p><div class="de-colores" role="radiogroup" aria-label="Color">${COLORES_BOL.map(co => `<button type="button" role="radio" aria-checked="${co === e.co}" aria-label="Color ${co}" data-co="${co}" style="--c:${co}"></button>`).join("")}</div>
+      <p class="de-t">Ícono</p><div class="de-iconos" role="radiogroup" aria-label="Ícono">${ICONOS_BOL.map(x => `<button type="button" role="radio" aria-checked="${x === e.ic}" aria-label="${x.replace(/_/g, " ")}" data-ic="${x}" style="--c:${e.co}"><span class="msr">${x}</span></button>`).join("")}</div>
+      <div class="botones"><button type="button" class="btn texto" data-base>Como venía</button><button type="button" class="btn lleno" data-cerrar>Listo</button></div>`; };
+  pinta();
+  d.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b) { if (ev.target === d) d.close(); return; }
+    if (b.hasAttribute("data-cerrar")) { d.close(); return; }
+    if (b.dataset.co) ponerEstiloBol(k, { co: b.dataset.co }); else if (b.dataset.ic) ponerEstiloBol(k, { ic: b.dataset.ic }); else if (b.hasAttribute("data-base")) ponerEstiloBol(k, { ic: null, co: null });
+    pinta();
+  });
+  d.addEventListener("close", () => { d.remove(); pintarDetalle(); });
+  document.body.append(d); d.showModal();
+}
+
+/** Las opciones del selector de bolsillos: los gastos agrupados por mochila (lo esencial y lo variable). */
+window.opcionesBolsillo = function (t, sel) {
+  const op = ([c, n]) => `<option value="${c}" ${c === sel ? "selected" : ""}>${esc(n)}</option>`, cats = categorias(t);
+  if (t !== "gas") return cats.map(op).join("");
+  const otro = cats.filter(x => x[0] === "otro"), resto = cats.filter(x => x[0] !== "otro");
+  return `<optgroup label="Lo esencial · mochila verde">${resto.filter(x => x[2] === "verde").map(op).join("")}</optgroup>
+    <optgroup label="Lo variable · mochila amarilla">${[...resto.filter(x => x[2] !== "verde"), ...otro].map(op).join("")}</optgroup>`;
+};
+/** Los conceptos que ya se usaron en un bolsillo (los más repetidos primero), para sugerirlos al anotar. */
+window.conceptosDe = function (t, c) {
+  const cuenta = {};
+  diasConMovs().slice(-400).forEach(f => movsDe(f).forEach(x => { if (x.t === t && x.c === c) { const n = String(x.n || "").trim(); if (n && n !== "Registro del día") cuenta[n] = (cuenta[n] || 0) + 1; } }));
+  return Object.entries(cuenta).sort((a, b) => b[1] - a[1]).slice(0, 12).map(x => x[0]);
+};
+
 window.bolsillosQuitados = bolsillosQuitados; window.guardarQuitados = guardarQuitados;
 
 /** «Págate primero»: la parte de lo que entra que va primero a ahorro e inversión (fin#pagate, del 5 % al 30 %; 10 % si no se elige). */
@@ -100,7 +156,7 @@ window.bolsosHoja = function (ym, s, meses = 1, enAnio = false) {
     const filas = cats.map(([c, n, mo]) => {
       const k = t + ":" + c, v = s.cat[k] || 0, auto = k === "aho:reserva" ? cuotaReserva() * meses : 0, tope = tp[k] || auto, e = estadoBolsillo(t, v, tope), otro = c === "otro";
       return `<li class="bolsillo ${e.clase}">
-        <div class="bl-nom">${mo ? `<i class="m-${mo}" title="Mochila ${mo}"></i>` : ""}<span>${esc(n)}</span></div>
+        <div class="bl-nom">${anual ? chipBol(t, c) : `<button type="button" class="bl-ic-b" data-acc="bolEstilo" data-arg="${k}" aria-label="Color e ícono de ${esc(n)}" title="Cambiar color e ícono">${chipBol(t, c)}</button>`}<span>${esc(n)}</span>${mo ? `<i class="m-${mo}" title="Mochila ${mo}"></i>` : ""}</div>
         <div class="bl-cifra"><b>${plata(v)}</b>${tope ? `<small>de ${plata(tope)}</small>` : ""}</div>
         ${anual ? "" : `<label class="bl-tope"><span class="oculto">${esTope ? "Tope" : "Meta"} de ${esc(n)} cada mes</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="${auto && !tp[k] ? numAsc(auto) : esTope ? "Tope" : "Meta"}"
           value="${tp[k] ? numAsc(tp[k]) : ""}" data-acc-change="bolTope" data-arg="${k}"></label>`}
@@ -125,6 +181,7 @@ window.bolsosHoja = function (ym, s, meses = 1, enAnio = false) {
 
 Object.assign(ACC, {
   bolPagate(el) { responder(ASC.WB, "fin#pagate", String(Number(el.value) || 10)); toast(`Te pagas primero el ${el.value} % de lo que entra`); },
+  bolEstilo(_, k) { elegirEstiloBol(k); },
   bolAbrir(_, t) { const a = estado.bolsosAbiertos || (estado.bolsosAbiertos = {}); a[t] = !a[t]; pintarDetalle(); },
   bolTope(el, k) {
     const v = Math.abs(montoFin(el.value)); ponerTope(k, v);

@@ -6661,3 +6661,26 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .dp-tabla tr.hecha td { color: var(--tinta-suave); } .dp-tabla tr.hecha input { color: var(--tinta-suave); } .dp-tabla tr.sig td { background: color-mix(in srgb, var(--oro) 12%, transparent); }
 .dp-pie { display: flex; flex-wrap: wrap; gap: 8px; } .dp-gen summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; align-items: center; }
 .dp-gen { display: grid; gap: 8px; } .dp-subir { cursor: pointer; justify-self: start; }
+/* Color e ícono de cada bolsillo (Material Symbols) */
+.msr { font-family: "Material Symbols Rounded"; display: inline-block; width: 1em; height: 1em; overflow: hidden; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-variation-settings: "FILL" 1, "wght" 500, "opsz" 20; }
+.bl-ic { flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: color-mix(in srgb, var(--c) 16%, var(--hoja)); color: var(--c); }
+:root[data-theme="dark"] .bl-ic, .dark .bl-ic { color: color-mix(in srgb, var(--c) 55%, #fff); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bl-ic { color: color-mix(in srgb, var(--c) 55%, #fff); background: color-mix(in srgb, var(--c) 30%, var(--hoja)); } }
+.bl-ic.grande { width: 48px; height: 48px; border-radius: 14px; } .bl-ic.grande .msr { font-size: 28px; }
+.bl-ic-b { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px; min-width: 40px; min-height: 40px; display: grid; place-items: center; }
+.bl-ic-b:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+.bl-nom .m-verde, .bl-nom .m-amarilla { width: 6px; height: 6px; border-radius: 50%; }
+.dlg-estilo { width: min(440px, calc(100vw - 32px)); border: 0; border-radius: 18px; padding: 18px; background: var(--hoja); color: var(--tinta); box-shadow: 0 20px 50px rgb(var(--sombra) / .3); }
+.dlg-estilo::backdrop { background: rgb(0 0 0 / .35); }
+.de-cab { display: flex; align-items: center; gap: 12px; } .de-cab h3 { margin: 0; flex: 1; font-family: var(--font-titulo); }
+.de-t { margin: 14px 0 6px; font-size: 13px; color: var(--tinta-suave); font-weight: 600; }
+.de-colores { display: flex; flex-wrap: wrap; gap: 8px; }
+.de-colores button { width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--hoja); background: var(--c); box-shadow: 0 0 0 1px var(--linea); cursor: pointer; }
+.de-colores button[aria-checked="true"] { box-shadow: 0 0 0 2px var(--tinta); }
+.de-iconos { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; max-height: 240px; overflow: auto; }
+.de-iconos button { height: 44px; border-radius: 12px; border: 1px solid var(--linea); background: var(--fondo); color: var(--tinta-suave); cursor: pointer; display: grid; place-items: center; }
+.de-iconos button[aria-checked="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--hoja)); color: var(--c); }
+.dlg-estilo .botones { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.asc-sugeridos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip-sug { min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--linea); background: var(--hoja); color: var(--tinta); font: inherit; font-size: 13px; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .chip-sug:hover { border-color: var(--oro); } }
