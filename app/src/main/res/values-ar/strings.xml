@@ -3684,4 +3684,12 @@
     <string name="hb_div_base">بناءً على ما سجّلته في فترة التقرير (أشهر فيها بيانات: %1$d). لأن دخلك يتغير كل شهر، كل سقف هو نسبة مما يدخل.</string>
     <string name="hb_costo_base">المتوسط الشهري للفترة (أشهر فيها بيانات: %1$d).</string>
     <string name="hb_plan_d">لمصاريفك المتغيرة التي تتجاوز الحد، بمتوسطك الشهري (أشهر فيها بيانات: %1$d). الأساسيات (الإيجار، الصحة، الضرائب) تُعدَّل بإعادة التفاوض، لا أسبوعًا بأسبوع.</string>
+    <string name="fx_link_dia">يومًا بيوم: كل بند ثابت يُسجَّل وحده في يومه؛ لا تكتبه من جديد.</string>
+    <string name="fx_link_mes">الشهر والسنة: تُحسب في الميزان وفي جبلك (في جيبها) وفي التقرير؛ «في السنة» هو مجموعها في %1$d.</string>
+    <string name="fx_link_plan">خطتك: في «كيف تقسّم مصاريفك» لا يُخفَّض الجزء الثابت من كل جيب؛ يذهب التعديل إلى ما يمكنك تغييره.</string>
+    <string name="fx_anotado">سُجّل يوم %1$d</string>
+    <string name="fx_llega">يصل يوم %1$d</string>
+    <string name="fx_no_aplica">لا ينطبق هذا الشهر</string>
+    <string name="fx_anio">في السنة %1$s</string>
+    <string name="hb_fijos_p">ثابتة %1$s</string>
 </resources>

@@ -155582,6 +155582,545 @@
     }
    }
   },
+  "fx_anio": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "في السنة %1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "im Jahr %1$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "in the year %1$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "en el año %1$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dans l’année %1$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "साल में %1$@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "nell’anno %1$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "年間 %1$@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "연간 %1$@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "no ano %1$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "за год %1$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "全年 %1$@"
+     }
+    }
+   }
+  },
+  "fx_anotado": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سُجّل يوم %1$ld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eingetragen am %1$ld."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recorded on the %1$ld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anotado el %1$ld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inscrit le %1$ld"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld को दर्ज"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Annotato il %1$ld"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld日に記録済み"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld일에 기록됨"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anotado no dia %1$ld"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Внесено %1$ld-го"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已于 %1$ld 日记入"
+     }
+    }
+   }
+  },
+  "fx_link_dia": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يومًا بيوم: كل بند ثابت يُسجَّل وحده في يومه؛ لا تكتبه من جديد."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tag für Tag: Jeder Fixposten wird an seinem Tag automatisch eingetragen; schreib ihn nicht erneut."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Day by day: each fixed item is recorded automatically on its day; don’t write it again."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Día a día: cada fijo se anota solo en su día del registro; no lo escribas de nuevo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jour après jour : chaque dépense fixe s’inscrit seule à son jour ; ne la réécris pas."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "दिन-ब-दिन: हर तय मद अपने दिन खुद दर्ज होती है; दोबारा न लिखें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Giorno per giorno: ogni voce fissa si annota da sola nel suo giorno; non riscriverla."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "毎日：固定の項目はその日に自動で記録されます。書き直す必要はありません。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "매일: 고정 항목은 해당 날짜에 자동으로 기록돼요. 다시 쓰지 마세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dia a dia: cada fixo é anotado sozinho no seu dia do registro; não o escreva de novo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "День за днём: каждая фиксированная запись вносится сама в свой день; не пишите её снова."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每天：每个固定项会在当天自动记入，不用再写。"
+     }
+    }
+   }
+  },
+  "fx_link_mes": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الشهر والسنة: تُحسب في الميزان وفي جبلك (في جيبها) وفي التقرير؛ «في السنة» هو مجموعها في %1$ld."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Monat und Jahr: Sie zählen in der Bilanz, in deinem Berg (in ihrem Fach) und im Bericht; „im Jahr“ ist ihre Summe %1$ld."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Month and year: they count in the balance, in your mountain (in their pocket) and in the report; “in the year” is what they add up to in %1$ld."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mes y año: cuentan en el balance, en tu montaña (en su bolsillo) y en el informe; «en el año» es lo que suman en %1$ld."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mois et année : elles comptent dans le bilan, dans ta montagne (dans leur poche) et dans le rapport ; « dans l’année » est leur total en %1$ld."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "महीना और साल: ये बैलेंस, आपके पर्वत (अपनी जेब में) और रिपोर्ट में गिने जाते हैं; «साल में» %1$ld का कुल है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mese e anno: contano nel bilancio, nella tua montagna (nella loro tasca) e nel rapporto; «nell’anno» è quanto sommano nel %1$ld."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "月と年：収支、山（各ポケット）、レポートに反映されます。「年間」は %1$ld 年の合計です。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "월과 연: 잔액, 산(해당 주머니), 보고서에 반영돼요. ‘연간’은 %1$ld년 합계예요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mês e ano: contam no balanço, na sua montanha (no seu bolso) e no relatório; «no ano» é o que somam em %1$ld."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Месяц и год: учитываются в балансе, в вашей горе (в своём кармане) и в отчёте; «за год» — их сумма в %1$ld."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "月和年：计入收支、你的山（对应口袋）和报告；“全年”是它们在 %1$ld 年的合计。"
+     }
+    }
+   }
+  },
+  "fx_link_plan": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "خطتك: في «كيف تقسّم مصاريفك» لا يُخفَّض الجزء الثابت من كل جيب؛ يذهب التعديل إلى ما يمكنك تغييره."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Plan: Bei „So teilst du deine Ausgaben auf“ wird der fixe Teil jedes Fachs nicht gekürzt; die Anpassung geht an das, was du ändern kannst."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your plan: in “How to split your spending” the fixed part of each pocket is not cut; the adjustment goes to what you can change."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu plan: en «Cómo dividir tus gastos» la parte fija de cada bolsillo no se recorta; el ajuste va a lo que sí puedes cambiar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ton plan : dans « Comment répartir tes dépenses », la part fixe de chaque poche n’est pas réduite ; l’ajustement porte sur ce que tu peux changer."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपकी योजना: «अपने खर्च कैसे बाँटें» में हर जेब का तय हिस्सा नहीं घटता; बदलाव उस हिस्से में होता है जिसे आप बदल सकते हैं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il tuo piano: in «Come dividere le spese» la parte fissa di ogni tasca non si taglia; l’aggiustamento va su ciò che puoi cambiare."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "あなたのプラン：「支出の分け方」では各ポケットの固定分は削らず、変えられる部分で調整します。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "나의 계획: ‘지출 나누는 법’에서 각 주머니의 고정분은 줄이지 않고, 바꿀 수 있는 부분에서 조정해요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seu plano: em «Como dividir seus gastos» a parte fixa de cada bolso não é cortada; o ajuste vai para o que você pode mudar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ваш план: в «Как распределить расходы» фиксированная часть каждого кармана не сокращается; корректируется то, что можно изменить."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的计划：在“如何分配开支”中，每个口袋的固定部分不会削减，调整落在你能改变的部分。"
+     }
+    }
+   }
+  },
+  "fx_llega": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يصل يوم %1$ld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fällig am %1$ld."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Due on the %1$ld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Llega el %1$ld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Arrive le %1$ld"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld को आएगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Arriva il %1$ld"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld日に予定"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld일 예정"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chega no dia %1$ld"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ожидается %1$ld-го"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld 日到"
+     }
+    }
+   }
+  },
+  "fx_no_aplica": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا ينطبق هذا الشهر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nicht in diesem Monat"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Not this month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No aplica este mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pas ce mois-ci"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "इस महीने लागू नहीं"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Non questo mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今月は対象外"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이번 달 해당 없음"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não se aplica este mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Не в этом месяце"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "本月不适用"
+     }
+    }
+   }
+  },
   "gastos": {
    "extractionState": "manual",
    "localizations": {
@@ -163355,6 +163894,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "如何分配你的支出"
+     }
+    }
+   }
+  },
+  "hb_fijos_p": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ثابتة %1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "fix %1$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "fixed %1$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "fijos %1$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "fixes %1$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "तय %1$@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "fissi %1$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "固定 %1$@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "고정 %1$@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "fixos %1$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "фикс. %1$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "固定 %1$@"
      }
     }
    }

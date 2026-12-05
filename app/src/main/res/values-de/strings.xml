@@ -3680,4 +3680,12 @@
     <string name="hb_div_base">Mit dem, was du im Berichtszeitraum notiert hast (Monate mit Daten: %1$d). Da sich dein Einkommen jeden Monat ändert, ist jedes Limit ein Anteil der Einnahmen.</string>
     <string name="hb_costo_base">Monatsdurchschnitt des Zeitraums (Monate mit Daten: %1$d).</string>
     <string name="hb_plan_d">Für deine variablen Ausgaben, die zu hoch sind, mit deinem Monatsdurchschnitt (Monate mit Daten: %1$d). Das Wesentliche (Miete, Gesundheit, Steuern) passt man durch Nachverhandeln an, nicht Woche für Woche.</string>
+    <string name="fx_link_dia">Tag für Tag: Jeder Fixposten wird an seinem Tag automatisch eingetragen; schreib ihn nicht erneut.</string>
+    <string name="fx_link_mes">Monat und Jahr: Sie zählen in der Bilanz, in deinem Berg (in ihrem Fach) und im Bericht; „im Jahr“ ist ihre Summe %1$d.</string>
+    <string name="fx_link_plan">Dein Plan: Bei „So teilst du deine Ausgaben auf“ wird der fixe Teil jedes Fachs nicht gekürzt; die Anpassung geht an das, was du ändern kannst.</string>
+    <string name="fx_anotado">Eingetragen am %1$d.</string>
+    <string name="fx_llega">Fällig am %1$d.</string>
+    <string name="fx_no_aplica">Nicht in diesem Monat</string>
+    <string name="fx_anio">im Jahr %1$s</string>
+    <string name="hb_fijos_p">fix %1$s</string>
 </resources>

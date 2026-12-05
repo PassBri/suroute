@@ -3680,4 +3680,12 @@
     <string name="hb_div_base">Con ciò che hai annotato nel periodo del rapporto (mesi con dati: %1$d). Poiché il tuo reddito cambia ogni mese, ogni limite è una parte di ciò che entra.</string>
     <string name="hb_costo_base">Media mensile del periodo (mesi con dati: %1$d).</string>
     <string name="hb_plan_d">Per le tue spese variabili che sforano, con la tua media mensile (mesi con dati: %1$d). L’essenziale (affitto, salute, tasse) si aggiusta rinegoziando, non settimana per settimana.</string>
+    <string name="fx_link_dia">Giorno per giorno: ogni voce fissa si annota da sola nel suo giorno; non riscriverla.</string>
+    <string name="fx_link_mes">Mese e anno: contano nel bilancio, nella tua montagna (nella loro tasca) e nel rapporto; «nell’anno» è quanto sommano nel %1$d.</string>
+    <string name="fx_link_plan">Il tuo piano: in «Come dividere le spese» la parte fissa di ogni tasca non si taglia; l’aggiustamento va su ciò che puoi cambiare.</string>
+    <string name="fx_anotado">Annotato il %1$d</string>
+    <string name="fx_llega">Arriva il %1$d</string>
+    <string name="fx_no_aplica">Non questo mese</string>
+    <string name="fx_anio">nell’anno %1$s</string>
+    <string name="hb_fijos_p">fissi %1$s</string>
 </resources>

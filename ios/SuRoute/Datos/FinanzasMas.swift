@@ -38,6 +38,15 @@ enum Fijos {
         let n = Fecha.cal.range(of: .day, in: .month, for: Fecha.cal.date(from: DateComponents(year: p[0], month: p[1], day: 1))!)?.count ?? 28
         return ym + String(format: "-%02d", min(max(1, x.dia), n))
     }
+    /// Cuánto suma un fijo en los meses [yms] (con [hastaHoy], solo los días que ya llegaron: lo que se anotó solo).
+    static func enMeses(_ x: Fijo, _ yms: [String], hastaHoy: Bool = true) -> Double {
+        let hoy = Fecha.iso(); return Double(yms.filter { x.activo($0) && (!hastaHoy || fecha(x, $0) <= hoy) }.count) * x.m
+    }
+    /// Los fijos de gasto por bolsillo en esos meses: la parte del bolsillo que no se recorta en el plan del informe.
+    static func porBolsillo(_ yms: [String]) -> [String: Double] {
+        lista().filter { $0.t == "gas" }.reduce(into: [:]) { $0[$1.c, default: 0] += enMeses($1, yms) }
+    }
+    static func mesesDelAnio(_ a: String) -> [String] { (1...12).map { a + String(format: "-%02d", $0) } }
     /// Los movimientos que ponen los fijos en un día (si ya llegó y no se cambiaron a mano ese día).
     static func del(_ f: String, guardados: [Mov]) -> [Mov] {
         guard f <= Fecha.iso() else { return [] }

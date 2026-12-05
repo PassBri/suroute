@@ -3689,4 +3689,12 @@
     <string name="hb_div_base">Con lo que anotaste en el periodo del informe (meses con datos: %1$d). Como tu ingreso cambia cada mes, cada tope es una parte de lo que entra.</string>
     <string name="hb_costo_base">Promedio al mes del periodo (meses con datos: %1$d).</string>
     <string name="hb_plan_d">Para tus gastos variables que se pasan, con tu promedio al mes (meses con datos: %1$d). Lo esencial (arriendo, salud, impuestos) se ajusta renegociando, no semana a semana.</string>
+    <string name="fx_link_dia">Día a día: cada fijo se anota solo en su día del registro; no lo escribas de nuevo.</string>
+    <string name="fx_link_mes">Mes y año: cuentan en el balance, en tu montaña (en su bolsillo) y en el informe; «en el año» es lo que suman en %1$d.</string>
+    <string name="fx_link_plan">Tu plan: en «Cómo dividir tus gastos» la parte fija de cada bolsillo no se recorta; el ajuste va a lo que sí puedes cambiar.</string>
+    <string name="fx_anotado">Anotado el %1$d</string>
+    <string name="fx_llega">Llega el %1$d</string>
+    <string name="fx_no_aplica">No aplica este mes</string>
+    <string name="fx_anio">en el año %1$s</string>
+    <string name="hb_fijos_p">fijos %1$s</string>
 </resources>

@@ -6700,3 +6700,11 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .bl-fijo { opacity: .45; }
 .bl-fijo.on { opacity: 1; color: var(--burdeos); }
 @media (hover: hover) and (pointer: fine) { .bl-fijo:hover { opacity: 1; } }
+
+/* Cuentas fijas: cómo se enlazan con el registro, el mes, el año y el plan */
+.fx-enlaces { list-style: none; margin: 10px 0 12px; padding: 0; display: grid; gap: 6px; }
+.fx-enlaces li { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--tinta-suave); }
+.fx-enlaces li .i { flex: none; width: 18px; height: 18px; margin-top: 1px; fill: var(--burdeos); }
+.fx-enlaces b { color: var(--tinta); }
+.asc-fijos .fx-ok { display: inline-flex; align-items: center; gap: 4px; color: var(--st-ok, #2E7D52); font-size: 13px; white-space: nowrap; }
+.asc-fijos .fx-ok .i { width: 16px; height: 16px; fill: currentColor; }

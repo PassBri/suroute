@@ -32,6 +32,13 @@ object Fijos {
     /** El día del fijo en ese mes (el 31 cae el último día de los meses cortos). */
     fun fecha(x: Fijo, ym: YearMonth): LocalDate = ym.atDay(x.dia.coerceIn(1, ym.lengthOfMonth()))
     fun activoEn(x: Fijo, ym: String) = ym >= x.desde && (x.hasta.isEmpty() || ym <= x.hasta) && ym !in x.saltar
+    /** Cuánto suma un fijo en los meses [yms] (con [hastaHoy], solo los días que ya llegaron: lo que se anotó solo). */
+    fun enMeses(x: Fijo, yms: List<String>, hoy: LocalDate, hastaHoy: Boolean = true): Double =
+        yms.count { ym -> activoEn(x, ym) && (!hastaHoy || !fecha(x, YearMonth.parse(ym)).isAfter(hoy)) } * x.m
+    /** Los fijos de gasto por bolsillo en esos meses: la parte del bolsillo que no se recorta en el plan del informe. */
+    fun porBolsillo(l: List<Fijo>, yms: List<String>, hoy: LocalDate): Map<String, Double> =
+        l.filter { it.t == "gas" }.groupBy { it.c }.mapValues { (_, xs) -> xs.sumOf { enMeses(it, yms, hoy) } }
+    fun mesesDelAnio(a: Int) = (1..12).map { "%d-%02d".format(a, it) }
 
     /** Los movimientos virtuales de los fijos, por fecha: hasta hoy, o con [programados] hasta diciembre de este año
      *  (los de días que aún no llegan quedan marcados como programados: no cuentan en las sumas). */

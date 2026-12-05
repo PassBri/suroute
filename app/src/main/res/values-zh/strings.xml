@@ -3680,4 +3680,12 @@
     <string name="hb_div_base">根据你在报告期内记录的数据（有数据的月份：%1$d）。由于收入每月不同，每个上限都是收入的一个比例。</string>
     <string name="hb_costo_base">期间的月平均（有数据的月份：%1$d）。</string>
     <string name="hb_plan_d">针对超出的可变开支，按你的月平均计算（有数据的月份：%1$d）。必需开支（房租、医疗、税）靠重新谈判来调整，而不是逐周调整。</string>
+    <string name="fx_link_dia">每天：每个固定项会在当天自动记入，不用再写。</string>
+    <string name="fx_link_mes">月和年：计入收支、你的山（对应口袋）和报告；“全年”是它们在 %1$d 年的合计。</string>
+    <string name="fx_link_plan">你的计划：在“如何分配开支”中，每个口袋的固定部分不会削减，调整落在你能改变的部分。</string>
+    <string name="fx_anotado">已于 %1$d 日记入</string>
+    <string name="fx_llega">%1$d 日到</string>
+    <string name="fx_no_aplica">本月不适用</string>
+    <string name="fx_anio">全年 %1$s</string>
+    <string name="hb_fijos_p">固定 %1$s</string>
 </resources>

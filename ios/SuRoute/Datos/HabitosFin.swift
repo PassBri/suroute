@@ -28,13 +28,16 @@ enum HabitosFin {
         // el tope baja a cada bolsillo en la misma proporción; las cuotas de deudas quedan fijas.
         func mil(_ v: Double) -> Double { (v / 1000).rounded() * 1000 }
         let ingT = tot["ing"] ?? 0   // cifras reales del periodo, no promedios: el ingreso cambia cada mes y cada tope es una parte de lo que entra
-        struct Fila { let c: String, nom: String, real: Double, verde: Bool, fija: Bool; var tope = 0.0; var exceso: Double { max(0, real - tope) } }
+        struct Fila { let c: String, nom: String, real: Double, verde: Bool; var fija: Bool; let fijoP: Double; var tope = 0.0; var exceso: Double { max(0, real - tope) } }
         struct Grupo { let verde: Bool, cuota: Double, real: Double, limite: Double, filas: [Fila]; var topes: Double { filas.reduce(0) { $0 + $1.tope } } }
-        let base = gasCats.map { c in Fila(c: c, nom: TipoMov.gas.nombreCat(c), real: (cat["gas:\(c)"] ?? 0).rounded(), verde: Mochilas.de(c) == "verde", fija: Bolsos.fijos().contains("gas:\(c)")) }.filter { $0.real > 0 }
+        // La parte de cada bolsillo que viene de las cuentas fijas (lo que se anotó solo cada mes) no se recorta
+        let fxB = Fijos.porBolsillo(Array(Set(meses)))
+        let base = gasCats.map { c -> Fila in let r = (cat["gas:\(c)"] ?? 0).rounded()
+            return Fila(c: c, nom: TipoMov.gas.nombreCat(c), real: r, verde: Mochilas.de(c) == "verde", fija: Bolsos.fijos().contains("gas:\(c)"), fijoP: min(r, (fxB[c] ?? 0).rounded())) }.filter { $0.real > 0 }
         let grupos: [Grupo] = [(true, 0.5), (false, 0.3)].map { v, cuota in
-            var xs = base.filter { $0.verde == v }; let real = xs.reduce(0) { $0 + $1.real }, limite = cuota * ingT, fijo = xs.filter { $0.fija }.reduce(0) { $0 + $1.real }
+            var xs = base.filter { $0.verde == v }; let real = xs.reduce(0) { $0 + $1.real }, limite = cuota * ingT, fijo = xs.reduce(0) { $0 + ($1.fija ? $1.real : $1.fijoP) }
             let f = ingT > 0 && real > limite ? max(0, limite - fijo) / max(1, real - fijo) : 1
-            for i in xs.indices { xs[i].tope = ingT == 0 || xs[i].fija ? xs[i].real : mil(xs[i].real * max(f, 0.5)) }   // no se recorta más de la mitad de un bolsillo
+            for i in xs.indices { if xs[i].fijoP >= xs[i].real { xs[i].fija = true }; xs[i].tope = ingT == 0 || xs[i].fija ? xs[i].real : xs[i].fijoP + mil((xs[i].real - xs[i].fijoP) * max(f, 0.5)) }   // no se recorta más de la mitad de un bolsillo
             return Grupo(verde: v, cuota: cuota, real: real, limite: limite, filas: xs.sorted { $0.real > $1.real })
         }
         let filas = grupos.flatMap { $0.filas }
@@ -60,7 +63,7 @@ enum HabitosFin {
                     + "<td class=\"n\">\(esc(P(gr.topes)))</td><td class=\"n \(pasa ? "mal" : "bien")\">\(pasa ? g("hb_baja", P(gr.real - gr.topes)) : g("hb_va_bien"))</td></tr>"
                     + (pasa && gr.topes > gr.limite + 1000 ? "<tr class=\"hb-nota-f\"><td colspan=\"5\">\(g("hb_g_nota", pct(gr.cuota)))</td></tr>" : "")
                 for x in gr.filas {
-                    h += "<tr><td>\(esc(x.nom))</td><td class=\"n\">\(esc(P(x.real)))</td><td class=\"n\">\(pct(x.real / ingT)) %</td><td class=\"n\"><b>\(esc(P(x.tope)))</b> <small class=\"suave\">\(pct(x.tope / ingT)) %</small></td>"
+                    h += "<tr><td>\(esc(x.nom))\(x.fijoP > 0 && !x.fija ? "<small class=\"suave\"> · \(g("hb_fijos_p", P(x.fijoP)))</small>" : "")</td><td class=\"n\">\(esc(P(x.real)))</td><td class=\"n\">\(pct(x.real / ingT)) %</td><td class=\"n\"><b>\(esc(P(x.tope)))</b> <small class=\"suave\">\(pct(x.tope / ingT)) %</small></td>"
                         + "<td class=\"n \(x.exceso >= 1000 ? "mal" : "suave")\">\(x.fija ? g("hb_cuota_fija") : x.exceso >= 1000 ? g("hb_baja", P(x.exceso)) : "—")</td></tr>"
                 }
                 h += "</tbody>"

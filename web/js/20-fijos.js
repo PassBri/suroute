@@ -20,6 +20,11 @@ const diasDelMes = ym => { const [a, m] = ym.split("-").map(Number); return new 
 const fechaFijo = (x, ym) => `${ym}-${String(Math.min(Number(x.dia) || 1, diasDelMes(ym))).padStart(2, "0")}`;
 const activoEn = (x, ym) => ym >= x.desde && (!x.hasta || ym <= x.hasta) && !(x.saltar || []).includes(ym);
 
+/** Cuánto suma un fijo en los meses [yms] hasta hoy (lo que ya se anotó solo en el registro). */
+window.fijoEnMeses = (x, yms, hastaHoy = true) => { const hoyI = iso(hoyFecha()); return yms.filter(ym => activoEn(x, ym) && (!hastaHoy || fechaFijo(x, ym) <= hoyI)).length * Number(x.m); };
+/** Los fijos de gasto por bolsillo en esos meses: la parte del bolsillo que no se recorta en el plan del informe. */
+window.fijosPorBolsillo = yms => fijosDatos().filter(x => x.t === "gas").reduce((m, x) => (m[x.c] = (m[x.c] || 0) + fijoEnMeses(x, yms), m), {});
+const mesesDelAnio = a => [...Array(12).keys()].map(i => `${a}-${String(i + 1).padStart(2, "0")}`);
 /** Los fijos que caen ese día (como movimientos virtuales). Los de días que aún no llegan quedan
  *  «programados»: se ven y se pueden cambiar, pero no cuentan en las sumas hasta que llega su día. */
 window.fijosEn = f => {
@@ -70,15 +75,20 @@ function fijosHoja(ym) {
   const veces = activos.reduce((m, x) => m.set(clave(x), (m.get(clave(x)) || 0) + 1), new Map()), repetido = x => activoEn(x, base) && veces.get(clave(x)) > 1;
   const nRep = [...veces.values()].filter(v => v > 1).length, mesN = MESES[Number(base.slice(5)) - 1];
   return hoja(`<div class="cab-lista-btn"><h3 style="margin:0">${ic("repetir")} Fijos de cada mes</h3><span class="suave" style="font-size:13px">Aparecen solos cada mes en su día</span></div>
+    ${l.length ? `<ul class="fx-enlaces"><li>${ic("calendario")}<span><b>Día a día:</b> cada fijo se anota solo en su día del registro; no lo escribas de nuevo.</span></li>
+      <li>${ic("grafica")}<span><b>Mes y año:</b> cuentan en el balance, en tu montaña (en su bolsillo) y en el informe; la columna «En el año» es lo que suman en ${base.slice(0, 4)}.</span></li>
+      <li>${ic("pin")}<span><b>Tu plan:</b> en «Cómo dividir tus gastos» la parte fija de cada bolsillo no se recorta; el ajuste va a lo que sí puedes cambiar.</span></li></ul>` : ""}
     ${ym ? avisoFijosAntes(ym) : ""}
     ${nRep ? `<div class="fijos-antes fijos-rep">${ic("info")}<p>${nRep === 1 ? "Un fijo está repetido" : `${nRep} fijos están repetidos`} en ${mesN} y se ${nRep === 1 ? "cuenta" : "cuentan"} dos veces. Quita el que sobra con ${ic("borrar")}: deja de contar desde ${mesN}, los meses anteriores no cambian.</p></div>` : ""}
-    ${l.length ? `<div class="asc-tabla"><table class="asc-movs asc-fijos"><thead><tr><th>Tipo</th><th>Concepto</th><th>Día</th><th class="num">Monto</th><th><span class="oculto">Dejar de repetir</span></th></tr></thead><tbody>
+    ${l.length ? `<div class="asc-tabla"><table class="asc-movs asc-fijos"><thead><tr><th>Tipo</th><th>Concepto</th><th>Día</th><th class="num">Monto</th><th>Este mes</th><th class="num">En el año</th><th><span class="oculto">Dejar de repetir</span></th></tr></thead><tbody>
       ${l.map(x => `<tr class="t-${x.t}"><td><span class="pildora t-${x.t}">${ASC.TIPOS.find(y => y[0] === x.t)[2]}</span></td>
         <td><input value="${esc(x.n || catDe(x.t, x.c)?.[1] || "")}" data-acc-change="fijoNota" data-arg="${x.id}" maxlength="120" aria-label="Concepto"><small class="suave">${esc(catDe(x.t, x.c)?.[1] || "")} · desde ${mesCorto(x.desde)}${x.hasta ? ` hasta ${mesCorto(x.hasta)}` : ""}${repetido(x) ? ` · <b class="rep-marca">repetido</b>` : ""}</small></td>
         <td><input class="num" type="number" min="1" max="31" value="${x.dia}" data-acc-change="fijoDia" data-arg="${x.id}" aria-label="Día del mes" style="width:64px"></td>
         <td class="num"><input class="num" inputmode="decimal" value="${esc(numAsc(Number(x.m)))}" data-acc-change="fijoMonto" data-arg="${x.id}" aria-label="Monto (rige desde este mes)"></td>
+        <td>${activoEn(x, base) ? (fechaFijo(x, base) <= iso(hoyFecha()) ? `<span class="fx-ok">${ic("check")} Anotado el ${Number(fechaFijo(x, base).slice(8))}</span>` : `<span class="suave">Llega el ${Number(fechaFijo(x, base).slice(8))}</span>`) : `<span class="suave">No aplica</span>`}</td>
+        <td class="num">${plata(fijoEnMeses(x, mesesDelAnio(base.slice(0, 4)), false))}</td>
         <td class="acc-mov">${repetido(x) ? `<button class="rb rep-quitar" data-acc="fijoQuitarDesde" data-arg="${x.id}|${base}" aria-label="Quitar este fijo repetido desde ${mesN}" title="Repetido: quitarlo desde ${mesN}">${ic("borrar")}</button>` : ""}<button class="rb" data-acc="fijoParar" data-arg="${x.id}" aria-label="Dejar de repetir" title="Dejar de repetir">${ic("cerrar")}</button></td></tr>`).join("")}
-      </tbody><tfoot><tr><th colspan="3" scope="row">Cada mes</th><td class="num">${["ing", "gas", "aho", "inv", "gen"].filter(t => totalT(t)).map(t => `<span class="pildora t-${t}">${plata(totalT(t))}</span>`).join(" ")}</td><td></td></tr></tfoot></table></div>
+      </tbody><tfoot><tr><th colspan="3" scope="row">Cada mes · en el año</th><td class="num">${["ing", "gas", "aho", "inv", "gen"].filter(t => totalT(t)).map(t => `<span class="pildora t-${t}">${plata(totalT(t))}</span>`).join(" ")}</td><td></td><td class="num">${["ing", "gas", "aho", "inv", "gen"].filter(t => totalT(t)).map(t => `<span class="pildora t-${t}">${plata(l.filter(x => x.t === t).reduce((a, x) => a + fijoEnMeses(x, mesesDelAnio(base.slice(0, 4)), false), 0))}</span>`).join(" ")}</td><td></td></tr></tfoot></table></div>
       <p class="suave" style="margin:8px 0 0;font-size:13px">Si cambias el monto, rige desde este mes. Para cambiar solo un mes, edítalo en su día.</p>`
     : `<p class="suave" style="margin:6px 0 0">¿Pagas arriendo, internet o recibes un salario fijo? Al anotarlo en un día marca <b>Se repite cada mes</b> y aparecerá solo cada mes, sin volver a escribirlo.</p>`}`);
 }

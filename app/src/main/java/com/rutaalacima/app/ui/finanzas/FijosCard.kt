@@ -14,6 +14,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Delete
@@ -76,6 +79,15 @@ fun FijosCard(libro: Libro, ym: YearMonth?, plata: (Double) -> String, vm: Cuent
             Text(androidx.compose.ui.res.pluralStringResource(R.plurals.cu_fijos_repetidos, nRep, nRep, nombreMes(ymBase.monthValue)),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onErrorContainer)
         }
+        // Cómo se enlazan: día a día, mes y año, y el plan del informe (igual que la web)
+        if (l.isNotEmpty()) Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(Icons.Filled.CalendarMonth to R.string.fx_link_dia, Icons.Filled.BarChart to R.string.fx_link_mes, Icons.Filled.PushPin to R.string.fx_link_plan).forEach { (ico, id) ->
+                Row(verticalAlignment = Alignment.Top) {
+                    Icon(ico, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary); Spacer(Modifier.width(10.dp))
+                    Text(stringResource(id, ymBase.year), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
         if (l.isEmpty()) Text(stringResource(R.string.cu_fijos_vacio), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
         else {
             Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -91,6 +103,11 @@ fun FijosCard(libro: Libro, ym: YearMonth?, plata: (Double) -> String, vm: Cuent
                             Text(x.n.ifBlank { nombreCategoria(t, x.c) }, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Text(stringResource(R.string.cu_fijo_dia, x.dia) + " · " + stringResource(R.string.cu_fijo_desde, mesCorto(x.desde)) + (if (x.id in rep) " · " + stringResource(R.string.cu_fijo_repetido) else ""),
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            // Este mes (ya anotado en su día o por llegar) y lo que suma en el año
+                            val dia = Fijos.fecha(x, ymBase); val llego = !dia.isAfter(hoy())
+                            Text((if (!Fijos.activoEn(x, base)) stringResource(R.string.fx_no_aplica) else if (llego) stringResource(R.string.fx_anotado, dia.dayOfMonth) else stringResource(R.string.fx_llega, dia.dayOfMonth)) +
+                                " · " + stringResource(R.string.fx_anio, plata(Fijos.enMeses(x, Fijos.mesesDelAnio(ymBase.year), hoy(), hastaHoy = false))),
+                                style = MaterialTheme.typography.bodySmall, color = if (Fijos.activoEn(x, base) && llego) ST_OK else MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Text(plata(x.m), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
                         if (x.id in rep) {

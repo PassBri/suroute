@@ -3680,4 +3680,12 @@
     <string name="hb_div_base">Avec ce que tu as noté sur la période du rapport (mois avec données : %1$d). Comme ton revenu change chaque mois, chaque plafond est une part de ce qui rentre.</string>
     <string name="hb_costo_base">Moyenne mensuelle de la période (mois avec données : %1$d).</string>
     <string name="hb_plan_d">Pour tes dépenses variables qui dépassent, avec ta moyenne mensuelle (mois avec données : %1$d). L’essentiel (loyer, santé, impôts) s’ajuste en renégociant, pas semaine après semaine.</string>
+    <string name="fx_link_dia">Jour après jour : chaque dépense fixe s’inscrit seule à son jour ; ne la réécris pas.</string>
+    <string name="fx_link_mes">Mois et année : elles comptent dans le bilan, dans ta montagne (dans leur poche) et dans le rapport ; « dans l’année » est leur total en %1$d.</string>
+    <string name="fx_link_plan">Ton plan : dans « Comment répartir tes dépenses », la part fixe de chaque poche n’est pas réduite ; l’ajustement porte sur ce que tu peux changer.</string>
+    <string name="fx_anotado">Inscrit le %1$d</string>
+    <string name="fx_llega">Arrive le %1$d</string>
+    <string name="fx_no_aplica">Pas ce mois-ci</string>
+    <string name="fx_anio">dans l’année %1$s</string>
+    <string name="hb_fijos_p">fixes %1$s</string>
 </resources>

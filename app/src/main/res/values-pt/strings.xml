@@ -3680,4 +3680,12 @@
     <string name="hb_div_base">Com o que você anotou no período do relatório (meses com dados: %1$d). Como sua renda muda a cada mês, cada teto é uma parte do que entra.</string>
     <string name="hb_costo_base">Média mensal do período (meses com dados: %1$d).</string>
     <string name="hb_plan_d">Para seus gastos variáveis que passam do limite, com sua média mensal (meses com dados: %1$d). O essencial (aluguel, saúde, impostos) se ajusta renegociando, não semana a semana.</string>
+    <string name="fx_link_dia">Dia a dia: cada fixo é anotado sozinho no seu dia do registro; não o escreva de novo.</string>
+    <string name="fx_link_mes">Mês e ano: contam no balanço, na sua montanha (no seu bolso) e no relatório; «no ano» é o que somam em %1$d.</string>
+    <string name="fx_link_plan">Seu plano: em «Como dividir seus gastos» a parte fixa de cada bolso não é cortada; o ajuste vai para o que você pode mudar.</string>
+    <string name="fx_anotado">Anotado no dia %1$d</string>
+    <string name="fx_llega">Chega no dia %1$d</string>
+    <string name="fx_no_aplica">Não se aplica este mês</string>
+    <string name="fx_anio">no ano %1$s</string>
+    <string name="hb_fijos_p">fixos %1$s</string>
 </resources>

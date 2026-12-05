@@ -3680,4 +3680,12 @@
     <string name="hb_div_base">レポート期間に記録した内容から（データのある月：%1$d）。収入は毎月変わるので、各上限は収入に対する割合です。</string>
     <string name="hb_costo_base">期間の月平均（データのある月：%1$d）。</string>
     <string name="hb_plan_d">上限を超えた変動費について、月平均で計算します（データのある月：%1$d）。必需費（家賃、医療、税金）は週ごとではなく、見直し交渉で調整します。</string>
+    <string name="fx_link_dia">毎日：固定の項目はその日に自動で記録されます。書き直す必要はありません。</string>
+    <string name="fx_link_mes">月と年：収支、山（各ポケット）、レポートに反映されます。「年間」は %1$d 年の合計です。</string>
+    <string name="fx_link_plan">あなたのプラン：「支出の分け方」では各ポケットの固定分は削らず、変えられる部分で調整します。</string>
+    <string name="fx_anotado">%1$d日に記録済み</string>
+    <string name="fx_llega">%1$d日に予定</string>
+    <string name="fx_no_aplica">今月は対象外</string>
+    <string name="fx_anio">年間 %1$s</string>
+    <string name="hb_fijos_p">固定 %1$s</string>
 </resources>

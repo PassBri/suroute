@@ -3680,4 +3680,12 @@
     <string name="hb_div_base">Using what you recorded in the report period (months with data: %1$d). Since your income changes each month, each cap is a share of what comes in.</string>
     <string name="hb_costo_base">Monthly average for the period (months with data: %1$d).</string>
     <string name="hb_plan_d">For your variable spending that goes over, using your monthly average (months with data: %1$d). Essentials (rent, health, taxes) are adjusted by renegotiating, not week by week.</string>
+    <string name="fx_link_dia">Day by day: each fixed item is recorded automatically on its day; don’t write it again.</string>
+    <string name="fx_link_mes">Month and year: they count in the balance, in your mountain (in their pocket) and in the report; “in the year” is what they add up to in %1$d.</string>
+    <string name="fx_link_plan">Your plan: in “How to split your spending” the fixed part of each pocket is not cut; the adjustment goes to what you can change.</string>
+    <string name="fx_anotado">Recorded on the %1$d</string>
+    <string name="fx_llega">Due on the %1$d</string>
+    <string name="fx_no_aplica">Not this month</string>
+    <string name="fx_anio">in the year %1$s</string>
+    <string name="hb_fijos_p">fixed %1$s</string>
 </resources>

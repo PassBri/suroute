@@ -3680,4 +3680,12 @@
     <string name="hb_div_base">보고서 기간에 기록한 내용으로 계산해요(데이터가 있는 달: %1$d). 수입이 매달 달라서 각 한도는 들어오는 돈의 비율이에요.</string>
     <string name="hb_costo_base">기간의 월평균(데이터가 있는 달: %1$d).</string>
     <string name="hb_plan_d">한도를 넘는 변동 지출에 대해 월평균으로 계산해요(데이터가 있는 달: %1$d). 필수 지출(월세, 건강, 세금)은 주 단위가 아니라 재협상으로 조정해요.</string>
+    <string name="fx_link_dia">매일: 고정 항목은 해당 날짜에 자동으로 기록돼요. 다시 쓰지 마세요.</string>
+    <string name="fx_link_mes">월과 연: 잔액, 산(해당 주머니), 보고서에 반영돼요. ‘연간’은 %1$d년 합계예요.</string>
+    <string name="fx_link_plan">나의 계획: ‘지출 나누는 법’에서 각 주머니의 고정분은 줄이지 않고, 바꿀 수 있는 부분에서 조정해요.</string>
+    <string name="fx_anotado">%1$d일에 기록됨</string>
+    <string name="fx_llega">%1$d일 예정</string>
+    <string name="fx_no_aplica">이번 달 해당 없음</string>
+    <string name="fx_anio">연간 %1$s</string>
+    <string name="hb_fijos_p">고정 %1$s</string>
 </resources>

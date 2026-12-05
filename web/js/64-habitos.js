@@ -19,13 +19,15 @@ function habitosDatos(meses) {
   // entró y lo variable (amarilla) en el 30 %. Como el ingreso cambia cada mes, cada tope es una parte de lo que entra.
   // Si una mochila se pasa, el tope baja a cada uno de sus bolsillos en la misma proporción; si cabe, el tope es lo que ya gastas.
   const mil = v => Math.round(v / 1000) * 1000, ingT = s.ing;
-  const base = categorias("gas", true).map(([c, nom]) => ({ c, nom, real: Math.round(s.cat["gas:" + c] || 0), moch: catDe("gas", c)?.[2] || "amarilla" })).filter(x => x.real > 0);
+  // La parte de cada bolsillo que viene de tus cuentas fijas (lo que se anotó solo cada mes) no se recorta
+  const fxB = window.fijosPorBolsillo ? fijosPorBolsillo([...new Set(meses)]) : {};
+  const base = categorias("gas", true).map(([c, nom]) => { const real = Math.round(s.cat["gas:" + c] || 0); return { c, nom, real, fijoP: Math.min(real, Math.round(fxB[c] || 0)), moch: catDe("gas", c)?.[2] || "amarilla" }; }).filter(x => x.real > 0);
   const grupos = [["verde", 0.5], ["amarilla", 0.3]].map(([m, cuota]) => {
     const xs = base.filter(x => (x.moch === "verde") === (m === "verde")), real = xs.reduce((a, x) => a + x.real, 0), limite = cuota * ingT;
     // Los bolsillos marcados «fijo cada mes» (por defecto las deudas) no se recortan: el ajuste se reparte entre los demás
-    const fijos = fijosBolFin(), fijo = xs.filter(x => fijos.includes("gas:" + x.c)).reduce((a, x) => a + x.real, 0);
+    const fijos = fijosBolFin(), fijo = xs.reduce((a, x) => a + (fijos.includes("gas:" + x.c) ? x.real : x.fijoP), 0);
     const f = ingT && real > limite ? Math.max(0, limite - fijo) / Math.max(1, real - fijo) : 1;
-    xs.forEach(x => { x.fija = fijos.includes("gas:" + x.c); x.tope = !ingT || x.fija ? x.real : mil(x.real * Math.max(f, 0.5)); x.exceso = Math.max(0, x.real - x.tope); x.pct = ingT ? x.real / ingT : 0; x.pTope = ingT ? x.tope / ingT : 0; });
+    xs.forEach(x => { x.fija = fijos.includes("gas:" + x.c); x.tope = !ingT || x.fija || x.fijoP >= x.real ? x.real : x.fijoP + mil((x.real - x.fijoP) * Math.max(f, 0.5)); if (x.fijoP >= x.real) x.fija = true; x.exceso = Math.max(0, x.real - x.tope); x.pct = ingT ? x.real / ingT : 0; x.pTope = ingT ? x.tope / ingT : 0; });
     // (en un plan no se recorta más de la mitad de un bolsillo)
     const topes = xs.reduce((a, x) => a + x.tope, 0);
     return { m, cuota, real, limite, topes, filas: xs.sort((p, q) => q.real - p.real) };
@@ -43,12 +45,12 @@ window.habitosInforme = function (meses) {
     <div class="hb-kpis"><div><span>Básico (lo esencial)</span><b>${plata(Math.round(d.basico))}</b></div><div><span>Completo (esencial + variable)</span><b>${plata(Math.round(d.completo))}</b></div>
       <div><span>Gastos de una vez al año</span><b>${plata(Math.round(d.reserva))}</b><small>SOAT, matrícula, predial… divididos en 12</small></div><div class="real"><span>Costo de vida real</span><b>${plata(Math.round(d.real))}</b>${d.ing ? `<small>Es el ${P(d.real / d.ing)} de lo que entra</small>` : ""}</div></div>
     <p class="hb-nota">Tu fondo de emergencia cubre <b>${(Math.round(mesesFondo * 10) / 10).toLocaleString(ascLocale)} meses</b> de lo esencial (meta: de 3 a 6).</p>`;
-  const division = d.ingT ? `<h3 class="hb-h">Cómo dividir tus gastos</h3><p class="hb-nota">Con lo que anotaste en el periodo del informe (meses con datos: ${d.n}). Como tu ingreso cambia cada mes, cada tope es una parte de lo que entra. Lo esencial debe caber en el 50 % de lo que entra y lo variable en el 30 % (el 20 % restante es para tu futuro). Si una mochila se pasa, su tope baja a cada bolsillo en la misma proporción; los bolsillos marcados «fijo cada mes» (con el pin en tu montaña) no se recortan.</p>
+  const division = d.ingT ? `<h3 class="hb-h">Cómo dividir tus gastos</h3><p class="hb-nota">Con lo que anotaste en el periodo del informe (meses con datos: ${d.n}). Como tu ingreso cambia cada mes, cada tope es una parte de lo que entra. Lo esencial debe caber en el 50 % de lo que entra y lo variable en el 30 % (el 20 % restante es para tu futuro). Si una mochila se pasa, su tope baja a cada bolsillo en la misma proporción; tus cuentas fijas y los bolsillos marcados «fijo cada mes» (con el pin en tu montaña) no se recortan.</p>
     <table class="hb-t"><thead><tr><th>Bolsillo</th><th class="n">En el periodo</th><th class="n">De lo que entró</th><th class="n">Tope sugerido</th><th class="n">Ajuste</th></tr></thead>
     ${d.grupos.filter(g => g.filas.length).map(g => { const pasa = g.real > g.limite;
       return `<tbody><tr class="hb-g"><th>${g.m === "verde" ? "Lo esencial · mochila verde" : "Lo variable · mochila amarilla"} <small>ideal hasta ${P(g.cuota)}</small></th><td class="n">${plata(g.real)}</td><td class="n ${pasa ? "mal" : ""}">${P(g.real / d.ingT)}</td><td class="n">${plata(g.topes)}</td><td class="n ${pasa ? "mal" : "bien"}">${pasa ? "baja " + plata(g.real - g.topes) : "va bien"}</td></tr>
         ${pasa && g.topes > g.limite + 1000 ? `<tr class="hb-nota-f"><td colspan="5">Con tus fijos esta mochila no alcanza a bajar al ${P(g.cuota)}: revisa uno de ellos (arriendo, plan de celular, una deuda).</td></tr>` : ""}
-        ${g.filas.map(x => `<tr><td>${esc(x.nom)}</td><td class="n">${plata(x.real)}</td><td class="n">${P(x.pct)}</td><td class="n"><b>${plata(x.tope)}</b> <small class="suave">${P(x.pTope)}</small></td><td class="n ${x.exceso >= 1000 ? "mal" : "suave"}">${x.fija ? "fijo cada mes" : x.exceso >= 1000 ? "baja " + plata(x.exceso) : "—"}</td></tr>`).join("")}</tbody>`; }).join("")}</table>` : "";
+        ${g.filas.map(x => `<tr><td>${esc(x.nom)}${x.fijoP && !x.fija ? `<small class="suave"> · fijos ${plata(x.fijoP)}</small>` : ""}</td><td class="n">${plata(x.real)}</td><td class="n">${P(x.pct)}</td><td class="n"><b>${plata(x.tope)}</b> <small class="suave">${P(x.pTope)}</small></td><td class="n ${x.exceso >= 1000 ? "mal" : "suave"}">${x.fija ? "fijo cada mes" : x.exceso >= 1000 ? "baja " + plata(x.exceso) : "—"}</td></tr>`).join("")}</tbody>`; }).join("")}</table>` : "";
   const demas = d.filas.filter(x => x.exceso >= 1000).sort((a, b) => b.exceso - a.exceso);
   const enDemas = d.ingT ? `<h3 class="hb-h">En qué gastas de más</h3>${demas.length ? `<ul class="hb-l">${demas.map(x => `<li><b>${esc(x.nom)}</b>: se llevó el ${P(x.pct)} de lo que entró (${plata(x.real)}). Con un tope del ${P(x.pTope)} habría sido ${plata(x.tope)}: ${plata(x.exceso)} de más en el periodo.</li>`).join("")}</ul>` : `<p>Tus dos mochilas caben en lo sano. ¡Bien!</p>`}` : "";
   // Plan de 4 semanas: solo para gastos variables (mochila amarilla) que se pasan; lo esencial se ajusta renegociando, no semana a semana.

@@ -77,6 +77,15 @@ struct FijosVista: View {
             if l.isEmpty {
                 Text(L("cu_fijos_vacio")).font(.subheadline).foregroundStyle(Tema.tintaSuave)
             }
+            // Cómo se enlazan: día a día, mes y año, y el plan del informe (igual que la web)
+            let ym = String(Fecha.iso().prefix(7)), anio = String(ym.prefix(4))
+            if !l.isEmpty {
+                Section {
+                    ForEach([("calendar", "fx_link_dia"), ("chart.bar", "fx_link_mes"), ("pin", "fx_link_plan")], id: \.1) { ico, k in
+                        Label { Text(L(k, Int(anio) ?? 0)).font(.footnote).foregroundStyle(Tema.tintaSuave) } icon: { Image(systemName: ico).foregroundStyle(Tema.burdeos) }
+                    }
+                }
+            }
             Section {
                 ForEach(l) { x in
                     let tt = TipoMov(rawValue: x.t) ?? .gas
@@ -84,6 +93,10 @@ struct FijosVista: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(x.n.isEmpty ? tt.nombreCat(x.c) : x.n)
                             Text(tt.nombre + " · " + L("cu_fijo_dia", x.dia)).font(.caption).foregroundStyle(Tema.tintaSuave)
+                            // Este mes (ya anotado en su día o por llegar) y lo que suma en el año
+                            let f = Fijos.fecha(x, ym), dia = Int(f.suffix(2)) ?? x.dia, llego = f <= Fecha.iso()
+                            Text((!x.activo(ym) ? L("fx_no_aplica") : llego ? L("fx_anotado", dia) : L("fx_llega", dia)) + " · " + L("fx_anio", Plata.texto(Fijos.enMeses(x, Fijos.mesesDelAnio(anio), hastaHoy: false))))
+                                .font(.caption).foregroundStyle(x.activo(ym) && llego ? Tema.ok : Tema.tintaSuave)
                         }
                         Spacer()
                         Text((tt == .ing ? "+" : "−") + Plata.texto(x.m)).monospacedDigit().fontWeight(.semibold)
