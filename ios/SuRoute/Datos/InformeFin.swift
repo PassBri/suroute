@@ -181,7 +181,7 @@ enum InformeFin {
         }
 
         if si("montana") { s += h2(t("montana")) + Bolsos.informeHtml(meses) }
-        if si("habitos") { s += h2(t("habitos")) + Habitos.html(meses) }
+        if si("habitos") { s += h2(t("habitos")) + HabitosFin.html(meses) }
 
         if si("salud") {
             s += h2(t("salud"))

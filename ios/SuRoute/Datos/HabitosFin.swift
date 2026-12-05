@@ -3,7 +3,7 @@ import Foundation
 /// Costo de vida y hábitos para el PDF del análisis (igual que la web, 64-habitos.js, y Android, HabitosFin.kt):
 /// costo de vida, cómo dividir los gastos, en qué se gasta de más, plan de 4 semanas, hábitos y consejos.
 @MainActor
-enum Habitos {
+enum HabitosFin {
     /// Lo sano de cada bolsillo de gasto, como parte del ingreso (los mismos del diagnóstico).
     static let sano: [String: Double] = ["hogar": 0.35, "alimentacion": 0.15, "transporte": 0.15, "salud": 0.1, "educacion": 0.15, "familia": 0.1, "deudas": 0.3,
                                          "diversion": 0.1, "compras": 0.05, "suscripciones": 0.03, "hormiga": 0.03, "otro": 0.1]
