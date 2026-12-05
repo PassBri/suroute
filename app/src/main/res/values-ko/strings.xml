@@ -3534,4 +3534,5 @@
     <string name="bo_anu_quitado">‘%1$s’을(를) 삭제했어요</string>
     <string name="bo_anu_listo">%1$s: 매달 %2$s을(를) 연간 적립금에</string>
     <string name="bo_anu_quitar">삭제</string>
+    <string name="bo_intro_anio">매일 기록한 내용으로 보는 다섯 가방의 1년. 한도와 목표는 매달 금액 × %1$d개월이에요. 각 달에서 바꿀 수 있어요.</string>
 </resources>

@@ -3534,4 +3534,5 @@
     <string name="bo_anu_quitado">已删除「%1$s」</string>
     <string name="bo_anu_listo">%1$s：每月往年度储备存 %2$s</string>
     <string name="bo_anu_quitar">删除</string>
+    <string name="bo_intro_anio">用五个包看你的一年，数据来自你每天的记录。上限和目标为每月数额乘以 %1$d 个月；请在各月中修改。</string>
 </resources>

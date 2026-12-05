@@ -72,8 +72,9 @@ window.meAlcanza = function (ym, t, c) {
 };
 
 /** La hoja del mes: la montaña con sus cinco bolsos y los bolsillos de cada uno. */
-window.bolsosHoja = function (ym, s) {
-  const tp = topesFin(), abiertos = estado.bolsosAbiertos || (estado.bolsosAbiertos = { gas: true });
+window.bolsosHoja = function (ym, s, meses = 1, enAnio = false) {
+  // En el año (meses > 1) los topes y metas del mes se multiplican por los meses que van; se editan en cada mes
+  const anual = enAnio, tp = Object.fromEntries(Object.entries(topesFin()).map(([k, v]) => [k, v * meses])), abiertos = estado.bolsosAbiertos || (estado.bolsosAbiertos = { gas: true });
   const porque = `<details class="bol-info"${estado.bolInfo ? " open" : ""}><summary>${ic("cumbre")}<span>¿Por qué una montaña?</span></summary>
     <p>Tu dinero sube como tú: por etapas. El orden de la montaña es la ruta de madurez financiera.</p>
     <ol class="bol-ruta"><li><b>Ingresos, la base.</b> Lo que entra alimenta todo el ascenso.</li>
@@ -84,16 +85,16 @@ window.bolsosHoja = function (ym, s) {
     <p class="suave">Cada bolso tiene bolsillos. Los de gastos llevan un <b>tope</b> (lo máximo del mes) y los demás una <b>meta</b>. En la nota de cada movimiento escribe el concepto: SOAT, cambio de aceite, matrícula…</p></details>`;
   const bolso = ([t, nombre, papel]) => {
     const cats = categorias(t), total = s[t] || 0, abierto = !!abiertos[t];
-    const suma = cats.reduce((a, [c]) => a + (tp[t + ":" + c] || (t + ":" + c === "aho:reserva" ? cuotaReserva() : 0)), 0), esTope = t === "gas";
+    const suma = cats.reduce((a, [c]) => a + (tp[t + ":" + c] || (t + ":" + c === "aho:reserva" ? cuotaReserva() * meses : 0)), 0), esTope = t === "gas";
     const filas = cats.map(([c, n, mo]) => {
-      const k = t + ":" + c, v = s.cat[k] || 0, auto = k === "aho:reserva" ? cuotaReserva() : 0, tope = tp[k] || auto, e = estadoBolsillo(t, v, tope), otro = c === "otro";
+      const k = t + ":" + c, v = s.cat[k] || 0, auto = k === "aho:reserva" ? cuotaReserva() * meses : 0, tope = tp[k] || auto, e = estadoBolsillo(t, v, tope), otro = c === "otro";
       return `<li class="bolsillo ${e.clase}">
         <div class="bl-nom">${mo ? `<i class="m-${mo}" title="Mochila ${mo}"></i>` : ""}<span>${esc(n)}</span></div>
         <div class="bl-cifra"><b>${plata(v)}</b>${tope ? `<small>de ${plata(tope)}</small>` : ""}</div>
-        <label class="bl-tope"><span class="oculto">${esTope ? "Tope" : "Meta"} de ${esc(n)} cada mes</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="${auto && !tp[k] ? numAsc(auto) : esTope ? "Tope" : "Meta"}"
-          value="${tp[k] ? numAsc(tp[k]) : ""}" data-acc-change="bolTope" data-arg="${k}"></label>
-        <span class="bl-acc"><button type="button" class="rb" data-acc="bolDuplicar" data-arg="${k}" aria-label="Duplicar ${esc(n)}" title="Duplicar">${ic("copiar")}</button>
-          ${otro ? "" : `<button type="button" class="rb" data-acc="bolEliminar" data-arg="${k}" aria-label="Eliminar ${esc(n)}" title="Eliminar">${ic("borrar")}</button>`}</span>
+        ${anual ? "" : `<label class="bl-tope"><span class="oculto">${esTope ? "Tope" : "Meta"} de ${esc(n)} cada mes</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="${auto && !tp[k] ? numAsc(auto) : esTope ? "Tope" : "Meta"}"
+          value="${tp[k] ? numAsc(tp[k]) : ""}" data-acc-change="bolTope" data-arg="${k}"></label>`}
+        ${anual ? "" : `<span class="bl-acc"><button type="button" class="rb" data-acc="bolDuplicar" data-arg="${k}" aria-label="Duplicar ${esc(n)}" title="Duplicar">${ic("copiar")}</button>
+          ${otro ? "" : `<button type="button" class="rb" data-acc="bolEliminar" data-arg="${k}" aria-label="Eliminar ${esc(n)}" title="Eliminar">${ic("borrar")}</button>`}</span>`}
         ${tope ? `<span class="bl-barra" role="img" aria-label="${Math.round(v / tope * 100)} % ${esTope ? "del tope" : "de la meta"}"><i style="width:${(e.pct * 100).toFixed(1)}%"></i></span>` : ""}</li>`;
     }).join("");
     const quitados = bolsillosQuitados(t);
@@ -101,13 +102,13 @@ window.bolsosHoja = function (ym, s) {
       <button type="button" class="bol-cab" data-acc="bolAbrir" data-arg="${t}" aria-expanded="${abierto}">
         <span class="bol-nom"><b>${nombre}</b><small>${papel}</small></span>
         <span class="bol-tot"><b>${plata(total)}</b>${suma ? `<small>${esTope ? "tope" : "meta"} ${plata(suma)}</small>` : ""}</span>${ic(abierto ? "arriba" : "abajo")}</button>
-      ${abierto ? `<ul class="bol-lista">${filas}</ul>${t === "aho" ? anualesHtml() : ""}
+      ${abierto ? `<ul class="bol-lista${anual ? " anual" : ""}">${filas}</ul>${t === "aho" && !anual ? anualesHtml() : ""}${anual ? "" : `
         <div class="bol-pie"><button type="button" class="btn mini" data-acc="ascCrearCat" data-arg="${t}">${ic("mas")} Agregar bolsillo</button>
-          ${quitados.length ? `<button type="button" class="btn mini texto" data-acc="bolRecuperar" data-arg="${t}">${ic("deshacer")} Recuperar eliminados (${quitados.length})</button>` : ""}</div>` : ""}
+          ${quitados.length ? `<button type="button" class="btn mini texto" data-acc="bolRecuperar" data-arg="${t}">${ic("deshacer")} Recuperar eliminados (${quitados.length})</button>` : ""}</div>`}` : ""}
     </section>`;
   };
   return hoja(`<div class="moch-cab"><h3 style="margin:0">Tu montaña financiera</h3></div>
-    <p class="suave" style="margin:4px 0 10px">Cinco bolsos, de la base a la cumbre. Ponle tope a cada bolsillo de gastos y meta a los demás: así sabes si te alcanza antes de gastar.</p>
+    <p class="suave" style="margin:4px 0 10px">${anual ? `Tu año en cinco bolsos, con lo que anotaste día a día. Los topes y metas son los de cada mes por ${meses} ${meses === 1 ? "mes" : "meses"}; se cambian en cada mes.` : "Cinco bolsos, de la base a la cumbre. Ponle tope a cada bolsillo de gastos y meta a los demás: así sabes si te alcanza antes de gastar."}</p>
     ${porque}<div class="bol-monte">${BOLSOS.map(bolso).join("")}</div>`, "bolsos-hoja");
 };
 

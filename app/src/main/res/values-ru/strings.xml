@@ -3536,4 +3536,5 @@
     <string name="bo_anu_quitado">Вы удалили «%1$s»</string>
     <string name="bo_anu_listo">%1$s: откладывайте %2$s каждый месяц в резерв на год</string>
     <string name="bo_anu_quitar">Удалить</string>
+    <string name="bo_intro_anio">Ваш год в пяти сумках — по тому, что вы записывали день за днём. Лимиты и цели — месячные, умноженные на %1$d мес.; меняются в каждом месяце.</string>
 </resources>

@@ -55,6 +55,9 @@ enum Bolsos {
 struct MontanaFinancieraHoja: View {
     @Environment(Almacen.self) private var a
     let ym: String
+    /// En el año: los topes y metas del mes por los meses que van, sin editar (se cambian en cada mes).
+    var meses = 1
+    var anual = false
     @State private var abierto: TipoMov? = .gas
     @State private var info = false
     private let orden: [TipoMov] = [.gen, .inv, .aho, .gas, .ing]
@@ -66,7 +69,7 @@ struct MontanaFinancieraHoja: View {
                 Spacer()
                 Button { withAnimation { info.toggle() } } label: { Label(L("bo_porque"), systemImage: "questionmark.circle").font(.caption.weight(.semibold)) }
             }
-            Text(L("bo_intro")).font(.footnote).foregroundStyle(Tema.tintaSuave)
+            Text(L(anual ? "bo_intro_anio" : "bo_intro", meses)).font(.footnote).foregroundStyle(Tema.tintaSuave)
             if info {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(L("bo_expl")).font(.subheadline)
@@ -81,7 +84,7 @@ struct MontanaFinancieraHoja: View {
             VStack(spacing: 8) {
                 ForEach(Array(orden.enumerated()), id: \.element) { i, t in
                     let esAbierto = abierto == t
-                    BolsoFila(t: t, ym: ym, abierto: esAbierto) { withAnimation(.snappy) { abierto = esAbierto ? nil : t } }
+                    BolsoFila(t: t, ym: ym, abierto: esAbierto, meses: meses, anual: anual) { withAnimation(.snappy) { abierto = esAbierto ? nil : t } }
                         .padding(.horizontal, esAbierto ? 0 : CGFloat(max(0, 4 - i)) * 6)
                 }
             }
@@ -99,7 +102,7 @@ private func colorTipo(_ t: TipoMov) -> Color {
 }
 
 private struct BolsoFila: View {
-    let t: TipoMov, ym: String, abierto: Bool
+    let t: TipoMov, ym: String, abierto: Bool, meses: Int, anual: Bool
     let tocar: () -> Void
     @State private var nuevo = false
     @State private var nombreNuevo = ""
@@ -107,7 +110,7 @@ private struct BolsoFila: View {
     var body: some View {
         let cats = t.todasCategorias, tp = Bolsos.topes()
         let total = cats.reduce(0) { $0 + Bolsos.suma(ym, t, $1) }
-        let suma = cats.reduce(0) { $0 + Bolsos.topeDe(t, $1) }
+        let suma = cats.reduce(0) { $0 + Bolsos.topeDe(t, $1) } * Double(meses)
         VStack(spacing: 0) {
             Button(action: tocar) {
                 HStack(spacing: 10) {
@@ -130,17 +133,17 @@ private struct BolsoFila: View {
                 Divider()
                 VStack(spacing: 0) {
                     ForEach(cats, id: \.self) { c in
-                        BolsilloFila(t: t, c: c, v: Bolsos.suma(ym, t, c), tope: Bolsos.topeDe(t, c), manual: tp["\(t.rawValue):\(c)"] ?? 0)
+                        BolsilloFila(t: t, c: c, v: Bolsos.suma(ym, t, c), tope: Bolsos.topeDe(t, c) * Double(meses), manual: tp["\(t.rawValue):\(c)"] ?? 0, anual: anual)
                         if c != cats.last { Divider() }
                     }
-                    if t == .aho { GastosDelAnio().padding(.top, 4) }
-                    HStack {
+                    if t == .aho && !anual { GastosDelAnio().padding(.top, 4) }
+                    if !anual { HStack {
                         Button { nuevo = true } label: { Label(L("bo_agregar"), systemImage: "plus") }
                         let q = Bolsos.quitados(t)
                         if !q.isEmpty { Button { Bolsos.recuperar(t) } label: { Label(L("bo_recuperar", q.count), systemImage: "arrow.uturn.backward") } }
                         Spacer()
                     }
-                    .font(.subheadline.weight(.semibold)).padding(.vertical, 10)
+                    .font(.subheadline.weight(.semibold)).padding(.vertical, 10) }
                 }
                 .padding(.horizontal, 14)
             }
@@ -157,6 +160,7 @@ private struct BolsoFila: View {
 
 private struct BolsilloFila: View {
     let t: TipoMov, c: String, v: Double, tope: Double, manual: Double
+    var anual = false
     @State private var texto = ""
     @FocusState private var editando: Bool
     var body: some View {
@@ -172,7 +176,7 @@ private struct BolsilloFila: View {
                     if tope > 0 { Text(L("bo_de", Plata.texto(tope))).font(.caption).foregroundStyle(Tema.tintaSuave) }
                 }
             }
-            HStack(spacing: 4) {
+            if !anual { HStack(spacing: 4) {
                 TextField(manual <= 0 && tope > 0 ? Bolsos.numero(tope) : L(esGasto ? "bo_tope" : "bo_meta"), text: $texto).keyboardType(.decimalPad).multilineTextAlignment(.trailing)
                     .font(.body.monospacedDigit()).padding(.horizontal, 10).frame(minHeight: 40)
                     .background(Tema.hoja2, in: RoundedRectangle(cornerRadius: 10)).overlay(RoundedRectangle(cornerRadius: 10).stroke(Tema.linea))
@@ -185,7 +189,7 @@ private struct BolsilloFila: View {
                         .accessibilityLabel(L("bo_eliminar"))
                 }
             }
-            .buttonStyle(.plain).foregroundStyle(Tema.tintaSuave)
+            .buttonStyle(.plain).foregroundStyle(Tema.tintaSuave) }
             if tope > 0 {
                 GeometryReader { g in
                     ZStack(alignment: .leading) { Capsule().fill(Tema.linea); Capsule().fill(color).frame(width: g.size.width * min(1, p)) }

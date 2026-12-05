@@ -3543,4 +3543,5 @@
     <string name="bo_anu_quitado">Quitaste «%1$s»</string>
     <string name="bo_anu_listo">%1$s: aparta %2$s cada mes en la Reserva del año</string>
     <string name="bo_anu_quitar">Quitar</string>
+    <string name="bo_intro_anio">Tu año en cinco bolsos, con lo que anotaste día a día. Los topes y metas son los de cada mes por %1$d meses; se cambian en cada mes.</string>
 </resources>

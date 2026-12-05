@@ -72,7 +72,7 @@ private fun papel(t: Tipo) = stringResource(when (t) {
     Tipo.INV -> R.string.bo_papel_inv; Tipo.GEN -> R.string.bo_papel_gen })
 
 @Composable
-fun MontanaFinancieraCard(s: Cuentas.Suma, libro: Libro, plata: (Double) -> String, vm: CuentasViewModel) {
+fun MontanaFinancieraCard(s: Cuentas.Suma, libro: Libro, plata: (Double) -> String, vm: CuentasViewModel, meses: Int = 1, anual: Boolean = false) {
     var info by rememberSaveable { mutableStateOf(false) }
     var abierto by rememberSaveable { mutableStateOf("gas") }
     RutaCard {
@@ -83,7 +83,7 @@ fun MontanaFinancieraCard(s: Cuentas.Suma, libro: Libro, plata: (Double) -> Stri
                 Text(stringResource(R.string.bo_porque), style = MaterialTheme.typography.labelMedium)
             }
         }
-        Text(stringResource(R.string.bo_intro), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(if (anual) stringResource(R.string.bo_intro_anio, meses) else stringResource(R.string.bo_intro), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         AnimatedVisibility(info) {
             Column(Modifier.padding(top = 8.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainer).padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -101,18 +101,18 @@ fun MontanaFinancieraCard(s: Cuentas.Suma, libro: Libro, plata: (Double) -> Stri
             ORDEN.forEachIndexed { i, t ->
                 val esAbierto = abierto == t.codigo
                 val margen by animateFloatAsState(if (esAbierto) 0f else (4 - i).coerceAtLeast(0) * 6f, label = "margen")
-                Bolso(t, esAbierto, s, libro, plata, vm, Modifier.padding(horizontal = margen.dp)) { abierto = if (esAbierto) "" else t.codigo }
+                Bolso(t, esAbierto, s, libro, plata, vm, Modifier.padding(horizontal = margen.dp), meses, anual) { abierto = if (esAbierto) "" else t.codigo }
             }
         }
     }
 }
 
 @Composable
-private fun Bolso(t: Tipo, abierto: Boolean, s: Cuentas.Suma, libro: Libro, plata: (Double) -> String, vm: CuentasViewModel, modifier: Modifier, alTocar: () -> Unit) {
+private fun Bolso(t: Tipo, abierto: Boolean, s: Cuentas.Suma, libro: Libro, plata: (Double) -> String, vm: CuentasViewModel, modifier: Modifier, meses: Int, anual: Boolean, alTocar: () -> Unit) {
     val ctxB = LocalContext.current
     val cats = Cuentas.categorias(t, libro.propias)
     val total = when (t) { Tipo.ING -> s.ing; Tipo.GAS -> s.gas; Tipo.AHO -> s.aho; Tipo.INV -> s.inv; Tipo.GEN -> s.gen }
-    fun topeDe(c: String) = libro.topes["${t.codigo}:$c"] ?: if (t == Tipo.AHO && c == "reserva" && libro.cuotaReserva > 0) libro.cuotaReserva else 0.0
+    fun topeDe(c: String) = meses * (libro.topes["${t.codigo}:$c"] ?: if (t == Tipo.AHO && c == "reserva" && libro.cuotaReserva > 0) libro.cuotaReserva else 0.0)
     val suma = cats.sumOf { topeDe(it.first) }
     val forma = RoundedCornerShape(14.dp)
     Column(modifier.fillMaxWidth().clip(forma).border(1.dp, MaterialTheme.colorScheme.outlineVariant, forma).background(MaterialTheme.colorScheme.surface)) {
@@ -133,12 +133,12 @@ private fun Bolso(t: Tipo, abierto: Boolean, s: Cuentas.Suma, libro: Libro, plat
             Column(Modifier.padding(horizontal = 14.dp)) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 cats.forEachIndexed { i, (c, mo) ->
-                    Bolsillo(t, c, mo, s.categorias[t to c] ?: 0.0, topeDe(c), plata, vm, manual = libro.topes["${t.codigo}:$c"] ?: 0.0)
+                    Bolsillo(t, c, mo, s.categorias[t to c] ?: 0.0, topeDe(c), plata, vm, manual = libro.topes["${t.codigo}:$c"] ?: 0.0, anual = anual)
                     if (i < cats.lastIndex) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .6f))
                 }
-                if (t == Tipo.AHO) GastosDelAnio(libro, plata, vm)
+                if (t == Tipo.AHO && !anual) GastosDelAnio(libro, plata, vm)
                 var nuevo by remember { mutableStateOf(false) }
-                Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (!anual) Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     TextButton(onClick = { nuevo = true }) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text(stringResource(R.string.bo_agregar)) }
                     val q = libro.quitados[t.codigo].orEmpty()
                     if (q.isNotEmpty()) TextButton(onClick = { vm.recuperarBolsillos(t); com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(ctxB.getString(R.string.bo_recuperados)) }) {
@@ -151,7 +151,7 @@ private fun Bolso(t: Tipo, abierto: Boolean, s: Cuentas.Suma, libro: Libro, plat
 }
 
 @Composable
-private fun Bolsillo(t: Tipo, c: String, mo: Mochila?, v: Double, tope: Double, plata: (Double) -> String, vm: CuentasViewModel, manual: Double = tope) {
+private fun Bolsillo(t: Tipo, c: String, mo: Mochila?, v: Double, tope: Double, plata: (Double) -> String, vm: CuentasViewModel, manual: Double = tope, anual: Boolean = false) {
     val ctx = LocalContext.current
     val nombre = nombreCategoria(t, c)
     val esGasto = t == Tipo.GAS
@@ -173,7 +173,7 @@ private fun Bolsillo(t: Tipo, c: String, mo: Mochila?, v: Double, tope: Double, 
                 if (tope > 0) Text(stringResource(R.string.bo_de, plata(tope)), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+        if (!anual) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
             OutlinedTextField(texto, { texto = it.take(16) }, singleLine = true, placeholder = { Text(if (manual <= 0 && tope > 0) Cuentas.numero(tope) else stringResource(if (esGasto) R.string.bo_tope else R.string.bo_meta), Modifier.fillMaxWidth(), textAlign = TextAlign.End) },
                 textStyle = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.End), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.weight(1f).onFocusChanged { f -> if (!f.isFocused) { val n = kotlin.math.abs(Finanzas.monto(texto)); if (n != manual) vm.ponerTope(t, c, n) } })

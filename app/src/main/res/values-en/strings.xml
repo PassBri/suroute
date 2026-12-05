@@ -3534,4 +3534,5 @@
     <string name="bo_anu_quitado">You removed “%1$s”</string>
     <string name="bo_anu_listo">%1$s: set aside %2$s every month in the Yearly reserve</string>
     <string name="bo_anu_quitar">Remove</string>
+    <string name="bo_intro_anio">Your year in five bags, from what you logged day by day. Caps and goals are each month\'s times %1$d months; change them in each month.</string>
 </resources>

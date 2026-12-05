@@ -3534,4 +3534,5 @@
     <string name="bo_anu_quitado">Você removeu “%1$s”</string>
     <string name="bo_anu_listo">%1$s: separe %2$s todo mês na Reserva do ano</string>
     <string name="bo_anu_quitar">Remover</string>
+    <string name="bo_intro_anio">Seu ano em cinco bolsas, com o que você anotou dia a dia. Tetos e metas são os de cada mês vezes %1$d meses; mude-os em cada mês.</string>
 </resources>

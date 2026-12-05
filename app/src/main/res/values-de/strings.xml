@@ -3534,4 +3534,5 @@
     <string name="bo_anu_quitado">Du hast „%1$s“ entfernt</string>
     <string name="bo_anu_listo">%1$s: leg jeden Monat %2$s in die Jahresrücklage</string>
     <string name="bo_anu_quitar">Entfernen</string>
+    <string name="bo_intro_anio">Dein Jahr in fünf Taschen, aus dem, was du Tag für Tag eingetragen hast. Limits und Ziele sind die des Monats mal %1$d Monate; ändere sie im jeweiligen Monat.</string>
 </resources>

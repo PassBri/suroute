@@ -423,7 +423,7 @@ DET["finanzas.a"] = arg => {
   return cab(avAsc(), String(a), "Ascenso financiero · el año mes a mes", navPeriodo("a:" + (a - 1), "a:" + (a + 1), String(a)) + ojoAsc()) + cuerpo(
     migasAsc([["Balance general", "b"], [String(a), ""]]) + cifras(t) +
     hoja(`<div class="cab-lista-btn"><h3 style="margin:0">Mes a mes</h3><span class="suave" style="font-size:13px">Toca un mes para ver sus días</span></div>${grafica(filas)}${tablaPeriodos(filas, "Mes", t)}`) +
-    (window.hitosHoja?.(String(a), `Hitos de ${a}`) || "") + saludResumen(a + "-") + mochilas(t) + porCategoria(t), "max-width:980px");
+    (window.hitosHoja?.(String(a), `Hitos de ${a}`) || "") + saludResumen(a + "-") + (window.bolsosHoja?.(String(a), t, a < hoy.getFullYear() ? 12 : a > hoy.getFullYear() ? 12 : hoy.getMonth() + 1, true) || "") + mochilas(t) + porCategoria(t), "max-width:980px");
 };
 DET["finanzas.m"] = arg => {
   if (window.finBloqueado?.()) return pantallaBloqueo();
@@ -453,7 +453,7 @@ DET["finanzas.d"] = f => {
         <div class="seg" role="radiogroup" aria-label="Tipo de movimiento">${ASC.TIPOS.map(([k, , u]) => `<button type="button" role="radio" aria-checked="${tipo === k}" class="seg-b t-${k}" data-acc="ascTipo" data-arg="${k}"><i class="pt" aria-hidden="true"></i>${u}</button>`).join("")}</div>
         <div class="asc-fila-nueva">
           <label class="campo"><span>Monto</span><input name="monto" inputmode="decimal" autocomplete="off" placeholder="${plata(0)}" required aria-label="Monto"></label>
-          <label class="campo"><span>Categoría <button type="button" class="enlace" data-acc="ascCrearCat" data-arg="${tipo}">+ Nueva</button></span><select name="cat">${opc(tipo)}</select></label>
+          <label class="campo"><span>Bolsillo <button type="button" class="enlace" data-acc="ascCrearCat" data-arg="${tipo}">+ Nuevo</button></span><select name="cat">${opc(tipo)}</select></label>
           <label class="campo"><span>Concepto</span><input name="texto" maxlength="120" autocomplete="off" placeholder="${{ ing: "Pago de la quincena", gas: "Mercado de la semana", aho: "Aporte al fondo", inv: "Curso de finanzas", gen: "Mercado para la señora Rosa" }[tipo]}"></label>
           <label class="asc-repite rep-tog" title="Se repite cada mes el día ${d.getDate()} (arriendo, salario, internet…)"><input type="checkbox" name="repite" aria-label="Se repite cada mes el día ${d.getDate()}">${ic("repetir")}<span class="rep-txt">Cada mes</span></label>
           <button class="btn lleno asc-agregar" type="submit" aria-label="Agregar">${ic("mas")}<span>Agregar</span></button>

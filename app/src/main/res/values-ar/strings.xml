@@ -3538,4 +3538,5 @@
     <string name="bo_anu_quitado">أزلت «%1$s»</string>
     <string name="bo_anu_listo">%1$s: ادّخر %2$s كل شهر في احتياطي العام</string>
     <string name="bo_anu_quitar">إزالة</string>
+    <string name="bo_intro_anio">عامك في خمس حقائب، مما سجّلته يومًا بيوم. الحدود والأهداف هي حدود كل شهر مضروبة في %1$d أشهر؛ وتُغيَّر في كل شهر.</string>
 </resources>

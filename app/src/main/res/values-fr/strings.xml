@@ -3534,4 +3534,5 @@
     <string name="bo_anu_quitado">Tu as retiré « %1$s »</string>
     <string name="bo_anu_listo">%1$s : mets de côté %2$s chaque mois dans la Réserve de l’année</string>
     <string name="bo_anu_quitar">Retirer</string>
+    <string name="bo_intro_anio">Ton année en cinq sacs, avec ce que tu as noté jour après jour. Plafonds et objectifs : ceux de chaque mois fois %1$d mois ; modifie-les dans chaque mois.</string>
 </resources>

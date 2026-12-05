@@ -28876,6 +28876,83 @@
     }
    }
   },
+  "bo_intro_anio": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عامك في خمس حقائب، مما سجّلته يومًا بيوم. الحدود والأهداف هي حدود كل شهر مضروبة في %1$ld أشهر؛ وتُغيَّر في كل شهر."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Jahr in fünf Taschen, aus dem, was du Tag für Tag eingetragen hast. Limits und Ziele sind die des Monats mal %1$ld Monate; ändere sie im jeweiligen Monat."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your year in five bags, from what you logged day by day. Caps and goals are each month's times %1$ld months; change them in each month."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu año en cinco bolsos, con lo que anotaste día a día. Los topes y metas son los de cada mes por %1$ld meses; se cambian en cada mes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ton année en cinq sacs, avec ce que tu as noté jour après jour. Plafonds et objectifs : ceux de chaque mois fois %1$ld mois ; modifie-les dans chaque mois."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "रोज़ के लेन-देन से बना, पाँच थैलों में आपका साल। सीमाएँ और लक्ष्य हर महीने के × %1$ld महीने हैं; इन्हें हर महीने में बदलें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il tuo anno in cinque borse, con ciò che hai annotato giorno per giorno. Tetti e obiettivi sono quelli di ogni mese per %1$ld mesi; si cambiano in ogni mese."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "毎日の記録から見る、5つのバッグの1年。上限と目標は毎月の額 × %1$ldか月分です。変更は各月で行います。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "매일 기록한 내용으로 보는 다섯 가방의 1년. 한도와 목표는 매달 금액 × %1$ld개월이에요. 각 달에서 바꿀 수 있어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seu ano em cinco bolsas, com o que você anotou dia a dia. Tetos e metas são os de cada mês vezes %1$ld meses; mude-os em cada mês."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ваш год в пяти сумках — по тому, что вы записывали день за днём. Лимиты и цели — месячные, умноженные на %1$ld мес.; меняются в каждом месяце."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "用五个包看你的一年，数据来自你每天的记录。上限和目标为每月数额乘以 %1$ld 个月；请在各月中修改。"
+     }
+    }
+   }
+  },
   "bo_meta": {
    "extractionState": "manual",
    "localizations": {

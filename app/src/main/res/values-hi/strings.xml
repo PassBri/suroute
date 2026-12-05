@@ -3534,4 +3534,5 @@
     <string name="bo_anu_quitado">आपने “%1$s” हटाया</string>
     <string name="bo_anu_listo">%1$s: हर महीने %2$s साल के रिज़र्व में रखें</string>
     <string name="bo_anu_quitar">हटाएँ</string>
+    <string name="bo_intro_anio">रोज़ के लेन-देन से बना, पाँच थैलों में आपका साल। सीमाएँ और लक्ष्य हर महीने के × %1$d महीने हैं; इन्हें हर महीने में बदलें।</string>
 </resources>

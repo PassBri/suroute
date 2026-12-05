@@ -1305,6 +1305,7 @@ private fun LazyListScope.anio(a: Int, libro: Libro, plata: (Double) -> String, 
     }
     if (libro.hitos.any { it.f.startsWith("$a") }) item(key = "hitos-$a") { HitosCard(libro, "$a", stringResource(R.string.hi_de, "$a"), plata, vm) }
     item(key = "salud-$a") { SaludAcceso(libro.salud(a), a) { ir(NivelCuentas.SaludN(a)) } }
+    item(key = "bolsos-anio") { val h = hoy(); MontanaFinancieraCard(t, libro, plata, vm, meses = if (a == h.year) h.monthValue else 12, anual = true) }
     item(key = "mochilas") { MochilasCard(t, plata) }
     item(key = "cats") { CategoriasCard(t, plata, EscalaReg.ANIO, LocalDate.of(a, 1, 1), ir) }
 }

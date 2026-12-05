@@ -3534,4 +3534,5 @@
     <string name="bo_anu_quitado">Hai tolto «%1$s»</string>
     <string name="bo_anu_listo">%1$s: metti da parte %2$s ogni mese nella Riserva dell’anno</string>
     <string name="bo_anu_quitar">Togli</string>
+    <string name="bo_intro_anio">Il tuo anno in cinque borse, con ciò che hai annotato giorno per giorno. Tetti e obiettivi sono quelli di ogni mese per %1$d mesi; si cambiano in ogni mese.</string>
 </resources>

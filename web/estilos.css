@@ -6628,3 +6628,4 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .bol-anu-form input, .bol-anu-form select { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--linea); border-radius: 10px; background: var(--fondo); color: var(--tinta); font: inherit; font-size: 16px; }
 @media (max-width: 640px) { .bol-anu-form { grid-template-columns: 1fr 1fr; } .bol-anu-form label:first-child, .bol-anu-form button { grid-column: 1 / -1; }
   .bol-anu li { grid-template-columns: minmax(0, 1fr) 40px; } .bol-anu li .bl-cifra { grid-column: 1; grid-row: 2; text-align: left; } .bol-anu li .rb { grid-column: 2; grid-row: 1 / 3; } }
+.bol-lista.anual .bolsillo { grid-template-columns: minmax(0, 1fr) auto; }

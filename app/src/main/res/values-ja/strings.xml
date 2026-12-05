@@ -3534,4 +3534,5 @@
     <string name="bo_anu_quitado">「%1$s」を削除しました</string>
     <string name="bo_anu_listo">%1$s：毎月 %2$s を年間の備えに</string>
     <string name="bo_anu_quitar">削除</string>
+    <string name="bo_intro_anio">毎日の記録から見る、5つのバッグの1年。上限と目標は毎月の額 × %1$dか月分です。変更は各月で行います。</string>
 </resources>

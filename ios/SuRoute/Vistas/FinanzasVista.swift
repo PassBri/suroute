@@ -48,6 +48,7 @@ struct FinanzasVista: View {
                                     if m > 1 { Divider() }
                                 }
                             }
+                            MontanaFinancieraHoja(ym: String(anio), meses: anio < Fecha.anio ? 12 : Fecha.mes, anual: true)
                             NavigationLink(value: RutaFin.negocios) {
                                 Hoja {
                                     HStack(spacing: 12) {
