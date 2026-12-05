@@ -71,7 +71,10 @@ import kotlin.math.min
  * en assets/informe/estilo.css (los usa también el iPhone).
  */
 object InformeFinanciero {
-    val SECCIONES = listOf("resumen", "balance", "meses", "grafica", "montana", "habitos", "salud", "fijos", "metas", "hitos", "deudas", "patrimonio", "negocio", "diagnostico")
+    /** Las partes del informe y sus capítulos, en el orden en que se leen (igual que la web y el iPhone). */
+    val PARTES = listOf(listOf("resumen", "balance", "meses", "grafica", "montana"), listOf("salud", "diagnostico"),
+        listOf("patrimonio", "deudas", "fijos", "negocio"), listOf("habitos", "metas", "hitos"))
+    val SECCIONES = PARTES.flatten()
     private val IDIOMAS = setOf("es", "en", "pt", "fr", "de", "it", "zh", "ja", "ko", "ar", "hi", "ru")
     private const val PREFS = "informe_fin"
 
@@ -154,7 +157,7 @@ object InformeFinanciero {
         val est = mapOf(Salud.Estado.OK to Triple(ctx.getString(R.string.cu_est_ok), "#1E7B4A", "#E3F2E9"), Salud.Estado.MEDIO to Triple(ctx.getString(R.string.cu_est_medio), "#8A5A00", "#FBEFD8"),
             Salud.Estado.BAJO to Triple(ctx.getString(R.string.cu_est_bajo), "#B3261E", "#FBE4E2"), Salud.Estado.NA to Triple("—", "#5A666B", "#EEF1F2"))
         fun pill(e: Salud.Estado, txt: String? = null) = est.getValue(e).let { "<span class=\"pill\" style=\"color:${it.second};background:${it.third}\">${esc(txt ?: it.first)}</span>" }
-        val nivelColor = r.isf?.let { if (it >= 80) "#1E7B4A" else if (it >= 50) "#2E7D52" else if (it >= 20) "#B7791F" else "#B3261E" } ?: "#5A666B"
+        val nivelColor = r.isf?.let { if (it >= 80) "#1E7B4A" else if (it >= 60) "#2E7D52" else if (it >= 40) "#B7791F" else "#B3261E" } ?: "#5A666B"
         val nivel = r.nivel?.let {
             when (it) { Salud.Nivel.EXCELENTE -> R.string.cu_nivel_excelente to R.string.cu_nivel_excelente_d; Salud.Nivel.BUENA -> R.string.cu_nivel_buena to R.string.cu_nivel_buena_d
                 Salud.Nivel.MODERADA -> R.string.cu_nivel_moderada to R.string.cu_nivel_moderada_d; Salud.Nivel.RIESGO -> R.string.cu_nivel_riesgo to R.string.cu_nivel_riesgo_d }
@@ -164,20 +167,21 @@ object InformeFinanciero {
         val malos = r.indicadores.filter { it.estado == Salud.Estado.BAJO || it.estado == Salud.Estado.MEDIO }.sortedBy { if (it.estado == Salud.Estado.BAJO) 0 else 1 }
         val vivas = lista.filter { it.actual > 0 }
         fun nomCat(t: Cuentas.Tipo, c: String) = if (c.startsWith("u_")) libro.propias[t.codigo]?.firstOrNull { it.c == c }?.n ?: c else s(ctx, "cu_cat_${t.codigo}_$c").let { if (it.startsWith("cu_cat_")) c else it }
-        var sec = 0
-        fun h2(t: String) = "<h2><span>${"%02d".format(++sec)}</span>${esc(t)}</h2>"
+        fun h2(t: String) = "<h2><span>§N§</span>${esc(t)}</h2>"  // se numera al final, en el orden de las partes
         fun tabla(cab: List<String>, filas: List<String>, cls: String = "") =
             "<table class=\"$cls\"><thead><tr>${cab.mapIndexed { i, c -> "<th${if (i > 0) " class=\"n\"" else ""}>${esc(c)}</th>" }.joinToString("")}</tr></thead><tbody>${filas.joinToString("")}</tbody></table>"
         fun tr(cels: List<String>, cls: String = "") = "<tr class=\"$cls\">${cels.mapIndexed { i, c -> if (i > 0) "<td class=\"n\">$c</td>" else "<th>$c</th>" }.joinToString("")}</tr>"
         fun neg(v: Double) = "<span class=\"${if (v < 0) "neg" else ""}\">${plata(v)}</span>"
 
-        val sb = StringBuilder()
+        var sb = StringBuilder()
         val css = runCatching { ctx.assets.open("informe/estilo.css").bufferedReader().use { it.readText() } }.getOrDefault("")
         val rtl = Locale.getDefault().language == "ar"
         sb.append("<!doctype html><html lang=\"${Locale.getDefault().language}\"${if (rtl) " dir=\"rtl\"" else ""}><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>$css</style></head><body><div class=\"doc\">")
         sb.append("<div class=\"cuerpo\">")
+        val doc = sb; val trozos = mutableMapOf<String, StringBuilder>()   // cada capítulo se arma aparte y luego va en su parte
 
         // Resumen
+        sb = StringBuilder().also { trozos["resumen"] = it }
         if (si("resumen")) {
             val L = 2 * Math.PI * 52
             sb.append("<div class=\"resumen\"><svg viewBox=\"0 0 120 120\" class=\"anillo\"><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#EEF1F2\" stroke-width=\"12\"/>")
@@ -197,6 +201,7 @@ object InformeFinanciero {
         }
 
         // Balance general y en qué se va el dinero
+        sb = StringBuilder().also { trozos["balance"] = it }
         if (si("balance")) {
             val m = r.meses.coerceAtLeast(1)
             sb.append(h2(if (anio != null) tx.t("balanceDe", "a" to anio) else tx.t("balance")))
@@ -219,12 +224,14 @@ object InformeFinanciero {
         data class MM(val ym: String, val ing: Double, val gas: Double, val aho: Double, val inv: Double, val gen: Double, val disp: Double, val saldo: Double) { val egr get() = gas + aho + inv + gen }
         var saldo = if (meses.isEmpty()) 0.0 else Cuentas.sumar(conMovs.filter { it < meses.first() + "-01" }.flatMap { libro.dias[it].orEmpty() }, libro.propias).disponible
         val mm = meses.map { ym -> val t = libro.suma("$ym-"); saldo += t.disponible; MM(ym, t.ing, t.gas, t.aho, t.inv, t.gen, t.disponible, saldo) }
+        sb = StringBuilder().also { trozos["meses"] = it }
         if (si("meses") && mm.isNotEmpty()) {
             sb.append(h2(tx.t("mesAMes")))
             val filas = mm.map { x -> tr(listOf(esc(nomMes(x.ym)), plata(x.ing), plata(x.gas), plata(x.aho), plata(x.inv), plata(x.gen), neg(x.disp), neg(x.saldo))) } +
                 tr(listOf(esc(tx.t("total")), plata(mm.sumOf { it.ing }), plata(mm.sumOf { it.gas }), plata(mm.sumOf { it.aho }), plata(mm.sumOf { it.inv }), plata(mm.sumOf { it.gen }), plata(mm.sumOf { it.disp }), ""), "total")
             sb.append(tabla(listOf(tx.t("cMes"), tx.t("ingresos"), tx.t("cGastos"), tx.t("cAhorro"), tx.t("cInversion"), tx.t("cDar"), tx.t("cLibre"), tx.t("cSaldo")), filas, "meses"))
         }
+        sb = StringBuilder().also { trozos["grafica"] = it }
         if (si("grafica") && mm.isNotEmpty()) {
             sb.append(h2(tx.t("grafica")))
             val tope = max(1.0, mm.maxOf { max(it.ing, it.egr) }); val W = 680.0; val H = 150.0; val T = 30.0
@@ -248,11 +255,14 @@ object InformeFinanciero {
         }
 
         // La montaña financiera: los cinco bolsos y sus bolsillos frente a topes y metas
+        sb = StringBuilder().also { trozos["montana"] = it }
         if (si("montana")) { sb.append(h2(tx.t("montana"))); sb.append(montanaInformeHtml(ctx, libro, meses, plata)) }
         // Costo de vida, cómo dividir los gastos, en qué se gasta de más, plan de 4 semanas, hábitos y consejos
+        sb = StringBuilder().also { trozos["habitos"] = it }
         if (si("habitos")) { sb.append(h2(tx.t("habitos"))); sb.append(habitosInformeHtml(ctx, libro, meses, plata)) }
 
         // Tarjetas de salud y qué hacer
+        sb = StringBuilder().also { trozos["salud"] = it }
         if (si("salud")) {
             sb.append(h2(tx.t("salud")))
             val col = mapOf(Salud.Estado.OK to "#1E7B4A", Salud.Estado.MEDIO to "#B7791F", Salud.Estado.BAJO to "#B3261E", Salud.Estado.NA to "#5A666B")
@@ -275,6 +285,7 @@ object InformeFinanciero {
         }
 
         // Cuentas fijas
+        sb = StringBuilder().also { trozos["fijos"] = it }
         if (si("fijos")) {
             sb.append(h2(tx.t("fijos")))
             val fx = libro.fijos.filter { it.hasta.isEmpty() || it.hasta >= ymHoy }
@@ -289,6 +300,7 @@ object InformeFinanciero {
         }
 
         // Metas
+        sb = StringBuilder().also { trozos["metas"] = it }
         if (si("metas") && libro.metas.isNotEmpty()) {
             val dtx = textosDx(ctx)
             fun estadoMeta(e: MetasFin.Estado) = dtx?.obj("metasEstado")?.get(when (e) { MetasFin.Estado.LOGRADA -> "lograda"; MetasFin.Estado.A_TIEMPO -> "atiempo"; MetasFin.Estado.ATRASADA -> "atrasada"; MetasFin.Estado.VENCIDA -> "vencida"; MetasFin.Estado.SIN_FECHA -> "sinfecha" })?.jsonPrimitive?.content ?: e.name
@@ -301,6 +313,7 @@ object InformeFinanciero {
         }
 
         // Hitos
+        sb = StringBuilder().also { trozos["hitos"] = it }
         if (si("hitos")) {
             sb.append(h2(tx.t("hitos")))
             val desde = meses.firstOrNull()?.let { "$it-01" } ?: "0000"
@@ -310,6 +323,7 @@ object InformeFinanciero {
         }
 
         // Deudas
+        sb = StringBuilder().also { trozos["deudas"] = it }
         if (si("deudas")) {
             sb.append(h2(tx.t("deudas")))
             if (lista.isEmpty()) sb.append("<p>${esc(tx.t("sinDeudasReg"))}</p>")
@@ -329,6 +343,7 @@ object InformeFinanciero {
         }
 
         // Activos, pasivos y patrimonio
+        sb = StringBuilder().also { trozos["patrimonio"] = it }
         if (si("patrimonio")) {
             val led = libro.total.construido
             sb.append(h2(tx.t("patrimonio")))
@@ -343,6 +358,7 @@ object InformeFinanciero {
         }
 
         // Negocio
+        sb = StringBuilder().also { trozos["negocio"] = it }
         if (si("negocio")) {
             sb.append(h2(tx.t("negocio")))
             val ns = Negocio.lista(libro.respuestas)
@@ -361,11 +377,20 @@ object InformeFinanciero {
         }
 
         // Diagnóstico
+        sb = StringBuilder().also { trozos["diagnostico"] = it }
         if (si("diagnostico")) {
             val dtx = textosDx(ctx)
             val dx = dtx?.let { diagnosticoDe(ctx, it, r, libro, anio, plata) }
             if (dtx != null && dx != null) sb.append("<div class=\"dx-salto\"></div>").append(h2(tx.t("analisis"))).append(diagnosticoHtml(ctx, dtx, dx, r, plata))
         }
+        sb = doc
+        // Las cuatro partes del informe, en orden lógico: dónde estás, qué tan sano estás, lo que tienes y debes, hacia dónde vas
+        var nParte = 0
+        PARTES.forEachIndexed { i, ks -> val hay = ks.mapNotNull { trozos[it]?.toString()?.takeIf { t -> t.isNotBlank() } }
+            if (hay.isNotEmpty()) { sb.append("<div class=\"parte\"><span>${esc(ctx.getString(R.string.inf_parte, ++nParte))}</span><b>${esc(ctx.getString(listOf(R.string.inf_parte_1, R.string.inf_parte_2, R.string.inf_parte_3, R.string.inf_parte_4)[i]))}</b></div>"); hay.forEach { sb.append(it) } } }
+        var nH = 0
+        val numerado = Regex("§N§").replace(sb.toString()) { "%02d".format(++nH) }
+        sb.clear(); sb.append(numerado)
         sb.append("<p class=\"nota\">${esc(tx.t("pie"))}</p></div></div></body></html>")
         val nivelTxt = nivel?.let { ctx.getString(it.first) to ctx.getString(it.second) }
         val por = TapasInforme.Portada(tx.tapa("ascenso"), tx.tapa("infFin"), tx.tapa("tituloFin"), periodo,

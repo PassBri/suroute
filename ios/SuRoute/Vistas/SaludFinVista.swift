@@ -118,7 +118,7 @@ struct SaludFinVista: View {
                         .frame(width: 86, height: 86)
                         VStack(alignment: .leading, spacing: 4) {
                             Text(L("cu_salud")).font(.headline)
-                            if let i = r.isf { Text(L(i >= 80 ? "cu_nivel_excelente" : i >= 50 ? "cu_nivel_buena" : i >= 20 ? "cu_nivel_moderada" : "cu_nivel_riesgo")).font(.subheadline.weight(.semibold)).foregroundStyle(color(r.isf)) }
+                            if let i = r.isf { Text(L(i >= 80 ? "cu_nivel_excelente" : i >= 60 ? "cu_nivel_buena" : i >= 40 ? "cu_nivel_moderada" : "cu_nivel_riesgo")).font(.subheadline.weight(.semibold)).foregroundStyle(color(r.isf)) }
                             Text(L("cu_salud_sub", r.indicadores.filter { $0.estado == .ok }.count, r.indicadores.count)).font(.caption).foregroundStyle(Tema.tintaSuave)
                         }
                     }
@@ -135,5 +135,5 @@ struct SaludFinVista: View {
         .fondoPapel()
         .navigationTitle(L("cu_salud"))
     }
-    private func color(_ i: Int?) -> Color { guard let i else { return Tema.linea }; return i >= 80 ? Tema.ok : i >= 50 ? Tema.oro : Tema.burdeos }
+    private func color(_ i: Int?) -> Color { guard let i else { return Tema.linea }; return i >= 80 ? Tema.ok : i >= 60 ? Tema.oro : Tema.burdeos }
 }

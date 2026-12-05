@@ -1505,15 +1505,15 @@
     <string name="cu_cat_inv_otro">その他の投資</string>
     <string name="cu_salud">お金の健康</string>
     <string name="cu_12_meses">12か月</string>
-    <string name="cu_isf_escala">お金の健康指数：80〜100 優秀・50〜79 良好・20〜49 普通・20未満 危険</string>
-    <string name="cu_nivel_excelente">優秀</string>
-    <string name="cu_nivel_excelente_d">堅実なお金：資産・貯金・投資が十分です。</string>
-    <string name="cu_nivel_buena">良好</string>
-    <string name="cu_nivel_buena_d">資産とお金の流れをうまく管理しています。</string>
-    <string name="cu_nivel_moderada">普通</string>
-    <string name="cu_nivel_moderada_d">貯金か投資の改善が必要です。</string>
+    <string name="cu_isf_escala">家計健康指数: 80-100 盤石 · 60-79 安定 · 40-59 不安定 · 0-39 危険</string>
+    <string name="cu_nivel_excelente">盤石</string>
+    <string name="cu_nivel_excelente_d">堅実な家計：資産・貯蓄・投資が十分です。</string>
+    <string name="cu_nivel_buena">安定</string>
+    <string name="cu_nivel_buena_d">余裕を持って安定：すべてをまかない、貯蓄もできます。</string>
+    <string name="cu_nivel_moderada">不安定</string>
+    <string name="cu_nivel_moderada_d">やりくりできているが余裕が少ない：予想外の出費で崩れるかもしれません。</string>
     <string name="cu_nivel_riesgo">危険</string>
-    <string name="cu_nivel_riesgo_d">負債が多いか資産が少ない状態：借金返済計画と緊急資金から始めましょう。</string>
+    <string name="cu_nivel_riesgo_d">支出が収入を上回るか借金が重い：借金返済プランと緊急資金から始めましょう。</string>
     <string name="cu_c_concepto">項目</string>
     <string name="cu_c_mensual">月平均</string>
     <string name="cu_c_ing_act">労働収入</string>
@@ -3653,4 +3653,12 @@
     <string name="pp_meta_falta">%1$d%% の目標は %2$s。あと %3$s。</string>
     <string name="pp_meta_ok">%1$d%% の目標は %2$s：達成しました！</string>
     <string name="pp_tu_meta">あなたの目標</string>
+    <string name="bo_pdf_pct">収入の %1$d%%</string>
+    <string name="bo_pdf_base">すべての土台</string>
+    <string name="bo_pdf_aria">あなたのお金の山：土台の収入から頂上の分かち合いまで</string>
+    <string name="inf_parte">第%1$d部</string>
+    <string name="inf_parte_1">いまの現在地</string>
+    <string name="inf_parte_2">どれくらい健全か</string>
+    <string name="inf_parte_3">持っているものと借りているもの</string>
+    <string name="inf_parte_4">これから向かう先</string>
 </resources>

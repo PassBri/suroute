@@ -165,7 +165,7 @@ object Salud {
         val indicadores: List<Indicador>, val isf: Int?,
     ) {
         val neto get() = activos - pasivos
-        val nivel: Nivel? get() = isf?.let { when { it >= 80 -> Nivel.EXCELENTE; it >= 50 -> Nivel.BUENA; it >= 20 -> Nivel.MODERADA; else -> Nivel.RIESGO } }
+        val nivel: Nivel? get() = isf?.let { when { it >= 80 -> Nivel.EXCELENTE; it >= 60 -> Nivel.BUENA; it >= 40 -> Nivel.MODERADA; else -> Nivel.RIESGO } }
         fun mensual(v: Double) = v / meses
     }
 

@@ -1505,15 +1505,15 @@
     <string name="cu_cat_inv_otro">Other investment</string>
     <string name="cu_salud">Financial health</string>
     <string name="cu_12_meses">12 months</string>
-    <string name="cu_isf_escala">Financial Health Index: 80-100 excellent · 50-79 good · 20-49 moderate · under 20 at risk</string>
-    <string name="cu_nivel_excelente">Excellent</string>
+    <string name="cu_isf_escala">Financial Health Index: 80-100 Solid · 60-79 Stable · 40-59 Fragile · 0-39 Vulnerable</string>
+    <string name="cu_nivel_excelente">Solid</string>
     <string name="cu_nivel_excelente_d">Solid finances: good net worth, savings and investment.</string>
-    <string name="cu_nivel_buena">Good</string>
-    <string name="cu_nivel_buena_d">Sound handling of your assets and cash flow.</string>
-    <string name="cu_nivel_moderada">Moderate</string>
-    <string name="cu_nivel_moderada_d">Needs improvement in savings or investment.</string>
-    <string name="cu_nivel_riesgo">At risk</string>
-    <string name="cu_nivel_riesgo_d">High liabilities or low assets: start with the debt plan and the emergency fund.</string>
+    <string name="cu_nivel_buena">Stable</string>
+    <string name="cu_nivel_buena_d">You\'re steady with room to spare: you cover everything and can save.</string>
+    <string name="cu_nivel_moderada">Fragile</string>
+    <string name="cu_nivel_moderada_d">You get by, but with little margin: one surprise could throw you off.</string>
+    <string name="cu_nivel_riesgo">Vulnerable</string>
+    <string name="cu_nivel_riesgo_d">More goes out than comes in, or debts weigh heavily: start with the debt plan and the emergency fund.</string>
     <string name="cu_c_concepto">Item</string>
     <string name="cu_c_mensual">Monthly (average)</string>
     <string name="cu_c_ing_act">Active income</string>
@@ -3653,4 +3653,12 @@
     <string name="pp_meta_falta">Your %1$d %% goal is %2$s. %3$s to go.</string>
     <string name="pp_meta_ok">Your %1$d %% goal is %2$s: you\'ve reached it!</string>
     <string name="pp_tu_meta">Your goal</string>
+    <string name="bo_pdf_pct">%1$d %% of what comes in</string>
+    <string name="bo_pdf_base">the base of it all</string>
+    <string name="bo_pdf_aria">Your financial mountain: from the base, Income, to the summit, Giving</string>
+    <string name="inf_parte">Part %1$d</string>
+    <string name="inf_parte_1">Where you are</string>
+    <string name="inf_parte_2">How healthy you are</string>
+    <string name="inf_parte_3">What you own and what you owe</string>
+    <string name="inf_parte_4">Where you\'re headed</string>
 </resources>

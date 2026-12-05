@@ -6,7 +6,9 @@ import WebKit
 /// Los textos están en informe/<idioma>.json (los mismos archivos de Android).
 @MainActor
 enum InformeFin {
-    static let secciones = ["resumen", "balance", "meses", "grafica", "montana", "habitos", "salud", "fijos", "metas", "hitos", "deudas", "patrimonio", "negocio", "diagnostico"]
+    /// Las partes del informe y sus capítulos, en el orden en que se leen (igual que la web y Android).
+    static let partes = [["resumen", "balance", "meses", "grafica", "montana"], ["salud", "diagnostico"], ["patrimonio", "deudas", "fijos", "negocio"], ["habitos", "metas", "hitos"]]
+    static let secciones = partes.flatMap { $0 }
     private static let claveSecs = "informe_fin_secs"
     static var elegidas: Set<String> {
         get { let v = (UserDefaults.standard.string(forKey: claveSecs) ?? "").split(separator: ",").map(String.init).filter { secciones.contains($0) }; return v.isEmpty ? Set(secciones) : Set(v) }
@@ -88,8 +90,8 @@ enum InformeFin {
         let periodo = anio.map { t("anio", ["a": $0]) } ?? (meses.isEmpty ? t("sinMovs") : "\(nomMes(meses.first!)) – \(nomMes(meses.last!)) · " + (meses.count == 1 ? t("mes1") : t("mesesN", ["n": meses.count])))
         let est: [SaludFin.Estado: (String, String, String)] = [.ok: (L("cu_est_ok"), "#1E7B4A", "#E3F2E9"), .medio: (L("cu_est_medio"), "#8A5A00", "#FBEFD8"), .bajo: (L("cu_est_bajo"), "#B3261E", "#FBE4E2"), .na: ("—", "#5A666B", "#EEF1F2")]
         func pill(_ e: SaludFin.Estado, _ txt: String? = nil) -> String { let x = est[e]!; return "<span class=\"pill\" style=\"color:\(x.1);background:\(x.2)\">\(esc(txt ?? x.0))</span>" }
-        let nivelColor = r.isf.map { $0 >= 80 ? "#1E7B4A" : $0 >= 50 ? "#2E7D52" : $0 >= 20 ? "#B7791F" : "#B3261E" } ?? "#5A666B"
-        let nivel = r.isf.map { $0 >= 80 ? "cu_nivel_excelente" : $0 >= 50 ? "cu_nivel_buena" : $0 >= 20 ? "cu_nivel_moderada" : "cu_nivel_riesgo" }
+        let nivelColor = r.isf.map { $0 >= 80 ? "#1E7B4A" : $0 >= 60 ? "#2E7D52" : $0 >= 40 ? "#B7791F" : "#B3261E" } ?? "#5A666B"
+        let nivel = r.isf.map { $0 >= 80 ? "cu_nivel_excelente" : $0 >= 60 ? "cu_nivel_buena" : $0 >= 40 ? "cu_nivel_moderada" : "cu_nivel_riesgo" }
         func nomInd(_ k: String) -> String { L("cu_ind_" + k) }
         let buenos = r.indicadores.filter { $0.estado == .ok }
         let malos = r.indicadores.filter { $0.estado == .bajo || $0.estado == .medio }.sorted { ($0.estado == .bajo ? 0 : 1) < ($1.estado == .bajo ? 0 : 1) }
@@ -97,8 +99,7 @@ enum InformeFin {
             if c.hasPrefix("u_"), let tm = TipoMov(rawValue: t), let p = Propias.de(tm).first(where: { $0.c == c }) { return p.n }
             return DiagnosticoFin.nombreCat(t, c)
         }
-        var sec = 0
-        func h2(_ s: String) -> String { sec += 1; return "<h2><span>\(String(format: "%02d", sec))</span>\(esc(s))</h2>" }
+        func h2(_ s: String) -> String { "<h2><span>§N§</span>\(esc(s))</h2>" }   // se numera al final, en el orden de las partes
         func tabla(_ cab: [String], _ filas: [String], _ cls: String = "") -> String {
             "<table class=\"\(cls)\"><thead><tr>" + cab.enumerated().map { "<th\($0.offset > 0 ? " class=\"n\"" : "")>\(esc($0.element))</th>" }.joined() + "</tr></thead><tbody>" + filas.joined() + "</tbody></table>"
         }
@@ -110,7 +111,11 @@ enum InformeFin {
         let idioma = Locale.current.language.languageCode?.identifier ?? "es"
         s += "<!doctype html><html lang=\"\(idioma)\"\(idioma == "ar" ? " dir=\"rtl\"" : "")><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>\(css)</style></head><body><div class=\"doc\">"
         s += "<div class=\"cuerpo\">"
+        // Cada capítulo se arma aparte y luego va en su parte
+        let doc = s; s = ""; var trozos: [String: String] = [:]; var clave = ""
+        func siguiente(_ k: String) { if !clave.isEmpty { trozos[clave] = s }; s = ""; clave = k }
 
+        siguiente("resumen")
         if si("resumen") {
             let Lg = 2 * Double.pi * 52
             s += "<div class=\"resumen\"><svg viewBox=\"0 0 120 120\" class=\"anillo\"><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#EEF1F2\" stroke-width=\"12\"/>"
@@ -127,6 +132,7 @@ enum InformeFin {
             s += "<div class=\"claves\">" + claves.map { "<p>\($0)</p>" }.joined() + "</div>"
         }
 
+        siguiente("balance")
         if si("balance"), let d = det {
             let m = max(1, d.meses), nm = Int(d.meses)
             s += h2(anio.map { t("balanceDe", ["a": $0]) } ?? t("balance"))
@@ -147,6 +153,7 @@ enum InformeFin {
         var saldo = 0.0
         if let p = meses.first { for f in conMovs where f < p + "-01" { for m in Movs.del(f) { saldo += m.t == "ing" ? m.m : -m.m } } }
         let mm: [MM] = meses.map { ym in let x = Movs.totales(ym + "-"); saldo += x.disp; return MM(ym: ym, ing: x.ing, gas: x.gas, aho: x.aho, inv: x.inv, gen: x.gen, disp: x.disp, saldo: saldo) }
+        siguiente("meses")
         if si("meses"), !mm.isEmpty {
             s += h2(t("mesAMes"))
             func sum(_ f: (MM) -> Double) -> String { Plata.texto(mm.reduce(0) { $0 + f($1) }) }
@@ -154,6 +161,7 @@ enum InformeFin {
                        mm.map { tr([esc(nomMes($0.ym)), Plata.texto($0.ing), Plata.texto($0.gas), Plata.texto($0.aho), Plata.texto($0.inv), Plata.texto($0.gen), neg($0.disp), neg($0.saldo)]) } +
                        [tr([esc(t("total")), sum(\.ing), sum(\.gas), sum(\.aho), sum(\.inv), sum(\.gen), sum(\.disp), ""], "total")], "meses")
         }
+        siguiente("grafica")
         if si("grafica"), !mm.isEmpty {
             s += h2(t("grafica"))
             let tope = max(1, mm.map { max($0.ing, $0.egr) }.max() ?? 1), W = 680.0, H = 150.0, T = 30.0
@@ -180,9 +188,12 @@ enum InformeFin {
             s += g
         }
 
+        siguiente("montana")
         if si("montana") { s += h2(t("montana")) + Bolsos.informeHtml(meses) }
+        siguiente("habitos")
         if si("habitos") { s += h2(t("habitos")) + HabitosFin.html(meses) }
 
+        siguiente("salud")
         if si("salud") {
             s += h2(t("salud"))
             let col: [SaludFin.Estado: String] = [.ok: "#1E7B4A", .medio: "#B7791F", .bajo: "#B3261E", .na: "#5A666B"]
@@ -205,6 +216,7 @@ enum InformeFin {
                 return "<li><div><b>\(esc(nomInd(x.clave)))</b> · \(esc(SaludFin.valor(x))) \(pill(x.estado))<br>\(esc(rec.hasPrefix("cu_rec_") ? L("cu_ind_\(x.clave)_d") : rec))</div></li>" }.joined() + "</ol>" }
         }
 
+        siguiente("fijos")
         if si("fijos") {
             s += h2(t("fijos"))
             let fx = Fijos.lista().filter { $0.hasta.isEmpty || $0.hasta >= ymHoy }
@@ -219,6 +231,7 @@ enum InformeFin {
         }
 
         let metas = MetasFin.hoy(todos)
+        siguiente("metas")
         if si("metas"), !metas.isEmpty {
             let me = DiagnosticoFin.textos["metasEstado"] as? [String: String] ?? [:]
             func eM(_ e: MetasFin.Estado) -> SaludFin.Estado { switch e { case .lograda, .aTiempo: return .ok; case .atrasada: return .medio; case .vencida: return .bajo; case .sinFecha: return .na } }
@@ -229,6 +242,7 @@ enum InformeFin {
                     pill(eM(x.estado), me[DiagnosticoFin.claveEstado(x.estado)] ?? x.estado.texto)]) })
         }
 
+        siguiente("hitos")
         if si("hitos") {
             s += h2(t("hitos"))
             // Los hitos financieros aún se llevan en Android y la web: aquí se muestran si están en el libro
@@ -244,6 +258,7 @@ enum InformeFin {
             }
         }
 
+        siguiente("deudas")
         if si("deudas") {
             s += h2(t("deudas"))
             if lista.isEmpty { s += "<p>\(esc(t("sinDeudasReg")))</p>" }
@@ -260,6 +275,7 @@ enum InformeFin {
             }
         }
 
+        siguiente("patrimonio")
         if si("patrimonio") {
             let act = Patrimonio.lista()
             s += h2(t("patrimonio"))
@@ -273,6 +289,7 @@ enum InformeFin {
             s += "</div></div>"
         }
 
+        siguiente("negocio")
         if si("negocio") {
             s += h2(t("negocio"))
             let ns = Negocios.lista()
@@ -288,7 +305,17 @@ enum InformeFin {
             }
         }
 
+        siguiente("diagnostico")
         if si("diagnostico"), let d = DiagnosticoFin.de(r) { s += "<div class=\"dx-salto\"></div>" + h2(t("analisis")) + diagnosticoHtml(d, r) }
+        siguiente("")
+        // Las cuatro partes, en orden lógico: dónde estás, qué tan sano estás, lo que tienes y debes, hacia dónde vas
+        var cuerpo = "", nParte = 0
+        for (i, ks) in partes.enumerated() { let hay = ks.compactMap { trozos[$0] }.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+            if hay.isEmpty { continue }; nParte += 1
+            cuerpo += "<div class=\"parte\"><span>\(esc(L("inf_parte", nParte)))</span><b>\(esc(L("inf_parte_\(i + 1)")))</b></div>" + hay.joined() }
+        var nH = 0, numerado = ""
+        for (j, pz) in cuerpo.components(separatedBy: "§N§").enumerated() { if j > 0 { nH += 1; numerado += String(format: "%02d", nH) }; numerado += pz }
+        s = doc + numerado
         s += "<p class=\"nota\">\(esc(t("pie")))</p></div></div></body></html>"
         return s
     }
@@ -375,7 +402,7 @@ enum InformeFin {
     /// Convierte el HTML en un PDF A4 paginado (WebKit + UIPrintPageRenderer).
     static func pdf(anio: Int?, secs: Set<String>) async -> URL? {
         let r = SaludFin.de(Almacen.shared, anio: anio), pf = Perfil(Almacen.shared)
-        let nivel = r.isf.map { $0 >= 80 ? "cu_nivel_excelente" : $0 >= 50 ? "cu_nivel_buena" : $0 >= 20 ? "cu_nivel_moderada" : "cu_nivel_riesgo" }
+        let nivel = r.isf.map { $0 >= 80 ? "cu_nivel_excelente" : $0 >= 60 ? "cu_nivel_buena" : $0 >= 40 ? "cu_nivel_moderada" : "cu_nivel_riesgo" }
         let periodo = anio.map { t("anio", ["a": $0]) } ?? t("ultimos12")
         let T = TapasInforme.self
         let p = TapasInforme.Portada(lado: T.t("ascenso"), sobre: T.t("infFin"), titulo: T.t("tituloFin"), anio: periodo,

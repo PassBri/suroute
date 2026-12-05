@@ -1505,15 +1505,15 @@
     <string name="cu_cat_inv_otro">استثمار آخر</string>
     <string name="cu_salud">الصحة المالية</string>
     <string name="cu_12_meses">12 شهرًا</string>
-    <string name="cu_isf_escala">مؤشر الصحة المالية: 80-100 ممتاز · 50-79 جيد · 20-49 متوسط · أقل من 20 في خطر</string>
-    <string name="cu_nivel_excelente">ممتازة</string>
-    <string name="cu_nivel_excelente_d">مالية متينة: ثروة جيدة وادخار واستثمار.</string>
-    <string name="cu_nivel_buena">جيدة</string>
-    <string name="cu_nivel_buena_d">إدارة جيدة لأصولك وتدفقك النقدي.</string>
-    <string name="cu_nivel_moderada">متوسطة</string>
-    <string name="cu_nivel_moderada_d">تحتاج إلى تحسين الادخار أو الاستثمار.</string>
-    <string name="cu_nivel_riesgo">في خطر</string>
-    <string name="cu_nivel_riesgo_d">التزامات مرتفعة أو أصول قليلة: ابدأ بخطة الديون وصندوق الطوارئ.</string>
+    <string name="cu_isf_escala">مؤشر الصحة المالية: 80-100 متينة · 60-79 مستقرة · 40-59 هشّة · 0-39 معرّضة للخطر</string>
+    <string name="cu_nivel_excelente">متينة</string>
+    <string name="cu_nivel_excelente_d">أموال متينة: ثروة جيدة وادخار واستثمار.</string>
+    <string name="cu_nivel_buena">مستقرة</string>
+    <string name="cu_nivel_buena_d">أنت مستقر مع هامش: تغطي كل شيء ويبقى لك ما تدّخره.</string>
+    <string name="cu_nivel_moderada">هشّة</string>
+    <string name="cu_nivel_moderada_d">أنت صامد لكن بهامش ضيق: أي طارئ قد يخلّ بتوازنك.</string>
+    <string name="cu_nivel_riesgo">معرّضة للخطر</string>
+    <string name="cu_nivel_riesgo_d">ما يخرج أكثر مما يدخل أو الديون ثقيلة: ابدأ بخطة الديون وصندوق الطوارئ.</string>
     <string name="cu_c_concepto">البند</string>
     <string name="cu_c_mensual">شهري (متوسط)</string>
     <string name="cu_c_ing_act">الدخل النشط</string>
@@ -3657,4 +3657,12 @@
     <string name="pp_meta_falta">هدفك بنسبة %1$d٪ هو %2$s. بقي %3$s.</string>
     <string name="pp_meta_ok">هدفك بنسبة %1$d٪ هو %2$s: لقد حققته!</string>
     <string name="pp_tu_meta">هدفك</string>
+    <string name="bo_pdf_pct">%1$d%% مما يدخل</string>
+    <string name="bo_pdf_base">أساس كل شيء</string>
+    <string name="bo_pdf_aria">جبلك المالي: من القاعدة، الدخل، إلى القمة، العطاء</string>
+    <string name="inf_parte">الجزء %1$d</string>
+    <string name="inf_parte_1">أين أنت</string>
+    <string name="inf_parte_2">ما مدى صحتك المالية</string>
+    <string name="inf_parte_3">ما تملكه وما عليك</string>
+    <string name="inf_parte_4">إلى أين تتجه</string>
 </resources>

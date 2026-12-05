@@ -1505,15 +1505,15 @@
     <string name="cu_cat_inv_otro">अन्य निवेश</string>
     <string name="cu_salud">वित्तीय सेहत</string>
     <string name="cu_12_meses">12 महीने</string>
-    <string name="cu_isf_escala">वित्तीय सेहत सूचकांक: 80-100 उत्कृष्ट · 50-79 अच्छा · 20-49 मध्यम · 20 से कम जोखिम</string>
-    <string name="cu_nivel_excelente">उत्कृष्ट</string>
+    <string name="cu_isf_escala">वित्तीय स्वास्थ्य सूचकांक: 80-100 मज़बूत · 60-79 स्थिर · 40-59 कमज़ोर · 0-39 जोखिम में</string>
+    <string name="cu_nivel_excelente">मज़बूत</string>
     <string name="cu_nivel_excelente_d">मज़बूत वित्त: अच्छी संपत्ति, बचत और निवेश।</string>
-    <string name="cu_nivel_buena">अच्छी</string>
-    <string name="cu_nivel_buena_d">आपकी संपत्ति और नकदी प्रवाह का सही प्रबंधन।</string>
-    <string name="cu_nivel_moderada">मध्यम</string>
-    <string name="cu_nivel_moderada_d">बचत या निवेश में सुधार चाहिए।</string>
+    <string name="cu_nivel_buena">स्थिर</string>
+    <string name="cu_nivel_buena_d">आप गुंजाइश के साथ स्थिर हैं: सब संभाल लेते हैं और बचत भी होती है।</string>
+    <string name="cu_nivel_moderada">कमज़ोर</string>
+    <string name="cu_nivel_moderada_d">आप संभाल रहे हैं, पर गुंजाइश कम है: एक अचानक खर्च संतुलन बिगाड़ सकता है।</string>
     <string name="cu_nivel_riesgo">जोखिम में</string>
-    <string name="cu_nivel_riesgo_d">ज़्यादा देनदारियाँ या कम संपत्ति: कर्ज़ योजना और आपात निधि से शुरू करें।</string>
+    <string name="cu_nivel_riesgo_d">आय से ज़्यादा खर्च है या कर्ज़ भारी है: कर्ज़ योजना और आपात कोष से शुरू करें।</string>
     <string name="cu_c_concepto">मद</string>
     <string name="cu_c_mensual">मासिक (औसत)</string>
     <string name="cu_c_ing_act">सक्रिय आय</string>
@@ -3653,4 +3653,12 @@
     <string name="pp_meta_falta">आपका %1$d%% लक्ष्य %2$s है। %3$s बाकी।</string>
     <string name="pp_meta_ok">आपका %1$d%% लक्ष्य %2$s है: पूरा हो गया!</string>
     <string name="pp_tu_meta">आपका लक्ष्य</string>
+    <string name="bo_pdf_pct">आय का %1$d%%</string>
+    <string name="bo_pdf_base">सबकी नींव</string>
+    <string name="bo_pdf_aria">आपका वित्तीय पर्वत: नींव, आय, से शिखर, देना, तक</string>
+    <string name="inf_parte">भाग %1$d</string>
+    <string name="inf_parte_1">आप कहाँ हैं</string>
+    <string name="inf_parte_2">आप कितने स्वस्थ हैं</string>
+    <string name="inf_parte_3">आपके पास क्या है और क्या देना है</string>
+    <string name="inf_parte_4">आप कहाँ जा रहे हैं</string>
 </resources>

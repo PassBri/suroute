@@ -30031,6 +30031,160 @@
     }
    }
   },
+  "bo_pdf_aria": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جبلك المالي: من القاعدة، الدخل، إلى القمة، العطاء"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Finanzberg: von der Basis, Einnahmen, bis zum Gipfel, Geben"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your financial mountain: from the base, Income, to the summit, Giving"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu montaña financiera: de la base, Ingresos, a la cumbre, Dar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ta montagne financière : de la base, Revenus, au sommet, Donner"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपका वित्तीय पर्वत: नींव, आय, से शिखर, देना, तक"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La tua montagna finanziaria: dalla base, Entrate, alla vetta, Donare"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "あなたのお金の山：土台の収入から頂上の分かち合いまで"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "나의 재정 산: 바탕인 수입에서 정상인 나눔까지"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sua montanha financeira: da base, Receitas, ao cume, Doar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ваша финансовая гора: от основания, доходов, до вершины, отдачи"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的财务之山：从底部的收入到顶峰的给予"
+     }
+    }
+   }
+  },
+  "bo_pdf_base": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أساس كل شيء"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "die Basis von allem"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "the base of it all"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "la base de todo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "la base de tout"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सबकी नींव"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "la base di tutto"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "すべての土台"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "모든 것의 바탕"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "a base de tudo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "основа всего"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "一切的基础"
+     }
+    }
+   }
+  },
   "bo_pdf_intro": {
    "extractionState": "manual",
    "localizations": {
@@ -30181,6 +30335,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "%1$ld 个月的上限和目标。"
+     }
+    }
+   }
+  },
+  "bo_pdf_pct": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld%% مما يدخل"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld %% der Einnahmen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld %% of what comes in"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld %% de lo que entra"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld %% de ce qui rentre"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आय का %1$ld%%"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld %% di ciò che entra"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "収入の %1$ld%%"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "들어오는 돈의 %1$ld%%"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld %% do que entra"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld %% от поступлений"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "占收入的 %1$ld%%"
      }
     }
    }
@@ -90606,73 +90837,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "مؤشر الصحة المالية: 80-100 ممتاز · 50-79 جيد · 20-49 متوسط · أقل من 20 في خطر"
+      "value": "مؤشر الصحة المالية: 80-100 متينة · 60-79 مستقرة · 40-59 هشّة · 0-39 معرّضة للخطر"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Index der finanziellen Gesundheit: 80-100 ausgezeichnet · 50-79 gut · 20-49 mäßig · unter 20 riskant"
+      "value": "Index der finanziellen Gesundheit: 80-100 Solide · 60-79 Stabil · 40-59 Fragil · 0-39 Verwundbar"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Financial Health Index: 80-100 excellent · 50-79 good · 20-49 moderate · under 20 at risk"
+      "value": "Financial Health Index: 80-100 Solid · 60-79 Stable · 40-59 Fragile · 0-39 Vulnerable"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Índice de Salud Financiera: 80-100 excelente · 50-79 buena · 20-49 moderada · menos de 20 en riesgo"
+      "value": "Índice de Salud Financiera: 80-100 Sólida · 60-79 Estable · 40-59 Frágil · 0-39 Vulnerable"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Indice de santé financière : 80-100 excellent · 50-79 bon · 20-49 modéré · moins de 20 à risque"
+      "value": "Indice de santé financière: 80-100 Solide · 60-79 Stable · 40-59 Fragile · 0-39 Vulnérable"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "वित्तीय सेहत सूचकांक: 80-100 उत्कृष्ट · 50-79 अच्छा · 20-49 मध्यम · 20 से कम जोखिम"
+      "value": "वित्तीय स्वास्थ्य सूचकांक: 80-100 मज़बूत · 60-79 स्थिर · 40-59 कमज़ोर · 0-39 जोखिम में"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Indice di salute finanziaria: 80-100 eccellente · 50-79 buona · 20-49 moderata · sotto 20 a rischio"
+      "value": "Indice di salute finanziaria: 80-100 Solida · 60-79 Stabile · 40-59 Fragile · 0-39 Vulnerabile"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "お金の健康指数：80〜100 優秀・50〜79 良好・20〜49 普通・20未満 危険"
+      "value": "家計健康指数: 80-100 盤石 · 60-79 安定 · 40-59 不安定 · 0-39 危険"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "재정 건강 지수: 80-100 우수 · 50-79 양호 · 20-49 보통 · 20 미만 위험"
+      "value": "재정 건강 지수: 80-100 탄탄 · 60-79 안정 · 40-59 취약 · 0-39 위험"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Índice de Saúde Financeira: 80-100 excelente · 50-79 boa · 20-49 moderada · abaixo de 20 em risco"
+      "value": "Índice de Saúde Financeira: 80-100 Sólida · 60-79 Estável · 40-59 Frágil · 0-39 Vulnerável"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Индекс финансового здоровья: 80–100 отлично · 50–79 хорошо · 20–49 умеренно · ниже 20 риск"
+      "value": "Индекс финансового здоровья: 80-100 Надёжные · 60-79 Стабильные · 40-59 Хрупкие · 0-39 Уязвимые"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "财务健康指数：80-100 优秀 · 50-79 良好 · 20-49 一般 · 低于 20 有风险"
+      "value": "财务健康指数: 80-100 稳固 · 60-79 稳定 · 40-59 脆弱 · 0-39 危险"
      }
     }
    }
@@ -93840,73 +94071,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "جيدة"
+      "value": "مستقرة"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Gut"
+      "value": "Stabil"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Good"
+      "value": "Stable"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Buena"
+      "value": "Estable"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Bonne"
+      "value": "Stable"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "अच्छी"
+      "value": "स्थिर"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Buona"
+      "value": "Stabile"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "良好"
+      "value": "安定"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "양호"
+      "value": "안정"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Boa"
+      "value": "Estável"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Хорошо"
+      "value": "Стабильные"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "良好"
+      "value": "稳定"
      }
     }
    }
@@ -93917,73 +94148,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "إدارة جيدة لأصولك وتدفقك النقدي."
+      "value": "أنت مستقر مع هامش: تغطي كل شيء ويبقى لك ما تدّخره."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Guter Umgang mit Vermögen und Geldfluss."
+      "value": "Du stehst stabil mit Spielraum: Du deckst alles und kannst sparen."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sound handling of your assets and cash flow."
+      "value": "You're steady with room to spare: you cover everything and can save."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Manejo adecuado de tus activos y de tu flujo de dinero."
+      "value": "Te sostienes con margen: cubres todo y te queda para ahorrar."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Bonne gestion de tes actifs et de ton flux d’argent."
+      "value": "Tu tiens avec de la marge : tu couvres tout et il te reste de quoi épargner."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "आपकी संपत्ति और नकदी प्रवाह का सही प्रबंधन।"
+      "value": "आप गुंजाइश के साथ स्थिर हैं: सब संभाल लेते हैं और बचत भी होती है।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Buona gestione di attivi e flusso di denaro."
+      "value": "Ti sostieni con margine: copri tutto e ti resta da risparmiare."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "資産とお金の流れをうまく管理しています。"
+      "value": "余裕を持って安定：すべてをまかない、貯蓄もできます。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "자산과 현금 흐름을 잘 관리하고 있어요."
+      "value": "여유 있게 유지 중: 모두 감당하고 저축도 할 수 있어요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Bom manejo dos seus ativos e do seu fluxo de dinheiro."
+      "value": "Você se sustenta com folga: cobre tudo e sobra para poupar."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Разумное управление активами и денежным потоком."
+      "value": "Вы устойчивы и с запасом: покрываете всё и можете откладывать."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "资产和现金流管理得当。"
+      "value": "你有余地地维持着：能覆盖所有开支，还能存钱。"
      }
     }
    }
@@ -93994,73 +94225,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "ممتازة"
+      "value": "متينة"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ausgezeichnet"
+      "value": "Solide"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Excellent"
+      "value": "Solid"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Excelente"
+      "value": "Sólida"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Excellente"
+      "value": "Solide"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "उत्कृष्ट"
+      "value": "मज़बूत"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Eccellente"
+      "value": "Solida"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "優秀"
+      "value": "盤石"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "우수"
+      "value": "탄탄"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Excelente"
+      "value": "Sólida"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Отлично"
+      "value": "Надёжные"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "优秀"
+      "value": "稳固"
      }
     }
    }
@@ -94071,7 +94302,7 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "مالية متينة: ثروة جيدة وادخار واستثمار."
+      "value": "أموال متينة: ثروة جيدة وادخار واستثمار."
      }
     },
     "de": {
@@ -94107,13 +94338,13 @@
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Finanze solide: buon patrimonio, risparmio e investimento."
+      "value": "Finanze solide: buon patrimonio, risparmio e investimenti."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "堅実なお金：資産・貯金・投資が十分です。"
+      "value": "堅実な家計：資産・貯蓄・投資が十分です。"
      }
     },
     "ko": {
@@ -94131,13 +94362,13 @@
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Крепкие финансы: хороший капитал, сбережения и вложения."
+      "value": "Крепкие финансы: хороший капитал, сбережения и инвестиции."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "财务稳健：资产、储蓄和投资都不错。"
+      "value": "财务稳固：资产、储蓄和投资都不错。"
      }
     }
    }
@@ -94148,73 +94379,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "متوسطة"
+      "value": "هشّة"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Mäßig"
+      "value": "Fragil"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Moderate"
+      "value": "Fragile"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Moderada"
+      "value": "Frágil"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Modérée"
+      "value": "Fragile"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "मध्यम"
+      "value": "कमज़ोर"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Moderata"
+      "value": "Fragile"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "普通"
+      "value": "不安定"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "보통"
+      "value": "취약"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Moderada"
+      "value": "Frágil"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Умеренно"
+      "value": "Хрупкие"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "一般"
+      "value": "脆弱"
      }
     }
    }
@@ -94225,73 +94456,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "تحتاج إلى تحسين الادخار أو الاستثمار."
+      "value": "أنت صامد لكن بهامش ضيق: أي طارئ قد يخلّ بتوازنك."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sparen oder Investieren muss besser werden."
+      "value": "Du kommst zurecht, aber mit wenig Spielraum: Eine Überraschung könnte dich aus dem Gleichgewicht bringen."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Needs improvement in savings or investment."
+      "value": "You get by, but with little margin: one surprise could throw you off."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Requiere mejoras en ahorro o inversión."
+      "value": "Te sostienes, pero con poco margen: un imprevisto podría desbalancearte."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Il faut améliorer l’épargne ou l’investissement."
+      "value": "Tu tiens, mais avec peu de marge : un imprévu pourrait te déséquilibrer."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "बचत या निवेश में सुधार चाहिए।"
+      "value": "आप संभाल रहे हैं, पर गुंजाइश कम है: एक अचानक खर्च संतुलन बिगाड़ सकता है।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Servono miglioramenti nel risparmio o negli investimenti."
+      "value": "Ti sostieni, ma con poco margine: un imprevisto potrebbe sbilanciarti."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "貯金か投資の改善が必要です。"
+      "value": "やりくりできているが余裕が少ない：予想外の出費で崩れるかもしれません。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "저축이나 투자를 개선해야 해요."
+      "value": "버티고 있지만 여유가 적어요: 예상치 못한 일 하나로 흔들릴 수 있어요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Precisa melhorar a poupança ou o investimento."
+      "value": "Você se sustenta, mas com pouca folga: um imprevisto pode desequilibrar."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Нужно улучшить сбережения или вложения."
+      "value": "Вы держитесь, но запас мал: одна неожиданность может выбить из равновесия."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "需要在储蓄或投资上改进。"
+      "value": "你能维持，但余地很小：一次意外就可能失衡。"
      }
     }
    }
@@ -94302,31 +94533,31 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "في خطر"
+      "value": "معرّضة للخطر"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Riskant"
+      "value": "Verwundbar"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "At risk"
+      "value": "Vulnerable"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "En riesgo"
+      "value": "Vulnerable"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "À risque"
+      "value": "Vulnérable"
      }
     },
     "hi": {
@@ -94338,7 +94569,7 @@
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "A rischio"
+      "value": "Vulnerabile"
      }
     },
     "ja": {
@@ -94356,19 +94587,19 @@
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Em risco"
+      "value": "Vulnerável"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Под риском"
+      "value": "Уязвимые"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "有风险"
+      "value": "危险"
      }
     }
    }
@@ -94379,73 +94610,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "التزامات مرتفعة أو أصول قليلة: ابدأ بخطة الديون وصندوق الطوارئ."
+      "value": "ما يخرج أكثر مما يدخل أو الديون ثقيلة: ابدأ بخطة الديون وصندوق الطوارئ."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Hohe Schulden oder wenig Vermögen: Beginne mit dem Schuldenplan und dem Notgroschen."
+      "value": "Es geht mehr raus als rein oder Schulden wiegen schwer: Fang mit dem Schuldenplan und dem Notgroschen an."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "High liabilities or low assets: start with the debt plan and the emergency fund."
+      "value": "More goes out than comes in, or debts weigh heavily: start with the debt plan and the emergency fund."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pasivos altos o activos bajos: empieza por el plan de deudas y el fondo de emergencia."
+      "value": "Sale más de lo que entra o las deudas pesan mucho: empieza por el plan de deudas y el fondo de emergencia."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Passifs élevés ou actifs faibles : commence par le plan de dettes et le fonds d’urgence."
+      "value": "Il sort plus qu’il n’entre ou les dettes pèsent lourd : commence par le plan de dettes et le fonds d’urgence."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "ज़्यादा देनदारियाँ या कम संपत्ति: कर्ज़ योजना और आपात निधि से शुरू करें।"
+      "value": "आय से ज़्यादा खर्च है या कर्ज़ भारी है: कर्ज़ योजना और आपात कोष से शुरू करें।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Passività alte o attivi bassi: inizia dal piano debiti e dal fondo di emergenza."
+      "value": "Esce più di quanto entra o i debiti pesano molto: inizia dal piano debiti e dal fondo di emergenza."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "負債が多いか資産が少ない状態：借金返済計画と緊急資金から始めましょう。"
+      "value": "支出が収入を上回るか借金が重い：借金返済プランと緊急資金から始めましょう。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "부채가 많거나 자산이 적어요: 부채 계획과 비상금부터 시작하세요."
+      "value": "나가는 돈이 더 많거나 부채가 무거워요: 부채 계획과 비상금부터 시작하세요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Passivos altos ou ativos baixos: comece pelo plano de dívidas e a reserva de emergência."
+      "value": "Sai mais do que entra ou as dívidas pesam muito: comece pelo plano de dívidas e pelo fundo de emergência."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Большие долги или мало активов: начни с плана погашения и резервного фонда."
+      "value": "Расходы больше доходов или долги слишком тяжелы: начните с плана по долгам и резервного фонда."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "负债高或资产少：先从还债计划和应急基金开始。"
+      "value": "支出多于收入或债务过重：先从债务计划和应急基金开始。"
      }
     }
    }
@@ -171949,6 +172180,391 @@
      "stringUnit": {
       "state": "translated",
       "value": "成功指标：「如果……，我就实现了这个目标」"
+     }
+    }
+   }
+  },
+  "inf_parte": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الجزء %1$ld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Teil %1$ld"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Part %1$ld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Parte %1$ld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Partie %1$ld"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "भाग %1$ld"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Parte %1$ld"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "第%1$ld部"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld부"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Parte %1$ld"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Часть %1$ld"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "第 %1$ld 部分"
+     }
+    }
+   }
+  },
+  "inf_parte_1": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أين أنت"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wo du stehst"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Where you are"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dónde estás"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Où tu en es"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आप कहाँ हैं"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dove sei"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "いまの現在地"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "지금 어디에 있나"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Onde você está"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Где вы сейчас"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你在哪里"
+     }
+    }
+   }
+  },
+  "inf_parte_2": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ما مدى صحتك المالية"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wie gesund du bist"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "How healthy you are"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Qué tan sano estás"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ta santé financière"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आप कितने स्वस्थ हैं"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quanto sei in salute"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "どれくらい健全か"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "얼마나 건강한가"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quão saudável você está"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Насколько вы здоровы"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你有多健康"
+     }
+    }
+   }
+  },
+  "inf_parte_3": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ما تملكه وما عليك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Was du hast und was du schuldest"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "What you own and what you owe"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lo que tienes y lo que debes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce que tu as et ce que tu dois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपके पास क्या है और क्या देना है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ciò che hai e ciò che devi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "持っているものと借りているもの"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "가진 것과 갚을 것"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O que você tem e o que deve"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Что у вас есть и что вы должны"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你拥有的与你欠的"
+     }
+    }
+   }
+  },
+  "inf_parte_4": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إلى أين تتجه"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wohin du gehst"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Where you're headed"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hacia dónde vas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Où tu vas"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आप कहाँ जा रहे हैं"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dove stai andando"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "これから向かう先"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "어디로 가나"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Para onde você vai"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Куда вы идёте"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你要去哪里"
      }
     }
    }

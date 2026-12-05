@@ -231,22 +231,37 @@ window.FORMULARIOS = Object.assign(window.FORMULARIOS || {}, {
 /* ---------- La montaña en el PDF (análisis financiero) ----------
  * Un dibujo de la montaña con lo de cada bolso y, al lado, cada bolsillo frente a su tope o su meta del periodo
  * (los del mes por los meses del informe). Usa lo que se anotó día a día: nada se llena dos veces. */
+/** La montaña del informe: una sola silueta limpia con cinco estratos (de la base, Ingresos, a la cumbre, Dar) y una bandera fina.
+ *  Igual en Android e iPhone (assets/informe/montana.svg se genera desde aquí). bolsos: [{t, nombre, v, color}] en el orden de BOLSOS (cumbre primero). */
+function svgMontana(bolsos, ing) {
+  const pico = "M70 330 L232 122 L250 134 L300 40 L358 138 L374 128 L520 330 Z";
+  const derecha = [[300, 40], [358, 138], [374, 128], [520, 330]];
+  const borde = y => { let x = 300; for (let i = 1; i < derecha.length; i++) { const [x1, y1] = derecha[i - 1], [x2, y2] = derecha[i];
+    if ((y - y1) * (y - y2) <= 0 && y1 !== y2) x = Math.max(x, x1 + (x2 - x1) * (y - y1) / (y2 - y1)); } return x; };
+  const cortes = [40, 104, 164, 222, 276, 330];
+  const fmtP = v => ing > 0 ? Math.round(v / ing * 100) + " % de lo que entra" : "";
+  return `<svg viewBox="0 0 720 344" class="mt-svg" role="img" aria-label="Tu montaña financiera: de la base, Ingresos, a la cumbre, Dar">
+    <defs><clipPath id="mtPico"><path d="${pico}"/></clipPath></defs>
+    <g clip-path="url(#mtPico)">
+      ${bolsos.map((b, i) => `<rect x="0" y="${cortes[i]}" width="720" height="${cortes[i + 1] - cortes[i]}" fill="${b.color}"/>`).join("")}
+      ${cortes.slice(1, -1).map(y => `<line x1="0" x2="720" y1="${y}" y2="${y}" stroke="#FFFFFF" stroke-width="3"/>`).join("")}
+      <path d="M300 40 L520 330 L318 330 Z" fill="#FFFFFF" opacity=".08"/>
+    </g>
+    <line x1="40" x2="548" y1="330.5" y2="330.5" stroke="#CFC6B4" stroke-width="1"/>
+    <path d="M300 40 V16" stroke="#3A3530" stroke-width="1.4" stroke-linecap="round"/><path d="M300.7 16 l13 4.5 -13 4.5 z" fill="#6B2A1A"/>
+    ${bolsos.map((b, i) => { const ym = (cortes[i] + cortes[i + 1]) / 2, xe = borde(ym) + 10, p = b.t === "ing" ? "la base de todo" : fmtP(b.v);
+      return `<path d="M${xe} ${ym} H568" stroke="#C9CFD1" stroke-width=".8"/><circle cx="${xe}" cy="${ym}" r="2.6" fill="${b.color}"/>
+        <text x="580" y="${ym - 7}" class="mt-n">${esc(b.nombre)}</text><text x="580" y="${ym + 12}" class="mt-v">${plata(b.v)}</text>
+        <text x="580" y="${ym + 26}" class="mt-p">${p}</text>`; }).join("")}
+  </svg>`;
+}
 window.montanaInforme = function (meses) {
   const n = Math.max(1, meses.length);
   const s = sumar(diasConMovs().filter(f => meses.some(m => f.startsWith(m))).flatMap(movsDe));
   const tp = topesFin(), reserva = cuotaReserva();
   const topeDe = (t, c) => (tp[t + ":" + c] || (t === "aho" && c === "reserva" ? reserva : 0)) * n;
-  const COL = { ing: "#2F6B4A", gas: "#6B2A1A", aho: "#2F5D7C", inv: "#6A4A7E", gen: "#A0522D" };
-  // La montaña: cinco franjas, de la base (Ingresos) a la cumbre (Dar)
-  const bandas = [["gen", 40, 104], ["inv", 104, 168], ["aho", 168, 232], ["gas", 232, 296], ["ing", 296, 368]];
-  const x = y => 150 * (y - 30) / 338;   // medio ancho de la montaña a la altura y (cumbre en y=30)
-  const svg = `<svg viewBox="0 0 520 380" class="mt-svg" role="img" aria-label="La montaña financiera">
-    ${bandas.map(([t, y1, y2]) => `<polygon points="${200 - x(y1)},${y1} ${200 + x(y1)},${y1} ${200 + x(y2)},${y2} ${200 - x(y2)},${y2}" fill="${COL[t]}" opacity="${t === "ing" ? .9 : .78}"/>`).join("")}
-    <polygon points="200,30 ${200 - x(40)},40 ${200 + x(40)},40" fill="${COL.gen}"/><path d="M200 30 V12" stroke="#5A3F12" stroke-width="2"/><path d="M201 12 l12 4 -12 4z" fill="#8A2E1D"/>
-    ${bandas.map(([t, y1, y2]) => { const b = BOLSOS.find(z => z[0] === t), ym = (y1 + y2) / 2;
-      return `<line x1="${200 + x(ym)}" y1="${ym}" x2="372" y2="${ym}" stroke="#B8C2C6" stroke-dasharray="3 3"/>
-        <text x="378" y="${ym - 5}" class="mt-n">${b[1]}</text><text x="378" y="${ym + 17}" class="mt-v">${plata(s[t] || 0)}</text>`; }).join("")}
-  </svg>`;
+  const COL = { ing: "#2E5E47", gas: "#7E3B2B", aho: "#3E6680", inv: "#6B587F", gen: "#B07A4A" };
+  const svg = svgMontana(BOLSOS.map(([t, nombre]) => ({ t, nombre, v: s[t] || 0, color: COL[t] })), s.ing || 0);
   const pct = (v, t) => t ? Math.round(v / t * 100) : null;
   const bloques = BOLSOS.slice().reverse().map(([t, nombre, papel]) => {
     const filas = categorias(t, true).map(([c, nm]) => ({ nm, v: s.cat[t + ":" + c] || 0, tope: topeDe(t, c) })).filter(z => z.v || z.tope);
@@ -261,10 +276,11 @@ window.montanaInforme = function (meses) {
   const anuales = an.length ? `<div class="mt-anu"><h4>Gastos de una vez al año</h4><p>Al año suman <b>${plata(an.reduce((a, z) => a + z.m, 0))}</b>: apartar <b>${plata(reserva)}</b> cada mes en la Reserva del año.</p>
     <table class="mt-t"><tbody>${an.map(z => `<tr><td>${esc(z.n)}</td><td class="suave">${MESES[z.mes - 1]}</td><td class="n">${plata(z.m)}</td><td class="n">${plata(z.m / 12)} al mes</td></tr>`).join("")}</tbody></table></div>` : "";
   return `<p>Tu dinero sube por etapas: <b>Ingresos</b> es la base, <b>Gastos</b> te sostiene, el <b>Ahorro</b> te protege, la <b>Inversión</b> te hace crecer y <b>Dar</b> es la cumbre: compartir lo logrado. Cada bolsillo se compara con su tope (gastos) o su meta${n > 1 ? `, por ${n} meses` : ""}.</p>
-    ${pagateHtml(s, true)}<div class="mt-grid"><div>${svg}</div><div>${bloques || `<p class="vacio">Aún no hay movimientos en este periodo.</p>`}</div></div>${anuales}`;
+    ${pagateHtml(s, true)}${svg}<div class="mt-bolsos">${bloques || `<p class="vacio">Aún no hay movimientos en este periodo.</p>`}</div>${anuales}`;
 };
-window.cssMontanaInforme = `.mt-grid{display:grid;grid-template-columns:330px 1fr;gap:18px;align-items:start}.mt-svg{width:100%;height:auto}
-  .mt-n{font:600 19px Roboto,sans-serif;fill:#1D2427}.mt-v{font:500 17px Roboto,sans-serif;fill:#5A666B}
+window.cssMontanaInforme = `.mt-svg{display:block;width:100%;max-width:720px;height:auto;margin:6px auto 16px;break-inside:avoid}
+  .mt-n{font:600 10.5px Roboto,sans-serif;letter-spacing:.12em;text-transform:uppercase;fill:#6A7478}.mt-v{font:500 16px "Roboto Serif",Georgia,serif;fill:#1D2427;font-variant-numeric:tabular-nums}.mt-p{font:400 10.5px Roboto,sans-serif;fill:#8A9498}
+  .mt-bolsos{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;align-items:start}
   .mt-bolso{break-inside:avoid;margin:0 0 12px}.mt-bolso h4{display:flex;align-items:center;gap:8px;margin:0 0 4px;font:600 14px "Roboto Serif",Georgia,serif}
   .mt-bolso h4 i{width:10px;height:10px;border-radius:50%}.mt-bolso h4 small{font:400 11.5px Roboto,sans-serif;color:#5A666B}.mt-bolso h4 b{margin-left:auto;font:600 13px Roboto,sans-serif}
   .mt-t{width:100%;border-collapse:collapse;font-size:12.5px}.mt-t td{padding:4px 6px;border-bottom:1px solid #EEF1F2}.mt-t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.mt-t .suave{color:#5A666B}
@@ -276,4 +292,4 @@ window.cssMontanaInforme = `.mt-grid{display:grid;grid-template-columns:330px 1f
   .bp-escala{list-style:none;margin:2px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bp-escala li{border:1px solid #DCCBA8;border-radius:10px;padding:5px 8px;display:grid;font-size:12px;background:#fff}
   .bp-escala li b{font-size:12.5px}.bp-escala li.tuyo{border-color:#86683A;box-shadow:0 0 0 1px #86683A}.bp-escala li.ok{background:#E3F2E9}.bp-escala svg{display:none}.bp-dato{color:#1D2427!important}
   .bol-pagate .bl-barra{display:block;height:6px;border-radius:9px;background:#EEF1F2;overflow:hidden}.bol-pagate .bl-barra i{display:block;height:100%;background:#86683A}.bol-pagate small{font-size:12px}
-  @media (max-width:640px){.mt-grid{grid-template-columns:1fr}}`;
+  @media (max-width:640px){.mt-bolsos{grid-template-columns:1fr}}`;

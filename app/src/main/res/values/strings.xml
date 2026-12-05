@@ -1507,15 +1507,15 @@
     <string name="cu_cat_inv_otro">Otra inversión</string>
     <string name="cu_salud">Salud financiera</string>
     <string name="cu_12_meses">12 meses</string>
-    <string name="cu_isf_escala">Índice de Salud Financiera: 80-100 excelente · 50-79 buena · 20-49 moderada · menos de 20 en riesgo</string>
-    <string name="cu_nivel_excelente">Excelente</string>
+    <string name="cu_isf_escala">Índice de Salud Financiera: 80-100 Sólida · 60-79 Estable · 40-59 Frágil · 0-39 Vulnerable</string>
+    <string name="cu_nivel_excelente">Sólida</string>
     <string name="cu_nivel_excelente_d">Finanzas sólidas: buen patrimonio, ahorro e inversión.</string>
-    <string name="cu_nivel_buena">Buena</string>
-    <string name="cu_nivel_buena_d">Manejo adecuado de tus activos y de tu flujo de dinero.</string>
-    <string name="cu_nivel_moderada">Moderada</string>
-    <string name="cu_nivel_moderada_d">Requiere mejoras en ahorro o inversión.</string>
-    <string name="cu_nivel_riesgo">En riesgo</string>
-    <string name="cu_nivel_riesgo_d">Pasivos altos o activos bajos: empieza por el plan de deudas y el fondo de emergencia.</string>
+    <string name="cu_nivel_buena">Estable</string>
+    <string name="cu_nivel_buena_d">Te sostienes con margen: cubres todo y te queda para ahorrar.</string>
+    <string name="cu_nivel_moderada">Frágil</string>
+    <string name="cu_nivel_moderada_d">Te sostienes, pero con poco margen: un imprevisto podría desbalancearte.</string>
+    <string name="cu_nivel_riesgo">Vulnerable</string>
+    <string name="cu_nivel_riesgo_d">Sale más de lo que entra o las deudas pesan mucho: empieza por el plan de deudas y el fondo de emergencia.</string>
     <string name="cu_c_concepto">Concepto</string>
     <string name="cu_c_mensual">Mensual (promedio)</string>
     <string name="cu_c_ing_act">Ingresos activos</string>
@@ -3662,4 +3662,12 @@
     <string name="pp_meta_falta">Tu meta del %1$d %% son %2$s. Te faltan %3$s.</string>
     <string name="pp_meta_ok">Tu meta del %1$d %% son %2$s: ¡ya la cumpliste!</string>
     <string name="pp_tu_meta">Tu meta</string>
+    <string name="bo_pdf_pct">%1$d %% de lo que entra</string>
+    <string name="bo_pdf_base">la base de todo</string>
+    <string name="bo_pdf_aria">Tu montaña financiera: de la base, Ingresos, a la cumbre, Dar</string>
+    <string name="inf_parte">Parte %1$d</string>
+    <string name="inf_parte_1">Dónde estás</string>
+    <string name="inf_parte_2">Qué tan sano estás</string>
+    <string name="inf_parte_3">Lo que tienes y lo que debes</string>
+    <string name="inf_parte_4">Hacia dónde vas</string>
 </resources>

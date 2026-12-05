@@ -280,16 +280,14 @@ fun montanaInformeHtml(ctx: android.content.Context, libro: Libro, meses: List<S
     val s = Cuentas.sumar(libro.dias.filterKeys { f -> meses.any { f.startsWith(it) } && f <= java.time.LocalDate.now().toString() }.values.flatten(), libro.propias)
     fun total(t: Tipo) = when (t) { Tipo.ING -> s.ing; Tipo.GAS -> s.gas; Tipo.AHO -> s.aho; Tipo.INV -> s.inv; Tipo.GEN -> s.gen }
     fun topeDe(t: Tipo, c: String) = n * (libro.topes["${t.codigo}:$c"] ?: if (t == Tipo.AHO && c == "reserva") libro.cuotaReserva else 0.0)
-    val col = mapOf(Tipo.ING to "#2F6B4A", Tipo.GAS to "#6B2A1A", Tipo.AHO to "#2F5D7C", Tipo.INV to "#6A4A7E", Tipo.GEN to "#A0522D")
+    val col = mapOf(Tipo.ING to "#2E5E47", Tipo.GAS to "#7E3B2B", Tipo.AHO to "#3E6680", Tipo.INV to "#6B587F", Tipo.GEN to "#B07A4A")
     fun f(v: Double) = "%.1f".format(java.util.Locale.US, v)
-    fun x(y: Double) = 150 * (y - 30) / 338
-    val bandas = listOf(Triple(Tipo.GEN, 40.0, 104.0), Triple(Tipo.INV, 104.0, 168.0), Triple(Tipo.AHO, 168.0, 232.0), Triple(Tipo.GAS, 232.0, 296.0), Triple(Tipo.ING, 296.0, 368.0))
-    val svg = StringBuilder("<svg viewBox=\"0 0 520 380\" class=\"mt-svg\">")
-    bandas.forEach { (t, y1, y2) -> svg.append("<polygon points=\"${f(200 - x(y1))},${f(y1)} ${f(200 + x(y1))},${f(y1)} ${f(200 + x(y2))},${f(y2)} ${f(200 - x(y2))},${f(y2)}\" fill=\"${col[t]}\" opacity=\"${if (t == Tipo.ING) ".9" else ".78"}\"/>") }
-    svg.append("<polygon points=\"200,30 ${f(200 - x(40.0))},40 ${f(200 + x(40.0))},40\" fill=\"${col[Tipo.GEN]}\"/><path d=\"M200 30 V12\" stroke=\"#5A3F12\" stroke-width=\"2\"/><path d=\"M201 12 l12 4 -12 4z\" fill=\"#8A2E1D\"/>")
-    bandas.forEach { (t, y1, y2) -> val ym = (y1 + y2) / 2
-        svg.append("<line x1=\"${f(200 + x(ym))}\" y1=\"${f(ym)}\" x2=\"372\" y2=\"${f(ym)}\" stroke=\"#B8C2C6\" stroke-dasharray=\"3 3\"/><text x=\"378\" y=\"${f(ym - 5)}\" class=\"mt-n\">${esc(nombreTipoTxt(t))}</text><text x=\"378\" y=\"${f(ym + 17)}\" class=\"mt-v\">${esc(plata(total(t)))}</text>") }
-    svg.append("</svg>")
+    // La montaña: plantilla compartida con el iPhone (assets/informe/montana.svg), la misma que dibuja la web
+    var svg = runCatching { ctx.assets.open("informe/montana.svg").bufferedReader().use { it.readText() } }.getOrDefault("").substringAfter("-->").trim()
+    svg = svg.replace("{{aria}}", esc(ctx.getString(R.string.bo_pdf_aria)))
+    listOf(Tipo.GEN, Tipo.INV, Tipo.AHO, Tipo.GAS, Tipo.ING).forEach { t -> val k = t.codigo
+        svg = svg.replace("{{c_$k}}", col[t]!!).replace("{{n_$k}}", esc(nombreTipoTxt(t))).replace("{{v_$k}}", esc(plata(total(t))))
+            .replace("{{p_$k}}", esc(if (t == Tipo.ING) ctx.getString(R.string.bo_pdf_base) else if (s.ing > 0) ctx.getString(R.string.bo_pdf_pct, Math.round(total(t) / s.ing * 100).toInt()) else "")) }
     val bloques = StringBuilder()
     listOf(Tipo.ING, Tipo.GAS, Tipo.AHO, Tipo.INV, Tipo.GEN).forEach { t ->
         val filas = Cuentas.categorias(t, libro.propias, conQuitados = true).map { (c, _) -> Triple(nom(t, c), s.categorias[t to c] ?: 0.0, topeDe(t, c)) }.filter { it.second > 0 || it.third > 0 }
@@ -313,8 +311,8 @@ fun montanaInformeHtml(ctx: android.content.Context, libro: Libro, meses: List<S
     val pagate = "<div class=\"bol-pagate\"><div class=\"bp-cab\"><span>${esc(ctx.getString(R.string.pp_tit))}</span><span>$pp %</span></div><p>${esc(ctx.getString(R.string.pp_txt))}</p>" +
         (if (ppMeta > 0) "<span class=\"bl-barra\"><i style=\"width:${f((ppHecho / ppMeta).coerceIn(0.0, 1.0) * 100)}%\"></i></span><small>${esc(ctx.getString(R.string.pp_dato, plata(Math.round(s.ing).toDouble()), plata(Math.round(ppHecho).toDouble()), "%.1f".format(ppHecho / s.ing * 100)))} " +
             esc(if (ppHecho >= ppMeta) ctx.getString(R.string.pp_meta_ok, pp, plata(Math.round(ppMeta).toDouble())) else ctx.getString(R.string.pp_meta_falta, pp, plata(Math.round(ppMeta).toDouble()), plata(Math.round(ppMeta - ppHecho).toDouble()))) + "</small>" else "") + "</div>"
-    return "<p>${esc(ctx.getString(R.string.bo_pdf_intro))}${if (n > 1) " " + esc(ctx.getString(R.string.bo_pdf_meses, n)) else ""}</p>$pagate<div class=\"mt-grid\"><div>$svg</div><div>" +
-        (if (bloques.isEmpty()) "<p class=\"vacio\">${esc(ctx.getString(R.string.bo_pdf_vacio))}</p>" else bloques.toString()) + "</div></div>$anuales"
+    return "<p>${esc(ctx.getString(R.string.bo_pdf_intro))}${if (n > 1) " " + esc(ctx.getString(R.string.bo_pdf_meses, n)) else ""}</p>$pagate$svg<div class=\"mt-bolsos\">" +
+        (if (bloques.isEmpty()) "<p class=\"vacio\">${esc(ctx.getString(R.string.bo_pdf_vacio))}</p>" else bloques.toString()) + "</div>$anuales"
 }
 
 /** «Págate primero»: el primer bolsillo, antes de gastar (del 5 % al 30 % de lo que entra). */

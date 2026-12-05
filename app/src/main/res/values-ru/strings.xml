@@ -1505,15 +1505,15 @@
     <string name="cu_cat_inv_otro">Другие вложения</string>
     <string name="cu_salud">Финансовое здоровье</string>
     <string name="cu_12_meses">12 месяцев</string>
-    <string name="cu_isf_escala">Индекс финансового здоровья: 80–100 отлично · 50–79 хорошо · 20–49 умеренно · ниже 20 риск</string>
-    <string name="cu_nivel_excelente">Отлично</string>
-    <string name="cu_nivel_excelente_d">Крепкие финансы: хороший капитал, сбережения и вложения.</string>
-    <string name="cu_nivel_buena">Хорошо</string>
-    <string name="cu_nivel_buena_d">Разумное управление активами и денежным потоком.</string>
-    <string name="cu_nivel_moderada">Умеренно</string>
-    <string name="cu_nivel_moderada_d">Нужно улучшить сбережения или вложения.</string>
-    <string name="cu_nivel_riesgo">Под риском</string>
-    <string name="cu_nivel_riesgo_d">Большие долги или мало активов: начни с плана погашения и резервного фонда.</string>
+    <string name="cu_isf_escala">Индекс финансового здоровья: 80-100 Надёжные · 60-79 Стабильные · 40-59 Хрупкие · 0-39 Уязвимые</string>
+    <string name="cu_nivel_excelente">Надёжные</string>
+    <string name="cu_nivel_excelente_d">Крепкие финансы: хороший капитал, сбережения и инвестиции.</string>
+    <string name="cu_nivel_buena">Стабильные</string>
+    <string name="cu_nivel_buena_d">Вы устойчивы и с запасом: покрываете всё и можете откладывать.</string>
+    <string name="cu_nivel_moderada">Хрупкие</string>
+    <string name="cu_nivel_moderada_d">Вы держитесь, но запас мал: одна неожиданность может выбить из равновесия.</string>
+    <string name="cu_nivel_riesgo">Уязвимые</string>
+    <string name="cu_nivel_riesgo_d">Расходы больше доходов или долги слишком тяжелы: начните с плана по долгам и резервного фонда.</string>
     <string name="cu_c_concepto">Статья</string>
     <string name="cu_c_mensual">В месяц (среднее)</string>
     <string name="cu_c_ing_act">Активный доход</string>
@@ -3655,4 +3655,12 @@
     <string name="pp_meta_falta">Ваша цель %1$d %% — это %2$s. Осталось %3$s.</string>
     <string name="pp_meta_ok">Ваша цель %1$d %% — это %2$s: достигнута!</string>
     <string name="pp_tu_meta">Ваша цель</string>
+    <string name="bo_pdf_pct">%1$d %% от поступлений</string>
+    <string name="bo_pdf_base">основа всего</string>
+    <string name="bo_pdf_aria">Ваша финансовая гора: от основания, доходов, до вершины, отдачи</string>
+    <string name="inf_parte">Часть %1$d</string>
+    <string name="inf_parte_1">Где вы сейчас</string>
+    <string name="inf_parte_2">Насколько вы здоровы</string>
+    <string name="inf_parte_3">Что у вас есть и что вы должны</string>
+    <string name="inf_parte_4">Куда вы идёте</string>
 </resources>

@@ -1505,15 +1505,15 @@
     <string name="cu_cat_inv_otro">Altro investimento</string>
     <string name="cu_salud">Salute finanziaria</string>
     <string name="cu_12_meses">12 mesi</string>
-    <string name="cu_isf_escala">Indice di salute finanziaria: 80-100 eccellente · 50-79 buona · 20-49 moderata · sotto 20 a rischio</string>
-    <string name="cu_nivel_excelente">Eccellente</string>
-    <string name="cu_nivel_excelente_d">Finanze solide: buon patrimonio, risparmio e investimento.</string>
-    <string name="cu_nivel_buena">Buona</string>
-    <string name="cu_nivel_buena_d">Buona gestione di attivi e flusso di denaro.</string>
-    <string name="cu_nivel_moderada">Moderata</string>
-    <string name="cu_nivel_moderada_d">Servono miglioramenti nel risparmio o negli investimenti.</string>
-    <string name="cu_nivel_riesgo">A rischio</string>
-    <string name="cu_nivel_riesgo_d">Passività alte o attivi bassi: inizia dal piano debiti e dal fondo di emergenza.</string>
+    <string name="cu_isf_escala">Indice di salute finanziaria: 80-100 Solida · 60-79 Stabile · 40-59 Fragile · 0-39 Vulnerabile</string>
+    <string name="cu_nivel_excelente">Solida</string>
+    <string name="cu_nivel_excelente_d">Finanze solide: buon patrimonio, risparmio e investimenti.</string>
+    <string name="cu_nivel_buena">Stabile</string>
+    <string name="cu_nivel_buena_d">Ti sostieni con margine: copri tutto e ti resta da risparmiare.</string>
+    <string name="cu_nivel_moderada">Fragile</string>
+    <string name="cu_nivel_moderada_d">Ti sostieni, ma con poco margine: un imprevisto potrebbe sbilanciarti.</string>
+    <string name="cu_nivel_riesgo">Vulnerabile</string>
+    <string name="cu_nivel_riesgo_d">Esce più di quanto entra o i debiti pesano molto: inizia dal piano debiti e dal fondo di emergenza.</string>
     <string name="cu_c_concepto">Voce</string>
     <string name="cu_c_mensual">Mensile (media)</string>
     <string name="cu_c_ing_act">Entrate attive</string>
@@ -3653,4 +3653,12 @@
     <string name="pp_meta_falta">Il tuo obiettivo del %1$d %% è %2$s. Mancano %3$s.</string>
     <string name="pp_meta_ok">Il tuo obiettivo del %1$d %% è %2$s: raggiunto!</string>
     <string name="pp_tu_meta">Il tuo obiettivo</string>
+    <string name="bo_pdf_pct">%1$d %% di ciò che entra</string>
+    <string name="bo_pdf_base">la base di tutto</string>
+    <string name="bo_pdf_aria">La tua montagna finanziaria: dalla base, Entrate, alla vetta, Donare</string>
+    <string name="inf_parte">Parte %1$d</string>
+    <string name="inf_parte_1">Dove sei</string>
+    <string name="inf_parte_2">Quanto sei in salute</string>
+    <string name="inf_parte_3">Ciò che hai e ciò che devi</string>
+    <string name="inf_parte_4">Dove stai andando</string>
 </resources>

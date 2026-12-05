@@ -277,15 +277,16 @@ extension Bolsos {
         let n = max(1, meses.count), hoy = Fecha.iso()
         var suma: [String: Double] = [:], tot: [String: Double] = [:]
         for m in meses { for d in Movs.dias(m) where d <= hoy { for x in Movs.del(d) { suma["\(x.t):\(x.c)", default: 0] += x.m; tot[x.t, default: 0] += x.m } } }
-        let col: [TipoMov: String] = [.ing: "#2F6B4A", .gas: "#6B2A1A", .aho: "#2F5D7C", .inv: "#6A4A7E", .gen: "#A0522D"]
-        func x(_ y: Double) -> Double { 150 * (y - 30) / 338 }
-        let bandas: [(TipoMov, Double, Double)] = [(.gen, 40, 104), (.inv, 104, 168), (.aho, 168, 232), (.gas, 232, 296), (.ing, 296, 368)]
-        var svg = "<svg viewBox=\"0 0 520 380\" class=\"mt-svg\">"
-        for (t, y1, y2) in bandas { svg += "<polygon points=\"\(f(200 - x(y1))),\(f(y1)) \(f(200 + x(y1))),\(f(y1)) \(f(200 + x(y2))),\(f(y2)) \(f(200 - x(y2))),\(f(y2))\" fill=\"\(col[t]!)\" opacity=\"\(t == .ing ? ".9" : ".78")\"/>" }
-        svg += "<polygon points=\"200,30 \(f(200 - x(40))),40 \(f(200 + x(40))),40\" fill=\"\(col[.gen]!)\"/><path d=\"M200 30 V12\" stroke=\"#5A3F12\" stroke-width=\"2\"/><path d=\"M201 12 l12 4 -12 4z\" fill=\"#8A2E1D\"/>"
-        for (t, y1, y2) in bandas { let ym = (y1 + y2) / 2
-            svg += "<line x1=\"\(f(200 + x(ym)))\" y1=\"\(f(ym))\" x2=\"372\" y2=\"\(f(ym))\" stroke=\"#B8C2C6\" stroke-dasharray=\"3 3\"/><text x=\"378\" y=\"\(f(ym - 5))\" class=\"mt-n\">\(esc(t.nombre))</text><text x=\"378\" y=\"\(f(ym + 17))\" class=\"mt-v\">\(esc(Plata.texto(tot[t.rawValue] ?? 0)))</text>" }
-        svg += "</svg>"
+        let col: [TipoMov: String] = [.ing: "#2E5E47", .gas: "#7E3B2B", .aho: "#3E6680", .inv: "#6B587F", .gen: "#B07A4A"]
+        // La montaña: plantilla compartida con Android (informe/montana.svg), la misma que dibuja la web
+        var svg = (Bundle.main.url(forResource: "montana", withExtension: "svg", subdirectory: "informe").flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? "")
+        if let r = svg.range(of: "-->") { svg = String(svg[r.upperBound...]).trimmingCharacters(in: .whitespacesAndNewlines) }
+        svg = svg.replacingOccurrences(of: "{{aria}}", with: esc(L("bo_pdf_aria")))
+        let ing = tot["ing"] ?? 0
+        for t in [TipoMov.gen, .inv, .aho, .gas, .ing] { let k = t.rawValue, v = tot[k] ?? 0
+            let p = t == .ing ? L("bo_pdf_base") : ing > 0 ? L("bo_pdf_pct", Int((v / ing * 100).rounded())) : ""
+            svg = svg.replacingOccurrences(of: "{{c_\(k)}}", with: col[t]!).replacingOccurrences(of: "{{n_\(k)}}", with: esc(t.nombre))
+                .replacingOccurrences(of: "{{v_\(k)}}", with: esc(Plata.texto(v))).replacingOccurrences(of: "{{p_\(k)}}", with: esc(p)) }
         var bloques = ""
         for t in [TipoMov.ing, .gas, .aho, .inv, .gen] {
             let filas = t.conQuitadas.map { c in (t.nombreCat(c), suma["\(t.rawValue):\(c)"] ?? 0, topeDe(t, c) * Double(n)) }.filter { $0.1 > 0 || $0.2 > 0 }
@@ -307,8 +308,8 @@ extension Bolsos {
         let pp = pctPagate, ppMeta = (tot["ing"] ?? 0) * Double(pp) / 100, ppHecho = (tot["aho"] ?? 0) + (tot["inv"] ?? 0)
         let pagate = "<div class=\"bol-pagate\"><div class=\"bp-cab\"><span>\(esc(L("pp_tit")))</span><span>\(pp) %</span></div><p>\(esc(L("pp_txt")))</p>"
             + (ppMeta > 0 ? "<span class=\"bl-barra\"><i style=\"width:\(f(min(1, ppHecho / ppMeta) * 100))%\"></i></span><small>\(esc(L("pp_dato", Plata.texto((tot["ing"] ?? 0).rounded()), Plata.texto(ppHecho.rounded()), String(format: "%.1f", ppHecho / max(1, tot["ing"] ?? 1) * 100)))) \(esc(ppHecho >= ppMeta ? L("pp_meta_ok", pp, Plata.texto(ppMeta.rounded())) : L("pp_meta_falta", pp, Plata.texto(ppMeta.rounded()), Plata.texto((ppMeta - ppHecho).rounded()))))</small>" : "") + "</div>"
-        return "<p>\(esc(L("bo_pdf_intro")))\(n > 1 ? " " + esc(L("bo_pdf_meses", n)) : "")</p>\(pagate)<div class=\"mt-grid\"><div>\(svg)</div><div>"
-            + (bloques.isEmpty ? "<p class=\"vacio\">\(esc(L("bo_pdf_vacio")))</p>" : bloques) + "</div></div>\(anu)"
+        return "<p>\(esc(L("bo_pdf_intro")))\(n > 1 ? " " + esc(L("bo_pdf_meses", n)) : "")</p>\(pagate)\(svg)<div class=\"mt-bolsos\">"
+            + (bloques.isEmpty ? "<p class=\"vacio\">\(esc(L("bo_pdf_vacio")))</p>" : bloques) + "</div>\(anu)"
     }
 }
 

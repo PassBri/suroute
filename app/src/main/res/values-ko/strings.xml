@@ -1505,15 +1505,15 @@
     <string name="cu_cat_inv_otro">기타 투자</string>
     <string name="cu_salud">재정 건강</string>
     <string name="cu_12_meses">12개월</string>
-    <string name="cu_isf_escala">재정 건강 지수: 80-100 우수 · 50-79 양호 · 20-49 보통 · 20 미만 위험</string>
-    <string name="cu_nivel_excelente">우수</string>
+    <string name="cu_isf_escala">재정 건강 지수: 80-100 탄탄 · 60-79 안정 · 40-59 취약 · 0-39 위험</string>
+    <string name="cu_nivel_excelente">탄탄</string>
     <string name="cu_nivel_excelente_d">탄탄한 재정: 자산, 저축, 투자가 좋아요.</string>
-    <string name="cu_nivel_buena">양호</string>
-    <string name="cu_nivel_buena_d">자산과 현금 흐름을 잘 관리하고 있어요.</string>
-    <string name="cu_nivel_moderada">보통</string>
-    <string name="cu_nivel_moderada_d">저축이나 투자를 개선해야 해요.</string>
+    <string name="cu_nivel_buena">안정</string>
+    <string name="cu_nivel_buena_d">여유 있게 유지 중: 모두 감당하고 저축도 할 수 있어요.</string>
+    <string name="cu_nivel_moderada">취약</string>
+    <string name="cu_nivel_moderada_d">버티고 있지만 여유가 적어요: 예상치 못한 일 하나로 흔들릴 수 있어요.</string>
     <string name="cu_nivel_riesgo">위험</string>
-    <string name="cu_nivel_riesgo_d">부채가 많거나 자산이 적어요: 부채 계획과 비상금부터 시작하세요.</string>
+    <string name="cu_nivel_riesgo_d">나가는 돈이 더 많거나 부채가 무거워요: 부채 계획과 비상금부터 시작하세요.</string>
     <string name="cu_c_concepto">항목</string>
     <string name="cu_c_mensual">월평균</string>
     <string name="cu_c_ing_act">능동 소득</string>
@@ -3653,4 +3653,12 @@
     <string name="pp_meta_falta">%1$d%% 목표는 %2$s예요. %3$s 남았어요.</string>
     <string name="pp_meta_ok">%1$d%% 목표는 %2$s예요: 달성했어요!</string>
     <string name="pp_tu_meta">나의 목표</string>
+    <string name="bo_pdf_pct">들어오는 돈의 %1$d%%</string>
+    <string name="bo_pdf_base">모든 것의 바탕</string>
+    <string name="bo_pdf_aria">나의 재정 산: 바탕인 수입에서 정상인 나눔까지</string>
+    <string name="inf_parte">%1$d부</string>
+    <string name="inf_parte_1">지금 어디에 있나</string>
+    <string name="inf_parte_2">얼마나 건강한가</string>
+    <string name="inf_parte_3">가진 것과 갚을 것</string>
+    <string name="inf_parte_4">어디로 가나</string>
 </resources>
