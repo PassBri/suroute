@@ -67,6 +67,10 @@
 "diagnostico": [
 "Análisis de salud financiera",
 "Rúbrica, etapa del ascenso, diagnóstico y plan de acción con tus cifras"
+],
+"dias": [
+"Día a día y cada movimiento",
+"Al elegir meses: el presupuesto, cada día con sus sumas y cada movimiento"
 ]
 },
 "titulo": "Análisis financiero",
@@ -422,5 +426,13 @@
 "montana": "Tu montaña financiera",
 "habitos": "Costo de vida y hábitos",
 "planComp": "Tu plan y tus compromisos",
-"anexo": "Anexo: cómo leer este informe"
+"anexo": "Anexo: cómo leer este informe",
+"diaDe": "Día a día de {m}",
+"sinMovsDe": "Sin movimientos en {m}.",
+"presTxt": "Presupuesto de gastos: {p}. Gastaste {g} ({pc} %).",
+"cadaMov": "Cada movimiento",
+"cDisp": "Disponible",
+"cBolsillo": "Bolsillo",
+"cMonto": "Monto",
+"fijoTag": "fijo"
 }

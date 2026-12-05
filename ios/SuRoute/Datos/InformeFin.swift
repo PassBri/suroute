@@ -7,7 +7,7 @@ import WebKit
 @MainActor
 enum InformeFin {
     /// Las partes del informe y sus capítulos, en el orden en que se leen (igual que la web y Android).
-    static let partes = [["resumen", "balance", "meses", "grafica", "montana"], ["salud", "diagnostico"], ["patrimonio", "deudas", "fijos", "negocio"], ["habitos", "plan", "metas", "hitos"]]
+    static let partes = [["resumen", "balance", "meses", "grafica", "dias", "montana"], ["salud", "diagnostico"], ["patrimonio", "deudas", "fijos", "negocio"], ["habitos", "plan", "metas", "hitos"]]
     static let secciones = partes.flatMap { $0 }.filter { $0 != "plan" }   // el plan sale del análisis (se elige con «diagnostico»)
     private static let claveSecs = "informe_fin_secs"
     static var elegidas: Set<String> {
@@ -154,8 +154,9 @@ enum InformeFin {
         var saldo = 0.0
         if let p = meses.first { for f in conMovs where f < p + "-01" { for m in Movs.del(f) { saldo += m.t == "ing" ? m.m : -m.m } } }
         let mm: [MM] = meses.map { ym in let x = Movs.totales(ym + "-"); saldo += x.disp; return MM(ym: ym, ing: x.ing, gas: x.gas, aho: x.aho, inv: x.inv, gen: x.gen, disp: x.disp, saldo: saldo) }
+        let unMes = (sel?.count ?? 0) == 1 && si("dias")   // en un solo mes, el día a día reemplaza «Mes a mes» y su gráfica
         siguiente("meses")
-        if si("meses"), !mm.isEmpty {
+        if si("meses"), !mm.isEmpty, !unMes {
             s += h2(t("mesAMes"))
             func sum(_ f: (MM) -> Double) -> String { Plata.texto(mm.reduce(0) { $0 + f($1) }) }
             s += tabla([t("cMes"), t("ingresos"), t("cGastos"), t("cAhorro"), t("cInversion"), t("cDar"), t("cLibre"), t("cSaldo")],
@@ -163,7 +164,7 @@ enum InformeFin {
                        [tr([esc(t("total")), sum(\.ing), sum(\.gas), sum(\.aho), sum(\.inv), sum(\.gen), sum(\.disp), ""], "total")], "meses")
         }
         siguiente("grafica")
-        if si("grafica"), !mm.isEmpty {
+        if si("grafica"), !mm.isEmpty, !unMes {
             s += h2(t("grafica"))
             let tope = max(1, mm.map { max($0.ing, $0.egr) }.max() ?? 1), W = 680.0, H = 150.0, T = 30.0
             let bw = min(20, (W - 60) / Double(mm.count) / 2.6)
@@ -189,6 +190,26 @@ enum InformeFin {
             s += g
         }
 
+        // Día a día (al elegir meses): el presupuesto, cada día con sus sumas y cada movimiento (igual que la web)
+        siguiente("dias")
+        if si("dias"), let sel, sel.count <= 3 {
+            for ym in sel {
+                let nom = nomMes(ym), ds = conMovs.filter { $0.hasPrefix(ym) }
+                s += h2(t("diaDe", ["m": nom]))
+                if ds.isEmpty { s += "<p class=\"vacio\">\(esc(t("sinMovsDe", ["m": nom])))</p>"; continue }
+                let tm = Movs.totales(ym + "-"), pres = abs(Plata.leer(Almacen.shared.respuesta("fin#\(ym)#presupuesto")))
+                if pres > 0 { s += "<p>\(esc(t("presTxt", ["p": Plata.texto(pres), "g": Plata.texto(tm.gas), "pc": Int((tm.gas / pres * 100).rounded())])))</p>" }
+                var filas: [String] = []
+                for f in ds { var x = Movs.Totales(); for m in Movs.del(f) { switch m.t { case "ing": x.ing += m.m; case "gas": x.gas += m.m; case "aho": x.aho += m.m; case "inv": x.inv += m.m; case "gen": x.gen += m.m; default: break } }
+                    filas.append(tr(["\(Int(f.suffix(2)) ?? 0) · \(Fecha.de(f).map { fecha($0, "EEE") } ?? "")", Plata.texto(x.ing), Plata.texto(x.gas), Plata.texto(x.aho), Plata.texto(x.inv), Plata.texto(x.gen), neg(x.disp)])) }
+                filas.append(tr([esc(t("total")), Plata.texto(tm.ing), Plata.texto(tm.gas), Plata.texto(tm.aho), Plata.texto(tm.inv), Plata.texto(tm.gen), Plata.texto(tm.disp)], "total"))
+                s += tabla([t("cDia"), t("ingresos"), t("cGastos"), t("cAhorro"), t("cInversion"), t("cDar"), t("cDisp")], filas, "meses")
+                s += "<h3 class=\"sub-h\">\(esc(t("cadaMov")))</h3><table class=\"movs-dia\"><thead><tr><th>\(esc(t("cDia")))</th><th>\(esc(t("cTipo")))</th><th>\(esc(t("cBolsillo")))</th><th>\(esc(t("concepto")))</th><th class=\"n\">\(esc(t("cMonto")))</th></tr></thead><tbody>"
+                for f in ds { for m in Movs.del(f) { let tt = TipoMov(rawValue: m.t) ?? .gas
+                    s += "<tr><th>\(Int(f.suffix(2)) ?? 0)</th><td>\(esc(tt.nombre))</td><td>\(esc(tt.nombreCat(m.c)))</td><td>\(esc(m.n))\(m.d.t("fx").isEmpty ? "" : " <small class=\"sub\">· \(esc(t("fijoTag")))</small>")</td><td class=\"n\">\(tt == .ing ? "+ " : "− ")\(Plata.texto(m.m))</td></tr>" } }
+                s += "</tbody></table>"
+            }
+        }
         siguiente("montana")
         if si("montana") { s += h2(t("montana")) + Bolsos.informeHtml(meses) }
         siguiente("habitos")

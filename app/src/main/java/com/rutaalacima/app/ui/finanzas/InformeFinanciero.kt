@@ -73,7 +73,7 @@ import kotlin.math.min
  */
 object InformeFinanciero {
     /** Las partes del informe y sus capítulos, en el orden en que se leen (igual que la web y el iPhone). */
-    val PARTES = listOf(listOf("resumen", "balance", "meses", "grafica", "montana"), listOf("salud", "diagnostico"),
+    val PARTES = listOf(listOf("resumen", "balance", "meses", "grafica", "dias", "montana"), listOf("salud", "diagnostico"),
         listOf("patrimonio", "deudas", "fijos", "negocio"), listOf("habitos", "plan", "metas", "hitos"))
     val SECCIONES = PARTES.flatten() - "plan"   // el plan sale del análisis (se elige con «diagnostico»)
     private val IDIOMAS = setOf("es", "en", "pt", "fr", "de", "it", "zh", "ja", "ko", "ar", "hi", "ru")
@@ -228,14 +228,15 @@ object InformeFinanciero {
         var saldo = if (meses.isEmpty()) 0.0 else Cuentas.sumar(conMovs.filter { it < meses.first() + "-01" }.flatMap { libro.dias[it].orEmpty() }, libro.propias).disponible
         val mm = meses.map { ym -> val t = libro.suma("$ym-"); saldo += t.disponible; MM(ym, t.ing, t.gas, t.aho, t.inv, t.gen, t.disponible, saldo) }
         sb = StringBuilder().also { trozos["meses"] = it }
-        if (si("meses") && mm.isNotEmpty()) {
+        val unMes = sel != null && sel.size == 1 && si("dias")   // en un solo mes, el día a día reemplaza «Mes a mes» y su gráfica
+        if (si("meses") && mm.isNotEmpty() && !unMes) {
             sb.append(h2(tx.t("mesAMes")))
             val filas = mm.map { x -> tr(listOf(esc(nomMes(x.ym)), plata(x.ing), plata(x.gas), plata(x.aho), plata(x.inv), plata(x.gen), neg(x.disp), neg(x.saldo))) } +
                 tr(listOf(esc(tx.t("total")), plata(mm.sumOf { it.ing }), plata(mm.sumOf { it.gas }), plata(mm.sumOf { it.aho }), plata(mm.sumOf { it.inv }), plata(mm.sumOf { it.gen }), plata(mm.sumOf { it.disp }), ""), "total")
             sb.append(tabla(listOf(tx.t("cMes"), tx.t("ingresos"), tx.t("cGastos"), tx.t("cAhorro"), tx.t("cInversion"), tx.t("cDar"), tx.t("cLibre"), tx.t("cSaldo")), filas, "meses"))
         }
         sb = StringBuilder().also { trozos["grafica"] = it }
-        if (si("grafica") && mm.isNotEmpty()) {
+        if (si("grafica") && mm.isNotEmpty() && !unMes) {
             sb.append(h2(tx.t("grafica")))
             val tope = max(1.0, mm.maxOf { max(it.ing, it.egr) }); val W = 680.0; val H = 150.0; val T = 30.0
             val bw = min(20.0, (W - 60) / mm.size / 2.6); fun colX(i: Int) = 40 + (i + .5) * (W - 60) / mm.size
@@ -258,6 +259,24 @@ object InformeFinanciero {
         }
 
         // La montaña financiera: los cinco bolsos y sus bolsillos frente a topes y metas
+        // Día a día (al elegir meses): el presupuesto, cada día con sus sumas y cada movimiento (igual que la web)
+        sb = StringBuilder().also { trozos["dias"] = it }
+        if (si("dias") && sel != null && sel.size <= 3) sel.forEach { ym ->
+            val nom = nomMes(ym); val ds = conMovs.filter { it.startsWith(ym) }
+            sb.append(h2(tx.t("diaDe", "m" to nom)))
+            if (ds.isEmpty()) { sb.append("<p class=\"vacio\">${esc(tx.t("sinMovsDe", "m" to nom))}</p>"); return@forEach }
+            val tm = libro.suma("$ym-")
+            val pres = com.rutaalacima.app.domain.model.Finanzas.monto(libro.presupuesto(YearMonth.parse(ym))).let { kotlin.math.abs(it) }
+            if (pres > 0) sb.append("<p>${esc(tx.t("presTxt", "p" to plata(pres), "g" to plata(tm.gas), "pc" to Math.round(tm.gas / pres * 100)))}</p>")
+            val filas = ds.map { f -> val x = Cuentas.sumar(libro.dias[f].orEmpty(), libro.propias); val d = LocalDate.parse(f)
+                tr(listOf("${d.dayOfMonth} · ${d.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault())}", plata(x.ing), plata(x.gas), plata(x.aho), plata(x.inv), plata(x.gen), neg(x.disponible))) } +
+                tr(listOf(esc(tx.t("total")), plata(tm.ing), plata(tm.gas), plata(tm.aho), plata(tm.inv), plata(tm.gen), plata(tm.disponible)), "total")
+            sb.append(tabla(listOf(tx.t("cDia"), tx.t("ingresos"), tx.t("cGastos"), tx.t("cAhorro"), tx.t("cInversion"), tx.t("cDar"), tx.t("cDisp")), filas, "meses"))
+            sb.append("<h3 class=\"sub-h\">${esc(tx.t("cadaMov"))}</h3><table class=\"movs-dia\"><thead><tr><th>${esc(tx.t("cDia"))}</th><th>${esc(tx.t("cTipo"))}</th><th>${esc(tx.t("cBolsillo"))}</th><th>${esc(tx.t("concepto"))}</th><th class=\"n\">${esc(tx.t("cMonto"))}</th></tr></thead><tbody>")
+            ds.forEach { f -> libro.dias[f].orEmpty().forEach { x -> val t = Cuentas.Tipo.de(x.t)
+                sb.append("<tr><th>${f.takeLast(2).toInt()}</th><td>${esc(s(ctx, "cu_${t.codigo}1").let { if (it.startsWith("cu_")) s(ctx, "cu_${t.codigo}") else it })}</td><td>${esc(nomCat(t, x.c))}</td><td>${esc(x.n)}${if (x.fx != null) " <small class=\"sub\">· ${esc(tx.t("fijoTag"))}</small>" else ""}</td><td class=\"n\">${if (t == Cuentas.Tipo.ING) "+ " else "− "}${plata(x.m)}</td></tr>") } }
+            sb.append("</tbody></table>")
+        }
         sb = StringBuilder().also { trozos["montana"] = it }
         if (si("montana")) { sb.append(h2(tx.t("montana"))); sb.append(montanaInformeHtml(ctx, libro, meses, plata)) }
         // Costo de vida, cómo dividir los gastos, en qué se gasta de más, plan de 4 semanas, hábitos y consejos

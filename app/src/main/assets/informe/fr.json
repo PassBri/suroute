@@ -67,6 +67,10 @@
 "diagnostico": [
 "Analyse de santé financière",
 "Grille, étape de l'ascension, diagnostic et plan d'action avec vos chiffres"
+],
+"dias": [
+"Jour après jour et chaque mouvement",
+"En choisissant des mois : le budget, chaque jour avec ses totaux et chaque mouvement"
 ]
 },
 "titulo": "Analyse financière",
@@ -422,5 +426,13 @@
 "montana": "Ta montagne financière",
 "habitos": "Coût de la vie et habitudes",
 "planComp": "Ton plan et tes engagements",
-"anexo": "Annexe : comment lire ce rapport"
+"anexo": "Annexe : comment lire ce rapport",
+"diaDe": "Jour après jour : {m}",
+"sinMovsDe": "Aucun mouvement en {m}.",
+"presTxt": "Budget de dépenses : {p}. Tu as dépensé {g} ({pc} %).",
+"cadaMov": "Chaque mouvement",
+"cDisp": "Disponible",
+"cBolsillo": "Poche",
+"cMonto": "Montant",
+"fijoTag": "fixe"
 }

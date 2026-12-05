@@ -67,6 +67,10 @@
 "diagnostico": [
 "Analisi della salute finanziaria",
 "Griglia, tappa della salita, diagnosi e piano d'azione con i tuoi numeri"
+],
+"dias": [
+"Giorno per giorno e ogni movimento",
+"Scegliendo i mesi: il budget, ogni giorno con i suoi totali e ogni movimento"
 ]
 },
 "titulo": "Analisi finanziaria",
@@ -422,5 +426,13 @@
 "montana": "La tua montagna finanziaria",
 "habitos": "Costo della vita e abitudini",
 "planComp": "Il tuo piano e i tuoi impegni",
-"anexo": "Allegato: come leggere questo rapporto"
+"anexo": "Allegato: come leggere questo rapporto",
+"diaDe": "Giorno per giorno: {m}",
+"sinMovsDe": "Nessun movimento a {m}.",
+"presTxt": "Budget di spesa: {p}. Hai speso {g} ({pc} %).",
+"cadaMov": "Ogni movimento",
+"cDisp": "Disponibile",
+"cBolsillo": "Tasca",
+"cMonto": "Importo",
+"fijoTag": "fisso"
 }

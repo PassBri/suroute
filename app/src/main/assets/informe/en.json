@@ -67,6 +67,10 @@
 "diagnostico": [
 "Financial health analysis",
 "Rubric, climbing stage, diagnosis and action plan with your numbers"
+],
+"dias": [
+"Day by day and every entry",
+"When choosing months: the budget, each day with its totals and every entry"
 ]
 },
 "titulo": "Financial analysis",
@@ -422,5 +426,13 @@
 "montana": "Your financial mountain",
 "habitos": "Cost of living and habits",
 "planComp": "Your plan and your commitments",
-"anexo": "Appendix: how to read this report"
+"anexo": "Appendix: how to read this report",
+"diaDe": "Day by day in {m}",
+"sinMovsDe": "No entries in {m}.",
+"presTxt": "Spending budget: {p}. You spent {g} ({pc}%).",
+"cadaMov": "Every entry",
+"cDisp": "Available",
+"cBolsillo": "Pocket",
+"cMonto": "Amount",
+"fijoTag": "fixed"
 }

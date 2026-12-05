@@ -67,6 +67,10 @@
 "diagnostico": [
 "Analyse der finanziellen Gesundheit",
 "Raster, Etappe des Aufstiegs, Diagnose und Aktionsplan mit Ihren Zahlen"
+],
+"dias": [
+"Tag für Tag und jede Buchung",
+"Bei gewählten Monaten: das Budget, jeder Tag mit seinen Summen und jede Buchung"
 ]
 },
 "titulo": "Finanzanalyse",
@@ -422,5 +426,13 @@
 "montana": "Dein finanzieller Berg",
 "habitos": "Lebenshaltungskosten und Gewohnheiten",
 "planComp": "Dein Plan und deine Vorsätze",
-"anexo": "Anhang: So liest du diesen Bericht"
+"anexo": "Anhang: So liest du diesen Bericht",
+"diaDe": "Tag für Tag: {m}",
+"sinMovsDe": "Keine Buchungen im {m}.",
+"presTxt": "Ausgabenbudget: {p}. Du hast {g} ausgegeben ({pc} %).",
+"cadaMov": "Jede Buchung",
+"cDisp": "Verfügbar",
+"cBolsillo": "Fach",
+"cMonto": "Betrag",
+"fijoTag": "fix"
 }

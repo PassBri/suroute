@@ -1168,6 +1168,7 @@ const SECCIONES_INFORME = [
   ["balance", "Balance general del periodo", "Estado de cuentas y en qué se va tu dinero"],
   ["meses", "Mes a mes", "Ingresos, gastos, ahorro, inversión y saldo de cada mes"],
   ["grafica", "Gráfica del balance general", "Entró, salió y tu saldo acumulado"],
+  ["dias", "Día a día y cada movimiento", "Al elegir meses: el presupuesto, cada día con sus sumas y cada movimiento"],
   ["montana", "Tu montaña financiera", "Los cinco bolsos y cada bolsillo frente a su tope o su meta"],
   ["salud", "Tarjetas de salud financiera", "Cada indicador con su meta, su estado y qué hacer"],
   ["diagnostico", "Análisis de salud financiera", "Rúbrica, etapa del ascenso, diagnóstico y plan de acción con tus cifras"],
@@ -1186,7 +1187,7 @@ const SECCIONES_INFORME = [
  *   4. Hacia dónde vas: costo de vida y hábitos, tu plan de acción con tus compromisos, metas e hitos.
  *   Al final, el anexo (glosario y cómo se calcula) y las firmas.
  * Primero el dato, luego el juicio, después la estructura y al final el plan. */
-const PARTES_INFORME = [["Dónde estás", ["resumen", "balance", "meses", "grafica", "montana"]], ["Qué tan sano estás", ["salud", "diagnostico"]],
+const PARTES_INFORME = [["Dónde estás", ["resumen", "balance", "meses", "grafica", "dias", "montana"]], ["Qué tan sano estás", ["salud", "diagnostico"]],
   ["Lo que tienes y lo que debes", ["patrimonio", "deudas", "fijos", "negocio"]], ["Hacia dónde vas", ["habitos", "plan", "metas", "hitos"]]];
 /** Arma los capítulos en ese orden, con la portadilla de cada parte solo si la parte trae algo. */
 function partesInforme(bloque, h2) {
@@ -1269,6 +1270,7 @@ function informeFinanciero(opc = {}) {
       .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.kpi{border-radius:10px;background:#F5F7F8;padding:10px 12px}
       .kpi span{display:block;font-size:11.5px;color:#5A666B}.kpi b{font-size:17px;font-variant-numeric:tabular-nums}
       .claves{margin:18px 0 0;padding:14px 18px;border-left:3px solid #86683A;background:#FBF8F2;border-radius:0 10px 10px 0}.claves p{margin:4px 0}
+      .sub-h{font:600 14px "Roboto Serif",Georgia,serif;color:#1D4535;margin:16px 0 6px}table.movs-dia td,table.movs-dia th{padding:5px 6px;font-size:12px;text-align:left}table.movs-dia .n{text-align:right}table.movs-dia tbody th{width:44px}
       .parte{display:flex;align-items:baseline;gap:12px;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid #C9AE84;break-after:avoid}.parte:first-child{margin-top:6px}
       .parte span{font:600 11px Roboto,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6B2A1A}.parte b{font:600 22px "Roboto Serif",Georgia,serif;color:#1D4535}
       .grupo{margin:14px 0 6px;font:600 12px Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5A666B}
@@ -1354,9 +1356,24 @@ function informeFinanciero(opc = {}) {
         <div class="claves">${claves.map(c => `<p>${c}</p>`).join("")}</div>` : ""}`;
     bloque.balance = () => `${si("balance") ? `${h2("Balance general" + (pref ? " de " + pref.slice(0, 4) : ""))}` + `${tabla(["Concepto", `Promedio mensual`, `Total (${r.nMeses} ${r.nMeses === 1 ? "mes" : "meses"})`], [...r.filas.map(([n, v, f]) => tr([n, plata(Math.round(v / (r.nMeses || 1))), plata(v)], f ? "total" : "")), tr(["Cuotas de deuda al mes", plata(Math.round(r.deudaMes)), ""])])}` + `${cats.length ? h2("En qué se va tu dinero") + tabla(["Categoría", "Total", "% del gasto", ""], cats.slice(0, 12).map(([k, v]) => { const [t, c] = k.split(":"), p = v / totGas * 100;
           return tr([esc(catDe(t, c)?.[1] || c), plata(v), Math.round(p) + " %", `<div class="barra"><i style="width:${Math.max(2, p)}%"></i></div>`]); })) : ""}` : ""}`;
-    bloque.meses = () => `${si("meses") && mm.length ? h2("Mes a mes") + tabla(["Mes", "Ingresos", "Gastos", "Ahorro", "Inversión", "Dar", "Libre", "Saldo acumulado"], [...mm.map(x => tr([mayus(nomMes(x.ym)), plata(x.ing), plata(x.gas), plata(x.aho), plata(x.inv), plata(x.gen), `<span class="${x.disp < 0 ? "neg" : ""}">${plata(x.disp)}</span>`, `<span class="${x.saldo < 0 ? "neg" : ""}">${plata(x.saldo)}</span>`])),
+    bloque.meses = () => `${si("meses") && mm.length && !(window.mesesInforme && meses.length === 1 && si("dias")) ? h2("Mes a mes") + tabla(["Mes", "Ingresos", "Gastos", "Ahorro", "Inversión", "Dar", "Libre", "Saldo acumulado"], [...mm.map(x => tr([mayus(nomMes(x.ym)), plata(x.ing), plata(x.gas), plata(x.aho), plata(x.inv), plata(x.gen), `<span class="${x.disp < 0 ? "neg" : ""}">${plata(x.disp)}</span>`, `<span class="${x.saldo < 0 ? "neg" : ""}">${plata(x.saldo)}</span>`])),
           tr(["Total", ...["ing", "gas", "aho", "inv", "gen", "disp"].map(k => plata(mm.reduce((a, x) => a + x[k], 0))), ""], "total")], "meses") : ""}`;
-    bloque.grafica = () => `${si("grafica") && mm.length ? h2("Gráfica del balance general") + barras : ""}`;
+    const unMes = window.mesesInforme && meses.length === 1 && si("dias");
+    bloque.grafica = () => `${si("grafica") && mm.length && !unMes ? h2("Gráfica del balance general") + barras : ""}`;
+    // Día a día (al elegir meses): lo mismo que la pantalla del mes — el presupuesto, cada día con sus sumas y cada movimiento
+    bloque.dias = () => { if (!si("dias") || !window.mesesInforme || meses.length > 3) return "";
+      const nT = t => ASC.TIPOS.find(x => x[0] === t)?.[2] || t, sig = t => t === "ing" ? "+ " : "− ";
+      return meses.map(ym => {
+        const dias = diasConMovs().filter(f => f.startsWith(ym) && f <= iso(hoyFecha())).sort(), t = sumar(dias.flatMap(movsDe));
+        const pres = Math.abs(montoFin(respuesta(claveFinPresupuesto(ym)) || "")), nom = mayus(nomMes(ym));
+        if (!dias.length) return h2(`Día a día de ${nom}`) + `<p class="vacio">Sin movimientos en ${nom}.</p>`;
+        const presTxt = pres ? `<p><b>Presupuesto de gastos:</b> ${plata(pres)}. Gastaste ${plata(t.gas)} (${Math.round(t.gas / pres * 100)} %)${t.gas > pres ? `: te pasaste ${plata(t.gas - pres)}.` : `: te quedan ${plata(pres - t.gas)}.`}</p>` : "";
+        const porDia = tabla(["Día", "Ingresos", "Gastos", "Ahorro", "Inversión", "Dar", "Disponible"], [...dias.map(f => { const x = sumar(movsDe(f)), d = deIso(f);
+          return tr([`${d.getDate()} · ${d.toLocaleDateString("es", { weekday: "short" })}`, plata(x.ing), plata(x.gas), plata(x.aho), plata(x.inv), plata(x.gen || 0), `<span class="${x.disp < 0 ? "neg" : ""}">${plata(x.disp)}</span>`]); }),
+          tr(["Total", plata(t.ing), plata(t.gas), plata(t.aho), plata(t.inv), plata(t.gen || 0), plata(t.disp)], "total")], "meses");
+        const movs = `<table class="movs-dia"><thead><tr><th>Día</th><th>Tipo</th><th>Bolsillo</th><th>Concepto</th><th class="n">Monto</th></tr></thead><tbody>${dias.flatMap(f => movsDe(f).map(x => `<tr><th>${Number(f.slice(8))}</th><td>${nT(x.t)}</td><td>${esc(catDe(x.t, x.c)?.[1] || "")}</td><td>${esc(x.n || "")}${x.fx ? ' <small class="sub">· fijo</small>' : ""}</td><td class="n">${sig(x.t)}${plata(Number(x.m))}</td></tr>`)).join("")}</tbody></table>`;
+        return h2(`Día a día de ${nom}`) + presTxt + porDia + `<h3 class="sub-h">Cada movimiento</h3>` + movs;
+      }).join(""); };
     bloque.montana = () => `${si("montana") && window.montanaInforme ? `${h2("Tu montaña financiera")}${montanaInforme(meses)}` : ""}`;
     bloque.habitos = () => `${si("habitos") && window.habitosInforme ? `${h2("Costo de vida y hábitos")}${habitosInforme(meses)}` : ""}`;
     bloque.salud = () => `${si("salud") ? `${h2("Salud financiera")}${grupos}
@@ -1415,7 +1432,11 @@ function informeFinanciero(opc = {}) {
 }
 /* Tarjeta flotante al descargar: el periodo y qué secciones lleva el informe (se recuerda la última elección) */
 const CLAVE_INF_SEC = "suroute-informe-fin";
-const secInforme = () => { try { const v = JSON.parse(localStorage.getItem(CLAVE_INF_SEC) || "null"); if (Array.isArray(v) && v.length) return v.includes("montana") ? v : [...v, "montana", "habitos"]; } catch { /* sin almacenamiento */ } return SECCIONES_INFORME.map(x => x[0]); };
+/* Lo elegido se recuerda; una sección nueva (que la persona aún no ha visto en la lista) llega marcada */
+const secInforme = () => { try { const v = JSON.parse(localStorage.getItem(CLAVE_INF_SEC) || "null"), todas = SECCIONES_INFORME.map(x => x[0]);
+  if (v && Array.isArray(v.sec) && v.sec.length) return [...v.sec, ...todas.filter(k => !(v.vistas || []).includes(k))];
+  if (Array.isArray(v) && v.length) { const w = v.includes("montana") ? v : [...v, "montana", "habitos"]; return w.includes("dias") ? w : [...w, "dias"]; }
+} catch { /* sin almacenamiento */ } return SECCIONES_INFORME.map(x => x[0]); };
 function abrirInformeFin(opc) {
   const html = informeFinanciero(opc), w = window.open("", "_blank");
   if (!w) {   // si el navegador bloquea la ventana, se descarga el archivo
@@ -1469,7 +1490,7 @@ Object.assign(ACC, {
     d.querySelector("form").addEventListener("submit", e => {
       if (e.submitter?.value !== "ok") return;
       const sec = cajas.filter(c => c.checked).map(c => c.value); if (!sec.length) { e.preventDefault(); aviso.hidden = false; return; }
-      try { localStorage.setItem(CLAVE_INF_SEC, JSON.stringify(sec)); } catch { /* sin almacenamiento */ }
+      try { localStorage.setItem(CLAVE_INF_SEC, JSON.stringify({ sec, vistas: SECCIONES_INFORME.map(x => x[0]) })); } catch { /* sin almacenamiento */ }
       const pref = d.querySelector("[name=pref]:checked")?.value || "";
       if (pref === "meses") { const ms = meses.filter(c => c.checked).map(c => c.value); if (!ms.length) { e.preventDefault(); toast("Elige al menos un mes"); return; } abrirInformeFin({ meses: ms, sec }); return; }
       abrirInformeFin({ pref, sec });

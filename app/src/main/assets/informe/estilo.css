@@ -31,3 +31,4 @@
   @media (max-width:640px){.hb-kpis{grid-template-columns:1fr 1fr}}
 .parte{display:flex;align-items:baseline;gap:12px;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid #C9AE84;break-after:avoid}.parte:first-child{margin-top:6px}
 .parte span{font:600 11px Roboto,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6B2A1A}.parte b{font:600 22px "Roboto Serif",Georgia,serif;color:#1D4535}
+.sub-h{font:600 14px "Roboto Serif",Georgia,serif;color:#1D4535;margin:16px 0 6px}table.movs-dia td,table.movs-dia th{padding:5px 6px;font-size:12px;text-align:left}table.movs-dia .n{text-align:right}table.movs-dia tbody th{width:44px}
