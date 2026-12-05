@@ -1361,7 +1361,8 @@ function informeFinanciero(opc = {}) {
     const unMes = window.mesesInforme && meses.length === 1 && si("dias");
     bloque.grafica = () => `${si("grafica") && mm.length && !unMes ? h2("Gráfica del balance general") + barras : ""}`;
     // Día a día (al elegir meses): lo mismo que la pantalla del mes — el presupuesto, cada día con sus sumas y cada movimiento
-    bloque.dias = () => { if (!si("dias") || !window.mesesInforme || meses.length > 3) return "";
+    bloque.dias = () => { if (!si("dias")) return "";
+      if (!window.mesesInforme || meses.length > 3) return "";   // con el año o 12 meses sería demasiado largo
       const nT = t => ASC.TIPOS.find(x => x[0] === t)?.[2] || t, sig = t => t === "ing" ? "+ " : "− ";
       return meses.map(ym => {
         const dias = diasConMovs().filter(f => f.startsWith(ym) && f <= iso(hoyFecha())).sort(), t = sumar(dias.flatMap(movsDe));
@@ -1438,7 +1439,13 @@ const secInforme = () => { try { const v = JSON.parse(localStorage.getItem(CLAVE
   if (Array.isArray(v) && v.length) { const w = v.includes("montana") ? v : [...v, "montana", "habitos"]; return w.includes("dias") ? w : [...w, "dias"]; }
 } catch { /* sin almacenamiento */ } return SECCIONES_INFORME.map(x => x[0]); };
 function abrirInformeFin(opc) {
-  const html = informeFinanciero(opc), w = window.open("", "_blank");
+  let html;
+  try { html = informeFinanciero(opc); }
+  catch (e) {   // si algo de los datos rompe el informe, se dice (y se reporta) en vez de no hacer nada
+    console.error(e); setTimeout(() => { throw e; });
+    toast(`No se pudo armar el informe (${String(e?.message || e).slice(0, 80)}). Prueba con «Todo» o con otro periodo y cuéntanos.`); return;
+  }
+  const w = window.open("", "_blank");
   if (!w) {   // si el navegador bloquea la ventana, se descarga el archivo
     const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: `analisis-financiero-${iso(hoyFecha())}.html` });
     a.click(); toast("Análisis descargado: ábrelo y elige «Guardar como PDF»"); return;
