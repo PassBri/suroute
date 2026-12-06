@@ -109,7 +109,7 @@ class SincroBrujula(private val db: RutaDatabase, private val respuestas: Respue
 
     /**
      * Copia a la Brújula de un año la general ([de] = null) o la de otro año, por ejemplo el anterior (igual que la web):
-     * la cumbre, los 8 campamentos (frase, eje y foto) y sus sub-metas. Lo ganado y las jornadas no se copian.
+     * la cumbre, los 8 campamentos (frase, eje y foto), sus sub-metas con su avance y el plan de acción de cada campamento.
      * Si el año ya tenía algo, se reemplaza. Devuelve cuántos campamentos copió.
      */
     suspend fun copiarGeneral(anio: Int, de: Int? = null): Int {
@@ -129,13 +129,31 @@ class SincroBrujula(private val db: RutaDatabase, private val respuestas: Respue
             val src = gen.second[i] ?: continue
             val id = copiar(src, dest.second[i], Mandala.origenCampamento(Mandala.CAMPAMENTOS_FIJOS[i])) ?: continue
             n++
-            for (p in 0 until PASOS) respuestas.guardar(Mandala.WORKBOOK, Mandala.clave(id, p), r[Mandala.clave(src.id, p)].orEmpty().trim())
+            for (p in 0 until PASOS) {
+                respuestas.guardar(Mandala.WORKBOOK, Mandala.clave(id, p), r[Mandala.clave(src.id, p)].orEmpty().trim())
+                // El avance de cada sub-meta también pasa: ganada, % a mano, jornadas y las que pide (igual que la web)
+                for (k in listOf(Mandala::claveHecho, com.rutaalacima.app.domain.model.MetodoCima::clavePct, com.rutaalacima.app.domain.model.MetodoCima::claveJornadas, com.rutaalacima.app.domain.model.MetodoCima::claveRequeridas))
+                    respuestas.guardar(Mandala.WORKBOOK, k(id, p), r[k(src.id, p)].orEmpty().trim())
+            }
+            // El % puesto a mano y el estado del campamento
+            val vis = respuestas.cargar("vision")
+            for (k in listOf("mano", "pct", "estado")) respuestas.guardar("vision", "vision:$k:$id", vis["vision:$k:${src.id}"].orEmpty().trim())
         }
         reconciliar()
         // Cada meta del año toma el nombre de su campamento copiado
         for (i in 0 until 8) {
             val src = gen.second[i] ?: continue; val cod = Mandala.CAMPAMENTOS_FIJOS[i]; if (cod !in CODS) continue
             meta(anio, cod)?.let { m -> nombre(src).takeIf { it.isNotBlank() && it != m.titulo }?.let { dao.upsertMeta(m.copy(titulo = it)) } }
+        }
+        // El plan de acción de cada campamento: el de su meta del año de origen (o, desde la general, las acciones de su propósito)
+        val planes = respuestas.cargar(com.rutaalacima.app.ui.planner.PlanMeta.WB)
+        val acciones = if (de == null) db.sincroniaDao().acciones() else emptyList()
+        for (i in 0 until 8) {
+            if (gen.second[i] == null) continue; val cod = Mandala.CAMPAMENTOS_FIJOS[i]; if (cod !in CODS) continue
+            val destino = meta(anio, cod) ?: continue
+            val pasos = if (de != null) meta(de, cod)?.let { com.rutaalacima.app.ui.planner.PlanMeta.leer(planes[com.rutaalacima.app.ui.planner.PlanMeta.clave(it.id)]) }.orEmpty()
+                else proposito(cod)?.let { p -> acciones.filter { it.propositoId == p.id }.sortedWith(compareBy({ it.orden }, { it.id })).filter { it.texto.isNotBlank() }.map { com.rutaalacima.app.ui.planner.PasoPlan(it.texto, it.hecha) } }.orEmpty()
+            if (pasos.isNotEmpty()) respuestas.guardar(com.rutaalacima.app.ui.planner.PlanMeta.WB, com.rutaalacima.app.ui.planner.PlanMeta.clave(destino.id), com.rutaalacima.app.ui.planner.PlanMeta.escribir(pasos))
         }
         return n
     }

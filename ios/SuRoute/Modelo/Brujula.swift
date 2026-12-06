@@ -51,7 +51,7 @@ struct Brujula {
     }
 
     /// Copia a la Brújula de [anio] la general ([de] = nil) o la de otro año, por ejemplo el anterior (igual que la web y
-    /// Android): la cumbre, los 8 campamentos (frase, eje y foto) y sus sub-metas. Lo ganado y las jornadas no se copian.
+    /// Android): la cumbre, los 8 campamentos (frase, eje y foto), sus sub-metas con su avance y el plan de acción de cada campamento.
     /// Si el año ya tenía algo, se reemplaza. Devuelve cuántos campamentos copió.
     @discardableResult
     static func copiar(_ a: Almacen, a anio: Int, de: Int?) -> Int {
@@ -72,7 +72,17 @@ struct Brujula {
         for (i, cod) in Campamento.fijos.enumerated() {
             guard let s = src.campamentos[i], let k = uno(s, dest.campamentos[i], "campamento:" + cod) else { continue }
             n += 1
-            for p in 0..<8 { a.responder("mandala", clavePaso(k, p), a.respuesta(clavePaso(s.clave, p)).trimmingCharacters(in: .whitespacesAndNewlines)) }
+            for p in 0..<8 {
+                a.responder("mandala", clavePaso(k, p), a.respuesta(clavePaso(s.clave, p)).trimmingCharacters(in: .whitespacesAndNewlines))
+                // El avance de cada sub-meta también pasa: ganada, % a mano, jornadas y las que pide (igual que la web y Android)
+                for suf in ["#hecho", "#pct", "#jornadas", "#req"] { a.responder("mandala", clavePaso(k, p) + suf, a.respuesta(clavePaso(s.clave, p) + suf).trimmingCharacters(in: .whitespacesAndNewlines)) }
+            }
+            for x in ["mano", "pct", "estado"] { a.responder("vision", "vision:\(x):\(k)", a.respuesta("vision:\(x):\(s.clave)").trimmingCharacters(in: .whitespacesAndNewlines)) }
+            // El plan de acción del campamento: el de su meta del año de origen (o, desde la general, las acciones de su propósito)
+            if let o = PlanAccion.ref(a, anio: de, cod: cod), let d = PlanAccion.ref(a, anio: anio, cod: cod) {
+                let ps = PlanAccion.pasos(a, o).map { PasoPlan(t: $0.t, h: $0.h) }
+                if !ps.isEmpty { PlanAccion.escribir(a, d, ps) }
+            }
         }
         return n
     }

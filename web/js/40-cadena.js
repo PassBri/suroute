@@ -236,7 +236,7 @@ function otrasMetasAnio(a, metas) {
 window.otrasMetasAnio = otrasMetasAnio;
 
 /* Copiar a la Brújula de un año la general o la del año anterior (arg "aaaa" o "aaaa:origen"): la cumbre, los 8 campamentos
- * (frase, eje y foto) y sus sub-metas. Lo ganado y las jornadas no se copian: el año empieza su propio camino.
+ * (frase, eje y foto), sus sub-metas con su avance (ganadas, %, jornadas) y el plan de acción de cada campamento.
  * Si el año ya tiene algo escrito, se reemplaza (pide tocar otra vez). */
 ACC.copiarGeneral = async (el, arg) => {
   const [aT, oT] = String(arg).split(":"), a = Number(aT), de = oT ? Number(oT) : null, anio = casillasDe(a);
@@ -260,13 +260,23 @@ ACC.copiarGeneral = async (el, arg) => {
   for (let i = 0; i < 8; i++) {
     const src = gen.camps[i]; if (!src) continue;
     const obj = await copiar(src, dest.camps[i], "campamento:" + Mandala.CAMPAMENTOS_FIJOS[i]); n++;
-    for (let p = 0; p < 8; p++) await responderBase("mandala", Mandala.clave(obj.id, p), respuesta(Mandala.clave(src.id, p)).trim());
+    for (let p = 0; p < 8; p++) {
+      await responderBase("mandala", Mandala.clave(obj.id, p), respuesta(Mandala.clave(src.id, p)).trim());
+      // El avance de cada sub-meta también pasa: ganada, % a mano, jornadas y las que pide
+      for (const k of [Mandala.claveHecho, MetodoCima.clavePct, MetodoCima.claveJornadas, MetodoCima.claveReq]) await responderBase("mandala", k(obj.id, p), String(respuesta(k(src.id, p)) ?? "").trim());
+    }
+    // El % puesto a mano y el estado del campamento
+    for (const k of ["mano", "pct", "estado"]) await responderBase("vision", `vision:${k}:${obj.id}`, String(respuesta(`vision:${k}:${src.id}`) ?? "").trim());
   }
   await Sincro.reconciliar(a);
   // Cada meta del año toma el nombre de su campamento copiado
   for (let i = 0; i < 8; i++) { const cod = Mandala.CAMPAMENTOS_FIJOS[i], src = gen.camps[i], m = src && Sincro.objetivo(a, cod);
     if (m && mdNombre(src) && m.titulo !== mdNombre(src)) await Store.guardar("meta_anio", { ...m, titulo: mdNombre(src).slice(0, 120) }); }
-  toast(`Listo: la Brújula de ${a} tiene la cumbre y ${n} campamentos de ${de ? `tu Brújula de ${de}` : "tu Brújula general"}, con sus sub-metas.`);
+  // El plan de acción de cada campamento: el de su meta del año de origen (o, desde la general, las acciones de su propósito)
+  for (let i = 0; i < 8; i++) { const cod = Mandala.CAMPAMENTOS_FIJOS[i]; if (!gen.camps[i]) continue;
+    const plO = planDeCampamento(de, cod), mDest = Sincro.objetivo(a, cod);
+    if (plO?.pasos.length && mDest) PlanMeta.guardar(mDest.id, plO.pasos.map(x => ({ t: x.t, h: !!x.h }))); }
+  toast(`Listo: la Brújula de ${a} tiene la cumbre y ${n} campamentos de ${de ? `tu Brújula de ${de}` : "tu Brújula general"}, con sus sub-metas, su avance y su plan de acción.`);
   pintarDetalle(); pintarLista();
 };
 

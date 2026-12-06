@@ -37,7 +37,7 @@ enum PlanAccion {
         return l.compactMap { o in (o["t"] as? String).flatMap { $0.trimmingCharacters(in: .whitespaces).isEmpty ? nil : PasoPlan(t: $0, h: (o["h"] as? Bool) ?? false) } }
     }
 
-    private static func escribir(_ a: Almacen, _ r: PlanRef, _ ps: [PasoPlan]) {
+    static func escribir(_ a: Almacen, _ r: PlanRef, _ ps: [PasoPlan]) {
         let l = ps.map { ["t": $0.t, "h": $0.h] as [String: Any] }
         let txt = ps.isEmpty ? "" : (try? JSONSerialization.data(withJSONObject: l)).flatMap { String(data: $0, encoding: .utf8) } ?? ""
         a.responder(wb, clave(r.num), txt)
