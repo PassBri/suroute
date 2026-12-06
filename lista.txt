@@ -1,0 +1,18 @@
+total 2256
+drwxr-xr-x  2 runner runner   4096 Dec  6 03:45 .
+drwxr-xr-x 14 runner runner   4096 Dec  6 03:45 ..
+-rw-r--r--  1 runner runner   1003 Dec  6 03:45 TEST-com.rutaalacima.app.ui.CapturasTest.xml
+-rw-r--r--  1 runner runner 235924 Dec  6 03:45 ascenso-claro.png
+-rw-r--r--  1 runner runner 238475 Dec  6 03:45 ascenso-oscuro.png
+-rw-r--r--  1 runner runner 107984 Dec  6 03:45 cascada-claro.png
+-rw-r--r--  1 runner runner 108791 Dec  6 03:45 cascada-oscuro.png
+-rw-r--r--  1 runner runner  79823 Dec  6 03:45 finanzas-claro.png
+-rw-r--r--  1 runner runner  80310 Dec  6 03:45 finanzas-oscuro.png
+-rw-r--r--  1 runner runner 240917 Dec  6 03:45 grafica-claro.png
+-rw-r--r--  1 runner runner 239159 Dec  6 03:45 grafica-oscuro.png
+-rw-r--r--  1 runner runner      0 Dec  6 03:45 lista.txt
+-rw-r--r--  1 runner runner 168481 Dec  6 03:45 plan-dia.png
+-rw-r--r--  1 runner runner 258698 Dec  6 03:45 salud-claro.png
+-rw-r--r--  1 runner runner 123851 Dec  6 03:45 salud-graficos-claro.png
+-rw-r--r--  1 runner runner 124103 Dec  6 03:45 salud-graficos-oscuro.png
+-rw-r--r--  1 runner runner 258110 Dec  6 03:45 salud-oscuro.png

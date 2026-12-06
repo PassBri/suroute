@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rutaalacima.app.ui.CapturasTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T03:45:41" hostname="runnervm5g69j" time="8.257">
+  <properties/>
+  <testcase name="cascadaDelAnioYDelMes" classname="com.rutaalacima.app.ui.CapturasTest" time="4.799"/>
+  <testcase name="finanzasDelMes" classname="com.rutaalacima.app.ui.CapturasTest" time="0.472"/>
+  <testcase name="planDelDia" classname="com.rutaalacima.app.ui.CapturasTest" time="0.82"/>
+  <testcase name="saludFinanciera" classname="com.rutaalacima.app.ui.CapturasTest" time="0.897"/>
+  <testcase name="ascensoFinanciero" classname="com.rutaalacima.app.ui.CapturasTest" time="0.408"/>
+  <testcase name="graficaAscenso" classname="com.rutaalacima.app.ui.CapturasTest" time="0.621"/>
+  <testcase name="saludGraficos" classname="com.rutaalacima.app.ui.CapturasTest" time="0.239"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
