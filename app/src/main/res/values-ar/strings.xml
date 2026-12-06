@@ -3742,4 +3742,5 @@
     <string name="fr_lugar">%1$s · %2$s م</string>
     <string name="fr_leidas_t">المقروءة هذا الشهر</string>
     <string name="fr_cumbres_t">قممك في %1$d</string>
+    <string name="plan_servicios_t">الخطط والخدمات · قريبًا</string>
 </resources>

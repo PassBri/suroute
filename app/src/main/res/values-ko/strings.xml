@@ -3738,4 +3738,5 @@
     <string name="fr_lugar">%1$s · %2$s m</string>
     <string name="fr_leidas_t">이번 달에 읽은 문장</string>
     <string name="fr_cumbres_t">%1$d년의 정상</string>
+    <string name="plan_servicios_t">플랜과 서비스 · 곧 출시</string>
 </resources>

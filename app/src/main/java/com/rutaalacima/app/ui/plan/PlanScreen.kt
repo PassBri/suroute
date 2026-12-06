@@ -159,8 +159,7 @@ fun PlanScreen(onBack: () -> Unit, onCuenta: () -> Unit) {
             // Precio y "Avísame"
             item {
                 RutaCard {
-                    Text(stringResource(R.string.plan_precio, BuildConfig.PLAN_PRECIO_MES, BuildConfig.PLAN_PRECIO_ANIO),
-                        style = MaterialTheme.typography.titleMedium, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+                    Text(stringResource(R.string.plan_servicios_t), fontFamily = FontFamily.Serif, style = MaterialTheme.typography.titleLarge, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
                     Text(stringResource(R.string.plan_precio_nota), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 10.dp), textAlign = TextAlign.Center)
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -184,6 +183,8 @@ fun PlanScreen(onBack: () -> Unit, onCuenta: () -> Unit) {
                         modifier = Modifier.fillMaxWidth().padding(top = 6.dp), textAlign = TextAlign.Center)
                 }
             }
+            // Planes y servicios (todavía no se cobra), igual que la web
+            item { PreciosPlan() }
         }
     }
 }

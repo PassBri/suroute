@@ -42,12 +42,14 @@ async function mostrarVincular() {
         <g class="cima"><path d="M100.6 11.2A7.4 7.4 0 1 1 107.4 11.2" /><circle cx="104" cy="11.6" r="1.6"/></g></svg></span>
       <span class="ac-conoce-txt"><b>¿Primera vez en SuRoute?</b><span>Planea tu vida y cúmplela, un paso cada día. Mira cómo funciona el método en un minuto.</span></span>
       <span class="ac-conoce-ir">Conoce SuRoute ${ic("derecha")}</span></a>
+    <section class="pr-entrada" id="vPrecios" aria-label="Planes y precios" hidden></section>
     ${window.INSTALAR?.instalada?.() ? "" : `<div class="ac-descarga"><span class="ac-descarga-ic" aria-hidden="true">${ic("pc")}</span>
       <div><b>SuRoute para tu computador</b><span>En su propia ventana, con su sello en el menú de inicio o en el Dock. También para Android y iPhone.</span></div>
       <a class="ac-btn tonal" id="vDescargar" href="descargar.html">${ic("descargar")} Descargar</a></div>`}
     <div class="v-extra"><button class="carta-releer" id="cartaReleer">${ic("candado")} Leer la carta de bienvenida</button>
     ${enlacesLegales()}</div>`;
   mostrar("vincular");
+  window.preciosEntrada?.($("vPrecios"));
   $("cartaReleer").onclick = () => mostrarCarta(() => mostrarVincular());
   // Con el diálogo del navegador disponible, «Descargar» instala aquí mismo; si no, lleva a la página de descargas
   $("vDescargar")?.addEventListener("click", e => { if (window.INSTALAR?.aviso) { e.preventDefault(); instalarApp(); } });

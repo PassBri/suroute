@@ -3747,4 +3747,5 @@
     <string name="fr_lugar">%1$s · %2$s m</string>
     <string name="fr_leidas_t">Leídas este mes</string>
     <string name="fr_cumbres_t">Tus cumbres de %1$d</string>
+    <string name="plan_servicios_t">Planes y servicios · próximamente</string>
 </resources>

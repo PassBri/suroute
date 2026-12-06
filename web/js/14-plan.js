@@ -43,11 +43,12 @@ DET["perfil.plan"] = () => {
     hoja(`<div class="plan-intro">${ic("cima")}<h2>Plan Cumbre</h2><p>Todo el método sigue gratis. El Plan Cumbre es para quien quiere ir más lejos y, de paso, ayuda a sostener SuRoute.</p></div>`) +
     hoja(cumbre ? `<h3 style="margin:0;color:var(--burdeos)">Tienes el Plan Cumbre hasta el ${esc(hasta)}</h3>${ORIGEN_PLAN[e.origen] ? `<p class="suave" style="margin:4px 0 0">${ORIGEN_PLAN[e.origen]}</p>` : ""}`
       : `<h3 style="margin:0">Tu plan: Gratis</h3><p class="suave" style="margin:4px 0 0">Mientras tanto, todo sigue abierto para todos.</p>`) +
-    hoja(`<div class="plan-fila plan-cab"><span></span><span class="plan-celda">Gratis</span><span class="plan-celda si">Cumbre</span></div>${filas}`) +
-    hoja(`<p class="plan-precio">${esc(PLAN_PRECIO.mes)} al mes o ${esc(PLAN_PRECIO.anio)} al año</p>
-      <p class="suave" style="text-align:center;margin-top:0">Precio de referencia en pesos colombianos. Todavía no se cobra.</p>
-      <div class="botones" style="justify-content:center">${accion}</div>${PLAN.error ? `<p class="form-error" style="text-align:center">No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.</p>` : ""}`),
-    "max-width:640px");
+    // Planes y servicios (todavía no se cobra): la oferta completa con «Próximamente»
+    hoja(`<div class="pr-intro"><span class="pr-chip suave">Próximamente</span><h3>Planes y servicios</h3><p class="suave">Precios de referencia en pesos colombianos. Todavía no se cobra: si te interesa, te avisamos cuando abra.</p>
+      <div class="botones" style="justify-content:center">${accion}</div>${PLAN.error ? `<p class="form-error" style="text-align:center">No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.</p>` : ""}</div>
+      ${window.preciosPlanHtml ? preciosPlanHtml() : ""}`, "pr-hoja") +
+    hoja(`<h3 style="margin:0 0 4px">Lo que nunca se cobra</h3><div class="plan-fila plan-cab"><span></span><span class="plan-celda">Gratis</span><span class="plan-celda si">Con plan</span></div>${filas}`),
+    "max-width:1040px");
 };
 
 Object.assign(ACC, {

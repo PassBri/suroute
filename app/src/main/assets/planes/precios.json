@@ -1,0 +1,2015 @@
+{
+ "_nota": "Planes y servicios de referencia (todavía no se cobra). Lo leen Android (PreciosPlan.kt); la web tiene la misma oferta en 14b-precios.js y la moderación la edita en la tabla fin_contenido (clave precios).",
+ "items": [
+  {
+   "id": "base",
+   "grupo": "suscripcion",
+   "plan": "base",
+   "periodo": "gratis",
+   "precio": 0,
+   "destacado": false
+  },
+  {
+   "id": "cima-mes",
+   "grupo": "suscripcion",
+   "plan": "cima",
+   "periodo": "mes",
+   "precio": 19900,
+   "destacado": false
+  },
+  {
+   "id": "cima-anio",
+   "grupo": "suscripcion",
+   "plan": "cima",
+   "periodo": "anio",
+   "precio": 149000,
+   "destacado": false
+  },
+  {
+   "id": "diag",
+   "grupo": "suscripcion",
+   "plan": "ascenso",
+   "periodo": "unico",
+   "precio": 49900,
+   "destacado": false
+  },
+  {
+   "id": "asc-mes",
+   "grupo": "suscripcion",
+   "plan": "ascenso",
+   "periodo": "mes",
+   "precio": 19900,
+   "destacado": false
+  },
+  {
+   "id": "asc-anio",
+   "grupo": "suscripcion",
+   "plan": "ascenso",
+   "periodo": "anio",
+   "precio": 149000,
+   "destacado": false
+  },
+  {
+   "id": "exp-mes",
+   "grupo": "suscripcion",
+   "plan": "expedicion",
+   "periodo": "mes",
+   "precio": 29900,
+   "destacado": true
+  },
+  {
+   "id": "exp-anio",
+   "grupo": "suscripcion",
+   "plan": "expedicion",
+   "periodo": "anio",
+   "precio": 219000,
+   "destacado": false
+  },
+  {
+   "id": "s-esencial",
+   "grupo": "servicio",
+   "plan": "s-esencial",
+   "periodo": "unico",
+   "precio": 300000,
+   "destacado": false
+  },
+  {
+   "id": "s-integral",
+   "grupo": "servicio",
+   "plan": "s-integral",
+   "periodo": "unico",
+   "precio": 600000,
+   "destacado": true
+  },
+  {
+   "id": "s-acomp",
+   "grupo": "servicio",
+   "plan": "s-acomp",
+   "periodo": "unico",
+   "precio": 1500000,
+   "destacado": false
+  },
+  {
+   "id": "g-master",
+   "grupo": "grupal",
+   "plan": "g-master",
+   "periodo": "unico",
+   "precio": 50000,
+   "destacado": false
+  },
+  {
+   "id": "g-taller",
+   "grupo": "grupal",
+   "plan": "g-taller",
+   "periodo": "unico",
+   "precio": 150000,
+   "destacado": false
+  },
+  {
+   "id": "g-seguim",
+   "grupo": "grupal",
+   "plan": "g-seguim",
+   "periodo": "unico",
+   "precio": 150000,
+   "destacado": false
+  }
+ ],
+ "textos": {
+  "es": {
+   "ui": {
+    "titulo": "Planes y servicios",
+    "prox": "Próximamente",
+    "nota": "Precios de referencia en pesos colombianos. Todavía no se cobra.",
+    "planes": "Planes",
+    "planes_d": "Suscripción mensual o anual, a tu ritmo.",
+    "mensual": "Mensual",
+    "anual": "Anual",
+    "ahorra_hasta": "ahorra hasta {p} %",
+    "gratis_t": "Empieza gratis, para siempre",
+    "al_mes": "al mes",
+    "al_anio": "al año",
+    "pago_unico": "pago único",
+    "equivale": "Equivale a {v} al mes · ahorras {a} ({p} %)",
+    "o_anual": "o {v} al año y ahorras {a}",
+    "separados": "Pagas {v} menos al mes que Cima y Ascenso por separado",
+    "mejor": "Mejor valor",
+    "recomendado": "Recomendado",
+    "uno": "Acompañamiento uno a uno",
+    "uno_d": "Pago único. Armamos tu ruta contigo, paso a paso.",
+    "grupo": "En grupo y sesiones sueltas",
+    "grupo_d": "Para conocer el método o ajustar el rumbo.",
+    "pie": "Precios en pesos colombianos. Lo esencial del método nunca se cobra.",
+    "l_cima": "Brújula · Tu vida",
+    "l_ascenso": "Ascenso Financiero · Tu dinero",
+    "l_expedicion": "Expedición · Tu vida y tu dinero"
+   },
+   "items": {
+    "base": {
+     "nombre": "Base",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "Brújula del año",
+      "Mi ruta",
+      "Campamentos básicos",
+      "Comunidad y mensajes"
+     ]
+    },
+    "cima-mes": {
+     "nombre": "Cima",
+     "lema": "Planea tu vida a varios años",
+     "duracion": "",
+     "incluye": [
+      "Brújula 1·9·81 de varios años",
+      "Todos los campamentos",
+      "Comunidad y cordadas",
+      "Aprende: guías y lecciones"
+     ]
+    },
+    "cima-anio": {
+     "nombre": "Cima anual",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "diag": {
+     "nombre": "Diagnóstico financiero",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "Tu informe completo de salud financiera, una vez"
+     ]
+    },
+    "asc-mes": {
+     "nombre": "Ascenso",
+     "lema": "Ordena tu dinero y síguelo cada mes",
+     "duracion": "",
+     "incluye": [
+      "Informe de salud financiera actualizado cada mes",
+      "Seguimiento de tus topes, deudas y metas",
+      "Alertas cuando un gasto se pasa de su tope"
+     ]
+    },
+    "asc-anio": {
+     "nombre": "Ascenso anual",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "exp-mes": {
+     "nombre": "Expedición",
+     "lema": "Tu vida y tu dinero en una sola ruta",
+     "duracion": "",
+     "incluye": [
+      "Todo lo de Cima",
+      "Todo lo de Ascenso",
+      "Tu vida y tu dinero en la misma ruta"
+     ]
+    },
+    "exp-anio": {
+     "nombre": "Expedición anual",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "s-esencial": {
+     "nombre": "Esencial",
+     "lema": "",
+     "duracion": "Sesión de 90 min",
+     "incluye": [
+      "Armamos juntos tu Brújula de la Cima",
+      "Tu plan de acción para los próximos 90 días",
+      "1 mes de Cima incluido"
+     ]
+    },
+    "s-integral": {
+     "nombre": "Integral",
+     "lema": "",
+     "duracion": "Sesión de 2 horas",
+     "incluye": [
+      "Todo lo del Esencial",
+      "Tu informe de Ascenso Financiero, explicado",
+      "1 sesión de seguimiento",
+      "1 mes de Expedición incluido"
+     ]
+    },
+    "s-acomp": {
+     "nombre": "Acompañamiento",
+     "lema": "",
+     "duracion": "Un mes completo",
+     "incluye": [
+      "3 sesiones uno a uno",
+      "Seguimiento por WhatsApp durante el mes",
+      "Tu informe de Ascenso Financiero",
+      "3 meses de Expedición incluidos"
+     ]
+    },
+    "g-master": {
+     "nombre": "Masterclass en línea",
+     "lema": "",
+     "duracion": "1 hora",
+     "incluye": [
+      "Introducción al método Ruta a la Cima",
+      "Recorrido guiado por SuRoute"
+     ]
+    },
+    "g-taller": {
+     "nombre": "Taller en vivo",
+     "lema": "",
+     "duracion": "3 horas · de 6 a 10 personas",
+     "incluye": [
+      "Sales con tu Brújula lista",
+      "1 mes de Cima incluido"
+     ]
+    },
+    "g-seguim": {
+     "nombre": "Sesión de seguimiento",
+     "lema": "",
+     "duracion": "60 min",
+     "incluye": [
+      "Revisamos tu avance",
+      "Ajustamos tu ruta"
+     ]
+    }
+   }
+  },
+  "en": {
+   "ui": {
+    "titulo": "Plans and services",
+    "prox": "Coming soon",
+    "nota": "Reference prices in Colombian pesos. Nothing is charged yet.",
+    "planes": "Plans",
+    "planes_d": "Monthly or yearly subscription, at your pace.",
+    "mensual": "Monthly",
+    "anual": "Yearly",
+    "ahorra_hasta": "save up to {p} %",
+    "gratis_t": "Start free, forever",
+    "al_mes": "a month",
+    "al_anio": "a year",
+    "pago_unico": "one-time payment",
+    "equivale": "Works out to {v} a month · you save {a} ({p} %)",
+    "o_anual": "or {v} a year and you save {a}",
+    "separados": "You pay {v} less a month than Cima and Ascenso separately",
+    "mejor": "Best value",
+    "recomendado": "Recommended",
+    "uno": "One-on-one guidance",
+    "uno_d": "One-time payment. We build your route with you, step by step.",
+    "grupo": "Group and single sessions",
+    "grupo_d": "To get to know the method or adjust your course.",
+    "pie": "Prices in Colombian pesos. The essentials of the method are never charged.",
+    "l_cima": "Compass · Your life",
+    "l_ascenso": "Financial Ascent · Your money",
+    "l_expedicion": "Expedition · Your life and your money"
+   },
+   "items": {
+    "base": {
+     "nombre": "Base",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "Compass of the year",
+      "My route",
+      "Basic camps",
+      "Community and messages"
+     ]
+    },
+    "cima-mes": {
+     "nombre": "Cima",
+     "lema": "Plan your life over several years",
+     "duracion": "",
+     "incluye": [
+      "Multi-year 1·9·81 Compass",
+      "All the camps",
+      "Community and rope teams",
+      "Learn: guides and lessons"
+     ]
+    },
+    "cima-anio": {
+     "nombre": "Cima yearly",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "diag": {
+     "nombre": "Financial diagnosis",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "Your full financial health report, once"
+     ]
+    },
+    "asc-mes": {
+     "nombre": "Ascenso",
+     "lema": "Put your money in order and follow it every month",
+     "duracion": "",
+     "incluye": [
+      "Financial health report updated every month",
+      "Tracking of your caps, debts and goals",
+      "Alerts when spending goes over its cap"
+     ]
+    },
+    "asc-anio": {
+     "nombre": "Ascenso yearly",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "exp-mes": {
+     "nombre": "Expedition",
+     "lema": "Your life and your money on one route",
+     "duracion": "",
+     "incluye": [
+      "Everything in Cima",
+      "Everything in Ascenso",
+      "Your life and your money on the same route"
+     ]
+    },
+    "exp-anio": {
+     "nombre": "Expedition yearly",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "s-esencial": {
+     "nombre": "Essential",
+     "lema": "",
+     "duracion": "90-min session",
+     "incluye": [
+      "We build your Summit Compass together",
+      "Your action plan for the next 90 days",
+      "1 month of Cima included"
+     ]
+    },
+    "s-integral": {
+     "nombre": "Integral",
+     "lema": "",
+     "duracion": "2-hour session",
+     "incluye": [
+      "Everything in Essential",
+      "Your Financial Ascent report, explained",
+      "1 follow-up session",
+      "1 month of Expedition included"
+     ]
+    },
+    "s-acomp": {
+     "nombre": "Guidance",
+     "lema": "",
+     "duracion": "A full month",
+     "incluye": [
+      "3 one-on-one sessions",
+      "WhatsApp follow-up during the month",
+      "Your Financial Ascent report",
+      "3 months of Expedition included"
+     ]
+    },
+    "g-master": {
+     "nombre": "Online masterclass",
+     "lema": "",
+     "duracion": "1 hour",
+     "incluye": [
+      "Introduction to the Ruta a la Cima method",
+      "Guided tour of SuRoute"
+     ]
+    },
+    "g-taller": {
+     "nombre": "Live workshop",
+     "lema": "",
+     "duracion": "3 hours · 6 to 10 people",
+     "incluye": [
+      "You leave with your Compass ready",
+      "1 month of Cima included"
+     ]
+    },
+    "g-seguim": {
+     "nombre": "Follow-up session",
+     "lema": "",
+     "duracion": "60 min",
+     "incluye": [
+      "We review your progress",
+      "We adjust your route"
+     ]
+    }
+   }
+  },
+  "pt": {
+   "ui": {
+    "titulo": "Planos e serviços",
+    "prox": "Em breve",
+    "nota": "Preços de referência em pesos colombianos. Ainda não é cobrado.",
+    "planes": "Planos",
+    "planes_d": "Assinatura mensal ou anual, no seu ritmo.",
+    "mensual": "Mensal",
+    "anual": "Anual",
+    "ahorra_hasta": "economize até {p} %",
+    "gratis_t": "Comece grátis, para sempre",
+    "al_mes": "por mês",
+    "al_anio": "por ano",
+    "pago_unico": "pagamento único",
+    "equivale": "Equivale a {v} por mês · você economiza {a} ({p} %)",
+    "o_anual": "ou {v} por ano e você economiza {a}",
+    "separados": "Você paga {v} a menos por mês que Cima e Ascenso separados",
+    "mejor": "Melhor valor",
+    "recomendado": "Recomendado",
+    "uno": "Acompanhamento individual",
+    "uno_d": "Pagamento único. Montamos sua rota com você, passo a passo.",
+    "grupo": "Em grupo e sessões avulsas",
+    "grupo_d": "Para conhecer o método ou ajustar o rumo.",
+    "pie": "Preços em pesos colombianos. O essencial do método nunca é cobrado.",
+    "l_cima": "Bússola · Sua vida",
+    "l_ascenso": "Ascensão Financeira · Seu dinheiro",
+    "l_expedicion": "Expedição · Sua vida e seu dinheiro"
+   },
+   "items": {
+    "base": {
+     "nombre": "Base",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "Bússola do ano",
+      "Minha rota",
+      "Acampamentos básicos",
+      "Comunidade e mensagens"
+     ]
+    },
+    "cima-mes": {
+     "nombre": "Cima",
+     "lema": "Planeje sua vida por vários anos",
+     "duracion": "",
+     "incluye": [
+      "Bússola 1·9·81 de vários anos",
+      "Todos os acampamentos",
+      "Comunidade e cordadas",
+      "Aprenda: guias e lições"
+     ]
+    },
+    "cima-anio": {
+     "nombre": "Cima anual",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "diag": {
+     "nombre": "Diagnóstico financeiro",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "Seu relatório completo de saúde financeira, uma vez"
+     ]
+    },
+    "asc-mes": {
+     "nombre": "Ascenso",
+     "lema": "Organize seu dinheiro e acompanhe todo mês",
+     "duracion": "",
+     "incluye": [
+      "Relatório de saúde financeira atualizado todo mês",
+      "Acompanhamento de tetos, dívidas e metas",
+      "Alertas quando um gasto passa do teto"
+     ]
+    },
+    "asc-anio": {
+     "nombre": "Ascenso anual",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "exp-mes": {
+     "nombre": "Expedição",
+     "lema": "Sua vida e seu dinheiro numa só rota",
+     "duracion": "",
+     "incluye": [
+      "Tudo do Cima",
+      "Tudo do Ascenso",
+      "Sua vida e seu dinheiro na mesma rota"
+     ]
+    },
+    "exp-anio": {
+     "nombre": "Expedição anual",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "s-esencial": {
+     "nombre": "Essencial",
+     "lema": "",
+     "duracion": "Sessão de 90 min",
+     "incluye": [
+      "Montamos juntos sua Bússola da Cima",
+      "Seu plano de ação para os próximos 90 dias",
+      "1 mês de Cima incluído"
+     ]
+    },
+    "s-integral": {
+     "nombre": "Integral",
+     "lema": "",
+     "duracion": "Sessão de 2 horas",
+     "incluye": [
+      "Tudo do Essencial",
+      "Seu relatório de Ascensão Financeira, explicado",
+      "1 sessão de acompanhamento",
+      "1 mês de Expedição incluído"
+     ]
+    },
+    "s-acomp": {
+     "nombre": "Acompanhamento",
+     "lema": "",
+     "duracion": "Um mês completo",
+     "incluye": [
+      "3 sessões individuais",
+      "Acompanhamento por WhatsApp durante o mês",
+      "Seu relatório de Ascensão Financeira",
+      "3 meses de Expedição incluídos"
+     ]
+    },
+    "g-master": {
+     "nombre": "Masterclass online",
+     "lema": "",
+     "duracion": "1 hora",
+     "incluye": [
+      "Introdução ao método Ruta a la Cima",
+      "Tour guiado pelo SuRoute"
+     ]
+    },
+    "g-taller": {
+     "nombre": "Oficina ao vivo",
+     "lema": "",
+     "duracion": "3 horas · de 6 a 10 pessoas",
+     "incluye": [
+      "Você sai com sua Bússola pronta",
+      "1 mês de Cima incluído"
+     ]
+    },
+    "g-seguim": {
+     "nombre": "Sessão de acompanhamento",
+     "lema": "",
+     "duracion": "60 min",
+     "incluye": [
+      "Revisamos seu avanço",
+      "Ajustamos sua rota"
+     ]
+    }
+   }
+  },
+  "fr": {
+   "ui": {
+    "titulo": "Formules et services",
+    "prox": "Bientôt",
+    "nota": "Prix de référence en pesos colombiens. Rien n’est encore facturé.",
+    "planes": "Formules",
+    "planes_d": "Abonnement mensuel ou annuel, à ton rythme.",
+    "mensual": "Mensuel",
+    "anual": "Annuel",
+    "ahorra_hasta": "jusqu’à {p} % d’économie",
+    "gratis_t": "Commence gratuitement, pour toujours",
+    "al_mes": "par mois",
+    "al_anio": "par an",
+    "pago_unico": "paiement unique",
+    "equivale": "Soit {v} par mois · tu économises {a} ({p} %)",
+    "o_anual": "ou {v} par an et tu économises {a}",
+    "separados": "Tu paies {v} de moins par mois que Cima et Ascenso séparément",
+    "mejor": "Meilleur rapport",
+    "recomendado": "Recommandé",
+    "uno": "Accompagnement individuel",
+    "uno_d": "Paiement unique. On construit ta route avec toi, pas à pas.",
+    "grupo": "En groupe et séances à l’unité",
+    "grupo_d": "Pour découvrir la méthode ou ajuster le cap.",
+    "pie": "Prix en pesos colombiens. L’essentiel de la méthode n’est jamais facturé.",
+    "l_cima": "Boussole · Ta vie",
+    "l_ascenso": "Ascension financière · Ton argent",
+    "l_expedicion": "Expédition · Ta vie et ton argent"
+   },
+   "items": {
+    "base": {
+     "nombre": "Base",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "Boussole de l’année",
+      "Ma route",
+      "Camps de base",
+      "Communauté et messages"
+     ]
+    },
+    "cima-mes": {
+     "nombre": "Cima",
+     "lema": "Planifie ta vie sur plusieurs années",
+     "duracion": "",
+     "incluye": [
+      "Boussole 1·9·81 sur plusieurs années",
+      "Tous les camps",
+      "Communauté et cordées",
+      "Apprendre : guides et leçons"
+     ]
+    },
+    "cima-anio": {
+     "nombre": "Cima annuel",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "diag": {
+     "nombre": "Diagnostic financier",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "Ton rapport complet de santé financière, une fois"
+     ]
+    },
+    "asc-mes": {
+     "nombre": "Ascenso",
+     "lema": "Range ton argent et suis-le chaque mois",
+     "duracion": "",
+     "incluye": [
+      "Rapport de santé financière mis à jour chaque mois",
+      "Suivi de tes plafonds, dettes et objectifs",
+      "Alertes quand une dépense dépasse son plafond"
+     ]
+    },
+    "asc-anio": {
+     "nombre": "Ascenso annuel",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "exp-mes": {
+     "nombre": "Expédition",
+     "lema": "Ta vie et ton argent sur une seule route",
+     "duracion": "",
+     "incluye": [
+      "Tout Cima",
+      "Tout Ascenso",
+      "Ta vie et ton argent sur la même route"
+     ]
+    },
+    "exp-anio": {
+     "nombre": "Expédition annuelle",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "s-esencial": {
+     "nombre": "Essentiel",
+     "lema": "",
+     "duracion": "Séance de 90 min",
+     "incluye": [
+      "On construit ensemble ta Boussole du Sommet",
+      "Ton plan d’action pour les 90 prochains jours",
+      "1 mois de Cima inclus"
+     ]
+    },
+    "s-integral": {
+     "nombre": "Intégral",
+     "lema": "",
+     "duracion": "Séance de 2 heures",
+     "incluye": [
+      "Tout l’Essentiel",
+      "Ton rapport d’Ascension financière, expliqué",
+      "1 séance de suivi",
+      "1 mois d’Expédition inclus"
+     ]
+    },
+    "s-acomp": {
+     "nombre": "Accompagnement",
+     "lema": "",
+     "duracion": "Un mois complet",
+     "incluye": [
+      "3 séances individuelles",
+      "Suivi par WhatsApp pendant le mois",
+      "Ton rapport d’Ascension financière",
+      "3 mois d’Expédition inclus"
+     ]
+    },
+    "g-master": {
+     "nombre": "Masterclass en ligne",
+     "lema": "",
+     "duracion": "1 heure",
+     "incluye": [
+      "Introduction à la méthode Ruta a la Cima",
+      "Visite guidée de SuRoute"
+     ]
+    },
+    "g-taller": {
+     "nombre": "Atelier en direct",
+     "lema": "",
+     "duracion": "3 heures · de 6 à 10 personnes",
+     "incluye": [
+      "Tu repars avec ta Boussole prête",
+      "1 mois de Cima inclus"
+     ]
+    },
+    "g-seguim": {
+     "nombre": "Séance de suivi",
+     "lema": "",
+     "duracion": "60 min",
+     "incluye": [
+      "On revoit tes progrès",
+      "On ajuste ta route"
+     ]
+    }
+   }
+  },
+  "de": {
+   "ui": {
+    "titulo": "Pläne und Leistungen",
+    "prox": "Demnächst",
+    "nota": "Richtpreise in kolumbianischen Pesos. Noch wird nichts berechnet.",
+    "planes": "Pläne",
+    "planes_d": "Monats- oder Jahresabo, in deinem Tempo.",
+    "mensual": "Monatlich",
+    "anual": "Jährlich",
+    "ahorra_hasta": "bis zu {p} % sparen",
+    "gratis_t": "Starte kostenlos, für immer",
+    "al_mes": "im Monat",
+    "al_anio": "im Jahr",
+    "pago_unico": "Einmalzahlung",
+    "equivale": "Entspricht {v} im Monat · du sparst {a} ({p} %)",
+    "o_anual": "oder {v} im Jahr und du sparst {a}",
+    "separados": "Du zahlst {v} weniger im Monat als für Cima und Ascenso einzeln",
+    "mejor": "Bester Wert",
+    "recomendado": "Empfohlen",
+    "uno": "Begleitung eins zu eins",
+    "uno_d": "Einmalzahlung. Wir planen deine Route mit dir, Schritt für Schritt.",
+    "grupo": "In der Gruppe und Einzelsitzungen",
+    "grupo_d": "Um die Methode kennenzulernen oder den Kurs anzupassen.",
+    "pie": "Preise in kolumbianischen Pesos. Das Wesentliche der Methode kostet nie etwas.",
+    "l_cima": "Kompass · Dein Leben",
+    "l_ascenso": "Finanzaufstieg · Dein Geld",
+    "l_expedicion": "Expedition · Dein Leben und dein Geld"
+   },
+   "items": {
+    "base": {
+     "nombre": "Basis",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "Kompass des Jahres",
+      "Meine Route",
+      "Basislager",
+      "Community und Nachrichten"
+     ]
+    },
+    "cima-mes": {
+     "nombre": "Cima",
+     "lema": "Plane dein Leben über mehrere Jahre",
+     "duracion": "",
+     "incluye": [
+      "Mehrjähriger Kompass 1·9·81",
+      "Alle Lager",
+      "Community und Seilschaften",
+      "Lernen: Leitfäden und Lektionen"
+     ]
+    },
+    "cima-anio": {
+     "nombre": "Cima jährlich",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "diag": {
+     "nombre": "Finanzdiagnose",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "Dein vollständiger Finanzgesundheitsbericht, einmal"
+     ]
+    },
+    "asc-mes": {
+     "nombre": "Ascenso",
+     "lema": "Ordne dein Geld und verfolge es jeden Monat",
+     "duracion": "",
+     "incluye": [
+      "Monatlich aktualisierter Finanzgesundheitsbericht",
+      "Verfolgung deiner Limits, Schulden und Ziele",
+      "Hinweise, wenn eine Ausgabe ihr Limit überschreitet"
+     ]
+    },
+    "asc-anio": {
+     "nombre": "Ascenso jährlich",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "exp-mes": {
+     "nombre": "Expedition",
+     "lema": "Dein Leben und dein Geld auf einer Route",
+     "duracion": "",
+     "incluye": [
+      "Alles aus Cima",
+      "Alles aus Ascenso",
+      "Dein Leben und dein Geld auf derselben Route"
+     ]
+    },
+    "exp-anio": {
+     "nombre": "Expedition jährlich",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "s-esencial": {
+     "nombre": "Essenziell",
+     "lema": "",
+     "duracion": "90-Minuten-Sitzung",
+     "incluye": [
+      "Wir erstellen gemeinsam deinen Gipfelkompass",
+      "Dein Aktionsplan für die nächsten 90 Tage",
+      "1 Monat Cima inklusive"
+     ]
+    },
+    "s-integral": {
+     "nombre": "Integral",
+     "lema": "",
+     "duracion": "2-Stunden-Sitzung",
+     "incluye": [
+      "Alles aus Essenziell",
+      "Dein Finanzaufstieg-Bericht, erklärt",
+      "1 Folgesitzung",
+      "1 Monat Expedition inklusive"
+     ]
+    },
+    "s-acomp": {
+     "nombre": "Begleitung",
+     "lema": "",
+     "duracion": "Ein ganzer Monat",
+     "incluye": [
+      "3 Einzelsitzungen",
+      "Begleitung per WhatsApp im Monat",
+      "Dein Finanzaufstieg-Bericht",
+      "3 Monate Expedition inklusive"
+     ]
+    },
+    "g-master": {
+     "nombre": "Online-Masterclass",
+     "lema": "",
+     "duracion": "1 Stunde",
+     "incluye": [
+      "Einführung in die Methode Ruta a la Cima",
+      "Geführter Rundgang durch SuRoute"
+     ]
+    },
+    "g-taller": {
+     "nombre": "Live-Workshop",
+     "lema": "",
+     "duracion": "3 Stunden · 6 bis 10 Personen",
+     "incluye": [
+      "Du gehst mit fertigem Kompass",
+      "1 Monat Cima inklusive"
+     ]
+    },
+    "g-seguim": {
+     "nombre": "Folgesitzung",
+     "lema": "",
+     "duracion": "60 Min.",
+     "incluye": [
+      "Wir prüfen deinen Fortschritt",
+      "Wir passen deine Route an"
+     ]
+    }
+   }
+  },
+  "it": {
+   "ui": {
+    "titulo": "Piani e servizi",
+    "prox": "Prossimamente",
+    "nota": "Prezzi di riferimento in pesos colombiani. Non si paga ancora.",
+    "planes": "Piani",
+    "planes_d": "Abbonamento mensile o annuale, al tuo ritmo.",
+    "mensual": "Mensile",
+    "anual": "Annuale",
+    "ahorra_hasta": "risparmia fino al {p} %",
+    "gratis_t": "Inizia gratis, per sempre",
+    "al_mes": "al mese",
+    "al_anio": "all’anno",
+    "pago_unico": "pagamento unico",
+    "equivale": "Equivale a {v} al mese · risparmi {a} ({p} %)",
+    "o_anual": "o {v} all’anno e risparmi {a}",
+    "separados": "Paghi {v} in meno al mese rispetto a Cima e Ascenso separati",
+    "mejor": "Miglior valore",
+    "recomendado": "Consigliato",
+    "uno": "Accompagnamento individuale",
+    "uno_d": "Pagamento unico. Costruiamo il tuo percorso con te, passo dopo passo.",
+    "grupo": "In gruppo e sessioni singole",
+    "grupo_d": "Per conoscere il metodo o correggere la rotta.",
+    "pie": "Prezzi in pesos colombiani. L’essenziale del metodo non si paga mai.",
+    "l_cima": "Bussola · La tua vita",
+    "l_ascenso": "Ascesa finanziaria · Il tuo denaro",
+    "l_expedicion": "Spedizione · La tua vita e il tuo denaro"
+   },
+   "items": {
+    "base": {
+     "nombre": "Base",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "Bussola dell’anno",
+      "Il mio percorso",
+      "Campi base",
+      "Comunità e messaggi"
+     ]
+    },
+    "cima-mes": {
+     "nombre": "Cima",
+     "lema": "Pianifica la tua vita su più anni",
+     "duracion": "",
+     "incluye": [
+      "Bussola 1·9·81 pluriennale",
+      "Tutti i campi",
+      "Comunità e cordate",
+      "Impara: guide e lezioni"
+     ]
+    },
+    "cima-anio": {
+     "nombre": "Cima annuale",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "diag": {
+     "nombre": "Diagnosi finanziaria",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "Il tuo rapporto completo di salute finanziaria, una volta"
+     ]
+    },
+    "asc-mes": {
+     "nombre": "Ascenso",
+     "lema": "Metti in ordine il denaro e seguilo ogni mese",
+     "duracion": "",
+     "incluye": [
+      "Rapporto di salute finanziaria aggiornato ogni mese",
+      "Monitoraggio di limiti, debiti e obiettivi",
+      "Avvisi quando una spesa supera il limite"
+     ]
+    },
+    "asc-anio": {
+     "nombre": "Ascenso annuale",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "exp-mes": {
+     "nombre": "Spedizione",
+     "lema": "La tua vita e il tuo denaro in un solo percorso",
+     "duracion": "",
+     "incluye": [
+      "Tutto Cima",
+      "Tutto Ascenso",
+      "Vita e denaro sullo stesso percorso"
+     ]
+    },
+    "exp-anio": {
+     "nombre": "Spedizione annuale",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "s-esencial": {
+     "nombre": "Essenziale",
+     "lema": "",
+     "duracion": "Sessione di 90 min",
+     "incluye": [
+      "Costruiamo insieme la tua Bussola della Vetta",
+      "Il tuo piano d’azione per i prossimi 90 giorni",
+      "1 mese di Cima incluso"
+     ]
+    },
+    "s-integral": {
+     "nombre": "Integrale",
+     "lema": "",
+     "duracion": "Sessione di 2 ore",
+     "incluye": [
+      "Tutto l’Essenziale",
+      "Il tuo rapporto di Ascesa finanziaria, spiegato",
+      "1 sessione di verifica",
+      "1 mese di Spedizione incluso"
+     ]
+    },
+    "s-acomp": {
+     "nombre": "Accompagnamento",
+     "lema": "",
+     "duracion": "Un mese intero",
+     "incluye": [
+      "3 sessioni individuali",
+      "Supporto via WhatsApp per tutto il mese",
+      "Il tuo rapporto di Ascesa finanziaria",
+      "3 mesi di Spedizione inclusi"
+     ]
+    },
+    "g-master": {
+     "nombre": "Masterclass online",
+     "lema": "",
+     "duracion": "1 ora",
+     "incluye": [
+      "Introduzione al metodo Ruta a la Cima",
+      "Tour guidato di SuRoute"
+     ]
+    },
+    "g-taller": {
+     "nombre": "Laboratorio dal vivo",
+     "lema": "",
+     "duracion": "3 ore · da 6 a 10 persone",
+     "incluye": [
+      "Esci con la tua Bussola pronta",
+      "1 mese di Cima incluso"
+     ]
+    },
+    "g-seguim": {
+     "nombre": "Sessione di verifica",
+     "lema": "",
+     "duracion": "60 min",
+     "incluye": [
+      "Rivediamo i tuoi progressi",
+      "Aggiustiamo il percorso"
+     ]
+    }
+   }
+  },
+  "zh": {
+   "ui": {
+    "titulo": "方案与服务",
+    "prox": "即将推出",
+    "nota": "以哥伦比亚比索计的参考价格，目前尚未收费。",
+    "planes": "方案",
+    "planes_d": "按月或按年订阅，按你的节奏。",
+    "mensual": "按月",
+    "anual": "按年",
+    "ahorra_hasta": "最多省 {p} %",
+    "gratis_t": "免费开始，永久免费",
+    "al_mes": "每月",
+    "al_anio": "每年",
+    "pago_unico": "一次性付款",
+    "equivale": "相当于每月 {v} · 节省 {a}（{p} %）",
+    "o_anual": "或每年 {v}，节省 {a}",
+    "separados": "比分开购买 Cima 和 Ascenso 每月少付 {v}",
+    "mejor": "最超值",
+    "recomendado": "推荐",
+    "uno": "一对一陪伴",
+    "uno_d": "一次性付款。我们一步步陪你规划路线。",
+    "grupo": "小组课程与单次辅导",
+    "grupo_d": "了解方法或调整方向。",
+    "pie": "价格以哥伦比亚比索计。方法的核心内容永远免费。",
+    "l_cima": "指南针 · 你的生活",
+    "l_ascenso": "财务攀登 · 你的钱",
+    "l_expedicion": "远征 · 你的生活与金钱"
+   },
+   "items": {
+    "base": {
+     "nombre": "基础",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "年度指南针",
+      "我的路线",
+      "基础营地",
+      "社区与消息"
+     ]
+    },
+    "cima-mes": {
+     "nombre": "Cima",
+     "lema": "规划未来几年的生活",
+     "duracion": "",
+     "incluye": [
+      "多年期 1·9·81 指南针",
+      "所有营地",
+      "社区与结组",
+      "学习：指南与课程"
+     ]
+    },
+    "cima-anio": {
+     "nombre": "Cima 年度",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "diag": {
+     "nombre": "财务诊断",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "一次完整的财务健康报告"
+     ]
+    },
+    "asc-mes": {
+     "nombre": "Ascenso",
+     "lema": "理顺你的钱，每月跟进",
+     "duracion": "",
+     "incluye": [
+      "每月更新的财务健康报告",
+      "跟踪你的上限、债务和目标",
+      "支出超出上限时提醒"
+     ]
+    },
+    "asc-anio": {
+     "nombre": "Ascenso 年度",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "exp-mes": {
+     "nombre": "远征",
+     "lema": "生活与金钱在同一条路线上",
+     "duracion": "",
+     "incluye": [
+      "包含 Cima 的全部",
+      "包含 Ascenso 的全部",
+      "生活与金钱同在一条路线"
+     ]
+    },
+    "exp-anio": {
+     "nombre": "远征 年度",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "s-esencial": {
+     "nombre": "基础版",
+     "lema": "",
+     "duracion": "90 分钟辅导",
+     "incluye": [
+      "一起制定你的巅峰指南针",
+      "未来 90 天的行动计划",
+      "含 1 个月 Cima"
+     ]
+    },
+    "s-integral": {
+     "nombre": "全面版",
+     "lema": "",
+     "duracion": "2 小时辅导",
+     "incluye": [
+      "包含基础版全部",
+      "为你讲解财务攀登报告",
+      "1 次跟进辅导",
+      "含 1 个月远征"
+     ]
+    },
+    "s-acomp": {
+     "nombre": "陪伴版",
+     "lema": "",
+     "duracion": "整整一个月",
+     "incluye": [
+      "3 次一对一辅导",
+      "当月 WhatsApp 跟进",
+      "你的财务攀登报告",
+      "含 3 个月远征"
+     ]
+    },
+    "g-master": {
+     "nombre": "在线大师课",
+     "lema": "",
+     "duracion": "1 小时",
+     "incluye": [
+      "Ruta a la Cima 方法入门",
+      "SuRoute 导览"
+     ]
+    },
+    "g-taller": {
+     "nombre": "现场工作坊",
+     "lema": "",
+     "duracion": "3 小时 · 6 至 10 人",
+     "incluye": [
+      "带着完成的指南针离开",
+      "含 1 个月 Cima"
+     ]
+    },
+    "g-seguim": {
+     "nombre": "跟进辅导",
+     "lema": "",
+     "duracion": "60 分钟",
+     "incluye": [
+      "回顾你的进展",
+      "调整你的路线"
+     ]
+    }
+   }
+  },
+  "ja": {
+   "ui": {
+    "titulo": "プランとサービス",
+    "prox": "近日公開",
+    "nota": "コロンビア・ペソでの参考価格です。まだ請求はありません。",
+    "planes": "プラン",
+    "planes_d": "月額または年額、あなたのペースで。",
+    "mensual": "月額",
+    "anual": "年額",
+    "ahorra_hasta": "最大 {p} % お得",
+    "gratis_t": "ずっと無料で始められます",
+    "al_mes": "/月",
+    "al_anio": "/年",
+    "pago_unico": "一回払い",
+    "equivale": "月あたり {v} · {a} お得（{p} %）",
+    "o_anual": "または年 {v} で {a} お得",
+    "separados": "Cima と Ascenso を別々に払うより毎月 {v} お得",
+    "mejor": "いちばんお得",
+    "recomendado": "おすすめ",
+    "uno": "マンツーマン伴走",
+    "uno_d": "一回払い。一歩ずつ一緒にルートを作ります。",
+    "grupo": "グループと単発セッション",
+    "grupo_d": "方法を知る、または進路を調整するために。",
+    "pie": "価格はコロンビア・ペソ。方法の基本はずっと無料です。",
+    "l_cima": "コンパス · あなたの人生",
+    "l_ascenso": "資産の登頂 · あなたのお金",
+    "l_expedicion": "遠征 · 人生とお金"
+   },
+   "items": {
+    "base": {
+     "nombre": "ベーシック",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "年間コンパス",
+      "マイルート",
+      "基本キャンプ",
+      "コミュニティとメッセージ"
+     ]
+    },
+    "cima-mes": {
+     "nombre": "Cima",
+     "lema": "数年先まで人生を計画",
+     "duracion": "",
+     "incluye": [
+      "複数年の 1·9·81 コンパス",
+      "すべてのキャンプ",
+      "コミュニティとザイルパーティ",
+      "学ぶ：ガイドとレッスン"
+     ]
+    },
+    "cima-anio": {
+     "nombre": "Cima 年額",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "diag": {
+     "nombre": "家計診断",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "家計健康レポート一式（1回）"
+     ]
+    },
+    "asc-mes": {
+     "nombre": "Ascenso",
+     "lema": "お金を整えて毎月フォロー",
+     "duracion": "",
+     "incluye": [
+      "毎月更新される家計健康レポート",
+      "上限・借金・目標の追跡",
+      "支出が上限を超えたら通知"
+     ]
+    },
+    "asc-anio": {
+     "nombre": "Ascenso 年額",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "exp-mes": {
+     "nombre": "遠征",
+     "lema": "人生とお金をひとつのルートで",
+     "duracion": "",
+     "incluye": [
+      "Cima のすべて",
+      "Ascenso のすべて",
+      "人生とお金を同じルートで"
+     ]
+    },
+    "exp-anio": {
+     "nombre": "遠征 年額",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "s-esencial": {
+     "nombre": "エッセンシャル",
+     "lema": "",
+     "duracion": "90分セッション",
+     "incluye": [
+      "一緒に頂上コンパスを作成",
+      "次の90日間の行動計画",
+      "Cima 1か月付き"
+     ]
+    },
+    "s-integral": {
+     "nombre": "インテグラル",
+     "lema": "",
+     "duracion": "2時間セッション",
+     "incluye": [
+      "エッセンシャルのすべて",
+      "資産の登頂レポートを解説",
+      "フォローアップ1回",
+      "遠征1か月付き"
+     ]
+    },
+    "s-acomp": {
+     "nombre": "伴走",
+     "lema": "",
+     "duracion": "まる1か月",
+     "incluye": [
+      "マンツーマン3回",
+      "1か月間の WhatsApp フォロー",
+      "資産の登頂レポート",
+      "遠征3か月付き"
+     ]
+    },
+    "g-master": {
+     "nombre": "オンライン・マスタークラス",
+     "lema": "",
+     "duracion": "1時間",
+     "incluye": [
+      "Ruta a la Cima メソッド入門",
+      "SuRoute のガイドツアー"
+     ]
+    },
+    "g-taller": {
+     "nombre": "ライブ・ワークショップ",
+     "lema": "",
+     "duracion": "3時間 · 6〜10人",
+     "incluye": [
+      "コンパスを完成させて帰れます",
+      "Cima 1か月付き"
+     ]
+    },
+    "g-seguim": {
+     "nombre": "フォローアップ",
+     "lema": "",
+     "duracion": "60分",
+     "incluye": [
+      "進み具合を確認",
+      "ルートを調整"
+     ]
+    }
+   }
+  },
+  "ko": {
+   "ui": {
+    "titulo": "플랜과 서비스",
+    "prox": "곧 출시",
+    "nota": "콜롬비아 페소 기준 참고 가격이에요. 아직 결제되지 않아요.",
+    "planes": "플랜",
+    "planes_d": "월간 또는 연간 구독, 내 속도대로.",
+    "mensual": "월간",
+    "anual": "연간",
+    "ahorra_hasta": "최대 {p} % 절약",
+    "gratis_t": "무료로 시작, 계속 무료",
+    "al_mes": "/월",
+    "al_anio": "/년",
+    "pago_unico": "일시불",
+    "equivale": "월 {v} 꼴 · {a} 절약({p} %)",
+    "o_anual": "또는 연 {v}로 {a} 절약",
+    "separados": "Cima와 Ascenso를 따로 내는 것보다 매달 {v} 적게 내요",
+    "mejor": "가장 알뜰",
+    "recomendado": "추천",
+    "uno": "1:1 동행",
+    "uno_d": "일시불. 한 걸음씩 함께 경로를 만들어요.",
+    "grupo": "그룹과 단일 세션",
+    "grupo_d": "방법을 알아보거나 방향을 바로잡을 때.",
+    "pie": "가격은 콜롬비아 페소 기준. 방법의 핵심은 언제나 무료예요.",
+    "l_cima": "나침반 · 나의 삶",
+    "l_ascenso": "재정 등반 · 나의 돈",
+    "l_expedicion": "원정 · 나의 삶과 돈"
+   },
+   "items": {
+    "base": {
+     "nombre": "기본",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "올해의 나침반",
+      "나의 경로",
+      "기본 캠프",
+      "커뮤니티와 메시지"
+     ]
+    },
+    "cima-mes": {
+     "nombre": "Cima",
+     "lema": "여러 해에 걸쳐 삶을 계획해요",
+     "duracion": "",
+     "incluye": [
+      "다년간 1·9·81 나침반",
+      "모든 캠프",
+      "커뮤니티와 자일 파티",
+      "배우기: 가이드와 레슨"
+     ]
+    },
+    "cima-anio": {
+     "nombre": "Cima 연간",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "diag": {
+     "nombre": "재정 진단",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "재정 건강 보고서 전체, 1회"
+     ]
+    },
+    "asc-mes": {
+     "nombre": "Ascenso",
+     "lema": "돈을 정리하고 매달 따라가요",
+     "duracion": "",
+     "incluye": [
+      "매달 업데이트되는 재정 건강 보고서",
+      "한도·빚·목표 추적",
+      "지출이 한도를 넘으면 알림"
+     ]
+    },
+    "asc-anio": {
+     "nombre": "Ascenso 연간",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "exp-mes": {
+     "nombre": "원정",
+     "lema": "삶과 돈을 하나의 경로로",
+     "duracion": "",
+     "incluye": [
+      "Cima 전부",
+      "Ascenso 전부",
+      "삶과 돈을 같은 경로에서"
+     ]
+    },
+    "exp-anio": {
+     "nombre": "원정 연간",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "s-esencial": {
+     "nombre": "에센셜",
+     "lema": "",
+     "duracion": "90분 세션",
+     "incluye": [
+      "정상 나침반을 함께 만들어요",
+      "앞으로 90일 실행 계획",
+      "Cima 1개월 포함"
+     ]
+    },
+    "s-integral": {
+     "nombre": "인테그럴",
+     "lema": "",
+     "duracion": "2시간 세션",
+     "incluye": [
+      "에센셜 전부",
+      "재정 등반 보고서 해설",
+      "후속 세션 1회",
+      "원정 1개월 포함"
+     ]
+    },
+    "s-acomp": {
+     "nombre": "동행",
+     "lema": "",
+     "duracion": "한 달 내내",
+     "incluye": [
+      "1:1 세션 3회",
+      "한 달간 WhatsApp 관리",
+      "재정 등반 보고서",
+      "원정 3개월 포함"
+     ]
+    },
+    "g-master": {
+     "nombre": "온라인 마스터클래스",
+     "lema": "",
+     "duracion": "1시간",
+     "incluye": [
+      "Ruta a la Cima 방법 소개",
+      "SuRoute 둘러보기"
+     ]
+    },
+    "g-taller": {
+     "nombre": "라이브 워크숍",
+     "lema": "",
+     "duracion": "3시간 · 6~10명",
+     "incluye": [
+      "나침반을 완성해서 가요",
+      "Cima 1개월 포함"
+     ]
+    },
+    "g-seguim": {
+     "nombre": "후속 세션",
+     "lema": "",
+     "duracion": "60분",
+     "incluye": [
+      "진행 상황 점검",
+      "경로 조정"
+     ]
+    }
+   }
+  },
+  "ar": {
+   "ui": {
+    "titulo": "الخطط والخدمات",
+    "prox": "قريبًا",
+    "nota": "أسعار مرجعية بالبيزو الكولومبي. لا يُدفع شيء بعد.",
+    "planes": "الخطط",
+    "planes_d": "اشتراك شهري أو سنوي، بوتيرتك.",
+    "mensual": "شهري",
+    "anual": "سنوي",
+    "ahorra_hasta": "وفّر حتى {p} %",
+    "gratis_t": "ابدأ مجانًا وإلى الأبد",
+    "al_mes": "شهريًا",
+    "al_anio": "سنويًا",
+    "pago_unico": "دفعة واحدة",
+    "equivale": "يعادل {v} شهريًا · توفّر {a} ({p} %)",
+    "o_anual": "أو {v} سنويًا وتوفّر {a}",
+    "separados": "تدفع {v} أقل شهريًا من Cima وAscenso منفصلين",
+    "mejor": "أفضل قيمة",
+    "recomendado": "موصى به",
+    "uno": "مرافقة فردية",
+    "uno_d": "دفعة واحدة. نبني مسارك معك خطوة بخطوة.",
+    "grupo": "جماعي وجلسات منفردة",
+    "grupo_d": "للتعرّف على المنهج أو تعديل الاتجاه.",
+    "pie": "الأسعار بالبيزو الكولومبي. أساسيات المنهج مجانية دائمًا.",
+    "l_cima": "البوصلة · حياتك",
+    "l_ascenso": "الصعود المالي · مالك",
+    "l_expedicion": "الرحلة · حياتك ومالك"
+   },
+   "items": {
+    "base": {
+     "nombre": "أساسي",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "بوصلة السنة",
+      "مساري",
+      "المعسكرات الأساسية",
+      "المجتمع والرسائل"
+     ]
+    },
+    "cima-mes": {
+     "nombre": "Cima",
+     "lema": "خطّط لحياتك لعدة سنوات",
+     "duracion": "",
+     "incluye": [
+      "بوصلة 1·9·81 متعددة السنوات",
+      "كل المعسكرات",
+      "المجتمع والفرق",
+      "تعلّم: أدلة ودروس"
+     ]
+    },
+    "cima-anio": {
+     "nombre": "Cima سنوي",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "diag": {
+     "nombre": "التشخيص المالي",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "تقرير صحتك المالية الكامل، مرة واحدة"
+     ]
+    },
+    "asc-mes": {
+     "nombre": "Ascenso",
+     "lema": "نظّم مالك وتابعه كل شهر",
+     "duracion": "",
+     "incluye": [
+      "تقرير صحة مالية محدث كل شهر",
+      "متابعة السقوف والديون والأهداف",
+      "تنبيهات عندما يتجاوز مصروف سقفه"
+     ]
+    },
+    "asc-anio": {
+     "nombre": "Ascenso سنوي",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "exp-mes": {
+     "nombre": "الرحلة",
+     "lema": "حياتك ومالك في مسار واحد",
+     "duracion": "",
+     "incluye": [
+      "كل ما في Cima",
+      "كل ما في Ascenso",
+      "حياتك ومالك في المسار نفسه"
+     ]
+    },
+    "exp-anio": {
+     "nombre": "الرحلة سنوي",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "s-esencial": {
+     "nombre": "أساسي",
+     "lema": "",
+     "duracion": "جلسة 90 دقيقة",
+     "incluye": [
+      "نبني معًا بوصلة القمة",
+      "خطة عملك للأيام التسعين القادمة",
+      "شهر من Cima مشمول"
+     ]
+    },
+    "s-integral": {
+     "nombre": "متكامل",
+     "lema": "",
+     "duracion": "جلسة ساعتين",
+     "incluye": [
+      "كل ما في الأساسي",
+      "شرح تقرير الصعود المالي",
+      "جلسة متابعة واحدة",
+      "شهر من الرحلة مشمول"
+     ]
+    },
+    "s-acomp": {
+     "nombre": "مرافقة",
+     "lema": "",
+     "duracion": "شهر كامل",
+     "incluye": [
+      "3 جلسات فردية",
+      "متابعة عبر واتساب طوال الشهر",
+      "تقرير الصعود المالي",
+      "3 أشهر من الرحلة مشمولة"
+     ]
+    },
+    "g-master": {
+     "nombre": "ماستركلاس عبر الإنترنت",
+     "lema": "",
+     "duracion": "ساعة واحدة",
+     "incluye": [
+      "مقدمة لمنهج Ruta a la Cima",
+      "جولة إرشادية في SuRoute"
+     ]
+    },
+    "g-taller": {
+     "nombre": "ورشة مباشرة",
+     "lema": "",
+     "duracion": "3 ساعات · من 6 إلى 10 أشخاص",
+     "incluye": [
+      "تخرج وبوصلتك جاهزة",
+      "شهر من Cima مشمول"
+     ]
+    },
+    "g-seguim": {
+     "nombre": "جلسة متابعة",
+     "lema": "",
+     "duracion": "60 دقيقة",
+     "incluye": [
+      "نراجع تقدمك",
+      "نعدّل مسارك"
+     ]
+    }
+   }
+  },
+  "hi": {
+   "ui": {
+    "titulo": "योजनाएँ और सेवाएँ",
+    "prox": "जल्द आ रहा है",
+    "nota": "कोलंबियाई पेसो में संदर्भ मूल्य। अभी कोई शुल्क नहीं।",
+    "planes": "योजनाएँ",
+    "planes_d": "मासिक या वार्षिक सदस्यता, आपकी रफ़्तार से।",
+    "mensual": "मासिक",
+    "anual": "वार्षिक",
+    "ahorra_hasta": "{p} % तक बचत",
+    "gratis_t": "मुफ़्त शुरू करें, हमेशा के लिए",
+    "al_mes": "प्रति माह",
+    "al_anio": "प्रति वर्ष",
+    "pago_unico": "एकमुश्त भुगतान",
+    "equivale": "यानी {v} प्रति माह · {a} की बचत ({p} %)",
+    "o_anual": "या {v} प्रति वर्ष और {a} की बचत",
+    "separados": "Cima और Ascenso अलग-अलग लेने से हर महीने {v} कम",
+    "mejor": "सबसे किफ़ायती",
+    "recomendado": "सुझाया गया",
+    "uno": "एक-से-एक मार्गदर्शन",
+    "uno_d": "एकमुश्त भुगतान। हम आपके साथ कदम-दर-कदम रास्ता बनाते हैं।",
+    "grupo": "समूह और एकल सत्र",
+    "grupo_d": "तरीका जानने या दिशा सुधारने के लिए।",
+    "pie": "कीमतें कोलंबियाई पेसो में। तरीके की बुनियादी चीज़ें कभी शुल्क नहीं लेतीं।",
+    "l_cima": "कम्पास · आपका जीवन",
+    "l_ascenso": "वित्तीय चढ़ाई · आपका पैसा",
+    "l_expedicion": "अभियान · आपका जीवन और पैसा"
+   },
+   "items": {
+    "base": {
+     "nombre": "बेसिक",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "साल का कम्पास",
+      "मेरा रास्ता",
+      "बुनियादी शिविर",
+      "समुदाय और संदेश"
+     ]
+    },
+    "cima-mes": {
+     "nombre": "Cima",
+     "lema": "कई सालों का जीवन योजना",
+     "duracion": "",
+     "incluye": [
+      "कई सालों का 1·9·81 कम्पास",
+      "सभी शिविर",
+      "समुदाय और रस्सी-दल",
+      "सीखें: गाइड और पाठ"
+     ]
+    },
+    "cima-anio": {
+     "nombre": "Cima वार्षिक",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "diag": {
+     "nombre": "वित्तीय निदान",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "आपकी पूरी वित्तीय स्वास्थ्य रिपोर्ट, एक बार"
+     ]
+    },
+    "asc-mes": {
+     "nombre": "Ascenso",
+     "lema": "पैसे को व्यवस्थित करें और हर महीने देखें",
+     "duracion": "",
+     "incluye": [
+      "हर महीने अपडेट होने वाली वित्तीय स्वास्थ्य रिपोर्ट",
+      "सीमाओं, कर्ज़ों और लक्ष्यों की निगरानी",
+      "खर्च सीमा पार करे तो सूचना"
+     ]
+    },
+    "asc-anio": {
+     "nombre": "Ascenso वार्षिक",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "exp-mes": {
+     "nombre": "अभियान",
+     "lema": "जीवन और पैसा एक ही रास्ते पर",
+     "duracion": "",
+     "incluye": [
+      "Cima का सब कुछ",
+      "Ascenso का सब कुछ",
+      "जीवन और पैसा एक ही रास्ते पर"
+     ]
+    },
+    "exp-anio": {
+     "nombre": "अभियान वार्षिक",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "s-esencial": {
+     "nombre": "एसेंशियल",
+     "lema": "",
+     "duracion": "90 मिनट का सत्र",
+     "incluye": [
+      "साथ मिलकर आपका शिखर कम्पास बनाते हैं",
+      "अगले 90 दिनों की कार्य-योजना",
+      "1 महीना Cima शामिल"
+     ]
+    },
+    "s-integral": {
+     "nombre": "इंटीग्रल",
+     "lema": "",
+     "duracion": "2 घंटे का सत्र",
+     "incluye": [
+      "एसेंशियल का सब कुछ",
+      "आपकी वित्तीय चढ़ाई रिपोर्ट, समझाकर",
+      "1 फ़ॉलो-अप सत्र",
+      "1 महीना अभियान शामिल"
+     ]
+    },
+    "s-acomp": {
+     "nombre": "साथ",
+     "lema": "",
+     "duracion": "पूरा एक महीना",
+     "incluye": [
+      "3 एक-से-एक सत्र",
+      "महीने भर WhatsApp पर फ़ॉलो-अप",
+      "आपकी वित्तीय चढ़ाई रिपोर्ट",
+      "3 महीने अभियान शामिल"
+     ]
+    },
+    "g-master": {
+     "nombre": "ऑनलाइन मास्टरक्लास",
+     "lema": "",
+     "duracion": "1 घंटा",
+     "incluye": [
+      "Ruta a la Cima तरीके का परिचय",
+      "SuRoute का मार्गदर्शित भ्रमण"
+     ]
+    },
+    "g-taller": {
+     "nombre": "लाइव कार्यशाला",
+     "lema": "",
+     "duracion": "3 घंटे · 6 से 10 लोग",
+     "incluye": [
+      "तैयार कम्पास के साथ निकलें",
+      "1 महीना Cima शामिल"
+     ]
+    },
+    "g-seguim": {
+     "nombre": "फ़ॉलो-अप सत्र",
+     "lema": "",
+     "duracion": "60 मिनट",
+     "incluye": [
+      "आपकी प्रगति देखते हैं",
+      "आपका रास्ता सुधारते हैं"
+     ]
+    }
+   }
+  },
+  "ru": {
+   "ui": {
+    "titulo": "Планы и услуги",
+    "prox": "Скоро",
+    "nota": "Ориентировочные цены в колумбийских песо. Пока ничего не списывается.",
+    "planes": "Планы",
+    "planes_d": "Подписка на месяц или год, в вашем темпе.",
+    "mensual": "Ежемесячно",
+    "anual": "Ежегодно",
+    "ahorra_hasta": "экономия до {p} %",
+    "gratis_t": "Начните бесплатно, навсегда",
+    "al_mes": "в месяц",
+    "al_anio": "в год",
+    "pago_unico": "разовый платёж",
+    "equivale": "Это {v} в месяц · экономия {a} ({p} %)",
+    "o_anual": "или {v} в год с экономией {a}",
+    "separados": "На {v} в месяц меньше, чем Cima и Ascenso по отдельности",
+    "mejor": "Самый выгодный",
+    "recomendado": "Рекомендуем",
+    "uno": "Индивидуальное сопровождение",
+    "uno_d": "Разовый платёж. Строим ваш маршрут вместе, шаг за шагом.",
+    "grupo": "Группы и разовые сессии",
+    "grupo_d": "Чтобы познакомиться с методом или скорректировать курс.",
+    "pie": "Цены в колумбийских песо. Основа метода всегда бесплатна.",
+    "l_cima": "Компас · Ваша жизнь",
+    "l_ascenso": "Финансовое восхождение · Ваши деньги",
+    "l_expedicion": "Экспедиция · Жизнь и деньги"
+   },
+   "items": {
+    "base": {
+     "nombre": "Базовый",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "Компас года",
+      "Мой маршрут",
+      "Базовые лагеря",
+      "Сообщество и сообщения"
+     ]
+    },
+    "cima-mes": {
+     "nombre": "Cima",
+     "lema": "Планируйте жизнь на несколько лет",
+     "duracion": "",
+     "incluye": [
+      "Многолетний компас 1·9·81",
+      "Все лагеря",
+      "Сообщество и связки",
+      "Учиться: гиды и уроки"
+     ]
+    },
+    "cima-anio": {
+     "nombre": "Cima на год",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "diag": {
+     "nombre": "Финансовая диагностика",
+     "lema": "",
+     "duracion": "",
+     "incluye": [
+      "Полный отчёт о финансовом здоровье, один раз"
+     ]
+    },
+    "asc-mes": {
+     "nombre": "Ascenso",
+     "lema": "Наведите порядок в деньгах и следите каждый месяц",
+     "duracion": "",
+     "incluye": [
+      "Отчёт о финансовом здоровье каждый месяц",
+      "Отслеживание лимитов, долгов и целей",
+      "Оповещения, когда расход превышает лимит"
+     ]
+    },
+    "asc-anio": {
+     "nombre": "Ascenso на год",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "exp-mes": {
+     "nombre": "Экспедиция",
+     "lema": "Жизнь и деньги на одном маршруте",
+     "duracion": "",
+     "incluye": [
+      "Всё из Cima",
+      "Всё из Ascenso",
+      "Жизнь и деньги на одном маршруте"
+     ]
+    },
+    "exp-anio": {
+     "nombre": "Экспедиция на год",
+     "lema": "",
+     "duracion": "",
+     "incluye": []
+    },
+    "s-esencial": {
+     "nombre": "Основной",
+     "lema": "",
+     "duracion": "Сессия 90 мин",
+     "incluye": [
+      "Вместе составим ваш Компас вершины",
+      "План действий на 90 дней",
+      "1 месяц Cima в подарок"
+     ]
+    },
+    "s-integral": {
+     "nombre": "Полный",
+     "lema": "",
+     "duracion": "Сессия 2 часа",
+     "incluye": [
+      "Всё из «Основного»",
+      "Разбор вашего отчёта Финансового восхождения",
+      "1 повторная сессия",
+      "1 месяц Экспедиции в подарок"
+     ]
+    },
+    "s-acomp": {
+     "nombre": "Сопровождение",
+     "lema": "",
+     "duracion": "Целый месяц",
+     "incluye": [
+      "3 индивидуальные сессии",
+      "Поддержка в WhatsApp весь месяц",
+      "Отчёт Финансового восхождения",
+      "3 месяца Экспедиции в подарок"
+     ]
+    },
+    "g-master": {
+     "nombre": "Онлайн-мастер-класс",
+     "lema": "",
+     "duracion": "1 час",
+     "incluye": [
+      "Введение в метод Ruta a la Cima",
+      "Экскурсия по SuRoute"
+     ]
+    },
+    "g-taller": {
+     "nombre": "Живой воркшоп",
+     "lema": "",
+     "duracion": "3 часа · 6–10 человек",
+     "incluye": [
+      "Уходите с готовым Компасом",
+      "1 месяц Cima в подарок"
+     ]
+    },
+    "g-seguim": {
+     "nombre": "Повторная сессия",
+     "lema": "",
+     "duracion": "60 мин",
+     "incluye": [
+      "Смотрим ваш прогресс",
+      "Корректируем маршрут"
+     ]
+    }
+   }
+  }
+ }
+}
