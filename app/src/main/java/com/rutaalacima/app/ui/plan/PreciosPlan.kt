@@ -143,12 +143,13 @@ fun PreciosPlan() {
 /** Muestras de los informes en PDF (datos ficticios): lo que de verdad recibe quien toma un plan. Al tocar una se ve en grande. */
 @Composable
 private fun MuestrasInformes() {
-    val R_ = com.rutaalacima.app.R.drawable; val S = com.rutaalacima.app.R.string
-    val xs = listOf(R_.muestra_fin_resumen to S.plan_mu_1, R_.muestra_fin_plan to S.plan_mu_2, R_.muestra_fin_montana to S.plan_mu_3, R_.muestra_bru_resumen to S.plan_mu_4, R_.muestra_bru_mis9 to S.plan_mu_5)
+    val xs = listOf(com.rutaalacima.app.R.drawable.muestra_fin_resumen to com.rutaalacima.app.R.string.plan_mu_1, com.rutaalacima.app.R.drawable.muestra_fin_plan to com.rutaalacima.app.R.string.plan_mu_2,
+        com.rutaalacima.app.R.drawable.muestra_fin_montana to com.rutaalacima.app.R.string.plan_mu_3, com.rutaalacima.app.R.drawable.muestra_bru_resumen to com.rutaalacima.app.R.string.plan_mu_4,
+        com.rutaalacima.app.R.drawable.muestra_bru_mis9 to com.rutaalacima.app.R.string.plan_mu_5)
     var abierta by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<Int?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(androidx.compose.ui.res.stringResource(S.plan_mu_t), fontFamily = FontFamily.Serif, style = MaterialTheme.typography.titleLarge)
-        Text(androidx.compose.ui.res.stringResource(S.plan_mu_d), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(androidx.compose.ui.res.stringResource(com.rutaalacima.app.R.string.plan_mu_t), fontFamily = FontFamily.Serif, style = MaterialTheme.typography.titleLarge)
+        Text(androidx.compose.ui.res.stringResource(com.rutaalacima.app.R.string.plan_mu_d), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             items(xs.size) { i -> val (img, t) = xs[i]
                 Card(onClick = { abierta = i }, Modifier.width(170.dp), shape = RoundedCornerShape(16.dp),
@@ -159,7 +160,7 @@ private fun MuestrasInformes() {
                 }
             }
         }
-        Text(androidx.compose.ui.res.stringResource(S.plan_mu_nota), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(androidx.compose.ui.res.stringResource(com.rutaalacima.app.R.string.plan_mu_nota), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     abierta?.let { i -> val (img, t) = xs[i]
         androidx.compose.ui.window.Dialog(onDismissRequest = { abierta = null }, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
