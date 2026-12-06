@@ -523,10 +523,15 @@ object InformeFinanciero {
             append("<section class=\"ej\"><h2 class=\"ej-tit\">${esc(tx.ej("tit"))}<small>${esc(tx.ej("sub"))}</small></h2><div class=\"ej-cab\"><div><svg viewBox=\"0 0 120 120\" class=\"anillo\"><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#EEF1F2\" stroke-width=\"12\"/>")
             append("<circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"$nivelColor\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-dasharray=\"${L * isfV / 100} $L\" transform=\"rotate(-90 60 60)\"/>")
             append("<text x=\"60\" y=\"62\" text-anchor=\"middle\" class=\"anillo-n\">$isfV</text><text x=\"60\" y=\"82\" text-anchor=\"middle\" class=\"anillo-t\">ISF %</text></svg></div><div>")
-            append("<span class=\"nivel\" style=\"background:$nivelColor\">${esc(nivel?.let { ctx.getString(it.first) } ?: "")}</span><p>${esc(nivelDesc(ctx, r) ?: "")}</p><div class=\"kpis\">")
-            listOf(tx.ej("entra") to r.mensual(r.suma.ing), tx.ej("sale") to r.mensual(r.egresos), tx.ej("libre") to r.mensual(r.flujoNeto), tx.ej("neto") to r.neto).forEach { (t, v) ->
-                append("<div class=\"kpi\"><span>${esc(t)}</span><b>${neg(Math.round(v).toDouble())}</b></div>") }
-            append("</div></div></div>").append(caja).append("<h3 class=\"ej-h\">${esc(tx.ej("prio"))}</h3>")
+            append("<span class=\"nivel\" style=\"background:$nivelColor\">${esc(nivel?.let { ctx.getString(it.first) } ?: "")}</span><p>${esc(nivelDesc(ctx, r) ?: "")}</p><div class=\"kpis ej-neto\">")
+            append("<div class=\"kpi\"><span>${esc(tx.ej("neto"))}</span><b>${neg(Math.round(r.neto).toDouble())}</b></div><div class=\"kpi\"><span>${esc(tx.ej("periodo"))}</span><b>${esc(if (r.meses == 1) tx.ej("unMes") else tx.ej("nMeses", "n" to r.meses))}</b></div>")
+            append("</div></div></div>")
+            // Tu dinero en cifras: ingresos, gastos, ahorro, inversión, dar y lo libre (promedio al mes, % de lo que entra y total del periodo)
+            append("<h3 class=\"ej-h\">${esc(tx.ej("cifras"))} <small>${esc(tx.ej("cifrasSub"))}</small></h3><div class=\"ej-cifras\">")
+            listOf(Triple("cIng", r.suma.ing, "ing"), Triple("cGas", r.suma.gas, "gas"), Triple("cAho", r.suma.aho, "aho"), Triple("cInv", r.suma.inv, "inv"), Triple("cGen", r.suma.gen, "gen"), Triple("cLib", r.flujoNeto, "lib")).forEach { (k, v, c) ->
+                val pc = if (c == "ing") "100 %" else "${Math.round(v / r.suma.ing.coerceAtLeast(1.0) * 100)} %"
+                append("<div class=\"ej-cf ej-$c\"><span>${esc(tx.ej(k))}</span><b>${neg(Math.round(r.mensual(v)).toDouble())}</b><small>$pc · ${plata(Math.round(v).toDouble())}</small></div>") }
+            append("</div>").append(caja).append("<h3 class=\"ej-h\">${esc(tx.ej("prio"))}</h3>")
             if (prios.isEmpty()) append("<p>${esc(tx.ej("todo"))}</p>")
             else append("<ol class=\"ej-prio\">" + prios.joinToString("") { p -> "<li><div><small>${esc(p.dim)} · ${esc(p.nivel)}</small><b>${esc(p.t)}</b>${if (p.dato.isNotBlank()) "<span>${esc(p.dato)}</span>" else ""}${if (p.como.isNotBlank()) "<em>${if (p.como.contains('<')) p.como else esc(p.como)}</em>" else ""}</div></li>" } + "</ol>")
             if (buenos.isNotEmpty()) append("<p class=\"ej-bien\"><b>${esc(tx.ej("bien"))}</b> ${buenos.take(3).joinToString(" · ") { "${esc(nomInd(it.clave))} (${esc(valor(ctx, it))})" }}.</p>")

@@ -399,7 +399,19 @@
 "planPorHacer": "A fazer",
 "planDe": "de {n}",
 "planSig": "Próxima",
-"planVacio": "Ainda sem plano de ação: anote aqui suas primeiras tarefas."
+"planVacio": "Ainda sem plano de ação: anote aqui suas primeiras tarefas.",
+"ejTit": "Resumo executivo",
+"ejSub": "Seu cume, como você está e seus três próximos passos, em um minuto",
+"ejCamps": "Seus 8 acampamentos",
+"ejPasos": "Seus três próximos passos",
+"ejSigSub": "Próxima submeta:",
+"ejSigTarea": "Próxima tarefa:",
+"ejEscribe": "Escreva a primeira submeta.",
+"ejFuerte": "O que mais avança:",
+"ejTareas": "Tarefas do plano",
+"ejSinCamps": "Crie seus acampamentos na Bússola para ver aqui seus próximos passos.",
+"ejRitmo": "Ritmo:",
+"ejCampInfo": "{p} % · {g} de 8 submetas conquistadas"
 },
 "fir": {
 "titulo": "Assinaturas e nome · {s}",
@@ -490,6 +502,17 @@
 "libertad": "Sua renda passiva cobre {p} dos seus gastos. Cada nova renda passiva aumenta esse número.",
 "buenas": "A maior parte do que você deve é dívida que só custa. Quite-a primeiro; as boas são as que produzem (negócio, estudo, moradia).",
 "netoing": "Seu patrimônio equivale a {n} anos de renda. Cada peso que vai para poupança, investimento ou para baixar dívidas o aumenta; no seu ritmo você constrói {v} por mês.",
-"liqcorr": "O que você tem à mão cobre {n} vezes o que deve pagar em 12 meses. Junte dinheiro antes de amortizar extra uma dívida."
+"liqcorr": "O que você tem à mão cobre {n} vezes o que deve pagar em 12 meses. Junte dinheiro antes de amortizar extra uma dívida.",
+"cifras": "Seu dinheiro em números",
+"cifrasSub": "média por mês · % do que entra · total do período",
+"cIng": "Receitas",
+"cGas": "Gastos",
+"cAho": "Poupança",
+"cInv": "Investimento",
+"cGen": "Doar",
+"cLib": "Livre",
+"periodo": "Período",
+"nMeses": "{n} meses",
+"unMes": "1 mês"
 }
 }

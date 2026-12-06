@@ -143,6 +143,25 @@ object InformeBrujula {
                     (if (n > 0) "<div class=\"pa-bar\"><i style=\"width:${Math.round(h * 100f / n)}%\"></i></div>" else "<p class=\"pa-vacio\">${b("planVacio")}</p>") +
                     "<ol class=\"pa-lista\">$items${"<li class=\"mano\"><i class=\"pa-caja\"></i><span></span></li>".repeat(if (n > 0) 2 else 3)}</ol></article>"
             } + "</div>"
+        // Resumen ejecutivo: una página para ver en menos de un minuto la cumbre, cómo va cada campamento y los tres próximos pasos (igual que la web)
+        data class CampEj(val i: Int, val pc: Int, val ganadas: Int, val sigSub: String, val vacias: Int, val sigTarea: String)
+        val cs = (0 until Mandala.CAMPAMENTOS).mapNotNull { i -> d.casilla(i) ?: return@mapNotNull null
+            val ps = (0 until Mandala.PASOS).map { p -> d.paso(i, p).trim() to d.pasoCima(i, p).cumplido }
+            CampEj(i, pcts.getOrElse(i) { 0 }, ps.count { it.second }, ps.firstOrNull { it.first.isNotEmpty() && !it.second }?.first.orEmpty(), ps.count { it.first.isEmpty() },
+                planes.getOrNull(i)?.second?.firstOrNull { !it.h }?.t.orEmpty()) }
+        val prox = cs.sortedBy { it.pc }.take(3); val fuerte = cs.maxByOrNull { it.pc }
+        val resumenEj = "<section class=\"ej\"><h2 class=\"ej-tit\">${b("ejTit")}<small>${b("ejSub")}</small></h2><p class=\"cumbre\">${esc(d.tituloCumbre)}</p>" +
+            "<div class=\"kpis\"><div class=\"kpi\"><span>${b("avance")}</span><b>$pctC %</b></div><div class=\"kpi\"><span>${b("escritos")}</span><b>${b("de64", "n" to pr.escritos)}</b></div>" +
+            "<div class=\"kpi\"><span>${b("ganados")}</span><b>${b("de64", "n" to pr.hechos)}</b></div><div class=\"kpi\"><span>${b("ejTareas")}</span><b>$paHechas / $paTot</b></div></div>" +
+            (if (cs.isEmpty()) "<p class=\"ej-bien\">${b("ejSinCamps")}</p>" else
+                "<h3 class=\"ej-h\">${b("ejCamps")}</h3><div class=\"ej-camps\">" + cs.joinToString("") { x -> val c = col(d, x.i)
+                    "<div class=\"ej-c\"><span class=\"rumbo\" style=\"background:$c\">${Mandala.RUMBOS[x.i]}</span><b>${esc(nombres[x.i])}</b><span class=\"bar\"><i style=\"width:${x.pc}%;background:$c\"></i></span><em>${x.pc} %</em></div>" } + "</div>" +
+                "<h3 class=\"ej-h\">${b("ejPasos")}</h3><ol class=\"ej-prio\">" + prox.joinToString("") { x ->
+                    "<li><div><small>${esc(ejes[x.i])} · ${b("ejCampInfo", "p" to x.pc, "g" to x.ganadas)}</small><b>${esc(nombres[x.i])}</b><span>" +
+                        (if (x.sigSub.isNotEmpty()) "<b class=\"ej-l\">${b("ejSigSub")}</b> ${esc(x.sigSub)}" else if (x.vacias > 0) b("ejEscribe") else "") + "</span>" +
+                        (if (x.sigTarea.isNotEmpty()) "<em><b class=\"ej-l\">${b("ejSigTarea")}</b> ${esc(x.sigTarea)}</em>" else "") + "</div></li>" } + "</ol>" +
+                (fuerte?.takeIf { it.pc > 0 }?.let { "<p class=\"ej-bien\"><b>${b("ejFuerte")}</b> ${esc(nombres[it.i])} (${it.pc} %).</p>" } ?: "")) +
+            "<p class=\"ej-bien\"><b>${b("ejRitmo")}</b> ${b("ritmo", "t" to r.tramo + 1, "d" to r.dificultad)}.</p></section><div class=\"salto\"></div>"
         val parrafos = carta.split(Regex("\n+")).map { it.trim() }.filter { it.isNotEmpty() }.joinToString("") { "<p>${esc(it)}</p>" }
         val listaAnhelos = anhelos.lines().map { it.trim() }.filter { it.isNotEmpty() }
         val cartaHtml = "<section class=\"carta\">" + (if (palabra.isNotBlank()) "<p class=\"palabra\"><small>${b("palabra", "a" to anioMetas)}</small>${esc(palabra.trim())}</p>" else "") +
@@ -195,9 +214,17 @@ object InformeBrujula {
             .control thead th{background:#FBF8F2;color:#86683A}.control thead th:first-child{width:28%}.control thead th.fe{width:18%}
             .control tbody th{background:#FBF8F2;font-weight:400}.control tbody th b{display:block;font:600 14px Georgia,serif;color:#6B2A1A}.control tbody th small{display:block;margin-top:2px;font-size:11px;color:#5A666B}
             .control tbody td{height:70px}.nota{margin-top:16px;padding-top:10px;border-top:1px solid #DCE2E4;font-size:11px;color:#5A666B}
-            .salto{break-before:page}""" + TapasInforme.CSS_PLAN
+            .salto{break-before:page}
+            .ej-tit{font:600 24px Georgia,serif;color:#6B2A1A;margin:0 0 12px;display:block}.ej-tit small{display:block;font:400 12.5px sans-serif;color:#5A666B;margin-top:2px}.ej .cumbre{margin:0 0 12px;padding:2px 0 2px 14px;border-left:3px solid #B08A3E;font:italic 600 17px/1.4 Georgia,serif;color:#6B2A1A}
+            .ej-h{font:600 16px Georgia,serif;color:#6B2A1A;margin:16px 0 8px}.ej-camps{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+            .ej-c{display:grid;grid-template-columns:22px 1fr 90px 38px;gap:8px;align-items:center;font-size:12px}.ej-c b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ej-c em{font-style:normal;font-weight:700;text-align:right}
+            .ej-c .rumbo{min-width:22px;width:22px;height:22px;padding:0;font-size:9px;border-radius:6px}
+            .ej-prio{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;gap:8px}.ej-prio li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 12px;border:1px solid #E8DCC4;border-radius:12px;break-inside:avoid}
+            .ej-prio li:before{content:counter(p);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#6B2A1A;color:#fff;font:600 14px Georgia,serif}
+            .ej-prio small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#5A666B}.ej-prio li>div>b{display:block;font-size:14px;margin:1px 0}.ej-prio span{display:block;font-size:12.5px}.ej-prio em{display:block;font-style:normal;font-size:12px;color:#1D4535;margin-top:3px}.ej-l{font-weight:600}
+            .ej-bien{font-size:12.5px;margin:10px 0 0}""" + TapasInforme.CSS_PLAN
         val rtl = Locale.getDefault().language == "ar"
-        val cuerpo = "<div class=\"cuerpo\">" + h2(b("comoVoy")) +
+        val cuerpo = "<div class=\"cuerpo\">" + resumenEj + h2(b("comoVoy")) +
             "<div class=\"kpis\"><div class=\"kpi\"><span>${b("avance")}</span><b>$pctC %</b></div><div class=\"kpi\"><span>${b("escritos")}</span><b>${b("de64", "n" to pr.escritos)}</b></div>" +
             "<div class=\"kpi\"><span>${b("ganados")}</span><b>${b("de64", "n" to pr.hechos)}</b></div><div class=\"kpi\"><span>${b("evidencias")}</span><b>${d.evidencias}</b></div></div>" +
             "<div class=\"barra\"><i style=\"width:$pctC%\"></i></div>" +

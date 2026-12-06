@@ -436,9 +436,18 @@ enum InformeFin {
             ejecutivo += "<section class=\"ej\"><h2 class=\"ej-tit\">\(esc(ej("tit")))<small>\(esc(ej("sub")))</small></h2><div class=\"ej-cab\"><div><svg viewBox=\"0 0 120 120\" class=\"anillo\"><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#EEF1F2\" stroke-width=\"12\"/>"
             ejecutivo += "<circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"\(nivelColor)\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-dasharray=\"\(f1(Lg * Double(isf) / 100)) \(f1(Lg))\" transform=\"rotate(-90 60 60)\"/>"
             ejecutivo += "<text x=\"60\" y=\"62\" text-anchor=\"middle\" class=\"anillo-n\">\(isf)</text><text x=\"60\" y=\"82\" text-anchor=\"middle\" class=\"anillo-t\">ISF %</text></svg></div><div>"
-            ejecutivo += "<span class=\"nivel\" style=\"background:\(nivelColor)\">\(esc(L(nivel)))</span><p>\(esc(nivelDesc(r) ?? ""))</p><div class=\"kpis\">"
-            for (tt, v) in [(ej("entra"), r.ing / m), (ej("sale"), r.egresos / m), (ej("libre"), (r.ing - r.egresos) / m), (ej("neto"), r.neto)] { ejecutivo += "<div class=\"kpi\"><span>\(esc(tt))</span><b>\(neg(v.rounded()))</b></div>" }
-            ejecutivo += "</div></div></div>" + caja + "<h3 class=\"ej-h\">\(esc(ej("prio")))</h3>"
+            ejecutivo += "<span class=\"nivel\" style=\"background:\(nivelColor)\">\(esc(L(nivel)))</span><p>\(esc(nivelDesc(r) ?? ""))</p><div class=\"kpis ej-neto\">"
+            let nm = Int(m)
+            ejecutivo += "<div class=\"kpi\"><span>\(esc(ej("neto")))</span><b>\(neg(r.neto.rounded()))</b></div><div class=\"kpi\"><span>\(esc(ej("periodo")))</span><b>\(esc(nm == 1 ? ej("unMes") : ej("nMeses", ["n": nm])))</b></div>"
+            ejecutivo += "</div></div></div>"
+            // Tu dinero en cifras: ingresos, gastos, ahorro, inversión, dar y lo libre (promedio al mes, % de lo que entra y total del periodo)
+            ejecutivo += "<h3 class=\"ej-h\">\(esc(ej("cifras"))) <small>\(esc(ej("cifrasSub")))</small></h3><div class=\"ej-cifras\">"
+            let cifras: [(String, Double, String)] = [("cIng", r.ing, "ing"), ("cGas", det?.gas ?? 0, "gas"), ("cAho", det?.aho ?? 0, "aho"), ("cInv", det?.inv ?? 0, "inv"), ("cGen", det?.gen ?? 0, "gen"), ("cLib", r.ing - r.egresos, "lib")]
+            for (k, v, c) in cifras {
+                let pc = c == "ing" ? "100 %" : "\(Int((v / max(1, r.ing) * 100).rounded())) %"
+                ejecutivo += "<div class=\"ej-cf ej-\(c)\"><span>\(esc(ej(k)))</span><b>\(neg((v / m).rounded()))</b><small>\(pc) · \(Plata.texto(v.rounded()))</small></div>"
+            }
+            ejecutivo += "</div>" + caja + "<h3 class=\"ej-h\">\(esc(ej("prio")))</h3>"
             if prios.isEmpty { ejecutivo += "<p>\(esc(ej("todo")))</p>" }
             else { ejecutivo += "<ol class=\"ej-prio\">" + prios.map { p in
                 let como = p.4.hasPrefix("\u{1}") ? String(p.4.dropFirst()) : esc(p.4)

@@ -399,7 +399,19 @@
 "planPorHacer": "Por hacer",
 "planDe": "de {n}",
 "planSig": "Siguiente",
-"planVacio": "Aún sin plan de acción: anote aquí sus primeras tareas."
+"planVacio": "Aún sin plan de acción: anote aquí sus primeras tareas.",
+"ejTit": "Resumen ejecutivo",
+"ejSub": "Tu cumbre, cómo vas y tus tres próximos pasos, en un minuto",
+"ejCamps": "Tus 8 campamentos",
+"ejPasos": "Tus tres próximos pasos",
+"ejSigSub": "Siguiente sub-meta:",
+"ejSigTarea": "Siguiente tarea:",
+"ejEscribe": "Escribe su primera sub-meta.",
+"ejFuerte": "Lo que más avanza:",
+"ejTareas": "Tareas del plan",
+"ejSinCamps": "Crea tus campamentos en la Brújula para ver aquí tus próximos pasos.",
+"ejRitmo": "Ritmo:",
+"ejCampInfo": "{p} % · {g} de 8 sub-metas ganadas"
 },
 "fir": {
 "titulo": "Firmas y nombre · {s}",
@@ -490,6 +502,17 @@
 "libertad": "Tus ingresos pasivos cubren el {p} de tus gastos. Cada ingreso pasivo nuevo sube este número.",
 "buenas": "La mayoría de lo que debes es deuda que solo cuesta. Ciérrala primero; las buenas son las que producen (negocio, estudio, vivienda).",
 "netoing": "Tu patrimonio equivale a {n} años de ingresos. Cada peso que pasa a ahorro, inversión o a bajar deudas lo sube; a tu ritmo construyes {v} al mes.",
-"liqcorr": "Lo que tienes a mano cubre {n} veces lo que debes pagar en 12 meses. Junta efectivo antes de abonar extra a una deuda."
+"liqcorr": "Lo que tienes a mano cubre {n} veces lo que debes pagar en 12 meses. Junta efectivo antes de abonar extra a una deuda.",
+"cifras": "Tu dinero en cifras",
+"cifrasSub": "promedio al mes · % de lo que entra · total del periodo",
+"cIng": "Ingresos",
+"cGas": "Gastos",
+"cAho": "Ahorro",
+"cInv": "Inversión",
+"cGen": "Dar",
+"cLib": "Libre",
+"periodo": "Periodo",
+"nMeses": "{n} meses",
+"unMes": "1 mes"
 }
 }

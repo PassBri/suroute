@@ -240,6 +240,24 @@ async function informeBrujula() {
   const planHtml = planes.length ? `<p class="pa-intro">Lo que voy a hacer, tarea por tarea, para ganar cada campamento. Marque cada tarea al cumplirla; los renglones en blanco son para anotar a mano.</p>
     <div class="pa-res"><div><span>Tareas</span><b>${paTot}</b></div><div><span>Hechas</span><b>${paHechas}</b></div><div><span>Por hacer</span><b>${paTot - paHechas}</b></div></div>
     <div class="pa-grid">${planes.map(tarjetaPlan).join("")}</div>` : "";
+  // Resumen ejecutivo: una página para ver en menos de un minuto la cumbre, cómo va cada campamento y los tres próximos pasos
+  const resumenEj = (() => {
+    const cs = d.camps.map((c, i) => { if (!c) return null; const pc = Math.round(mdPct(d, i)), pl = planes.find(x => x.i === i)?.pl;
+      const ps = [0, 1, 2, 3, 4, 5, 6, 7].map(p => ({ t: respuesta(Mandala.clave(c.id, p)).trim(), ok: d.pasoCima(i, p).cumplido }));
+      return { i, c, pc, ganadas: ps.filter(x => x.ok).length, sigSub: ps.find(x => x.t && !x.ok)?.t || "", vacias: ps.filter(x => !x.t).length, sigTarea: pl?.pasos.find(x => !x.h)?.t || "" }; }).filter(Boolean);
+    const prox = [...cs].sort((a, b) => a.pc - b.pc).slice(0, 3), fuerte = [...cs].sort((a, b) => b.pc - a.pc)[0];
+    const fila = x => `<div class="ej-c" style="--c:${d.color(x.i)}"><span class="rumbo" style="background:${d.color(x.i)}">${Mandala.RUMBOS[x.i]}</span><b>${esc(mdNombre(x.c))}</b><span class="bar"><i style="width:${x.pc}%;background:${d.color(x.i)}"></i></span><em>${x.pc} %</em></div>`;
+    return `<section class="ej"><h2 class="ej-tit">Resumen ejecutivo<small>Tu cumbre, cómo vas y tus tres próximos pasos, en un minuto</small></h2>
+      <p class="cumbre">${esc(d.titulo)}</p>
+      <div class="kpis"><div class="kpi"><span>Avance de la cumbre</span><b>${pctC} %</b></div><div class="kpi"><span>Pasos escritos</span><b>${d.escritos} de 64</b></div>
+        <div class="kpi"><span>Pasos ganados</span><b>${d.hechos} de 64</b></div><div class="kpi"><span>Tareas del plan</span><b>${paHechas} de ${paTot}</b></div></div>
+      ${cs.length ? `<h3 class="ej-h">Tus 8 campamentos</h3><div class="ej-camps">${cs.map(fila).join("")}</div>
+      <h3 class="ej-h">Tus tres próximos pasos</h3><ol class="ej-prio">${prox.map(x => `<li><div><small>${esc(Mandala.nombre(d.cod(x.i)))} · ${x.pc} % · ${x.ganadas} de 8 sub-metas ganadas</small><b>${esc(mdNombre(x.c))}</b>
+        <span>${x.sigSub ? `<b class="ej-l">Siguiente sub-meta:</b> ${esc(x.sigSub)}` : x.vacias ? "Escribe su primera sub-meta." : ""}</span>${x.sigTarea ? `<em><b class="ej-l">Siguiente tarea:</b> ${esc(x.sigTarea)}</em>` : ""}</div></li>`).join("")}</ol>
+      ${fuerte && fuerte.pc > 0 ? `<p class="ej-bien"><b>Lo que más avanza:</b> ${esc(mdNombre(fuerte.c))} (${fuerte.pc} %).</p>` : ""}`
+      : `<p class="ej-bien">Crea tus campamentos en la Brújula para ver aquí tus próximos pasos.</p>`}
+      <p class="ej-bien"><b>Ritmo:</b> tramo ${r.tramo + 1} de 52 · un paso nuevo pide ${r.dificultad} ${r.dificultad === 1 ? "jornada" : "jornadas"}.</p></section><div class="salto"></div>`;
+  })();
   // Antes de la firma: la carta del año (Mi vida en años), su palabra y sus anhelos
   const aCarta = anioMetas, carta = respuesta(`vida#${aCarta}#carta`).trim(), palabra = respuesta(`vida#${aCarta}#palabra`).trim();
   const anhelos = respuesta(`vida#${aCarta}#anhelos`).split("\n").map(x => x.trim()).filter(Boolean);
@@ -349,6 +367,14 @@ async function informeBrujula() {
     .pa-lista li.mano{min-height:30px;border-bottom:1px dotted #CDBF9F}.pa-lista li.mano:last-child{border-bottom:1px dotted #CDBF9F}.pa-lista li.mano .pa-caja{margin-top:10px;border-color:#D9CBB0}
     ${cssTapas("burdeos")}${cssFirmas("#6B2A1A")}
     .cuerpo{padding-top:20px}
+    .ej-tit{font:600 24px "Roboto Serif",Georgia,serif;color:#6B2A1A;margin:0 0 12px;display:block}.ej-tit small{display:block;font:400 12.5px Roboto,sans-serif;color:#5A666B;margin-top:2px}.ej-tit span{display:none}
+    .ej .cumbre{margin:0 0 12px}.ej-h{font:600 16px "Roboto Serif",Georgia,serif;color:#6B2A1A;margin:16px 0 8px}
+    .ej-camps{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}.ej-c{display:grid;grid-template-columns:22px 1fr 90px 38px;gap:8px;align-items:center;font-size:12px}.ej-c b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ej-c em{font-style:normal;font-weight:700;text-align:right}
+    .ej-c .rumbo{min-width:22px;width:22px;height:22px;padding:0;font-size:9px;border-radius:6px}
+    .ej-prio{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;gap:8px}.ej-prio li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 12px;border:1px solid #E8DCC4;border-radius:12px;break-inside:avoid}
+    .ej-prio li:before{content:counter(p);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#6B2A1A;color:#fff;font:600 14px "Roboto Serif",Georgia,serif}
+    .ej-prio small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#5A666B}.ej-prio li>div>b{display:block;font-size:14px;margin:1px 0}.ej-prio span{display:block;font-size:12.5px}.ej-prio em{display:block;font-style:normal;font-size:12px;color:#1D4535;margin-top:3px}.ej-l{font-weight:600}
+    .ej-bien{font-size:12.5px;margin:10px 0 0}
     @media (max-width:700px){.banda,.portada,.cuerpo{padding-left:18px;padding-right:18px}.kpis{grid-template-columns:1fr 1fr}.pa-grid{grid-template-columns:1fr}}
     @media print{${pagina}.cuerpo{padding-top:0}body{background:#fff}.doc{margin:0;max-width:none;border-radius:0;box-shadow:none;overflow:visible}.control{overflow:visible}.barra-acc{display:none}.salto{break-before:page}.final{break-before:page;display:flex;flex-direction:column;min-height:calc(var(--hoja-alto,297mm) - 51mm)}.final .al-pie{margin-top:auto;padding-top:18px;break-inside:avoid}.final .al-pie .nota{margin-top:16px}.portada{padding-top:16px;padding-bottom:12px}h1{font-size:25px}.cumbre{margin-top:10px;padding:10px 16px;font-size:15.5px}h2{margin:16px 0 8px;font-size:17px}.kpi{padding:7px 10px}.ritmo{margin-top:8px;padding:8px 14px;font-size:12px}.ritmo p{margin:1px 0}.v9{max-width:150mm}.tapa h1{font-size:60px!important;line-height:1.02}.tapa blockquote{font-size:17px}.t9-pie b{font-size:11px}.t9.cum .t9-pie b{font-size:9.5px}
       .banda{padding:0 0 10px;border-radius:0}.banda img{height:34px}.portada{padding-top:12px!important;padding-bottom:0!important}h1{font-size:26px!important}.sobre{margin-bottom:2px}.ficha{margin-top:10px}.ficha div{padding:5px 10px}.cumbre{margin-top:10px!important;padding:2px 0 2px 14px!important;font-size:14.5px!important}.kpi{padding:6px 10px!important}.kpi b{font-size:18px!important}.barra{margin:8px 0 4px}.ritmo{padding:6px 12px!important;font-size:11.5px!important}.mis9 h2{margin-top:12px}.banda::after{left:0;right:0}.ficha div:first-child,.kpi:first-child{padding-left:0}.portada,.cuerpo{padding-left:0;padding-right:0}.portada{border-bottom:0}tr{break-inside:avoid}.kpis{grid-template-columns:repeat(4,1fr)}}`;
@@ -359,6 +385,7 @@ async function informeBrujula() {
     ${htmlTapa({ logo, lado: "Método Ruta a la Cima", sobre: "Informe de avance", titulo: "Mi Brújula<br>1·9·81", anio: anio ? anio : "General · toda la vida",
       citaTit: "Mi cumbre", cita: esc(d.titulo), ficha: [["Titular", nombre || "—"], ["Periodo", anio ? "Año " + anio : "General"], ["Emitido", fecha], ["Avance general", pctC + " %"]] })}
     <div class="cuerpo">
+      ${resumenEj}
       ${h2("Cómo voy")}<div class="kpis"><div class="kpi"><span>Avance de la cumbre</span><b>${pctC} %</b></div><div class="kpi"><span>Pasos escritos</span><b>${d.escritos} de 64</b></div>
         <div class="kpi"><span>Pasos ganados</span><b>${d.hechos} de 64</b></div><div class="kpi"><span>Fotos de evidencia</span><b>${d.evidencias}</b></div></div>
       <div class="barra"><i style="width:${pctC}%"></i></div>

@@ -399,7 +399,19 @@
 "planPorHacer": "Da fare",
 "planDe": "di {n}",
 "planSig": "Prossimo",
-"planVacio": "Ancora nessun piano d'azione: scrivi qui i tuoi primi compiti."
+"planVacio": "Ancora nessun piano d'azione: scrivi qui i tuoi primi compiti.",
+"ejTit": "Sintesi",
+"ejSub": "La tua vetta, a che punto sei e i tuoi prossimi tre passi, in un minuto",
+"ejCamps": "I tuoi 8 campi",
+"ejPasos": "I tuoi prossimi tre passi",
+"ejSigSub": "Prossimo sotto-obiettivo:",
+"ejSigTarea": "Prossima attività:",
+"ejEscribe": "Scrivi il suo primo sotto-obiettivo.",
+"ejFuerte": "Ciò che avanza di più:",
+"ejTareas": "Attività del piano",
+"ejSinCamps": "Crea i tuoi campi nella Bussola per vedere qui i prossimi passi.",
+"ejRitmo": "Ritmo:",
+"ejCampInfo": "{p} % · {g} di 8 sotto-obiettivi raggiunti"
 },
 "fir": {
 "titulo": "Firme e nome · {s}",
@@ -490,6 +502,17 @@
 "libertad": "Le tue entrate passive coprono il {p} delle tue spese. Ogni nuova entrata passiva fa salire questo numero.",
 "buenas": "Quasi tutto ciò che devi è debito che costa soltanto. Chiudilo per primo; i debiti buoni sono quelli che producono (attività, studio, casa).",
 "netoing": "Il tuo patrimonio equivale a {n} anni di reddito. Ogni unità che va in risparmio, investimento o riduzione dei debiti lo fa crescere; al tuo ritmo costruisci {v} al mese.",
-"liqcorr": "Ciò che hai a portata di mano copre {n} volte ciò che devi pagare in 12 mesi. Accumula liquidità prima di rimborsare in anticipo un debito."
+"liqcorr": "Ciò che hai a portata di mano copre {n} volte ciò che devi pagare in 12 mesi. Accumula liquidità prima di rimborsare in anticipo un debito.",
+"cifras": "I tuoi soldi in cifre",
+"cifrasSub": "media mensile · % di ciò che entra · totale del periodo",
+"cIng": "Entrate",
+"cGas": "Spese",
+"cAho": "Risparmio",
+"cInv": "Investimento",
+"cGen": "Donare",
+"cLib": "Libero",
+"periodo": "Periodo",
+"nMeses": "{n} mesi",
+"unMes": "1 mese"
 }
 }

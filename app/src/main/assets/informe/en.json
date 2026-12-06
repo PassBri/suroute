@@ -399,7 +399,19 @@
 "planPorHacer": "To do",
 "planDe": "of {n}",
 "planSig": "Next",
-"planVacio": "No action plan yet: write your first tasks here."
+"planVacio": "No action plan yet: write your first tasks here.",
+"ejTit": "Executive summary",
+"ejSub": "Your summit, how you're doing and your next three steps, in one minute",
+"ejCamps": "Your 8 camps",
+"ejPasos": "Your next three steps",
+"ejSigSub": "Next sub-goal:",
+"ejSigTarea": "Next task:",
+"ejEscribe": "Write its first sub-goal.",
+"ejFuerte": "Moving forward most:",
+"ejTareas": "Plan tasks",
+"ejSinCamps": "Create your camps in the Compass to see your next steps here.",
+"ejRitmo": "Pace:",
+"ejCampInfo": "{p} % · {g} of 8 sub-goals won"
 },
 "fir": {
 "titulo": "Signatures and name · {s}",
@@ -490,6 +502,17 @@
 "libertad": "Your passive income covers {p} of your expenses. Every new passive income raises this number.",
 "buenas": "Most of what you owe is debt that only costs you. Close it first; good debts are the ones that produce (business, education, home).",
 "netoing": "Your net worth equals {n} years of income. Every peso moved to saving, investing or paying down debt raises it; at your pace you build {v} per month.",
-"liqcorr": "What you have on hand covers {n} times what you must pay in 12 months. Build up cash before paying extra on a debt."
+"liqcorr": "What you have on hand covers {n} times what you must pay in 12 months. Build up cash before paying extra on a debt.",
+"cifras": "Your money in numbers",
+"cifrasSub": "monthly average · % of what comes in · period total",
+"cIng": "Income",
+"cGas": "Expenses",
+"cAho": "Saving",
+"cInv": "Investing",
+"cGen": "Giving",
+"cLib": "Free",
+"periodo": "Period",
+"nMeses": "{n} months",
+"unMes": "1 month"
 }
 }

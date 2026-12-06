@@ -399,7 +399,19 @@
 "planPorHacer": "À faire",
 "planDe": "sur {n}",
 "planSig": "Suivante",
-"planVacio": "Pas encore de plan d'action : notez ici vos premières tâches."
+"planVacio": "Pas encore de plan d'action : notez ici vos premières tâches.",
+"ejTit": "Résumé",
+"ejSub": "Ton sommet, où tu en es et tes trois prochains pas, en une minute",
+"ejCamps": "Tes 8 camps",
+"ejPasos": "Tes trois prochains pas",
+"ejSigSub": "Prochain sous-objectif :",
+"ejSigTarea": "Prochaine tâche :",
+"ejEscribe": "Écris son premier sous-objectif.",
+"ejFuerte": "Ce qui avance le plus :",
+"ejTareas": "Tâches du plan",
+"ejSinCamps": "Crée tes camps dans la Boussole pour voir ici tes prochains pas.",
+"ejRitmo": "Rythme :",
+"ejCampInfo": "{p} % · {g} sur 8 sous-objectifs gagnés"
 },
 "fir": {
 "titulo": "Signatures et nom · {s}",
@@ -490,6 +502,17 @@
 "libertad": "Tes revenus passifs couvrent {p} de tes dépenses. Chaque nouveau revenu passif fait monter ce chiffre.",
 "buenas": "La plupart de ce que tu dois est une dette qui ne fait que coûter. Solde-la d’abord ; les bonnes dettes sont celles qui produisent (activité, études, logement).",
 "netoing": "Ton patrimoine équivaut à {n} années de revenus. Chaque unité qui va à l’épargne, à l’investissement ou au remboursement le fait monter ; à ton rythme, tu construis {v} par mois.",
-"liqcorr": "Ce que tu as sous la main couvre {n} fois ce que tu dois payer en 12 mois. Constitue des liquidités avant de rembourser par anticipation."
+"liqcorr": "Ce que tu as sous la main couvre {n} fois ce que tu dois payer en 12 mois. Constitue des liquidités avant de rembourser par anticipation.",
+"cifras": "Ton argent en chiffres",
+"cifrasSub": "moyenne par mois · % de ce qui entre · total de la période",
+"cIng": "Revenus",
+"cGas": "Dépenses",
+"cAho": "Épargne",
+"cInv": "Investissement",
+"cGen": "Donner",
+"cLib": "Libre",
+"periodo": "Période",
+"nMeses": "{n} mois",
+"unMes": "1 mois"
 }
 }

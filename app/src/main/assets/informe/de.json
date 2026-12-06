@@ -399,7 +399,19 @@
 "planPorHacer": "Offen",
 "planDe": "von {n}",
 "planSig": "Als Nächstes",
-"planVacio": "Noch kein Aktionsplan: Schreibe hier deine ersten Aufgaben auf."
+"planVacio": "Noch kein Aktionsplan: Schreibe hier deine ersten Aufgaben auf.",
+"ejTit": "Kurzfassung",
+"ejSub": "Dein Gipfel, wo du stehst und deine nächsten drei Schritte – in einer Minute",
+"ejCamps": "Deine 8 Lager",
+"ejPasos": "Deine nächsten drei Schritte",
+"ejSigSub": "Nächstes Teilziel:",
+"ejSigTarea": "Nächste Aufgabe:",
+"ejEscribe": "Schreib sein erstes Teilziel.",
+"ejFuerte": "Was am meisten vorankommt:",
+"ejTareas": "Aufgaben des Plans",
+"ejSinCamps": "Leg deine Lager im Kompass an, um hier deine nächsten Schritte zu sehen.",
+"ejRitmo": "Tempo:",
+"ejCampInfo": "{p} % · {g} von 8 Teilzielen erreicht"
 },
 "fir": {
 "titulo": "Unterschriften und Name · {s}",
@@ -490,6 +502,17 @@
 "libertad": "Dein passives Einkommen deckt {p} deiner Ausgaben. Jedes neue passive Einkommen erhöht diese Zahl.",
 "buenas": "Das meiste, was du schuldest, sind Schulden, die nur kosten. Tilge sie zuerst; gute Schulden sind die, die etwas erwirtschaften (Geschäft, Ausbildung, Wohnung).",
 "netoing": "Dein Vermögen entspricht {n} Jahreseinkommen. Jede Einheit, die ins Sparen, Investieren oder in den Schuldenabbau fließt, erhöht es; in deinem Tempo baust du {v} pro Monat auf.",
-"liqcorr": "Was du griffbereit hast, deckt {n}-mal, was du in 12 Monaten zahlen musst. Bau Bargeld auf, bevor du eine Schuld vorzeitig tilgst."
+"liqcorr": "Was du griffbereit hast, deckt {n}-mal, was du in 12 Monaten zahlen musst. Bau Bargeld auf, bevor du eine Schuld vorzeitig tilgst.",
+"cifras": "Dein Geld in Zahlen",
+"cifrasSub": "Monatsdurchschnitt · % der Einnahmen · Summe des Zeitraums",
+"cIng": "Einnahmen",
+"cGas": "Ausgaben",
+"cAho": "Sparen",
+"cInv": "Investieren",
+"cGen": "Geben",
+"cLib": "Frei",
+"periodo": "Zeitraum",
+"nMeses": "{n} Monate",
+"unMes": "1 Monat"
 }
 }

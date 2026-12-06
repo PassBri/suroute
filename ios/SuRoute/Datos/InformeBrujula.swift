@@ -110,7 +110,30 @@ enum InformeBrujula {
         var firma = "<section class=\"firma\"><p class=\"compromiso\">\(b("compromiso")) <b>\(esc(cumbre))</b></p>"
         firma += TapasInforme.controlFirmas("brujula", doc: "Brújula 1·9·81 · \(periodo)", fecha: TapasInforme.hoyLargo, acento: "#6B2A1A") + "</section>"
 
-        var cuerpo = h2(b("comoVoy"))
+        // Resumen ejecutivo: una página para ver en menos de un minuto la cumbre, cómo va cada campamento y los tres próximos pasos (igual que la web y Android)
+        struct CampEj { let i, pc, ganadas, vacias: Int; let sigSub, sigTarea: String }
+        let cs: [CampEj] = (0..<8).compactMap { i in
+            guard let c = br.campamentos[i] else { return nil }
+            let ps = (0..<8).map { p in (br.paso(a, c, p).trimmingCharacters(in: .whitespacesAndNewlines), br.hecho(a, c, p)) }
+            return CampEj(i: i, pc: pcts[i], ganadas: ps.filter { $0.1 }.count, vacias: ps.filter { $0.0.isEmpty }.count,
+                          sigSub: ps.first { !$0.0.isEmpty && !$0.1 }?.0 ?? "", sigTarea: planes.first { $0.0 == i }?.2.first { !$0.h }?.t ?? "")
+        }
+        let prox = cs.sorted { $0.pc < $1.pc }.prefix(3), fuerte = cs.max { $0.pc < $1.pc }
+        var ej = "<section class=\"ej\"><h2 class=\"ej-tit\">\(b("ejTit"))<small>\(b("ejSub"))</small></h2><p class=\"ej-cumbre\">\(esc(cumbre))</p>"
+        ej += "<div class=\"kpis\"><div class=\"kpi\"><span>\(b("avance"))</span><b>\(pctC) %</b></div><div class=\"kpi\"><span>\(b("escritos"))</span><b>\(b("de64", ["n": escritos]))</b></div>"
+        ej += "<div class=\"kpi\"><span>\(b("ganados"))</span><b>\(b("de64", ["n": hechos]))</b></div><div class=\"kpi\"><span>\(b("ejTareas"))</span><b>\(paHechas) / \(paTot)</b></div></div>"
+        if cs.isEmpty { ej += "<p class=\"ej-bien\">\(b("ejSinCamps"))</p>" } else {
+            ej += "<h3 class=\"ej-h\">\(b("ejCamps"))</h3><div class=\"ej-camps\">" + cs.map { x in let col = colores[Campamento.fijos[x.i]] ?? "#6B2A1A"
+                return "<div class=\"ej-c\"><span class=\"rumbo\" style=\"background:\(col)\">\(Campamento.rumbos[x.i])</span><b>\(esc(nombres[x.i]))</b>\(barra(x.pc, col))<em>\(x.pc) %</em></div>" }.joined() + "</div>"
+            ej += "<h3 class=\"ej-h\">\(b("ejPasos"))</h3><ol class=\"ej-prio\">" + prox.map { x in
+                let sub = !x.sigSub.isEmpty ? "<b class=\"ej-l\">\(b("ejSigSub"))</b> \(esc(x.sigSub))" : x.vacias > 0 ? b("ejEscribe") : ""
+                let tarea = x.sigTarea.isEmpty ? "" : "<em><b class=\"ej-l\">\(b("ejSigTarea"))</b> \(esc(x.sigTarea))</em>"
+                return "<li><div><small>\(esc(Campamento.nombre(Campamento.fijos[x.i]))) · \(b("ejCampInfo", ["p": x.pc, "g": x.ganadas]))</small><b>\(esc(nombres[x.i]))</b><span>\(sub)</span>\(tarea)</div></li>" }.joined() + "</ol>"
+            if let f = fuerte, f.pc > 0 { ej += "<p class=\"ej-bien\"><b>\(b("ejFuerte"))</b> \(esc(nombres[f.i])) (\(f.pc) %).</p>" }
+        }
+        ej += "</section><div class=\"salto\"></div>"
+
+        var cuerpo = ej + h2(b("comoVoy"))
         cuerpo += "<div class=\"kpis\"><div class=\"kpi\"><span>\(b("avance"))</span><b>\(pctC) %</b></div>"
         cuerpo += "<div class=\"kpi\"><span>\(b("escritos"))</span><b>\(b("de64", ["n": escritos]))</b></div>"
         cuerpo += "<div class=\"kpi\"><span>\(b("ganados"))</span><b>\(b("de64", ["n": hechos]))</b></div></div>"
@@ -172,5 +195,14 @@ enum InformeBrujula {
     .control tbody th{background:#FBF8F2;font-weight:400}.control tbody th b{display:block;font:600 12px Georgia,serif;color:#6B2A1A}.control tbody th small{display:block;font-size:9.5px;color:#5A666B}
     .control tbody td{height:58px}.nota{margin-top:14px;padding-top:8px;border-top:1px solid #DCE2E4;font-size:9.5px;color:#5A666B}
     .salto{page-break-before:always}
+    .ej-tit{font:600 24px Georgia,serif;color:#6B2A1A;margin:0 0 12px;display:block}.ej-tit small{display:block;font:400 12.5px -apple-system,sans-serif;color:#5A666B;margin-top:2px}
+    .ej-cumbre{margin:0 0 12px;padding:2px 0 2px 14px;border-left:3px solid #B08A3E;font:italic 600 17px/1.4 Georgia,serif;color:#6B2A1A}
+    .ej-h{font:600 16px Georgia,serif;color:#6B2A1A;margin:16px 0 8px}.ej-camps{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+    .ej-c{display:grid;grid-template-columns:22px 1fr 90px 38px;gap:8px;align-items:center;font-size:12px}.ej-c b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ej-c em{font-style:normal;font-weight:700;text-align:right}
+    .ej-c .rumbo{min-width:22px;width:22px;height:22px;padding:0;font-size:9px;border-radius:6px;display:grid;place-items:center}
+    .ej-prio{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;gap:8px}.ej-prio li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 12px;border:1px solid #E8DCC4;border-radius:12px;page-break-inside:avoid}
+    .ej-prio li:before{content:counter(p);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#6B2A1A;color:#fff;font:600 14px Georgia,serif}
+    .ej-prio small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#5A666B}.ej-prio li>div>b{display:block;font-size:14px;margin:1px 0}.ej-prio span{display:block;font-size:12.5px}.ej-prio em{display:block;font-style:normal;font-size:12px;color:#1D4535;margin-top:3px}.ej-l{font-weight:600}
+    .ej-bien{font-size:12.5px;margin:10px 0 0}
     """ + TapasInforme.cssFirmas + TapasInforme.cssPlan
 }

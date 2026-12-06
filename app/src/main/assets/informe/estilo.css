@@ -48,3 +48,9 @@
 .ej-prio small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#5A666B}.ej-prio b{display:block;font-size:14px;margin:1px 0}.ej-prio span{display:block;font-size:12px}.ej-prio em{display:block;font-style:normal;font-size:12px;color:#1D4535;margin-top:4px}
 .ej-bien{font-size:12.5px;margin:10px 0 0}.ej-planes{margin-top:14px;padding:10px 12px;border-radius:12px;background:#FBF1DC;display:grid;gap:3px;font-size:12px}.ej-planes>b{font:600 13px "Roboto Serif",Georgia,serif;color:#6B2A1A}
 .ej-fin{break-after:page}.isf-f{font-size:11.5px;color:#5A666B;margin:4px 0 8px}
+.ej-cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ej-cf{padding:8px 10px;border-radius:10px;background:#F5F7F8;border-left:3px solid #C9C2B8}.ej-cf span{display:block;font-size:11px;color:#5A666B}.ej-cf b{font-size:15px}.ej-cf small{display:block;font-size:10.5px;color:#5A666B}
+.ej-ing{border-color:#3E5868}.ej-gas{border-color:#C9A24A}.ej-aho{border-color:#1E7B4A}.ej-inv{border-color:#2E7D52}.ej-gen{border-color:#86683A}.ej-lib{border-color:#6B2A1A}.ej-h small{font:400 11px Roboto,sans-serif;color:#5A666B;margin-left:6px}.ej-neto{grid-template-columns:1fr 1fr!important}
+/* Resumen ejecutivo de la Brújula */
+.ej-camps{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}.ej-c{display:grid;grid-template-columns:22px 1fr 90px 38px;gap:8px;align-items:center;font-size:12px}.ej-c b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ej-c em{font-style:normal;font-weight:700;text-align:right}
+.ej-c .rumbo{min-width:22px;width:22px;height:22px;padding:0;font-size:9px;border-radius:6px;color:#fff;display:grid;place-items:center;font-weight:700}.ej-c .bar{display:block;height:6px;border-radius:3px;background:#EEF1F2;overflow:hidden}.ej-c .bar i{display:block;height:100%}.ej-l{font-weight:600}
+
