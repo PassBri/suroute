@@ -190,41 +190,41 @@ struct DiagnosticoSecciones: View {
                 VStack(alignment: .trailing) { Text(D.P(m.avance)).font(.subheadline.monospacedDigit()); Text(m.aporte).font(.caption2).foregroundStyle(Tema.tintaSuave) } }
         } } header: { Text(D.ui("hMetas")) } footer: { Text(d.metasNota) } }
 
+        // Los escalones salen de la rúbrica: por dimensión, de la más débil a la más fuerte (igual que la web y Android)
+        let niveles = D.lista("niveles")
+        ForEach(Array(d.escGrupos.enumerated()), id: \.offset) { n, g in
+            Section { if g.pasos.isEmpty { Text(D.ui("yaSolida")).font(.caption).foregroundStyle(Tema.ok) }
+                ForEach(Array(g.pasos.enumerated()), id: \.offset) { j, paso in
+                    if j == 0 { Text(D.ui("paraLlegar").replacingOccurrences(of: "{n}", with: paso.0 < niveles.count ? niveles[paso.0] : "")).font(.caption.weight(.semibold)).foregroundStyle(Tema.burdeos)
+                        ForEach(paso.1) { EscalonFila(e: $0) } }
+                    else { DisclosureGroup(D.ui("despues").replacingOccurrences(of: "{n}", with: paso.0 < niveles.count ? niveles[paso.0] : "")) { ForEach(paso.1) { EscalonFila(e: $0) } }.font(.caption) }
+                }
+            } header: { VStack(alignment: .leading, spacing: 2) { if n == 0 { Text(D.ui("hRubEsc")) }
+                HStack { Text(g.t); Spacer(); Text("\(g.idx < niveles.count ? niveles[g.idx] : "") · \(g.p)").monospacedDigit() } } }
+              footer: { if n == 0 { Text(d.rubAyuda) } }
+        }
+        if !d.cumbre.isEmpty { Section { ForEach(d.cumbre) { EscalonFila(e: $0) } } header: { Text(D.ui("cumbreT")) } footer: { Text(d.cumbreAyuda) } }
+
         ForEach(Array(d.plan.enumerated()), id: \.offset) { n, hz in
             Section { ForEach(hz.1) { e in
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(e.titulo).font(.subheadline.weight(.semibold)); Text(e.dim).font(.caption2).foregroundStyle(Tema.tintaSuave)
+                    Text(e.titulo).font(.subheadline.weight(.semibold))
+                    Text(e.rub.isEmpty ? e.dim : e.rub).font(.caption2).padding(.horizontal, 8).padding(.vertical, 2).background(Tema.oro.opacity(0.18), in: Capsule())
                     Text(e.por).font(.subheadline)
                     ForEach(e.pasos, id: \.self) { p in HStack(alignment: .top, spacing: 8) { Image(systemName: "square").font(.caption).foregroundStyle(Tema.tintaSuave); Text(p).font(.caption) } }
                     (Text(D.ui("funciona") + " ").bold() + Text(e.mide)).font(.caption)
+                    if !e.compromiso.isEmpty { (Text(D.ui("tuCompromiso") + " ").bold() + Text(e.compromiso)).font(.caption) }
                     Text(D.ui("fuente") + " " + e.fuente).font(.caption2).foregroundStyle(Tema.tintaSuave)
                 }
                 .padding(.vertical, 4)
-            } } header: { Text(n == 0 ? D.ui("hPlan") + " · " + hz.0 : hz.0) } footer: { if n == 0 { Text(D.ui("ayudaPlan")) } }
+            } } header: { Text(n == 0 ? D.ui("hPlan") + " · " + hz.0 : hz.0) } footer: { if n == 0 { Text(D.ui("ayudaPlan2")) } }
         }
-
-        Section { if d.hitos.isEmpty { Text(D.ui("rutaVacia")).font(.caption).foregroundStyle(Tema.tintaSuave) }
-            ForEach(d.hitos) { h in HStack(alignment: .top, spacing: 10) { Circle().fill(Tema.burdeos).frame(width: 9, height: 9).padding(.top, 5)
-                VStack(alignment: .leading, spacing: 1) { Text(h.fecha.capitalized).font(.caption.weight(.semibold)).foregroundStyle(Tema.burdeos); Text(h.txt).font(.subheadline); Text(h.cuando).font(.caption2).foregroundStyle(Tema.tintaSuave) } } }
-        } header: { Text(D.ui("hRuta")) } footer: { Text(D.ui("ayudaRuta")) }
 
         Section { Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 6) {
             GridRow { Text(D.ui("colDentro")); Text(D.ui("colIgual")); Text(D.ui("colPlan")) }.font(.caption2).foregroundStyle(Tema.tintaSuave)
             GridRow { Text(D.ui("hoy")).bold(); Text(Plata.texto(d.netoHoy)); Text(Plata.texto(d.netoHoy)) }.font(.caption)
             ForEach(d.escenarios) { e in GridRow { Text(e.nombre).bold(); Text(Plata.texto(e.igual)); Text(Plata.texto(e.plan)).bold().foregroundStyle(Tema.ok) }.font(.caption) }
         } } header: { Text(D.ui("hEscenarios")) } footer: { Text(D.ui("ayudaEscenarios")) }
-
-        // Una escalera de pasos alcanzables, cada uno con su tiempo (igual que la web)
-        Section { let ahora = d.escalones.firstIndex { !$0.ok }
-            ForEach(Array(d.escalones.enumerated()), id: \.offset) { i, e in VStack(alignment: .leading, spacing: 2) {
-            Text((e.ok ? "✓  " : "\(i + 1).  ") + e.t + (e.ok ? "  " + D.ui("logrado") : i == ahora ? " · " + D.ui("eAhora") : "")).font(.subheadline.weight(.semibold)).foregroundStyle(e.ok ? Tema.ok : Tema.tinta)
-            Text(e.mes).font(.caption)
-            if !e.cap.isEmpty { Text(e.cap).font(.caption2).foregroundStyle(Tema.tintaSuave) }
-            if !e.ritmo.isEmpty { Text(e.ritmo).font(.caption2) }
-            if !e.plan.isEmpty { Text(e.plan).font(.caption2).foregroundStyle(Tema.ok) }
-            if !e.nota.isEmpty { Text(e.nota).font(.caption2).foregroundStyle(Tema.tintaSuave) } }
-            .listRowBackground(i == ahora ? Tema.oro.opacity(0.15) : nil) }
-        } header: { Text(D.ui("hEscalones")) } footer: { Text(d.escalonesAyuda) }
 
         Section { ForEach(Array(d.compromisos.enumerated()), id: \.offset) { i, c in
             VStack(alignment: .leading, spacing: 3) {
@@ -238,5 +238,20 @@ struct DiagnosticoSecciones: View {
         Section { Text(d.confianza).font(.caption)
             ForEach(Array(d.glosario.enumerated()), id: \.offset) { _, g in (Text(g.0 + ". ").bold() + Text(g.1)).font(.caption) }
         } header: { Text(D.ui("hGlosario")) } footer: { Text(d.metodo) }
+    }
+}
+
+/** Un escalón de la rúbrica: qué pide, cómo vas y, si falta, en cuánto llegas. */
+private struct EscalonFila: View {
+    let e: DiagnosticoFin.Escalon
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text((e.ok ? "✓  " : "") + e.t + (e.ok ? " · " + DiagnosticoFin.ui("cumplido") : "")).font(.subheadline.weight(.semibold)).foregroundStyle(e.ok ? Tema.ok : Tema.tinta)
+            Text(e.mes).font(.caption)
+            if !e.cap.isEmpty { Text(e.cap).font(.caption2).foregroundStyle(Tema.tintaSuave) }
+            if !e.ritmo.isEmpty { Text(e.ritmo).font(.caption2) }
+            if !e.plan.isEmpty { Text(e.plan).font(.caption2).foregroundStyle(Tema.ok) }
+            if !e.nota.isEmpty { Text(e.nota).font(.caption2).foregroundStyle(Tema.tintaSuave) }
+        }
     }
 }

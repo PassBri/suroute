@@ -44,7 +44,9 @@ object DiagnosticoFin {
     data class FilaDeuda(val nombre: String, val buena: Boolean, val saldo: Double, val tasa: Double, val cuota: Double, val intMes: Double, val libreEn: String?)
     data class InfoDeudas(val total: Double, val intMes: Double, val intPct: Double, val cara: String?, val caraTasa: Double, val filas: List<FilaDeuda>, val nota: String)
     data class FilaMeta(val nombre: String, val avance: Double, val aporte: String, val estado: String)
-    data class Estrategia(val titulo: String, val dim: String, val por: String, val pasos: List<String>, val mide: String, val fuente: String)
+    data class Estrategia(val titulo: String, val dim: String, val por: String, val pasos: List<String>, val mide: String, val fuente: String, val rub: String = "", val compromiso: String = "")
+    /** Los escalones de una dimensión de la rúbrica: su nivel hoy y los criterios de cada nivel que le falta. */
+    data class GrupoEsc(val t: String, val idx: Int, val p: Int, val pasos: List<Pair<Int, List<Escalon>>>)
     data class Hito(val fecha: String, val txt: String, val cuando: String)
     data class Escenario(val nombre: String, val igual: Double, val plan: Double)
     data class Escalon(val t: String, val mes: String, val cap: String, val ok: Boolean, val ritmo: String = "", val plan: String = "", val nota: String = "")
@@ -56,6 +58,7 @@ object DiagnosticoFin {
         val estres: List<Estres>, val deudas: InfoDeudas?, val metas: List<FilaMeta>, val metasNota: String, val plan: List<Pair<String, List<Estrategia>>>,
         val hitos: List<Hito>, val netoHoy: Double, val escenarios: List<Escenario>, val escalonesAyuda: String, val escalones: List<Escalon>,
         val compromisos: List<Compromiso>, val revision: String, val confianza: String, val glosario: List<Pair<String, String>>, val metodo: String,
+        val escGrupos: List<GrupoEsc> = emptyList(), val cumbre: List<Escalon> = emptyList(), val rubAyuda: String = "", val cumbreAyuda: String = "",
     )
 
     private fun lin(v: Double?, malo: Double, bueno: Double): Double? = when {
@@ -232,14 +235,26 @@ object DiagnosticoFin {
         val vars = variables(c, plata, N1 = ::n1, P = { P(it) }, textos = mapOf("libreEn" to (plan?.meses?.let(mesTxt) ?: "—"), "metodo" to metodoLargo(deudasDatos.metodo, tx),
             "objetivo" to (objetivo?.deuda?.nombre ?: "—"), "cara" to (cara?.deuda?.nombre ?: "—"), "primeraLibre" to (ordenPlan.firstOrNull()?.deuda?.nombre ?: "—"),
             "revision" to revision, "en15" to fechaTxt(15)))
-        val estrategias = tx.arr("estrategias").map { it.jsonObject }.filter { it.bool("activo") != false && aplica(it.str("cuando"), c) }
-            .sortedByDescending { it.num("prio") }
+        // Estrategias elegidas por la rúbrica (igual que la web): sirven al nivel en que está su dimensión, de la dimensión más débil a la más fuerte
+        val pDim = dims.associate { it.k to it.p }
+        val nivelesTx = tx.lista("niveles")
+        fun sirve(e: JsonObject): Boolean { val ns = (e["niveles"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.doubleOrNull?.toInt() }.orEmpty()
+            return e.bool("activo") != false && aplica(e.str("cuando"), c) && (ns.isEmpty() || nivelK[e.str("dim")] in ns) }
+        val estrategias = tx.arr("estrategias").map { it.jsonObject }.filter(::sirve)
+            .sortedWith(compareByDescending<JsonObject> { nivelK[it.str("dim")] ?: 0 }.thenBy { pDim[it.str("dim")] ?: 0 }.thenByDescending { it.num("prio") })
+        fun rub(e: JsonObject): String { val n = nivelK[e.str("dim")] ?: return ""; val d = tx.s("dimsCorto", e.str("dim"))
+            return if (n == 0) llenar(tx.ui("rubMant"), mapOf("d" to d)) else llenar(tx.ui("rubDe"), mapOf("d" to d, "a" to nivelesTx.getOrElse(n) { "" }, "b" to nivelesTx.getOrElse(n - 1) { "" })) }
+        fun comp(e: JsonObject) = (e["compromiso"] as? JsonObject)?.str("texto")?.let { llenar(it, vars) }.orEmpty()
         val hz = mapOf(1 to tx.ui("hz1"), 3 to tx.ui("hz3"), 12 to tx.ui("hz12"))
-        val planAccion = listOf(1, 3, 12).map { h -> hz.getValue(h) to estrategias.filter { it.num("h").toInt() == h }.take(3).map { e ->
+        val elegidas = listOf(1, 3, 12).associateWith { h -> estrategias.filter { it.num("h").toInt() == h }.take(3) }
+        val planAccion = listOf(1, 3, 12).map { h -> hz.getValue(h) to elegidas.getValue(h).map { e ->
             Estrategia(e.str("titulo"), tx.s("dimsCorto", e.str("dim")), llenar(e.str("por"), vars), (e["pasos"] as? JsonArray)?.map { llenar(it.jsonPrimitive.content, vars) }.orEmpty(),
-                llenar(e.str("mide"), vars), e.str("fuente")) } }.filter { it.second.isNotEmpty() }
-        val compromisos = tx.arr("compromisos").map { it.jsonObject }.filter { it.bool("activo") != false && aplica(it.str("cuando"), c) }.sortedByDescending { it.num("prio") }.take(5)
-            .map { Compromiso(llenar(it.str("texto"), vars), it.str("frec"), llenar(it.str("meta"), vars)) }
+                llenar(e.str("mide"), vars), e.str("fuente"), rub(e), comp(e)) } }.filter { it.second.isNotEmpty() }
+        // Los compromisos salen de las estrategias elegidas (cada una trae el suyo); siempre cierra la revisión
+        val vistas = elegidas.values.flatten().toSet()
+        val conComp = estrategias.filter { it in vistas && it["compromiso"] is JsonObject }.take(5).toMutableList()
+        tx.arr("estrategias").map { it.jsonObject }.firstOrNull { it.str("id") == "revision" && it["compromiso"] is JsonObject }?.let { if (it !in conComp) conComp += it }
+        val compromisos = conComp.map { e -> val k = e["compromiso"]!!.jsonObject; Compromiso(llenar(k.str("texto"), vars), k.str("frec"), llenar(k.str("meta"), vars)) }
         val estres = tx.arr("estres").map { it.jsonObject }.filter { it.bool("activo") != false && (it.str("tipo") != "sube_tasa" || vivas.isNotEmpty()) }.map { e ->
             val v = e.num("valor"); val t = e.str("titulo")
             when (e.str("tipo")) {
@@ -285,10 +300,23 @@ object DiagnosticoFin {
         fun deudasE(t: String, xs: List<com.rutaalacima.app.domain.model.Deudas.Hoy>, no: String) = if (xs.isEmpty()) Escalon(t, tx.ui(no), "", true)
             else Escalon(t, llenar(tx.ui("eDeuMes"), mapOf("v" to plata(xs.sumOf { it.deuda.minimo }))), llenar(tx.ui("eDeuDebes"), mapOf("v" to plata(xs.sumOf { it.actual }))), false,
                 plan?.meses?.let { llenar(tx.ui("eDeuPlan"), mapOf("t" to cuandoE(it))) } ?: tx.ui("eDeuSinPlan"))
-        val escalones = tx.arr("escalones").map { it.jsonObject }.filter { it.bool("activo") != false && isf >= it.num("desde") && isf <= ((it["hasta"] as? JsonPrimitive)?.doubleOrNull ?: 100.0) }.mapNotNull { x ->
-            val v = x.num("valor"); val t = x.str("titulo")
-            when (x.str("tipo")) {
+        val metasBienN = estados.count { it == MetasFin.Estado.LOGRADA || it == MetasFin.Estado.A_TIEMPO }
+        fun escalon(x: JsonObject): Escalon? {
+            val v = x.num("valor"); val t = x.str("titulo"); val sinD = Escalon(t, tx.ui("eTodNo"), "", true)
+            return when (x.str("tipo")) {
                 "sin_deficit" -> Escalon(t, if (deficitM > 0) llenar(tx.ui("eDefMes"), mapOf("v" to plata(deficitM))) else tx.ui("eDefOk"), "", deficitM <= 0, if (deficitM > 0) tx.ui("eDefRitmo") else "")
+                "gasto_max" -> { val ok = gi <= v / 100; Escalon(t, llenar(tx.ui("eGasMes"), mapOf("p" to P(gi))), llenar(tx.ui("eMetaMenos"), mapOf("m" to N1(v))) + if (ok) "" else " · " + llenar(tx.ui("eBaja"), mapOf("v" to plata((gi - v / 100) * ingM))), ok) }
+                "flujo_min" -> { val ok = fl >= v / 100; Escalon(t, llenar(tx.ui("eFluMes"), mapOf("p" to P(maxOf(0.0, fl)))), llenar(tx.ui("eMetaMas"), mapOf("m" to N1(v))) + if (ok) "" else " · " + llenar(tx.ui("eFalta"), mapOf("v" to plata((v / 100 - fl) * ingM))), ok) }
+                "mochilas" -> Escalon(t, llenar(tx.ui("eMochMes"), mapOf("a" to P(verde), "b" to P(amarilla), "c" to P(roja))), tx.ui("eMochCap"), penal <= 0.05)
+                "ahorro_o_fondo" -> Escalon(t, llenar(tx.ui("eAoFMes"), mapOf("p" to P(cons), "n" to N1(fo))), tx.ui("eAoFCap"), cons > 0.005 || fo >= 1)
+                "cuotas_max" -> if (vivas.isEmpty()) sinD else Escalon(t, llenar(tx.ui("eCuoMes"), mapOf("p" to P(dti))), llenar(tx.ui("eMetaMenos"), mapOf("m" to N1(v))), dti <= v / 100)
+                "endeuda_max" -> if (vivas.isEmpty()) sinD else Escalon(t, if (endeuda?.isFinite() == true) llenar(tx.ui("eEndMes"), mapOf("p" to P(en))) else tx.ui("eEndMas"), llenar(tx.ui("eMetaMenos"), mapOf("m" to N1(v))), en <= v / 100)
+                "neto_pos" -> Escalon(t, llenar(tx.ui("eNetoMes"), mapOf("v" to plata(r.neto))), tx.ui("eNetoCap"), r.neto > 0)
+                "patrimonio_anios" -> { val ok = (netoIng ?: 0.0) >= v; val falta = v * ingM * 12 - r.neto; val sube = construyeM + amort(1) / 12
+                    Escalon(t, llenar(tx.ui("ePatMes"), mapOf("n" to N1(netoIng ?: 0.0))), llenar(tx.ui("ePatCap"), mapOf("n" to N1(v), "v" to plata(v * ingM * 12))), ok,
+                        if (ok) "" else if (sube > 0) llenar(tx.ui("ePatRitmo"), mapOf("t" to cuandoE(ceil(falta / sube).toInt()))) else tx.ui("ePatQuieto")) }
+                "pasivo_o_metas" -> Escalon(t, llenar(tx.ui("ePasMetMes"), mapOf("p" to P(pasivos), "a" to "$metasBienN", "b" to "${metas.size}")), tx.ui("ePasMetCap"), pasivos > 0 || (metas.isNotEmpty() && metasBienN * 2 >= metas.size))
+                "pasivos_pct" -> if (v > 0 && ingM > 0) pasivo(t, ingM * v / 100) else null
                 "fondo" -> if (fijosM <= 0 || v <= 0) null else { val obj = v * fijosM; val falta = maxOf(0.0, obj - emergencia)
                     Escalon(t, if (v == 1.0) llenar(tx.ui("eFonMes1"), mapOf("v" to plata(obj))) else llenar(tx.ui("eFonMes"), mapOf("n" to N1(v), "v" to plata(obj))),
                         if (emergencia > 0) llenar(tx.ui("eColHoy"), mapOf("v" to plata(emergencia))) else tx.ui("eColNada"), falta <= 0,
@@ -302,6 +330,14 @@ object DiagnosticoFin {
                 else -> null
             }?.let { e -> x.str("nota").takeIf { it.isNotBlank() }?.let { e.copy(nota = it) } ?: e }
         }
+        val catEsc = tx.arr("escalones").map { it.jsonObject }.filter { it.bool("activo") != false && it.str("dim").isNotEmpty() }
+        val escGrupos = dims.sortedWith(compareByDescending<Dim> { it.idx }.thenBy { it.p }).map { d ->
+            GrupoEsc(d.t, d.idx, d.p, if (d.idx == 0) emptyList() else (d.idx - 1 downTo 0).map { n -> n to catEsc.filter { it.str("dim") == d.k && it.num("nivel").toInt() == n }.mapNotNull(::escalon) }.filter { it.second.isNotEmpty() })
+        }
+        val cumbre = catEsc.filter { it.str("dim") == "libertad" }.mapNotNull(::escalon)
+        val escalones = cumbre
+        val rubAyuda = llenar(tx.ui("ayudaRubEsc"), mapOf("isf" to "$isf", "nivel" to nivelesTx.getOrElse(nivelG) { "" }))
+        val cumbreAyuda = llenar(tx.ui("cumbreAyuda"), mapOf("v" to plata(pasivoM), "p" to P(if (vidaLib > 0) minOf(1.0, pasivoM / vidaLib) else 0.0)))
         val escAyuda = llenar(tx.ui("ayudaEscalones2"), mapOf("v" to plata(pasivoM), "p" to P(if (vidaLib > 0) minOf(1.0, pasivoM / vidaLib) else 0.0), "c" to plata(vidaLib))) + "\n\n" +
             llenar(tx.ui("ayudaPuntaje"), mapOf("isf" to "$isf", "nivel" to tx.lista("niveles").getOrElse(nivelG) { "" }))
         // Confiabilidad
@@ -310,7 +346,7 @@ object DiagnosticoFin {
         val confianza = llenar(tx.ui("conf"), mapOf("n" to tx.ui(conf))) + " " + llenar(tx.ui("confTxt"), mapOf("m" to "${lm.size}", "d" to "$diasConAlgo", "p" to P(pct))) + " " + tx.ui(if (conf == "confAlta") "confBien" else "confMas")
         val glosario = tx.arr("glosario").map { it.jsonArray.let { a -> a[0].jsonPrimitive.content to a[1].jsonPrimitive.content } }
         return Resultado(isf, nivelG, resumen, dims, etapas, porDim, fortalezas, alertas, mochilas, cats, tendencia, estabilidad, estres, deudasInfo, filasMeta, metasNota, planAccion,
-            hitosL, r.neto, escenarios, escAyuda, escalones, compromisos, revision, confianza, glosario, tx.ui("metodo"))
+            hitosL, r.neto, escenarios, escAyuda, escalones, compromisos, revision, confianza, glosario, tx.ui("metodo"), escGrupos, cumbre, rubAyuda, cumbreAyuda)
     }
 
     private fun n1(v: Double) = if (abs(v - v.roundToInt()) < 0.05) "${v.roundToInt()}" else String.format(java.util.Locale.getDefault(), "%.1f", v)

@@ -188,6 +188,36 @@ fun FichaIndicador(i: Salud.Indicador, valor: String, r: Salud.Resultado, plata:
 @Composable private fun Marca(e: Salud.Estado) = Box(Modifier.size(20.dp).clip(CircleShape).background(colorEst(e)), contentAlignment = Alignment.Center) {
     Text(when (e) { Salud.Estado.OK -> "✓"; Salud.Estado.MEDIO -> "!"; else -> "✕" }, style = MaterialTheme.typography.labelSmall, color = Color.White, fontWeight = FontWeight.Bold) }
 
+/** Una dimensión de la rúbrica: el nivel siguiente a la vista; los de después, plegados. */
+@Composable private fun EscGrupo(g: DiagnosticoFin.GrupoEsc, niveles: List<String>, tx: DiagnosticoFin.Textos) {
+    var mas by rememberSaveable(g.t) { mutableStateOf(false) }
+    Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(g.t, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+        Text("${niveles.getOrElse(g.idx) { "" }} · ${g.p}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    if (g.pasos.isEmpty()) { Text(tx.ui("yaSolida"), style = MaterialTheme.typography.bodySmall, color = ST_OK); return }
+    g.pasos.forEachIndexed { i, (n, items) ->
+        if (i == 0 || mas) {
+            Text((if (i == 0) tx.ui("paraLlegar") else tx.ui("despues")).replace("{n}", niveles.getOrElse(n) { "" }), Modifier.padding(top = 4.dp),
+                style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            items.forEach { EscItem(it, tx) }
+        }
+    }
+    if (g.pasos.size > 1) Row(Modifier.clickable { mas = !mas }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(if (mas) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, tint = MaterialTheme.colorScheme.primary)
+        Text((if (mas) "" else tx.ui("despues").replace("{n}", g.pasos.drop(1).joinToString(" · ") { niveles.getOrElse(it.first) { "" } })), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+    }
+}
+
+@Composable private fun EscItem(e: DiagnosticoFin.Escalon, tx: DiagnosticoFin.Textos) = Caja(if (e.ok) ST_OK.copy(alpha = 0.1f) else Color.Transparent) {
+    Text("${if (e.ok) "✓ " else ""}${e.t}" + if (e.ok) " · " + tx.ui("cumplido") else "", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+    Text(e.mes, style = MaterialTheme.typography.bodySmall)
+    if (e.cap.isNotEmpty()) Text(e.cap, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (e.ritmo.isNotEmpty()) Text(e.ritmo, style = MaterialTheme.typography.labelMedium)
+    if (e.plan.isNotEmpty()) Text(e.plan, style = MaterialTheme.typography.labelMedium, color = ST_OK)
+    if (e.nota.isNotEmpty()) Text(e.nota, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
 @Composable private fun Paso(t: String) = Row(verticalAlignment = Alignment.Top) {
     Icon(Icons.Filled.CheckBoxOutlineBlank, null, Modifier.size(18.dp).padding(top = 2.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant); Spacer(Modifier.width(8.dp))
     Text(t, style = MaterialTheme.typography.bodyMedium) }
@@ -349,27 +379,30 @@ fun DiagnosticoCard(r: Salud.Resultado, libro: Libro, anio: Int?, plata: (Double
         }
     }
     RutaCard {
-        // Plan de acción
-        Subtitulo(tx.ui("hPlan"), tx.ui("ayudaPlan"))
+        // Los escalones salen de la rúbrica: por dimensión, de la más débil a la más fuerte (igual que la web)
+        Subtitulo(tx.ui("hRubEsc"), d.rubAyuda)
+        val niveles = tx.lista("niveles")
+        d.escGrupos.forEach { g -> EscGrupo(g, niveles, tx) }
+        if (d.cumbre.isNotEmpty()) {
+            Text(tx.ui("cumbreT"), Modifier.padding(top = 12.dp), style = MaterialTheme.typography.titleSmall.copy(fontFamily = FontFamily.Serif), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+            Text(d.cumbreAyuda, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            d.cumbre.forEach { EscItem(it, tx) }
+        }
+        // Plan de acción: estrategias elegidas por el nivel de su dimensión, cada una con su compromiso
+        Subtitulo(tx.ui("hPlan"), tx.ui("ayudaPlan2"))
         d.plan.forEach { (hz, xs) ->
             Text(hz, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleSmall.copy(fontFamily = FontFamily.Serif), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
             xs.forEach { e -> Caja {
                 Text(e.titulo, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                Text(e.dim, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(e.rub.ifBlank { e.dim }, Modifier.clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 8.dp, vertical = 2.dp),
+                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
                 Text(e.por, style = MaterialTheme.typography.bodyMedium)
                 e.pasos.forEach { Paso(it) }
                 Parrafo(tx.ui("funciona"), e.mide)
+                if (e.compromiso.isNotBlank()) Parrafo(tx.ui("tuCompromiso"), e.compromiso)
                 Text("${tx.ui("fuente")} ${e.fuente}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             } }
         }
-        // Ruta en el tiempo
-        Subtitulo(tx.ui("hRuta"), tx.ui("ayudaRuta"))
-        if (d.hitos.isEmpty()) Text(tx.ui("rutaVacia"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        d.hitos.forEach { h -> Row(Modifier.padding(vertical = 4.dp)) {
-            Box(Modifier.padding(top = 5.dp).size(10.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary)); Spacer(Modifier.width(10.dp))
-            Column { Text(h.fecha.replaceFirstChar { it.titlecase() }, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
-                Text(h.txt, style = MaterialTheme.typography.bodyMedium); Text(h.cuando, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        } }
         Text(tx.ui("hEscenarios"), Modifier.padding(top = 12.dp), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
         Row(Modifier.padding(top = 6.dp)) { listOf(tx.ui("colDentro"), tx.ui("colIgual"), tx.ui("colPlan")).forEachIndexed { i, t ->
             Text(t, Modifier.weight(if (i == 0) 0.8f else 1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) } }
@@ -378,17 +411,6 @@ fun DiagnosticoCard(r: Salud.Resultado, libro: Libro, anio: Int?, plata: (Double
             Text(plata(e.igual), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
             Text(plata(e.plan), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = ST_OK) } }
         Text(tx.ui("ayudaEscenarios"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(tx.ui("hEscalones"), Modifier.padding(top = 12.dp), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-        Text(d.escalonesAyuda, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        // Una escalera de pasos alcanzables, cada uno con su tiempo (igual que la web)
-        val ahora = d.escalones.indexOfFirst { !it.ok }
-        d.escalones.forEachIndexed { i, e -> Caja(if (e.ok) ST_OK.copy(alpha = 0.1f) else if (i == ahora) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent) {
-            Text("${if (e.ok) "✓" else "${i + 1}."}  ${e.t}" + if (e.ok) "  " + tx.ui("logrado") else if (i == ahora) " · " + tx.ui("eAhora") else "", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-            Text(e.mes, style = MaterialTheme.typography.bodySmall)
-            if (e.cap.isNotEmpty()) Text(e.cap, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (e.ritmo.isNotEmpty()) Text(e.ritmo, style = MaterialTheme.typography.labelMedium)
-            if (e.plan.isNotEmpty()) Text(e.plan, style = MaterialTheme.typography.labelMedium, color = ST_OK)
-            if (e.nota.isNotEmpty()) Text(e.nota, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) } }
         // Compromisos
         Subtitulo(tx.ui("hComp"), tx.ui("ayudaComp"))
         d.compromisos.forEachIndexed { i, c -> Caja {

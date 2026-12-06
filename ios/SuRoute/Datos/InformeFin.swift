@@ -410,25 +410,35 @@ enum InformeFin {
             for m in d.metas { s += "<tr><th>\(esc(m.nombre))</th><td class=\"n\">\(pct(m.avance))</td><td class=\"n\">\(esc(m.aporte))</td><td>\(esc(m.estado))</td></tr>" }
             s += "</tbody></table></div>"; if !d.metasNota.isEmpty { s += "<p class=\"dx-ayuda\">\(esc(d.metasNota))</p>" }
         }
-        s += "⟦plan⟧<\(h)>\(u("hPlan"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaPlan"))</p>"
+        // Escalones de la rúbrica (igual que la web): por dimensión, el nivel siguiente; en el PDF no van los de después
+        let NV = ["solida", "estable", "fragil", "vulnerable"], NT = DiagnosticoFin.lista("niveles")
+        func nt(_ i: Int) -> String { i >= 0 && i < NT.count ? NT[i] : "" }
+        let primero = (d.escGrupos.flatMap { $0.pasos.flatMap { $0.1 } } + d.cumbre).first { !$0.ok }?.t
+        func item(_ x: DiagnosticoFin.Escalon, _ i: Int) -> String {
+            let ah = !x.ok && x.t == primero
+            return "<li class=\"\(x.ok ? "ok" : ah ? "ahora" : "")\"><span class=\"dx-n\">\(x.ok ? "✓" : "\(i + 1)")</span><div><b>\(esc(x.t))</b><span>\(esc(x.mes))</span>"
+                + (x.cap.isEmpty ? "" : "<small>\(esc(x.cap))</small>") + (x.ritmo.isEmpty ? "" : "<small class=\"dx-t\">\(esc(x.ritmo))</small>") + (x.plan.isEmpty ? "" : "<small class=\"dx-t\">\(esc(x.plan))</small>") + (x.nota.isEmpty ? "" : "<small>\(esc(x.nota))</small>")
+                + "</div>\(x.ok ? "<em>✓ \(u("cumplido"))</em>" : ah ? "<em>\(u("eAhora"))</em>" : "")</li>"
+        }
+        s += "⟦plan⟧<\(h)>\(u("hRubEsc"))</\(h)><p class=\"dx-ayuda\">\(esc(d.rubAyuda))</p><div class=\"dx-res\">"
+        for g in d.escGrupos {
+            s += "<section class=\"dx-re\"><header><b>\(esc(g.t))</b><span class=\"dx-nv dx-\(g.idx < NV.count ? NV[g.idx] : "na")\">\(esc(nt(g.idx)))</span><small>\(g.p) / 100</small></header>"
+            if let p = g.pasos.first { s += "<h6>\(esc(u("paraLlegar").replacingOccurrences(of: "{n}", with: nt(p.0))))</h6><ol class=\"dx-escalera\">" + p.1.enumerated().map { item($1, $0) }.joined() + "</ol>" }
+            else { s += "<p class=\"dx-ayuda\">✓ \(u("yaSolida"))</p>" }
+            s += "</section>"
+        }
+        if !d.cumbre.isEmpty { s += "<section class=\"dx-re\"><header><b>\(u("cumbreT"))</b></header><p class=\"dx-ayuda\">\(esc(d.cumbreAyuda))</p><ol class=\"dx-escalera\">" + d.cumbre.enumerated().map { item($1, $0) }.joined() + "</ol></section>" }
+        s += "</div><\(h)>\(u("hPlan"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaPlan2"))</p>"
         for (hz, xs) in d.plan {
             s += "<div class=\"dx-hz\"><h5>\(esc(hz))</h5>"
-            for x in xs { s += "<article class=\"dx-est\"><header><b>\(esc(x.titulo))</b><span class=\"dx-dimchip\">\(esc(x.dim))</span></header><p class=\"dx-por\">\(esc(x.por))</p><ol class=\"dx-pasos\">" + x.pasos.map { "<li><span class=\"dx-caja\"></span>\(esc($0))</li>" }.joined() + "</ol><p class=\"dx-mide\"><b>\(u("funciona"))</b> \(esc(x.mide))</p><p class=\"dx-fuente\">\(u("fuente")) \(esc(x.fuente))</p></article>" }
+            for x in xs { s += "<article class=\"dx-est\"><header><b>\(esc(x.titulo))</b><span class=\"dx-dimchip\">\(esc(x.rub.isEmpty ? x.dim : x.rub))</span></header><p class=\"dx-por\">\(esc(x.por))</p><ol class=\"dx-pasos\">" + x.pasos.map { "<li><span class=\"dx-caja\"></span>\(esc($0))</li>" }.joined() + "</ol><p class=\"dx-mide\"><b>\(u("funciona"))</b> \(esc(x.mide))</p>" + (x.compromiso.isEmpty ? "" : "<p class=\"dx-mide\"><b>\(u("tuCompromiso"))</b> \(esc(x.compromiso))</p>") + "<p class=\"dx-fuente\">\(u("fuente")) \(esc(x.fuente))</p></article>" }
             s += "</div>"
         }
-        s += "<\(h)>\(u("hRuta"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaRuta"))</p>"
-        s += d.hitos.isEmpty ? "<p class=\"dx-ayuda\">\(u("rutaVacia"))</p>" : "<ol class=\"dx-ruta\">" + d.hitos.map { "<li><time>\(esc(mayus($0.fecha)))</time><span>\(esc($0.txt))</span><small>\(esc($0.cuando))</small></li>" }.joined() + "</ol>"
         s += "<h5 class=\"dx-sub\">\(u("hEscenarios"))</h5><div class=\"dx-tabla\"><table><thead><tr><th>\(u("colDentro"))</th><th class=\"n\">\(u("colIgual"))</th><th class=\"n\">\(u("colPlan"))</th><th class=\"n\">\(u("colDif"))</th></tr></thead><tbody>"
         s += "<tr><th>\(u("hoy"))</th><td class=\"n\">\(Plata.texto(d.netoHoy.rounded()))</td><td class=\"n\">\(Plata.texto(d.netoHoy.rounded()))</td><td class=\"n\">—</td></tr>"
         for x in d.escenarios { s += "<tr><th>\(esc(x.nombre))</th><td class=\"n\">\(Plata.texto(x.igual.rounded()))</td><td class=\"n\"><b>\(Plata.texto(x.plan.rounded()))</b></td><td class=\"n dx-up\">+ \(Plata.texto((x.plan - x.igual).rounded()))</td></tr>" }
-        s += "</tbody></table></div><p class=\"dx-ayuda\">\(u("ayudaEscenarios"))</p><h5 class=\"dx-sub\">\(u("hEscalones"))</h5><p class=\"dx-ayuda\">\(esc(d.escalonesAyuda))</p><ol class=\"dx-escalera\">"
-        let ahoraE = d.escalones.firstIndex { !$0.ok }
-        for (i, x) in d.escalones.enumerated() {
-            s += "<li class=\"\(x.ok ? "ok" : i == ahoraE ? "ahora" : "")\"><span class=\"dx-n\">\(x.ok ? "✓" : "\(i + 1)")</span><div><b>\(esc(x.t))</b><span>\(esc(x.mes))</span>"
-                + (x.cap.isEmpty ? "" : "<small>\(esc(x.cap))</small>") + (x.ritmo.isEmpty ? "" : "<small class=\"dx-t\">\(esc(x.ritmo))</small>") + (x.plan.isEmpty ? "" : "<small class=\"dx-t\">\(esc(x.plan))</small>") + (x.nota.isEmpty ? "" : "<small>\(esc(x.nota))</small>")
-                + "</div>\(x.ok ? "<em>\(u("logrado"))</em>" : i == ahoraE ? "<em>\(u("eAhora"))</em>" : "")</li>"
-        }
-        s += "</ol>⟦compromisos⟧<\(h)>\(u("hComp"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaComp"))</p><div class=\"dx-tabla\"><table><thead><tr><th>#</th><th>\(u("colComp"))</th><th>\(u("colFrec"))</th><th>\(u("colMetaC"))</th><th>\(u("colOk"))</th></tr></thead><tbody>"
+        s += "</tbody></table></div><p class=\"dx-ayuda\">\(u("ayudaEscenarios"))</p>"
+        s += "⟦compromisos⟧<\(h)>\(u("hComp"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaComp"))</p><div class=\"dx-tabla\"><table><thead><tr><th>#</th><th>\(u("colComp"))</th><th>\(u("colFrec"))</th><th>\(u("colMetaC"))</th><th>\(u("colOk"))</th></tr></thead><tbody>"
         for (i, c) in d.compromisos.enumerated() { s += "<tr><td>\(i + 1)</td><td>\(esc(c.texto))</td><td>\(esc(c.frec))</td><td>\(esc(c.meta))</td><td><span class=\"dx-caja\"></span></td></tr>" }
         s += "</tbody></table></div><div class=\"dx-firmas\"><div><span></span><small>\(u("firma"))</small></div><div><span></span><small>\(u("fecha"))</small></div><div><span>\(esc(d.revision))</span><small>\(u("revision"))</small></div></div>"
         s += "⟦glosario⟧<div class=\"dx-conf\">\(esc(d.confianza))</div><\(h)>\(u("hGlosario"))</\(h)><dl class=\"dx-glos\">" + d.glosario.map { "<div><dt>\(esc($0.0))</dt><dd>\(esc($0.1))</dd></div>" }.joined() + "</dl>"

@@ -31,7 +31,9 @@ enum DiagnosticoFin {
     struct FilaDeuda: Identifiable { let nombre: String; let buena: Bool; let saldo, tasa, cuota, intMes: Double; let libreEn: String?; var id: String { nombre } }
     struct InfoDeudas { let total, intMes: Double; let filas: [FilaDeuda]; let nota: String }
     struct FilaMeta: Identifiable { let nombre: String; let avance: Double; let aporte, estado: String; var id: String { nombre } }
-    struct Estrategia: Identifiable { let titulo, dim, por: String; let pasos: [String]; let mide, fuente: String; var id: String { titulo } }
+    struct Estrategia: Identifiable { let titulo, dim, por: String; let pasos: [String]; let mide, fuente: String; var rub = "", compromiso = ""; var id: String { titulo } }
+    /** Los escalones de una dimensión de la rúbrica: su nivel hoy y los criterios de cada nivel que le falta. */
+    struct GrupoEsc: Identifiable { let t: String; let idx, p: Int; let pasos: [(Int, [Escalon])]; var id: String { t } }
     struct Hito: Identifiable { let fecha, txt, cuando: String; var id: String { fecha + txt } }
     struct Escenario: Identifiable { let nombre: String; let igual, plan: Double; var id: String { nombre } }
     struct Escalon: Identifiable { let t, mes, cap: String; let ok: Bool; var ritmo = "", plan = "", nota = ""; var id: String { t } }
@@ -42,6 +44,7 @@ enum DiagnosticoFin {
         let estres: [Estres]; let deudas: InfoDeudas?; let metas: [FilaMeta]; let metasNota: String; let plan: [(String, [Estrategia])]
         let hitos: [Hito]; let netoHoy: Double; let escenarios: [Escenario]; let escalonesAyuda: String; let escalones: [Escalon]
         let compromisos: [Compromiso]; let revision, confianza: String; let glosario: [(String, String)]; let metodo: String
+        var escGrupos: [GrupoEsc] = []; var cumbre: [Escalon] = []; var rubAyuda = "", cumbreAyuda = ""
     }
 
     private static func lin(_ v: Double?, _ malo: Double, _ bueno: Double) -> Double? {
@@ -257,12 +260,29 @@ enum DiagnosticoFin {
             "revision": revision, "fecha_15": dia(15)]
         func activo(_ o: [String: Any]) -> Bool { (o["activo"] as? Bool) != false }
         func num(_ o: [String: Any], _ k: String) -> Double { (o[k] as? NSNumber)?.doubleValue ?? 0 }
-        let ests = (textos["estrategias"] as? [[String: Any]] ?? []).filter { activo($0) && aplica($0["cuando"] as? String ?? "", c) }.sorted { num($0, "prio") > num($1, "prio") }
-        let planAccion = [(1, "hz1"), (3, "hz3"), (12, "hz12")].map { h, k in (ui(k), ests.filter { Int(num($0, "h")) == h }.prefix(3).map { e in
-            Estrategia(titulo: e["titulo"] as? String ?? "", dim: s("dimsCorto", e["dim"] as? String ?? ""), por: llenar(e["por"] as? String ?? "", vars),
-                       pasos: (e["pasos"] as? [String] ?? []).map { llenar($0, vars) }, mide: llenar(e["mide"] as? String ?? "", vars), fuente: e["fuente"] as? String ?? "") }) }.filter { !$0.1.isEmpty }
-        let compromisos = (textos["compromisos"] as? [[String: Any]] ?? []).filter { activo($0) && aplica($0["cuando"] as? String ?? "", c) }.sorted { num($0, "prio") > num($1, "prio") }.prefix(5)
-            .map { Compromiso(texto: llenar($0["texto"] as? String ?? "", vars), frec: $0["frec"] as? String ?? "", meta: llenar($0["meta"] as? String ?? "", vars)) }
+        // Estrategias elegidas por la rúbrica (igual que la web): sirven al nivel en que está su dimensión, de la dimensión más débil a la más fuerte
+        let pDim = Dictionary(uniqueKeysWithValues: dims.map { ($0.k, $0.p) })
+        func dimDe(_ e: [String: Any]) -> String { e["dim"] as? String ?? "" }
+        func sirve(_ e: [String: Any]) -> Bool { let ns = (e["niveles"] as? [NSNumber] ?? []).map(\.intValue)
+            return activo(e) && aplica(e["cuando"] as? String ?? "", c) && (ns.isEmpty || ns.contains(nivelK[dimDe(e)] ?? -1)) }
+        let todas = textos["estrategias"] as? [[String: Any]] ?? []
+        let ests = todas.filter(sirve).sorted { a, b in
+            let na = nivelK[dimDe(a)] ?? 0, nb = nivelK[dimDe(b)] ?? 0; if na != nb { return na > nb }
+            let pa = pDim[dimDe(a)] ?? 0, pb = pDim[dimDe(b)] ?? 0; if pa != pb { return pa < pb }
+            return num(a, "prio") > num(b, "prio") }
+        func rub(_ e: [String: Any]) -> String { guard let n = nivelK[dimDe(e)] else { return "" }; let d = s("dimsCorto", dimDe(e))
+            return n == 0 ? llenar(ui("rubMant"), ["d": d]) : llenar(ui("rubDe"), ["d": d, "a": n < niveles.count ? niveles[n] : "", "b": n - 1 < niveles.count ? niveles[n - 1] : ""]) }
+        func comp(_ e: [String: Any]) -> String { llenar((e["compromiso"] as? [String: Any])?["texto"] as? String ?? "", vars) }
+        let elegidas = [1, 3, 12].map { h in Array(ests.filter { Int(num($0, "h")) == h }.prefix(3)) }
+        let planAccion = zip([1, 3, 12], ["hz1", "hz3", "hz12"]).enumerated().map { i, hk in (ui(hk.1), elegidas[i].map { e in
+            Estrategia(titulo: e["titulo"] as? String ?? "", dim: s("dimsCorto", dimDe(e)), por: llenar(e["por"] as? String ?? "", vars),
+                       pasos: (e["pasos"] as? [String] ?? []).map { llenar($0, vars) }, mide: llenar(e["mide"] as? String ?? "", vars), fuente: e["fuente"] as? String ?? "", rub: rub(e), compromiso: comp(e)) }) }.filter { !$0.1.isEmpty }
+        // Los compromisos salen de las estrategias elegidas (cada una trae el suyo); siempre cierra la revisión
+        let vistas = Set(elegidas.flatMap { $0 }.compactMap { $0["id"] as? String })
+        var conComp = ests.filter { vistas.contains($0["id"] as? String ?? "") && $0["compromiso"] is [String: Any] }.prefix(5).map { $0 }
+        if let rv = todas.first(where: { ($0["id"] as? String) == "revision" && $0["compromiso"] is [String: Any] }), !conComp.contains(where: { ($0["id"] as? String) == "revision" }) { conComp.append(rv) }
+        let compromisos = conComp.map { e -> Compromiso in let k = e["compromiso"] as? [String: Any] ?? [:]
+            return Compromiso(texto: llenar(k["texto"] as? String ?? "", vars), frec: k["frec"] as? String ?? "", meta: llenar(k["meta"] as? String ?? "", vars)) }
         let estres = (textos["estres"] as? [[String: Any]] ?? []).filter { activo($0) && (($0["tipo"] as? String) != "sube_tasa" || !vivas.isEmpty) }.map { e -> Estres in
             let x = num(e, "valor"), t = e["titulo"] as? String ?? ""
             switch e["tipo"] as? String ?? "" {
@@ -314,11 +334,26 @@ enum DiagnosticoFin {
                 : Escalon(t: t, mes: llenar(ui("eDeuMes"), ["v": Plata.texto(xs.reduce(0) { $0 + $1.deuda.minimo })]), cap: llenar(ui("eDeuDebes"), ["v": Plata.texto(xs.reduce(0) { $0 + $1.actual })]), ok: false,
                           ritmo: plan?.meses.map { llenar(ui("eDeuPlan"), ["t": cuandoE($0)]) } ?? ui("eDeuSinPlan"))
         }
-        let catalogo = (textos["escalones"] as? [[String: Any]] ?? []).filter { activo($0) && Double(isf) >= num($0, "desde") && Double(isf) <= (($0["hasta"] as? NSNumber)?.doubleValue ?? 100) }
-        let escalones: [Escalon] = catalogo.compactMap { x in
+        let catalogo = (textos["escalones"] as? [[String: Any]] ?? []).filter { activo($0) && !(($0["dim"] as? String) ?? "").isEmpty }
+        func escalon(_ x: [String: Any]) -> Escalon? {
             let v = num(x, "valor"), t = x["titulo"] as? String ?? ""
+            let sinD = Escalon(t: t, mes: ui("eTodNo"), cap: "", ok: true)
             var e: Escalon?
             switch x["tipo"] as? String ?? "" {
+            case "gasto_max": let ok = gi <= v / 100
+                e = Escalon(t: t, mes: llenar(ui("eGasMes"), ["p": P(gi)]), cap: llenar(ui("eMetaMenos"), ["m": N1(v)]) + (ok ? "" : " · " + llenar(ui("eBaja"), ["v": Plata.texto((gi - v / 100) * ingM)])), ok: ok)
+            case "flujo_min": let ok = fl >= v / 100
+                e = Escalon(t: t, mes: llenar(ui("eFluMes"), ["p": P(max(0, fl))]), cap: llenar(ui("eMetaMas"), ["m": N1(v)]) + (ok ? "" : " · " + llenar(ui("eFalta"), ["v": Plata.texto((v / 100 - fl) * ingM)])), ok: ok)
+            case "mochilas": e = Escalon(t: t, mes: llenar(ui("eMochMes"), ["a": P(verde), "b": P(amarilla), "c": P(roja)]), cap: ui("eMochCap"), ok: penal <= 0.05)
+            case "ahorro_o_fondo": e = Escalon(t: t, mes: llenar(ui("eAoFMes"), ["p": P(cons), "n": N1(fo)]), cap: ui("eAoFCap"), ok: cons > 0.005 || fo >= 1)
+            case "cuotas_max": e = vivas.isEmpty ? sinD : Escalon(t: t, mes: llenar(ui("eCuoMes"), ["p": P(dti)]), cap: llenar(ui("eMetaMenos"), ["m": N1(v)]), ok: dti <= v / 100)
+            case "endeuda_max": e = vivas.isEmpty ? sinD : Escalon(t: t, mes: (endeuda?.isFinite ?? false) ? llenar(ui("eEndMes"), ["p": P(en)]) : ui("eEndMas"), cap: llenar(ui("eMetaMenos"), ["m": N1(v)]), ok: en <= v / 100)
+            case "neto_pos": e = Escalon(t: t, mes: llenar(ui("eNetoMes"), ["v": Plata.texto(r.neto)]), cap: ui("eNetoCap"), ok: r.neto > 0)
+            case "patrimonio_anios": let ni = netoIng ?? 0, ok = ni >= v, falta = v * ingM * 12 - r.neto, sube = construyeM + amort(1) / 12
+                e = Escalon(t: t, mes: llenar(ui("ePatMes"), ["n": N1(ni)]), cap: llenar(ui("ePatCap"), ["n": N1(v), "v": Plata.texto(v * ingM * 12)]), ok: ok,
+                            ritmo: ok ? "" : sube > 0 ? llenar(ui("ePatRitmo"), ["t": cuandoE(Int((falta / sube).rounded(.up)))]) : ui("ePatQuieto"))
+            case "pasivo_o_metas": e = Escalon(t: t, mes: llenar(ui("ePasMetMes"), ["p": P(pasivos), "a": "\(metasBien)", "b": "\(metas.count)"]), cap: ui("ePasMetCap"), ok: pasivos > 0 || (!metas.isEmpty && metasBien * 2 >= metas.count))
+            case "pasivos_pct": if v > 0 && ingM > 0 { e = pasivo(t, ingM * v / 100) }
             case "sin_deficit": e = Escalon(t: t, mes: deficitM > 0 ? llenar(ui("eDefMes"), ["v": Plata.texto(deficitM)]) : ui("eDefOk"), cap: "", ok: deficitM <= 0, ritmo: deficitM > 0 ? ui("eDefRitmo") : "")
             case "fondo":
                 if fijosM > 0 && v > 0 { let obj = v * fijosM, falta = max(0, obj - emergencia)
@@ -336,6 +371,15 @@ enum DiagnosticoFin {
             if let n = x["nota"] as? String, !n.trimmingCharacters(in: .whitespaces).isEmpty { e?.nota = n }
             return e
         }
+        func nivelDe(_ x: [String: Any]) -> Int { Int(num(x, "nivel")) }
+        let escGrupos = dims.sorted { $0.idx != $1.idx ? $0.idx > $1.idx : $0.p < $1.p }.map { d in
+            GrupoEsc(t: d.t, idx: d.idx, p: d.p, pasos: d.idx == 0 ? [] : stride(from: d.idx - 1, through: 0, by: -1).map { n in
+                (n, catalogo.filter { ($0["dim"] as? String) == d.k && nivelDe($0) == n }.compactMap(escalon)) }.filter { !$0.1.isEmpty })
+        }
+        let cumbre = catalogo.filter { ($0["dim"] as? String) == "libertad" }.compactMap(escalon)
+        let escalones = cumbre
+        let rubAyuda = llenar(ui("ayudaRubEsc"), ["isf": "\(isf)", "nivel": nivelG < niveles.count ? niveles[nivelG] : ""])
+        let cumbreAyuda = llenar(ui("cumbreAyuda"), ["v": Plata.texto(pasivoM), "p": P(vidaLib > 0 ? min(1, pasivoM / vidaLib) : 0)])
         let escAyuda = llenar(ui("ayudaEscalones2"), ["v": Plata.texto(pasivoM), "p": P(vidaLib > 0 ? min(1, pasivoM / vidaLib) : 0), "c": Plata.texto(vidaLib)]) + "\n\n"
             + llenar(ui("ayudaPuntaje"), ["isf": "\(isf)", "nivel": nivelG < niveles.count ? niveles[nivelG] : ""])
         let pct = Double(det.diasConAlgo) / Double(max(1, det.diasPeriodo))
@@ -346,6 +390,6 @@ enum DiagnosticoFin {
         return Resultado(isf: isf, nivel: nivelG, resumen: resumen, dims: dims, etapas: etapas, porDim: porDim, fortalezas: fortalezas, alertas: alertas, mochilas: mochilas, cats: Array(cats),
                          tendencia: tendencia, estabilidad: est.joined(separator: " "), estres: estres, deudas: infoDeudas, metas: filasMeta, metasNota: metasNota, plan: planAccion,
                          hitos: Array(hitos), netoHoy: r.neto, escenarios: escenarios, escalonesAyuda: escAyuda, escalones: escalones, compromisos: Array(compromisos), revision: revision,
-                         confianza: confianza, glosario: glosario, metodo: ui("metodo"))
+                         confianza: confianza, glosario: glosario, metodo: ui("metodo"), escGrupos: escGrupos, cumbre: cumbre, rubAyuda: rubAyuda, cumbreAyuda: cumbreAyuda)
     }
 }

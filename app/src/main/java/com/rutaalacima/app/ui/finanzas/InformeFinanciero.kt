@@ -485,23 +485,28 @@ object InformeFinanciero {
             d.metas.forEach { m -> sb.append("<tr><th>${esc(m.nombre)}</th><td class=\"n\">${pc(m.avance)}</td><td class=\"n\">${esc(m.aporte)}</td><td>${esc(m.estado)}</td></tr>") }
             sb.append("</tbody></table></div>"); if (d.metasNota.isNotBlank()) sb.append("<p class=\"dx-ayuda\">${esc(d.metasNota)}</p>")
         }
-        sb.append("⟦plan⟧<$h>${u("hPlan")}</$h><p class=\"dx-ayuda\">${u("ayudaPlan")}</p>")
+        // Escalones de la rúbrica (igual que la web): por dimensión, el nivel siguiente; en el PDF no van los de después
+        val NV = listOf("solida", "estable", "fragil", "vulnerable"); val NT = tx.lista("niveles")
+        val primero = (d.escGrupos.flatMap { g -> g.pasos.flatMap { it.second } } + d.cumbre).firstOrNull { !it.ok }
+        fun item(x: DiagnosticoFin.Escalon, i: Int) = "<li class=\"${if (x.ok) "ok" else if (x === primero) "ahora" else ""}\"><span class=\"dx-n\">${if (x.ok) "✓" else "${i + 1}"}</span><div><b>${esc(x.t)}</b><span>${esc(x.mes)}</span>" +
+            (if (x.cap.isNotEmpty()) "<small>${esc(x.cap)}</small>" else "") + (if (x.ritmo.isNotEmpty()) "<small class=\"dx-t\">${esc(x.ritmo)}</small>" else "") + (if (x.plan.isNotEmpty()) "<small class=\"dx-t\">${esc(x.plan)}</small>" else "") + (if (x.nota.isNotEmpty()) "<small>${esc(x.nota)}</small>" else "") +
+            "</div>${if (x.ok) "<em>✓ ${u("cumplido")}</em>" else if (x === primero) "<em>${u("eAhora")}</em>" else ""}</li>"
+        sb.append("⟦plan⟧<$h>${u("hRubEsc")}</$h><p class=\"dx-ayuda\">${esc(d.rubAyuda)}</p><div class=\"dx-res\">")
+        d.escGrupos.forEach { g -> sb.append("<section class=\"dx-re\"><header><b>${esc(g.t)}</b><span class=\"dx-nv dx-${NV.getOrElse(g.idx) { "na" }}\">${esc(NT.getOrElse(g.idx) { "" })}</span><small>${g.p} / 100</small></header>")
+            if (g.pasos.isEmpty()) sb.append("<p class=\"dx-ayuda\">✓ ${u("yaSolida")}</p>")
+            else g.pasos.first().let { (n, xs) -> sb.append("<h6>${esc(u("paraLlegar").replace("{n}", NT.getOrElse(n) { "" }))}</h6><ol class=\"dx-escalera\">${xs.mapIndexed { i, x -> item(x, i) }.joinToString("")}</ol>") }
+            sb.append("</section>") }
+        if (d.cumbre.isNotEmpty()) sb.append("<section class=\"dx-re\"><header><b>${u("cumbreT")}</b></header><p class=\"dx-ayuda\">${esc(d.cumbreAyuda)}</p><ol class=\"dx-escalera\">${d.cumbre.mapIndexed { i, x -> item(x, i) }.joinToString("")}</ol></section>")
+        sb.append("</div><$h>${u("hPlan")}</$h><p class=\"dx-ayuda\">${u("ayudaPlan2")}</p>")
         d.plan.forEach { (hz, xs) -> sb.append("<div class=\"dx-hz\"><h5>${esc(hz)}</h5>")
-            xs.forEach { x -> sb.append("<article class=\"dx-est\"><header><b>${esc(x.titulo)}</b><span class=\"dx-dimchip\">${esc(x.dim)}</span></header><p class=\"dx-por\">${esc(x.por)}</p><ol class=\"dx-pasos\">${x.pasos.joinToString("") { "<li><span class=\"dx-caja\"></span>${esc(it)}</li>" }}</ol>")
-                sb.append("<p class=\"dx-mide\"><b>${u("funciona")}</b> ${esc(x.mide)}</p><p class=\"dx-fuente\">${u("fuente")} ${esc(x.fuente)}</p></article>") }
+            xs.forEach { x -> sb.append("<article class=\"dx-est\"><header><b>${esc(x.titulo)}</b><span class=\"dx-dimchip\">${esc(x.rub.ifBlank { x.dim })}</span></header><p class=\"dx-por\">${esc(x.por)}</p><ol class=\"dx-pasos\">${x.pasos.joinToString("") { "<li><span class=\"dx-caja\"></span>${esc(it)}</li>" }}</ol>")
+                sb.append("<p class=\"dx-mide\"><b>${u("funciona")}</b> ${esc(x.mide)}</p>" + (if (x.compromiso.isNotBlank()) "<p class=\"dx-mide\"><b>${u("tuCompromiso")}</b> ${esc(x.compromiso)}</p>" else "") + "<p class=\"dx-fuente\">${u("fuente")} ${esc(x.fuente)}</p></article>") }
             sb.append("</div>") }
-        sb.append("<$h>${u("hRuta")}</$h><p class=\"dx-ayuda\">${u("ayudaRuta")}</p>")
-        if (d.hitos.isEmpty()) sb.append("<p class=\"dx-ayuda\">${u("rutaVacia")}</p>")
-        else sb.append("<ol class=\"dx-ruta\">${d.hitos.joinToString("") { "<li><time>${esc(mayus(it.fecha))}</time><span>${esc(it.txt)}</span><small>${esc(it.cuando)}</small></li>" }}</ol>")
         sb.append("<h5 class=\"dx-sub\">${u("hEscenarios")}</h5><div class=\"dx-tabla\"><table><thead><tr><th>${u("colDentro")}</th><th class=\"n\">${u("colIgual")}</th><th class=\"n\">${u("colPlan")}</th><th class=\"n\">${u("colDif")}</th></tr></thead><tbody>")
         sb.append("<tr><th>${u("hoy")}</th><td class=\"n\">${plata(Math.round(d.netoHoy).toDouble())}</td><td class=\"n\">${plata(Math.round(d.netoHoy).toDouble())}</td><td class=\"n\">—</td></tr>")
         d.escenarios.forEach { x -> sb.append("<tr><th>${esc(x.nombre)}</th><td class=\"n\">${plata(Math.round(x.igual).toDouble())}</td><td class=\"n\"><b>${plata(Math.round(x.plan).toDouble())}</b></td><td class=\"n dx-up\">+ ${plata(Math.round(x.plan - x.igual).toDouble())}</td></tr>") }
-        sb.append("</tbody></table></div><p class=\"dx-ayuda\">${u("ayudaEscenarios")}</p><h5 class=\"dx-sub\">${u("hEscalones")}</h5><p class=\"dx-ayuda\">${esc(d.escalonesAyuda)}</p><ol class=\"dx-escalera\">")
-        val ahoraE = d.escalones.indexOfFirst { !it.ok }
-        d.escalones.forEachIndexed { i, x -> sb.append("<li class=\"${if (x.ok) "ok" else if (i == ahoraE) "ahora" else ""}\"><span class=\"dx-n\">${if (x.ok) "✓" else "${i + 1}"}</span><div><b>${esc(x.t)}</b><span>${esc(x.mes)}</span>" +
-            (if (x.cap.isNotEmpty()) "<small>${esc(x.cap)}</small>" else "") + (if (x.ritmo.isNotEmpty()) "<small class=\"dx-t\">${esc(x.ritmo)}</small>" else "") + (if (x.plan.isNotEmpty()) "<small class=\"dx-t\">${esc(x.plan)}</small>" else "") + (if (x.nota.isNotEmpty()) "<small>${esc(x.nota)}</small>" else "") +
-            "</div>${if (x.ok) "<em>${u("logrado")}</em>" else if (i == ahoraE) "<em>${u("eAhora")}</em>" else ""}</li>") }
-        sb.append("</ol>⟦compromisos⟧<$h>${u("hComp")}</$h><p class=\"dx-ayuda\">${u("ayudaComp")}</p><div class=\"dx-tabla\"><table><thead><tr><th>#</th><th>${u("colComp")}</th><th>${u("colFrec")}</th><th>${u("colMetaC")}</th><th>${u("colOk")}</th></tr></thead><tbody>")
+        sb.append("</tbody></table></div><p class=\"dx-ayuda\">${u("ayudaEscenarios")}</p>")
+        sb.append("⟦compromisos⟧<$h>${u("hComp")}</$h><p class=\"dx-ayuda\">${u("ayudaComp")}</p><div class=\"dx-tabla\"><table><thead><tr><th>#</th><th>${u("colComp")}</th><th>${u("colFrec")}</th><th>${u("colMetaC")}</th><th>${u("colOk")}</th></tr></thead><tbody>")
         d.compromisos.forEachIndexed { i, c -> sb.append("<tr><td>${i + 1}</td><td>${esc(c.texto)}</td><td>${esc(c.frec)}</td><td>${esc(c.meta)}</td><td><span class=\"dx-caja\"></span></td></tr>") }
         sb.append("</tbody></table></div><div class=\"dx-firmas\"><div><span></span><small>${u("firma")}</small></div><div><span></span><small>${u("fecha")}</small></div><div><span>${esc(d.revision)}</span><small>${u("revision")}</small></div></div>")
         sb.append("⟦glosario⟧<div class=\"dx-conf\">${esc(d.confianza)}</div><$h>${u("hGlosario")}</$h><dl class=\"dx-glos\">${d.glosario.joinToString("") { (t, x) -> "<div><dt>${esc(t)}</dt><dd>${esc(x)}</dd></div>" }}</dl>")
