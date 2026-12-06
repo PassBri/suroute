@@ -33,7 +33,7 @@
     <span>SuRoute</span>
   </a>
   <nav class="nav" aria-label="Secciones">
-    <a href="#como">Cómo funciona</a><a href="#video">Video</a><a href="#funciones">Funciones</a><a href="#comunidad">Comunidad</a><a href="#privacidad">Privacidad</a><a href="#simbolo">Nuestro símbolo</a>
+    <a href="#como">Cómo funciona</a><a href="#video">Video</a><a href="#funciones">Funciones</a><a href="#comunidad">Comunidad</a><a href="#privacidad">Privacidad</a><a href="#conocimiento">El conocimiento</a><a href="#simbolo">Nuestro símbolo</a>
   </nav>
   <div class="barra-acciones">
     <a class="btn texto" href="./?entrar">Entrar</a>
@@ -193,6 +193,21 @@
     </ol>
   </section>
 
+  <!-- El conocimiento detrás de SuRoute: las cuatro obras que lo fundamentan -->
+  <section class="saber" id="conocimiento" aria-labelledby="saber-t">
+    <p class="saber-kicker">Mucho más que una aplicación</p>
+    <h2 id="saber-t">El conocimiento detrás de SuRoute</h2>
+    <p class="saber-lema">Una filosofía. Una teoría. Un método. Una forma de vivir.</p>
+    <p class="lead">SuRoute nace de cuatro obras que exploran el propósito consciente, la transformación humana y la construcción de una vida con sentido.</p>
+    <ol class="saber-libros">
+      <li class="libro l-1"><span class="libro-n">I · Filosofía</span><b>Propositivismo Episistémico</b><span class="libro-v">Descubre para qué.</span></li>
+      <li class="libro l-2"><span class="libro-n">II · Teoría</span><b>Teoría del Viaje Transformativo</b><span class="libro-v">Comprende por qué.</span></li>
+      <li class="libro l-3"><span class="libro-n">III · Método</span><b>Viaje del senderista</b><span class="libro-v">Aprende cómo.</span></li>
+      <li class="libro l-4"><span class="libro-n">IV · Forma de vivir</span><b>Cumbres conquistadas</b><span class="libro-v">Inspírate en quienes lo hicieron.</span></li>
+    </ol>
+    <p class="saber-cierre">Ahora es tu turno de vivirlo.</p>
+  </section>
+
   <!-- El símbolo -->
   <section class="simbolo" id="simbolo" aria-labelledby="simbolo-t">
     <div class="simbolo-visual" aria-hidden="true">
@@ -202,18 +217,17 @@
       <h2 id="simbolo-t">Nuestro símbolo: el sur en el interior</h2>
       <p class="lead">Un círculo abierto al sur y un punto en el hueco. El punto de partida, la base y un camino que empieza desde adentro hacia afuera.</p>
       <dl class="simbolo-lista">
-        <dt>Máxima simplicidad</dt>
-        <dd>Cumple la regla de «menos es más». El círculo con su punto inferior es limpio y fácil de recordar; no hay nada que distraiga.</dd>
-        <dt>Escalabilidad</dt>
-        <dd>Se ve nítido y reconocible en un cartel grande, en el ícono más pequeño de la app o en la pestaña del navegador.</dd>
-        <dt>Un concepto ingenioso</dt>
-        <dd>Al quitar la montaña y dejar el círculo con el punto al sur, en el interior, transmite punto de partida, ubicación y base, sin ser obvio ni caer en el cliché. Es una metáfora visual elegante y única.</dd>
-        <dt>Tipografía acertada</dt>
-        <dd>La letra sin serifa de «SuRoute» y «SUMMIT ROUTE» es moderna, limpia y geométrica, y acompaña la estética mínima del símbolo.</dd>
-        <dt>Una marca con alma</dt>
-        <dd>Proyecta sofisticación: podría ser una marca de tecnología, de bienestar o de equipo de expedición. No se siente como una app genérica, sino como un producto pensado.</dd>
+        <dt>El círculo</dt>
+        <dd>Tu vida completa: el camino que recorres, con sus tramos, sus caídas y sus regresos. No se cierra, porque una vida en ascenso siempre está en movimiento.</dd>
+        <dt>El punto al sur</dt>
+        <dd>Tu punto de partida. Toda cumbre empieza abajo, en el lugar exacto donde estás hoy, y desde ahí se da el primer paso.</dd>
+        <dt>El sur en el interior</dt>
+        <dd>El camino empieza dentro de ti: en comprender para qué subes y en quién quieres convertirte antes de mirar hacia afuera.</dd>
+        <dt>La abertura</dt>
+        <dd>La salida hacia el mundo: lo que construyes en el camino no se queda contigo, se convierte en lo que puedes aportar a otros.</dd>
+        <dt>SuRoute · Summit Route</dt>
+        <dd>La ruta hacia la cumbre de cada persona: una dirección, un origen y un propósito.</dd>
       </dl>
-      <p class="simbolo-cierre">Comunica dirección, origen y propósito de forma abstracta y poderosa. No hay nada que añadir ni quitar.</p>
       <div class="simbolo-usos" aria-label="El símbolo en distintos usos">
         <span class="uso u-tinta"><i class="m"></i>Tinta</span>
         <span class="uso u-burdeos"><i class="m"></i>Burdeos</span>
@@ -226,6 +240,11 @@
 
   <!-- Cierre -->
   <section class="cierre">
+    <div class="marca-int" lang="en">
+      <p class="mi-nombre">SuRoute</p><p class="mi-sub">Summit Route</p>
+      <p class="mi-lema">Don't just set goals. Choose your summit.<span lang="es">No te pongas solo metas. Elige tu cumbre.</span></p>
+      <p class="mi-lema mi-2">Your life. Your summit. Your journey.<span lang="es">Tu vida. Tu cumbre. Tu camino.</span></p>
+    </div>
     <h2>Planea tu vida y cúmplela,<br>un paso cada día.</h2>
     <p class="lead">Escribe tu cumbre en menos de tres minutos. El primer paso es mañana.</p>
     <div class="acciones">
@@ -264,7 +283,7 @@
   const f = () => b.classList.toggle("con-fondo", scrollY > 8); f(); addEventListener("scroll", f, { passive: true });
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
-  document.querySelectorAll(".como, .bloque, .vida, .privada, .distinto, .simbolo, .cierre").forEach(el => { el.classList.add("aparece"); io.observe(el); });
+  document.querySelectorAll(".como, .bloque, .vida, .privada, .distinto, .saber, .simbolo, .cierre").forEach(el => { el.classList.add("aparece"); io.observe(el); });
 })();
 </script>
 <script>

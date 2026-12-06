@@ -277,3 +277,28 @@ section { padding: clamp(64px, 9vw, 120px) max(20px, calc((100% - var(--ancho)) 
 .proposito em { font-style: italic; color: var(--burdeos); }
 .proposito footer { margin-top: 1rem; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--oro); }
 .proposito blockquote::before { content: ""; display: block; width: 48px; height: 2px; margin: 0 auto 1.4rem; background: var(--oro); }
+
+/* El conocimiento detrás de SuRoute: las cuatro obras, como lomos de libro sobre papel */
+.saber { text-align: center; background: var(--hoja-2); }
+.saber-kicker { margin: 0 0 .4em; font-size: .82rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--oro); }
+.saber-lema { margin: -.2em 0 .8em; font: italic 500 clamp(1.05rem, 1.8vw, 1.3rem)/1.4 var(--font-titulo); color: var(--burdeos); }
+.saber .lead { margin-inline: auto; }
+.saber-libros { list-style: none; margin: clamp(28px, 5vw, 48px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 22px); max-width: 1040px; }
+.libro { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 260px; padding: 26px 20px 22px 26px; text-align: start;
+  border-radius: 4px 14px 14px 4px; color: #F3EDE0; box-shadow: 0 18px 30px -18px rgb(var(--sombra) / .55), inset 6px 0 0 rgb(0 0 0 / .18); }
+.libro::before { content: ""; position: absolute; inset: 14px 14px auto 22px; height: 1px; background: rgb(243 237 224 / .35); }
+.libro b { font: 600 clamp(1.15rem, 1.7vw, 1.4rem)/1.2 var(--font-titulo); text-wrap: balance; }
+.libro-n { font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
+.libro-v { font: italic 500 1rem/1.35 var(--font-titulo); color: #F1D9A8; }
+.l-1 { background: #6B2A1A; } .l-2 { background: #1D4535; } .l-3 { background: #3E5868; } .l-4 { background: #86683A; }
+.saber-cierre { margin: clamp(24px, 4vw, 40px) 0 0; font: 600 clamp(1.2rem, 2.2vw, 1.6rem)/1.3 var(--font-titulo); color: var(--tinta); }
+@media (max-width: 900px) { .saber-libros { grid-template-columns: 1fr 1fr; } .libro { min-height: 210px; } }
+@media (max-width: 480px) { .saber-libros { grid-template-columns: 1fr; } .libro { min-height: 0; } }
+
+/* Mensaje de marca internacional */
+.marca-int { margin: 0 auto clamp(32px, 5vw, 56px); display: grid; gap: 6px; justify-items: center; }
+.mi-nombre { margin: 0; font: 700 clamp(2rem, 4vw, 2.8rem)/1 var(--font-titulo); color: var(--tinta); }
+.mi-sub { margin: 0 0 10px; font-size: .78rem; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--oro); }
+.mi-lema { margin: 0; font: 600 clamp(1.05rem, 2vw, 1.35rem)/1.35 var(--font-titulo); color: var(--burdeos); }
+.mi-lema span { display: block; font: italic 400 .85em/1.4 var(--font-titulo); color: var(--tinta-suave); }
+.mi-2 { margin-top: 8px; }
