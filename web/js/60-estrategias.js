@@ -69,11 +69,9 @@
     s("consciente", "gastar", 12, 30, "gastar_bien", "Gasto consciente", "Ramit Sethi · I Will Teach You to Be Rich", "Ya cubres tus gastos con margen. El siguiente nivel es gastar sin culpa en lo que amas y recortar sin piedad lo que no te importa.",
       ["Elige dos o tres cosas en las que te encanta gastar y dales presupuesto propio.", "Recorta a fondo lo que no te da alegría.", "Automatiza: pago de cuentas, ahorro e inversión el mismo día del sueldo."], "Sigues por debajo del 70 % de gasto ÷ ingreso."),
     s("pagate", "ahorrar", 1, 85, "ahorro_bajo", "Págate primero", "George S. Clason · El hombre más rico de Babilonia", "Hoy apartas el {ahorro_pct} de lo que entra. El ahorro que depende de «lo que sobre» casi nunca llega.",
-      ["Programa una transferencia automática el mismo día que te pagan: empieza con {aporte_inicial}.", "Llévala a una cuenta separada, sin tarjeta, para que no sea fácil gastarla.", "Vive con lo que queda; ajusta la mochila amarilla, no tu ahorro."], "Ahorro + inversión: primero 10 %, luego 20 % de tus ingresos."),
+      ["Programa una transferencia automática el mismo día que te pagan: empieza con {aporte_inicial}.", "Llévala a una cuenta separada, sin tarjeta, para que no sea fácil gastarla.", "Vive con lo que queda; ajusta la mochila amarilla, no tu ahorro.", "Cada mes sube esa transferencia un 1 % de tu ingreso: llegas al 20 % ({roja_ideal} al mes) en {meses_al_20} meses.", "Cada vez que recibas un aumento, la mitad va a ahorro e inversión."], "Ahorro + inversión: primero 10 %, luego 20 % de tus ingresos."),
     s("fondo", "ahorrar", 3, 88, "fondo_bajo", "Fondo de emergencia por escalones", "CFPB · estrategias para el ahorro de emergencia", "Tu fondo cubre {fondo_meses} meses de gastos fijos; para llegar a 3 te faltan {falta_3meses}.",
       ["Escalón 1: un mes de gastos fijos ({gasto_fijo_mes}). Escalón 2: tres meses ({fondo_3}). Escalón 3: seis meses ({fondo_6}).", "Guárdalo en una cuenta de ahorro aparte, que puedas sacar en un día pero no con la tarjeta del diario.", "Úsalo solo para emergencias reales: salud, pérdida de ingreso, daños urgentes. Si lo usas, repónlo primero.", "Lleva ahí primas, bonificaciones y devoluciones de impuestos."], "Fondo de emergencia de 3 meses o más."),
-    s("escalonado", "ahorrar", 12, 60, "ahorro_en_camino", "Ahorro escalonado: sube un punto cada mes", "Richard Thaler y Shlomo Benartzi · Ahorra más mañana", "Pasar de {ahorro_pct} a 20 % de golpe es difícil; subir un punto por mes casi no se siente. Llegarías en {meses_al_20} meses.",
-      ["Cada mes sube en un 1 % de tu ingreso la transferencia automática de ahorro.", "Cada vez que recibas un aumento, la mitad va a ahorro e inversión.", "Meta: {roja_ideal} al mes (20 %)."], "Ahorro + inversión sube un punto por mes."),
     s("previsibles", "ahorrar", 3, 40, "ahorrar_o_gastar", "Bolsillos para los gastos que sí sabes que vienen", "Fondos por objetivo (sinking funds)", "Muchas «emergencias» no lo son: matrícula, SOAT, impuestos, vacaciones, regalos de diciembre. Si los ahorras de a poco, no rompen el mes.",
       ["Haz la lista de los gastos grandes del año y cuánto cuesta cada uno.", "Divide cada valor entre los meses que faltan y apártalo cada mes.", "Crea una meta financiera por cada uno en SuRoute para ver su avance."], "Ningún gasto previsible pagado con deuda o con el fondo de emergencia."),
     s("52semanas", "ahorrar", 12, 30, "ahorrar_fragil", "Reto de las 52 semanas", "Reto popular de ahorro", "Un reto sencillo para crear el hábito: cada semana ahorras un poco más que la anterior.",
@@ -123,26 +121,44 @@
   const e = (id, tipo, valor, titulo) => ({ id, tipo, valor, titulo, activo: true });
   const ESTRES = [e("e1", "sin_ingreso", 0, "Si dejaras de recibir ingresos"), e("e2", "baja_ingreso", 20, "Si tus ingresos bajaran un 20 %"), e("e3", "sube_gasto", 10, "Si tus gastos subieran un 10 %"),
     e("e4", "sube_tasa", 5, "Si las tasas de interés subieran 5 puntos"), e("e5", "gasto_imprevisto", 1, "Si te llegara un gasto imprevisto de un mes de gastos fijos")];
-  /** Escalones hacia la libertad financiera: cada uno aparece solo si el puntaje de salud financiera (0–100) está entre «desde» y «hasta».
-   *  El tipo decide el cálculo (qué se mide, cuánto falta y en cuánto tiempo se llega); el valor es meses, porcentaje o pesos según el tipo. */
-  const TIPOS_ESCALON = { sin_deficit: "Cubrir los gastos sin déficit", fondo: "Fondo de emergencia de… (meses)", ahorro: "Ahorro + inversión del… (%)", deudas_consumo: "Libre de deudas de consumo",
-    deudas_todas: "Libre de todas las deudas", pasivo_vida: "Ingreso pasivo del… (% de tu costo de vida)", pasivo_monto: "Ingreso pasivo de… (pesos al mes)" };
-  const g = (id, titulo, tipo, valor, desde, hasta) => ({ id, titulo, tipo, valor, desde, hasta, nota: "", activo: true });
+  /** Escalones: cada uno es un criterio de la rúbrica. «dim» es la dimensión y «nivel» el nivel al que lleva (2 Frágil, 1 Estable, 0 Sólida);
+   *  «libertad» son los campamentos finales. Se muestran los de los niveles que le faltan a cada dimensión, empezando por la más débil.
+   *  El tipo decide la cifra que se mide (los mismos cortes con que el diagnóstico ubica cada dimensión en la rúbrica). */
+  const TIPOS_ESCALON = { sin_deficit: "Que no salga más de lo que entra", gasto_max: "Gastos ÷ ingreso hasta… (%)", flujo_min: "Lo que queda libre, desde… (%)", mochilas: "Las tres mochilas en su ideal (50/30/20)",
+    ahorro_o_fondo: "Empezar a ahorrar o tener un mes de fondo", ahorro: "Ahorro + inversión desde… (%)", fondo: "Fondo de emergencia de… (meses)",
+    cuotas_max: "Cuotas ÷ ingreso hasta… (%)", endeuda_max: "Lo que debes ÷ lo que tienes, hasta… (%)", deudas_consumo: "Sin deudas de consumo", deudas_todas: "Sin ninguna deuda",
+    neto_pos: "Patrimonio neto por encima de cero", patrimonio_anios: "Patrimonio de… años de ingresos", pasivo_o_metas: "Un ingreso pasivo o la mitad de las metas al día",
+    pasivos_pct: "Ingresos pasivos ÷ ingresos desde… (%)", pasivo_vida: "Ingreso pasivo del… (% de tu costo de vida)", pasivo_monto: "Ingreso pasivo de… (pesos al mes)" };
+  const g = (id, dim, nivel, tipo, valor, titulo) => ({ id, dim, nivel, tipo, valor, titulo, nota: "", activo: true });
   const ESCALONES = [
-    g("g-deficit", "Cubre tus gastos sin déficit", "sin_deficit", 0, 0, 59), g("g-fondo1", "Colchón de 1 mes", "fondo", 1, 0, 59), g("g-aho5", "Aparta el 5 % de lo que entra", "ahorro", 5, 0, 49),
-    g("g-aho10", "Aparta el 10 % de lo que entra", "ahorro", 10, 0, 69), g("g-fondo3", "Colchón de emergencia de 3 meses", "fondo", 3, 0, 79), g("g-consumo", "Libre de deudas de consumo", "deudas_consumo", 0, 0, 100),
-    g("g-aho20", "Aparta el 20 % de lo que entra", "ahorro", 20, 30, 100), g("g-pasivo1", "Tu primer ingreso pasivo", "pasivo_vida", 2, 30, 100), g("g-fondo6", "Fondo de 6 meses", "fondo", 6, 50, 100),
-    g("g-vida10", "10 % de tu vida", "pasivo_vida", 10, 40, 100), g("g-todas", "Libre de todas tus deudas", "deudas_todas", 0, 60, 100), g("g-vida25", "25 % de tu vida", "pasivo_vida", 25, 50, 100),
-    g("g-aho30", "Aparta el 30 % de lo que entra", "ahorro", 30, 70, 100), g("g-vida50", "50 % de tu vida", "pasivo_vida", 50, 70, 100), g("g-vida75", "75 % de tu vida", "pasivo_vida", 75, 80, 100),
-    g("g-libertad", "Libertad: 100 % de tu vida", "pasivo_vida", 100, 60, 100),
+    g("e-g2", "gastar", 2, "sin_deficit", 0, "Que no salga más de lo que entra"),
+    g("e-g1a", "gastar", 1, "gasto_max", 85, "Gasta hasta el 85 % de lo que entra"), g("e-g1b", "gastar", 1, "flujo_min", 5, "Que te quede libre al menos el 5 %"),
+    g("e-g0a", "gastar", 0, "gasto_max", 70, "Gasta hasta el 70 % de lo que entra"), g("e-g0b", "gastar", 0, "flujo_min", 10, "Que te quede libre el 10 % o más"), g("e-g0c", "gastar", 0, "mochilas", 0, "Tus tres mochilas en su ideal (50/30/20)"),
+    g("e-a2", "ahorrar", 2, "ahorro_o_fondo", 0, "Empieza a apartar algo cada mes"),
+    g("e-a1a", "ahorrar", 1, "ahorro", 10, "Aparta el 10 % de lo que entra"), g("e-a1b", "ahorrar", 1, "fondo", 1, "Colchón de 1 mes"),
+    g("e-a0a", "ahorrar", 0, "ahorro", 20, "Aparta el 20 % de lo que entra"), g("e-a0b", "ahorrar", 0, "fondo", 3, "Fondo de emergencia de 3 meses"),
+    g("e-d2a", "deber", 2, "cuotas_max", 40, "Cuotas hasta el 40 % de tu ingreso"), g("e-d2b", "deber", 2, "endeuda_max", 100, "Que debas menos de lo que tienes"),
+    g("e-d1a", "deber", 1, "cuotas_max", 30, "Cuotas hasta el 30 % de tu ingreso"), g("e-d1b", "deber", 1, "endeuda_max", 50, "Que debas hasta la mitad de lo que tienes"),
+    g("e-d0a", "deber", 0, "deudas_consumo", 0, "Libre de deudas de consumo"), g("e-d0b", "deber", 0, "endeuda_max", 30, "Que debas hasta el 30 % de lo que tienes"),
+    g("e-c2", "crecer", 2, "neto_pos", 0, "Patrimonio por encima de cero"),
+    g("e-c1a", "crecer", 1, "patrimonio_anios", 0.5, "Patrimonio de medio año de ingresos"), g("e-c1b", "crecer", 1, "pasivo_o_metas", 0, "Un primer ingreso pasivo o tus metas al día"),
+    g("e-c0a", "crecer", 0, "patrimonio_anios", 1, "Patrimonio de un año de ingresos"), g("e-c0b", "crecer", 0, "pasivos_pct", 10, "Que el 10 % de tus ingresos llegue sin tu tiempo"),
+    g("e-l1", "libertad", 0, "pasivos_pct", 20, "Dinero que trabaja: el 20 % de tus ingresos sin tu tiempo"), g("e-l2", "libertad", 0, "pasivo_vida", 100, "Cumbre: tus rentas pagan tu vida"),
   ];
-  const BASE = { estrategias: ESTRATEGIAS, compromisos: COMPROMISOS, estres: ESTRES, escalones: ESCALONES };
+  /** Cada estrategia apunta a los niveles de su dimensión en la rúbrica donde sirve (3 Vulnerable … 0 Sólida) y trae su compromiso. */
+  const NIV = { deficit: [3], "base-cero": [2, 3], kakebo: [1, 2], amarilla: [1, 2, 3], hormiga: [1, 2, 3], fijos: [1, 2, 3], horas: [1, 2], consciente: [0], pagate: [1, 2, 3], fondo: [1, 2, 3],
+    previsibles: [1, 2], "52semanas": [2, 3], excedente: [0, 1, 2, 3], "metodo-deuda": [1, 2, 3], congela: [2, 3], renegocia: [1, 2, 3], capital: [1, 2], "cuota-liberada": [0, 1, 2, 3],
+    smart: [1, 2, 3], pasivo: [1, 2], invierte: [0, 1], fuentes: [1, 2, 3], seguros: [0, 1, 2, 3], revision: [0, 1, 2, 3] };
+  const COMP_DE = { deficit: "c-deficit", congela: "c-deudas-nuevas", fondo: "c-fondo", "metodo-deuda": "c-abono", pagate: "c-pagate", amarilla: "c-amarilla", renegocia: "c-banco",
+    "base-cero": "c-registro", smart: "c-metas", hormiga: "c-hormiga", pasivo: "c-aprender", revision: "c-revision" };
+  ESTRATEGIAS.forEach(x => { x.niveles = NIV[x.id] || [1, 2, 3]; const k2 = COMPROMISOS.find(y => y.id === COMP_DE[x.id]); x.compromiso = k2 ? { texto: k2.texto, frec: k2.frec, meta: k2.meta } : null; });
+  const BASE = { estrategias: ESTRATEGIAS, estres: ESTRES, escalones: ESCALONES };
 
   /* ---------- Lo guardado por la moderación (tabla fin_contenido) ---------- */
   const CACHE = "suroute-fin-contenido";
   let guardado = (() => { try { return JSON.parse(localStorage.getItem(CACHE) || "{}") || {}; } catch { return {}; } })();
   const lista = k => Array.isArray(guardado[k]) && guardado[k].length ? guardado[k] : BASE[k];
-  window.finContenido = { BASE, VARS, CUANDO, DIMS, TIPOS_ESTRES, TIPOS_ESCALON, lista, personalizado: k => Array.isArray(guardado[k]) && guardado[k].length > 0 };
+  window.finContenido = { BASE, VARS, CUANDO, DIMS, TIPOS_ESTRES, TIPOS_ESCALON, NIVEL_TXT: ["Sólida", "Estable", "Frágil", "Vulnerable"], lista, personalizado: k => Array.isArray(guardado[k]) && guardado[k].length > 0 };
   async function cargar() {
     try { const sb = Store?.nube?.sb; if (!sb) return; const { data, error } = await sb.from("fin_contenido").select("clave, valor"); if (error || !data) return;
       guardado = Object.fromEntries(data.map(x => [x.clave, x.valor])); try { localStorage.setItem(CACHE, JSON.stringify(guardado)); } catch { /* sin almacenamiento */ } } catch { /* sin conexión: queda lo que había */ }
@@ -160,12 +176,25 @@
   /* ---------- Aplicar a las cifras de una persona ---------- */
   const llenar = (t, c) => String(t || "").replace(/\{(\w+)\}/g, (m, v) => VARS[v] ? (() => { try { return VARS[v][1](c); } catch { return ""; } })() : m);
   const aplica = (x, c) => { if (x.activo === false) return false; const f = CUANDO[x.cuando]?.[1]; try { return f ? f(c) : false; } catch { return false; } };
+  const NIVEL_TXT = ["Sólida", "Estable", "Frágil", "Vulnerable"];
+  /** Si la estrategia sirve para el nivel en que está su dimensión (y su condición extra se cumple). */
+  const sirve = (x, c) => aplica(x, c) && (!Array.isArray(x.niveles) || !x.niveles.length || x.niveles.map(Number).includes(c.niv?.[x.dim]));
+  /** Primero la dimensión más débil de la rúbrica (nivel más bajo y menor puntaje), luego la prioridad. */
+  const orden = c => (a, b) => (c.niv?.[b.dim] ?? 0) - (c.niv?.[a.dim] ?? 0) || (c.pdim?.[a.dim] ?? 0) - (c.pdim?.[b.dim] ?? 0) || (b.prio || 0) - (a.prio || 0);
+  const elegidas = c => lista("estrategias").filter(x => sirve(x, c)).sort(orden(c));
   window.estrategiasFin = c => {
-    const xs = lista("estrategias").filter(x => aplica(x, c)).map(x => ({ ...x, por: llenar(x.por, c), pasos: (x.pasos || []).map(p => llenar(p, c)), mide: llenar(x.mide, c) }))
-      .sort((a, b) => (b.prio || 0) - (a.prio || 0));
+    const xs = elegidas(c).map(x => { const n = c.niv?.[x.dim]; return { ...x, por: llenar(x.por, c), pasos: (x.pasos || []).map(p => llenar(p, c)), mide: llenar(x.mide, c), compromiso: x.compromiso?.texto ? { ...x.compromiso, texto: llenar(x.compromiso.texto, c), meta: llenar(x.compromiso.meta, c) } : null,
+      rub: n == null ? "" : n === 0 ? `${DIMS[x.dim]} · para mantenerte en Sólida` : `${DIMS[x.dim]} · de ${NIVEL_TXT[n]} a ${NIVEL_TXT[n - 1]}` }; });
     return [1, 3, 12].map(h => [h, xs.filter(x => Number(x.h) === h).slice(0, 3)]);
   };
-  window.compromisosFin = c => lista("compromisos").filter(x => aplica(x, c)).sort((a, b) => (b.prio || 0) - (a.prio || 0)).slice(0, 5).map(x => ({ texto: llenar(x.texto, c), frec: x.frec, meta: llenar(x.meta, c) }));
+  /** Los compromisos salen de las estrategias elegidas (cada una trae el suyo), en el mismo orden de la rúbrica. */
+  window.compromisosFin = c => {
+    const visibles = new Set(window.estrategiasFin(c).flatMap(([, xs]) => xs.map(x => x.id)));
+    const xs = elegidas(c).filter(x => visibles.has(x.id) && x.compromiso?.texto);
+    const rev = lista("estrategias").find(x => x.id === "revision" && x.compromiso?.texto && aplica(x, c));
+    const out = xs.slice(0, 5); if (rev && !out.includes(rev)) out.push(rev);
+    return out.map(x => ({ texto: llenar(x.compromiso.texto, c), frec: x.compromiso.frec, meta: llenar(x.compromiso.meta, c) }));
+  };
   /** Cada escenario: [título, qué pasaría, estado ok | medio | bajo]. */
   window.estresFin = c => lista("estres").filter(x => x.activo !== false && (x.tipo !== "sube_tasa" || c.nDeudas > 0)).map(x => {
     const v = Number(x.valor) || 0, libre = f => f >= 0;

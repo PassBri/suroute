@@ -6,8 +6,8 @@
  * en la tabla fin_contenido; «Restaurar» vuelve a lo precargado en la app. Los textos admiten {variables}.
  * ========================================================================= */
 (function () {
-  const TIPOS = [["estrategias", "Estrategias del plan de acción"], ["compromisos", "Compromisos"], ["estres", "Pruebas de resistencia"], ["escalones", "Escalones hacia la libertad"]];
-  const EDF = { tipo: "estrategias", lista: null, sucio: false, abierto: null, ocupado: false };
+  const TIPOS = [["escalones", "Escalones de la rúbrica"], ["estrategias", "Estrategias y compromisos"], ["estres", "Pruebas de resistencia"]];
+  const EDF = { tipo: "escalones", lista: null, sucio: false, abierto: null, ocupado: false };
   const F = () => window.finContenido;
   const copia = x => JSON.parse(JSON.stringify(x));
   const cargarLista = () => { EDF.lista = copia(F().lista(EDF.tipo)); EDF.sucio = false; EDF.abierto = null; };
@@ -25,11 +25,14 @@
       <div class="edf-fila">${campo2("Dimensión", `<select data-edf="${i}|dim">${opts(Object.entries(f.DIMS), x.dim)}</select>`)}
         ${campo2("Horizonte", `<select data-edf="${i}|h">${opts([[1, "Este mes"], [3, "3 meses"], [12, "12 meses"]], x.h)}</select>`)}
         ${campo2("Prioridad", `<input type="number" min="0" max="200" data-edf="${i}|prio" value="${Number(x.prio) || 0}">`, "Más alta = sale primero")}</div>
-      ${campo2("Cuándo aplica", `<select data-edf="${i}|cuando">${opts(cuando, x.cuando)}</select>`)}
+      <fieldset class="edf-niveles"><legend>Para qué nivel de su dimensión en la rúbrica</legend>${f.NIVEL_TXT.map((t, n) => `<label><input type="checkbox" data-edf="${i}|niv${n}" ${(x.niveles || [1, 2, 3]).map(Number).includes(n) ? "checked" : ""}> ${t}</label>`).join("")}</fieldset>
+      ${campo2("Condición extra (opcional)", `<select data-edf="${i}|cuando">${opts(cuando, x.cuando)}</select>`, "«Siempre» si basta con el nivel de la rúbrica")}
       ${campo2("Por qué (con sus cifras)", txt(i, "por", x.por, 3))}
       ${campo2("Pasos", `<textarea data-edf="${i}|pasos" rows="5">${esc((x.pasos || []).join("\n"))}</textarea>`, "Un paso por línea")}
       ${campo2("Sabrás que funciona cuando…", txt(i, "mide", x.mide))}
-      ${campo2("Fuente", txt(i, "fuente", x.fuente))}`;
+      ${campo2("Fuente", txt(i, "fuente", x.fuente))}
+      ${campo2("Su compromiso: me comprometo a…", `<textarea data-edf="${i}|comp_texto" rows="2">${esc(x.compromiso?.texto ?? "")}</textarea>`, "Sale en «Mis compromisos» cuando esta estrategia aparece en el plan")}
+      <div class="edf-fila">${campo2("Cada cuánto", `<input data-edf="${i}|comp_frec" value="${esc(x.compromiso?.frec ?? "")}">`)}${campo2("Meta del compromiso", `<input data-edf="${i}|comp_meta" value="${esc(x.compromiso?.meta ?? "")}">`)}</div>`;
     else if (EDF.tipo === "compromisos") cuerpoF = `
       ${campo2("Me comprometo a…", txt(i, "texto", x.texto, 2))}
       <div class="edf-fila">${campo2("Cada cuánto", txt(i, "frec", x.frec))}${campo2("Meta", txt(i, "meta", x.meta))}
@@ -37,18 +40,18 @@
       ${campo2("Cuándo aplica", `<select data-edf="${i}|cuando">${opts(cuando, x.cuando)}</select>`)}`;
     else if (EDF.tipo === "escalones") cuerpoF = `
       ${campo2("Título del escalón", txt(i, "titulo", x.titulo))}
+      <div class="edf-fila">${campo2("Dimensión de la rúbrica", `<select data-edf="${i}|dim">${opts([...Object.entries(f.DIMS), ["libertad", "La cumbre: libertad financiera"]], x.dim)}</select>`)}
+        ${campo2("Lleva al nivel", `<select data-edf="${i}|nivel">${opts([[2, "Frágil"], [1, "Estable"], [0, "Sólida"]], x.nivel)}</select>`, "En la cumbre no cuenta")}</div>
       <div class="edf-fila">${campo2("Qué mide", `<select data-edf="${i}|tipo">${opts(Object.entries(f.TIPOS_ESCALON), x.tipo)}</select>`)}
-        ${campo2("Valor", `<input type="number" min="0" step="0.5" data-edf="${i}|valor" value="${Number(x.valor) || 0}">`, "Meses, porcentaje o pesos según lo que mide")}</div>
-      <div class="edf-fila">${campo2("Se muestra desde el puntaje", `<input type="number" min="0" max="100" data-edf="${i}|desde" value="${Number(x.desde) || 0}">`)}
-        ${campo2("hasta el puntaje", `<input type="number" min="0" max="100" data-edf="${i}|hasta" value="${x.hasta == null ? 100 : Number(x.hasta)}">`, "Puntaje de salud financiera de 0 a 100: Vulnerable bajo 40, Frágil 40–59, Estable 60–79, Sólida 80 o más")}</div>
+        ${campo2("Valor", `<input type="number" min="0" step="0.5" data-edf="${i}|valor" value="${Number(x.valor) || 0}">`, "Meses, porcentaje, años o pesos según lo que mide. Para que coincida con la rúbrica, usa sus mismos cortes")}</div>
       ${campo2("Nota (opcional)", txt(i, "nota", x.nota, 2), "Un consejo corto que se muestra bajo el escalón")}`;
     else cuerpoF = `
       ${campo2("Título del escenario", txt(i, "titulo", x.titulo))}
       <div class="edf-fila">${campo2("Tipo de prueba", `<select data-edf="${i}|tipo">${opts(Object.entries(f.TIPOS_ESTRES), x.tipo)}</select>`)}
         ${campo2("Valor", `<input type="number" min="0" max="100" step="0.5" data-edf="${i}|valor" value="${Number(x.valor) || 0}">`, "Porcentaje, puntos o meses según el tipo")}</div>`;
-    const titulo = x.titulo || x.texto || "(sin texto)", chips = EDF.tipo === "estrategias" ? `<small>${esc(f.DIMS[x.dim] || "")} · ${({ 1: "este mes", 3: "3 meses", 12: "12 meses" })[x.h] || ""} · prioridad ${x.prio || 0}</small>`
+    const titulo = x.titulo || x.texto || "(sin texto)", chips = EDF.tipo === "estrategias" ? `<small>${esc(f.DIMS[x.dim] || "")} · ${(x.niveles || [1, 2, 3]).map(n => f.NIVEL_TXT[n]).join(", ")} · ${({ 1: "este mes", 3: "3 meses", 12: "12 meses" })[x.h] || ""} · prioridad ${x.prio || 0}</small>`
       : EDF.tipo === "compromisos" ? `<small>prioridad ${x.prio || 0} · ${esc(f.CUANDO[x.cuando]?.[0] || "")}</small>`
-      : EDF.tipo === "escalones" ? `<small>${esc(f.TIPOS_ESCALON[x.tipo] || "")} · puntaje ${Number(x.desde) || 0} a ${x.hasta == null ? 100 : Number(x.hasta)}</small>` : `<small>${esc(f.TIPOS_ESTRES[x.tipo] || "")}</small>`;
+      : EDF.tipo === "escalones" ? `<small>${esc(x.dim === "libertad" ? "La cumbre" : (f.DIMS[x.dim] || "") + " → " + (f.NIVEL_TXT[x.nivel] || ""))} · ${esc(f.TIPOS_ESCALON[x.tipo] || "")}</small>` : `<small>${esc(f.TIPOS_ESTRES[x.tipo] || "")}</small>`;
     return `<details class="edf-item${x.activo === false ? " inactivo" : ""}" ${EDF.abierto === i ? "open" : ""} data-edf-i="${i}">
       <summary><span><b>${esc(titulo)}</b>${chips}</span>${x.activo === false ? `<em>Inactiva</em>` : ""}${ic("abajo")}</summary>
       <div class="edf-form">${activo}${cuerpoF}
@@ -60,7 +63,7 @@
     if (!EDF.lista) cargarLista();
     const pers = f.personalizado(EDF.tipo);
     const vars = Object.entries(f.VARS).map(([k, [t]]) => `<li><code>{${k}}</code><span>${esc(t)}</span></li>`).join("");
-    return hoja(`<p class="suave" style="margin-top:0">Lo que edites aquí cambia el diagnóstico de todas las personas: su plan de acción, sus compromisos, sus pruebas de resistencia y sus escalones hacia la libertad (cada escalón aparece según el puntaje de salud financiera). Cada elemento aparece solo cuando se cumple su condición «Cuándo aplica».</p>
+    return hoja(`<p class="suave" style="margin-top:0">Lo que edites aquí cambia el diagnóstico de todas las personas: sus escalones y su plan de acción, todo atado a la rúbrica de evaluación: cada escalón es un criterio para subir de nivel en una dimensión y cada estrategia se elige por el nivel de su dimensión (y trae su compromiso). Además, cada elemento aparece solo cuando se cumple su condición «Cuándo aplica».</p>
       <div class="mod-tabs" role="tablist">${TIPOS.map(([k, t]) => `<button role="tab" aria-selected="${EDF.tipo === k}" data-acc="edfTipo" data-arg="${k}">${t}</button>`).join("")}</div>
       <div class="edf-barra"><span class="edf-estado ${pers ? "pers" : ""}">${pers ? "Personalizado" : "Predeterminado"} · ${EDF.lista.length} ${EDF.lista.length === 1 ? "elemento" : "elementos"}${EDF.sucio ? " · <b>cambios sin guardar</b>" : ""}</span>
         <button class="btn mini" data-acc="edfAgregar">${ic("mas")} Agregar</button>
@@ -88,7 +91,9 @@
   const alCambiar = e => {
     const el = e.target.closest?.("[data-edf]"); if (!el || !EDF.lista) return;
     const [i, k] = el.dataset.edf.split("|"), x = EDF.lista[Number(i)]; if (!x) return;
-    x[k] = k === "activo" ? el.checked : k === "pasos" ? el.value.split("\n").map(t => t.trim()).filter(Boolean) : ["h", "prio", "valor", "desde", "hasta"].includes(k) ? Number(el.value) : el.value;
+    if (/^niv\d$/.test(k)) { const n = Number(k[3]), set = new Set((x.niveles || [1, 2, 3]).map(Number)); el.checked ? set.add(n) : set.delete(n); x.niveles = [...set].sort(); }
+    else if (k.startsWith("comp_")) { x.compromiso = { texto: "", frec: "", meta: "", ...(x.compromiso || {}) }; x.compromiso[k.slice(5)] = el.value; }
+    else x[k] = k === "activo" ? el.checked : k === "pasos" ? el.value.split("\n").map(t => t.trim()).filter(Boolean) : ["h", "prio", "valor", "nivel"].includes(k) ? Number(el.value) : el.value;
     EDF.abierto = Number(i);
     if (!EDF.sucio) { EDF.sucio = true; const b = document.querySelector('[data-acc="edfGuardar"]'); if (b) b.disabled = false; const r = document.querySelector('[data-acc="edfRestaurar"]'); if (r) r.disabled = false;
       const s = document.querySelector(".edf-estado"); if (s && !s.innerHTML.includes("sin guardar")) s.insertAdjacentHTML("beforeend", " · <b>cambios sin guardar</b>"); }
@@ -101,8 +106,8 @@
     edfAbrirEscalones() { EDF.tipo = "escalones"; cargarLista(); ir("finanzas", "contenido"); },
     edfTipo(_, k) { if (k === EDF.tipo || !confirmarSalir()) return; EDF.tipo = k; cargarLista(); pintarDetalle(); },
     edfAgregar() {
-      const base = EDF.tipo === "estrategias" ? { dim: "gastar", h: 1, prio: 50, cuando: "siempre", titulo: "Nueva estrategia", fuente: "", por: "", pasos: [], mide: "" }
-        : EDF.tipo === "compromisos" ? { prio: 50, cuando: "siempre", texto: "Nuevo compromiso", frec: "Cada mes", meta: "" } : EDF.tipo === "escalones" ? { tipo: "pasivo_vida", valor: 10, desde: 0, hasta: 100, nota: "", titulo: "Nuevo escalón" } : { tipo: "baja_ingreso", valor: 10, titulo: "Nuevo escenario" };
+      const base = EDF.tipo === "estrategias" ? { dim: "gastar", h: 1, prio: 50, cuando: "siempre", niveles: [1, 2, 3], titulo: "Nueva estrategia", fuente: "", por: "", pasos: [], mide: "", compromiso: { texto: "", frec: "Cada mes", meta: "" } }
+        : EDF.tipo === "compromisos" ? { prio: 50, cuando: "siempre", texto: "Nuevo compromiso", frec: "Cada mes", meta: "" } : EDF.tipo === "escalones" ? { dim: "ahorrar", nivel: 1, tipo: "ahorro", valor: 10, nota: "", titulo: "Nuevo escalón" } : { tipo: "baja_ingreso", valor: 10, titulo: "Nuevo escenario" };
       EDF.lista.unshift({ id: nuevoId(), activo: true, ...base }); EDF.abierto = 0; EDF.sucio = true; pintarDetalle();
     },
     edfDuplicar(_, i) { const x = EDF.lista[Number(i)]; if (!x) return; EDF.lista.splice(Number(i) + 1, 0, { ...copia(x), id: nuevoId(), titulo: x.titulo ? x.titulo + " (copia)" : x.titulo }); EDF.abierto = Number(i) + 1; EDF.sucio = true; pintarDetalle(); },

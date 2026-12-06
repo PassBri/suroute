@@ -22,7 +22,7 @@
     i("s-esencial", "servicio", "s-esencial", "unico", 300000, "Esencial", ["Armamos juntos tu Brújula de la Cima", "Tu plan de acción para los próximos 90 días", "1 mes de Cima incluido"], { duracion: "Sesión de 90 min" }),
     i("s-integral", "servicio", "s-integral", "unico", 600000, "Integral", ["Todo lo del Esencial", "Tu informe de Ascenso Financiero, explicado", "1 sesión de seguimiento", "1 mes de Expedición incluido"], { duracion: "Sesión de 2 horas", destacado: true }),
     i("s-acomp", "servicio", "s-acomp", "unico", 1500000, "Acompañamiento", ["3 sesiones uno a uno", "Seguimiento por WhatsApp durante el mes", "Tu informe de Ascenso Financiero", "3 meses de Expedición incluidos"], { duracion: "Un mes completo" }),
-    i("g-master", "grupal", "g-master", "unico", 50000, "Masterclass en línea", ["Introducción al método Ruta a la Cima", "Recorrido guiado por SuRoute"], { duracion: "1 hora" }),
+    i("g-master", "grupal", "g-master", "unico", 100000, "Masterclass en línea", ["Introducción al método Ruta a la Cima", "Recorrido guiado por SuRoute"], { duracion: "1 hora" }),
     i("g-taller", "grupal", "g-taller", "unico", 150000, "Taller en vivo", ["Sales con tu Brújula lista", "1 mes de Cima incluido"], { duracion: "3 horas · de 6 a 10 personas" }),
     i("g-seguim", "grupal", "g-seguim", "unico", 150000, "Sesión de seguimiento", ["Revisamos tu avance", "Ajustamos tu ruta"], { duracion: "60 min" }),
   ];

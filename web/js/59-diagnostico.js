@@ -208,7 +208,7 @@
       const ord = { avalancha: (a, b) => b.r - a.r || a.b - b.b, bola: (a, b) => a.b - b.b, flujo: (a, b) => (a.min > 0 ? a.b / a.min : Infinity) - (b.min > 0 ? b.b / b.min : Infinity) || b.r - a.r,
         hibrido: (a, b) => { const q = d => d.b <= 3 * (d.min + Math.max(0, ex)); return (q(b) - q(a)) || (q(a) ? a.b - b.b : b.r - a.r || a.b - b.b); }, propio: (a, b) => a.k - b.k }[dd.metodo] || ((a, b) => b.r - a.r);
       return xs.sort(ord)[0]?.x || null; })();
-    const c = { niv: Object.fromEntries(dims.map(x => [x.k, x.idx])), ingM, gastoIng: r.gastoIng ?? 0, deficitM, amarilla, excesoAm, excesoVe, vivienda: (s.cat["gas:hogar"] || 0) / s.ing,
+    const c = { niv: Object.fromEntries(dims.map(x => [x.k, x.idx])), pdim: Object.fromEntries(dims.map(x => [x.k, x.p])), ingM, gastoIng: r.gastoIng ?? 0, deficitM, amarilla, excesoAm, excesoVe, vivienda: (s.cat["gas:hogar"] || 0) / s.ing,
       hormiga, hormigaM: M(s.cat["gas:hormiga"] || 0), suscM: M(s.cat["gas:suscripciones"] || 0), cons: r.tasaConstruye ?? 0, construyeM, fondo: r.fondo ?? 0, fijosM, emergencia, falta1, falta3,
       malas: malas.length, nDeudas: deudas.length, deudaTotal: r.pasivos || 0, libreEn: plan?.meses ? mesesDespues(plan.meses) : null, metodo: dd.metodo, objetivo: objetivo?.nombre, extra: Number(dd.extra) || 0,
       dti: r.dti ?? 0, endeuda: Number.isFinite(r.endeuda) ? r.endeuda ?? 0 : 1, cara: cara?.nombre, tasaCara: Number(cara?.tasa) || 0,
@@ -241,7 +241,7 @@
     const capHoy = pasivoM * 12 / 0.04, aPlan = Math.max(construyeM, 0.2 * ingM);
     const mesesA = (obj, aporte) => { if (capHoy >= obj) return 0; if (aporte <= 0) return Infinity; let c = capHoy, n = 0; while (c < obj && n < 600) { c = c * (1 + 0.04 / 12) + aporte; n++; } return c >= obj ? n : Infinity; };
     const cuando = n => n === 0 ? "ya" : !Number.isFinite(n) ? "más de 50 años" : n < 24 ? `en ${n} ${n === 1 ? "mes" : "meses"}` : `en ${Math.round(n / 12)} años`;
-    const mil = v => Math.max(10000, Math.round(v / 10000) * 10000);
+    const mil = v => Math.max(10000, Math.round(v / 10000) * 10000), N1d = x => (x || 0).toLocaleString("es", { maximumFractionDigits: 1 });
     // El catálogo de escalones (editable en Moderación, tabla fin_contenido): solo los que corresponden a tu puntaje de salud financiera
     const totalDeudas = deudas.reduce((a, x) => a + x.actual, 0), nivTxt = nivelG?.[1] || "";
     const escPasivo = (t, mes) => { const cap = mes * 12 / 0.04, nR = mesesA(cap, construyeM), nP = mesesA(cap, aPlan);
@@ -261,13 +261,29 @@
           ritmo: plan?.meses ? `Con tu plan de pagos: ${cuando(plan.meses)}` : "Arma tu plan en Salir de deudas para ver la fecha", plan: "", ok: false } : { t, mes: "No tienes deudas de consumo", cap: "", ritmo: "", plan: "", ok: true };
         case "deudas_todas": return deudas.length ? { t, mes: `Se liberan ${plata(Math.round(deudas.reduce((a, x) => a + (Number(x.minimo) || 0), 0)))} al mes en cuotas`, cap: `Debes ${plata(Math.round(totalDeudas))}`,
           ritmo: plan?.meses ? `Con tu plan de pagos: ${cuando(plan.meses)}` : "Arma tu plan en Salir de deudas para ver la fecha", plan: "", ok: false } : { t, mes: "No tienes deudas", cap: "", ritmo: "", plan: "", ok: true };
+        case "gasto_max": { const ok = gi <= v / 100; return { t, mes: `Hoy tus gastos son el ${P(gi)} de lo que entra`, cap: `Meta: ${v} % o menos${ok ? "" : ` · baja ${plata(Math.round((gi - v / 100) * ingM))} al mes`}`, ritmo: "", plan: "", ok }; }
+        case "flujo_min": { const ok = fl >= v / 100; return { t, mes: `Hoy te queda libre el ${P(Math.max(0, fl))} de lo que entra`, cap: `Meta: ${v} % o más${ok ? "" : ` · te faltan ${plata(Math.round((v / 100 - fl) * ingM))} al mes`}`, ritmo: "", plan: "", ok }; }
+        case "mochilas": return { t, mes: `Verde ${P(verde)} · amarilla ${P(amarilla)} · roja ${P(roja)}`, cap: "Ideal: verde hasta 50 %, amarilla hasta 30 % y roja desde 20 %", ritmo: "", plan: "", ok: penal <= 0.05 };
+        case "ahorro_o_fondo": return { t, mes: `Hoy apartas el ${P(cons)} y tu fondo cubre ${N1d(fo)} ${fo === 1 ? "mes" : "meses"}`, cap: "Meta: apartar algo cada mes o tener un mes de fondo", ritmo: "", plan: "", ok: cons > 0.005 || fo >= 1 };
+        case "cuotas_max": return deudas.length ? { t, mes: `Tus cuotas son el ${P(dti)} de tu ingreso`, cap: `Meta: ${v} % o menos`, ritmo: "", plan: "", ok: dti <= v / 100 } : { t, mes: "No tienes deudas", cap: "", ritmo: "", plan: "", ok: true };
+        case "endeuda_max": return deudas.length ? { t, mes: Number.isFinite(en) ? `Debes el ${P(en)} de lo que tienes` : "Debes más de lo que tienes", cap: `Meta: ${v} % o menos`, ritmo: "", plan: "", ok: en <= v / 100 } : { t, mes: "No tienes deudas", cap: "", ritmo: "", plan: "", ok: true };
+        case "neto_pos": return { t, mes: `Tu patrimonio neto: ${plata(Math.round(r.neto))}`, cap: "Meta: por encima de cero", ritmo: "", plan: "", ok: r.neto > 0 };
+        case "patrimonio_anios": { const ok = (ni ?? 0) >= v, falta = v * ingM * 12 - r.neto, sube = construyeM + amort(1) / 12;
+          return { t, mes: `Tu patrimonio equivale a ${N1d(ni ?? 0)} años de ingresos`, cap: `Meta: ${N1d(v)} ${v === 1 ? "año" : "años"} (${plata(Math.round(v * ingM * 12))})`,
+            ritmo: ok ? "" : sube > 0 ? `A tu ritmo (ahorro, inversión y lo que bajan tus deudas): ${cuando(Math.ceil(falta / sube))}` : "Hoy tu patrimonio no está creciendo", plan: "", ok }; }
+        case "pasivo_o_metas": return { t, mes: `Ingresos pasivos: ${P(pa)} · metas al día: ${metasBien} de ${metas.length}`, cap: "Meta: un primer ingreso pasivo o la mitad de tus metas al día", ritmo: "", plan: "", ok: pa > 0 || (metas.length > 0 && metasBien * 2 >= metas.length) };
+        case "pasivos_pct": return v > 0 && ingM > 0 ? escPasivo(t, ingM * v / 100) : null;
         case "pasivo_vida": return vidaLib > 0 && v > 0 ? escPasivo(t, v < 5 ? mil(vidaLib * v / 100) : vidaLib * v / 100) : null;
         case "pasivo_monto": return v > 0 ? escPasivo(t, v) : null;
         default: return null;
       } };
-    const escalones = (window.finContenido?.lista("escalones") || []).filter(x => x.activo !== false && isf >= (Number(x.desde) || 0) && isf <= (x.hasta == null || x.hasta === "" ? 100 : Number(x.hasta)))
-      .map(x => { const e = escalon(x); if (e && x.nota) e.nota = esc(x.nota); return e; }).filter(Boolean);
-    const ruta = { hitos: hitos.slice(0, 10), escenarios, escalones, pasivoM, vidaM: vidaLib, isf, nivTxt };
+    // Los escalones de cada dimensión: los criterios de los niveles que le faltan, de la dimensión más débil a la más fuerte; al final, la cumbre
+    const cat = (window.finContenido?.lista("escalones") || []).filter(x => x.activo !== false && x.dim);
+    const hacer = x => { const e = escalon(x); if (e && x.nota) e.nota = esc(x.nota); return e; };
+    const escalones = [...dims].sort((a, b) => b.idx - a.idx || a.p - b.p).map(d => ({ k: d.k, t: d.t, idx: d.idx, p: d.p,
+      pasos: d.idx === 0 ? [] : Array.from({ length: d.idx }, (_, j) => d.idx - 1 - j).map(n => ({ nivel: n, items: cat.filter(x => x.dim === d.k && Number(x.nivel) === n).map(hacer).filter(Boolean) })).filter(x => x.items.length) }));
+    const cumbre = cat.filter(x => x.dim === "libertad").map(hacer).filter(Boolean);
+    const ruta = { hitos: hitos.slice(0, 10), escenarios, escalones, cumbre, pasivoM, vidaM: vidaLib, isf, nivTxt };
     const extra = { conf, tendencia, mejor, peor, nomM, cvIng, cvGas, fuentes, mochilas, cats, estres, deudaInfo, metas, margen, aporteMetas, revision, compromisos, estrategias, ruta };
 
     return { r, dims, etapa, enCumbre, cumple, resumen, fortalezas, alertas, txt, plan: { ya, tres, anio }, numLibertad, proy, proy20, construyeM, ingM, nivelG, isf, extra };
@@ -323,22 +339,26 @@
         <p class="dx-ayuda">${e.metas.some(m => m.irreal) ? "Las metas con fecha irreal piden todo de una vez y no se cuentan: muévelas a una fecha alcanzable. " : ""}${e.aporteMetas ? (e.aporteMetas <= e.margen ? `Tus metas piden ${plata(Math.round(e.aporteMetas))} al mes y tu margen (ahorro + lo libre) es de ${plata(Math.round(e.margen))}: caben.` : `Tus metas piden ${plata(Math.round(e.aporteMetas))} al mes, pero tu margen es de ${plata(Math.round(e.margen))}: ajusta fechas o prioriza una.`) : ""}</p>` : ""}`; })()}
 ⟦plan⟧      ${(() => { const e = d.extra, H = { 1: "Este mes", 3: "En los próximos 3 meses", 12: "En los próximos 12 meses" };
         const plan = e.estrategias.filter(([, xs]) => xs.length).map(([hz, xs]) => `<div class="dx-hz"><h5>${H[hz]}</h5>${xs.map(x => `<article class="dx-est">
-          <header><b>${esc(x.titulo)}</b><span class="dx-dimchip">${window.finContenido?.DIMS[x.dim] || ""}</span></header>
+          <header><b>${esc(x.titulo)}</b><span class="dx-dimchip">${esc(x.rub || window.finContenido?.DIMS[x.dim] || "")}</span></header>
           <p class="dx-por">${x.por}</p><ol class="dx-pasos">${x.pasos.map(p => `<li><span class="dx-caja"></span>${p}</li>`).join("")}</ol>
-          <p class="dx-mide"><b>Sabrás que funciona cuando:</b> ${x.mide}</p><p class="dx-fuente">Fuente: ${esc(x.fuente)}</p></article>`).join("")}</div>`).join("");
-        const r2 = e.ruta;
-        return `<${h}>Plan de acción: tus estrategias</${h}><p class="dx-ayuda">Estrategias elegidas para tu caso, de la más urgente a la menos. Cada una trae los pasos para hacerla y cómo saber que funciona.</p>${plan}
-      <${h}>Tu ruta en el tiempo</${h}><p class="dx-ayuda">Lo que vas a ir logrando y cuándo, si sigues a tu ritmo actual.</p>
-      ${r2.hitos.length ? `<ol class="dx-ruta">${r2.hitos.map(([k, t]) => `<li><time>${mesesDespues(k)}</time><span>${t}</span><small>${k <= 1 ? "este mes" : k < 24 ? `en ${k} meses` : `en ${(k / 12).toLocaleString("es", { maximumFractionDigits: 1 })} años`}</small></li>`).join("")}</ol>` : `<p class="dx-ayuda">Aún no hay hitos con fecha: anota tu ahorro, tus deudas y tus metas para verlos aquí.</p>`}
+          <p class="dx-mide"><b>Sabrás que funciona cuando:</b> ${x.mide}</p>${x.compromiso?.texto ? `<p class="dx-mide"><b>Tu compromiso:</b> ${esc(x.compromiso.texto)}</p>` : ""}<p class="dx-fuente">Fuente: ${esc(x.fuente)}</p></article>`).join("")}</div>`).join("");
+        const r2 = e.ruta, NV = ["solida", "estable", "fragil", "vulnerable"], NT = ["Sólida", "Estable", "Frágil", "Vulnerable"];
+        // El escalón de ahora: el primero que falta en la dimensión más débil
+        const primero = r2.escalones.flatMap(g => g.pasos.flatMap(p => p.items)).find(x => !x.ok) || r2.cumbre.find(x => !x.ok);
+        const item = (x, i) => `<li class="${x.ok ? "ok" : x === primero ? "ahora" : ""}"><span class="dx-n">${x.ok ? "✓" : i + 1}</span><div><b>${x.t}</b><span>${x.mes}</span>${x.cap ? `<small>${x.cap}</small>` : ""}${x.ritmo ? `<small class="dx-t">${x.ritmo}</small>` : ""}${x.plan ? `<small class="dx-t">${x.plan}</small>` : ""}${x.nota ? `<small>${x.nota}</small>` : ""}</div>${x.ok ? "<em>✓ Cumplido</em>" : x === primero ? "<em>Tu escalón de ahora</em>" : ""}</li>`;
+        const grupos = r2.escalones.map(g => `<section class="dx-re"><header><b>${g.t}</b><span class="dx-nv dx-${NV[g.idx]}">${NT[g.idx]}</span><small>${g.p} / 100</small></header>
+          ${g.idx === 0 ? `<p class="dx-ayuda">✓ Ya estás en Sólida en esta dimensión: mantén lo que haces.</p>` : g.pasos.map((p, j) => { const h6 = `<h6>Para llegar a ${NT[p.nivel]}</h6><ol class="dx-escalera">${p.items.map(item).join("")}</ol>`;
+            // El nivel siguiente se ve completo; los de después, plegados (y fuera del PDF), para no abrumar
+            return j === 0 ? h6 : pdf ? "" : `<details class="dx-mas"><summary>Después: para llegar a ${NT[p.nivel]}</summary>${h6}</details>`; }).join("")}</section>`).join("");
+        const cumbre = r2.cumbre.length ? `<section class="dx-re"><header><b>La cumbre: libertad financiera</b></header><p class="dx-ayuda">Hoy tus ingresos pasivos son ${plata(Math.round(r2.pasivoM))} al mes${r2.vidaM ? ` (${P(Math.min(1, r2.pasivoM / r2.vidaM))} de tu costo de vida sin cuotas de deuda)` : ""}. Los tiempos suponen que lo invertido rinde un 4 % al año por encima de la inflación.</p><ol class="dx-escalera">${r2.cumbre.map(item).join("")}</ol></section>` : "";
+        return `<${h}>Tus escalones según la rúbrica ${pdf ? "" : window.botonEditarEscalones?.() || ""}</${h}><p class="dx-ayuda">Cada escalón es un criterio de la rúbrica de evaluación: cuando cumples los de un nivel, esa dimensión sube. Empiezan por tu dimensión más débil. Tu puntaje hoy: <b>${r2.isf} de 100${r2.nivTxt ? ` (${r2.nivTxt})` : ""}</b>.</p>
+      <div class="dx-res">${grupos}${cumbre}</div>
+      <${h}>Plan de acción: tus estrategias</${h}><p class="dx-ayuda">Elegidas según el nivel de cada dimensión en la rúbrica, empezando por la más débil. Cada una trae sus pasos, cómo saber que funciona y su compromiso.</p>${plan}
       <h5 class="dx-sub">Tu patrimonio neto: si sigues igual o si sigues el plan</h5>
       <div class="dx-tabla"><table><thead><tr><th>Dentro de</th><th class="n">Si sigues igual</th><th class="n">Si sigues el plan</th><th class="n">Diferencia</th></tr></thead><tbody>
         <tr><th>Hoy</th><td class="n">${plata(Math.round(d.r.neto))}</td><td class="n">${plata(Math.round(d.r.neto))}</td><td class="n">—</td></tr>
         ${r2.escenarios.map(x => `<tr><th>${x.a} ${x.a === 1 ? "año" : "años"}</th><td class="n">${plata(Math.round(x.igual))}</td><td class="n"><b>${plata(Math.round(x.plan))}</b></td><td class="n dx-up">+ ${plata(Math.round(x.plan - x.igual))}</td></tr>`).join("")}</tbody></table></div>
-      <p class="dx-ayuda">«Si sigues igual»: lo que ya ahorras e inviertes más lo que bajan tus deudas con cada cuota. «Si sigues el plan»: además subes un punto de ahorro cada mes hasta el 20 % y, al terminar cada deuda, llevas su cuota al ahorro. No cuenta rendimientos ni inflación.</p>
-      <h5 class="dx-sub">Escalones hacia la libertad financiera ${pdf ? "" : window.botonEditarEscalones?.() || ""}</h5>
-      <p class="dx-ayuda">Hoy tus ingresos pasivos son ${plata(Math.round(r2.pasivoM))} al mes${r2.vidaM ? ` (${P(Math.min(1, r2.pasivoM / r2.vidaM))} de tu costo de vida sin cuotas de deuda, ${plata(Math.round(r2.vidaM))} al mes)` : ""}. La libertad no es un salto: se sube escalón por escalón. Primero el colchón y salir de deudas; luego tu dinero empieza a trabajar. Los tiempos suponen que lo invertido rinde un 4 % al año por encima de la inflación.</p>
-      <p class="dx-ayuda">Tu puntaje de salud financiera es <b>${r2.isf} de 100${r2.nivTxt ? ` (${r2.nivTxt})` : ""}</b>: estos escalones se eligen según él y cambian solos cuando tu puntaje sube o baja.</p>
-      <ol class="dx-escalera">${(() => { const k = r2.escalones.findIndex(x => !x.ok); return r2.escalones.map((x, i) => `<li class="${x.ok ? "ok" : i === k ? "ahora" : ""}"><span class="dx-n">${x.ok ? "✓" : i + 1}</span><div><b>${x.t}</b><span>${x.mes}</span>${x.cap ? `<small>${x.cap}</small>` : ""}${x.ritmo ? `<small class="dx-t">${x.ritmo}</small>` : ""}${x.plan ? `<small class="dx-t">${x.plan}</small>` : ""}${x.nota ? `<small>${x.nota}</small>` : ""}</div>${x.ok ? "<em>✓ Logrado</em>" : i === k ? "<em>Tu escalón de ahora</em>" : ""}</li>`).join(""); })()}</ol>`; })()}
+      <p class="dx-ayuda">«Si sigues igual»: lo que ya ahorras e inviertes más lo que bajan tus deudas con cada cuota. «Si sigues el plan»: además subes un punto de ahorro cada mes hasta el 20 % y, al terminar cada deuda, llevas su cuota al ahorro. No cuenta rendimientos ni inflación.</p>`; })()}
 
 ⟦compromisos⟧      ${(() => { const e = d.extra; return `<${h}>Mis compromisos</${h}><p class="dx-ayuda">Compromisos elegidos según tu evaluación: concretos, medibles y con fecha. Lo que se escribe y se firma, se cumple más.</p>
       <div class="dx-tabla"><table class="dx-comp-t"><thead><tr><th>#</th><th>Me comprometo a…</th><th>Cada cuánto</th><th>Meta</th><th>Cumplido</th></tr></thead><tbody>${e.compromisos.map((x, i) => `<tr><td>${i + 1}</td><td>${x.texto}</td><td>${esc(x.frec)}</td><td>${x.meta}</td><td><span class="dx-caja"></span></td></tr>`).join("")}</tbody></table></div>
