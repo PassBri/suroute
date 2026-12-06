@@ -238,7 +238,7 @@ class RutaViewModel(private val c: AppContainer) : ViewModel() {
     /** El % del campamento puesto a mano (null lo quita: vuelve a mandar el de las sub-metas). Igual que la web. */
     fun ponerMano(casillaId: Long, n: Int?) = viewModelScope.launch { c.respuestas.guardar("vision", "vision:mano:$casillaId", n?.coerceIn(0, 100)?.toString() ?: "") }
     fun abrirBrujulaAnio(anio: Int) = c.vision.elegirAnio(anio)
-    fun copiarGeneral(anio: Int, alTerminar: (Int) -> Unit) = viewModelScope.launch { alTerminar(c.sincro.copiarGeneral(anio)) }
+    fun copiarGeneral(anio: Int, de: Int? = null, alTerminar: (Int) -> Unit) = viewModelScope.launch { alTerminar(c.sincro.copiarGeneral(anio, de)) }
     /** Lo de cada año de la vida: palabra, anhelos y carta (respuestas del workbook "vida", sincronizadas con la web). */
     val vida: StateFlow<Map<String, String>> = e(c.respuestas.observar(WB_VIDA), emptyMap())
     fun guardarVida(clave: String, valor: String) = viewModelScope.launch { c.respuestas.guardar(WB_VIDA, clave, valor) }
@@ -363,7 +363,7 @@ fun RutaScreen(
                             val planesR by vm.planes.collectAsStateWithLifecycle()
                             val ctxB = androidx.compose.ui.platform.LocalContext.current
                             BrujulaAnioCard(n.anio, todas, anuales, mandala, onGanado = vm::alternarGanado, onPct = vm::ponerPct, vision = visionR, onMano = vm::ponerMano,
-                                onCopiar = { vm.copiarGeneral(n.anio) { k -> android.widget.Toast.makeText(ctxB, ctxB.getString(R.string.bja_copiada, n.anio, k), android.widget.Toast.LENGTH_LONG).show() } },
+                                onCopiar = { de -> vm.copiarGeneral(n.anio, de) { k -> android.widget.Toast.makeText(ctxB, if (de == null) ctxB.getString(R.string.bja_copiada, n.anio, k) else ctxB.getString(R.string.bja_copiada_de, n.anio, k, de), android.widget.Toast.LENGTH_LONG).show() } },
                                 onAbrirBrujula = { vm.abrirBrujulaAnio(n.anio); onVision() },
                                 onMeta = { onPlanificador(3, LocalDate.of(n.anio, 1, 1)) }, planes = planesR)
                         }

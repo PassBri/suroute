@@ -1546,7 +1546,7 @@
     <string name="cu_ind_gasto">Relação despesa ÷ receita</string>
     <string name="cu_ind_gasto_d">Despesas fixas e variáveis ÷ receitas.</string>
     <string name="cu_ind_fondo">Reserva de emergência</string>
-    <string name="cu_ind_fondo_d">Meses de gastos fixos cobertos pela sua poupança de emergência e pelo seu dinheiro e contas. Ideal: de 3 a 6.</string>
+    <string name="cu_ind_fondo_d">Meses de gastos fixos cobertos pelo seu fundo de emergência real (a poupança de «Emergência» e suas metas de fundo). O dinheiro das suas contas é contado à parte. Ideal: de 3 a 6.</string>
     <string name="cu_ind_endeuda">Índice de endividamento</string>
     <string name="cu_ind_endeuda_d">Passivos ÷ ativos. Menos de 30 %: ótimo; mais de 50 %: risco alto.</string>
     <string name="cu_ind_pasivos">Renda passiva ÷ receitas</string>
@@ -3741,4 +3741,12 @@
     <string name="plan_servicios_t">Planos e serviços · em breve</string>
     <string name="cu_disp_dia_d">Saiu neste dia %1$s · entrou %2$s no mês</string>
     <string name="tm_que">Como ler: o teto é o máximo que você se propõe a gastar por mês em cada bolso (defina em «Ajustar meus gastos» ou em cada bolso da sua montanha do mês). Cada casa é o que você gastou naquele mês: em vermelho e com ▲ se passou do teto. Se um bolso passa do teto todo mês e é uma parcela fixa, suba o teto até a parcela ou marque-o como fixo com o alfinete.</string>
+    <string name="bja_copiar_de">Copiar de %1$d</string>
+    <string name="bja_copiada_de">Pronto: a Bússola de %1$d tem %2$d acampamentos da sua Bússola de %3$d.</string>
+    <string name="cu_nv_def">Sai mais do que entra: você cobre a diferença com poupança ou dívida.</string>
+    <string name="cu_nv_deuda">As dívidas pesam muito diante do que você ganha e do que você tem.</string>
+    <string name="cu_nv_sinfondo">Dá para pagar tudo, mas quase sem margem e sem um fundo de reserva.</string>
+    <string name="cu_nv_margen">Dá para pagar tudo, mas com pouca margem para poupar e investir.</string>
+    <string name="cu_nv_empieza">Comece pelo que mais pesa: seu plano de ação mostra por onde.</string>
+    <string name="cu_nv_imprevisto">Um imprevisto poderia te desequilibrar.</string>
 </resources>

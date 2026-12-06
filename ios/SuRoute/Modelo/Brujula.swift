@@ -50,6 +50,35 @@ struct Brujula {
         Array(Set((a.docs["vision"] ?? [:]).values.compactMap { Casilla(clave: "", d: $0).anio })).sorted()
     }
 
+    /// Copia a la Brújula de [anio] la general ([de] = nil) o la de otro año, por ejemplo el anterior (igual que la web y
+    /// Android): la cumbre, los 8 campamentos (frase, eje y foto) y sus sub-metas. Lo ganado y las jornadas no se copian.
+    /// Si el año ya tenía algo, se reemplaza. Devuelve cuántos campamentos copió.
+    @discardableResult
+    static func copiar(_ a: Almacen, a anio: Int, de: Int?) -> Int {
+        let src = Brujula(a, anio: de), dest = Brujula(a, anio: anio)
+        var base = Int64(Date().timeIntervalSince1970 * 1000)
+        func uno(_ s: Casilla?, _ actual: Casilla?, _ origen: String) -> String? {
+            guard let s else { return nil }
+            let k: String
+            if let actual { k = actual.clave } else { base += 1; k = String(base) }
+            var d: Doc = actual?.d ?? ["id": .entero(Int64(k) ?? base), "orden": .entero(Int64(s.orden))]
+            for c in ["titulo", "afirmacion", "eje", "sugerencia", "busqueda", "publicacionId"] { d[c] = s.d[c] ?? .nulo }
+            d["origen"] = .texto("anio:\(anio):" + origen)
+            a.guardar("vision", k, d)
+            return k
+        }
+        _ = uno(src.cumbre, dest.cumbre, "cumbre")
+        var n = 0
+        for (i, cod) in Campamento.fijos.enumerated() {
+            guard let s = src.campamentos[i], let k = uno(s, dest.campamentos[i], "campamento:" + cod) else { continue }
+            n += 1
+            for p in 0..<8 { a.responder("mandala", clavePaso(k, p), a.respuesta(clavePaso(s.clave, p)).trimmingCharacters(in: .whitespacesAndNewlines)) }
+        }
+        return n
+    }
+    /// Si la Brújula tiene algo escrito.
+    var vacia: Bool { cumbre == nil && campamentos.allSatisfy { $0 == nil } }
+
     static func clavePaso(_ casilla: String, _ p: Int) -> String { "mandala#\(casilla)#\(p)" }
     static func claveHecho(_ casilla: String, _ p: Int) -> String { "mandala#\(casilla)#\(p)#hecho" }
     /// Porcentaje de avance marcado a mano (0 a 99; 100 = cumplido), igual que Android y la web.

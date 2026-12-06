@@ -1546,7 +1546,7 @@
     <string name="cu_ind_gasto">支出対収入比</string>
     <string name="cu_ind_gasto_d">固定費と変動費 ÷ 収入。</string>
     <string name="cu_ind_fondo">緊急資金</string>
-    <string name="cu_ind_fondo_d">緊急用の貯蓄と現金・口座でまかなえる固定費の月数。理想は3〜6か月。</string>
+    <string name="cu_ind_fondo_d">本当の緊急資金（「緊急」貯金と緊急資金の目標）で固定費を何か月分まかなえるか。口座の現金は別に数えます。理想は3〜6か月。</string>
     <string name="cu_ind_endeuda">負債比率</string>
     <string name="cu_ind_endeuda_d">負債 ÷ 資産。30 % 未満は最適、50 % 超は高リスク。</string>
     <string name="cu_ind_pasivos">不労所得 ÷ 収入</string>
@@ -3741,4 +3741,12 @@
     <string name="plan_servicios_t">プランとサービス · 近日公開</string>
     <string name="cu_disp_dia_d">この日の支出 %1$s · 今月の収入 %2$s</string>
     <string name="tm_que">見方：上限は各ポケットで毎月使ってよい最大額です（「支出を調整」かその月の山の各ポケットで設定）。各マスはその月の支出で、上限を超えると赤と▲で表示されます。毎月超えるポケットが固定の返済なら、上限を返済額に上げるかピンで固定にしてください。</string>
+    <string name="bja_copiar_de">%1$d年からコピー</string>
+    <string name="bja_copiada_de">完了：%1$d年のコンパスに%3$d年のコンパスから%2$d個のキャンプが入りました。</string>
+    <string name="cu_nv_def">入るより出るほうが多い状態です。差額を貯金か借金で埋めています。</string>
+    <string name="cu_nv_deuda">収入と資産に対して、借金の負担が大きい状態です。</string>
+    <string name="cu_nv_sinfondo">やりくりはできていますが、余裕がほとんどなく、支えになる緊急資金もありません。</string>
+    <string name="cu_nv_margen">やりくりはできていますが、貯金や投資に回す余裕はわずかです。</string>
+    <string name="cu_nv_empieza">いちばん重いところから始めましょう。行動計画が道筋を示します。</string>
+    <string name="cu_nv_imprevisto">予想外の出費ひとつでバランスを崩すかもしれません。</string>
 </resources>

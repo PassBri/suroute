@@ -185,9 +185,9 @@ data class Libro(val dias: Map<String, List<Mov>> = emptyMap(), val moneda: Stri
     val minutosCierre get() = respuestas["fin#cierre"]?.toIntOrNull()?.takeIf { it in listOf(1, 5, 15) } ?: 5
     /** Cifrado de extremo a extremo activo (fin#llave guarda la llave envuelta con el código). */
     val cifrado get() = respuestas["fin#cifrado"] == "1" && !respuestas["fin#llave"].isNullOrBlank()
-    fun salud(anio: Int?, meses: Set<String>? = null) = com.rutaalacima.app.domain.model.Salud.de(dias, anio, deudas, activos, propias, soloMeses = meses)
+    fun salud(anio: Int?, meses: Set<String>? = null) = com.rutaalacima.app.domain.model.Salud.de(dias, anio, deudas, activos, propias, soloMeses = meses, metas = metas)
     /** La misma salud financiera sin deudas: para ver cuántos puntos le quitan. */
-    val saludSinDeudas by lazy { com.rutaalacima.app.domain.model.Salud.de(dias, null, deudas, activos, propias, sinDeudas = true) }
+    val saludSinDeudas by lazy { com.rutaalacima.app.domain.model.Salud.de(dias, null, deudas, activos, propias, sinDeudas = true, metas = metas) }
     /** Fijos programados de los días que aún no llegan (hasta diciembre): se ven y se cambian, no suman. */
     val programados: Map<String, List<Mov>> by lazy { com.rutaalacima.app.domain.model.Fijos.programados(dias, fijos, hoy()) }
     fun movs(fecha: String): List<Mov> = ordenar(fecha, programados[fecha].orEmpty() + dias[fecha].orEmpty())

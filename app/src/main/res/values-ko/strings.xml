@@ -1546,7 +1546,7 @@
     <string name="cu_ind_gasto">지출 대비 수입</string>
     <string name="cu_ind_gasto_d">고정·변동 지출 ÷ 수입.</string>
     <string name="cu_ind_fondo">비상금</string>
-    <string name="cu_ind_fondo_d">비상 저축과 현금·계좌로 감당할 수 있는 고정 지출 개월 수. 이상적: 3~6개월.</string>
+    <string name="cu_ind_fondo_d">진짜 비상금(‘비상’ 저축과 비상금 목표)으로 고정비를 몇 달 버틸 수 있는지. 계좌의 현금은 따로 계산해요. 이상적: 3~6개월.</string>
     <string name="cu_ind_endeuda">부채 비율</string>
     <string name="cu_ind_endeuda_d">부채 ÷ 자산. 30 % 미만 최적, 50 % 초과 고위험.</string>
     <string name="cu_ind_pasivos">수동 소득 ÷ 수입</string>
@@ -3741,4 +3741,12 @@
     <string name="plan_servicios_t">플랜과 서비스 · 곧 출시</string>
     <string name="cu_disp_dia_d">이날 나간 돈 %1$s · 이번 달 들어온 돈 %2$s</string>
     <string name="tm_que">보는 법: 한도는 각 주머니에서 한 달에 쓰기로 한 최대 금액이에요(「지출 조정」이나 이번 달 산의 각 주머니에서 정해요). 각 칸은 그달에 쓴 금액이고, 한도를 넘으면 빨간색과 ▲로 표시돼요. 매달 넘는 주머니가 고정 상환금이면 한도를 상환금으로 올리거나 핀으로 고정 표시하세요.</string>
+    <string name="bja_copiar_de">%1$d년에서 복사</string>
+    <string name="bja_copiada_de">완료: %1$d년 나침반에 %3$d년 나침반의 캠프 %2$d개가 들어갔어요.</string>
+    <string name="cu_nv_def">들어오는 것보다 나가는 것이 많아요. 차액을 저축이나 빚으로 메우고 있어요.</string>
+    <string name="cu_nv_deuda">버는 돈과 가진 것에 비해 빚의 부담이 커요.</string>
+    <string name="cu_nv_sinfondo">빠듯하게 맞추고 있지만 여유가 거의 없고 받쳐 줄 비상금도 없어요.</string>
+    <string name="cu_nv_margen">빠듯하게 맞추고 있지만 저축하고 투자할 여유가 적어요.</string>
+    <string name="cu_nv_empieza">가장 무거운 것부터 시작하세요. 실행 계획이 어디서부터인지 알려 줘요.</string>
+    <string name="cu_nv_imprevisto">예상치 못한 지출 하나로 균형이 무너질 수 있어요.</string>
 </resources>

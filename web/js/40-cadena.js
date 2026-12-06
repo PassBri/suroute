@@ -99,7 +99,8 @@ function brujulaDelAnio(a) {
   const cs = casillasDe(a);
   if (!cs.length) return hoja(`<h3 style="margin:0 0 4px">Brújula de ${a}</h3><p class="suave" style="margin:0 0 10px">Las metas de ${a} nacen de su Brújula: la cumbre del año y sus 8 campamentos, cada uno con sus sub-metas.</p>
     <div class="botones"><button class="btn lleno" data-acc="abrirBrujulaAnio" data-arg="${a}">${ic("brujula")} Crear la Brújula de ${a}</button>
-    ${casillasDe(null).length ? `<button class="btn" data-acc="copiarGeneral" data-arg="${a}">${ic("copiar")} Copiar de la Brújula general</button>` : ""}</div>`);
+    ${casillasDe(null).length ? `<button class="btn" data-acc="copiarGeneral" data-arg="${a}">${ic("copiar")} Copiar de la Brújula general</button>` : ""}
+    ${casillasDe(a - 1).length ? `<button class="btn" data-acc="copiarGeneral" data-arg="${a}:${a - 1}">${ic("copiar")} Copiar de ${a - 1}</button>` : ""}</div>`);
   const { cumbre, camps } = Mandala.repartir(cs), hoyF = hoyFecha(), dif = mdDificultad(camps);
   const tarjeta = (c, i) => tarjetaCampamentoBA(c, i, a, dif);
   // Avance general del año: el promedio de los 64 pasos (8 campamentos × 8), igual que cada campamento promedia sus 8
@@ -113,6 +114,7 @@ function brujulaDelAnio(a) {
         <small>${ganadasAnio} de 64 sub-metas ganadas</small>
       </div>
       <span class="ba-acc">${casillasDe(null).length ? `<button class="btn mini" data-acc="copiarGeneral" data-arg="${a}" title="Trae la cumbre, los campamentos y sus sub-metas de tu Brújula general">${ic("copiar")} Copiar de la general</button>` : ""}
+      ${casillasDe(a - 1).length ? `<button class="btn mini" data-acc="copiarGeneral" data-arg="${a}:${a - 1}" title="Trae la cumbre, los campamentos y sus sub-metas de tu Brújula de ${a - 1}">${ic("copiar")} Copiar de ${a - 1}</button>` : ""}
       <button class="btn mini" data-acc="abrirBrujulaAnio" data-arg="${a}">${ic("brujula")} Abrir la Brújula</button></span></div>
     <p class="suave ba-intro">La cumbre de ${a} y sus 8 campamentos: cada uno con su meta, sus sub-metas (los pasos) y su plan de acción.</p>
     <div class="ba-grid">${Mandala.CAMPAMENTOS_FIJOS.map((_, i) => tarjeta(camps[i], i)).join("")}</div>`, "ba-hoja");
@@ -233,16 +235,17 @@ function otrasMetasAnio(a, metas) {
 }
 window.otrasMetasAnio = otrasMetasAnio;
 
-/* Copiar la Brújula general a la de un año: la cumbre, los 8 campamentos (frase, eje y foto) y sus sub-metas.
- * Lo ganado y las jornadas no se copian: el año empieza su propio camino. Si el año ya tiene algo escrito, se reemplaza. */
+/* Copiar a la Brújula de un año la general o la del año anterior (arg "aaaa" o "aaaa:origen"): la cumbre, los 8 campamentos
+ * (frase, eje y foto) y sus sub-metas. Lo ganado y las jornadas no se copian: el año empieza su propio camino.
+ * Si el año ya tiene algo escrito, se reemplaza (pide tocar otra vez). */
 ACC.copiarGeneral = async (el, arg) => {
-  const a = Number(arg), anio = casillasDe(a);
+  const [aT, oT] = String(arg).split(":"), a = Number(aT), de = oT ? Number(oT) : null, anio = casillasDe(a);
   if (anio.length && !el.dataset.seguro) {
     el.dataset.seguro = "1"; const antes = el.innerHTML; el.innerHTML = `¿Reemplazar la Brújula de ${a}? Toca otra vez`;
     setTimeout(() => { if (el.isConnected) { delete el.dataset.seguro; el.innerHTML = antes; } }, 5000);
     return;
   }
-  const gen = Mandala.repartir(casillasDe(null)), dest = Mandala.repartir(anio);
+  const gen = Mandala.repartir(casillasDe(de)), dest = Mandala.repartir(anio);
   const base = c => (c.origen || "").replace(/^anio:\d{4}:/, "");
   const copiar = async (src, actual, origen) => {
     if (!src) return null;
@@ -263,7 +266,7 @@ ACC.copiarGeneral = async (el, arg) => {
   // Cada meta del año toma el nombre de su campamento copiado
   for (let i = 0; i < 8; i++) { const cod = Mandala.CAMPAMENTOS_FIJOS[i], src = gen.camps[i], m = src && Sincro.objetivo(a, cod);
     if (m && mdNombre(src) && m.titulo !== mdNombre(src)) await Store.guardar("meta_anio", { ...m, titulo: mdNombre(src).slice(0, 120) }); }
-  toast(`Listo: la Brújula de ${a} tiene la cumbre y ${n} campamentos de tu Brújula general, con sus sub-metas.`);
+  toast(`Listo: la Brújula de ${a} tiene la cumbre y ${n} campamentos de ${de ? `tu Brújula de ${de}` : "tu Brújula general"}, con sus sub-metas.`);
   pintarDetalle(); pintarLista();
 };
 

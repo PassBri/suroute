@@ -8,11 +8,16 @@ import WebKit
 enum InformeFin {
     /// Las partes del informe y sus capítulos, en el orden en que se leen (igual que la web y Android).
     static let partes = [["resumen", "balance", "meses", "grafica", "dias", "montana"], ["salud", "diagnostico"], ["patrimonio", "deudas", "fijos", "negocio"], ["habitos", "plan", "metas", "hitos"]]
-    static let secciones = partes.flatMap { $0 }.filter { $0 != "plan" }   // el plan sale del análisis (se elige con «diagnostico»)
-    private static let claveSecs = "informe_fin_secs"
+    /// El resumen ejecutivo va antes de las partes; el plan sale del análisis (se elige con «diagnostico»).
+    static let secciones = ["ejecutivo"] + partes.flatMap { $0 }.filter { $0 != "plan" }
+    private static let claveSecs = "informe_fin_secs", claveVistas = "informe_fin_vistas"
     static var elegidas: Set<String> {
-        get { let v = (UserDefaults.standard.string(forKey: claveSecs) ?? "").split(separator: ",").map(String.init).filter { secciones.contains($0) }; return v.isEmpty ? Set(secciones) : Set(v) }
-        set { UserDefaults.standard.set(newValue.sorted().joined(separator: ","), forKey: claveSecs) }
+        get { let v = (UserDefaults.standard.string(forKey: claveSecs) ?? "").split(separator: ",").map(String.init).filter { secciones.contains($0) }
+            if v.isEmpty { return Set(secciones) }
+            // Una sección nueva (que la persona aún no ha visto en la lista) llega marcada, igual que la web
+            let vistas = UserDefaults.standard.string(forKey: claveVistas).map { Set($0.split(separator: ",").map(String.init)) } ?? Set(secciones.filter { $0 != "ejecutivo" })
+            return Set(v).union(secciones.filter { !vistas.contains($0) }) }
+        set { UserDefaults.standard.set(newValue.sorted().joined(separator: ","), forKey: claveSecs); UserDefaults.standard.set(secciones.joined(separator: ","), forKey: claveVistas) }
     }
 
     // MARK: Textos
@@ -29,6 +34,58 @@ enum InformeFin {
         var s = textos[k] as? String ?? k
         for (a, b) in v { s = s.replacingOccurrences(of: "{\(a)}", with: "\(b)") }
         return s
+    }
+    /// Textos del resumen ejecutivo, el dinero a la mano, la fórmula del ISF y las recomendaciones con cifras.
+    static func ej(_ k: String, _ v: [String: Any] = [:]) -> String {
+        var s = (textos["ej"] as? [String: Any])?[k] as? String ?? k
+        for (a, b) in v { s = s.replacingOccurrences(of: "{\(a)}", with: "\(b)") }
+        return s
+    }
+    /// La frase del nivel con su razón real (igual que la web y Android): nunca dice «sale más de lo que entra» si el flujo es positivo.
+    static func nivelDesc(_ r: SaludFin.Resultado) -> String? {
+        guard let isf = r.isf else { return nil }
+        let v = Dictionary(uniqueKeysWithValues: r.indicadores.map { ($0.clave, $0.valor) }), flujo = v["flujo"] ?? 0
+        func razon() -> String {
+            if flujo < 0 { return L("cu_nv_def") }
+            if (v["dti"] ?? 0) > 0.4 || ((v["endeuda"].flatMap { $0.isFinite ? $0 : nil }) ?? 0) > 0.5 { return L("cu_nv_deuda") }
+            return (v["fondo"] ?? 0) < 1 ? L("cu_nv_sinfondo") : L("cu_nv_margen")
+        }
+        if isf >= 80 { return L("cu_nivel_excelente_d") }
+        if isf >= 60 { return L("cu_nivel_buena_d") }
+        if isf >= 40 { return flujo < 0 ? razon() + " " + L("cu_nv_imprevisto") : L("cu_nivel_moderada_d") }
+        return razon() + " " + L("cu_nv_empieza")
+    }
+    /// Qué hacer con un indicador por mejorar, con las cifras de la persona y según su estado (no un consejo general).
+    static func recomienda(_ x: SaludFin.Indicador, _ r: SaludFin.Resultado, _ nomCat: (String, String) -> String) -> String {
+        guard let d = r.det else { return esc(L("cu_ind_\(x.clave)_d")) }
+        let n = max(1, d.meses), ing = r.ing / n
+        func pl(_ v: Double) -> String { Plata.texto(v.rounded()) }
+        func pc(_ v: Double) -> String { "\(Int((v * 100).rounded())) %" }
+        let v = Dictionary(uniqueKeysWithValues: r.indicadores.map { ($0.clave, $0.valor) })
+        let gas = d.cats.filter { $0.key.hasPrefix("gas:") }
+        let amar = gas.filter { Mochilas.de(String($0.key.dropFirst(4))) != "verde" }.max { $0.value < $1.value }
+        let verde = gas.filter { Mochilas.de(String($0.key.dropFirst(4))) == "verde" }.max { $0.value < $1.value }
+        let a = amar.map { ej("amarTop", ["c": esc(nomCat("gas", String($0.key.dropFirst(4)))), "v": pl($0.value / n)]) } ?? ej("amarNada")
+        let flujo = v["flujo"] ?? 0, libre = ing * flujo, construye = (d.aho + d.inv) / n
+        switch x.clave {
+        case "flujo": return flujo < 0 ? ej("flujoNeg", ["v": pl(-libre), "a": a]) : ej("flujoPos", ["v": pl(libre), "f": pl(max(0, 0.2 * ing - libre)), "a": a])
+        case "liquidez": let l = v["liquidez"] ?? 0
+            return l < 1 ? ej("liqNeg", ["x": String(format: "%.2f", locale: .current, l), "v": pl(-libre), "a": a]) : ej("liqPos", ["x": String(format: "%.2f", locale: .current, l), "v": pl(max(0, ing - ing / 1.2 - libre)), "a": a])
+        case "ahorro": return ej("ahorro", ["v": pl(d.aho / n), "d": pl(ing * 0.1)])
+        case "construye": return ej("construye", ["v": pl(construye), "m": pl(ing * 0.2), "p": pl(ing * 0.01)])
+        case "dti": return ej("dti", ["p": pc(v["dti"] ?? 0), "v": pl(d.deudaMes)])
+        case "gasto": return ej("gasto", ["v": pl(d.gas / n), "p": pc(v["gasto"] ?? 0), "f": verde.map { ej("gastoFijo", ["c": esc(nomCat("gas", String($0.key.dropFirst(4)))), "v": pl($0.value / n)]) } ?? "", "a": a])
+        case "fondo": let fx = d.fijos / n, f3 = max(0, 3 * fx - r.fondoReal)
+            return ej("fondoR", ["v": pl(r.fondoReal), "m": pl(3 * fx), "f": pl(f3)]) + (r.libreCaja > 0
+                ? ej("fondoCaja", ["v": pl(r.libreCaja), "p": "\(min(100, Int(((r.libreCaja + r.fondoReal) / max(1, 3 * fx) * 100).rounded()))) %"]) : ej("fondoMes", ["v": pl(f3 / 12)]))
+        case "endeuda": return ej("endeuda", ["p": v["endeuda"].flatMap { $0.isFinite ? pc($0) : nil } ?? "100 %+", "v": pl(r.pasivos)])
+        case "pasivos": return ej("pasivos", ["v": pl(ing * 0.05)])
+        case "libertad": return ej("libertad", ["p": pc(v["libertad"] ?? 0)])
+        case "buenas": return ej("buenas")
+        case "netoing": return ej("netoing", ["n": String(format: "%.1f", locale: .current, v["netoing"] ?? 0), "v": pl(construye)])
+        case "liqcorr": return ej("liqcorr", ["n": String(format: "%.2f", locale: .current, v["liqcorr"] ?? 0)])
+        default: return esc(L("cu_ind_\(x.clave)_d"))
+        }
     }
     static func sec(_ k: String) -> (String, String) {
         let a = (textos["secs"] as? [String: Any])?[k] as? [String] ?? []
@@ -122,7 +179,7 @@ enum InformeFin {
             s += "<div class=\"resumen\"><svg viewBox=\"0 0 120 120\" class=\"anillo\"><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#EEF1F2\" stroke-width=\"12\"/>"
             s += "<circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"\(nivelColor)\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-dasharray=\"\(f1(Lg * Double(r.isf ?? 0) / 100)) \(f1(Lg))\" transform=\"rotate(-90 60 60)\"/>"
             s += "<text x=\"60\" y=\"62\" text-anchor=\"middle\" class=\"anillo-n\">\(r.isf.map(String.init) ?? "—")</text><text x=\"60\" y=\"82\" text-anchor=\"middle\" class=\"anillo-t\">ISF %</text></svg><div>"
-            if let nivel { s += "<span class=\"nivel\" style=\"background:\(nivelColor)\">\(esc(L(nivel)))</span><p style=\"margin:8px 0 0\">\(esc(L(nivel + "_d")))</p>" } else { s += "<p class=\"sub\">\(esc(t("anota")))</p>" }
+            if let nivel { s += "<span class=\"nivel\" style=\"background:\(nivelColor)\">\(esc(L(nivel)))</span><p style=\"margin:8px 0 0\">\(esc(nivelDesc(r) ?? L(nivel + "_d")))</p>" } else { s += "<p class=\"sub\">\(esc(t("anota")))</p>" }
             s += "<div class=\"kpis\"><div class=\"kpi\"><span>\(esc(t("ingresos")))</span><b>\(Plata.texto(r.ing))</b></div><div class=\"kpi\"><span>\(esc(t("egresos")))</span><b>\(Plata.texto(r.egresos))</b></div>"
             s += "<div class=\"kpi\"><span>\(esc(t("flujo")))</span><b>\(neg(r.ing - r.egresos))</b></div><div class=\"kpi\"><span>\(esc(t("neto")))</span><b>\(neg(r.neto))</b></div></div></div></div>"
             var claves: [String] = []
@@ -215,9 +272,35 @@ enum InformeFin {
         siguiente("habitos")
         if si("habitos") { s += h2(t("habitos")) + HabitosFin.html(meses) }
 
+        // El análisis (rúbrica y plan) se calcula una vez: lo usan el resumen ejecutivo y la fórmula del ISF
+        let dx0 = si("ejecutivo") || si("salud") ? DiagnosticoFin.de(r) : nil
+        func n2(_ v: Double) -> String { let f = NumberFormatter(); f.locale = .current; f.numberStyle = .decimal; f.maximumFractionDigits = 2; return f.string(from: NSNumber(value: v)) ?? "\(v)" }
+        let fondoMeses = r.indicadores.first { $0.clave == "fondo" }?.valor
+        // Tu dinero a la mano: tres cosas distintas que antes se sumaban (igual que la web)
+        let caja = (det?.fijos ?? 0) > 0 || r.efectivo > 0 ? "<div class=\"kpis caja3\"><div class=\"kpi\"><span>\(esc(ej("efectivo")))</span><b>\(Plata.texto(r.efectivo.rounded()))</b><small>\(esc(ej("efectivoD")))</small></div>"
+            + "<div class=\"kpi\"><span>\(esc(ej("comp")))</span><b>\(Plata.texto(r.comprometido.rounded()))</b><small>\(esc(ej("compD")))</small></div>"
+            + "<div class=\"kpi\"><span>\(esc(ej("fondo")))</span><b class=\"\((fondoMeses ?? 0) < 1 ? "neg" : "")\">\(Plata.texto(r.fondoReal.rounded()))</b><small>\(fondoMeses.map { esc(ej("fondoD", ["n": n2($0)])) } ?? "—")</small></div></div>" : ""
+        // La fórmula del ISF publicada: cada indicador, sus puntos, su peso y lo que aporta (no es el promedio de las cuatro dimensiones)
+        func formulaIsf() -> String {
+            guard let isf = r.isf, !r.partesIsf.isEmpty else { return "" }
+            func regla(_ p: SaludFin.ParteIsf) -> String {
+                switch p.clave {
+                case "netopos": return "< 0 → 0 · ≥ 0 → 100"
+                case "fondo", "liquidez", "libertad", "liqcorr": return "\(n2(p.malo)) → 0 · \(n2(p.bueno)) → 100"
+                default: return "\(Int((p.malo * 100).rounded())) % → 0 · \(Int((p.bueno * 100).rounded())) % → 100" }
+            }
+            var x = "<h3 class=\"sub-h\">\(esc(ej("isfT", ["n": isf])))</h3><p class=\"isf-f\">\(esc(ej("isfF")))</p>"
+            x += tabla([ej("colInd"), ej("colRegla"), ej("colPts"), ej("colPeso"), ej("colAporta")],
+                       r.partesIsf.map { p in tr([esc(p.clave == "netopos" ? ej("netopos") : nomInd(p.clave)), "<small>\(esc(regla(p)))</small>", "\(p.pts)", n2(p.peso), n2(p.aporte)]) }
+                        + [tr([esc(ej("tuIndice")), "", "", n2(r.partesIsf.reduce(0) { $0 + $1.peso }), "\(isf)"], "total")])
+            if let ds = dx0?.dims, !ds.isEmpty {
+                x += "<p class=\"isf-f\">\(esc(ej("isfDims", ["d": ds.map { "\($0.t.lowercased()) \($0.p)" }.joined(separator: ", "), "p": n2(Double(ds.reduce(0) { $0 + $1.p }) / Double(ds.count))])))</p>"
+            }
+            return x
+        }
         siguiente("salud")
         if si("salud") {
-            s += h2(t("salud"))
+            s += h2(t("salud")) + caja
             let col: [SaludFin.Estado: String] = [.ok: "#1E7B4A", .medio: "#B7791F", .bajo: "#B3261E", .na: "#5A666B"]
             let ind = Dictionary(uniqueKeysWithValues: r.indicadores.map { ($0.clave, $0) })
             for (g, ks) in [("cu_g_flujo", ["flujo", "liquidez", "gasto"]), ("cu_g_futuro", ["ahorro", "construye", "fondo"]), ("cu_g_deudas", ["dti", "endeuda", "liqcorr", "buenas"]), ("cu_g_libertad", ["pasivos", "libertad", "rendact", "netoing"])] {
@@ -232,10 +315,11 @@ enum InformeFin {
                 }
                 s += "</div>"
             }
+            s += formulaIsf()
             s += h2(t("queHacer"))
             if malos.isEmpty { s += "<p>\(esc(t("todosMeta")))</p>" }
-            else { s += "<ol class=\"acciones-lista\">" + malos.map { x in let rec = L("cu_rec_" + x.clave)
-                return "<li><div><b>\(esc(nomInd(x.clave)))</b> · \(esc(SaludFin.valor(x))) \(pill(x.estado))<br>\(esc(rec.hasPrefix("cu_rec_") ? L("cu_ind_\(x.clave)_d") : rec))</div></li>" }.joined() + "</ol>" }
+            else { s += "<ol class=\"acciones-lista\">" + malos.map { x in
+                "<li><div><b>\(esc(nomInd(x.clave)))</b> · \(esc(SaludFin.valor(x))) \(pill(x.estado))<br>\(recomienda(x, r, nomCat))</div></li>" }.joined() + "</ol>" }
         }
 
         siguiente("fijos")
@@ -337,6 +421,32 @@ enum InformeFin {
             let gl = diagnosticoHtml(d, r, ["glosario"]); if !gl.isEmpty { anexo = h2(t("anexo")) + gl }
         }
         siguiente("")
+        // Resumen ejecutivo: una página para ver en menos de un minuto dónde estás y tus tres prioridades (igual que la web y Android)
+        var ejecutivo = ""
+        if si("ejecutivo"), let isf = r.isf, let nivel {
+            var prios: [(String, String, String, String, String)] = []
+            let niv = DiagnosticoFin.lista("niveles"), estrategias = (dx0?.plan ?? []).flatMap { $0.1 }
+            for g in dx0?.escGrupos ?? [] where prios.count < 3 {
+                guard let x = g.pasos.first?.1.first(where: { !$0.ok }) else { continue }
+                let e = estrategias.first { $0.k == g.k }
+                prios.append((g.t, g.idx < niv.count ? niv[g.idx] : "", x.t, [x.mes, x.cap].filter { !$0.isEmpty }.joined(separator: " · "), e.map { $0.compromiso.isEmpty ? $0.titulo : $0.compromiso } ?? ""))
+            }
+            for x in malos where prios.count < 3 { prios.append((nomInd(x.clave), est[x.estado]!.0, "\(nomInd(x.clave)): \(SaludFin.valor(x))", t("metaDe", ["m": meta(x.clave)]), "\u{1}" + recomienda(x, r, nomCat))) }
+            let Lg = 2 * Double.pi * 52, m = max(1, det?.meses ?? 1)
+            ejecutivo += "<section class=\"ej\"><h2 class=\"ej-tit\">\(esc(ej("tit")))<small>\(esc(ej("sub")))</small></h2><div class=\"ej-cab\"><div><svg viewBox=\"0 0 120 120\" class=\"anillo\"><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#EEF1F2\" stroke-width=\"12\"/>"
+            ejecutivo += "<circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"\(nivelColor)\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-dasharray=\"\(f1(Lg * Double(isf) / 100)) \(f1(Lg))\" transform=\"rotate(-90 60 60)\"/>"
+            ejecutivo += "<text x=\"60\" y=\"62\" text-anchor=\"middle\" class=\"anillo-n\">\(isf)</text><text x=\"60\" y=\"82\" text-anchor=\"middle\" class=\"anillo-t\">ISF %</text></svg></div><div>"
+            ejecutivo += "<span class=\"nivel\" style=\"background:\(nivelColor)\">\(esc(L(nivel)))</span><p>\(esc(nivelDesc(r) ?? ""))</p><div class=\"kpis\">"
+            for (tt, v) in [(ej("entra"), r.ing / m), (ej("sale"), r.egresos / m), (ej("libre"), (r.ing - r.egresos) / m), (ej("neto"), r.neto)] { ejecutivo += "<div class=\"kpi\"><span>\(esc(tt))</span><b>\(neg(v.rounded()))</b></div>" }
+            ejecutivo += "</div></div></div>" + caja + "<h3 class=\"ej-h\">\(esc(ej("prio")))</h3>"
+            if prios.isEmpty { ejecutivo += "<p>\(esc(ej("todo")))</p>" }
+            else { ejecutivo += "<ol class=\"ej-prio\">" + prios.map { p in
+                let como = p.4.hasPrefix("\u{1}") ? String(p.4.dropFirst()) : esc(p.4)
+                return "<li><div><small>\(esc(p.0)) · \(esc(p.1))</small><b>\(esc(p.2))</b>\(p.3.isEmpty ? "" : "<span>\(esc(p.3))</span>")\(como.isEmpty ? "" : "<em>\(como)</em>")</div></li>" }.joined() + "</ol>" }
+            if !buenos.isEmpty { ejecutivo += "<p class=\"ej-bien\"><b>\(esc(ej("bien")))</b> " + buenos.prefix(3).map { "\(esc(nomInd($0.clave))) (\(esc(SaludFin.valor($0))))" }.joined(separator: " · ") + ".</p>" }
+            if let rv = dx0?.revision, !rv.isEmpty { ejecutivo += "<p class=\"ej-bien\"><b>\(esc(ej("rev")))</b> \(esc(rv)). \(esc(ej("revSig")))</p>" }
+            ejecutivo += "</section><div class=\"ej-fin\"></div>"
+        }
         // Las cuatro partes, en orden lógico: dónde estás, qué tan sano estás, lo que tienes y debes, hacia dónde vas
         var cuerpo = "", nParte = 0
         for (i, ks) in partes.enumerated() { let hay = ks.compactMap { trozos[$0] }.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
@@ -345,7 +455,7 @@ enum InformeFin {
         cuerpo += anexo   // el anexo (glosario y cómo se calcula), después de las cuatro partes
         var nH = 0, numerado = ""
         for (j, pz) in cuerpo.components(separatedBy: "§N§").enumerated() { if j > 0 { nH += 1; numerado += String(format: "%02d", nH) }; numerado += pz }
-        s = doc + numerado
+        s = doc + ejecutivo + numerado
         s += "<p class=\"nota\">\(esc(t("pie")))</p></div></div></body></html>"
         return s
     }
@@ -460,7 +570,7 @@ enum InformeFin {
         let periodo = meses.flatMap { $0.isEmpty ? nil : $0.sorted() }.map { s in s.count == 1 ? nomMes(s[0]) : "\(nomMes(s.first!)) – \(nomMes(s.last!)) · " + t("mesesN", ["n": s.count]) } ?? anio.map { t("anio", ["a": $0]) } ?? t("ultimos12")
         let T = TapasInforme.self
         let p = TapasInforme.Portada(lado: T.t("ascenso"), sobre: T.t("infFin"), titulo: T.t("tituloFin"), anio: periodo,
-            citaTit: nivel.map { T.t("tuNivel", ["n": L($0)]) } ?? T.t("partida"), cita: esc(nivel.map { L($0 + "_d") } ?? T.t("partidaTxt")),
+            citaTit: nivel.map { T.t("tuNivel", ["n": L($0)]) } ?? T.t("partida"), cita: esc(nivelDesc(r) ?? nivel.map { L($0 + "_d") } ?? T.t("partidaTxt")),
             ficha: [(T.t("titular"), pf.nombre.isEmpty ? "—" : pf.nombre), (T.t("emitido"), T.hoyLargo), (T.t("isf"), r.isf.map { "\($0) %" } ?? "—"), (T.t("patrimonio"), Plata.texto(r.neto))])
         return await T.pdf(T.conFirmas(html(anio: anio, secs: secs, meses: meses), sec: "fin", doc: "\(t("titulo")) · \(periodo)", acento: "#1D4535"), nombre: "SuRoute-analisis-financiero.pdf", tema: .verde,
                            cab: ("SuRoute · \(T.t("ascenso")) · \(periodo)", t("titulo")), portada: p, contra: T.contraFin("msjFin"))
@@ -519,6 +629,11 @@ struct InformeVista: View {
                 } footer: { Text(L("inf_meses_nota")) }
             }
             Section {
+                // El resumen ejecutivo va primero, antes de las cuatro partes
+                let (tEj, ayEj) = InformeFin.sec("ejecutivo")
+                Toggle(isOn: Binding(get: { secs.contains("ejecutivo") }, set: { if $0 { secs.insert("ejecutivo") } else { secs.remove("ejecutivo") }; url = nil })) {
+                    VStack(alignment: .leading, spacing: 2) { Text(tEj).font(.subheadline.weight(.medium)); Text(ayEj).font(.caption).foregroundStyle(Tema.tintaSuave) }
+                }
                 // Agrupadas por las cuatro partes del informe, en el orden en que se imprimen
                 ForEach(Array(InformeFin.partes.enumerated()), id: \.offset) { i, ks in
                     Text(L("inf_parte", i + 1) + " · " + L("inf_parte_\(i + 1)")).font(.footnote.weight(.semibold)).foregroundStyle(Tema.burdeos)

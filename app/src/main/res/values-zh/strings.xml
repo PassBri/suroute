@@ -1546,7 +1546,7 @@
     <string name="cu_ind_gasto">支出收入比</string>
     <string name="cu_ind_gasto_d">固定和可变支出 ÷ 收入。</string>
     <string name="cu_ind_fondo">应急基金</string>
-    <string name="cu_ind_fondo_d">应急储蓄加上现金和账户能覆盖的固定支出月数。理想：3 到 6 个月。</string>
+    <string name="cu_ind_fondo_d">你真正的应急金（“应急”储蓄和应急金目标）能覆盖几个月的固定支出。账户里的现金另算。理想：3 到 6 个月。</string>
     <string name="cu_ind_endeuda">负债率</string>
     <string name="cu_ind_endeuda_d">负债 ÷ 资产。低于 30 % 最佳，高于 50 % 风险高。</string>
     <string name="cu_ind_pasivos">被动收入 ÷ 总收入</string>
@@ -3741,4 +3741,12 @@
     <string name="plan_servicios_t">方案与服务 · 即将推出</string>
     <string name="cu_disp_dia_d">当天支出 %1$s · 本月收入 %2$s</string>
     <string name="tm_que">怎么看：上限是你每月打算在每个口袋最多花的钱（在“调整我的支出”或当月山上的每个口袋中设置）。每格是你当月的支出：超出上限时为红色并带 ▲。如果某个口袋每月都超出且是固定还款，请把上限调到还款额，或用图钉标为固定。</string>
+    <string name="bja_copiar_de">从 %1$d 年复制</string>
+    <string name="bja_copiada_de">完成：%1$d 年罗盘已有你 %3$d 年罗盘的 %2$d 个营地。</string>
+    <string name="cu_nv_def">支出多于收入：你在用储蓄或借债填补差额。</string>
+    <string name="cu_nv_deuda">相对于你的收入和资产，债务负担很重。</string>
+    <string name="cu_nv_sinfondo">收支能平衡，但几乎没有余量，也没有应急金兜底。</string>
+    <string name="cu_nv_margen">收支能平衡，但储蓄和投资的余量很小。</string>
+    <string name="cu_nv_empieza">从最重的地方开始：你的行动计划会告诉你从哪里下手。</string>
+    <string name="cu_nv_imprevisto">一次意外支出就可能让你失衡。</string>
 </resources>

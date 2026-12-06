@@ -120,4 +120,6 @@
   };
   window.preciosPlanHtml = () => `<div class="pr-zona" data-solo="0">${preciosHtml()}</div>` + moderarHtml();
   window.PRECIOS_BASE = BASE;
+  /** Lo que la moderación marcó como visible, para el resumen ejecutivo del informe: [nombre, precio, cuándo se paga, lema]. */
+  window.preciosActivos = () => lista().filter(x => x.activo && x.precio > 0).map(x => [x.nombre, pesos(x.precio), x.periodo === "mes" ? "al mes" : x.periodo === "anio" ? "al año" : "pago único", x.lema || (x.incluye || [])[0] || ""]);
 })();

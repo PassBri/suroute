@@ -190,14 +190,23 @@ function saludDe(pref, { sinDeudas = false } = {}) {
   const activos = declarados + hasta.construido, neto = activos - pasivos;
   // Fondo de emergencia: el ahorro de «Emergencia» más el efectivo y las cuentas declarados en Activos
   const liquidos = actual ? activosDatos().filter(x => x.tipo === "liquidez").reduce((a, x) => a + (Number(x.valor) || 0), 0) : 0;
-  const emergencia = (hasta.cat["aho:emergencia"] || 0) + liquidos, fondo = mes(fijos) > 0 ? emergencia / mes(fijos) : null;
+  // Tres cosas distintas (antes se sumaban y el fondo parecía lleno aunque la meta estuviera en cero):
+  //  · Fondo de emergencia real: el ahorro de «Emergencia» más lo que llevas en tus metas de tipo «Fondo de emergencia».
+  //  · Efectivo disponible: el efectivo y las cuentas declarados en Activos.
+  //  · Comprometido: lo de ese efectivo que ya tiene destino (tus otras metas, y los fijos y las cuotas del próximo mes).
+  const mf = actual && typeof metasFinHoy === "function" ? metasFinHoy() : [], apM = mf.length && typeof aportesMetas === "function" ? aportesMetas() : {};
+  const enMetasEmerg = mf.filter(m => m.tipo === "emergencia").reduce((a, m) => a + (Number(m.inicial) || 0) + (apM[m.id] || []).filter(([, x]) => !(x.t === "aho" && x.c === "emergencia")).reduce((b, [, x]) => b + (Number(x.m) || 0), 0), 0);
+  const fondoReal = Math.max(0, (hasta.cat["aho:emergencia"] || 0) + enMetasEmerg);
+  const enOtrasMetas = mf.filter(m => m.tipo !== "emergencia" && m.estado !== "lograda").reduce((a, m) => a + m.ahorrado, 0);
+  const comprometido = Math.min(liquidos, enOtrasMetas + mes(fijos) + (actual ? deudas.filter(x => x.actual > 0).reduce((a, x) => a + (Number(x.minimo) || 0), 0) : 0));
+  const emergencia = fondoReal + liquidos, fondo = mes(fijos) > 0 ? fondoReal / mes(fijos) : null;
   // Liquidez corriente (personal): lo que tienes a mano ÷ lo que debes pagar en los próximos 12 meses
   const pasCorr = deudas.filter(x => x.actual > 0).reduce((a, x) => a + Math.min(x.actual, (Number(x.minimo) || 0) * 12), 0);
   // Tu negocio (aparte de lo personal): ventas (ingresos «Negocio» y «Ventas») y lo que vale el negocio (Activos de tipo «Negocio»)
   const ventas = (s.cat["ing:negocio"] || 0) + (s.cat["ing:ventas"] || 0);
   const actNeg = actual ? activosDatos().filter(x => x.tipo === "negocio").reduce((a, x) => a + (Number(x.valor) || 0), 0) : 0;
   const r = {
-    nMeses, s, activos, declarados, pasivos, neto, deudaMes, mesesLista: [...new Set(rango.map(f => f.slice(0, 7)))].sort(),
+    nMeses, s, activos, declarados, pasivos, neto, deudaMes, fondoReal, efectivo: liquidos, comprometido, libreCaja: Math.max(0, liquidos - comprometido), fijosMes: mes(fijos), mesesLista: [...new Set(rango.map(f => f.slice(0, 7)))].sort(),
     filas: [["Ingresos activos (trabajo, negocio, ventas)", ingAct], ["Ingresos pasivos (rentas, intereses)", pasivoIng], ["Ingresos totales", s.ing, true],
       ["Gastos fijos (mochila verde)", fijos], ["Gastos variables (mochila amarilla)", variables], ["Ahorro", s.aho], ["Inversión", s.inv], ["Dar", s.gen || 0], ["Egresos totales", egresos, true],
       ["Flujo de efectivo neto", s.ing - egresos, true]],
@@ -213,13 +222,24 @@ function saludDe(pref, { sinDeudas = false } = {}) {
   };
   // Índice de Salud Financiera: cada indicador puntúa de 0 a 1 y se promedia con su peso
   const lin = (v, malo, bueno) => v == null || !Number.isFinite(v) ? (v === Infinity ? (bueno > malo ? 1 : 0) : null) : Math.max(0, Math.min(1, (v - malo) / (bueno - malo)));
-  const partes = [[lin(r.flujo, 0, 0.2), 2], [lin(r.tasaConstruye, 0, 0.2), 2], [lin(r.dti, 0.5, 0.2), 1.5], [lin(r.gastoIng, 1, 0.7), 1.5], [lin(r.liquidez, 1, 1.2), 1],
-    [lin(r.fondo, 0, 6), 1.5], [r.endeuda == null ? null : lin(r.endeuda, 1, 0.3), 1.5], [actual ? (neto >= 0 ? 1 : 0) : null, 1], [lin(r.libertad, 0, 1), 0.5],
-    [lin(r.liqCorr, 0.5, 1), 1], [lin(r.rendAct, 0, 0.04), 0.5]].filter(([v]) => v != null);
+  // Cada parte: [puntos de 0 a 1, peso, indicador, cómo puntúa]. Se publica en el informe para que se vea de dónde sale el número.
+  const partes = [[lin(r.flujo, 0, 0.2), 2, "Porcentaje de flujo neto", "0 % → 0 · 20 % → 100"], [lin(r.tasaConstruye, 0, 0.2), 2, "Ahorro + inversión ÷ ingresos", "0 % → 0 · 20 % → 100"],
+    [lin(r.dti, 0.5, 0.2), 1.5, "Deuda ÷ ingreso (DTI)", "50 % → 0 · 20 % → 100"], [lin(r.gastoIng, 1, 0.7), 1.5, "Relación gasto ÷ ingreso", "100 % → 0 · 70 % → 100"], [lin(r.liquidez, 1, 1.2), 1, "Índice de liquidez", "1 → 0 · 1,2 → 100"],
+    [lin(r.fondo, 0, 6), 1.5, "Fondo de emergencia", "0 meses → 0 · 6 meses → 100"], [r.endeuda == null ? null : lin(r.endeuda, 1, 0.3), 1.5, "Índice de endeudamiento", "100 % → 0 · 30 % → 100"],
+    [actual ? (neto >= 0 ? 1 : 0) : null, 1, "Patrimonio neto positivo", "negativo → 0 · positivo → 100"], [lin(r.libertad, 0, 1), 0.5, "Índice de libertad financiera", "0 → 0 · 1 → 100"],
+    [lin(r.liqCorr, 0.5, 1), 1, "Liquidez corriente", "0,5 → 0 · 1 → 100"], [lin(r.rendAct, 0, 0.04), 0.5, "Rendimiento de tus activos", "0 % → 0 · 4 % → 100"]].filter(([v]) => v != null);
+  const pesoT = partes.reduce((a, [, w]) => a + w, 0);
+  r.partesIsf = partes.map(([v, w, n, regla]) => ({ n, regla, pts: Math.round(v * 100), peso: w, aporte: pesoT ? v * w / pesoT * 100 : 0 }));
   r.isf = partes.length && s.ing > 0 ? Math.round(partes.reduce((a, [v, w]) => a + v * w, 0) / partes.reduce((a, [, w]) => a + w, 0) * 100) : null;
   // La misma escala del análisis de salud financiera (rúbrica): Sólida 80+, Estable 60-79, Frágil 40-59, Vulnerable 0-39
+  // La frase del nivel dice la razón real (antes decía «sale más de lo que entra» aunque el flujo fuera positivo)
+  const porQue = (r.flujo ?? 0) < 0 ? "Sale más de lo que entra: cubres la diferencia con ahorro o con deuda."
+    : (r.dti ?? 0) > 0.4 || (Number.isFinite(r.endeuda) ? r.endeuda : 0) > 0.5 ? "Las deudas pesan mucho frente a lo que ganas y a lo que tienes."
+    : (r.fondo ?? 0) < 1 ? "Te alcanza, pero casi sin margen y sin un fondo que te respalde."
+    : "Te alcanza, pero con poco margen para ahorrar e invertir.";
   r.nivel = r.isf == null ? null : r.isf >= 80 ? ["Sólida", "Finanzas sólidas: buen patrimonio, ahorro e inversión.", "ok"] : r.isf >= 60 ? ["Estable", "Te sostienes con margen: cubres todo y te queda para ahorrar.", "ok"]
-    : r.isf >= 40 ? ["Frágil", "Te sostienes, pero con poco margen: un imprevisto podría desbalancearte.", "medio"] : ["Vulnerable", "Sale más de lo que entra o las deudas pesan mucho: empieza por el plan de deudas y el fondo de emergencia.", "bajo"];
+    : r.isf >= 40 ? ["Frágil", (r.flujo ?? 0) < 0 ? porQue + " Un imprevisto podría desbalancearte." : "Te sostienes, pero con poco margen: un imprevisto podría desbalancearte.", "medio"]
+    : ["Vulnerable", porQue + " Empieza por lo que más pesa: tu plan de acción te dice por dónde.", "bajo"];
   const pct = v => (v * 100).toLocaleString(ascLocale, { maximumFractionDigits: 1 }) + " %", num = v => v.toLocaleString(ascLocale, { maximumFractionDigits: 2 });
   // La fórmula con tus propias cifras (promedio al mes o saldo de hoy), para ver de dónde sale cada número
   const M = v => plata(Math.round(v / nMeses)), T = v => plata(Math.round(v)), gen = s.gen || 0;
@@ -230,7 +250,7 @@ function saludDe(pref, { sinDeudas = false } = {}) {
     "Ahorro + inversión ÷ ingresos": `(${M(s.aho)} + ${M(s.inv)}) ÷ ${M(s.ing)}`,
     "Deuda ÷ ingreso (DTI)": `${T(deudaMes)} ÷ ${M(s.ing)}`,
     "Relación gasto ÷ ingreso": `${M(gastos)} ÷ ${M(s.ing)}`,
-    "Fondo de emergencia": `(${T(hasta.cat["aho:emergencia"] || 0)} + ${T(liquidos)}) ÷ ${M(fijos)}`,
+    "Fondo de emergencia": `${T(fondoReal)} ÷ ${M(fijos)}`,
     "Índice de endeudamiento": `${T(pasivos)} ÷ (${T(declarados)} + ${T(hasta.construido)})`,
     "Ingresos pasivos ÷ ingresos": `${M(pasivoIng)} ÷ ${M(s.ing)}`,
     "Índice de libertad financiera": `${M(pasivoIng)} ÷ ${M(gastos)}`,
@@ -249,7 +269,7 @@ function saludDe(pref, { sinDeudas = false } = {}) {
     ["Ahorro + inversión ÷ ingresos", r.tasaConstruye, pct, est(r.tasaConstruye, 0.2, 0.1), "Regla 80/20: al menos el 20 % para tu futuro (mochila roja)."],
     ["Deuda ÷ ingreso (DTI)", r.dti, pct, est(r.dti, 0.3, 0.4, true), "Cuotas mensuales de deuda ÷ ingreso mensual. Ideal: menos del 30 %."],
     ["Relación gasto ÷ ingreso", r.gastoIng, pct, est(r.gastoIng, 0.7, 0.9, true), "Gastos fijos y variables ÷ ingresos."],
-    ["Fondo de emergencia", r.fondo, v => num(v) + " meses", est(r.fondo, 3, 1), "Meses de gastos fijos que cubren tu ahorro de emergencia y tu efectivo y cuentas. Ideal: de 3 a 6."],
+    ["Fondo de emergencia", r.fondo, v => num(v) + " meses", est(r.fondo, 3, 1), "Meses de gastos fijos que cubre tu fondo de emergencia real (el ahorro de «Emergencia» y tus metas de fondo). El efectivo de tus cuentas se cuenta aparte. Ideal: de 3 a 6."],
     ["Índice de endeudamiento", r.endeuda, v => Number.isFinite(v) ? pct(v) : "Sin activos", est(r.endeuda, 0.3, 0.5, true), "Pasivos ÷ activos. Menos del 30 %: óptimo; más del 50 %: riesgo alto."],
     ["Ingresos pasivos ÷ ingresos", r.pasivosRatio, pct, est(r.pasivosRatio, 0.2, 0.05), "Qué parte de tu dinero llega sin tu tiempo."],
     ["Índice de libertad financiera", r.libertad, num, est(r.libertad, 1, 0.25), "Ingresos pasivos ÷ gastos. En 1, tus rentas pagan tu vida."],
@@ -317,9 +337,9 @@ const FICHAS_SALUD = {
     formula: "(Ahorro + Inversión) ÷ Ingresos × 100", rub: [["ok", "20 % o más", "Cumples la regla 50/30/20: tu patrimonio crece."], ["medio", "Del 10 al 20 %", "Vas en camino; sube un poco cada mes."], ["bajo", "Menos del 10 %", "Tu futuro recibe muy poco de lo que ganas."]] },
   "Fondo de emergencia": { que: "Cuántos meses de gastos fijos podrías cubrir con tu dinero a la mano si dejaras de recibir ingresos.",
     para: "Te protege de un despido, una enfermedad o un daño sin tener que endeudarte.",
-    formula: "(Ahorro en «Fondo de emergencia» + Efectivo y cuentas en Activos) ÷ Gastos fijos al mes (mochila verde)",
+    formula: "(Ahorro en «Emergencia» + lo que llevas en tus metas «Fondo de emergencia») ÷ Gastos fijos al mes (mochila verde)",
     rub: [["ok", "3 meses o más", "Estás protegido; lo ideal es de 3 a 6 meses. Si pasas de 6, considera invertir el excedente."], ["medio", "De 1 a 3 meses", "Tienes un colchón, pero corto."], ["bajo", "Menos de 1 mes", "Un imprevisto te obligaría a endeudarte."]],
-    nota: "Cuenta lo que has anotado como ahorro de «Fondo de emergencia». Si sacaste dinero de ese fondo, actualiza el valor en Activos." },
+    nota: "El efectivo y las cuentas de Activos no se cuentan aquí: pueden estar comprometidos con tus fijos, tus cuotas o tus otras metas. Si parte de ese efectivo es tu fondo, créale la meta «Fondo de emergencia» con ese valor como lo que ya tienes." },
   "Deuda ÷ ingreso (DTI)": { que: "Qué parte de tu ingreso mensual se va en cuotas de deudas.",
     para: "Es lo primero que mira un banco antes de prestarte. Mide cuánto de tu mes ya está comprometido.",
     formula: "Cuotas de deuda al mes ÷ Ingreso mensual × 100",
@@ -1148,22 +1168,41 @@ window.saludDe = saludDe;
  * Junta todo: resumen, Índice de Salud Financiera e indicadores con su meta, estado de cuentas, en qué se va
  * el dinero, activos y pasivos, cada deuda (cuotas, capital e intereses), el plan para salir de deudas y
  * recomendaciones según los indicadores que están por mejorar. Se arma en una página aparte lista para guardar. */
-const RECOMIENDA = {
-  "Porcentaje de flujo neto": "Te queda poco libre de lo que entra. Revisa la mochila amarilla (gastos variables) y fija un tope por categoría.",
-  "Índice de liquidez": "Sale más de lo que entra. Antes de ahorrar más, corta gastos variables hasta que los ingresos cubran todo.",
-  "Tasa de ahorro": "Págate primero: separa al menos el 10 % el día que te pagan, antes de gastar.",
-  "Ahorro + inversión ÷ ingresos": "Apunta a la regla 80/20: el 20 % de cada ingreso para tu futuro (ahorro e inversión).",
-  "Deuda ÷ ingreso (DTI)": "Tus cuotas pesan mucho sobre tu ingreso. No tomes deudas nuevas y usa el plan de Salir de deudas para cerrar primero las más caras.",
-  "Relación gasto ÷ ingreso": "Tus gastos se llevan casi todo el ingreso. Busca bajar los fijos que se puedan renegociar (planes, seguros, servicios).",
-  "Fondo de emergencia": "Arma un fondo de emergencia de 3 a 6 meses de gastos fijos en una cuenta aparte (categoría «Emergencia» o un activo «Efectivo y cuentas»).",
-  "Índice de endeudamiento": "Debes una parte grande de lo que tienes. Prioriza bajar deudas malas antes de comprar a crédito.",
-  "Ingresos pasivos ÷ ingresos": "Empieza a construir ingresos que no dependan de tu tiempo: rentas, dividendos, un negocio.",
-  "Índice de libertad financiera": "Cada ingreso pasivo nuevo te acerca a que tus rentas paguen tu vida.",
-  "Pasivos buenos ÷ pasivos": "La mayoría de tus deudas solo cuestan. Ciérralas primero; las buenas son las que producen.",
-  "Patrimonio neto ÷ ingresos anuales": "Tu patrimonio aún es bajo frente a lo que ganas: cada peso que pasa a ahorro, inversión o a bajar deudas lo hace crecer.",
-};
+/** Qué hacer con cada indicador que está por mejorar, con TUS cifras y según su estado (no un consejo general). */
+function recomienda(x, r) {
+  const n = r.nMeses || 1, s = r.s, M = v => plata(Math.round(v / n)), ing = s.ing / n;
+  const amar = Object.entries(s.cat).filter(([k]) => k.startsWith("gas:") && (catDe("gas", k.slice(4))?.[2] || "amarilla") === "amarilla").sort((a, b) => b[1] - a[1])[0];
+  const verdeTop = Object.entries(s.cat).filter(([k]) => k.startsWith("gas:") && catDe("gas", k.slice(4))?.[2] === "verde").sort((a, b) => b[1] - a[1])[0];
+  const nom = k => esc(catDe("gas", k.slice(4))?.[1] || k.slice(4));
+  const amarTxt = amar ? `tu mayor gasto variable es ${nom(amar[0])} (${M(amar[1])} al mes)` : "revisa tus gastos variables";
+  const libre = ing * (r.flujo ?? 0), falta20 = Math.max(0, 0.2 * ing - libre), construye = (s.aho + s.inv) / n;
+  switch (x.nombre) {
+    case "Porcentaje de flujo neto": return (r.flujo ?? 0) < 0
+      ? `Cada mes salen ${plata(Math.round(-libre))} más de lo que entra. Recorta ese valor primero: ${amarTxt}.`
+      : `Te quedan libres ${plata(Math.round(libre))} al mes. Para llegar al 20 % te faltan ${plata(Math.round(falta20))}: ${amarTxt}; un tope ahí es el camino más corto.`;
+    case "Índice de liquidez": return (r.liquidez ?? 0) < 1
+      ? `Sale más de lo que entra: por cada peso que sale entran ${num2(r.liquidez)}. Antes de ahorrar más, cierra el hueco de ${plata(Math.round(-libre))} al mes; ${amarTxt}.`
+      : `Cubres todo lo que sale, pero justo: por cada peso que sale entran ${num2(r.liquidez)}. Un margen de 1,2 serían unos ${plata(Math.round(Math.max(0, ing - ing / 1.2 - libre)))} más libres al mes; ${amarTxt}.`;
+    case "Tasa de ahorro": return `Hoy ahorras ${M(s.aho)} al mes. Págate primero: el día que te pagan aparta ${plata(Math.round(ing * 0.1))} (el 10 %) antes de gastar.`;
+    case "Ahorro + inversión ÷ ingresos": return `Construyes ${plata(Math.round(construye))} al mes; el 20 % serían ${plata(Math.round(ing * 0.2))}. Sube un punto cada mes (unos ${plata(Math.round(ing * 0.01))}) hasta llegar.`;
+    case "Deuda ÷ ingreso (DTI)": return `Tus cuotas se llevan el ${Math.round((r.dti ?? 0) * 100)} % de tu ingreso (${plata(Math.round(r.deudaMes))} al mes). No tomes deudas nuevas y, con tu plan de Salir de deudas, lleva cada cuota que termines a la siguiente.`;
+    case "Relación gasto ÷ ingreso": return `Tus gastos son ${M(s.gas)} al mes, el ${Math.round((r.gastoIng ?? 0) * 100)} % de lo que entra. ${verdeTop ? `Tu fijo más grande es ${nom(verdeTop[0])} (${M(verdeTop[1])}): mira si se puede renegociar.` : ""} Y ${amarTxt}.`;
+    case "Fondo de emergencia": { const fx = r.fijosMes || 0, f3 = Math.max(0, 3 * fx - (r.fondoReal || 0));
+      return `Tu fondo real es ${plata(Math.round(r.fondoReal || 0))}; 3 meses de tus fijos son ${plata(Math.round(3 * fx))}, te faltan ${plata(Math.round(f3))}.`
+        + (r.libreCaja > 0 ? ` En tus cuentas tienes ${plata(Math.round(r.libreCaja))} sin destino: si los apartas como fondo (meta «Fondo de emergencia»), cubres ${Math.min(100, Math.round((r.libreCaja + (r.fondoReal || 0)) / (3 * fx || 1) * 100))} % de esa meta hoy mismo.` : ` Con ${plata(Math.round(f3 / 12))} al mes lo completas en un año.`); }
+    case "Índice de endeudamiento": return `Debes el ${Number.isFinite(r.endeuda) ? Math.round(r.endeuda * 100) + " %" : "más"} de lo que tienes (${plata(r.pasivos)}). Baja primero las deudas que solo cuestan y no compres a crédito hasta estar por debajo del 50 %.`;
+    case "Ingresos pasivos ÷ ingresos": return `Hoy no llega casi nada sin tu tiempo. Un primer paso: que ${plata(Math.round(ing * 0.05))} al mes (el 5 %) llegue de rentas, intereses o un negocio.`;
+    case "Índice de libertad financiera": return `Tus ingresos pasivos cubren el ${Math.round((r.libertad ?? 0) * 100)} % de tus gastos. Cada ingreso pasivo nuevo sube este número.`;
+    case "Pasivos buenos ÷ pasivos": return `La mayoría de lo que debes es deuda que solo cuesta. Ciérrala primero; las buenas son las que producen (negocio, estudio, vivienda).`;
+    case "Patrimonio neto ÷ ingresos anuales": return `Tu patrimonio equivale a ${num2(r.netoIng ?? 0)} años de ingresos. Cada peso que pasa a ahorro, inversión o a bajar deudas lo sube; a tu ritmo construyes ${plata(Math.round(construye))} al mes.`;
+    case "Liquidez corriente": return `Lo que tienes a mano cubre ${num2(r.liqCorr ?? 0)} veces lo que debes pagar en 12 meses. Junta efectivo antes de abonar extra a una deuda.`;
+    default: return x.ayuda;
+  }
+}
+const num2 = v => (v ?? 0).toLocaleString(ascLocale, { maximumFractionDigits: 2 });
 /* Lo que puede llevar el informe: la persona elige desde una sección hasta todas (tarjeta flotante al descargar) */
 const SECCIONES_INFORME = [
+  ["ejecutivo", "Resumen ejecutivo", "Una página: tu índice, tus cifras y tus tres prioridades"],
   ["resumen", "Resumen e índice de salud", "Tu ISF, las cifras clave y lo más importante"],
   ["balance", "Balance general del periodo", "Estado de cuentas y en qué se va tu dinero"],
   ["meses", "Mes a mes", "Ingresos, gastos, ahorro, inversión y saldo de cada mes"],
@@ -1189,6 +1228,13 @@ const SECCIONES_INFORME = [
  * Primero el dato, luego el juicio, después la estructura y al final el plan. */
 const PARTES_INFORME = [["Dónde estás", ["resumen", "balance", "meses", "grafica", "dias", "montana"]], ["Qué tan sano estás", ["salud", "diagnostico"]],
   ["Lo que tienes y lo que debes", ["patrimonio", "deudas", "fijos", "negocio"]], ["Hacia dónde vas", ["habitos", "plan", "metas", "hitos"]]];
+/* Paginación dinámica (también la usan los informes de las apps): un bloque que pide «no partir» pero mide más de
+ * media página deja la hoja anterior medio vacía; a esos se les deja partir, y el título de cada capítulo sigue pegado
+ * a lo que viene después. Corre al abrir el informe y justo antes de imprimir. */
+const paginacionDinamica = `(function(){var A=1040;function ajustar(){document.querySelectorAll("body *").forEach(function(e){var c=getComputedStyle(e);
+if((c.breakInside==="avoid"||c.pageBreakInside==="avoid")&&e.getBoundingClientRect().height>A*0.45){e.style.breakInside="auto";e.style.pageBreakInside="auto";}});}
+if(document.readyState!=="loading")ajustar();else document.addEventListener("DOMContentLoaded",ajustar);addEventListener("beforeprint",ajustar);})();`;
+window.paginacionDinamica = paginacionDinamica;
 /** Arma los capítulos en ese orden, con la portadilla de cada parte solo si la parte trae algo. */
 function partesInforme(bloque, h2) {
   let n = 0;
@@ -1287,7 +1333,7 @@ function informeFinanciero(opc = {}) {
       .tj .riel{position:relative;height:7px;border-radius:4px;background:#EEF1F2}.tj .riel i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.tj .riel em{position:absolute;top:-3px;bottom:-3px;width:2px;background:#1D2427}
       .tj p{margin:0;font-size:11.5px;color:#5A666B;line-height:1.4}table.meses th,table.meses td{padding:7px 6px;font-size:12px}table.meses tbody th{white-space:nowrap}.grupo{break-after:avoid}.tarjetas+.grupo{margin-top:16px}.tj small{font-size:11px}
       .hit{display:grid;grid-template-columns:22px 1fr auto;gap:10px;padding:8px 0;border-bottom:1px solid #EEF1F2;break-inside:avoid}.hit i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff}
-      .dx-salto{break-before:page}.dx h3{font:600 15px "Roboto Serif",Georgia,serif;color:#1D4535;margin:22px 0 8px;break-after:avoid}
+      .dx-salto{height:0}.dx h3{font:600 15px "Roboto Serif",Georgia,serif;color:#1D4535;margin:22px 0 8px;break-after:avoid}
       .dx-resumen{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center;padding:14px 16px;border-radius:12px;background:#F5F7F8}.dx-resumen p{margin:0;font-size:13.5px;line-height:1.6}
       .dx-isf{display:grid;place-items:center;text-align:center;width:104px;height:104px;border-radius:50%;border:8px solid;align-content:center}.dx-isf b{font:600 30px/1 "Roboto Serif",Georgia,serif}.dx-isf small{font-size:10px;color:#5A666B}.dx-isf span{font-size:11px;font-weight:700}
       .dx-isf.dx-solida{border-color:#1E7B4A}.dx-isf.dx-estable{border-color:#5E9C6E}.dx-isf.dx-fragil{border-color:#B7791F}.dx-isf.dx-vulnerable{border-color:#B3261E}
@@ -1324,6 +1370,14 @@ function informeFinanciero(opc = {}) {
       .dx-ruta{list-style:none;margin:0 0 8px;padding:0 0 0 16px;border-left:2px solid #D8C49B;display:grid;gap:6px;font-size:12px}.dx-ruta li{position:relative;break-inside:avoid}.dx-ruta li:before{content:"";position:absolute;left:-21px;top:3px;width:8px;height:8px;border-radius:50%;background:#6B2A1A}
       .dx-ruta time{display:block;font-size:11px;font-weight:700;color:#6B2A1A}.dx-ruta small{display:block;color:#5A666B;font-size:10.5px}.dx-sub{margin:12px 0 6px;font-size:12.5px;break-after:avoid}
       .dx-escalera{list-style:none;margin:0;padding:0;display:grid;gap:6px}.dx-escalera li{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:start;padding:8px 10px;border:1px solid #DCE2E4;border-radius:10px;break-inside:avoid;font-size:12px}.dx-escalera li>div>span,.dx-escalera li>div>small{display:block}.dx-escalera b{font-size:12.5px}.dx-escalera small{color:#5A666B;font-size:11px}.dx-escalera small.dx-t{color:#1D4535}.dx-escalera .dx-n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;background:#EEF1F2;color:#5A666B}.dx-escalera li.ok{background:#E3F2E9;border-color:#BFDCCB}.dx-escalera li.ok .dx-n{background:#1E7B4A;color:#fff}.dx-escalera li.ahora{border-color:#B08A3E;background:#FBF1DC}.dx-escalera li.ahora .dx-n{background:#6B2A1A;color:#fff}.dx-escalera em{font-style:normal;font-size:10.5px;font-weight:700;color:#6B2A1A;white-space:nowrap}.dx-escalera li.ok em{color:#1E7B4A}
+      .ej{break-inside:avoid}.ej-tit{font:600 24px "Roboto Serif",Georgia,serif;color:#1D4535;margin:0 0 14px}.ej-tit small{display:block;font:400 12.5px Roboto,sans-serif;color:#5A666B;margin-top:2px}.ej-cab{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}.ej-cab p{margin:8px 0 10px;font-size:13.5px;line-height:1.55}.ej-cab .kpis{margin:0}
+      .caja3{grid-template-columns:repeat(3,1fr)!important;margin:12px 0}.caja3 small{display:block;font-size:10.5px;color:#5A666B;margin-top:2px}
+      .ej-h{font:600 17px "Roboto Serif",Georgia,serif;color:#1D4535;margin:16px 0 8px}.ej-prio{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;gap:8px}
+      .ej-prio li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 12px;border:1px solid #DCE2E4;border-radius:12px;break-inside:avoid}
+      .ej-prio li:before{content:counter(p);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#6B2A1A;color:#fff;font:600 14px "Roboto Serif",Georgia,serif}
+      .ej-prio small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#5A666B}.ej-prio b{display:block;font-size:14px;margin:1px 0}.ej-prio span{display:block;font-size:12px}.ej-prio em{display:block;font-style:normal;font-size:12px;color:#1D4535;margin-top:4px}
+      .ej-bien{font-size:12.5px;margin:10px 0 0}.ej-planes{margin-top:14px;padding:10px 12px;border-radius:12px;background:#FBF1DC;display:grid;gap:3px;font-size:12px}.ej-planes>b{font:600 13px "Roboto Serif",Georgia,serif;color:#6B2A1A}
+      .ej-fin{break-after:page}.isf-f{font-size:11.5px;color:#5A666B;margin:4px 0 8px}
       .dx-res{display:grid;gap:10px}.dx-re{border:1px solid #DCE2E4;border-radius:12px;padding:10px 12px;break-inside:avoid}.dx-re header{display:flex;align-items:center;gap:8px;margin-bottom:6px}.dx-re header b{font:600 13.5px "Roboto Serif",Georgia,serif;flex:1}.dx-re header small{color:#5A666B;font-size:11px}.dx-re h6{margin:8px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6B2A1A}
       .dx-escalones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;break-inside:avoid}.dx-escalones>div{border:1px solid #DCE2E4;border-radius:10px;padding:8px;font-size:11px}.dx-escalones>div:nth-child(2){min-height:90px}.dx-escalones>div:nth-child(3){min-height:105px}.dx-escalones>div:nth-child(4){min-height:120px}
       .dx-escalones b{display:block;font-size:12px}.dx-escalones span,.dx-escalones small{display:block}.dx-escalones small{color:#5A666B;font-size:10px}.dx-escalones .ok{background:#E3F2E9}.dx-escalones em{font-style:normal;font-weight:700;color:#1E7B4A}
@@ -1338,6 +1392,8 @@ function informeFinanciero(opc = {}) {
       .nota{margin-top:30px;padding-top:12px;border-top:1px solid #DCE2E4;font-size:11.5px;color:#5A666B;display:flex;gap:10px;align-items:center}.nota img{width:20px;height:20px;opacity:.7}
       .barra-acc{position:sticky;top:0;z-index:2;display:flex;gap:8px;justify-content:center;padding:12px;background:#E6EAEC}
       .barra-acc button{font:500 14px Roboto,sans-serif;padding:10px 20px;border-radius:999px;border:0;background:#6B2A1A;color:#fff;cursor:pointer}.barra-acc button.sec{background:#fff;color:#6B2A1A}
+      /* Paginación dinámica: los bloques grandes pueden partirse (sus filas siguen enteras) */
+      .dx-re,.deuda,.neg-c,.dx-rub,.dx-hz,.tarjetas{break-inside:auto}.dx-re header,.dx-re h6,.deuda header,.neg-c h3{break-after:avoid}
       ${window.cssTapas ? cssTapas("verde") : ""}${window.cssFirmas ? cssFirmas("#1D4535") : ""}.tapa h1{font-size:58px}.cuerpo{padding-top:24px}
       @media (max-width:700px){.tarjetas{grid-template-columns:1fr 1fr}.banda,.portada,.cuerpo{padding-left:18px;padding-right:18px}.resumen{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.dos{grid-template-columns:1fr}.deuda .mini{grid-template-columns:1fr 1fr}}
       @media print{${window.paginaInforme ? paginaInforme("SuRoute · Ascenso financiero · " + fecha, "Análisis financiero", "#1D4535") : "@page{size:A4;margin:12mm 0 14mm}"}
@@ -1379,8 +1435,37 @@ function informeFinanciero(opc = {}) {
       }).join(""); };
     bloque.montana = () => `${si("montana") && window.montanaInforme ? `${h2("Tu montaña financiera")}${montanaInforme(meses)}` : ""}`;
     bloque.habitos = () => `${si("habitos") && window.habitosInforme ? `${h2("Costo de vida y hábitos")}${habitosInforme(meses)}` : ""}`;
-    bloque.salud = () => `${si("salud") ? `${h2("Salud financiera")}${grupos}
-        ${h2("Qué hacer ahora")}${malos.length ? `<ol class="acciones-lista">${malos.map(x => `<li><div><b>${x.nombre}</b> · ${x.valor} ${pill(x.estado)}<br>${RECOMIENDA[x.nombre] || x.ayuda}</div></li>`).join("")}</ol>` : `<p>Todos tus indicadores están en su meta. Sigue igual y sube tu inversión.</p>`}` : ""}`;
+    // Tu dinero a la mano: tres cosas distintas que antes se sumaban
+    const caja = r.fijosMes > 0 || r.efectivo > 0 ? `<div class="kpis caja3"><div class="kpi"><span>Efectivo disponible</span><b>${plata(Math.round(r.efectivo || 0))}</b><small>Efectivo y cuentas en Activos</small></div>
+      <div class="kpi"><span>Comprometido</span><b>${plata(Math.round(r.comprometido || 0))}</b><small>Otras metas, fijos y cuotas del próximo mes</small></div>
+      <div class="kpi"><span>Fondo de emergencia real</span><b class="${(r.fondo ?? 0) < 1 ? "neg" : ""}">${plata(Math.round(r.fondoReal || 0))}</b><small>${r.fondo == null ? "—" : `${num2(r.fondo)} meses de tus fijos`}</small></div></div>` : "";
+    // La fórmula del ISF publicada: cada indicador, sus puntos, su peso y lo que aporta (no es el promedio de las cuatro dimensiones)
+    const dimsDx = window.diagnosticoFin ? diagnosticoFin(pref)?.dims : null;
+    const formulaIsf = r.partesIsf?.length ? `<h3 class="sub-h">Cómo se calcula tu índice (ISF ${r.isf})</h3>
+      <p class="isf-f">ISF = Σ (puntos × peso) ÷ Σ pesos. Cada indicador puntúa de 0 a 100 según qué tan cerca está de su meta; los que más pesan son los que más protegen tu mes (flujo y ahorro, peso 2).</p>
+      ${tabla(["Indicador", "Cómo puntúa", "Puntos", "Peso", "Aporta"], [...r.partesIsf.map(x => tr([x.n, `<small>${x.regla}</small>`, x.pts, num2(x.peso), num2(x.aporte)])),
+        tr(["Tu índice", "", "", num2(r.partesIsf.reduce((a, x) => a + x.peso, 0)), String(r.isf)], "total")])}
+      ${dimsDx ? `<p class="isf-f">Las cuatro dimensiones de la rúbrica (${dimsDx.map(d => `${d.t.toLowerCase()} ${d.p}`).join(", ")}; promedio simple ${num2(dimsDx.reduce((a, d) => a + d.p, 0) / dimsDx.length)}) son otra lectura: ubican cada área en su nivel para elegir tu plan. Por eso su promedio no tiene que coincidir con el ISF.</p>` : ""}` : "";
+    // Resumen ejecutivo: una página para ver en menos de un minuto dónde estás y tus tres prioridades
+    bloque.ejecutivo = () => { if (!si("ejecutivo") || r.isf == null) return "";
+      const d = window.diagnosticoFin ? diagnosticoFin(pref) : null, e = d?.extra, prios = [];
+      (e?.ruta?.escalones || []).forEach(g => { if (prios.length >= 3) return; const x = g.pasos[0]?.items.find(y => !y.ok); if (!x) return;
+        const est = e.estrategias.flatMap(([, xs]) => xs).find(y => y.dim === g.k);
+        prios.push({ dim: g.t, nivel: ["Sólida", "Estable", "Frágil", "Vulnerable"][g.idx], t: x.t, dato: x.mes, meta: x.cap, como: est?.compromiso?.texto || est?.titulo || "" }); });
+      malos.forEach(x => { if (prios.length < 3 && !prios.some(p => p.t === x.nombre)) prios.push({ dim: x.nombre, nivel: EST[x.estado][0], t: x.nombre + ": " + x.valor, dato: "", meta: x.metaTxt ? "Meta: " + x.metaTxt : "", como: recomienda(x, r) }); });
+      const pa = window.preciosActivos ? preciosActivos().slice(0, 4) : [];
+      return `<section class="ej"><h2 class="ej-tit">Resumen ejecutivo <small>Dónde estás y qué hacer primero, en un minuto</small></h2><div class="ej-cab"><div>${anillo}</div><div><span class="nivel" style="background:${nivelColor}">${r.nivel[0]}</span><p>${r.nivel[1]}</p>
+          <div class="kpis"><div class="kpi"><span>Entra al mes</span><b>${plata(Math.round(r.s.ing / r.nMeses))}</b></div><div class="kpi"><span>Sale al mes</span><b>${plata(Math.round(egresos / r.nMeses))}</b></div>
+            <div class="kpi"><span>Libre al mes</span><b class="${flujo < 0 ? "neg" : ""}">${plata(Math.round(flujo / r.nMeses))}</b></div><div class="kpi"><span>Patrimonio neto</span><b class="${r.neto < 0 ? "neg" : ""}">${plata(r.neto)}</b></div></div></div></div>
+        ${caja}
+        <h3 class="ej-h">Tus tres prioridades</h3>
+        ${prios.length ? `<ol class="ej-prio">${prios.map(p => `<li><div><small>${esc(p.dim)} · ${esc(p.nivel)}</small><b>${p.t}</b>${p.dato ? `<span>${p.dato}${p.meta ? ` · ${p.meta}` : ""}</span>` : p.meta ? `<span>${p.meta}</span>` : ""}${p.como ? `<em>${p.como}</em>` : ""}</div></li>`).join("")}</ol>` : `<p>Todo está en su meta: mantén lo que haces y sube tu inversión poco a poco.</p>`}
+        ${buenos.length ? `<p class="ej-bien"><b>Lo que ya haces bien:</b> ${buenos.slice(0, 3).map(x => `${x.nombre} (${x.valor})`).join(" · ")}.</p>` : ""}
+        ${e?.revision ? `<p class="ej-bien"><b>Próxima revisión:</b> ${e.revision}. El informe completo sigue en las páginas siguientes.</p>` : ""}
+        ${pa.length ? `<div class="ej-planes"><b>Si quieres acompañamiento</b>${pa.map(([n, p, c, l]) => `<span><b>${esc(n)}</b> ${p} ${c}${l ? ` · <small>${esc(l)}</small>` : ""}</span>`).join("")}</div>` : ""}
+      </section>`; };
+    bloque.salud = () => `${si("salud") ? `${h2("Salud financiera")}${caja}${grupos}${formulaIsf}
+        ${h2("Qué hacer ahora")}${malos.length ? `<ol class="acciones-lista">${malos.map(x => `<li><div><b>${x.nombre}</b> · ${x.valor} ${pill(x.estado)}<br>${recomienda(x, r)}</div></li>`).join("")}</ol>` : `<p>Todos tus indicadores están en su meta. Sigue igual y sube tu inversión.</p>`}` : ""}`;
     bloque.fijos = () => `${si("fijos") ? (() => { const fx = fijosDatos().filter(x => !x.hasta || x.hasta >= ymHoy); if (!fx.length) return "";   // sin cuentas fijas, el capítulo no sale
           const nT = t => ASC.TIPOS.find(y => y[0] === t)?.[2] || t, tot = t => fx.filter(x => x.t === t).reduce((a, x) => a + Number(x.m), 0);
           return h2("Mis cuentas fijas") + tabla(["Cuenta", "Tipo", "Día", "Desde", "Monto al mes"], [...fx.sort((a, b) => a.t.localeCompare(b.t) || (a.dia - b.dia)).map(x => tr([`${esc(x.n || catDe(x.t, x.c)?.[1] || "")}<br><small>${esc(catDe(x.t, x.c)?.[1] || "")}</small>`, nT(x.t), "Día " + x.dia, nombreYm(x.desde), plata(Number(x.m))])),
@@ -1422,6 +1507,7 @@ function informeFinanciero(opc = {}) {
         ficha: [["Titular", nombre || "—"], ["Emitido", fecha], ["Índice ISF", r.isf == null ? "—" : r.isf + " %"], ["Patrimonio neto", plata(r.neto)]] })
         : `<div class="banda"><img src="${logo}" alt="SuRoute · Summit Route"><div class="meta">Análisis financiero<br>${fecha}</div></div>`}
       <div class="cuerpo">
+        ${(x => x ? x + '<div class="ej-fin"></div>' : "")(bloque.ejecutivo())}
         ${partesInforme(bloque, h2)}
         ${si("diagnostico") ? (x => x ? `${h2("Anexo: cómo leer este informe")}${x}` : "")(dxT(["glosario"])) : ""}
         ${window.controlFirmas ? `<section class="firmas-sec">${h2("Mis firmas")}${controlFirmas("fin", "Análisis financiero · " + periodo, fecha, "#1D4535")}</section>` : ""}
@@ -1429,7 +1515,7 @@ function informeFinanciero(opc = {}) {
       ${window.htmlContra ? htmlContra({ logo, sobre: "Sigue subiendo", lema: "Cada peso es un paso.<br>Tu libertad financiera<br>es una cumbre.",
         msj: "Estos números no te definen: te orientan. Revísalos cada mes, paga primero a tu futuro, sal de las deudas que solo cuestan y deja que tu dinero trabaje para tus sueños. La libertad financiera no llega de un salto; se construye con decisiones pequeñas, repetidas con constancia.",
         firma: "Nos vemos en la cumbre." }) : ""}
-      </div></body></html>`;
+      </div><script>${paginacionDinamica}</script></body></html>`;
     return html;
   } finally { estado.ascOculto = oculto; window.mesesInforme = null; }
 }
@@ -1470,6 +1556,7 @@ Object.assign(ACC, {
           return `<label class="dif-mes${hay ? " hay" : ""}"><input type="checkbox" name="mes" value="${ym}" ${fut ? "disabled" : ""} ${opc?.meses?.includes(ym) ? "checked" : ""}><span>${MES_C[k]}</span></label>`; }).join("")}</div>`).join("")}
         <p class="suave dif-nota-mes">Los meses con punto tienen movimientos anotados.</p></fieldset>
       <fieldset class="dif-secs"><legend>Contenido <span><button type="button" class="enlace" data-todas="1">Todo</button> · <button type="button" class="enlace" data-todas="0">Quitar todo</button></span></legend>
+        ${SECCIONES_INFORME.filter(x => x[0] === "ejecutivo").map(([k, t, ay]) => `<label class="dif-sec"><input type="checkbox" name="sec" value="${k}" ${elegidas.includes(k) ? "checked" : ""}><span><b>${t}</b><small>${ay}</small></span></label>`).join("")}
         ${PARTES_INFORME.map(([pt, ks], n) => `<p class="dif-parte"><span>Parte ${n + 1}</span>${pt}</p>` + SECCIONES_INFORME.filter(x => ks.includes(x[0])).map(([k, t, ay]) => `<label class="dif-sec"><input type="checkbox" name="sec" value="${k}" ${elegidas.includes(k) ? "checked" : ""}><span><b>${t}</b><small>${ay}</small></span></label>`).join("")).join("")}</fieldset>
       <p class="dif-firmas"><button type="button" class="enlace" data-firmas>${ic("editar")} Firmas y nombre del titular</button></p>
       <p class="dif-aviso" role="status" hidden></p><div class="botones"><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit" autofocus>${ic("descargar")} Descargar <span class="dif-n"></span></button></div></form>`;

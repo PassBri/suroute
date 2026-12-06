@@ -75,7 +75,7 @@ object InformeFinanciero {
     /** Las partes del informe y sus capítulos, en el orden en que se leen (igual que la web y el iPhone). */
     val PARTES = listOf(listOf("resumen", "balance", "meses", "grafica", "dias", "montana"), listOf("salud", "diagnostico"),
         listOf("patrimonio", "deudas", "fijos", "negocio"), listOf("habitos", "plan", "metas", "hitos"))
-    val SECCIONES = PARTES.flatten() - "plan"   // el plan sale del análisis (se elige con «diagnostico»)
+    val SECCIONES = listOf("ejecutivo") + PARTES.flatten() - "plan"   // el plan sale del análisis (se elige con «diagnostico»); el resumen ejecutivo va antes de las partes
     private val IDIOMAS = setOf("es", "en", "pt", "fr", "de", "it", "zh", "ja", "ko", "ar", "hi", "ru")
     private const val PREFS = "informe_fin"
 
@@ -105,6 +105,8 @@ object InformeFinanciero {
         fun bru(k: String, vararg v: Pair<String, Any>) = de("bru", k, v)
         /** Textos de «Firmas y nombre» de los informes. */
         fun fir(k: String, vararg v: Pair<String, Any>) = de("fir", k, v)
+        /** Textos del resumen ejecutivo, el dinero a la mano, la fórmula del ISF y las recomendaciones con cifras. */
+        fun ej(k: String, vararg v: Pair<String, Any>) = de("ej", k, v)
         fun sec(k: String): Pair<String, String> = o["secs"]?.jsonObject?.get(k)?.jsonArray?.let { it[0].jsonPrimitive.content to it[1].jsonPrimitive.content } ?: (k to "")
     }
     fun textos(ctx: Context): Tx {
@@ -114,9 +116,13 @@ object InformeFinanciero {
     }
 
     /** Las secciones de la última descarga (todas la primera vez). */
-    fun elegidas(ctx: Context): Set<String> = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("secs", null)
-        ?.split(",")?.filter { it in SECCIONES }?.toSet()?.takeIf { it.isNotEmpty() } ?: SECCIONES.toSet()
-    fun recordar(ctx: Context, s: Set<String>) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("secs", s.joinToString(",")).apply()
+    fun elegidas(ctx: Context): Set<String> {
+        val pr = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val vistas = pr.getString("vistas", null)?.split(",")?.toSet() ?: (SECCIONES - "ejecutivo").toSet()
+        // Una sección nueva (que la persona aún no ha visto en la lista) llega marcada, igual que la web
+        return pr.getString("secs", null)?.split(",")?.filter { it in SECCIONES }?.toSet()?.takeIf { it.isNotEmpty() }?.plus(SECCIONES.filter { it !in vistas }) ?: SECCIONES.toSet()
+    }
+    fun recordar(ctx: Context, s: Set<String>) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("secs", s.joinToString(",")).putString("vistas", SECCIONES.joinToString(",")).apply()
 
     private fun esc(t: String) = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
     private fun pct(v: Double) = NumberFormat.getNumberInstance(Locale.getDefault()).apply { maximumFractionDigits = 1 }.format(v * 100) + " %"
@@ -130,6 +136,75 @@ object InformeFinanciero {
     private fun corto(v: Double): String {
         val a = abs(v); val nf = { x: Double, d: Int -> NumberFormat.getNumberInstance(Locale.getDefault()).apply { maximumFractionDigits = d }.format(x) }
         return (if (v < 0) "−" else "") + when { a >= 1e6 -> nf(a / 1e6, 1) + " M"; a >= 1e3 -> nf(a / 1e3, 0) + " k"; else -> nf(a, 0) }
+    }
+
+    /** Una de las tres prioridades del resumen ejecutivo. */
+    private data class Prio(val dim: String, val nivel: String, val t: String, val dato: String, val como: String)
+
+    /** Lo que el catálogo marca como activo (assets/planes/precios.json), para el resumen ejecutivo: «Nombre precio cuándo · lema». */
+    private fun planesActivos(ctx: Context, tx: Tx): List<String> = runCatching {
+        val o = Json.parseToJsonElement(ctx.assets.open("planes/precios.json").bufferedReader().use { it.readText() }).jsonObject
+        val lang = Locale.getDefault().language
+        val trad = (o["textos"]?.jsonObject?.get(lang) ?: o["textos"]?.jsonObject?.get("es"))?.jsonObject?.get("items")?.jsonObject
+        (o["items"]?.jsonArray ?: return emptyList()).map { it.jsonObject }.filter { it["activo"]?.jsonPrimitive?.content == "true" && (it["precio"]?.jsonPrimitive?.content?.toDoubleOrNull() ?: 0.0) > 0 }.take(4).map { x ->
+            val id = x["id"]?.jsonPrimitive?.content.orEmpty(); val t = trad?.get(id)?.jsonObject
+            val nombre = t?.get("nombre")?.jsonPrimitive?.content ?: x["nombre"]?.jsonPrimitive?.content.orEmpty()
+            val lema = t?.get("lema")?.jsonPrimitive?.content ?: x["lema"]?.jsonPrimitive?.content.orEmpty()
+            val precio = "$" + NumberFormat.getNumberInstance(Locale("es", "CO")).format(x["precio"]!!.jsonPrimitive.content.toDouble())
+            val cuando = when (x["periodo"]?.jsonPrimitive?.content) { "mes" -> tx.ej("mes"); "anio" -> tx.ej("anio"); else -> tx.ej("unico") }
+            "<b>${esc(nombre)}</b> $precio ${esc(cuando)}" + if (lema.isNotBlank()) " · <small>${esc(lema)}</small>" else ""
+        }
+    }.getOrDefault(emptyList())
+
+    /** La frase del nivel con su razón real (igual que la web): nunca dice «sale más de lo que entra» si el flujo es positivo. */
+    fun nivelDesc(ctx: Context, r: Salud.Resultado): String? {
+        val n = r.nivel ?: return null
+        val v = r.indicadores.associate { it.clave to it.valor }; val flujo = v["flujo"] ?: 0.0
+        fun razon() = ctx.getString(when {
+            flujo < 0 -> R.string.cu_nv_def
+            (v["dti"] ?: 0.0) > 0.4 || (v["endeuda"]?.takeIf { it.isFinite() } ?: 0.0) > 0.5 -> R.string.cu_nv_deuda
+            (v["fondo"] ?: 0.0) < 1 -> R.string.cu_nv_sinfondo
+            else -> R.string.cu_nv_margen })
+        return when (n) {
+            Salud.Nivel.EXCELENTE -> ctx.getString(R.string.cu_nivel_excelente_d)
+            Salud.Nivel.BUENA -> ctx.getString(R.string.cu_nivel_buena_d)
+            Salud.Nivel.MODERADA -> if (flujo < 0) razon() + " " + ctx.getString(R.string.cu_nv_imprevisto) else ctx.getString(R.string.cu_nivel_moderada_d)
+            Salud.Nivel.RIESGO -> razon() + " " + ctx.getString(R.string.cu_nv_empieza)
+        }
+    }
+
+    /** Qué hacer con un indicador por mejorar, con las cifras de la persona y según su estado (no un consejo general). */
+    private fun recomienda(ctx: Context, tx: Tx, x: Salud.Indicador, r: Salud.Resultado, plata: (Double) -> String, nomCat: (Cuentas.Tipo, String) -> String, moch: (String) -> Cuentas.Mochila?): String {
+        val n = r.meses.toDouble(); val ing = r.suma.ing / n
+        fun pl(v: Double) = plata(Math.round(v).toDouble())
+        fun pc(v: Double) = "${Math.round(v * 100)} %"
+        val v = r.indicadores.associate { it.clave to it.valor }
+        val gas = r.suma.categorias.filterKeys { it.first == Cuentas.Tipo.GAS }
+        val amar = gas.filterKeys { moch(it.second) != Cuentas.Mochila.VERDE }.maxByOrNull { it.value }
+        val verde = gas.filterKeys { moch(it.second) == Cuentas.Mochila.VERDE }.maxByOrNull { it.value }
+        val a = amar?.let { tx.ej("amarTop", "c" to esc(nomCat(Cuentas.Tipo.GAS, it.key.second)), "v" to pl(it.value / n)) } ?: tx.ej("amarNada")
+        val flujo = v["flujo"] ?: 0.0; val libre = ing * flujo; val construye = (r.suma.aho + r.suma.inv) / n
+        return when (x.clave) {
+            "flujo" -> if (flujo < 0) tx.ej("flujoNeg", "v" to pl(-libre), "a" to a) else tx.ej("flujoPos", "v" to pl(libre), "f" to pl(maxOf(0.0, 0.2 * ing - libre)), "a" to a)
+            "liquidez" -> (v["liquidez"] ?: 0.0).let { l -> if (l < 1) tx.ej("liqNeg", "x" to num(l), "v" to pl(-libre), "a" to a)
+                else tx.ej("liqPos", "x" to num(l), "v" to pl(maxOf(0.0, ing - ing / 1.2 - libre)), "a" to a) }
+            "ahorro" -> tx.ej("ahorro", "v" to pl(r.suma.aho / n), "d" to pl(ing * 0.1))
+            "construye" -> tx.ej("construye", "v" to pl(construye), "m" to pl(ing * 0.2), "p" to pl(ing * 0.01))
+            "dti" -> tx.ej("dti", "p" to pc(v["dti"] ?: 0.0), "v" to pl(r.deudaMes))
+            "gasto" -> tx.ej("gasto", "v" to pl(r.suma.gas / n), "p" to pc(v["gasto"] ?: 0.0),
+                "f" to (verde?.let { tx.ej("gastoFijo", "c" to esc(nomCat(Cuentas.Tipo.GAS, it.key.second)), "v" to pl(it.value / n)) } ?: ""), "a" to a)
+            "fondo" -> { val fx = r.fijos / n; val f3 = maxOf(0.0, 3 * fx - r.fondoReal)
+                tx.ej("fondoR", "v" to pl(r.fondoReal), "m" to pl(3 * fx), "f" to pl(f3)) +
+                    if (r.libreCaja > 0) tx.ej("fondoCaja", "v" to pl(r.libreCaja), "p" to "${minOf(100, Math.round((r.libreCaja + r.fondoReal) / (3 * fx).coerceAtLeast(1.0) * 100).toInt())} %")
+                    else tx.ej("fondoMes", "v" to pl(f3 / 12)) }
+            "endeuda" -> tx.ej("endeuda", "p" to (v["endeuda"]?.takeIf { it.isFinite() }?.let { pc(it) } ?: "100 %+"), "v" to pl(r.pasivos))
+            "pasivos" -> tx.ej("pasivos", "v" to pl(ing * 0.05))
+            "libertad" -> tx.ej("libertad", "p" to pc(v["libertad"] ?: 0.0))
+            "buenas" -> tx.ej("buenas")
+            "netoing" -> tx.ej("netoing", "n" to num(v["netoing"] ?: 0.0), "v" to pl(construye))
+            "liqcorr" -> tx.ej("liqcorr", "n" to num(v["liqcorr"] ?: 0.0))
+            else -> esc(s(ctx, "cu_ind_${x.clave}_d"))
+        }
     }
 
     private fun valor(ctx: Context, i: Salud.Indicador) = when (i.clave) {
@@ -175,6 +250,27 @@ object InformeFinanciero {
             "<table class=\"$cls\"><thead><tr>${cab.mapIndexed { i, c -> "<th${if (i > 0) " class=\"n\"" else ""}>${esc(c)}</th>" }.joinToString("")}</tr></thead><tbody>${filas.joinToString("")}</tbody></table>"
         fun tr(cels: List<String>, cls: String = "") = "<tr class=\"$cls\">${cels.mapIndexed { i, c -> if (i > 0) "<td class=\"n\">$c</td>" else "<th>$c</th>" }.joinToString("")}</tr>"
         fun neg(v: Double) = "<span class=\"${if (v < 0) "neg" else ""}\">${plata(v)}</span>"
+        val mochDe: (String) -> Cuentas.Mochila? = { c -> Cuentas.categorias(Cuentas.Tipo.GAS, libro.propias, conQuitados = true).firstOrNull { it.first == c }?.second }
+        fun n2(v: Double) = num(v)
+        // Tu dinero a la mano: tres cosas distintas que antes se sumaban (igual que la web)
+        val fondoMeses = r.indicadores.firstOrNull { it.clave == "fondo" }?.valor
+        val caja = if (r.fijos > 0 || r.efectivo > 0) "<div class=\"kpis caja3\"><div class=\"kpi\"><span>${esc(tx.ej("efectivo"))}</span><b>${plata(Math.round(r.efectivo).toDouble())}</b><small>${esc(tx.ej("efectivoD"))}</small></div>" +
+            "<div class=\"kpi\"><span>${esc(tx.ej("comp"))}</span><b>${plata(Math.round(r.comprometido).toDouble())}</b><small>${esc(tx.ej("compD"))}</small></div>" +
+            "<div class=\"kpi\"><span>${esc(tx.ej("fondo"))}</span><b class=\"${if ((fondoMeses ?: 0.0) < 1) "neg" else ""}\">${plata(Math.round(r.fondoReal).toDouble())}</b><small>${fondoMeses?.let { esc(tx.ej("fondoD", "n" to n2(it))) } ?: "—"}</small></div></div>" else ""
+        // La fórmula del ISF publicada: cada indicador, sus puntos, su peso y lo que aporta (no es el promedio de las cuatro dimensiones)
+        fun formulaIsf(dims: List<DiagnosticoFin.Dim>?): String {
+            val isfV = r.isf ?: return ""; if (r.partesIsf.isEmpty()) return ""
+            fun regla(p: Salud.ParteIsf) = when (p.clave) {
+                "fondo" -> "${n2(p.malo)} → 0 · ${n2(p.bueno)} → 100"; "netopos" -> "< 0 → 0 · ≥ 0 → 100"
+                "liquidez", "libertad", "liqcorr" -> "${n2(p.malo)} → 0 · ${n2(p.bueno)} → 100"
+                else -> "${Math.round(p.malo * 100)} % → 0 · ${Math.round(p.bueno * 100)} % → 100" }
+            val nom = { k: String -> if (k == "netopos") tx.ej("netopos") else nomInd(k) }
+            return "<h3 class=\"sub-h\">${esc(tx.ej("isfT", "n" to isfV))}</h3><p class=\"isf-f\">${esc(tx.ej("isfF"))}</p>" +
+                tabla(listOf(tx.ej("colInd"), tx.ej("colRegla"), tx.ej("colPts"), tx.ej("colPeso"), tx.ej("colAporta")),
+                    r.partesIsf.map { p -> tr(listOf(esc(nom(p.clave)), "<small>${esc(regla(p))}</small>", "${p.pts}", n2(p.peso), n2(p.aporte))) } +
+                        tr(listOf(esc(tx.ej("tuIndice")), "", "", n2(r.partesIsf.sumOf { it.peso }), "$isfV"), "total")) +
+                (dims?.takeIf { it.isNotEmpty() }?.let { ds -> "<p class=\"isf-f\">${esc(tx.ej("isfDims", "d" to ds.joinToString(", ") { "${it.t.lowercase()} ${it.p}" }, "p" to n2(ds.map { it.p }.average())))}</p>" } ?: "")
+        }
 
         var sb = StringBuilder()
         val css = runCatching { ctx.assets.open("informe/estilo.css").bufferedReader().use { it.readText() } }.getOrDefault("")
@@ -190,7 +286,7 @@ object InformeFinanciero {
             sb.append("<div class=\"resumen\"><svg viewBox=\"0 0 120 120\" class=\"anillo\"><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#EEF1F2\" stroke-width=\"12\"/>")
             sb.append("<circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"$nivelColor\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-dasharray=\"${L * (r.isf ?: 0) / 100} $L\" transform=\"rotate(-90 60 60)\"/>")
             sb.append("<text x=\"60\" y=\"62\" text-anchor=\"middle\" class=\"anillo-n\">${r.isf ?: "—"}</text><text x=\"60\" y=\"82\" text-anchor=\"middle\" class=\"anillo-t\">ISF %</text></svg><div>")
-            if (nivel != null) sb.append("<span class=\"nivel\" style=\"background:$nivelColor\">${esc(ctx.getString(nivel.first))}</span><p style=\"margin:8px 0 0\">${esc(ctx.getString(nivel.second))}</p>")
+            if (nivel != null) sb.append("<span class=\"nivel\" style=\"background:$nivelColor\">${esc(ctx.getString(nivel.first))}</span><p style=\"margin:8px 0 0\">${esc(nivelDesc(ctx, r) ?: "")}</p>")
             else sb.append("<p class=\"sub\">${esc(tx.t("anota"))}</p>")
             sb.append("<div class=\"kpis\"><div class=\"kpi\"><span>${esc(tx.t("ingresos"))}</span><b>${plata(r.suma.ing)}</b></div><div class=\"kpi\"><span>${esc(tx.t("egresos"))}</span><b>${plata(r.egresos)}</b></div>")
             sb.append("<div class=\"kpi\"><span>${esc(tx.t("flujo"))}</span><b>${neg(r.flujoNeto)}</b></div><div class=\"kpi\"><span>${esc(tx.t("neto"))}</span><b>${neg(r.neto)}</b></div></div></div></div>")
@@ -285,8 +381,11 @@ object InformeFinanciero {
 
         // Tarjetas de salud y qué hacer
         sb = StringBuilder().also { trozos["salud"] = it }
+        // El análisis (rúbrica y plan) se calcula una vez: lo usan el resumen ejecutivo y la fórmula del ISF
+        val dtx0 = if (si("ejecutivo") || si("salud")) textosDx(ctx) else null
+        val dx0 = dtx0?.let { diagnosticoDe(ctx, it, r, libro, anio, plata) }
         if (si("salud")) {
-            sb.append(h2(tx.t("salud")))
+            sb.append(h2(tx.t("salud"))).append(caja)
             val col = mapOf(Salud.Estado.OK to "#1E7B4A", Salud.Estado.MEDIO to "#B7791F", Salud.Estado.BAJO to "#B3261E", Salud.Estado.NA to "#5A666B")
             val ind = r.indicadores.associateBy { it.clave }
             listOf(R.string.cu_g_flujo to listOf("flujo", "liquidez", "gasto"), R.string.cu_g_futuro to listOf("ahorro", "construye", "fondo"),
@@ -301,9 +400,10 @@ object InformeFinanciero {
                     sb.append("</div>") }
                 sb.append("</div>")
             }
+            sb.append(formulaIsf(dx0?.dims))
             sb.append(h2(tx.t("queHacer")))
             if (malos.isEmpty()) sb.append("<p>${esc(tx.t("todosMeta"))}</p>")
-            else sb.append("<ol class=\"acciones-lista\">" + malos.joinToString("") { x -> "<li><div><b>${esc(nomInd(x.clave))}</b> · ${esc(valor(ctx, x))} ${pill(x.estado)}<br>${esc(s(ctx, "cu_rec_${x.clave}").let { if (it.startsWith("cu_rec_")) s(ctx, "cu_ind_${x.clave}_d") else it })}</div></li>" } + "</ol>")
+            else sb.append("<ol class=\"acciones-lista\">" + malos.joinToString("") { x -> "<li><div><b>${esc(nomInd(x.clave))}</b> · ${esc(valor(ctx, x))} ${pill(x.estado)}<br>${recomienda(ctx, tx, x, r, plata, ::nomCat, mochDe)}</div></li>" } + "</ol>")
         }
 
         // Cuentas fijas
@@ -411,7 +511,31 @@ object InformeFinanciero {
                 diagnosticoHtml(ctx, dtx, dx, r, plata, listOf("glosario")).takeIf { it.isNotBlank() }?.let { trozos["anexo"] = StringBuilder(h2(tx.t("anexo"))).append(it) }
             }
         }
+        // Resumen ejecutivo: una página para ver en menos de un minuto dónde estás y tus tres prioridades (igual que la web)
+        val ejecutivo = if (!si("ejecutivo") || r.isf == null || nivel == null) "" else buildString {
+            val niv = dtx0?.lista("niveles").orEmpty(); val prios = mutableListOf<Prio>(); val isfV = r.isf ?: 0
+            val estrategias = dx0?.plan.orEmpty().flatMap { it.second }
+            dx0?.escGrupos.orEmpty().forEach { g -> if (prios.size >= 3) return@forEach; val x = g.pasos.firstOrNull()?.second?.firstOrNull { !it.ok } ?: return@forEach
+                val estr = estrategias.firstOrNull { it.k == g.k }
+                prios += Prio(g.t, niv.getOrElse(g.idx) { "" }, x.t, listOf(x.mes, x.cap).filter { it.isNotBlank() }.joinToString(" · "), estr?.let { e -> e.compromiso.ifBlank { e.titulo } }.orEmpty()) }
+            malos.forEach { x -> if (prios.size < 3) prios += Prio(nomInd(x.clave), est.getValue(x.estado).first, "${nomInd(x.clave)}: ${valor(ctx, x)}", tx.t("metaDe", "m" to meta(ctx, x.clave)), recomienda(ctx, tx, x, r, plata, ::nomCat, mochDe)) }
+            val L = 2 * Math.PI * 52
+            append("<section class=\"ej\"><h2 class=\"ej-tit\">${esc(tx.ej("tit"))}<small>${esc(tx.ej("sub"))}</small></h2><div class=\"ej-cab\"><div><svg viewBox=\"0 0 120 120\" class=\"anillo\"><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#EEF1F2\" stroke-width=\"12\"/>")
+            append("<circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"$nivelColor\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-dasharray=\"${L * isfV / 100} $L\" transform=\"rotate(-90 60 60)\"/>")
+            append("<text x=\"60\" y=\"62\" text-anchor=\"middle\" class=\"anillo-n\">$isfV</text><text x=\"60\" y=\"82\" text-anchor=\"middle\" class=\"anillo-t\">ISF %</text></svg></div><div>")
+            append("<span class=\"nivel\" style=\"background:$nivelColor\">${esc(nivel?.let { ctx.getString(it.first) } ?: "")}</span><p>${esc(nivelDesc(ctx, r) ?: "")}</p><div class=\"kpis\">")
+            listOf(tx.ej("entra") to r.mensual(r.suma.ing), tx.ej("sale") to r.mensual(r.egresos), tx.ej("libre") to r.mensual(r.flujoNeto), tx.ej("neto") to r.neto).forEach { (t, v) ->
+                append("<div class=\"kpi\"><span>${esc(t)}</span><b>${neg(Math.round(v).toDouble())}</b></div>") }
+            append("</div></div></div>").append(caja).append("<h3 class=\"ej-h\">${esc(tx.ej("prio"))}</h3>")
+            if (prios.isEmpty()) append("<p>${esc(tx.ej("todo"))}</p>")
+            else append("<ol class=\"ej-prio\">" + prios.joinToString("") { p -> "<li><div><small>${esc(p.dim)} · ${esc(p.nivel)}</small><b>${esc(p.t)}</b>${if (p.dato.isNotBlank()) "<span>${esc(p.dato)}</span>" else ""}${if (p.como.isNotBlank()) "<em>${if (p.como.contains('<')) p.como else esc(p.como)}</em>" else ""}</div></li>" } + "</ol>")
+            if (buenos.isNotEmpty()) append("<p class=\"ej-bien\"><b>${esc(tx.ej("bien"))}</b> ${buenos.take(3).joinToString(" · ") { "${esc(nomInd(it.clave))} (${esc(valor(ctx, it))})" }}.</p>")
+            dx0?.revision?.takeIf { it.isNotBlank() }?.let { append("<p class=\"ej-bien\"><b>${esc(tx.ej("rev"))}</b> ${esc(it)}. ${esc(tx.ej("revSig"))}</p>") }
+            planesActivos(ctx, tx).takeIf { it.isNotEmpty() }?.let { pa -> append("<div class=\"ej-planes\"><b>${esc(tx.ej("planes"))}</b>" + pa.joinToString("") { "<span>$it</span>" } + "</div>") }
+            append("</section><div class=\"ej-fin\"></div>")
+        }
         sb = doc
+        sb.append(ejecutivo)
         // Las cuatro partes del informe, en orden lógico: dónde estás, qué tan sano estás, lo que tienes y debes, hacia dónde vas
         var nParte = 0
         PARTES.forEachIndexed { i, ks -> val hay = ks.mapNotNull { trozos[it]?.toString()?.takeIf { t -> t.isNotBlank() } }
@@ -421,7 +545,7 @@ object InformeFinanciero {
         val numerado = Regex("§N§").replace(sb.toString()) { "%02d".format(++nH) }
         sb.clear(); sb.append(numerado)
         sb.append("<p class=\"nota\">${esc(tx.t("pie"))}</p></div></div></body></html>")
-        val nivelTxt = nivel?.let { ctx.getString(it.first) to ctx.getString(it.second) }
+        val nivelTxt = nivel?.let { ctx.getString(it.first) to (nivelDesc(ctx, r) ?: ctx.getString(it.second)) }
         val por = TapasInforme.Portada(tx.tapa("ascenso"), tx.tapa("infFin"), tx.tapa("tituloFin"), periodo,
             nivelTxt?.let { tx.tapa("tuNivel", "n" to it.first) } ?: tx.tapa("partida"), esc(nivelTxt?.second ?: tx.tapa("partidaTxt")),
             listOf(tx.tapa("titular") to titular.ifBlank { "—" }, tx.tapa("emitido") to fecha, tx.tapa("isf") to (r.isf?.let { "$it %" } ?: "—"), tx.tapa("patrimonio") to plata(r.neto)))
@@ -636,6 +760,15 @@ fun DialogoInforme(libro: Libro, onCerrar: () -> Unit, onListo: () -> Unit, mesI
                     TextButton({ secs = InformeFinanciero.SECCIONES.toSet() }) { Text(tx.t("todo")) }
                     TextButton({ secs = emptySet() }) { Text(tx.t("nada")) }
                 }
+                // El resumen ejecutivo va primero, antes de las cuatro partes
+                tx.sec("ejecutivo").let { (t, ay) -> val on = "ejecutivo" in secs
+                    Row(Modifier.fillMaxWidth().padding(top = 6.dp).heightIn(min = 48.dp).clickable(role = Role.Checkbox) { secs = if (on) secs - "ejecutivo" else secs + "ejecutivo" }, verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(on, null)
+                        Column(Modifier.padding(start = 8.dp).weight(1f)) {
+                            Text(t, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                            Text(ay, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    } }
                 // Agrupadas por las cuatro partes del informe, en el orden en que se imprimen
                 InformeFinanciero.PARTES.forEachIndexed { i, ks -> Text(ctx.getString(R.string.inf_parte, i + 1) + " · " + ctx.getString(listOf(R.string.inf_parte_1, R.string.inf_parte_2, R.string.inf_parte_3, R.string.inf_parte_4)[i]),
                     Modifier.padding(top = 10.dp, bottom = 2.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)

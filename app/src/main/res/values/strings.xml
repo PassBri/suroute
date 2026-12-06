@@ -1548,7 +1548,7 @@
     <string name="cu_ind_gasto">Relación gasto ÷ ingreso</string>
     <string name="cu_ind_gasto_d">Gastos fijos y variables ÷ ingresos.</string>
     <string name="cu_ind_fondo">Fondo de emergencia</string>
-    <string name="cu_ind_fondo_d">Meses de gastos fijos que cubren tu ahorro de emergencia y tu efectivo y cuentas. Ideal: de 3 a 6.</string>
+    <string name="cu_ind_fondo_d">Meses de gastos fijos que cubre tu fondo de emergencia real (el ahorro de «Emergencia» y tus metas de fondo). El efectivo de tus cuentas se cuenta aparte. Ideal: de 3 a 6.</string>
     <string name="cu_ind_endeuda">Índice de endeudamiento</string>
     <string name="cu_ind_endeuda_d">Pasivos ÷ activos. Menos del 30 %: óptimo; más del 50 %: riesgo alto.</string>
     <string name="cu_ind_pasivos">Ingresos pasivos ÷ ingresos</string>
@@ -3750,4 +3750,12 @@
     <string name="plan_servicios_t">Planes y servicios · próximamente</string>
     <string name="cu_disp_dia_d">Salió este día %1$s · entró %2$s en el mes</string>
     <string name="tm_que">Cómo leerla: el tope es lo máximo que te propones gastar al mes en cada bolsillo (lo pones en «Ajustar mis gastos» o en cada bolsillo de tu montaña del mes). Cada casilla es lo que gastaste ese mes: en rojo y con ▲ si pasó el tope. Si un bolsillo pasa su tope todos los meses y es una cuota fija, sube su tope a la cuota o márcalo como fijo con el pin.</string>
+    <string name="bja_copiar_de">Copiar de %1$d</string>
+    <string name="bja_copiada_de">Listo: la Brújula de %1$d tiene %2$d campamentos de tu Brújula de %3$d.</string>
+    <string name="cu_nv_def">Sale más de lo que entra: cubres la diferencia con ahorro o con deuda.</string>
+    <string name="cu_nv_deuda">Las deudas pesan mucho frente a lo que ganas y a lo que tienes.</string>
+    <string name="cu_nv_sinfondo">Te alcanza, pero casi sin margen y sin un fondo que te respalde.</string>
+    <string name="cu_nv_margen">Te alcanza, pero con poco margen para ahorrar e invertir.</string>
+    <string name="cu_nv_empieza">Empieza por lo que más pesa: tu plan de acción te dice por dónde.</string>
+    <string name="cu_nv_imprevisto">Un imprevisto podría desbalancearte.</string>
 </resources>

@@ -1546,7 +1546,7 @@
     <string name="cu_ind_gasto">نسبة المصروف ÷ الدخل</string>
     <string name="cu_ind_gasto_d">المصروفات الثابتة والمتغيرة ÷ الدخل.</string>
     <string name="cu_ind_fondo">صندوق الطوارئ</string>
-    <string name="cu_ind_fondo_d">أشهر المصاريف الثابتة التي يغطيها ادخار الطوارئ ونقدك وحساباتك. المثالي: من 3 إلى 6.</string>
+    <string name="cu_ind_fondo_d">عدد أشهر المصاريف الثابتة التي يغطيها صندوق طوارئك الحقيقي (ادخار «الطوارئ» وأهداف الصندوق). النقد في حساباتك يُحسب على حدة. المثالي: من 3 إلى 6.</string>
     <string name="cu_ind_endeuda">مؤشر المديونية</string>
     <string name="cu_ind_endeuda_d">الالتزامات ÷ الأصول. أقل من 30 %: مثالي؛ أكثر من 50 %: خطر مرتفع.</string>
     <string name="cu_ind_pasivos">الدخل السلبي ÷ الدخل</string>
@@ -3745,4 +3745,12 @@
     <string name="plan_servicios_t">الخطط والخدمات · قريبًا</string>
     <string name="cu_disp_dia_d">خرج هذا اليوم %1$s · دخل في الشهر %2$s</string>
     <string name="tm_que">كيف تقرؤه: السقف هو أقصى ما تنوي إنفاقه شهريًا في كل جيب (تحدده في «ضبط مصاريفي» أو في كل جيب من جبل الشهر). كل خانة هي ما أنفقته في ذلك الشهر: بالأحمر مع ▲ إذا تجاوز السقف. إذا تجاوز جيب سقفه كل شهر وكان قسطًا ثابتًا، ارفع سقفه إلى القسط أو علّمه ثابتًا بالدبوس.</string>
+    <string name="bja_copiar_de">نسخ من %1$d</string>
+    <string name="bja_copiada_de">تم: بوصلة %1$d فيها %2$d معسكرات من بوصلتك لعام %3$d.</string>
+    <string name="cu_nv_def">يخرج أكثر مما يدخل: تغطي الفرق من مدخراتك أو بالديون.</string>
+    <string name="cu_nv_deuda">ديونك ثقيلة مقارنة بما تكسبه وما تملكه.</string>
+    <string name="cu_nv_sinfondo">يكفيك دخلك، لكن بلا هامش تقريبًا وبلا صندوق يحميك.</string>
+    <string name="cu_nv_margen">يكفيك دخلك، لكن بهامش ضيق للادخار والاستثمار.</string>
+    <string name="cu_nv_empieza">ابدأ بما يثقل أكثر: خطة عملك تدلك من أين.</string>
+    <string name="cu_nv_imprevisto">قد يخلّ بتوازنك أي طارئ.</string>
 </resources>

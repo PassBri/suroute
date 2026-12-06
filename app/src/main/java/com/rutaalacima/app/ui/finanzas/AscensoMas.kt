@@ -292,7 +292,9 @@ fun SaludCard(r: Salud.Resultado, anio: Int?, libro: Libro, plata: (Double) -> S
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(nom), Modifier.clip(RoundedCornerShape(8.dp)).background(nivelColor).padding(horizontal = 12.dp, vertical = 5.dp),
                         style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = androidx.compose.ui.graphics.Color.White)
-                    Text(stringResource(desc), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
+                    // La frase dice la razón real del nivel (igual que el informe y la web)
+                    val ctxN = androidx.compose.ui.platform.LocalContext.current
+                    Text(InformeFinanciero.nivelDesc(ctxN, r) ?: stringResource(desc), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
                     EscalaIsf(isf)
                 }
             }

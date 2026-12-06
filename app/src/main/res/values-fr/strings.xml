@@ -1546,7 +1546,7 @@
     <string name="cu_ind_gasto">Rapport dépenses ÷ revenus</string>
     <string name="cu_ind_gasto_d">Dépenses fixes et variables ÷ revenus.</string>
     <string name="cu_ind_fondo">Fonds d’urgence</string>
-    <string name="cu_ind_fondo_d">Mois de dépenses fixes couverts par votre épargne de secours et vos liquidités et comptes. Idéal : de 3 à 6.</string>
+    <string name="cu_ind_fondo_d">Mois de charges fixes couverts par ton vrai fonds d’urgence (l’épargne « Urgence » et tes objectifs de fonds). L’argent de tes comptes est compté à part. Idéal : de 3 à 6.</string>
     <string name="cu_ind_endeuda">Taux d’endettement</string>
     <string name="cu_ind_endeuda_d">Passifs ÷ actifs. Moins de 30 % : optimal ; plus de 50 % : risque élevé.</string>
     <string name="cu_ind_pasivos">Revenus passifs ÷ revenus</string>
@@ -3741,4 +3741,12 @@
     <string name="plan_servicios_t">Formules et services · bientôt</string>
     <string name="cu_disp_dia_d">Sorti ce jour %1$s · entré %2$s ce mois-ci</string>
     <string name="tm_que">Comment la lire : le plafond est le maximum que tu te fixes par mois pour chaque poche (à régler dans « Ajuster mes dépenses » ou dans chaque poche de ta montagne du mois). Chaque case est ce que tu as dépensé ce mois-là : en rouge avec ▲ s’il a dépassé le plafond. Si une poche dépasse chaque mois et que c’est une mensualité fixe, monte son plafond à la mensualité ou marque-la comme fixe avec l’épingle.</string>
+    <string name="bja_copiar_de">Copier depuis %1$d</string>
+    <string name="bja_copiada_de">C’est fait : la Boussole %1$d a %2$d camps de ta Boussole %3$d.</string>
+    <string name="cu_nv_def">Il sort plus qu’il n’entre : tu combles l’écart avec ton épargne ou des dettes.</string>
+    <string name="cu_nv_deuda">Tes dettes pèsent lourd face à ce que tu gagnes et à ce que tu possèdes.</string>
+    <string name="cu_nv_sinfondo">Tu t’en sors, mais presque sans marge et sans fonds pour te protéger.</string>
+    <string name="cu_nv_margen">Tu t’en sors, mais avec peu de marge pour épargner et investir.</string>
+    <string name="cu_nv_empieza">Commence par ce qui pèse le plus : ton plan d’action te montre par où.</string>
+    <string name="cu_nv_imprevisto">Un imprévu pourrait te déséquilibrer.</string>
 </resources>

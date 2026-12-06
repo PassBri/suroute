@@ -1546,7 +1546,7 @@
     <string name="cu_ind_gasto">Rapporto spese ÷ entrate</string>
     <string name="cu_ind_gasto_d">Spese fisse e variabili ÷ entrate.</string>
     <string name="cu_ind_fondo">Fondo di emergenza</string>
-    <string name="cu_ind_fondo_d">Mesi di spese fisse coperti dal tuo fondo di emergenza e da contanti e conti. Ideale: da 3 a 6.</string>
+    <string name="cu_ind_fondo_d">Mesi di spese fisse coperti dal tuo vero fondo di emergenza (il risparmio «Emergenza» e i tuoi obiettivi di fondo). I soldi sui conti si contano a parte. Ideale: da 3 a 6.</string>
     <string name="cu_ind_endeuda">Indice di indebitamento</string>
     <string name="cu_ind_endeuda_d">Passività ÷ attivi. Sotto il 30 %: ottimale; oltre il 50 %: rischio alto.</string>
     <string name="cu_ind_pasivos">Reddito passivo ÷ entrate</string>
@@ -3741,4 +3741,12 @@
     <string name="plan_servicios_t">Piani e servizi · prossimamente</string>
     <string name="cu_disp_dia_d">Uscito oggi %1$s · entrato %2$s nel mese</string>
     <string name="tm_que">Come leggerla: il limite è il massimo che ti proponi di spendere al mese in ogni tasca (lo imposti in «Regola le mie spese» o in ogni tasca della tua montagna del mese). Ogni casella è quanto hai speso quel mese: in rosso con ▲ se ha superato il limite. Se una tasca lo supera ogni mese ed è una rata fissa, alza il limite alla rata o segnala come fissa con la puntina.</string>
+    <string name="bja_copiar_de">Copia dal %1$d</string>
+    <string name="bja_copiada_de">Fatto: la Bussola %1$d ha %2$d campi della tua Bussola %3$d.</string>
+    <string name="cu_nv_def">Esce più di quanto entra: copri la differenza con i risparmi o con debiti.</string>
+    <string name="cu_nv_deuda">I debiti pesano molto rispetto a quanto guadagni e a quanto possiedi.</string>
+    <string name="cu_nv_sinfondo">Ce la fai, ma quasi senza margine e senza un fondo che ti protegga.</string>
+    <string name="cu_nv_margen">Ce la fai, ma con poco margine per risparmiare e investire.</string>
+    <string name="cu_nv_empieza">Parti da ciò che pesa di più: il tuo piano d’azione ti dice da dove.</string>
+    <string name="cu_nv_imprevisto">Un imprevisto potrebbe sbilanciarti.</string>
 </resources>

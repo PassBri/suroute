@@ -1237,7 +1237,7 @@
   "fondo": {
    "que": "Cuántos meses de gastos fijos podrías cubrir con tu dinero a la mano si dejaras de recibir ingresos.",
    "para": "Te protege de un despido, una enfermedad o un daño sin tener que endeudarte.",
-   "formula": "(Ahorro en «Fondo de emergencia» + Efectivo y cuentas en Activos) ÷ Gastos fijos al mes (mochila verde)",
+   "formula": "(Ahorro en «Emergencia» + lo que llevas en tus metas «Fondo de emergencia») ÷ Gastos fijos al mes (mochila verde)",
    "rub": [
     [
      "ok",
@@ -1255,7 +1255,7 @@
      "Un imprevisto te obligaría a endeudarte."
     ]
    ],
-   "nota": "Cuenta lo que has anotado como ahorro de «Fondo de emergencia». Si sacaste dinero de ese fondo, actualiza el valor en Activos."
+   "nota": "El efectivo y las cuentas de Activos no se cuentan aquí: pueden estar comprometidos con tus fijos, tus cuotas o tus otras metas. Si parte de ese efectivo es tu fondo, créale la meta «Fondo de emergencia» con ese valor como lo que ya tienes."
   },
   "dti": {
    "que": "Qué parte de tu ingreso mensual se va en cuotas de deudas.",

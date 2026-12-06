@@ -1546,7 +1546,7 @@
     <string name="cu_ind_gasto">Ausgaben ÷ Einnahmen</string>
     <string name="cu_ind_gasto_d">Fixe und variable Ausgaben ÷ Einnahmen.</string>
     <string name="cu_ind_fondo">Notgroschen</string>
-    <string name="cu_ind_fondo_d">Monate fester Ausgaben, die dein Notgroschen und dein Bargeld und deine Konten decken. Ideal: 3 bis 6.</string>
+    <string name="cu_ind_fondo_d">Monate Fixkosten, die dein echter Notgroschen deckt (das „Notfall“-Sparen und deine Notgroschen-Ziele). Geld auf deinen Konten wird getrennt gezählt. Ideal: 3 bis 6.</string>
     <string name="cu_ind_endeuda">Verschuldungsgrad</string>
     <string name="cu_ind_endeuda_d">Schulden ÷ Vermögen. Unter 30 %: optimal; über 50 %: hohes Risiko.</string>
     <string name="cu_ind_pasivos">Passives ÷ Gesamteinkommen</string>
@@ -3741,4 +3741,12 @@
     <string name="plan_servicios_t">Pläne und Leistungen · demnächst</string>
     <string name="cu_disp_dia_d">Heute ausgegeben %1$s · im Monat eingenommen %2$s</string>
     <string name="tm_que">So liest du sie: Das Limit ist das Maximum, das du pro Monat in jedem Fach ausgeben willst (festlegen unter „Ausgaben anpassen“ oder in jedem Fach deines Monatsbergs). Jedes Feld ist, was du in dem Monat ausgegeben hast: rot mit ▲, wenn das Limit überschritten wurde. Überschreitet ein Fach jeden Monat sein Limit und ist es eine feste Rate, setze das Limit auf die Rate oder markiere es mit der Nadel als fest.</string>
+    <string name="bja_copiar_de">Aus %1$d kopieren</string>
+    <string name="bja_copiada_de">Fertig: Der Kompass %1$d hat %2$d Lager aus deinem Kompass %3$d.</string>
+    <string name="cu_nv_def">Es geht mehr hinaus als herein: Du deckst die Lücke mit Ersparnissen oder Schulden.</string>
+    <string name="cu_nv_deuda">Deine Schulden wiegen schwer im Verhältnis zu dem, was du verdienst und besitzt.</string>
+    <string name="cu_nv_sinfondo">Es reicht, aber fast ohne Spielraum und ohne Notgroschen als Rückhalt.</string>
+    <string name="cu_nv_margen">Es reicht, aber mit wenig Spielraum zum Sparen und Investieren.</string>
+    <string name="cu_nv_empieza">Fang mit dem an, was am schwersten wiegt: Dein Aktionsplan zeigt dir, wo.</string>
+    <string name="cu_nv_imprevisto">Eine unerwartete Ausgabe könnte dich aus dem Gleichgewicht bringen.</string>
 </resources>

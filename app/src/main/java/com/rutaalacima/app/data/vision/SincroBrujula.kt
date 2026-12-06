@@ -108,12 +108,13 @@ class SincroBrujula(private val db: RutaDatabase, private val respuestas: Respue
     }
 
     /**
-     * Copia la Brújula general a la de un año (igual que la web): la cumbre, los 8 campamentos (frase, eje y foto) y sus
-     * sub-metas. Lo ganado y las jornadas no se copian. Si el año ya tenía algo, se reemplaza. Devuelve cuántos campamentos copió.
+     * Copia a la Brújula de un año la general ([de] = null) o la de otro año, por ejemplo el anterior (igual que la web):
+     * la cumbre, los 8 campamentos (frase, eje y foto) y sus sub-metas. Lo ganado y las jornadas no se copian.
+     * Si el año ya tenía algo, se reemplaza. Devuelve cuántos campamentos copió.
      */
-    suspend fun copiarGeneral(anio: Int): Int {
+    suspend fun copiarGeneral(anio: Int, de: Int? = null): Int {
         val todas = db.visionDao().todas()
-        val gen = Mandala.repartir(todas.filter { Mandala.anioDeOrigen(it.origen) == null }, { it.origen }, { it.eje })
+        val gen = Mandala.repartir(todas.filter { Mandala.anioDeOrigen(it.origen) == de }, { it.origen }, { it.eje })
         val dest = Mandala.repartir(todas.filter { Mandala.anioDeOrigen(it.origen) == anio }, { it.origen }, { it.eje })
         val r = respuestas.cargar(Mandala.WORKBOOK)
         suspend fun copiar(src: VisionCasillaEntity?, actual: VisionCasillaEntity?, origen: String): Long? {

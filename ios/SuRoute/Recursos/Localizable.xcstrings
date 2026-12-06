@@ -24949,6 +24949,83 @@
     }
    }
   },
+  "bja_copiada_de": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تم: بوصلة %1$ld فيها %2$ld معسكرات من بوصلتك لعام %3$ld."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fertig: Der Kompass %1$ld hat %2$ld Lager aus deinem Kompass %3$ld."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Done: the %1$ld Compass now has %2$ld camps from your %3$ld Compass."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Listo: la Brújula de %1$ld tiene %2$ld campamentos de tu Brújula de %3$ld."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "C’est fait : la Boussole %1$ld a %2$ld camps de ta Boussole %3$ld."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हो गया: %1$ld के कम्पास में आपके %3$ld के कम्पास से %2$ld कैंप आ गए।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fatto: la Bussola %1$ld ha %2$ld campi della tua Bussola %3$ld."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "完了：%1$ld年のコンパスに%3$ld年のコンパスから%2$ld個のキャンプが入りました。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "완료: %1$ld년 나침반에 %3$ld년 나침반의 캠프 %2$ld개가 들어갔어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pronto: a Bússola de %1$ld tem %2$ld acampamentos da sua Bússola de %3$ld."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Готово: в компасе %1$ld теперь %2$ld лагерей из компаса %3$ld."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "完成：%1$ld 年罗盘已有你 %3$ld 年罗盘的 %2$ld 个营地。"
+     }
+    }
+   }
+  },
   "bja_copiar": {
    "extractionState": "manual",
    "localizations": {
@@ -25022,6 +25099,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "从总罗盘复制"
+     }
+    }
+   }
+  },
+  "bja_copiar_de": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نسخ من %1$ld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aus %1$ld kopieren"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Copy from %1$ld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Copiar de %1$ld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Copier depuis %1$ld"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld से कॉपी करें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Copia dal %1$ld"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld年からコピー"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld년에서 복사"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Copiar de %1$ld"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Скопировать из %1$ld"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "从 %1$ld 年复制"
      }
     }
    }
@@ -89836,73 +89990,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "أشهر المصاريف الثابتة التي يغطيها ادخار الطوارئ ونقدك وحساباتك. المثالي: من 3 إلى 6."
+      "value": "عدد أشهر المصاريف الثابتة التي يغطيها صندوق طوارئك الحقيقي (ادخار «الطوارئ» وأهداف الصندوق). النقد في حساباتك يُحسب على حدة. المثالي: من 3 إلى 6."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Monate fester Ausgaben, die dein Notgroschen und dein Bargeld und deine Konten decken. Ideal: 3 bis 6."
+      "value": "Monate Fixkosten, die dein echter Notgroschen deckt (das „Notfall“-Sparen und deine Notgroschen-Ziele). Geld auf deinen Konten wird getrennt gezählt. Ideal: 3 bis 6."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Months of fixed expenses covered by your emergency savings plus your cash and accounts. Ideal: 3 to 6."
+      "value": "Months of fixed expenses covered by your real emergency fund (your \"Emergency\" savings and your fund goals). Cash in your accounts is counted separately. Ideal: 3 to 6."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Meses de gastos fijos que cubren tu ahorro de emergencia y tu efectivo y cuentas. Ideal: de 3 a 6."
+      "value": "Meses de gastos fijos que cubre tu fondo de emergencia real (el ahorro de «Emergencia» y tus metas de fondo). El efectivo de tus cuentas se cuenta aparte. Ideal: de 3 a 6."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Mois de dépenses fixes couverts par votre épargne de secours et vos liquidités et comptes. Idéal : de 3 à 6."
+      "value": "Mois de charges fixes couverts par ton vrai fonds d’urgence (l’épargne « Urgence » et tes objectifs de fonds). L’argent de tes comptes est compté à part. Idéal : de 3 à 6."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "आपात बचत और नकद व खातों से कितने महीनों के तय खर्च पूरे होते हैं। आदर्श: 3 से 6।"
+      "value": "आपका असली आपातकालीन फ़ंड («आपातकाल» बचत और फ़ंड वाले लक्ष्य) कितने महीनों के तय ख़र्च पूरे करता है। खातों का नकद अलग गिना जाता है। आदर्श: 3 से 6।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Mesi di spese fisse coperti dal tuo fondo di emergenza e da contanti e conti. Ideale: da 3 a 6."
+      "value": "Mesi di spese fisse coperti dal tuo vero fondo di emergenza (il risparmio «Emergenza» e i tuoi obiettivi di fondo). I soldi sui conti si contano a parte. Ideale: da 3 a 6."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "緊急用の貯蓄と現金・口座でまかなえる固定費の月数。理想は3〜6か月。"
+      "value": "本当の緊急資金（「緊急」貯金と緊急資金の目標）で固定費を何か月分まかなえるか。口座の現金は別に数えます。理想は3〜6か月。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "비상 저축과 현금·계좌로 감당할 수 있는 고정 지출 개월 수. 이상적: 3~6개월."
+      "value": "진짜 비상금(‘비상’ 저축과 비상금 목표)으로 고정비를 몇 달 버틸 수 있는지. 계좌의 현금은 따로 계산해요. 이상적: 3~6개월."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Meses de gastos fixos cobertos pela sua poupança de emergência e pelo seu dinheiro e contas. Ideal: de 3 a 6."
+      "value": "Meses de gastos fixos cobertos pelo seu fundo de emergência real (a poupança de «Emergência» e suas metas de fundo). O dinheiro das suas contas é contado à parte. Ideal: de 3 a 6."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Сколько месяцев постоянных расходов покрывают резервный фонд, наличные и счета. Идеально: от 3 до 6."
+      "value": "Сколько месяцев постоянных расходов покрывает твоя настоящая подушка (сбережения «Подушка» и цели-подушки). Деньги на счетах считаются отдельно. Идеал: от 3 до 6."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "应急储蓄加上现金和账户能覆盖的固定支出月数。理想：3 到 6 个月。"
+      "value": "你真正的应急金（“应急”储蓄和应急金目标）能覆盖几个月的固定支出。账户里的现金另算。理想：3 到 6 个月。"
      }
     }
    }
@@ -96910,6 +97064,468 @@
      "stringUnit": {
       "state": "translated",
       "value": "新债务"
+     }
+    }
+   }
+  },
+  "cu_nv_def": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يخرج أكثر مما يدخل: تغطي الفرق من مدخراتك أو بالديون."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Es geht mehr hinaus als herein: Du deckst die Lücke mit Ersparnissen oder Schulden."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "More goes out than comes in: you cover the gap with savings or debt."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sale más de lo que entra: cubres la diferencia con ahorro o con deuda."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il sort plus qu’il n’entre : tu combles l’écart avec ton épargne ou des dettes."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "जितना आता है उससे ज़्यादा जाता है: फ़र्क़ आप बचत या कर्ज़ से भरते हैं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esce più di quanto entra: copri la differenza con i risparmi o con debiti."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "入るより出るほうが多い状態です。差額を貯金か借金で埋めています。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "들어오는 것보다 나가는 것이 많아요. 차액을 저축이나 빚으로 메우고 있어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sai mais do que entra: você cobre a diferença com poupança ou dívida."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Уходит больше, чем приходит: разницу ты покрываешь сбережениями или долгами."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "支出多于收入：你在用储蓄或借债填补差额。"
+     }
+    }
+   }
+  },
+  "cu_nv_deuda": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ديونك ثقيلة مقارنة بما تكسبه وما تملكه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Deine Schulden wiegen schwer im Verhältnis zu dem, was du verdienst und besitzt."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your debts weigh heavily against what you earn and what you own."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Las deudas pesan mucho frente a lo que ganas y a lo que tienes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tes dettes pèsent lourd face à ce que tu gagnes et à ce que tu possèdes."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपकी कमाई और संपत्ति के मुकाबले कर्ज़ का बोझ भारी है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I debiti pesano molto rispetto a quanto guadagni e a quanto possiedi."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "収入と資産に対して、借金の負担が大きい状態です。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "버는 돈과 가진 것에 비해 빚의 부담이 커요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "As dívidas pesam muito diante do que você ganha e do que você tem."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Долги сильно давят по сравнению с тем, что ты зарабатываешь и имеешь."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "相对于你的收入和资产，债务负担很重。"
+     }
+    }
+   }
+  },
+  "cu_nv_empieza": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ابدأ بما يثقل أكثر: خطة عملك تدلك من أين."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fang mit dem an, was am schwersten wiegt: Dein Aktionsplan zeigt dir, wo."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Start with what weighs most: your action plan shows you where."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Empieza por lo que más pesa: tu plan de acción te dice por dónde."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Commence par ce qui pèse le plus : ton plan d’action te montre par où."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "जो सबसे भारी है वहीं से शुरू करें: आपकी कार्य योजना बताती है कहाँ से।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Parti da ciò che pesa di più: il tuo piano d’azione ti dice da dove."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "いちばん重いところから始めましょう。行動計画が道筋を示します。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "가장 무거운 것부터 시작하세요. 실행 계획이 어디서부터인지 알려 줘요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comece pelo que mais pesa: seu plano de ação mostra por onde."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Начни с самого тяжёлого: план действий подскажет, с чего."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "从最重的地方开始：你的行动计划会告诉你从哪里下手。"
+     }
+    }
+   }
+  },
+  "cu_nv_imprevisto": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قد يخلّ بتوازنك أي طارئ."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eine unerwartete Ausgabe könnte dich aus dem Gleichgewicht bringen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One surprise expense could throw you off balance."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un imprevisto podría desbalancearte."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un imprévu pourrait te déséquilibrer."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "एक अनचाहा खर्च आपका संतुलन बिगाड़ सकता है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un imprevisto potrebbe sbilanciarti."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "予想外の出費ひとつでバランスを崩すかもしれません。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "예상치 못한 지출 하나로 균형이 무너질 수 있어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Um imprevisto poderia te desequilibrar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Одна непредвиденная трата может выбить тебя из колеи."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "一次意外支出就可能让你失衡。"
+     }
+    }
+   }
+  },
+  "cu_nv_margen": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يكفيك دخلك، لكن بهامش ضيق للادخار والاستثمار."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Es reicht, aber mit wenig Spielraum zum Sparen und Investieren."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You get by, but with little room to save and invest."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Te alcanza, pero con poco margen para ahorrar e invertir."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu t’en sors, mais avec peu de marge pour épargner et investir."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "गुज़ारा हो जाता है, पर बचत और निवेश की गुंजाइश कम है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce la fai, ma con poco margine per risparmiare e investire."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "やりくりはできていますが、貯金や投資に回す余裕はわずかです。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "빠듯하게 맞추고 있지만 저축하고 투자할 여유가 적어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dá para pagar tudo, mas com pouca margem para poupar e investir."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Денег хватает, но копить и инвестировать почти не из чего."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "收支能平衡，但储蓄和投资的余量很小。"
+     }
+    }
+   }
+  },
+  "cu_nv_sinfondo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يكفيك دخلك، لكن بلا هامش تقريبًا وبلا صندوق يحميك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Es reicht, aber fast ohne Spielraum und ohne Notgroschen als Rückhalt."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You get by, but with almost no margin and no fund to back you up."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Te alcanza, pero casi sin margen y sin un fondo que te respalde."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu t’en sors, mais presque sans marge et sans fonds pour te protéger."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "गुज़ारा हो जाता है, पर लगभग बिना गुंजाइश और बिना किसी सहारे वाले फ़ंड के।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce la fai, ma quasi senza margine e senza un fondo che ti protegga."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "やりくりはできていますが、余裕がほとんどなく、支えになる緊急資金もありません。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "빠듯하게 맞추고 있지만 여유가 거의 없고 받쳐 줄 비상금도 없어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dá para pagar tudo, mas quase sem margem e sem um fundo de reserva."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Денег хватает, но почти без запаса и без резервного фонда."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "收支能平衡，但几乎没有余量，也没有应急金兜底。"
      }
     }
    }

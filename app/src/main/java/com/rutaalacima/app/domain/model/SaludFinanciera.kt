@@ -158,12 +158,19 @@ object Salud {
     val NEGOCIO = setOf("rotneg", "pesoneg")
 
     data class Indicador(val clave: String, val valor: Double, val estado: Estado)
+    /** Una parte del ISF: el indicador (su clave), cómo puntúa (malo → 0, bueno → 100), sus puntos, su peso y lo que aporta al total. */
+    data class ParteIsf(val clave: String, val malo: Double, val bueno: Double, val pts: Int, val peso: Double, val aporte: Double)
 
     data class Resultado(
         val meses: Int, val suma: Cuentas.Suma, val ingActivos: Double, val ingPasivos: Double, val fijos: Double, val variables: Double,
         val egresos: Double, val flujoNeto: Double, val deudaMes: Double, val activos: Double, val pasivos: Double, val actual: Boolean,
         val indicadores: List<Indicador>, val isf: Int?,
+        /** Tres cosas distintas (igual que la web): el fondo de emergencia real, el efectivo de tus cuentas y lo comprometido de ese efectivo. */
+        val fondoReal: Double = 0.0, val efectivo: Double = 0.0, val comprometido: Double = 0.0,
+        /** La fórmula del ISF publicada: cada indicador con sus puntos (0 a 100), su peso y lo que aporta. */
+        val partesIsf: List<ParteIsf> = emptyList(),
     ) {
+        val libreCaja get() = maxOf(0.0, efectivo - comprometido)
         val neto get() = activos - pasivos
         val nivel: Nivel? get() = isf?.let { when { it >= 80 -> Nivel.EXCELENTE; it >= 60 -> Nivel.BUENA; it >= 40 -> Nivel.MODERADA; else -> Nivel.RIESGO } }
         fun mensual(v: Double) = v / meses
@@ -175,7 +182,7 @@ object Salud {
      */
     fun de(dias: Map<String, List<Cuentas.Mov>>, anio: Int?, deudas: List<Deudas.Hoy>, activos: List<Patrimonio.Activo>,
            propias: Map<String, List<Cuentas.Propia>> = emptyMap(), anioActual: Int = java.time.LocalDate.now().year,
-           sinDeudas: Boolean = false, soloMeses: Set<String>? = null): Resultado {
+           sinDeudas: Boolean = false, soloMeses: Set<String>? = null, metas: List<MetasFin.Hoy> = emptyList()): Resultado {
         val fechas = dias.keys.sorted()
         // soloMeses: los meses que la persona eligió al descargar el informe ("aaaa-mm")
         val sel = soloMeses?.takeIf { anio == null && it.isNotEmpty() }
@@ -199,7 +206,18 @@ object Salud {
         val deudaMes = if (sinDeudas) 0.0 else maxOf(ds.filter { it.actual > 0 }.sumOf { it.deuda.minimo }, (s.categorias[Cuentas.Tipo.GAS to "deudas"] ?: 0.0) / meses)   // lo pagado de verdad, o las cuotas mínimas si son más
         val totalActivos = (if (actual) activos.sumOf { it.valor } else 0.0) + hasta.construido
         // Fondo de emergencia: el ahorro de «Emergencia» más el efectivo y las cuentas que la persona declara en Activos
-        val emergencia = (hasta.categorias[Cuentas.Tipo.AHO to "emergencia"] ?: 0.0) + (if (actual) activos.filter { it.tipo == "liquidez" }.sumOf { it.valor } else 0.0)
+        // Tres cosas distintas (antes se sumaban y el fondo parecía lleno aunque la meta estuviera en cero):
+        //  · Fondo real: el ahorro de «Emergencia» más lo que llevas en tus metas de tipo «Fondo de emergencia».
+        //  · Efectivo: el efectivo y las cuentas declarados en Activos.
+        //  · Comprometido: lo de ese efectivo que ya tiene destino (otras metas, y los fijos y las cuotas del próximo mes).
+        val ms = if (actual) metas else emptyList()
+        val idsEmerg = ms.filter { it.meta.tipo == "emergencia" }.map { it.meta.id }.toSet()
+        val aportesEmerg = dias.values.flatten().filter { it.meta in idsEmerg && !it.virtual && !(it.t == Cuentas.Tipo.AHO.codigo && it.c == "emergencia") }.sumOf { it.m }
+        val fondoReal = maxOf(0.0, (hasta.categorias[Cuentas.Tipo.AHO to "emergencia"] ?: 0.0) + ms.filter { it.meta.tipo == "emergencia" }.sumOf { it.meta.inicial } + aportesEmerg)
+        val efectivo = if (actual) activos.filter { it.tipo == "liquidez" }.sumOf { it.valor } else 0.0
+        val enOtras = ms.filter { it.meta.tipo != "emergencia" && it.estado != MetasFin.Estado.LOGRADA }.sumOf { it.ahorrado }
+        val comprometido = minOf(efectivo, enOtras + fijos / meses + ds.filter { it.actual > 0 }.sumOf { it.deuda.minimo })
+        val emergencia = fondoReal + efectivo
         val ing = s.ing
         fun r(a: Double, b: Double) = if (b > 0) a / b else null
         val flujo = r(ing - egresos, ing)   // como la hoja de Brian: lo que queda sin asignar después de todo, también del ahorro
@@ -208,7 +226,7 @@ object Salud {
         val tasaConstruye = r(s.construido, ing)
         val dti = if (ing > 0) deudaMes / (ing / meses) else null
         val gastoIng = r(gas, ing)
-        val fondo = if (fijos > 0) emergencia / (fijos / meses) else null
+        val fondo = if (fijos > 0) fondoReal / (fijos / meses) else null
         val endeuda = if (!actual) null else if (pasivos == 0.0) 0.0 else if (totalActivos > 0) pasivos / totalActivos else Double.POSITIVE_INFINITY
         val pasivosRatio = r(pasivoIng, ing)
         val libertad = r(pasivoIng, gas)
@@ -250,12 +268,16 @@ object Salud {
             v.isInfinite() -> if (bueno > malo) 1.0 else 0.0
             else -> ((v - malo) / (bueno - malo)).coerceIn(0.0, 1.0)
         }
-        val partes = listOf(lin(flujo, 0.0, 0.2) to 2.0, lin(tasaConstruye, 0.0, 0.2) to 2.0, lin(dti, 0.5, 0.2) to 1.5, lin(gastoIng, 1.0, 0.7) to 1.5,
-            lin(liquidez, 1.0, 1.2) to 1.0, lin(fondo, 0.0, 6.0) to 1.5, (endeuda?.let { lin(it, 1.0, 0.3) }) to 1.5,
-            (if (actual) (if (totalActivos - pasivos >= 0) 1.0 else 0.0) else null) to 1.0, lin(libertad, 0.0, 1.0) to 0.5,
-            lin(liqCorr, 0.5, 1.0) to 1.0, lin(rendAct, 0.0, 0.04) to 0.5)
-            .mapNotNull { (v, w) -> v?.let { it to w } }
-        val isf = if (partes.isNotEmpty() && ing > 0) Math.round(partes.sumOf { it.first * it.second } / partes.sumOf { it.second } * 100).toInt() else null
-        return Resultado(meses, s, ing - pasivoIng, pasivoIng, fijos, variables, egresos, ing - egresos, deudaMes, totalActivos, pasivos, actual, ind, isf)
+        // Cada parte: (clave, valor, malo, bueno, peso). Se publica en el informe para que se vea de dónde sale el número.
+        val crudas = listOf(Triple("flujo", flujo, 0.0 to 0.2) to 2.0, Triple("construye", tasaConstruye, 0.0 to 0.2) to 2.0, Triple("dti", dti, 0.5 to 0.2) to 1.5,
+            Triple("gasto", gastoIng, 1.0 to 0.7) to 1.5, Triple("liquidez", liquidez, 1.0 to 1.2) to 1.0, Triple("fondo", fondo, 0.0 to 6.0) to 1.5,
+            Triple("endeuda", endeuda, 1.0 to 0.3) to 1.5, Triple("netopos", if (actual) (if (totalActivos - pasivos >= 0) 1.0 else 0.0) else null, 0.0 to 1.0) to 1.0,
+            Triple("libertad", libertad, 0.0 to 1.0) to 0.5, Triple("liqcorr", liqCorr, 0.5 to 1.0) to 1.0, Triple("rendact", rendAct, 0.0 to 0.04) to 0.5)
+            .mapNotNull { (x, w) -> lin(x.second, x.third.first, x.third.second)?.let { v -> Triple(x, v, w) } }
+        val pesoT = crudas.sumOf { it.third }
+        val partesIsf = crudas.map { (x, v, w) -> ParteIsf(x.first, x.third.first, x.third.second, Math.round(v * 100).toInt(), w, if (pesoT > 0) v * w / pesoT * 100 else 0.0) }
+        val isf = if (crudas.isNotEmpty() && ing > 0) Math.round(crudas.sumOf { it.second * it.third } / pesoT * 100).toInt() else null
+        return Resultado(meses, s, ing - pasivoIng, pasivoIng, fijos, variables, egresos, ing - egresos, deudaMes, totalActivos, pasivos, actual, ind, isf,
+            fondoReal, efectivo, comprometido, partesIsf)
     }
 }

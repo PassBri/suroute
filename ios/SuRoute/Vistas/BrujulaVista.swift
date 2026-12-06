@@ -12,7 +12,17 @@ struct BrujulaVista: View {
     @State private var armando = false
     @State private var firmas = false
     @State private var companero = false
+    /// Copiar a este año: 0 = la Brújula general; un año = la de ese año. Pide confirmar si el año ya tiene algo.
+    @State private var copiarDe: Int?
+    @State private var avisoCopia: String?
     init(abrir81: Bool = false) { _capa = State(initialValue: abrir81 ? 81 : 9) }
+
+    private func pedirCopia(_ y: Int, _ de: Int) { if Brujula(a, anio: y).vacia { copiar(y, de) } else { copiarDe = de } }
+    private func copiar(_ y: Int, _ de: Int) {
+        let n = Brujula.copiar(a, a: y, de: de == 0 ? nil : de)
+        copiarDe = nil
+        avisoCopia = de == 0 ? L("bja_copiada", y, n) : L("bja_copiada_de", y, n, de)
+    }
 
     var body: some View {
         let _ = a.version
@@ -56,7 +66,15 @@ struct BrujulaVista: View {
                     Menu {
                         Picker(L("bj_tus_brujulas"), selection: $anio) {
                             Text(L("brujula_general")).tag(Int?.none)
-                            ForEach(Brujula.anios(a), id: \.self) { y in Text(String(y)).tag(Int?.some(y)) }
+                            // Los años con Brújula, y este año y el siguiente para poder crearla copiando
+                            let hoyA = Calendar.current.component(.year, from: Date())
+                            ForEach(Array(Set(Brujula.anios(a) + [hoyA, hoyA + 1])).sorted(), id: \.self) { y in Text(String(y)).tag(Int?.some(y)) }
+                        }
+                        if let y = anio {
+                            Section {
+                                if !Brujula(a, anio: nil).vacia { Button { pedirCopia(y, 0) } label: { Label(L("bja_copiar"), systemImage: "doc.on.doc") } }
+                                if !Brujula(a, anio: y - 1).vacia { Button { pedirCopia(y, y - 1) } label: { Label(L("bja_copiar_de", y - 1), systemImage: "doc.on.doc") } }
+                            }
                         }
                     } label: { Label(L("bj_tus_brujulas"), systemImage: "calendar") }
                 }
@@ -77,6 +95,11 @@ struct BrujulaVista: View {
                 ToolbarItem(placement: .topBarTrailing) { BotonPerfil() }
             }
             .sheet(item: $editando) { e in EditorPaso(b: b, e: e).presentationDetents([.medium]) }
+            .confirmationDialog(L("bja_reemplazar", anio ?? 0), isPresented: Binding(get: { copiarDe != nil }, set: { if !$0 { copiarDe = nil } }), titleVisibility: .visible) {
+                Button(copiarDe == 0 ? L("bja_copiar") : L("bja_copiar_de", copiarDe ?? 0)) { if let y = anio, let de = copiarDe { copiar(y, de) } }
+                Button(L("cancelar"), role: .cancel) { copiarDe = nil }
+            }
+            .alert(avisoCopia ?? "", isPresented: Binding(get: { avisoCopia != nil }, set: { if !$0 { avisoCopia = nil } })) { Button("OK") { avisoCopia = nil } }
             .sheet(item: $pdf) { HojaCompartir(url: $0) }
             .sheet(isPresented: $firmas) { FirmasVista(sec: "brujula") }
             .sheet(isPresented: $companero) { CompaneroVista(cumbre: b.cumbre.map { $0.afirmacion.isEmpty ? $0.titulo : $0.afirmacion } ?? Perfil(a).cumbre) }

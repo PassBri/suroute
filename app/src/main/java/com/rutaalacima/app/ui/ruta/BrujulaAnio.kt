@@ -71,20 +71,26 @@ internal fun avanceCamp(id: Long, mandala: Map<String, String>, vision: Map<Stri
 }
 
 @Composable
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 internal fun BrujulaAnioCard(
     anio: Int, casillas: List<VisionCasillaEntity>, anuales: List<MetaAnualEntity>, mandala: Map<String, String>,
     onGanado: (Long, Int) -> Unit, onPct: (Long, Int, Int) -> Unit = { _, _, _ -> },
-    vision: Map<String, String> = emptyMap(), onMano: (Long, Int?) -> Unit = { _, _ -> }, onAbrirBrujula: () -> Unit, onMeta: (MetaAnualEntity) -> Unit, onCopiar: () -> Unit = {},
+    vision: Map<String, String> = emptyMap(), onMano: (Long, Int?) -> Unit = { _, _ -> }, onAbrirBrujula: () -> Unit, onMeta: (MetaAnualEntity) -> Unit, onCopiar: (Int?) -> Unit = {},
     planes: Map<String, String> = emptyMap(),
 ) {
     val delAnio = casillas.filter { Mandala.anioDeOrigen(it.origen) == anio }
     val hayGeneral = casillas.any { Mandala.anioDeOrigen(it.origen) == null }
-    var confirmar by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    val hayAnterior = casillas.any { Mandala.anioDeOrigen(it.origen) == anio - 1 }
+    // Qué se va a copiar si se confirma: 0 = la general, un año = ese año; null = no hay nada que confirmar
+    var confirmarDe by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<Int?>(null) }
+    val confirmar = confirmarDe != null
+    fun pedir(de: Int?) { if (delAnio.isEmpty()) onCopiar(de) else confirmarDe = de ?: 0 }
     var abierto by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<Pair<Long, Int>?>(null) }
-    if (confirmar) androidx.compose.material3.AlertDialog(onDismissRequest = { confirmar = false },
+    if (confirmar) androidx.compose.material3.AlertDialog(onDismissRequest = { confirmarDe = null },
         text = { Text(stringResource(R.string.bja_reemplazar, anio)) },
-        confirmButton = { androidx.compose.material3.TextButton(onClick = { confirmar = false; onCopiar() }) { Text(stringResource(R.string.bja_copiar)) } },
-        dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmar = false }) { Text(stringResource(R.string.cancelar)) } })
+        confirmButton = { androidx.compose.material3.TextButton(onClick = { val de = confirmarDe.takeIf { it != 0 }; confirmarDe = null; onCopiar(de) }) {
+            Text(if (confirmarDe == 0) stringResource(R.string.bja_copiar) else stringResource(R.string.bja_copiar_de, confirmarDe ?: 0)) } },
+        dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmarDe = null }) { Text(stringResource(R.string.cancelar)) } })
     RutaCard {
         // Cabecera centrada: la cumbre del año, su avance general y las acciones (igual que la web)
         val (cumbre, campsCab) = Mandala.repartir(delAnio, { it.origen }, { it.eje })
@@ -112,13 +118,17 @@ internal fun BrujulaAnioCard(
                     }
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+            androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 OutlinedButton(onClick = onAbrirBrujula) {
                     Icon(Icons.Filled.Explore, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
                     Text(stringResource(if (delAnio.isEmpty()) R.string.bja_crear else R.string.bja_abrir))
                 }
-                if (hayGeneral) androidx.compose.material3.TextButton(onClick = { if (delAnio.isEmpty()) onCopiar() else confirmar = true }) {
+                if (hayGeneral) androidx.compose.material3.TextButton(onClick = { pedir(null) }) {
                     Icon(Icons.Filled.ContentCopy, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.bja_copiar))
+                }
+                // El año anterior: para seguir el camino donde quedó sin volver a escribir todo
+                if (hayAnterior) androidx.compose.material3.TextButton(onClick = { pedir(anio - 1) }) {
+                    Icon(Icons.Filled.ContentCopy, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.bja_copiar_de, anio - 1))
                 }
             }
         }
