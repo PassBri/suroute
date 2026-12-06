@@ -300,11 +300,9 @@ section { padding: clamp(64px, 9vw, 120px) max(20px, calc((100% - var(--ancho)) 
   background: radial-gradient(circle at 20% 30%, rgb(176 138 62 / .06), transparent 40%), radial-gradient(circle at 80% 70%, rgb(107 42 26 / .05), transparent 45%); }
 .libro-serie { order: 0; margin-top: 4px; font-size: .6rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--c1); }
 .libro b { order: 1; font: 600 clamp(1rem, 1.4vw, 1.22rem)/1.18 var(--font-titulo); color: #6B2A1A; text-wrap: balance; }
-.libro-arte { order: 2; display: block; width: 100%; align-self: end; margin: 0 -14px 0 -24px; width: calc(100% + 38px); }
-.libro-arte svg { display: block; width: 100%; height: auto; }
-/* Si el texto de abajo necesita dos líneas, se recorta el cielo vacío, nunca el pie del libro */
-.libro-arte { align-self: stretch; min-height: 0; position: relative; overflow: hidden; }
-.libro-arte svg { position: absolute; left: 0; bottom: 0; }
+/* El arte va en un medallón con la forma del símbolo: todo queda dentro del filete y se encoge si falta espacio */
+.libro-arte { order: 2; display: block; align-self: stretch; justify-self: stretch; min-height: 0; padding: 4px 6px; }
+.libro-arte svg { display: block; width: 100%; height: 100%; }
 .libro-v { order: 3; font: italic 500 .84rem/1.3 var(--font-titulo); color: #5A666B; text-wrap: balance; }
 .libro-autor { order: 4; display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font-size: .6rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #3A3530; }
 .libro-sello { width: 14px; height: 14px; color: #3A3530; }
