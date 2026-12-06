@@ -374,7 +374,40 @@
   "eAhoHoy": "Hoy apartas el {p} ({v})",
   "eAhoRitmo": "Subiendo un punto por mes: {t}",
   "eTodNo": "No tienes deudas",
-  "ayudaPuntaje": "Tu puntaje de salud financiera es {isf} de 100 ({nivel}): estos escalones se eligen según él y cambian solos cuando tu puntaje sube o baja."
+  "ayudaPuntaje": "Tu puntaje de salud financiera es {isf} de 100 ({nivel}): estos escalones se eligen según él y cambian solos cuando tu puntaje sube o baja.",
+  "hRubEsc": "Tus escalones según la rúbrica",
+  "ayudaRubEsc": "Cada escalón es un criterio de la rúbrica de evaluación: cuando cumples los de un nivel, esa dimensión sube. Empiezan por tu dimensión más débil. Tu puntaje hoy: {isf} de 100 ({nivel}).",
+  "paraLlegar": "Para llegar a {n}",
+  "despues": "Después: para llegar a {n}",
+  "yaSolida": "Ya estás en Sólida en esta dimensión: mantén lo que haces.",
+  "cumbreT": "La cumbre: libertad financiera",
+  "cumbreAyuda": "Hoy tus ingresos pasivos son {v} al mes ({p} de tu costo de vida sin cuotas de deuda). Los tiempos suponen que lo invertido rinde un 4 % al año por encima de la inflación.",
+  "cumplido": "Cumplido",
+  "tuCompromiso": "Tu compromiso:",
+  "eGasMes": "Hoy tus gastos son el {p} de lo que entra",
+  "eMetaMenos": "Meta: {m} % o menos",
+  "eMetaMas": "Meta: {m} % o más",
+  "eBaja": "baja {v} al mes",
+  "eFalta": "te faltan {v} al mes",
+  "eFluMes": "Hoy te queda libre el {p} de lo que entra",
+  "eMochMes": "Verde {a} · amarilla {b} · roja {c}",
+  "eMochCap": "Ideal: verde hasta 50 %, amarilla hasta 30 % y roja desde 20 %",
+  "eAoFMes": "Hoy apartas el {p} y tu fondo cubre {n} meses",
+  "eAoFCap": "Meta: apartar algo cada mes o tener un mes de fondo",
+  "eCuoMes": "Tus cuotas son el {p} de tu ingreso",
+  "eEndMes": "Debes el {p} de lo que tienes",
+  "eEndMas": "Debes más de lo que tienes",
+  "eNetoMes": "Tu patrimonio neto: {v}",
+  "eNetoCap": "Meta: por encima de cero",
+  "ePatMes": "Tu patrimonio equivale a {n} años de ingresos",
+  "ePatCap": "Meta: {n} años ({v})",
+  "ePatRitmo": "A tu ritmo (ahorro, inversión y lo que bajan tus deudas): {t}",
+  "ePatQuieto": "Hoy tu patrimonio no está creciendo",
+  "ePasMetMes": "Ingresos pasivos: {p} · metas al día: {a} de {b}",
+  "ePasMetCap": "Meta: un primer ingreso pasivo o la mitad de tus metas al día",
+  "rubDe": "{d} · de {a} a {b}",
+  "rubMant": "{d} · para mantenerte en Sólida",
+  "ayudaPlan2": "Elegidas según el nivel de cada dimensión en la rúbrica, empezando por la más débil. Cada una trae sus pasos, cómo saber que funciona y su compromiso."
  },
  "estrategias": [
   {
@@ -392,7 +425,15 @@
     "Pausa 30 días las compras que no sean comida, vivienda, salud o transporte.",
     "Busca un ingreso extra temporal: horas adicionales, vender lo que no usas o un servicio que sepas hacer."
    ],
-   "mide": "Ningún mes en rojo durante los próximos 3 meses."
+   "mide": "Ningún mes en rojo durante los próximos 3 meses.",
+   "niveles": [
+    3
+   ],
+   "compromiso": {
+    "texto": "Recortaré {deficit} al mes hasta que ningún mes cierre en rojo.",
+    "frec": "Cada mes",
+    "meta": "0 meses en rojo"
+   }
   },
   {
    "id": "base-cero",
@@ -409,7 +450,16 @@
     "Anota cada gasto el mismo día en SuRoute.",
     "Cada domingo compara lo gastado con lo asignado y ajusta la semana siguiente."
    ],
-   "mide": "Gasto ÷ ingreso por debajo del 85 % en 3 meses y del 70 % en un año."
+   "mide": "Gasto ÷ ingreso por debajo del 85 % en 3 meses y del 70 % en un año.",
+   "niveles": [
+    2,
+    3
+   ],
+   "compromiso": {
+    "texto": "Anotaré todos mis movimientos el mismo día, durante 30 días seguidos.",
+    "frec": "Cada día",
+    "meta": "30 de 30 días"
+   }
   },
   {
    "id": "kakebo",
@@ -425,7 +475,12 @@
     "Separa tus gastos en cuatro grupos: supervivencia, ocio, cultura y extras.",
     "Al cerrar el mes, compara y escribe una sola mejora para el siguiente."
    ],
-   "mide": "La mochila amarilla baja hacia el 30 %."
+   "mide": "La mochila amarilla baja hacia el 30 %.",
+   "niveles": [
+    1,
+    2
+   ],
+   "compromiso": null
   },
   {
    "id": "amarilla",
@@ -442,7 +497,17 @@
     "Regla de las 72 horas: si una compra no estaba planeada, espera tres días.",
     "Lleva lo liberado ({exceso_amarilla}) directo a ahorro o a tu deuda más cara."
    ],
-   "mide": "Mochila amarilla en 30 % o menos."
+   "mide": "Mochila amarilla en 30 % o menos.",
+   "niveles": [
+    1,
+    2,
+    3
+   ],
+   "compromiso": {
+    "texto": "No gastaré más de {tope_semanal} por semana en gastos variables.",
+    "frec": "Cada semana",
+    "meta": "Mochila amarilla ≤ 30 %"
+   }
   },
   {
    "id": "hormiga",
@@ -459,7 +524,17 @@
     "Ponle un tope diario a cafés, domicilios y antojos.",
     "Anota los gastos hormiga una semana completa: verlos es la mitad del cambio."
    ],
-   "mide": "Gastos hormiga por debajo del 3 % de tus ingresos."
+   "mide": "Gastos hormiga por debajo del 3 % de tus ingresos.",
+   "niveles": [
+    1,
+    2,
+    3
+   ],
+   "compromiso": {
+    "texto": "Pondré un tope de {tope_hormiga} al mes a los gastos hormiga y cancelaré las suscripciones que no use.",
+    "frec": "Cada mes",
+    "meta": "Hormiga ≤ 3 %"
+   }
   },
   {
    "id": "fijos",
@@ -476,7 +551,13 @@
     "Si la vivienda pasa del 30 %, evalúa compartir gastos o mudarte al terminar el contrato.",
     "Lo que ahorres, prográmalo de inmediato a la mochila roja."
    ],
-   "mide": "Mochila verde en 50 % o menos."
+   "mide": "Mochila verde en 50 % o menos.",
+   "niveles": [
+    1,
+    2,
+    3
+   ],
+   "compromiso": null
   },
   {
    "id": "horas",
@@ -492,7 +573,12 @@
     "Antes de cada compra mayor, tradúcela a horas: ¿vale tantas horas de tu vida?",
     "Al final del mes, mira qué gastos te dieron alegría y cuáles no."
    ],
-   "mide": "Menos compras impulsivas y gasto ÷ ingreso a la baja."
+   "mide": "Menos compras impulsivas y gasto ÷ ingreso a la baja.",
+   "niveles": [
+    1,
+    2
+   ],
+   "compromiso": null
   },
   {
    "id": "consciente",
@@ -508,7 +594,11 @@
     "Recorta a fondo lo que no te da alegría.",
     "Automatiza: pago de cuentas, ahorro e inversión el mismo día del sueldo."
    ],
-   "mide": "Sigues por debajo del 70 % de gasto ÷ ingreso."
+   "mide": "Sigues por debajo del 70 % de gasto ÷ ingreso.",
+   "niveles": [
+    0
+   ],
+   "compromiso": null
   },
   {
    "id": "pagate",
@@ -522,9 +612,21 @@
    "pasos": [
     "Programa una transferencia automática el mismo día que te pagan: empieza con {aporte_inicial}.",
     "Llévala a una cuenta separada, sin tarjeta, para que no sea fácil gastarla.",
-    "Vive con lo que queda; ajusta la mochila amarilla, no tu ahorro."
+    "Vive con lo que queda; ajusta la mochila amarilla, no tu ahorro.",
+    "Cada mes sube en un 1 % de tu ingreso la transferencia automática de ahorro.",
+    "Cada vez que recibas un aumento, la mitad va a ahorro e inversión."
    ],
-   "mide": "Ahorro + inversión: primero 10 %, luego 20 % de tus ingresos."
+   "mide": "Ahorro + inversión: primero 10 %, luego 20 % de tus ingresos.",
+   "niveles": [
+    1,
+    2,
+    3
+   ],
+   "compromiso": {
+    "texto": "Programaré una transferencia automática de {aporte_inicial} el día que me paguen.",
+    "frec": "Cada mes",
+    "meta": "Ahorro + inversión ≥ 20 %"
+   }
   },
   {
    "id": "fondo",
@@ -541,23 +643,17 @@
     "Úsalo solo para emergencias reales: salud, pérdida de ingreso, daños urgentes. Si lo usas, repónlo primero.",
     "Lleva ahí primas, bonificaciones y devoluciones de impuestos."
    ],
-   "mide": "Fondo de emergencia de 3 meses o más."
-  },
-  {
-   "id": "escalonado",
-   "dim": "ahorrar",
-   "h": 12,
-   "prio": 60,
-   "cuando": "ahorro_en_camino",
-   "titulo": "Ahorro escalonado: sube un punto cada mes",
-   "fuente": "Richard Thaler y Shlomo Benartzi · Ahorra más mañana",
-   "por": "Pasar de {ahorro_pct} a 20 % de golpe es difícil; subir un punto por mes casi no se siente. Llegarías en {meses_al_20} meses.",
-   "pasos": [
-    "Cada mes sube en un 1 % de tu ingreso la transferencia automática de ahorro.",
-    "Cada vez que recibas un aumento, la mitad va a ahorro e inversión.",
-    "Meta: {roja_ideal} al mes (20 %)."
+   "mide": "Fondo de emergencia de 3 meses o más.",
+   "niveles": [
+    1,
+    2,
+    3
    ],
-   "mide": "Ahorro + inversión sube un punto por mes."
+   "compromiso": {
+    "texto": "Aportaré {aporte_fondo} al mes a mi fondo de emergencia hasta completar 3 meses ({fondo_3}).",
+    "frec": "Cada mes",
+    "meta": "Fondo ≥ 3 meses"
+   }
   },
   {
    "id": "previsibles",
@@ -573,7 +669,12 @@
     "Divide cada valor entre los meses que faltan y apártalo cada mes.",
     "Crea una meta financiera por cada uno en SuRoute para ver su avance."
    ],
-   "mide": "Ningún gasto previsible pagado con deuda o con el fondo de emergencia."
+   "mide": "Ningún gasto previsible pagado con deuda o con el fondo de emergencia.",
+   "niveles": [
+    1,
+    2
+   ],
+   "compromiso": null
   },
   {
    "id": "52semanas",
@@ -589,7 +690,12 @@
     "Si una semana no puedes, hazla al revés: empieza por las cifras grandes cuando tengas prima.",
     "Lleva el dinero a una meta financiera para ver cómo crece."
    ],
-   "mide": "52 semanas sin saltarte ninguna."
+   "mide": "52 semanas sin saltarte ninguna.",
+   "niveles": [
+    2,
+    3
+   ],
+   "compromiso": null
   },
   {
    "id": "excedente",
@@ -605,7 +711,14 @@
     "El resto llévalo a una inversión acorde a tu plazo: CDT, fondo de inversión colectiva o acciones diversificadas.",
     "Si tienes deudas caras, abónalo primero a la de mayor interés."
    ],
-   "mide": "Ingreso pasivo y rendimiento de tus activos al alza."
+   "mide": "Ingreso pasivo y rendimiento de tus activos al alza.",
+   "niveles": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "compromiso": null
   },
   {
    "id": "metodo-deuda",
@@ -621,7 +734,17 @@
     "Cuando termines una, suma su cuota a la siguiente: así la bola crece sola.",
     "Define un abono extra fijo al mes en «Salir de deudas» ({abono_extra}): cada peso extra acorta el camino."
    ],
-   "mide": "Deudas de consumo en cero y la fecha de libertad cada vez más cerca."
+   "mide": "Deudas de consumo en cero y la fecha de libertad cada vez más cerca.",
+   "niveles": [
+    1,
+    2,
+    3
+   ],
+   "compromiso": {
+    "texto": "Abonaré {abono_extra} extra al mes a «{deuda_objetivo}».",
+    "frec": "Cada mes",
+    "meta": "Fecha de libertad más cerca"
+   }
   },
   {
    "id": "congela",
@@ -637,7 +760,16 @@
     "Nada a cuotas que no produzca ingresos o valor (negocio, estudio, vivienda).",
     "Si te ofrecen un crédito, espera 30 días antes de decidir."
    ],
-   "mide": "Cero deudas nuevas de consumo en 90 días."
+   "mide": "Cero deudas nuevas de consumo en 90 días.",
+   "niveles": [
+    2,
+    3
+   ],
+   "compromiso": {
+    "texto": "No usaré tarjetas de crédito ni compraré a cuotas durante los próximos 90 días.",
+    "frec": "90 días",
+    "meta": "0 deudas nuevas"
+   }
   },
   {
    "id": "renegocia",
@@ -653,7 +785,17 @@
     "Cotiza una compra de cartera en otras dos entidades y compara el costo total, no solo la cuota.",
     "Si no alcanzas a pagar, pide un acuerdo de pago antes de atrasarte."
    ],
-   "mide": "Cuotas de deuda por debajo del 30 % de tu ingreso."
+   "mide": "Cuotas de deuda por debajo del 30 % de tu ingreso.",
+   "niveles": [
+    1,
+    2,
+    3
+   ],
+   "compromiso": {
+    "texto": "Llamaré a mi banco antes del {fecha_15} para pedir mejor tasa o plazo.",
+    "frec": "Una vez",
+    "meta": "Cuota o tasa menor"
+   }
   },
   {
    "id": "capital",
@@ -669,7 +811,12 @@
     "Lleva primas, bonificaciones y devoluciones de impuestos a capital.",
     "Anota cada abono en «Salir de deudas» para ver cómo se mueve tu fecha de libertad."
    ],
-   "mide": "Fecha de fin de cada crédito cada vez más cerca."
+   "mide": "Fecha de fin de cada crédito cada vez más cerca.",
+   "niveles": [
+    1,
+    2
+   ],
+   "compromiso": null
   },
   {
    "id": "cuota-liberada",
@@ -685,7 +832,14 @@
     "Celébralo con algo pequeño: es un campamento ganado.",
     "Actualiza tu presupuesto para que esa plata ya tenga dueño."
    ],
-   "mide": "La cuota liberada pasa completa a deuda o ahorro."
+   "mide": "La cuota liberada pasa completa a deuda o ahorro.",
+   "niveles": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "compromiso": null
   },
   {
    "id": "smart",
@@ -701,7 +855,17 @@
     "Ordénalas: primero emergencia, luego deudas, luego sueños.",
     "Si el aporte no cabe en tu margen, mueve la fecha o divide la meta en etapas."
    ],
-   "mide": "Todas tus metas «a tiempo»."
+   "mide": "Todas tus metas «a tiempo».",
+   "niveles": [
+    1,
+    2,
+    3
+   ],
+   "compromiso": {
+    "texto": "Revisaré mis metas y les pondré monto y fecha realistas antes del {fecha_15}.",
+    "frec": "Una vez",
+    "meta": "Metas a tiempo"
+   }
   },
   {
    "id": "pasivo",
@@ -717,7 +881,16 @@
     "Empieza pequeño y anota ese ingreso en la categoría «Ingreso pasivo».",
     "Reinvierte lo que te dé hasta que crezca."
    ],
-   "mide": "Ingresos pasivos ÷ ingresos por encima del 5 %, luego del 20 %."
+   "mide": "Ingresos pasivos ÷ ingresos por encima del 5 %, luego del 20 %.",
+   "niveles": [
+    1,
+    2
+   ],
+   "compromiso": {
+    "texto": "Dedicaré una hora a la semana a aprender a invertir (un libro, un curso, un asesor).",
+    "frec": "Cada semana",
+    "meta": "Primer ingreso pasivo"
+   }
   },
   {
    "id": "invierte",
@@ -733,7 +906,12 @@
     "Elige instrumentos diversificados y de bajo costo, acordes a tu plazo.",
     "Revisa una vez por trimestre y no vendas por miedo."
    ],
-   "mide": "Rendimiento de tus activos e ingreso pasivo al alza."
+   "mide": "Rendimiento de tus activos e ingreso pasivo al alza.",
+   "niveles": [
+    0,
+    1
+   ],
+   "compromiso": null
   },
   {
    "id": "fuentes",
@@ -749,7 +927,13 @@
     "Prueba una segunda fuente pequeña durante 3 meses.",
     "Con ingresos variables, presupuesta con tu mes más bajo y ahorra lo de los meses altos."
    ],
-   "mide": "Dos o más fuentes de ingreso."
+   "mide": "Dos o más fuentes de ingreso.",
+   "niveles": [
+    1,
+    2,
+    3
+   ],
+   "compromiso": null
   },
   {
    "id": "seguros",
@@ -765,7 +949,14 @@
     "Evalúa un seguro de vida si alguien depende de tus ingresos.",
     "Deja claro quién y cómo accede a tus cuentas en una emergencia."
    ],
-   "mide": "Deudas grandes cubiertas por un seguro."
+   "mide": "Deudas grandes cubiertas por un seguro.",
+   "niveles": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "compromiso": null
   },
   {
    "id": "revision",
@@ -781,7 +972,18 @@
     "Descarga este análisis y compáralo con el anterior.",
     "Escribe un logro y un ajuste para el mes siguiente."
    ],
-   "mide": "Un análisis revisado cada mes."
+   "mide": "Un análisis revisado cada mes.",
+   "niveles": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "compromiso": {
+    "texto": "Revisaré este análisis el {revision} y compararé mis cifras.",
+    "frec": "Cada mes",
+    "meta": "Un análisis al mes"
+   }
   }
  ],
  "compromisos": [
@@ -1275,162 +1477,242 @@
  },
  "escalones": [
   {
-   "id": "g-deficit",
-   "titulo": "Cubre tus gastos sin déficit",
+   "id": "e-g2",
+   "dim": "gastar",
+   "nivel": 2,
    "tipo": "sin_deficit",
    "valor": 0,
-   "desde": 0,
-   "hasta": 59,
+   "titulo": "Que no salga más de lo que entra",
    "nota": "",
    "activo": true
   },
   {
-   "id": "g-fondo1",
-   "titulo": "Colchón de 1 mes",
+   "id": "e-g1a",
+   "dim": "gastar",
+   "nivel": 1,
+   "tipo": "gasto_max",
+   "valor": 85,
+   "titulo": "Gasta hasta el 85 % de lo que entra",
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "e-g1b",
+   "dim": "gastar",
+   "nivel": 1,
+   "tipo": "flujo_min",
+   "valor": 5,
+   "titulo": "Que te quede libre al menos el 5 %",
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "e-g0a",
+   "dim": "gastar",
+   "nivel": 0,
+   "tipo": "gasto_max",
+   "valor": 70,
+   "titulo": "Gasta hasta el 70 % de lo que entra",
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "e-g0b",
+   "dim": "gastar",
+   "nivel": 0,
+   "tipo": "flujo_min",
+   "valor": 10,
+   "titulo": "Que te quede libre el 10 % o más",
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "e-g0c",
+   "dim": "gastar",
+   "nivel": 0,
+   "tipo": "mochilas",
+   "valor": 0,
+   "titulo": "Tus tres mochilas en su ideal (50/30/20)",
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "e-a2",
+   "dim": "ahorrar",
+   "nivel": 2,
+   "tipo": "ahorro_o_fondo",
+   "valor": 0,
+   "titulo": "Empieza a apartar algo cada mes",
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "e-a1a",
+   "dim": "ahorrar",
+   "nivel": 1,
+   "tipo": "ahorro",
+   "valor": 10,
+   "titulo": "Aparta el 10 % de lo que entra",
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "e-a1b",
+   "dim": "ahorrar",
+   "nivel": 1,
    "tipo": "fondo",
    "valor": 1,
-   "desde": 0,
-   "hasta": 59,
+   "titulo": "Colchón de 1 mes",
    "nota": "",
    "activo": true
   },
   {
-   "id": "g-aho5",
-   "titulo": "Aparta el 5 % de lo que entra",
-   "tipo": "ahorro",
-   "valor": 5,
-   "desde": 0,
-   "hasta": 49,
-   "nota": "",
-   "activo": true
-  },
-  {
-   "id": "g-aho10",
-   "titulo": "Aparta el 10 % de lo que entra",
-   "tipo": "ahorro",
-   "valor": 10,
-   "desde": 0,
-   "hasta": 69,
-   "nota": "",
-   "activo": true
-  },
-  {
-   "id": "g-fondo3",
-   "titulo": "Colchón de emergencia de 3 meses",
-   "tipo": "fondo",
-   "valor": 3,
-   "desde": 0,
-   "hasta": 79,
-   "nota": "",
-   "activo": true
-  },
-  {
-   "id": "g-consumo",
-   "titulo": "Libre de deudas de consumo",
-   "tipo": "deudas_consumo",
-   "valor": 0,
-   "desde": 0,
-   "hasta": 100,
-   "nota": "",
-   "activo": true
-  },
-  {
-   "id": "g-aho20",
-   "titulo": "Aparta el 20 % de lo que entra",
+   "id": "e-a0a",
+   "dim": "ahorrar",
+   "nivel": 0,
    "tipo": "ahorro",
    "valor": 20,
-   "desde": 30,
-   "hasta": 100,
+   "titulo": "Aparta el 20 % de lo que entra",
    "nota": "",
    "activo": true
   },
   {
-   "id": "g-pasivo1",
-   "titulo": "Tu primer ingreso pasivo",
-   "tipo": "pasivo_vida",
-   "valor": 2,
-   "desde": 30,
-   "hasta": 100,
-   "nota": "",
-   "activo": true
-  },
-  {
-   "id": "g-fondo6",
-   "titulo": "Fondo de 6 meses",
+   "id": "e-a0b",
+   "dim": "ahorrar",
+   "nivel": 0,
    "tipo": "fondo",
-   "valor": 6,
-   "desde": 50,
-   "hasta": 100,
+   "valor": 3,
+   "titulo": "Fondo de emergencia de 3 meses",
    "nota": "",
    "activo": true
   },
   {
-   "id": "g-vida10",
-   "titulo": "10 % de tu vida",
-   "tipo": "pasivo_vida",
-   "valor": 10,
-   "desde": 40,
-   "hasta": 100,
+   "id": "e-d2a",
+   "dim": "deber",
+   "nivel": 2,
+   "tipo": "cuotas_max",
+   "valor": 40,
+   "titulo": "Cuotas hasta el 40 % de tu ingreso",
    "nota": "",
    "activo": true
   },
   {
-   "id": "g-todas",
-   "titulo": "Libre de todas tus deudas",
-   "tipo": "deudas_todas",
-   "valor": 0,
-   "desde": 60,
-   "hasta": 100,
+   "id": "e-d2b",
+   "dim": "deber",
+   "nivel": 2,
+   "tipo": "endeuda_max",
+   "valor": 100,
+   "titulo": "Que debas menos de lo que tienes",
    "nota": "",
    "activo": true
   },
   {
-   "id": "g-vida25",
-   "titulo": "25 % de tu vida",
-   "tipo": "pasivo_vida",
-   "valor": 25,
-   "desde": 50,
-   "hasta": 100,
-   "nota": "",
-   "activo": true
-  },
-  {
-   "id": "g-aho30",
-   "titulo": "Aparta el 30 % de lo que entra",
-   "tipo": "ahorro",
+   "id": "e-d1a",
+   "dim": "deber",
+   "nivel": 1,
+   "tipo": "cuotas_max",
    "valor": 30,
-   "desde": 70,
-   "hasta": 100,
+   "titulo": "Cuotas hasta el 30 % de tu ingreso",
    "nota": "",
    "activo": true
   },
   {
-   "id": "g-vida50",
-   "titulo": "50 % de tu vida",
-   "tipo": "pasivo_vida",
+   "id": "e-d1b",
+   "dim": "deber",
+   "nivel": 1,
+   "tipo": "endeuda_max",
    "valor": 50,
-   "desde": 70,
-   "hasta": 100,
+   "titulo": "Que debas hasta la mitad de lo que tienes",
    "nota": "",
    "activo": true
   },
   {
-   "id": "g-vida75",
-   "titulo": "75 % de tu vida",
-   "tipo": "pasivo_vida",
-   "valor": 75,
-   "desde": 80,
-   "hasta": 100,
+   "id": "e-d0a",
+   "dim": "deber",
+   "nivel": 0,
+   "tipo": "deudas_consumo",
+   "valor": 0,
+   "titulo": "Libre de deudas de consumo",
    "nota": "",
    "activo": true
   },
   {
-   "id": "g-libertad",
-   "titulo": "Libertad: 100 % de tu vida",
+   "id": "e-d0b",
+   "dim": "deber",
+   "nivel": 0,
+   "tipo": "endeuda_max",
+   "valor": 30,
+   "titulo": "Que debas hasta el 30 % de lo que tienes",
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "e-c2",
+   "dim": "crecer",
+   "nivel": 2,
+   "tipo": "neto_pos",
+   "valor": 0,
+   "titulo": "Patrimonio por encima de cero",
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "e-c1a",
+   "dim": "crecer",
+   "nivel": 1,
+   "tipo": "patrimonio_anios",
+   "valor": 0.5,
+   "titulo": "Patrimonio de medio año de ingresos",
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "e-c1b",
+   "dim": "crecer",
+   "nivel": 1,
+   "tipo": "pasivo_o_metas",
+   "valor": 0,
+   "titulo": "Un primer ingreso pasivo o tus metas al día",
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "e-c0a",
+   "dim": "crecer",
+   "nivel": 0,
+   "tipo": "patrimonio_anios",
+   "valor": 1,
+   "titulo": "Patrimonio de un año de ingresos",
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "e-c0b",
+   "dim": "crecer",
+   "nivel": 0,
+   "tipo": "pasivos_pct",
+   "valor": 10,
+   "titulo": "Que el 10 % de tus ingresos llegue sin tu tiempo",
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "e-l1",
+   "dim": "libertad",
+   "nivel": 0,
+   "tipo": "pasivos_pct",
+   "valor": 20,
+   "titulo": "Dinero que trabaja: el 20 % de tus ingresos sin tu tiempo",
+   "nota": "",
+   "activo": true
+  },
+  {
+   "id": "e-l2",
+   "dim": "libertad",
+   "nivel": 0,
    "tipo": "pasivo_vida",
    "valor": 100,
-   "desde": 60,
-   "hasta": 100,
+   "titulo": "Cumbre: tus rentas pagan tu vida",
    "nota": "",
    "activo": true
   }

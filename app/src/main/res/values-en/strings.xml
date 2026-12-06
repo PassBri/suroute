@@ -3740,4 +3740,5 @@
     <string name="fr_cumbres_t">Your summits of %1$d</string>
     <string name="plan_servicios_t">Plans and services · coming soon</string>
     <string name="cu_disp_dia_d">Out this day %1$s · in this month %2$s</string>
+    <string name="tm_que">How to read it: the cap is the most you plan to spend a month in each pocket (set it in “Adjust my spending” or in each pocket of your month’s mountain). Each cell is what you spent that month: in red with ▲ if it went over the cap. If a pocket goes over every month and it is a fixed payment, raise its cap to the payment or mark it as fixed with the pin.</string>
 </resources>

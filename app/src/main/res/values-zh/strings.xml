@@ -3740,4 +3740,5 @@
     <string name="fr_cumbres_t">%1$d 年的山峰</string>
     <string name="plan_servicios_t">方案与服务 · 即将推出</string>
     <string name="cu_disp_dia_d">当天支出 %1$s · 本月收入 %2$s</string>
+    <string name="tm_que">怎么看：上限是你每月打算在每个口袋最多花的钱（在“调整我的支出”或当月山上的每个口袋中设置）。每格是你当月的支出：超出上限时为红色并带 ▲。如果某个口袋每月都超出且是固定还款，请把上限调到还款额，或用图钉标为固定。</string>
 </resources>

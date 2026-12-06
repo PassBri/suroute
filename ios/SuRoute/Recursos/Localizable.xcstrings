@@ -273065,6 +273065,83 @@
     }
    }
   },
+  "tm_que": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كيف تقرؤه: السقف هو أقصى ما تنوي إنفاقه شهريًا في كل جيب (تحدده في «ضبط مصاريفي» أو في كل جيب من جبل الشهر). كل خانة هي ما أنفقته في ذلك الشهر: بالأحمر مع ▲ إذا تجاوز السقف. إذا تجاوز جيب سقفه كل شهر وكان قسطًا ثابتًا، ارفع سقفه إلى القسط أو علّمه ثابتًا بالدبوس."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "So liest du sie: Das Limit ist das Maximum, das du pro Monat in jedem Fach ausgeben willst (festlegen unter „Ausgaben anpassen“ oder in jedem Fach deines Monatsbergs). Jedes Feld ist, was du in dem Monat ausgegeben hast: rot mit ▲, wenn das Limit überschritten wurde. Überschreitet ein Fach jeden Monat sein Limit und ist es eine feste Rate, setze das Limit auf die Rate oder markiere es mit der Nadel als fest."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "How to read it: the cap is the most you plan to spend a month in each pocket (set it in “Adjust my spending” or in each pocket of your month’s mountain). Each cell is what you spent that month: in red with ▲ if it went over the cap. If a pocket goes over every month and it is a fixed payment, raise its cap to the payment or mark it as fixed with the pin."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cómo leerla: el tope es lo máximo que te propones gastar al mes en cada bolsillo (lo pones en «Ajustar mis gastos» o en cada bolsillo de tu montaña del mes). Cada casilla es lo que gastaste ese mes: en rojo y con ▲ si pasó el tope. Si un bolsillo pasa su tope todos los meses y es una cuota fija, sube su tope a la cuota o márcalo como fijo con el pin."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comment la lire : le plafond est le maximum que tu te fixes par mois pour chaque poche (à régler dans « Ajuster mes dépenses » ou dans chaque poche de ta montagne du mois). Chaque case est ce que tu as dépensé ce mois-là : en rouge avec ▲ s’il a dépassé le plafond. Si une poche dépasse chaque mois et que c’est une mensualité fixe, monte son plafond à la mensualité ou marque-la comme fixe avec l’épingle."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "कैसे पढ़ें: सीमा वह अधिकतम रकम है जो आप हर जेब में महीने में खर्च करना चाहते हैं (इसे «मेरे खर्च समायोजित करें» या महीने के पहाड़ की हर जेब में रखें)। हर खाना उस महीने का खर्च है: सीमा पार हो तो लाल और ▲ के साथ। अगर कोई जेब हर महीने सीमा पार करे और वह तय किश्त हो, तो सीमा किश्त तक बढ़ाएँ या पिन से तय चिह्नित करें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Come leggerla: il limite è il massimo che ti proponi di spendere al mese in ogni tasca (lo imposti in «Regola le mie spese» o in ogni tasca della tua montagna del mese). Ogni casella è quanto hai speso quel mese: in rosso con ▲ se ha superato il limite. Se una tasca lo supera ogni mese ed è una rata fissa, alza il limite alla rata o segnala come fissa con la puntina."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "見方：上限は各ポケットで毎月使ってよい最大額です（「支出を調整」かその月の山の各ポケットで設定）。各マスはその月の支出で、上限を超えると赤と▲で表示されます。毎月超えるポケットが固定の返済なら、上限を返済額に上げるかピンで固定にしてください。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "보는 법: 한도는 각 주머니에서 한 달에 쓰기로 한 최대 금액이에요(「지출 조정」이나 이번 달 산의 각 주머니에서 정해요). 각 칸은 그달에 쓴 금액이고, 한도를 넘으면 빨간색과 ▲로 표시돼요. 매달 넘는 주머니가 고정 상환금이면 한도를 상환금으로 올리거나 핀으로 고정 표시하세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Como ler: o teto é o máximo que você se propõe a gastar por mês em cada bolso (defina em «Ajustar meus gastos» ou em cada bolso da sua montanha do mês). Cada casa é o que você gastou naquele mês: em vermelho e com ▲ se passou do teto. Se um bolso passa do teto todo mês e é uma parcela fixa, suba o teto até a parcela ou marque-o como fixo com o alfinete."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Как читать: лимит — это максимум, который вы собираетесь тратить в месяц в каждом кармане (задаётся в «Настроить расходы» или в каждом кармане горы месяца). Каждая ячейка — траты за месяц: красным и с ▲, если лимит превышен. Если карман превышает лимит каждый месяц и это фиксированный платёж, поднимите лимит до платежа или отметьте его булавкой как фиксированный."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "怎么看：上限是你每月打算在每个口袋最多花的钱（在“调整我的支出”或当月山上的每个口袋中设置）。每格是你当月的支出：超出上限时为红色并带 ▲。如果某个口袋每月都超出且是固定还款，请把上限调到还款额，或用图钉标为固定。"
+     }
+    }
+   }
+  },
   "tm_sin": {
    "extractionState": "manual",
    "localizations": {

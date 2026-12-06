@@ -3749,4 +3749,5 @@
     <string name="fr_cumbres_t">Tus cumbres de %1$d</string>
     <string name="plan_servicios_t">Planes y servicios · próximamente</string>
     <string name="cu_disp_dia_d">Salió este día %1$s · entró %2$s en el mes</string>
+    <string name="tm_que">Cómo leerla: el tope es lo máximo que te propones gastar al mes en cada bolsillo (lo pones en «Ajustar mis gastos» o en cada bolsillo de tu montaña del mes). Cada casilla es lo que gastaste ese mes: en rojo y con ▲ si pasó el tope. Si un bolsillo pasa su tope todos los meses y es una cuota fija, sube su tope a la cuota o márcalo como fijo con el pin.</string>
 </resources>

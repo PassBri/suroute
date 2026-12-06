@@ -3740,4 +3740,5 @@
     <string name="fr_cumbres_t">%1$d年の頂</string>
     <string name="plan_servicios_t">プランとサービス · 近日公開</string>
     <string name="cu_disp_dia_d">この日の支出 %1$s · 今月の収入 %2$s</string>
+    <string name="tm_que">見方：上限は各ポケットで毎月使ってよい最大額です（「支出を調整」かその月の山の各ポケットで設定）。各マスはその月の支出で、上限を超えると赤と▲で表示されます。毎月超えるポケットが固定の返済なら、上限を返済額に上げるかピンで固定にしてください。</string>
 </resources>

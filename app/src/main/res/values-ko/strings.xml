@@ -3740,4 +3740,5 @@
     <string name="fr_cumbres_t">%1$d년의 정상</string>
     <string name="plan_servicios_t">플랜과 서비스 · 곧 출시</string>
     <string name="cu_disp_dia_d">이날 나간 돈 %1$s · 이번 달 들어온 돈 %2$s</string>
+    <string name="tm_que">보는 법: 한도는 각 주머니에서 한 달에 쓰기로 한 최대 금액이에요(「지출 조정」이나 이번 달 산의 각 주머니에서 정해요). 각 칸은 그달에 쓴 금액이고, 한도를 넘으면 빨간색과 ▲로 표시돼요. 매달 넘는 주머니가 고정 상환금이면 한도를 상환금으로 올리거나 핀으로 고정 표시하세요.</string>
 </resources>

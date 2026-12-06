@@ -111,19 +111,22 @@ function topesMesDatos(meses) {
 }
 /** La tabla: en la pantalla del año (con desplazamiento) o en el PDF (cifras cortas para que quepan 12 meses). */
 function topesMesTabla(meses, pdf = false) {
-  const d = topesMesDatos(meses), $ = pdf ? plataCorta : plata;   // en el PDF todo en cifras cortas para que quepan los 12 meses
+  const d = topesMesDatos(meses), $ = plataCorta;   // cifras cortas para que quepan los 12 meses sin desplazarse
   if (!d.n || !d.filas.length) return "";
   const MC = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
   const cab = m => `${MC[Number(m.slice(5)) - 1]}${d.ms.some(x => x.slice(0, 4) !== d.ms[0].slice(0, 4)) ? " " + m.slice(2, 4) : ""}`;
-  const celda = (v, tope) => { const pasa = tope && v > tope; return `<td class="n${pasa ? " mal" : v ? "" : " suave"}"${pasa ? ` title="Pasó el tope por ${plata(v - tope)}"` : ""}>${v ? plataCorta(v) + (pasa ? " ▲" : "") : "—"}</td>`; };
-  const dif = (tope, tot) => { if (!tope) return `<td class="n suave">sin tope</td>`; const x = tope - tot;
-    return `<td class="n ${x < 0 ? "mal" : "bien"}">${Math.abs(x) < 1000 ? "justo" : x < 0 ? "▲ " + $(-x) + (pdf ? " más" : " de más") : $(x) + (pdf ? " menos" : " por debajo")}</td>`; };
+  const celda = (v, tope) => { const pasa = tope && v > tope; return `<td class="n${pasa ? " mal" : v ? "" : " suave"}"${pasa ? ` title="Pasó el tope por ${plata(v - tope)}"` : v ? ` title="${plata(v)}"` : ""}>${v ? $(v) + (pasa ? "▲" : "") : "—"}</td>`; };
+  const dif = (tope, tot, n) => { if (!tope) return `<td class="n suave">sin tope</td>`; const x = tope * n - tot;
+    return `<td class="n ${x < 0 ? "mal" : "bien"}" title="Tope de ${n} ${n === 1 ? "mes" : "meses"}: ${plata(tope * n)} · gastaste ${plata(tot)}">${Math.abs(x) < 1000 ? "justo" : x < 0 ? "▲ " + $(-x) + " más" : $(x) + " menos"}</td>`; };
   const pasados = d.filas.reduce((a, x) => a + (x.tope ? x.v.filter(v => v > x.tope).length : 0), 0);
-  const nota = d.conTope ? `Cada bolsillo con su tope del mes y lo que gastaste en cada uno de tus ${d.n} ${d.n === 1 ? "mes" : "meses"}. El tope del periodo es el del mes por ${d.n}. ${pasados ? `Marcados con ▲: ${pasados} ${pasados === 1 ? "vez" : "veces"} que un bolsillo pasó su tope.` : "Ningún bolsillo pasó su tope."}`
+  // Bolsillos que pasaron el tope en todos los meses con datos: casi siempre son cuotas fijas con un tope más bajo que la cuota
+  const siempre = d.filas.filter(x => x.tope && x.v.filter(Boolean).length >= 2 && x.v.filter(Boolean).every(v => v > x.tope)).map(x => "«" + esc(x.nom) + "»");
+  const que = `<p class="${pdf ? "hb-nota" : "tm-que"}"><b>Cómo leerla:</b> el tope es lo máximo que te propones gastar al mes en cada bolsillo (lo pones en «Ajustar mis gastos» o en cada bolsillo de tu montaña del mes). Cada casilla es lo que gastaste ese mes: en rojo y con ▲ si pasó el tope. La diferencia compara lo que gastaste en los ${d.n} ${d.n === 1 ? "mes" : "meses"} con el tope por ${d.n}.</p>`;
+  const nota = d.conTope ? `${pasados ? `Marcados con ▲: ${pasados} ${pasados === 1 ? "vez" : "veces"} que un bolsillo pasó su tope.` : "Ningún bolsillo pasó su tope."}${siempre.length ? ` ${siempre.join(", ")} ${siempre.length === 1 ? "pasó su tope todos los meses" : "pasaron su tope todos los meses"}: si es una cuota fija (una deuda, el arriendo), sube su tope a la cuota o márcalo como fijo con el pin en tu montaña del mes.` : ""}`
     : "Todavía no tienes topes: con «Ajustar mis gastos», en tu montaña del mes, los pones de una vez y aquí verás cada mes frente a su tope.";
-  return `<div class="${pdf ? "tm-pdf" : "asc-tabla tm-tabla"}"><table class="tm-t"><thead><tr><th>Bolsillo</th><th class="n">${pdf ? "Tope/mes" : "Tope al mes"}</th>${d.ms.map(m => `<th class="n">${cab(m)}</th>`).join("")}<th class="n">Total</th><th class="n">${pdf ? "Tope total" : "Tope del periodo"}</th><th class="n">Diferencia</th></tr></thead>
-    <tbody>${d.filas.map(x => `<tr><th scope="row">${esc(x.nom)}</th><td class="n">${x.tope ? $(x.tope) : "—"}</td>${x.v.map(v => celda(v, x.tope)).join("")}<td class="n"><b>${$(x.tot)}</b></td><td class="n">${x.tope ? $(x.topeT) : "—"}</td>${dif(x.tope, x.tot)}</tr>`).join("")}</tbody>
-    <tfoot><tr><th scope="row">Total</th><td class="n">${d.topeMes ? $(d.topeMes) : "—"}</td>${d.porMes.map(v => celda(v, d.conTope === d.filas.length ? d.topeMes : 0)).join("")}<td class="n"><b>${$(d.tot)}</b></td><td class="n">${d.topeT ? $(d.topeT) : "—"}</td>${d.conTope ? dif(d.topeT, d.totConTope) : `<td class="n"></td>`}</tr></tfoot></table></div>
+  return `${que}<div class="${pdf ? "tm-pdf" : "asc-tabla tm-tabla"}"><table class="tm-t"><thead><tr><th>Bolsillo</th><th class="n">Tope/mes</th>${d.ms.map(m => `<th class="n">${cab(m)}</th>`).join("")}<th class="n">Total</th><th class="n">Diferencia</th></tr></thead>
+    <tbody>${d.filas.map(x => `<tr><th scope="row" title="${esc(x.nom)}"><span class="tm-nom">${esc(x.nom)}</span></th><td class="n">${x.tope ? $(x.tope) : "—"}</td>${x.v.map(v => celda(v, x.tope)).join("")}<td class="n"><b>${$(x.tot)}</b></td>${dif(x.tope, x.tot, d.n)}</tr>`).join("")}</tbody>
+    <tfoot><tr><th scope="row">Total</th><td class="n">${d.topeMes ? $(d.topeMes) : "—"}</td>${d.porMes.map(v => celda(v, d.conTope === d.filas.length ? d.topeMes : 0)).join("")}<td class="n"><b>${$(d.tot)}</b></td>${d.conTope ? dif(d.topeMes, d.totConTope, d.n) : `<td class="n"></td>`}</tr></tfoot></table></div>
     <p class="${pdf ? "hb-nota" : "suave tm-nota"}">${nota}${d.conTope && d.conTope < d.filas.length ? " La diferencia total cuenta solo los bolsillos con tope." : ""}</p>`;
 }
 window.topesMesHoja = (meses, titulo) => { const t = topesMesTabla(meses); return t ? hoja(`<div class="cab-lista-btn"><h3 style="margin:0">${titulo}</h3><button type="button" class="btn mini" data-acc="bolAjustar">${ic("grafica")} Ajustar mis gastos</button></div>${t}`) : ""; };

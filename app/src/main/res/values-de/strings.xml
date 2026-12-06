@@ -3740,4 +3740,5 @@
     <string name="fr_cumbres_t">Deine Gipfel %1$d</string>
     <string name="plan_servicios_t">Pläne und Leistungen · demnächst</string>
     <string name="cu_disp_dia_d">Heute ausgegeben %1$s · im Monat eingenommen %2$s</string>
+    <string name="tm_que">So liest du sie: Das Limit ist das Maximum, das du pro Monat in jedem Fach ausgeben willst (festlegen unter „Ausgaben anpassen“ oder in jedem Fach deines Monatsbergs). Jedes Feld ist, was du in dem Monat ausgegeben hast: rot mit ▲, wenn das Limit überschritten wurde. Überschreitet ein Fach jeden Monat sein Limit und ist es eine feste Rate, setze das Limit auf die Rate oder markiere es mit der Nadel als fest.</string>
 </resources>

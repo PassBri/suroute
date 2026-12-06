@@ -3740,4 +3740,5 @@
     <string name="fr_cumbres_t">Seus cumes de %1$d</string>
     <string name="plan_servicios_t">Planos e serviços · em breve</string>
     <string name="cu_disp_dia_d">Saiu neste dia %1$s · entrou %2$s no mês</string>
+    <string name="tm_que">Como ler: o teto é o máximo que você se propõe a gastar por mês em cada bolso (defina em «Ajustar meus gastos» ou em cada bolso da sua montanha do mês). Cada casa é o que você gastou naquele mês: em vermelho e com ▲ se passou do teto. Se um bolso passa do teto todo mês e é uma parcela fixa, suba o teto até a parcela ou marque-o como fixo com o alfinete.</string>
 </resources>

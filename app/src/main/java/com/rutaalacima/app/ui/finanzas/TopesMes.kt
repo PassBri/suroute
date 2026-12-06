@@ -1,7 +1,9 @@
 package com.rutaalacima.app.ui.finanzas
 
 import android.content.Context
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -107,7 +109,7 @@ fun topesMesHtml(ctx: Context, libro: Libro, meses: List<String>): String {
     val varios = d.ms.map { it.year }.distinct().size > 1
     fun celda(v: Double, tope: Double) = if (tope > 0 && v > tope) "<td class=\"n mal\">${esc(plataCorta(v))} ▲</td>" else if (v > 0) "<td class=\"n\">${esc(plataCorta(v))}</td>" else "<td class=\"n suave\">—</td>"
     fun dif(tope: Double, tot: Double) = difTexto(ctx, tope, tot, ::plataCorta).let { (t, k) -> "<td class=\"n ${when (k) { -1 -> "mal"; 1 -> "bien"; else -> "suave" }}\">${esc(t)}</td>" }
-    val sb = StringBuilder("<h3 class=\"hb-h\">${esc(ctx.getString(R.string.tm_t))}</h3><div class=\"tm-pdf\"><table class=\"tm-t\"><thead><tr><th>${esc(ctx.getString(R.string.hb_c_bolsillo))}</th><th class=\"n\">${esc(ctx.getString(R.string.tm_c_tope))}</th>")
+    val sb = StringBuilder("<h3 class=\"hb-h\">${esc(ctx.getString(R.string.tm_t))}</h3><p class=\"hb-nota\">${esc(ctx.getString(R.string.tm_que))}</p><div class=\"tm-pdf\"><table class=\"tm-t\"><thead><tr><th>${esc(ctx.getString(R.string.hb_c_bolsillo))}</th><th class=\"n\">${esc(ctx.getString(R.string.tm_c_tope))}</th>")
     d.ms.forEach { sb.append("<th class=\"n\">${esc(mesCorto(it, varios))}</th>") }
     sb.append("<th class=\"n\">${esc(ctx.getString(R.string.cu_total))}</th><th class=\"n\">${esc(ctx.getString(R.string.tm_c_tope_t))}</th><th class=\"n\">${esc(ctx.getString(R.string.tm_c_dif))}</th></tr></thead><tbody>")
     d.filas.forEach { x -> sb.append("<tr><th scope=\"row\">${esc(x.nom)}</th><td class=\"n\">${if (x.tope > 0) esc(plataCorta(x.tope)) else "—"}</td>${x.v.joinToString("") { celda(it, x.tope) }}<td class=\"n\"><b>${esc(plataCorta(x.tot))}</b></td><td class=\"n\">${if (x.tope > 0) esc(plataCorta(x.topeT(d.n))) else "—"}</td>${dif(x.tope, x.tot)}</tr>") }
@@ -133,6 +135,8 @@ fun TopesMesCard(libro: Libro, meses: List<String>, plata: (Double) -> String, v
             Text(stringResource(R.string.tm_t), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
             FilledTonalButton({ ajustar = true }) { Icon(Icons.Filled.Tune, null, Modifier.padding(end = 6.dp)); Text(stringResource(R.string.aj_btn)) }
         }
+        Text(stringResource(R.string.tm_que), Modifier.padding(top = 8.dp).fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(12.dp)).padding(10.dp),
+            style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(8.dp))
         @Composable fun Celda(t: String, w: Dp, color: Color = Color.Unspecified, negrita: Boolean = false, fin: Boolean = true, desc: String? = null) =
             Text(t, (if (desc != null) Modifier.semantics { contentDescription = desc } else Modifier).width(w).height(alto).padding(horizontal = 6.dp, vertical = 10.dp),

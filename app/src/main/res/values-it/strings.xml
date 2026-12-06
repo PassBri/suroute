@@ -3740,4 +3740,5 @@
     <string name="fr_cumbres_t">Le tue vette del %1$d</string>
     <string name="plan_servicios_t">Piani e servizi · prossimamente</string>
     <string name="cu_disp_dia_d">Uscito oggi %1$s · entrato %2$s nel mese</string>
+    <string name="tm_que">Come leggerla: il limite è il massimo che ti proponi di spendere al mese in ogni tasca (lo imposti in «Regola le mie spese» o in ogni tasca della tua montagna del mese). Ogni casella è quanto hai speso quel mese: in rosso con ▲ se ha superato il limite. Se una tasca lo supera ogni mese ed è una rata fissa, alza il limite alla rata o segnala come fissa con la puntina.</string>
 </resources>

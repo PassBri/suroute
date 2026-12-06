@@ -60,7 +60,7 @@ enum TopesMes {
         func celda(_ v: Double, _ tope: Double) -> String { tope > 0 && v > tope ? "<td class=\"n mal\">\(esc(corta(v))) ▲</td>" : v > 0 ? "<td class=\"n\">\(esc(corta(v)))</td>" : "<td class=\"n suave\">—</td>" }
         func td(_ t: (String, Int)) -> String { "<td class=\"n \(t.1 == -1 ? "mal" : t.1 == 1 ? "bien" : "suave")\">\(esc(t.0))</td>" }
         let todos = d.conTope.count == d.filas.count
-        var h = "<h3 class=\"hb-h\">\(esc(L("tm_t")))</h3><div class=\"tm-pdf\"><table class=\"tm-t\"><thead><tr><th>\(esc(L("hb_c_bolsillo")))</th><th class=\"n\">\(esc(L("tm_c_tope")))</th>"
+        var h = "<h3 class=\"hb-h\">\(esc(L("tm_t")))</h3><p class=\"hb-nota\">\(esc(L("tm_que")))</p><div class=\"tm-pdf\"><table class=\"tm-t\"><thead><tr><th>\(esc(L("hb_c_bolsillo")))</th><th class=\"n\">\(esc(L("tm_c_tope")))</th>"
         h += d.ms.map { "<th class=\"n\">\(esc(mes($0, d.varios)))</th>" }.joined()
         h += "<th class=\"n\">\(esc(L("cu_total")))</th><th class=\"n\">\(esc(L("tm_c_tope_t")))</th><th class=\"n\">\(esc(L("tm_c_dif")))</th></tr></thead><tbody>"
         for x in d.filas {
@@ -88,6 +88,7 @@ struct TopesMesHoja: View {
                     Spacer()
                     Button { ajustar = true } label: { Label(L("aj_btn"), systemImage: "slider.horizontal.3").font(.subheadline) }.buttonStyle(.bordered).tint(Tema.burdeos)
                 }
+                Text(L("tm_que")).font(.footnote).padding(10).frame(maxWidth: .infinity, alignment: .leading).background(Tema.linea.opacity(0.35), in: RoundedRectangle(cornerRadius: 12))
                 HStack(alignment: .top, spacing: 0) {
                     VStack(alignment: .leading, spacing: 0) {
                         celda(L("hb_c_bolsillo"), 112, color: Tema.tintaSuave, fin: false)

@@ -3740,4 +3740,5 @@
     <string name="fr_cumbres_t">Tes sommets de %1$d</string>
     <string name="plan_servicios_t">Formules et services · bientôt</string>
     <string name="cu_disp_dia_d">Sorti ce jour %1$s · entré %2$s ce mois-ci</string>
+    <string name="tm_que">Comment la lire : le plafond est le maximum que tu te fixes par mois pour chaque poche (à régler dans « Ajuster mes dépenses » ou dans chaque poche de ta montagne du mois). Chaque case est ce que tu as dépensé ce mois-là : en rouge avec ▲ s’il a dépassé le plafond. Si une poche dépasse chaque mois et que c’est une mensualité fixe, monte son plafond à la mensualité ou marque-la comme fixe avec l’épingle.</string>
 </resources>

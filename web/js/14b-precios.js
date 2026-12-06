@@ -12,12 +12,12 @@
   const i = (id, grupo, plan, periodo, precio, nombre, incluye, extra = {}) => ({ id, grupo, plan, periodo, precio, nombre, incluye, activo: false, ...extra });
   const BASE = [
     i("base", "suscripcion", "base", "gratis", 0, "Base", ["Brújula del año", "Mi ruta", "Campamentos básicos", "Comunidad y mensajes"]),
-    i("cima-mes", "suscripcion", "cima", "mes", 19900, "Cima", ["Brújula 1·9·81 de varios años", "Todos los campamentos", "Comunidad y cordadas", "Aprende: guías y lecciones"], { lema: "Planea tu vida a varios años" }),
+    i("cima-mes", "suscripcion", "cima", "mes", 19900, "Cima", ["Brújula 1·9·81 de varios años", "Todos los campamentos", "Comunidad y cordadas", "Aprende: guías y lecciones", "Informe de tu Brújula en PDF", "Informe de cada día en PDF"], { lema: "Planea tu vida a varios años" }),
     i("cima-anio", "suscripcion", "cima", "anio", 149000, "Cima anual", []),
-    i("diag", "suscripcion", "ascenso", "unico", 49900, "Diagnóstico financiero", ["Tu informe completo de salud financiera, una vez"]),
-    i("asc-mes", "suscripcion", "ascenso", "mes", 19900, "Ascenso", ["Informe de salud financiera actualizado cada mes", "Seguimiento de tus topes, deudas y metas", "Alertas cuando un gasto se pasa de su tope"], { lema: "Ordena tu dinero y síguelo cada mes" }),
+    i("diag", "suscripcion", "ascenso", "unico", 49900, "Diagnóstico financiero", ["Tu informe completo de salud financiera en PDF, una vez"]),
+    i("asc-mes", "suscripcion", "ascenso", "mes", 19900, "Ascenso", ["Informe de salud financiera actualizado cada mes", "Seguimiento de tus topes, deudas y metas", "Alertas cuando un gasto se pasa de su tope", "Análisis financiero completo en PDF, cada mes", "Registro de tus cuentas día a día en PDF"], { lema: "Ordena tu dinero y síguelo cada mes" }),
     i("asc-anio", "suscripcion", "ascenso", "anio", 149000, "Ascenso anual", []),
-    i("exp-mes", "suscripcion", "expedicion", "mes", 29900, "Expedición", ["Todo lo de Cima", "Todo lo de Ascenso", "Tu vida y tu dinero en la misma ruta"], { lema: "Tu vida y tu dinero en una sola ruta", destacado: true }),
+    i("exp-mes", "suscripcion", "expedicion", "mes", 29900, "Expedición", ["Todo lo de Cima", "Todo lo de Ascenso", "Todos los informes en PDF: Brújula, análisis financiero y cada día"], { lema: "Tu vida y tu dinero en una sola ruta", destacado: true }),
     i("exp-anio", "suscripcion", "expedicion", "anio", 219000, "Expedición anual", []),
     i("s-esencial", "servicio", "s-esencial", "unico", 300000, "Esencial", ["Armamos juntos tu Brújula de la Cima", "Tu plan de acción para los próximos 90 días", "1 mes de Cima incluido"], { duracion: "Sesión de 90 min" }),
     i("s-integral", "servicio", "s-integral", "unico", 600000, "Integral", ["Todo lo del Esencial", "Tu informe de Ascenso Financiero, explicado", "1 sesión de seguimiento", "1 mes de Expedición incluido"], { duracion: "Sesión de 2 horas", destacado: true }),
