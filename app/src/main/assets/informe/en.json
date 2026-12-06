@@ -468,7 +468,7 @@
 "todo": "Everything is on target: keep doing what you do and raise your investing little by little.",
 "bien": "What you already do well:",
 "rev": "Next review:",
-"revSig": "The full report continues on the following pages.",
+"revSig": "Your month-by-month finances are on the next page.",
 "planes": "If you'd like guidance",
 "mes": "per month",
 "anio": "per year",
@@ -513,6 +513,16 @@
 "cLib": "Free",
 "periodo": "Period",
 "nMeses": "{n} months",
-"unMes": "1 month"
+"unMes": "1 month",
+"mesTit": "Your finances month by month",
+"mesSub": "what came in and where it went each month",
+"colMes": "Month",
+"total": "Total",
+"promedio": "Monthly average",
+"pctIng": "% of what comes in",
+"soloResumen": "Executive summary only",
+"resumen2": "Executive summary (2 pages)",
+"pieFin": "Executive summary for {n} · {p} · {f}. The full analysis includes every indicator, the rubric, your debts and your action plan. It's financial education, not professional advice.",
+"pieBru": "Executive summary · {p} · {f}. The full report includes every camp, its sub-goals, the action plan, your letter and your signatures."
 }
 }

@@ -579,7 +579,7 @@ fun VisionScreen(onBack: () -> Unit, onGuia: (String) -> Unit = {}, compartir: B
                     val ejesC = (0 until Mandala.CAMPAMENTOS).map { nombreCodigo(Mandala.CAMPAMENTOS_FIJOS[it]) }
                     val fasesC = emptyList<String>()
                     val listo = stringResource(R.string.ib_listo)
-                    androidx.compose.material3.OutlinedButton(onClick = {
+                    fun descargarInforme(resumen: Boolean) {
                         val anioI = anioActivo ?: java.time.LocalDate.now().year
                         val metasC = cascada?.let { cas ->
                             (cas.propositos.flatMap { p -> p.anios.map { it.meta to (it.meta.eje ?: p.proposito.eje) } } + cas.aniosSueltos.map { it.meta to it.meta.eje })
@@ -587,10 +587,15 @@ fun VisionScreen(onBack: () -> Unit, onGuia: (String) -> Unit = {}, compartir: B
                         }.orEmpty()
                         InformeBrujula.imprimir(ctx, datos, anioActivo, perfilVida.nombre, cumbre?.let { porcentajes[it.casilla.id] } ?: 0,
                             nombresC, ejesC, fasesC, (0 until Mandala.CAMPAMENTOS).map { i -> campamentos.getOrNull(i)?.let { porcentajes[it.casilla.id] } ?: 0 },
-                            metasC, textos, (0 until Mandala.CAMPAMENTOS).map { i -> campamentos.getOrNull(i)?.let { com.rutaalacima.app.ui.ruta.manoCamp(it.casilla.id, estados) } })
+                            metasC, textos, (0 until Mandala.CAMPAMENTOS).map { i -> campamentos.getOrNull(i)?.let { com.rutaalacima.app.ui.ruta.manoCamp(it.casilla.id, estados) } }, resumen)
                         com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(listo)
-                    }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                    }
+                    androidx.compose.material3.OutlinedButton(onClick = { descargarInforme(false) }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                         Icon(Icons.Filled.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.ib_boton))
+                    }
+                    // El resumen ejecutivo es un PDF aparte: el resumen y la Brújula 9×9 (igual que la web)
+                    androidx.compose.material3.TextButton(onClick = { descargarInforme(true) }, modifier = Modifier.fillMaxWidth()) {
+                        Icon(Icons.Filled.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.ib_resumen))
                     }
                     Spacer(Modifier.height(8.dp))
                     com.rutaalacima.app.ui.components.BotonFirmas("brujula", conTexto = true)

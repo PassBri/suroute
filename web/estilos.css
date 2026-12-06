@@ -6940,3 +6940,27 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 #detalle .asc-tabla.tm-tabla th, #detalle .asc-tabla.tm-tabla td { padding: 7px 2px; font-size: 11.5px; }
 #detalle .asc-tabla.tm-tabla thead th { font-size: 11px; letter-spacing: 0; }
 #detalle .asc-tabla.tm-tabla th:first-child, #detalle .asc-tabla.tm-tabla td:last-child { padding-inline: 8px; }
+
+/* Planes: el mensaje de la oferta y las muestras de los informes en PDF (datos de ejemplo) */
+.pr-entrada-cab p { max-width: 62ch; margin-inline: auto; }
+.pr-lema-fin, .plan-lema { font: italic 500 15px/1.4 var(--font-titulo); color: var(--burdeos); margin: 6px 0 0; }
+.plan-intro p { max-width: 62ch; margin-inline: auto; }
+.pr-mu-fila { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 10px; overscroll-behavior-x: contain; }
+.pr-mu { scroll-snap-align: start; display: grid; gap: 4px; text-align: start; padding: 0 0 10px; border: 1px solid var(--linea); border-radius: 16px; background: var(--hoja); color: var(--tinta); cursor: zoom-in; overflow: hidden; font: inherit; touch-action: manipulation;
+  box-shadow: 0 1px 2px var(--sombra); transition: transform 160ms cubic-bezier(.2,0,0,1), box-shadow 160ms cubic-bezier(.2,0,0,1); }
+.pr-mu img { width: 100%; height: auto; aspect-ratio: 210 / 297; object-fit: cover; object-position: top; background: #fff; border-bottom: 1px solid var(--linea); display: block; }
+.pr-mu b { font-size: 14px; padding: 6px 12px 0; }
+.pr-mu small { font-size: 12.5px; color: var(--tinta-suave); padding: 0 12px; line-height: 1.4; }
+.pr-mu:active { transform: scale(.98); }
+.pr-mu:focus-visible { outline: 2px solid var(--burdeos); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .pr-mu:hover { transform: translateY(-2px); box-shadow: 0 8px 22px -10px var(--sombra); } }
+.pr-nota-mu { font-size: 12.5px; color: var(--tinta-suave); margin: 2px 0 0; }
+.pr-pie a { color: var(--burdeos); text-underline-offset: 3px; }
+.pr-mu-dlg { width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 20px; background: var(--hoja); color: var(--tinta); overflow: auto; overscroll-behavior: contain; }
+.pr-mu-dlg::backdrop { background: rgb(0 0 0 / .55); }
+.pr-mu-dlg-cab { position: sticky; top: 0; display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--hoja); border-bottom: 1px solid var(--linea); z-index: 1; }
+.pr-mu-dlg-cab b { display: block; font: 500 17px var(--font-titulo); color: var(--burdeos); }
+.pr-mu-dlg-cab small { color: var(--tinta-suave); font-size: 12.5px; }
+.pr-mu-dlg img { display: block; width: 100%; height: auto; background: #fff; }
+.pr-mu-dlg-pie { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--hoja); border-top: 1px solid var(--linea); font-size: 13px; color: var(--tinta-suave); }
+@media (prefers-reduced-motion: reduce) { .pr-mu { transition: none; } }

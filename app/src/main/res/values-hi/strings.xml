@@ -1218,7 +1218,7 @@
     <string name="diag_ayuda">अगर ऐप किसी त्रुटि से बंद हो जाए, तो यह भेजता है कि क्या गड़बड़ हुई (संस्करण, फ़ोन मॉडल और कोड की पंक्ति), तुम्हारे खाते या सामग्री के बिना। इससे हमें ठीक करने में मदद मिलती है।</string>
     <string name="foto_de">%1$s की फ़ोटो</string>
     <string name="foto_reportada">रिपोर्ट की गई छवि</string>
-    <string name="plan_sub">पूरी पद्धति मुफ़्त रहेगी। शिखर प्लान उनके लिए है जो और आगे जाना चाहते हैं, और यह SuRoute को चलाए रखने में मदद करता है।</string>
+    <string name="plan_sub">मुफ़्त शुरू करें और जानें कि Ruta a la Cima पद्धति से आप क्या-क्या हासिल कर सकते हैं। जब आप अगला कदम उठाने को तैयार हों, तो व्यक्तिगत योजना के उन्नत टूल, वित्तीय विश्लेषण, व्यक्तिगत रिपोर्ट और मार्गदर्शन से अपने लक्ष्यों को नतीजों में बदलें।</string>
     <string name="plan_gratis">मुफ़्त</string>
     <string name="plan_cumbre">शिखर</string>
     <string name="plan_tu_gratis">तुम्हारा प्लान: मुफ़्त</string>
@@ -3749,4 +3749,17 @@
     <string name="cu_nv_margen">गुज़ारा हो जाता है, पर बचत और निवेश की गुंजाइश कम है।</string>
     <string name="cu_nv_empieza">जो सबसे भारी है वहीं से शुरू करें: आपकी कार्य योजना बताती है कहाँ से।</string>
     <string name="cu_nv_imprevisto">एक अनचाहा खर्च आपका संतुलन बिगाड़ सकता है।</string>
+    <string name="plan_eslogan">आपका शिखर। आपका रास्ता। आपका अगला स्तर।</string>
+    <string name="plan_lema_fin">हर बड़ी यात्रा पहले कदम से शुरू होती है।</string>
+    <string name="legal_cumbre">Plan Cumbre की शर्तें</string>
+    <string name="plan_mu_t">देखें आपको क्या मिलता है</string>
+    <string name="plan_mu_d">PDF रिपोर्ट के असली पन्ने, उदाहरण आँकड़ों के साथ। बड़ा देखने के लिए किसी एक पर टैप करें।</string>
+    <string name="plan_mu_1">वित्तीय कार्यकारी सारांश</string>
+    <string name="plan_mu_2">सीढ़ियाँ और कार्य योजना</string>
+    <string name="plan_mu_3">हिसाब और वित्तीय पर्वत</string>
+    <string name="plan_mu_4">आपके कम्पास का सारांश</string>
+    <string name="plan_mu_5">आपका 1·9·81 कम्पास</string>
+    <string name="plan_mu_nota">काल्पनिक आँकड़ों वाला उदाहरण। हर रिपोर्ट आपके अपने आँकड़ों और आपके कम्पास से बनती है।</string>
+    <string name="plan_alcance">वित्तीय विश्लेषण वित्तीय शिक्षा है, पेशेवर सलाह नहीं।</string>
+    <string name="ib_resumen">कार्यकारी सारांश (2 पन्ने)</string>
 </resources>

@@ -175880,6 +175880,83 @@
     }
    }
   },
+  "ib_resumen": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الملخص التنفيذي (صفحتان)"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kurzfassung (2 Seiten)"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Executive summary (2 pages)"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Resumen ejecutivo (2 páginas)"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Résumé (2 pages)"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "कार्यकारी सारांश (2 पन्ने)"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sintesi (2 pagine)"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "エグゼクティブサマリー（2ページ）"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "핵심 요약(2페이지)"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Resumo executivo (2 páginas)"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Краткое резюме (2 страницы)"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "执行摘要（2 页）"
+     }
+    }
+   }
+  },
   "ib_ritmo": {
    "extractionState": "manual",
    "localizations": {
@@ -193817,6 +193894,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "法律中心"
+     }
+    }
+   }
+  },
+  "legal_cumbre": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شروط خطة Cumbre"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bedingungen des Plan Cumbre"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plan Cumbre terms"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Condiciones del Plan Cumbre"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conditions du Plan Cumbre"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plan Cumbre की शर्तें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Condizioni del Piano Cumbre"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plan Cumbre の条件"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plan Cumbre 이용 조건"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Condições do Plano Cumbre"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Условия Plan Cumbre"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cumbre 计划条款"
      }
     }
    }
@@ -241623,6 +241777,83 @@
     }
    }
   },
+  "plan_alcance": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التحليل المالي تثقيف مالي وليس استشارة مهنية."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die Finanzanalyse ist Finanzbildung, keine professionelle Beratung."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The financial analysis is financial education, not professional advice."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El análisis financiero es educación financiera, no asesoría profesional."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L’analyse financière est de l’éducation financière, pas un conseil professionnel."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "वित्तीय विश्लेषण वित्तीय शिक्षा है, पेशेवर सलाह नहीं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L’analisi finanziaria è educazione finanziaria, non consulenza professionale."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "お金の分析は金融教育であり、専門的な助言ではありません。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "재무 분석은 금융 교육이며 전문 자문이 아니에요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A análise financeira é educação financeira, não assessoria profissional."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Финансовый анализ — это финансовое образование, а не профессиональная консультация."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "财务分析属于理财教育，而非专业咨询。"
+     }
+    }
+   }
+  },
   "plan_avisado": {
    "extractionState": "manual",
    "localizations": {
@@ -242932,6 +243163,83 @@
     }
    }
   },
+  "plan_eslogan": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قمّتك. طريقك. مستواك التالي."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Gipfel. Dein Weg. Deine nächste Stufe."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your summit. Your path. Your next level."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu cumbre. Tu camino. Tu próximo nivel."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ton sommet. Ton chemin. Ton prochain niveau."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपका शिखर। आपका रास्ता। आपका अगला स्तर।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La tua vetta. Il tuo cammino. Il tuo prossimo livello."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "あなたの頂上。あなたの道。あなたの次のレベル。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "나의 정상. 나의 길. 나의 다음 단계."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seu cume. Seu caminho. Seu próximo nível."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Твоя вершина. Твой путь. Твой следующий уровень."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的顶峰。你的道路。你的下一个层级。"
+     }
+    }
+   }
+  },
   "plan_gratis": {
    "extractionState": "manual",
    "localizations": {
@@ -243236,6 +243544,699 @@
      "stringUnit": {
       "state": "translated",
       "value": "在此之前，所有功能仍对所有人开放。"
+     }
+    }
+   }
+  },
+  "plan_lema_fin": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كل رحلة عظيمة تبدأ بخطوة أولى."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jede große Expedition beginnt mit einem ersten Schritt."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Every great expedition begins with a first step."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toda gran expedición comienza con un primer paso."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toute grande expédition commence par un premier pas."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हर बड़ी यात्रा पहले कदम से शुरू होती है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ogni grande spedizione inizia con un primo passo."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "偉大な遠征は、最初の一歩から始まります。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "모든 위대한 원정은 첫걸음에서 시작돼요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toda grande expedição começa com um primeiro passo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Каждая большая экспедиция начинается с первого шага."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每一次伟大的远征，都从第一步开始。"
+     }
+    }
+   }
+  },
+  "plan_mu_1": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الملخص المالي التنفيذي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Finanz-Kurzfassung"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Financial executive summary"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Resumen ejecutivo financiero"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Résumé financier"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "वित्तीय कार्यकारी सारांश"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sintesi finanziaria"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "お金のエグゼクティブサマリー"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "재무 핵심 요약"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Resumo executivo financeiro"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Финансовое резюме"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "财务执行摘要"
+     }
+    }
+   }
+  },
+  "plan_mu_2": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الدرجات وخطة العمل"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stufen und Aktionsplan"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Steps and action plan"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escalones y plan de acción"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Paliers et plan d’action"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सीढ़ियाँ और कार्य योजना"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gradini e piano d’azione"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ステップと行動計画"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "단계와 실행 계획"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Degraus e plano de ação"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ступени и план действий"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "阶梯与行动计划"
+     }
+    }
+   }
+  },
+  "plan_mu_3": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الميزانية والجبل المالي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bilanz und Finanzberg"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Balance and financial mountain"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Balance y montaña financiera"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bilan et montagne financière"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हिसाब और वित्तीय पर्वत"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bilancio e montagna finanziaria"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "収支とお金の山"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "수지와 재무 산"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Balanço e montanha financeira"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Баланс и финансовая гора"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "收支与财务之山"
+     }
+    }
+   }
+  },
+  "plan_mu_4": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ملخص بوصلتك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zusammenfassung deines Kompasses"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your Compass summary"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Resumen de tu Brújula"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Résumé de ta Boussole"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपके कम्पास का सारांश"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sintesi della tua Bussola"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "コンパスのまとめ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "나침반 요약"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Resumo da sua Bússola"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Резюме твоего Компаса"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的罗盘摘要"
+     }
+    }
+   }
+  },
+  "plan_mu_5": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بوصلتك 1·9·81"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Kompass 1·9·81"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your 1·9·81 Compass"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu Brújula 1·9·81"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ta Boussole 1·9·81"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपका 1·9·81 कम्पास"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La tua Bussola 1·9·81"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "あなたの 1·9·81 コンパス"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "나의 1·9·81 나침반"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sua Bússola 1·9·81"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Твой Компас 1·9·81"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的 1·9·81 罗盘"
+     }
+    }
+   }
+  },
+  "plan_mu_d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "صفحات حقيقية من تقارير PDF ببيانات تجريبية. المس إحداها لتراها بحجم كبير."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Echte Seiten der PDF-Berichte mit Beispieldaten. Tippe eine an, um sie groß zu sehen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Real pages from the PDF reports, with sample data. Tap one to see it full size."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Páginas reales de los informes en PDF, con datos de ejemplo. Toca una para verla en grande."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De vraies pages des rapports PDF, avec des données d’exemple. Touche-en une pour l’agrandir."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "PDF रिपोर्ट के असली पन्ने, उदाहरण आँकड़ों के साथ। बड़ा देखने के लिए किसी एक पर टैप करें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pagine reali dei report in PDF, con dati di esempio. Toccane una per vederla in grande."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "PDFレポートの実際のページ（サンプルデータ）。タップすると大きく表示されます。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "예시 데이터로 만든 PDF 보고서의 실제 페이지예요. 누르면 크게 볼 수 있어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Páginas reais dos relatórios em PDF, com dados de exemplo. Toque em uma para ver em tamanho grande."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Настоящие страницы PDF-отчётов с примерными данными. Нажми, чтобы увеличить."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "PDF 报告的真实页面，使用示例数据。点一下可放大查看。"
+     }
+    }
+   }
+  },
+  "plan_mu_nota": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مثال ببيانات خيالية. يُبنى كل تقرير من أرقامك وبوصلتك أنت."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Beispiel mit erfundenen Daten. Jeder Bericht entsteht aus deinen eigenen Zahlen und deinem eigenen Kompass."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Example with fictional data. Each report is built from your own numbers and your own Compass."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ejemplo con datos ficticios. Cada informe se arma con tus propias cifras y tu propia Brújula."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Exemple avec des données fictives. Chaque rapport est fait avec tes propres chiffres et ta propre Boussole."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "काल्पनिक आँकड़ों वाला उदाहरण। हर रिपोर्ट आपके अपने आँकड़ों और आपके कम्पास से बनती है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esempio con dati fittizi. Ogni report si basa sulle tue cifre e sulla tua Bussola."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "架空のデータによる例です。レポートはあなた自身の数字とコンパスで作られます。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "가상의 데이터로 만든 예시예요. 보고서는 나의 숫자와 나의 나침반으로 만들어져요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Exemplo com dados fictícios. Cada relatório é feito com seus próprios números e sua própria Bússola."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Пример с вымышленными данными. Каждый отчёт строится на твоих цифрах и твоём Компасе."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "示例数据为虚构。每份报告都根据你自己的数字和罗盘生成。"
+     }
+    }
+   }
+  },
+  "plan_mu_t": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "انظر ما ستحصل عليه"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sieh, was du bekommst"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "See what you get"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mira lo que recibes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vois ce que tu reçois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "देखें आपको क्या मिलता है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guarda cosa ricevi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "受け取れるものを見る"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "받게 될 것을 확인하세요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Veja o que você recebe"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Посмотри, что ты получишь"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "看看你会得到什么"
      }
     }
    }
@@ -243862,73 +244863,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "تبقى الطريقة كلها مجانية. خطة القمة لمن يريد أن يذهب أبعد، وتساعد أيضًا على استمرار SuRoute."
+      "value": "ابدأ مجانًا واكتشف كل ما يمكنك تحقيقه بمنهج Ruta a la Cima. وعندما تكون مستعدًا للخطوة التالية، استخدم أدوات متقدمة للتخطيط الشخصي والتحليل المالي وتقارير مخصصة ومرافقة لتحويل أهدافك إلى نتائج."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Die ganze Methode bleibt kostenlos. Der Gipfel-Plan ist für alle, die weiter gehen wollen – und er hilft, SuRoute zu tragen."
+      "value": "Starte kostenlos und entdecke, was du mit der Methode Ruta a la Cima erreichen kannst. Wenn du bereit für den nächsten Schritt bist, nutze erweiterte Werkzeuge für persönliche Planung, Finanzanalyse, persönliche Berichte und Begleitung, um deine Vorhaben in Ergebnisse zu verwandeln."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "The whole method stays free. The Summit Plan is for those who want to go further, and it helps keep SuRoute going."
+      "value": "Start free and discover everything you can achieve with the Ruta a la Cima Method. When you're ready to take the next step, unlock advanced personal planning tools, financial analysis, personalized reports and guidance to turn your purposes into results."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Todo el método sigue gratis. El Plan Cumbre es para quien quiere ir más lejos y, de paso, ayuda a sostener SuRoute."
+      "value": "Comienza gratis y descubre todo lo que puedes alcanzar con el Método Ruta a la Cima. Cuando estés preparado para dar el siguiente paso, accede a herramientas avanzadas de planificación personal, análisis financiero, informes personalizados y acompañamiento para transformar tus propósitos en resultados."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Toute la méthode reste gratuite. Le Plan Sommet est pour qui veut aller plus loin, et il aide à faire vivre SuRoute."
+      "value": "Commence gratuitement et découvre tout ce que tu peux atteindre avec la Méthode Ruta a la Cima. Quand tu seras prêt à passer à l’étape suivante, accède à des outils avancés de planification personnelle, d’analyse financière, à des rapports personnalisés et à un accompagnement pour transformer tes objectifs en résultats."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "पूरी पद्धति मुफ़्त रहेगी। शिखर प्लान उनके लिए है जो और आगे जाना चाहते हैं, और यह SuRoute को चलाए रखने में मदद करता है।"
+      "value": "मुफ़्त शुरू करें और जानें कि Ruta a la Cima पद्धति से आप क्या-क्या हासिल कर सकते हैं। जब आप अगला कदम उठाने को तैयार हों, तो व्यक्तिगत योजना के उन्नत टूल, वित्तीय विश्लेषण, व्यक्तिगत रिपोर्ट और मार्गदर्शन से अपने लक्ष्यों को नतीजों में बदलें।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tutto il metodo resta gratuito. Il Piano Vetta è per chi vuole andare oltre e aiuta a sostenere SuRoute."
+      "value": "Inizia gratis e scopri tutto ciò che puoi raggiungere con il Metodo Ruta a la Cima. Quando sarai pronto per il passo successivo, accedi a strumenti avanzati di pianificazione personale, analisi finanziaria, report personalizzati e accompagnamento per trasformare i tuoi propositi in risultati."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "メソッドはすべて無料のままです。サミットプランはさらに先へ進みたい人のためのもので、SuRoute の運営も支えます。"
+      "value": "無料で始めて、Ruta a la Cima メソッドで到達できるすべてを見つけましょう。次の一歩を踏み出す準備ができたら、高度な個人計画ツール、お金の分析、パーソナルレポート、伴走サポートで、目標を成果に変えられます。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "모든 방법은 계속 무료예요. 정상 플랜은 더 멀리 가고 싶은 분을 위한 것이며, SuRoute를 지속하는 데도 도움이 돼요."
+      "value": "무료로 시작해 Ruta a la Cima 방법으로 이룰 수 있는 모든 것을 발견하세요. 다음 단계로 나아갈 준비가 되면 고급 개인 계획 도구, 재무 분석, 맞춤 보고서, 동행 코칭으로 목표를 결과로 바꾸세요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Todo o método continua grátis. O Plano Cume é para quem quer ir mais longe e, de quebra, ajuda a manter o SuRoute."
+      "value": "Comece grátis e descubra tudo o que você pode alcançar com o Método Ruta a la Cima. Quando estiver pronto para dar o próximo passo, acesse ferramentas avançadas de planejamento pessoal, análise financeira, relatórios personalizados e acompanhamento para transformar seus propósitos em resultados."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Весь метод остаётся бесплатным. План «Вершина» — для тех, кто хочет пойти дальше, и он помогает SuRoute жить."
+      "value": "Начни бесплатно и узнай, чего можно достичь с Методом Ruta a la Cima. Когда будешь готов к следующему шагу, открой продвинутые инструменты личного планирования, финансовый анализ, персональные отчёты и сопровождение, чтобы превратить цели в результаты."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "整个方法依然免费。顶峰计划适合想走得更远的人，同时也帮助维持 SuRoute。"
+      "value": "免费开始，发现你用 Ruta a la Cima 方法能达到的一切。当你准备好迈出下一步时，就能使用高级个人规划工具、财务分析、个性化报告和陪伴指导，把你的目标变成成果。"
      }
     }
    }

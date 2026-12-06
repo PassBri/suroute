@@ -468,7 +468,7 @@
 "todo": "Tutto è in linea: continua così e aumenta i tuoi investimenti poco a poco.",
 "bien": "Cosa fai già bene:",
 "rev": "Prossima revisione:",
-"revSig": "Il rapporto completo continua nelle pagine seguenti.",
+"revSig": "Le tue finanze mese per mese sono nella pagina seguente.",
 "planes": "Se vuoi un accompagnamento",
 "mes": "al mese",
 "anio": "all’anno",
@@ -513,6 +513,16 @@
 "cLib": "Libero",
 "periodo": "Periodo",
 "nMeses": "{n} mesi",
-"unMes": "1 mese"
+"unMes": "1 mese",
+"mesTit": "Le tue finanze mese per mese",
+"mesSub": "cosa è entrato e dove è andato ogni mese",
+"colMes": "Mese",
+"total": "Totale",
+"promedio": "Media mensile",
+"pctIng": "% di ciò che entra",
+"soloResumen": "Solo la sintesi",
+"resumen2": "Sintesi (2 pagine)",
+"pieFin": "Sintesi di {n} · {p} · {f}. L’analisi completa include ogni indicatore, la griglia, i tuoi debiti e il tuo piano d’azione. È educazione finanziaria, non consulenza professionale.",
+"pieBru": "Sintesi · {p} · {f}. Il rapporto completo include ogni campo, i suoi sotto-obiettivi, il piano d’azione, la tua lettera e le tue firme."
 }
 }

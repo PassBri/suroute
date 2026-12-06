@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Terrain
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -28,6 +29,7 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -130,7 +132,52 @@ fun PreciosPlan() {
                 }
             }
         }
-        Text(c.t("pie"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        MuestrasInformes()
+        Text(c.t("pie") + " " + androidx.compose.ui.res.stringResource(com.rutaalacima.app.R.string.plan_alcance), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        val abrir = androidx.compose.ui.platform.LocalUriHandler.current
+        androidx.compose.material3.TextButton({ runCatching { abrir.openUri(com.rutaalacima.app.ui.legal.Legal.url(com.rutaalacima.app.ui.legal.Legal.Doc.CUMBRE)) } }, Modifier.fillMaxWidth()) {
+            Text(androidx.compose.ui.res.stringResource(com.rutaalacima.app.R.string.legal_cumbre)) }
+    }
+}
+
+/** Muestras de los informes en PDF (datos ficticios): lo que de verdad recibe quien toma un plan. Al tocar una se ve en grande. */
+@Composable
+private fun MuestrasInformes() {
+    val R_ = com.rutaalacima.app.R.drawable; val S = com.rutaalacima.app.R.string
+    val xs = listOf(R_.muestra_fin_resumen to S.plan_mu_1, R_.muestra_fin_plan to S.plan_mu_2, R_.muestra_fin_montana to S.plan_mu_3, R_.muestra_bru_resumen to S.plan_mu_4, R_.muestra_bru_mis9 to S.plan_mu_5)
+    var abierta by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<Int?>(null) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(androidx.compose.ui.res.stringResource(S.plan_mu_t), fontFamily = FontFamily.Serif, style = MaterialTheme.typography.titleLarge)
+        Text(androidx.compose.ui.res.stringResource(S.plan_mu_d), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            items(xs.size) { i -> val (img, t) = xs[i]
+                Card(onClick = { abierta = i }, Modifier.width(170.dp), shape = RoundedCornerShape(16.dp),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+                    androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(img), androidx.compose.ui.res.stringResource(t),
+                        Modifier.fillMaxWidth().height(240.dp).background(Color.White), contentScale = androidx.compose.ui.layout.ContentScale.Crop, alignment = androidx.compose.ui.Alignment.TopCenter)
+                    Text(androidx.compose.ui.res.stringResource(t), Modifier.padding(10.dp), style = MaterialTheme.typography.labelLarge)
+                }
+            }
+        }
+        Text(androidx.compose.ui.res.stringResource(S.plan_mu_nota), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    abierta?.let { i -> val (img, t) = xs[i]
+        androidx.compose.ui.window.Dialog(onDismissRequest = { abierta = null }, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+            Surface(Modifier.padding(12.dp), shape = RoundedCornerShape(20.dp)) {
+                Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        Text(androidx.compose.ui.res.stringResource(t), Modifier.weight(1f), fontFamily = FontFamily.Serif, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                        androidx.compose.material3.IconButton({ abierta = null }) { Icon(Icons.Filled.Close, androidx.compose.ui.res.stringResource(com.rutaalacima.app.R.string.audio_cerrar_corto)) }
+                    }
+                    androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(img), androidx.compose.ui.res.stringResource(t), Modifier.fillMaxWidth().background(Color.White), contentScale = androidx.compose.ui.layout.ContentScale.FillWidth)
+                    Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        androidx.compose.material3.TextButton({ abierta = (i + xs.size - 1) % xs.size }) { Text("‹") }
+                        Text("${i + 1} / ${xs.size}", style = MaterialTheme.typography.labelMedium)
+                        androidx.compose.material3.TextButton({ abierta = (i + 1) % xs.size }) { Text("›") }
+                    }
+                }
+            }
+        }
     }
 }
 

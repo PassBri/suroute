@@ -10,7 +10,7 @@ enum InformeBrujula {
     private static let colores = ["VOL": "#8E3B26", "MAE": "#5C4A8A", "VOZ": "#2F6F7A", "VAL": "#6B5530", "EVO": "#3F7A4A", "TRA": "#6B2A1A", "CON": "#7A4A6B", "CAM": "#4A5E7A"]
     private static let anillo = [0, 1, 2, 3, 5, 6, 7, 8], reloj = [0, 1, 2, 5, 8, 7, 6, 3]
 
-    static func pdf(_ a: Almacen, anio: Int?) async -> URL? {
+    static func pdf(_ a: Almacen, anio: Int?, resumen: Bool = false) async -> URL? {
         let br = Brujula(a, anio: anio), pf = Perfil(a)
         let cumbre = br.cumbre.map { $0.afirmacion.isEmpty ? $0.titulo : $0.afirmacion }.flatMap { $0.isEmpty ? nil : $0 } ?? pf.cumbre
         let nombres = (0..<8).map { i in br.campamentos[i].map { $0.titulo.isEmpty ? Campamento.nombre(Campamento.fijos[i]) : $0.titulo } ?? Campamento.nombre(Campamento.fijos[i]) }
@@ -133,7 +133,15 @@ enum InformeBrujula {
         }
         ej += "</section><div class=\"salto\"></div>"
 
-        var cuerpo = ej + h2(b("comoVoy"))
+        // El resumen ejecutivo es un PDF aparte (dos páginas): el resumen y la Brújula 9×9. El informe completo no lo repite («Cómo voy» ya lo cuenta).
+        if resumen {
+            let idiomaR = Locale.current.language.languageCode?.identifier ?? "es"
+            let pie = esc(InformeFin.ej("pieBru", ["p": periodo, "f": TapasInforme.hoyLargo]))
+            let htmlR = "<!doctype html><html lang=\"\(idiomaR)\"\(idiomaR == "ar" ? " dir=\"rtl\"" : "")><head><meta charset=\"utf-8\"><style>\(css)</style></head><body>\(ej)\(h2(b("imagen")))\(g9)<div class=\"nota\">\(pie)</div></body></html>"
+            return await PdfDeHtml().crear(partes: [PdfDeHtml.Parte(html: htmlR, cab: ("SuRoute · Brújula 1·9·81 · \(periodo)", TapasInforme.grupo("bru", "ejTit")), acento: TapasInforme.Tema.burdeos.acento)],
+                                           nombre: "SuRoute-resumen-brujula-\(Fecha.iso())")
+        }
+        var cuerpo = h2(b("comoVoy"))
         cuerpo += "<div class=\"kpis\"><div class=\"kpi\"><span>\(b("avance"))</span><b>\(pctC) %</b></div>"
         cuerpo += "<div class=\"kpi\"><span>\(b("escritos"))</span><b>\(b("de64", ["n": escritos]))</b></div>"
         cuerpo += "<div class=\"kpi\"><span>\(b("ganados"))</span><b>\(b("de64", ["n": hechos]))</b></div></div>"

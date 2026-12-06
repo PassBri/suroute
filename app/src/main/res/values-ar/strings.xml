@@ -1218,7 +1218,7 @@
     <string name="diag_ayuda">إذا أُغلق التطبيق بسبب خطأ، يرسل ما الذي فشل (الإصدار وطراز الهاتف وسطر الشيفرة) دون حسابك أو محتواك. يساعدنا ذلك على الإصلاح.</string>
     <string name="foto_de">صورة من %1$s</string>
     <string name="foto_reportada">صورة مُبلَّغ عنها</string>
-    <string name="plan_sub">تبقى الطريقة كلها مجانية. خطة القمة لمن يريد أن يذهب أبعد، وتساعد أيضًا على استمرار SuRoute.</string>
+    <string name="plan_sub">ابدأ مجانًا واكتشف كل ما يمكنك تحقيقه بمنهج Ruta a la Cima. وعندما تكون مستعدًا للخطوة التالية، استخدم أدوات متقدمة للتخطيط الشخصي والتحليل المالي وتقارير مخصصة ومرافقة لتحويل أهدافك إلى نتائج.</string>
     <string name="plan_gratis">مجاني</string>
     <string name="plan_cumbre">القمة</string>
     <string name="plan_tu_gratis">خطتك: مجانية</string>
@@ -3753,4 +3753,17 @@
     <string name="cu_nv_margen">يكفيك دخلك، لكن بهامش ضيق للادخار والاستثمار.</string>
     <string name="cu_nv_empieza">ابدأ بما يثقل أكثر: خطة عملك تدلك من أين.</string>
     <string name="cu_nv_imprevisto">قد يخلّ بتوازنك أي طارئ.</string>
+    <string name="plan_eslogan">قمّتك. طريقك. مستواك التالي.</string>
+    <string name="plan_lema_fin">كل رحلة عظيمة تبدأ بخطوة أولى.</string>
+    <string name="legal_cumbre">شروط خطة Cumbre</string>
+    <string name="plan_mu_t">انظر ما ستحصل عليه</string>
+    <string name="plan_mu_d">صفحات حقيقية من تقارير PDF ببيانات تجريبية. المس إحداها لتراها بحجم كبير.</string>
+    <string name="plan_mu_1">الملخص المالي التنفيذي</string>
+    <string name="plan_mu_2">الدرجات وخطة العمل</string>
+    <string name="plan_mu_3">الميزانية والجبل المالي</string>
+    <string name="plan_mu_4">ملخص بوصلتك</string>
+    <string name="plan_mu_5">بوصلتك 1·9·81</string>
+    <string name="plan_mu_nota">مثال ببيانات خيالية. يُبنى كل تقرير من أرقامك وبوصلتك أنت.</string>
+    <string name="plan_alcance">التحليل المالي تثقيف مالي وليس استشارة مهنية.</string>
+    <string name="ib_resumen">الملخص التنفيذي (صفحتان)</string>
 </resources>

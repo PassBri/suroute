@@ -1218,7 +1218,7 @@
     <string name="diag_ayuda">Se o app fechar por um erro, envia o que falhou (versão, modelo do celular e a linha do código), sem sua conta nem seu conteúdo. Isso nos ajuda a corrigir.</string>
     <string name="foto_de">Foto de %1$s</string>
     <string name="foto_reportada">Imagem denunciada</string>
-    <string name="plan_sub">Todo o método continua grátis. O Plano Cume é para quem quer ir mais longe e, de quebra, ajuda a manter o SuRoute.</string>
+    <string name="plan_sub">Comece grátis e descubra tudo o que você pode alcançar com o Método Ruta a la Cima. Quando estiver pronto para dar o próximo passo, acesse ferramentas avançadas de planejamento pessoal, análise financeira, relatórios personalizados e acompanhamento para transformar seus propósitos em resultados.</string>
     <string name="plan_gratis">Grátis</string>
     <string name="plan_cumbre">Cume</string>
     <string name="plan_tu_gratis">Seu plano: Grátis</string>
@@ -3749,4 +3749,17 @@
     <string name="cu_nv_margen">Dá para pagar tudo, mas com pouca margem para poupar e investir.</string>
     <string name="cu_nv_empieza">Comece pelo que mais pesa: seu plano de ação mostra por onde.</string>
     <string name="cu_nv_imprevisto">Um imprevisto poderia te desequilibrar.</string>
+    <string name="plan_eslogan">Seu cume. Seu caminho. Seu próximo nível.</string>
+    <string name="plan_lema_fin">Toda grande expedição começa com um primeiro passo.</string>
+    <string name="legal_cumbre">Condições do Plano Cumbre</string>
+    <string name="plan_mu_t">Veja o que você recebe</string>
+    <string name="plan_mu_d">Páginas reais dos relatórios em PDF, com dados de exemplo. Toque em uma para ver em tamanho grande.</string>
+    <string name="plan_mu_1">Resumo executivo financeiro</string>
+    <string name="plan_mu_2">Degraus e plano de ação</string>
+    <string name="plan_mu_3">Balanço e montanha financeira</string>
+    <string name="plan_mu_4">Resumo da sua Bússola</string>
+    <string name="plan_mu_5">Sua Bússola 1·9·81</string>
+    <string name="plan_mu_nota">Exemplo com dados fictícios. Cada relatório é feito com seus próprios números e sua própria Bússola.</string>
+    <string name="plan_alcance">A análise financeira é educação financeira, não assessoria profissional.</string>
+    <string name="ib_resumen">Resumo executivo (2 páginas)</string>
 </resources>

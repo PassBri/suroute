@@ -1202,7 +1202,6 @@ function recomienda(x, r) {
 const num2 = v => (v ?? 0).toLocaleString(ascLocale, { maximumFractionDigits: 2 });
 /* Lo que puede llevar el informe: la persona elige desde una sección hasta todas (tarjeta flotante al descargar) */
 const SECCIONES_INFORME = [
-  ["ejecutivo", "Resumen ejecutivo", "Una página: tu índice, tus cifras y tus tres prioridades"],
   ["resumen", "Resumen e índice de salud", "Tu ISF, las cifras clave y lo más importante"],
   ["balance", "Balance general del periodo", "Estado de cuentas y en qué se va tu dinero"],
   ["meses", "Mes a mes", "Ingresos, gastos, ahorro, inversión y saldo de cada mes"],
@@ -1449,7 +1448,7 @@ function informeFinanciero(opc = {}) {
         tr(["Tu índice", "", "", num2(r.partesIsf.reduce((a, x) => a + x.peso, 0)), String(r.isf)], "total")])}
       ${dimsDx ? `<p class="isf-f">Las cuatro dimensiones de la rúbrica (${dimsDx.map(d => `${d.t.toLowerCase()} ${d.p}`).join(", ")}; promedio simple ${num2(dimsDx.reduce((a, d) => a + d.p, 0) / dimsDx.length)}) son otra lectura: ubican cada área en su nivel para elegir tu plan. Por eso su promedio no tiene que coincidir con el ISF.</p>` : ""}` : "";
     // Resumen ejecutivo: una página para ver en menos de un minuto dónde estás y tus tres prioridades
-    bloque.ejecutivo = () => { if (!si("ejecutivo") || r.isf == null) return "";
+    bloque.ejecutivo = () => { if (!opc.resumen || r.isf == null) return "";
       const d = window.diagnosticoFin ? diagnosticoFin(pref) : null, e = d?.extra, prios = [];
       (e?.ruta?.escalones || []).forEach(g => { if (prios.length >= 3) return; const x = g.pasos[0]?.items.find(y => !y.ok); if (!x) return;
         const est = e.estrategias.flatMap(([, xs]) => xs).find(y => y.dim === g.k);
@@ -1465,7 +1464,7 @@ function informeFinanciero(opc = {}) {
         <h3 class="ej-h">Tus tres prioridades</h3>
         ${prios.length ? `<ol class="ej-prio">${prios.map(p => `<li><div><small>${esc(p.dim)} · ${esc(p.nivel)}</small><b>${p.t}</b>${p.dato ? `<span>${p.dato}${p.meta ? ` · ${p.meta}` : ""}</span>` : p.meta ? `<span>${p.meta}</span>` : ""}${p.como ? `<em>${p.como}</em>` : ""}</div></li>`).join("")}</ol>` : `<p>Todo está en su meta: mantén lo que haces y sube tu inversión poco a poco.</p>`}
         ${buenos.length ? `<p class="ej-bien"><b>Lo que ya haces bien:</b> ${buenos.slice(0, 3).map(x => `${x.nombre} (${x.valor})`).join(" · ")}.</p>` : ""}
-        ${e?.revision ? `<p class="ej-bien"><b>Próxima revisión:</b> ${e.revision}. El informe completo sigue en las páginas siguientes.</p>` : ""}
+        ${e?.revision ? `<p class="ej-bien"><b>Próxima revisión:</b> ${e.revision}. Tus finanzas mes a mes están en la página siguiente.</p>` : ""}
         ${pa.length ? `<div class="ej-planes"><b>Si quieres acompañamiento</b>${pa.map(([n, p, c, l]) => `<span><b>${esc(n)}</b> ${p} ${c}${l ? ` · <small>${esc(l)}</small>` : ""}</span>`).join("")}</div>` : ""}
       </section>`; };
     bloque.salud = () => `${si("salud") ? `${h2("Salud financiera")}${caja}${grupos}${formulaIsf}
@@ -1502,6 +1501,20 @@ function informeFinanciero(opc = {}) {
     const deudasBase = bloque.deudas;
     bloque.deudas = () => { const b = deudasBase(); return b.trim() && si("diagnostico") ? b + dxT(["deudas"]) : b; };
     bloque.plan = () => si("diagnostico") ? (x => x ? `${h2("Tu plan y tus compromisos")}${x}` : "")(dxT(["plan", "compromisos"])) : "";
+    if (opc.resumen) {
+      const tot = k => mm.reduce((a, x) => a + x[k], 0), lib = x => x.ing - x.gas - x.aho - x.inv - x.gen;
+      const tablaMeses = mm.length ? `<h2 class="ej-tit" style="margin-top:0">Tus finanzas mes a mes<small>${esc(periodo)} · lo que entró y a dónde fue cada mes</small></h2>`
+        + tabla(["Mes", "Ingresos", "Gastos", "Ahorro", "Inversión", "Dar", "Libre"], [...mm.map(x => tr([mayus(nomMes(x.ym)), plata(x.ing), plata(x.gas), plata(x.aho), plata(x.inv), plata(x.gen), `<span class="${lib(x) < 0 ? "neg" : ""}">${plata(lib(x))}</span>`])),
+          tr(["Total", plata(tot("ing")), plata(tot("gas")), plata(tot("aho")), plata(tot("inv")), plata(tot("gen")), plata(tot("ing") - tot("gas") - tot("aho") - tot("inv") - tot("gen"))], "total"),
+          tr(["Promedio al mes", ...["ing", "gas", "aho", "inv", "gen"].map(k => plata(Math.round(tot(k) / mm.length))), plata(Math.round((tot("ing") - tot("gas") - tot("aho") - tot("inv") - tot("gen")) / mm.length))]),
+          tr(["% de lo que entra", "100 %", ...["gas", "aho", "inv", "gen"].map(k => Math.round(tot(k) / (tot("ing") || 1) * 100) + " %"), Math.round((tot("ing") - tot("gas") - tot("aho") - tot("inv") - tot("gen")) / (tot("ing") || 1) * 100) + " %"])], "meses") : "";
+      return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Resumen ejecutivo financiero · SuRoute · ${iso(hoyD)}</title><style>${css}</style></head><body>
+        <div class="barra-acc"><button onclick="print()">Guardar como PDF o imprimir</button><button class="sec" onclick="close()">Cerrar</button></div>
+        <div class="doc"><div class="cuerpo">${bloque.ejecutivo()}${tablaMeses}
+        <p class="nota">Resumen ejecutivo de ${nombre || "tu análisis financiero"} · ${esc(periodo)} · ${fecha}. El análisis completo trae cada indicador, la rúbrica, tus deudas y tu plan de acción. Es educación financiera, no asesoría profesional.</p></div></div>
+        <script>${paginacionDinamica}</script></body></html>`;
+    }
     const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
       <title>Análisis financiero · SuRoute · ${iso(hoyD)}</title><style>${css}${window.cssMontanaInforme || ""}${window.cssHabitosInforme || ""}${window.cssTopesMes || ""}</style></head><body>
       <div class="barra-acc"><button onclick="print()">Guardar como PDF o imprimir</button><button class="sec" onclick="close()">Cerrar</button></div>
@@ -1511,7 +1524,6 @@ function informeFinanciero(opc = {}) {
         ficha: [["Titular", nombre || "—"], ["Emitido", fecha], ["Índice ISF", r.isf == null ? "—" : r.isf + " %"], ["Patrimonio neto", plata(r.neto)]] })
         : `<div class="banda"><img src="${logo}" alt="SuRoute · Summit Route"><div class="meta">Análisis financiero<br>${fecha}</div></div>`}
       <div class="cuerpo">
-        ${(x => x ? x + '<div class="ej-fin"></div>' : "")(bloque.ejecutivo())}
         ${partesInforme(bloque, h2)}
         ${si("diagnostico") ? (x => x ? `${h2("Anexo: cómo leer este informe")}${x}` : "")(dxT(["glosario"])) : ""}
         ${window.controlFirmas ? `<section class="firmas-sec">${h2("Mis firmas")}${controlFirmas("fin", "Análisis financiero · " + periodo, fecha, "#1D4535")}</section>` : ""}
@@ -1560,10 +1572,9 @@ Object.assign(ACC, {
           return `<label class="dif-mes${hay ? " hay" : ""}"><input type="checkbox" name="mes" value="${ym}" ${fut ? "disabled" : ""} ${opc?.meses?.includes(ym) ? "checked" : ""}><span>${MES_C[k]}</span></label>`; }).join("")}</div>`).join("")}
         <p class="suave dif-nota-mes">Los meses con punto tienen movimientos anotados.</p></fieldset>
       <fieldset class="dif-secs"><legend>Contenido <span><button type="button" class="enlace" data-todas="1">Todo</button> · <button type="button" class="enlace" data-todas="0">Quitar todo</button></span></legend>
-        ${SECCIONES_INFORME.filter(x => x[0] === "ejecutivo").map(([k, t, ay]) => `<label class="dif-sec"><input type="checkbox" name="sec" value="${k}" ${elegidas.includes(k) ? "checked" : ""}><span><b>${t}</b><small>${ay}</small></span></label>`).join("")}
         ${PARTES_INFORME.map(([pt, ks], n) => `<p class="dif-parte"><span>Parte ${n + 1}</span>${pt}</p>` + SECCIONES_INFORME.filter(x => ks.includes(x[0])).map(([k, t, ay]) => `<label class="dif-sec"><input type="checkbox" name="sec" value="${k}" ${elegidas.includes(k) ? "checked" : ""}><span><b>${t}</b><small>${ay}</small></span></label>`).join("")).join("")}</fieldset>
       <p class="dif-firmas"><button type="button" class="enlace" data-firmas>${ic("editar")} Firmas y nombre del titular</button></p>
-      <p class="dif-aviso" role="status" hidden></p><div class="botones"><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit" autofocus>${ic("descargar")} Descargar <span class="dif-n"></span></button></div></form>`;
+      <p class="dif-aviso" role="status" hidden></p><div class="botones"><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn tonal" value="resumen" type="submit" title="Dos páginas: tu índice, tus cifras, tus tres prioridades y tus finanzas mes a mes">${ic("pdf")} Solo el resumen ejecutivo</button><button class="btn lleno" value="ok" type="submit" autofocus>${ic("descargar")} Descargar <span class="dif-n"></span></button></div></form>`;
     document.body.append(d); d.showModal();
     const cajas = [...d.querySelectorAll("[name=sec]")], n = d.querySelector(".dif-n"), aviso = d.querySelector(".dif-aviso");
     // El botón se apaga y dice por qué cuando falta algo: una sección de contenido o, al elegir meses, un mes
@@ -1594,6 +1605,11 @@ Object.assign(ACC, {
     d.querySelector("[data-cerrar]").onclick = () => d.close("cancelar");
     d.querySelector("[data-firmas]").onclick = () => { d.close("cancelar"); ACC.firmasInforme(null, "fin"); };
     d.querySelector("form").addEventListener("submit", e => {
+      if (e.submitter?.value === "resumen") {   // el resumen ejecutivo es un PDF aparte: no depende de las secciones marcadas
+        const pr = d.querySelector("[name=pref]:checked")?.value || "", ms = meses.filter(c => c.checked).map(c => c.value);
+        if (pr === "meses" && !ms.length) { e.preventDefault(); toast("Elige al menos un mes"); return; }
+        abrirInformeFin(pr === "meses" ? { meses: ms, resumen: true } : { pref: pr, resumen: true }); return;
+      }
       if (e.submitter?.value !== "ok") return;
       const marcadas = cajas.filter(c => c.checked).map(c => c.value), porMesE = d.querySelector("[name=pref]:checked")?.value === "meses";
       const sec = marcadas.length ? marcadas : porMesE ? ["resumen", "balance", "dias"] : [];

@@ -1218,7 +1218,7 @@
     <string name="diag_ayuda">アプリがエラーで閉じた場合、何が起きたか（バージョン、端末の機種、コードの行）を送信します。アカウントや内容は含みません。修正に役立ちます。</string>
     <string name="foto_de">%1$sの写真</string>
     <string name="foto_reportada">報告された画像</string>
-    <string name="plan_sub">メソッドはすべて無料のままです。サミットプランはさらに先へ進みたい人のためのもので、SuRoute の運営も支えます。</string>
+    <string name="plan_sub">無料で始めて、Ruta a la Cima メソッドで到達できるすべてを見つけましょう。次の一歩を踏み出す準備ができたら、高度な個人計画ツール、お金の分析、パーソナルレポート、伴走サポートで、目標を成果に変えられます。</string>
     <string name="plan_gratis">無料</string>
     <string name="plan_cumbre">サミット</string>
     <string name="plan_tu_gratis">あなたのプラン：無料</string>
@@ -3749,4 +3749,17 @@
     <string name="cu_nv_margen">やりくりはできていますが、貯金や投資に回す余裕はわずかです。</string>
     <string name="cu_nv_empieza">いちばん重いところから始めましょう。行動計画が道筋を示します。</string>
     <string name="cu_nv_imprevisto">予想外の出費ひとつでバランスを崩すかもしれません。</string>
+    <string name="plan_eslogan">あなたの頂上。あなたの道。あなたの次のレベル。</string>
+    <string name="plan_lema_fin">偉大な遠征は、最初の一歩から始まります。</string>
+    <string name="legal_cumbre">Plan Cumbre の条件</string>
+    <string name="plan_mu_t">受け取れるものを見る</string>
+    <string name="plan_mu_d">PDFレポートの実際のページ（サンプルデータ）。タップすると大きく表示されます。</string>
+    <string name="plan_mu_1">お金のエグゼクティブサマリー</string>
+    <string name="plan_mu_2">ステップと行動計画</string>
+    <string name="plan_mu_3">収支とお金の山</string>
+    <string name="plan_mu_4">コンパスのまとめ</string>
+    <string name="plan_mu_5">あなたの 1·9·81 コンパス</string>
+    <string name="plan_mu_nota">架空のデータによる例です。レポートはあなた自身の数字とコンパスで作られます。</string>
+    <string name="plan_alcance">お金の分析は金融教育であり、専門的な助言ではありません。</string>
+    <string name="ib_resumen">エグゼクティブサマリー（2ページ）</string>
 </resources>

@@ -1220,7 +1220,7 @@
     <string name="diag_ayuda">Si la app se cierra por un error, envía qué falló (versión, modelo del teléfono y la línea del código), sin tu cuenta ni tu contenido. Nos ayuda a arreglarlo.</string>
     <string name="foto_de">Foto de %1$s</string>
     <string name="foto_reportada">Imagen reportada</string>
-    <string name="plan_sub">Todo el método sigue gratis. El Plan Cumbre es para quien quiere ir más lejos y, de paso, ayuda a sostener SuRoute.</string>
+    <string name="plan_sub">Comienza gratis y descubre todo lo que puedes alcanzar con el Método Ruta a la Cima. Cuando estés preparado para dar el siguiente paso, accede a herramientas avanzadas de planificación personal, análisis financiero, informes personalizados y acompañamiento para transformar tus propósitos en resultados.</string>
     <string name="plan_gratis">Gratis</string>
     <string name="plan_cumbre">Cumbre</string>
     <string name="plan_tu_gratis">Tu plan: Gratis</string>
@@ -3758,4 +3758,17 @@
     <string name="cu_nv_margen">Te alcanza, pero con poco margen para ahorrar e invertir.</string>
     <string name="cu_nv_empieza">Empieza por lo que más pesa: tu plan de acción te dice por dónde.</string>
     <string name="cu_nv_imprevisto">Un imprevisto podría desbalancearte.</string>
+    <string name="plan_eslogan">Tu cumbre. Tu camino. Tu próximo nivel.</string>
+    <string name="plan_lema_fin">Toda gran expedición comienza con un primer paso.</string>
+    <string name="legal_cumbre">Condiciones del Plan Cumbre</string>
+    <string name="plan_mu_t">Mira lo que recibes</string>
+    <string name="plan_mu_d">Páginas reales de los informes en PDF, con datos de ejemplo. Toca una para verla en grande.</string>
+    <string name="plan_mu_1">Resumen ejecutivo financiero</string>
+    <string name="plan_mu_2">Escalones y plan de acción</string>
+    <string name="plan_mu_3">Balance y montaña financiera</string>
+    <string name="plan_mu_4">Resumen de tu Brújula</string>
+    <string name="plan_mu_5">Tu Brújula 1·9·81</string>
+    <string name="plan_mu_nota">Ejemplo con datos ficticios. Cada informe se arma con tus propias cifras y tu propia Brújula.</string>
+    <string name="plan_alcance">El análisis financiero es educación financiera, no asesoría profesional.</string>
+    <string name="ib_resumen">Resumen ejecutivo (2 páginas)</string>
 </resources>

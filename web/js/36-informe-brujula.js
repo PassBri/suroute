@@ -178,7 +178,7 @@ ACC.firmasInforme = (_, sec = "ruta") => {
 };
 Object.assign(window, { nombreInforme, fraseHoy, cssFirmas, controlFirmas });
 
-async function informeBrujula() {
+async function informeBrujula({ resumen = false } = {}) {
   const d = Mandala.datos(), anio = estado.brujulaAnio || null, hoyD = new Date();
   const fecha = hoyD.toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
   const nombre = esc(nombreInforme()), r = d.ritmo, pctC = Math.round(mdPct(d, -1));
@@ -378,6 +378,11 @@ async function informeBrujula() {
     @media (max-width:700px){.banda,.portada,.cuerpo{padding-left:18px;padding-right:18px}.kpis{grid-template-columns:1fr 1fr}.pa-grid{grid-template-columns:1fr}}
     @media print{${pagina}.cuerpo{padding-top:0}body{background:#fff}.doc{margin:0;max-width:none;border-radius:0;box-shadow:none;overflow:visible}.control{overflow:visible}.barra-acc{display:none}.salto{break-before:page}.final{break-before:page;display:flex;flex-direction:column;min-height:calc(var(--hoja-alto,297mm) - 51mm)}.final .al-pie{margin-top:auto;padding-top:18px;break-inside:avoid}.final .al-pie .nota{margin-top:16px}.portada{padding-top:16px;padding-bottom:12px}h1{font-size:25px}.cumbre{margin-top:10px;padding:10px 16px;font-size:15.5px}h2{margin:16px 0 8px;font-size:17px}.kpi{padding:7px 10px}.ritmo{margin-top:8px;padding:8px 14px;font-size:12px}.ritmo p{margin:1px 0}.v9{max-width:150mm}.tapa h1{font-size:60px!important;line-height:1.02}.tapa blockquote{font-size:17px}.t9-pie b{font-size:11px}.t9.cum .t9-pie b{font-size:9.5px}
       .banda{padding:0 0 10px;border-radius:0}.banda img{height:34px}.portada{padding-top:12px!important;padding-bottom:0!important}h1{font-size:26px!important}.sobre{margin-bottom:2px}.ficha{margin-top:10px}.ficha div{padding:5px 10px}.cumbre{margin-top:10px!important;padding:2px 0 2px 14px!important;font-size:14.5px!important}.kpi{padding:6px 10px!important}.kpi b{font-size:18px!important}.barra{margin:8px 0 4px}.ritmo{padding:6px 12px!important;font-size:11.5px!important}.mis9 h2{margin-top:12px}.banda::after{left:0;right:0}.ficha div:first-child,.kpi:first-child{padding-left:0}.portada,.cuerpo{padding-left:0;padding-right:0}.portada{border-bottom:0}tr{break-inside:avoid}.kpis{grid-template-columns:repeat(4,1fr)}}`;
+  // El resumen ejecutivo es un PDF aparte (dos páginas): el resumen y la Brújula 9×9. El informe completo no lo repite («Cómo voy» ya lo cuenta).
+  if (resumen) return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resumen de mi Brújula · ${anio || "General"}</title><style>${css}</style></head><body>
+    <div class="barra-acc"><button onclick="print()">Guardar como PDF</button><button class="sec" onclick="close()">Cerrar</button></div>
+    <div class="doc"><div class="cuerpo">${resumenEj}${h2("Mi Brújula 9×9")}${grilla}
+      <div class="nota"><img src="${simbolo}" alt="">Resumen ejecutivo de ${nombre || "mi Brújula"} · ${anio ? "Año " + anio : "General"} · ${fecha}. Generado por SuRoute · Brújula 1·9·81 del Método Ruta a la Cima. El informe completo trae cada campamento, sus sub-metas, el plan de acción, tu carta y tus firmas.</div></div></div></body></html>`;
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brújula 1·9·81 · ${anio || "General"}</title><style>${css}</style></head><body>
     <div class="barra-acc"><button onclick="print()">Guardar como PDF</button><button class="sec" onclick="close()">Cerrar</button></div>
     <div class="doc">
@@ -385,7 +390,6 @@ async function informeBrujula() {
     ${htmlTapa({ logo, lado: "Método Ruta a la Cima", sobre: "Informe de avance", titulo: "Mi Brújula<br>1·9·81", anio: anio ? anio : "General · toda la vida",
       citaTit: "Mi cumbre", cita: esc(d.titulo), ficha: [["Titular", nombre || "—"], ["Periodo", anio ? "Año " + anio : "General"], ["Emitido", fecha], ["Avance general", pctC + " %"]] })}
     <div class="cuerpo">
-      ${resumenEj}
       ${h2("Cómo voy")}<div class="kpis"><div class="kpi"><span>Avance de la cumbre</span><b>${pctC} %</b></div><div class="kpi"><span>Pasos escritos</span><b>${d.escritos} de 64</b></div>
         <div class="kpi"><span>Pasos ganados</span><b>${d.hechos} de 64</b></div><div class="kpi"><span>Fotos de evidencia</span><b>${d.evidencias}</b></div></div>
       <div class="barra"><i style="width:${pctC}%"></i></div>
@@ -407,11 +411,11 @@ async function informeBrujula() {
       firma: "Nos vemos en la cumbre." })}
     </div></body></html>`;
 }
-ACC.informeBrujula = async el => {
+ACC.informeBrujula = async (el, arg) => {
   const w = window.open("", "_blank");
   if (el) el.disabled = true;
   try {
-    const html = await informeBrujula();
+    const html = await informeBrujula({ resumen: arg === "resumen" });
     if (!w) { const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([html], { type: "text/html" })), download: `brujula-${iso(new Date())}.html` }); a.click(); toast("Informe descargado: ábrelo y elige «Guardar como PDF»"); return; }
     w.document.open(); w.document.write(html); w.document.close(); toast("Informe listo: usa «Guardar como PDF» para descargarlo");
   } catch { w?.close(); toast("No se pudo armar el informe"); }

@@ -468,7 +468,7 @@
 "todo": "Tout est dans l’objectif : continue ainsi et augmente tes investissements petit à petit.",
 "bien": "Ce que tu fais déjà bien :",
 "rev": "Prochaine révision :",
-"revSig": "Le rapport complet se poursuit aux pages suivantes.",
+"revSig": "Tes finances mois par mois sont à la page suivante.",
 "planes": "Si tu veux un accompagnement",
 "mes": "par mois",
 "anio": "par an",
@@ -513,6 +513,16 @@
 "cLib": "Libre",
 "periodo": "Période",
 "nMeses": "{n} mois",
-"unMes": "1 mois"
+"unMes": "1 mois",
+"mesTit": "Tes finances mois par mois",
+"mesSub": "ce qui est entré et où c’est allé chaque mois",
+"colMes": "Mois",
+"total": "Total",
+"promedio": "Moyenne par mois",
+"pctIng": "% de ce qui entre",
+"soloResumen": "Seulement le résumé",
+"resumen2": "Résumé (2 pages)",
+"pieFin": "Résumé de {n} · {p} · {f}. L’analyse complète contient chaque indicateur, la grille, tes dettes et ton plan d’action. C’est de l’éducation financière, pas un conseil professionnel.",
+"pieBru": "Résumé · {p} · {f}. Le rapport complet contient chaque camp, ses sous-objectifs, le plan d’action, ta lettre et tes signatures."
 }
 }

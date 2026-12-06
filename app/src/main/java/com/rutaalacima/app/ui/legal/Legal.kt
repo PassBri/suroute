@@ -51,6 +51,7 @@ object Legal {
         CENTRO("legal.html", R.string.legal_centro),
         PRIVACIDAD("privacidad.html", R.string.privacidad_politica),
         TERMINOS("terminos.html", R.string.legal_terminos),
+        CUMBRE("condiciones-cumbre.html", R.string.legal_cumbre),
         AVISO("aviso-privacidad.html", R.string.legal_aviso),
         AUTORIZACION("autorizacion.html", R.string.legal_autorizacion),
         NORMAS("normas.html", R.string.legal_normas),

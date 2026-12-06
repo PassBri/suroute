@@ -1218,7 +1218,7 @@
     <string name="diag_ayuda">If the app closes because of an error, it sends what failed (version, phone model and the line of code), without your account or your content. It helps us fix it.</string>
     <string name="foto_de">Photo by %1$s</string>
     <string name="foto_reportada">Reported image</string>
-    <string name="plan_sub">The whole method stays free. The Summit Plan is for those who want to go further, and it helps keep SuRoute going.</string>
+    <string name="plan_sub">Start free and discover everything you can achieve with the Ruta a la Cima Method. When you\'re ready to take the next step, unlock advanced personal planning tools, financial analysis, personalized reports and guidance to turn your purposes into results.</string>
     <string name="plan_gratis">Free</string>
     <string name="plan_cumbre">Summit</string>
     <string name="plan_tu_gratis">Your plan: Free</string>
@@ -3749,4 +3749,17 @@
     <string name="cu_nv_margen">You get by, but with little room to save and invest.</string>
     <string name="cu_nv_empieza">Start with what weighs most: your action plan shows you where.</string>
     <string name="cu_nv_imprevisto">One surprise expense could throw you off balance.</string>
+    <string name="plan_eslogan">Your summit. Your path. Your next level.</string>
+    <string name="plan_lema_fin">Every great expedition begins with a first step.</string>
+    <string name="legal_cumbre">Plan Cumbre terms</string>
+    <string name="plan_mu_t">See what you get</string>
+    <string name="plan_mu_d">Real pages from the PDF reports, with sample data. Tap one to see it full size.</string>
+    <string name="plan_mu_1">Financial executive summary</string>
+    <string name="plan_mu_2">Steps and action plan</string>
+    <string name="plan_mu_3">Balance and financial mountain</string>
+    <string name="plan_mu_4">Your Compass summary</string>
+    <string name="plan_mu_5">Your 1·9·81 Compass</string>
+    <string name="plan_mu_nota">Example with fictional data. Each report is built from your own numbers and your own Compass.</string>
+    <string name="plan_alcance">The financial analysis is financial education, not professional advice.</string>
+    <string name="ib_resumen">Executive summary (2 pages)</string>
 </resources>

@@ -1218,7 +1218,7 @@
     <string name="diag_ayuda">Wenn die App wegen eines Fehlers schließt, sendet sie, was fehlschlug (Version, Handymodell und Codezeile), ohne dein Konto oder deine Inhalte. Das hilft uns beim Beheben.</string>
     <string name="foto_de">Foto von %1$s</string>
     <string name="foto_reportada">Gemeldetes Bild</string>
-    <string name="plan_sub">Die ganze Methode bleibt kostenlos. Der Gipfel-Plan ist für alle, die weiter gehen wollen – und er hilft, SuRoute zu tragen.</string>
+    <string name="plan_sub">Starte kostenlos und entdecke, was du mit der Methode Ruta a la Cima erreichen kannst. Wenn du bereit für den nächsten Schritt bist, nutze erweiterte Werkzeuge für persönliche Planung, Finanzanalyse, persönliche Berichte und Begleitung, um deine Vorhaben in Ergebnisse zu verwandeln.</string>
     <string name="plan_gratis">Kostenlos</string>
     <string name="plan_cumbre">Gipfel</string>
     <string name="plan_tu_gratis">Dein Plan: Kostenlos</string>
@@ -3749,4 +3749,17 @@
     <string name="cu_nv_margen">Es reicht, aber mit wenig Spielraum zum Sparen und Investieren.</string>
     <string name="cu_nv_empieza">Fang mit dem an, was am schwersten wiegt: Dein Aktionsplan zeigt dir, wo.</string>
     <string name="cu_nv_imprevisto">Eine unerwartete Ausgabe könnte dich aus dem Gleichgewicht bringen.</string>
+    <string name="plan_eslogan">Dein Gipfel. Dein Weg. Deine nächste Stufe.</string>
+    <string name="plan_lema_fin">Jede große Expedition beginnt mit einem ersten Schritt.</string>
+    <string name="legal_cumbre">Bedingungen des Plan Cumbre</string>
+    <string name="plan_mu_t">Sieh, was du bekommst</string>
+    <string name="plan_mu_d">Echte Seiten der PDF-Berichte mit Beispieldaten. Tippe eine an, um sie groß zu sehen.</string>
+    <string name="plan_mu_1">Finanz-Kurzfassung</string>
+    <string name="plan_mu_2">Stufen und Aktionsplan</string>
+    <string name="plan_mu_3">Bilanz und Finanzberg</string>
+    <string name="plan_mu_4">Zusammenfassung deines Kompasses</string>
+    <string name="plan_mu_5">Dein Kompass 1·9·81</string>
+    <string name="plan_mu_nota">Beispiel mit erfundenen Daten. Jeder Bericht entsteht aus deinen eigenen Zahlen und deinem eigenen Kompass.</string>
+    <string name="plan_alcance">Die Finanzanalyse ist Finanzbildung, keine professionelle Beratung.</string>
+    <string name="ib_resumen">Kurzfassung (2 Seiten)</string>
 </resources>

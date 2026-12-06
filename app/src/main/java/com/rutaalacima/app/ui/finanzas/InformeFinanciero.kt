@@ -75,7 +75,7 @@ object InformeFinanciero {
     /** Las partes del informe y sus capítulos, en el orden en que se leen (igual que la web y el iPhone). */
     val PARTES = listOf(listOf("resumen", "balance", "meses", "grafica", "dias", "montana"), listOf("salud", "diagnostico"),
         listOf("patrimonio", "deudas", "fijos", "negocio"), listOf("habitos", "plan", "metas", "hitos"))
-    val SECCIONES = listOf("ejecutivo") + PARTES.flatten() - "plan"   // el plan sale del análisis (se elige con «diagnostico»); el resumen ejecutivo va antes de las partes
+    val SECCIONES = PARTES.flatten() - "plan"   // el plan sale del análisis (se elige con «diagnostico»); el resumen ejecutivo es un PDF aparte
     private val IDIOMAS = setOf("es", "en", "pt", "fr", "de", "it", "zh", "ja", "ko", "ar", "hi", "ru")
     private const val PREFS = "informe_fin"
 
@@ -118,7 +118,7 @@ object InformeFinanciero {
     /** Las secciones de la última descarga (todas la primera vez). */
     fun elegidas(ctx: Context): Set<String> {
         val pr = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val vistas = pr.getString("vistas", null)?.split(",")?.toSet() ?: (SECCIONES - "ejecutivo").toSet()
+        val vistas = pr.getString("vistas", null)?.split(",")?.toSet() ?: SECCIONES.toSet()
         // Una sección nueva (que la persona aún no ha visto en la lista) llega marcada, igual que la web
         return pr.getString("secs", null)?.split(",")?.filter { it in SECCIONES }?.toSet()?.takeIf { it.isNotEmpty() }?.plus(SECCIONES.filter { it !in vistas }) ?: SECCIONES.toSet()
     }
@@ -218,7 +218,7 @@ object InformeFinanciero {
         "liquidez" -> num(1.2); "libertad", "liqcorr", "rotneg" -> num(1.0); "fondo" -> ctx.getString(R.string.cu_meses_x, "3–6"); "netoing" -> ctx.getString(R.string.cu_meta_anio); else -> ""
     }
 
-    fun html(ctx: Context, libro: Libro, anio: Int?, secs: Set<String>, titular: String = "", elegidos: List<String>? = null): String {
+    fun html(ctx: Context, libro: Libro, anio: Int?, secs: Set<String>, titular: String = "", elegidos: List<String>? = null, resumen: Boolean = false): String {
         val tx = textos(ctx); val si = { k: String -> k in secs }
         val plata: (Double) -> String = { Cuentas.formato(it, libro.moneda) }
         val sel = elegidos?.distinct()?.sorted()?.takeIf { it.isNotEmpty() }   // los meses que la persona eligió
@@ -382,7 +382,7 @@ object InformeFinanciero {
         // Tarjetas de salud y qué hacer
         sb = StringBuilder().also { trozos["salud"] = it }
         // El análisis (rúbrica y plan) se calcula una vez: lo usan el resumen ejecutivo y la fórmula del ISF
-        val dtx0 = if (si("ejecutivo") || si("salud")) textosDx(ctx) else null
+        val dtx0 = if (resumen || si("salud")) textosDx(ctx) else null
         val dx0 = dtx0?.let { diagnosticoDe(ctx, it, r, libro, anio, plata) }
         if (si("salud")) {
             sb.append(h2(tx.t("salud"))).append(caja)
@@ -512,7 +512,7 @@ object InformeFinanciero {
             }
         }
         // Resumen ejecutivo: una página para ver en menos de un minuto dónde estás y tus tres prioridades (igual que la web)
-        val ejecutivo = if (!si("ejecutivo") || r.isf == null || nivel == null) "" else buildString {
+        val ejecutivo = if (!resumen || r.isf == null || nivel == null) "" else buildString {
             val niv = dtx0?.lista("niveles").orEmpty(); val prios = mutableListOf<Prio>(); val isfV = r.isf ?: 0
             val estrategias = dx0?.plan.orEmpty().flatMap { it.second }
             dx0?.escGrupos.orEmpty().forEach { g -> if (prios.size >= 3) return@forEach; val x = g.pasos.firstOrNull()?.second?.firstOrNull { !it.ok } ?: return@forEach
@@ -539,8 +539,21 @@ object InformeFinanciero {
             planesActivos(ctx, tx).takeIf { it.isNotEmpty() }?.let { pa -> append("<div class=\"ej-planes\"><b>${esc(tx.ej("planes"))}</b>" + pa.joinToString("") { "<span>$it</span>" } + "</div>") }
             append("</section><div class=\"ej-fin\"></div>")
         }
+        // El resumen ejecutivo es un PDF aparte (dos páginas): el resumen y las finanzas del periodo mes a mes
+        if (resumen) {
+            val ti = mm.sumOf { it.ing }; val lib = mm.sumOf { it.disp }
+            fun pcI(v: Double) = "${Math.round(v / ti.coerceAtLeast(1.0) * 100)} %"
+            val tablaMeses = if (mm.isEmpty()) "" else "<h2 class=\"ej-tit\">${esc(tx.ej("mesTit"))}<small>${esc(periodo)} · ${esc(tx.ej("mesSub"))}</small></h2>" +
+                tabla(listOf(tx.ej("colMes"), tx.ej("cIng"), tx.ej("cGas"), tx.ej("cAho"), tx.ej("cInv"), tx.ej("cGen"), tx.ej("cLib")),
+                    mm.map { x -> tr(listOf(esc(nomMes(x.ym)), plata(x.ing), plata(x.gas), plata(x.aho), plata(x.inv), plata(x.gen), neg(x.disp))) } +
+                        tr(listOf(esc(tx.ej("total")), plata(ti), plata(mm.sumOf { it.gas }), plata(mm.sumOf { it.aho }), plata(mm.sumOf { it.inv }), plata(mm.sumOf { it.gen }), neg(lib)), "total") +
+                        tr(listOf(esc(tx.ej("promedio")), plata(Math.round(ti / mm.size).toDouble()), plata(Math.round(mm.sumOf { it.gas } / mm.size).toDouble()), plata(Math.round(mm.sumOf { it.aho } / mm.size).toDouble()),
+                            plata(Math.round(mm.sumOf { it.inv } / mm.size).toDouble()), plata(Math.round(mm.sumOf { it.gen } / mm.size).toDouble()), neg(Math.round(lib / mm.size).toDouble()))) +
+                        tr(listOf(esc(tx.ej("pctIng")), "100 %", pcI(mm.sumOf { it.gas }), pcI(mm.sumOf { it.aho }), pcI(mm.sumOf { it.inv }), pcI(mm.sumOf { it.gen }), pcI(lib))), "meses")
+            return doc.toString() + ejecutivo + tablaMeses +
+                "<p class=\"nota\">${esc(tx.ej("pieFin", "n" to titular.ifBlank { "—" }, "p" to periodo, "f" to fecha))}</p></div></div></body></html>"
+        }
         sb = doc
-        sb.append(ejecutivo)
         // Las cuatro partes del informe, en orden lógico: dónde estás, qué tan sano estás, lo que tienes y debes, hacia dónde vas
         var nParte = 0
         PARTES.forEachIndexed { i, ks -> val hay = ks.mapNotNull { trozos[it]?.toString()?.takeIf { t -> t.isNotBlank() } }
@@ -715,8 +728,8 @@ object InformeFinanciero {
         TapasInforme.imprimir(ctx, "SuRoute-registro-$f") { p -> registroHtml(ctx, libro, e, f, cat, p.nombre) }
 
     /** Abre el diálogo de impresión del sistema con el análisis (ahí se elige «Guardar como PDF»). */
-    fun imprimir(ctx: Context, libro: Libro, anio: Int? = null, secs: Set<String> = SECCIONES.toSet(), meses: List<String>? = null) =
-        TapasInforme.imprimir(ctx, "SuRoute-analisis-${LocalDate.now()}") { p -> html(ctx, libro, anio, secs, p.nombre, meses) }
+    fun imprimir(ctx: Context, libro: Libro, anio: Int? = null, secs: Set<String> = SECCIONES.toSet(), meses: List<String>? = null, resumen: Boolean = false) =
+        TapasInforme.imprimir(ctx, if (resumen) "SuRoute-resumen-financiero-${LocalDate.now()}" else "SuRoute-analisis-${LocalDate.now()}") { p -> html(ctx, libro, anio, secs, p.nombre, meses, resumen) }
 }
 
 /** Tarjeta flotante al descargar: el periodo y qué secciones lleva el análisis (se recuerda la última elección). */
@@ -765,15 +778,10 @@ fun DialogoInforme(libro: Libro, onCerrar: () -> Unit, onListo: () -> Unit, mesI
                     TextButton({ secs = InformeFinanciero.SECCIONES.toSet() }) { Text(tx.t("todo")) }
                     TextButton({ secs = emptySet() }) { Text(tx.t("nada")) }
                 }
-                // El resumen ejecutivo va primero, antes de las cuatro partes
-                tx.sec("ejecutivo").let { (t, ay) -> val on = "ejecutivo" in secs
-                    Row(Modifier.fillMaxWidth().padding(top = 6.dp).heightIn(min = 48.dp).clickable(role = Role.Checkbox) { secs = if (on) secs - "ejecutivo" else secs + "ejecutivo" }, verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(on, null)
-                        Column(Modifier.padding(start = 8.dp).weight(1f)) {
-                            Text(t, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-                            Text(ay, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    } }
+                // El resumen ejecutivo es un PDF aparte de dos páginas: el resumen y las finanzas mes a mes
+                androidx.compose.material3.OutlinedButton(onClick = { InformeFinanciero.imprimir(ctx, libro, anio, emptySet(), if (porMeses) elegidos.sorted() else null, resumen = true); onListo(); onCerrar() },
+                    enabled = !porMeses || elegidos.isNotEmpty(), modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
+                    Icon(Icons.Filled.Download, null, Modifier.size(18.dp)); Text(" " + tx.ej("resumen2")) }
                 // Agrupadas por las cuatro partes del informe, en el orden en que se imprimen
                 InformeFinanciero.PARTES.forEachIndexed { i, ks -> Text(ctx.getString(R.string.inf_parte, i + 1) + " · " + ctx.getString(listOf(R.string.inf_parte_1, R.string.inf_parte_2, R.string.inf_parte_3, R.string.inf_parte_4)[i]),
                     Modifier.padding(top = 10.dp, bottom = 2.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)

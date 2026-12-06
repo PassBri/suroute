@@ -468,7 +468,7 @@
 "todo": "Alles ist im Ziel: Mach weiter so und erhöhe deine Investitionen nach und nach.",
 "bien": "Was du schon gut machst:",
 "rev": "Nächste Überprüfung:",
-"revSig": "Der vollständige Bericht folgt auf den nächsten Seiten.",
+"revSig": "Deine Finanzen Monat für Monat findest du auf der nächsten Seite.",
 "planes": "Wenn du Begleitung möchtest",
 "mes": "pro Monat",
 "anio": "pro Jahr",
@@ -513,6 +513,16 @@
 "cLib": "Frei",
 "periodo": "Zeitraum",
 "nMeses": "{n} Monate",
-"unMes": "1 Monat"
+"unMes": "1 Monat",
+"mesTit": "Deine Finanzen Monat für Monat",
+"mesSub": "was jeden Monat hereinkam und wohin es ging",
+"colMes": "Monat",
+"total": "Summe",
+"promedio": "Monatsdurchschnitt",
+"pctIng": "% der Einnahmen",
+"soloResumen": "Nur die Kurzfassung",
+"resumen2": "Kurzfassung (2 Seiten)",
+"pieFin": "Kurzfassung von {n} · {p} · {f}. Die vollständige Analyse enthält jeden Indikator, die Bewertungsmatrix, deine Schulden und deinen Aktionsplan. Es ist Finanzbildung, keine professionelle Beratung.",
+"pieBru": "Kurzfassung · {p} · {f}. Der vollständige Bericht enthält jedes Lager, seine Teilziele, den Aktionsplan, deinen Brief und deine Unterschriften."
 }
 }

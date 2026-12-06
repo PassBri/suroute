@@ -1218,7 +1218,7 @@
     <string name="diag_ayuda">Se l\'app si chiude per un errore, invia cosa non ha funzionato (versione, modello del telefono e riga di codice), senza il tuo account né i tuoi contenuti. Ci aiuta a correggerlo.</string>
     <string name="foto_de">Foto di %1$s</string>
     <string name="foto_reportada">Immagine segnalata</string>
-    <string name="plan_sub">Tutto il metodo resta gratuito. Il Piano Vetta è per chi vuole andare oltre e aiuta a sostenere SuRoute.</string>
+    <string name="plan_sub">Inizia gratis e scopri tutto ciò che puoi raggiungere con il Metodo Ruta a la Cima. Quando sarai pronto per il passo successivo, accedi a strumenti avanzati di pianificazione personale, analisi finanziaria, report personalizzati e accompagnamento per trasformare i tuoi propositi in risultati.</string>
     <string name="plan_gratis">Gratis</string>
     <string name="plan_cumbre">Vetta</string>
     <string name="plan_tu_gratis">Il tuo piano: Gratis</string>
@@ -3749,4 +3749,17 @@
     <string name="cu_nv_margen">Ce la fai, ma con poco margine per risparmiare e investire.</string>
     <string name="cu_nv_empieza">Parti da ciò che pesa di più: il tuo piano d’azione ti dice da dove.</string>
     <string name="cu_nv_imprevisto">Un imprevisto potrebbe sbilanciarti.</string>
+    <string name="plan_eslogan">La tua vetta. Il tuo cammino. Il tuo prossimo livello.</string>
+    <string name="plan_lema_fin">Ogni grande spedizione inizia con un primo passo.</string>
+    <string name="legal_cumbre">Condizioni del Piano Cumbre</string>
+    <string name="plan_mu_t">Guarda cosa ricevi</string>
+    <string name="plan_mu_d">Pagine reali dei report in PDF, con dati di esempio. Toccane una per vederla in grande.</string>
+    <string name="plan_mu_1">Sintesi finanziaria</string>
+    <string name="plan_mu_2">Gradini e piano d’azione</string>
+    <string name="plan_mu_3">Bilancio e montagna finanziaria</string>
+    <string name="plan_mu_4">Sintesi della tua Bussola</string>
+    <string name="plan_mu_5">La tua Bussola 1·9·81</string>
+    <string name="plan_mu_nota">Esempio con dati fittizi. Ogni report si basa sulle tue cifre e sulla tua Bussola.</string>
+    <string name="plan_alcance">L’analisi finanziaria è educazione finanziaria, non consulenza professionale.</string>
+    <string name="ib_resumen">Sintesi (2 pagine)</string>
 </resources>

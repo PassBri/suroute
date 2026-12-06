@@ -9,13 +9,13 @@ enum InformeFin {
     /// Las partes del informe y sus capítulos, en el orden en que se leen (igual que la web y Android).
     static let partes = [["resumen", "balance", "meses", "grafica", "dias", "montana"], ["salud", "diagnostico"], ["patrimonio", "deudas", "fijos", "negocio"], ["habitos", "plan", "metas", "hitos"]]
     /// El resumen ejecutivo va antes de las partes; el plan sale del análisis (se elige con «diagnostico»).
-    static let secciones = ["ejecutivo"] + partes.flatMap { $0 }.filter { $0 != "plan" }
+    static let secciones = partes.flatMap { $0 }.filter { $0 != "plan" }   // el resumen ejecutivo es un PDF aparte
     private static let claveSecs = "informe_fin_secs", claveVistas = "informe_fin_vistas"
     static var elegidas: Set<String> {
         get { let v = (UserDefaults.standard.string(forKey: claveSecs) ?? "").split(separator: ",").map(String.init).filter { secciones.contains($0) }
             if v.isEmpty { return Set(secciones) }
             // Una sección nueva (que la persona aún no ha visto en la lista) llega marcada, igual que la web
-            let vistas = UserDefaults.standard.string(forKey: claveVistas).map { Set($0.split(separator: ",").map(String.init)) } ?? Set(secciones.filter { $0 != "ejecutivo" })
+            let vistas = UserDefaults.standard.string(forKey: claveVistas).map { Set($0.split(separator: ",").map(String.init)) } ?? Set(secciones)
             return Set(v).union(secciones.filter { !vistas.contains($0) }) }
         set { UserDefaults.standard.set(newValue.sorted().joined(separator: ","), forKey: claveSecs); UserDefaults.standard.set(secciones.joined(separator: ","), forKey: claveVistas) }
     }
@@ -136,7 +136,7 @@ enum InformeFin {
     }
 
     // MARK: HTML
-    static func html(anio: Int?, secs: Set<String>, meses elegidos: [String]? = nil) -> String {
+    static func html(anio: Int?, secs: Set<String>, meses elegidos: [String]? = nil, resumen: Bool = false) -> String {
         let sel = elegidos.flatMap { $0.isEmpty ? nil : Array(Set($0)).sorted() }   // los meses que la persona eligió
         func si(_ k: String) -> Bool { secs.contains(k) }
         let r = SaludFin.de(Almacen.shared, anio: anio, meses: sel.map(Set.init)), det = r.det
@@ -273,7 +273,7 @@ enum InformeFin {
         if si("habitos") { s += h2(t("habitos")) + HabitosFin.html(meses) }
 
         // El análisis (rúbrica y plan) se calcula una vez: lo usan el resumen ejecutivo y la fórmula del ISF
-        let dx0 = si("ejecutivo") || si("salud") ? DiagnosticoFin.de(r) : nil
+        let dx0 = resumen || si("salud") ? DiagnosticoFin.de(r) : nil
         func n2(_ v: Double) -> String { let f = NumberFormatter(); f.locale = .current; f.numberStyle = .decimal; f.maximumFractionDigits = 2; return f.string(from: NSNumber(value: v)) ?? "\(v)" }
         let fondoMeses = r.indicadores.first { $0.clave == "fondo" }?.valor
         // Tu dinero a la mano: tres cosas distintas que antes se sumaban (igual que la web)
@@ -423,7 +423,7 @@ enum InformeFin {
         siguiente("")
         // Resumen ejecutivo: una página para ver en menos de un minuto dónde estás y tus tres prioridades (igual que la web y Android)
         var ejecutivo = ""
-        if si("ejecutivo"), let isf = r.isf, let nivel {
+        if resumen, let isf = r.isf, let nivel {
             var prios: [(String, String, String, String, String)] = []
             let niv = DiagnosticoFin.lista("niveles"), estrategias = (dx0?.plan ?? []).flatMap { $0.1 }
             for g in dx0?.escGrupos ?? [] where prios.count < 3 {
@@ -464,7 +464,24 @@ enum InformeFin {
         cuerpo += anexo   // el anexo (glosario y cómo se calcula), después de las cuatro partes
         var nH = 0, numerado = ""
         for (j, pz) in cuerpo.components(separatedBy: "§N§").enumerated() { if j > 0 { nH += 1; numerado += String(format: "%02d", nH) }; numerado += pz }
-        s = doc + ejecutivo + numerado
+        // El resumen ejecutivo es un PDF aparte (dos páginas): el resumen y las finanzas del periodo mes a mes
+        if resumen {
+            let mm = det?.porMes ?? []
+            func tot(_ f: (SaludFin.MesSuma) -> Double) -> Double { mm.reduce(0) { $0 + f($1) } }
+            let ti = tot { $0.ing }, lib = tot { $0.disp }, nm = Double(max(1, mm.count))
+            func pcI(_ v: Double) -> String { "\(Int((v / max(1, ti) * 100).rounded())) %" }
+            var tablaMeses = ""
+            if !mm.isEmpty {
+                let cols: [(SaludFin.MesSuma) -> Double] = [{ $0.gas }, { $0.aho }, { $0.inv }, { $0.gen }]
+                tablaMeses = "<h2 class=\"ej-tit\">\(esc(ej("mesTit")))<small>\(esc(periodo)) · \(esc(ej("mesSub")))</small></h2>" + tabla([ej("colMes"), ej("cIng"), ej("cGas"), ej("cAho"), ej("cInv"), ej("cGen"), ej("cLib")],
+                    mm.map { x in tr([esc(nomMes(x.ym)), Plata.texto(x.ing), Plata.texto(x.gas), Plata.texto(x.aho), Plata.texto(x.inv), Plata.texto(x.gen), neg(x.disp)]) }
+                    + [tr([esc(ej("total")), Plata.texto(ti)] + cols.map { Plata.texto(tot($0)) } + [neg(lib)], "total"),
+                       tr([esc(ej("promedio")), Plata.texto((ti / nm).rounded())] + cols.map { Plata.texto((tot($0) / nm).rounded()) } + [neg((lib / nm).rounded())]),
+                       tr([esc(ej("pctIng")), "100 %"] + cols.map { pcI(tot($0)) } + [pcI(lib)])], "meses")
+            }
+            return doc + ejecutivo + tablaMeses + "<p class=\"nota\">\(esc(ej("pieFin", ["n": Perfil(Almacen.shared).nombre.isEmpty ? "—" : Perfil(Almacen.shared).nombre, "p": periodo, "f": TapasInforme.hoyLargo])))</p></div></div></body></html>"
+        }
+        s = doc + numerado
         s += "<p class=\"nota\">\(esc(t("pie")))</p></div></div></body></html>"
         return s
     }
@@ -573,7 +590,12 @@ enum InformeFin {
 
     // MARK: PDF
     /// Convierte el HTML en un PDF A4 paginado (WebKit + UIPrintPageRenderer).
-    static func pdf(anio: Int?, secs: Set<String>, meses: [String]? = nil) async -> URL? {
+    static func pdf(anio: Int?, secs: Set<String>, meses: [String]? = nil, resumen: Bool = false) async -> URL? {
+        if resumen {   // dos páginas, sin portada: el resumen y las finanzas mes a mes
+            let per = meses.flatMap { $0.isEmpty ? nil : $0.sorted() }.map { s in s.count == 1 ? nomMes(s[0]) : "\(nomMes(s.first!)) – \(nomMes(s.last!))" } ?? anio.map { t("anio", ["a": $0]) } ?? t("ultimos12")
+            return await PdfDeHtml().crear(partes: [PdfDeHtml.Parte(html: html(anio: anio, secs: [], meses: meses, resumen: true), cab: ("SuRoute · \(TapasInforme.t("ascenso")) · \(per)", ej("tit")), acento: TapasInforme.Tema.verde.acento)],
+                                           nombre: "SuRoute-resumen-financiero.pdf")
+        }
         let r = SaludFin.de(Almacen.shared, anio: anio, meses: meses.flatMap { $0.isEmpty ? nil : Set($0) }), pf = Perfil(Almacen.shared)
         let nivel = r.isf.map { $0 >= 80 ? "cu_nivel_excelente" : $0 >= 60 ? "cu_nivel_buena" : $0 >= 40 ? "cu_nivel_moderada" : "cu_nivel_riesgo" }
         let periodo = meses.flatMap { $0.isEmpty ? nil : $0.sorted() }.map { s in s.count == 1 ? nomMes(s[0]) : "\(nomMes(s.first!)) – \(nomMes(s.last!)) · " + t("mesesN", ["n": s.count]) } ?? anio.map { t("anio", ["a": $0]) } ?? t("ultimos12")
@@ -638,11 +660,6 @@ struct InformeVista: View {
                 } footer: { Text(L("inf_meses_nota")) }
             }
             Section {
-                // El resumen ejecutivo va primero, antes de las cuatro partes
-                let (tEj, ayEj) = InformeFin.sec("ejecutivo")
-                Toggle(isOn: Binding(get: { secs.contains("ejecutivo") }, set: { if $0 { secs.insert("ejecutivo") } else { secs.remove("ejecutivo") }; url = nil })) {
-                    VStack(alignment: .leading, spacing: 2) { Text(tEj).font(.subheadline.weight(.medium)); Text(ayEj).font(.caption).foregroundStyle(Tema.tintaSuave) }
-                }
                 // Agrupadas por las cuatro partes del informe, en el orden en que se imprimen
                 ForEach(Array(InformeFin.partes.enumerated()), id: \.offset) { i, ks in
                     Text(L("inf_parte", i + 1) + " · " + L("inf_parte_\(i + 1)")).font(.footnote.weight(.semibold)).foregroundStyle(Tema.burdeos)
@@ -675,6 +692,12 @@ struct InformeVista: View {
                         .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent).disabled((secs.isEmpty && !(porMeses && !elegidos.isEmpty)) || (porMeses && elegidos.isEmpty) || armando)
+                    // El resumen ejecutivo es un PDF aparte de dos páginas: el resumen y las finanzas mes a mes
+                    Button {
+                        armando = true
+                        Task { url = await InformeFin.pdf(anio: anio, secs: [], meses: porMeses ? elegidos.sorted() : nil, resumen: true); armando = false }
+                    } label: { Label(InformeFin.ej("resumen2"), systemImage: "doc.text").frame(maxWidth: .infinity) }
+                    .buttonStyle(.bordered).disabled((porMeses && elegidos.isEmpty) || armando)
                 }
             }
         }

@@ -468,7 +468,7 @@
 "todo": "Tudo está na meta: mantenha o que faz e aumente seu investimento aos poucos.",
 "bien": "O que você já faz bem:",
 "rev": "Próxima revisão:",
-"revSig": "O relatório completo continua nas próximas páginas.",
+"revSig": "Suas finanças mês a mês estão na próxima página.",
 "planes": "Se quiser acompanhamento",
 "mes": "por mês",
 "anio": "por ano",
@@ -513,6 +513,16 @@
 "cLib": "Livre",
 "periodo": "Período",
 "nMeses": "{n} meses",
-"unMes": "1 mês"
+"unMes": "1 mês",
+"mesTit": "Suas finanças mês a mês",
+"mesSub": "o que entrou e para onde foi cada mês",
+"colMes": "Mês",
+"total": "Total",
+"promedio": "Média por mês",
+"pctIng": "% do que entra",
+"soloResumen": "Só o resumo executivo",
+"resumen2": "Resumo executivo (2 páginas)",
+"pieFin": "Resumo executivo de {n} · {p} · {f}. A análise completa traz cada indicador, a rubrica, suas dívidas e seu plano de ação. É educação financeira, não assessoria profissional.",
+"pieBru": "Resumo executivo · {p} · {f}. O relatório completo traz cada acampamento, suas submetas, o plano de ação, sua carta e suas assinaturas."
 }
 }

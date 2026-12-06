@@ -79,9 +79,10 @@ struct BrujulaVista: View {
                     } label: { Label(L("bj_tus_brujulas"), systemImage: "calendar") }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        armando = true
-                        Task { pdf = await InformeBrujula.pdf(a, anio: anio); armando = false }
+                    // El informe completo o el resumen ejecutivo (dos páginas: el resumen y la Brújula 9×9)
+                    Menu {
+                        Button { armando = true; Task { pdf = await InformeBrujula.pdf(a, anio: anio); armando = false } } label: { Label(L("ib_boton"), systemImage: "doc.richtext") }
+                        Button { armando = true; Task { pdf = await InformeBrujula.pdf(a, anio: anio, resumen: true); armando = false } } label: { Label(L("ib_resumen"), systemImage: "doc.text") }
                     } label: { if armando { ProgressView() } else { Image(systemName: "arrow.down.circle") } }
                     .disabled(armando)
                     .accessibilityLabel(TapasInforme.grupo("bru", "descargar"))

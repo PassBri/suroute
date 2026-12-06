@@ -30,14 +30,14 @@ object InformeBrujula {
     fun imprimir(
         ctx: Context, datos: DatosMandala, anio: Int?, nombre: String, porcentajeCumbre: Int,
         nombres: List<String>, ejes: List<String>, fases: List<String>, porcentajes: List<Int>, metas: Map<String, List<String>>,
-        textos: MandalaImagen.Textos, mano: List<Int?> = emptyList(),
+        textos: MandalaImagen.Textos, mano: List<Int?> = emptyList(), resumen: Boolean = false,
     ) {
-        TapasInforme.imprimir(ctx, "SuRoute-brujula-${LocalDate.now()}") { p ->
+        TapasInforme.imprimir(ctx, if (resumen) "SuRoute-resumen-brujula-${LocalDate.now()}" else "SuRoute-brujula-${LocalDate.now()}") { p ->
             val a = anio ?: LocalDate.now().year
             val vida = runCatching { (ctx.applicationContext as RutaApp).container.respuestas.cargar("vida") }.getOrDefault(emptyMap())
             val planes = runCatching { planes(ctx, anio, datos) }.getOrDefault(emptyList())
             html(ctx, datos, anio, p.nombre.ifBlank { nombre }, porcentajeCumbre, nombres, ejes, porcentajes, metas, mano,
-                vida["vida#$a#carta"].orEmpty(), vida["vida#$a#palabra"].orEmpty(), vida["vida#$a#anhelos"].orEmpty(), planes)
+                vida["vida#$a#carta"].orEmpty(), vida["vida#$a#palabra"].orEmpty(), vida["vida#$a#anhelos"].orEmpty(), planes, resumen)
         }
     }
 
@@ -79,7 +79,7 @@ object InformeBrujula {
     internal fun html(
         ctx: Context, d: DatosMandala, anio: Int?, nombre: String, pctC: Int, nombres: List<String>, ejes: List<String>,
         pcts: List<Int>, metas: Map<String, List<String>>, mano: List<Int?>, carta: String, palabra: String, anhelos: String,
-        planes: List<Pair<String, List<PasoPlan>>?> = emptyList(),
+        planes: List<Pair<String, List<PasoPlan>>?> = emptyList(), resumen: Boolean = false,
     ): String {
         val tx = InformeFinanciero.textos(ctx)
         fun b(k: String, vararg v: Pair<String, Any>) = esc(tx.bru(k, *v))
@@ -224,7 +224,13 @@ object InformeBrujula {
             .ej-prio small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#5A666B}.ej-prio li>div>b{display:block;font-size:14px;margin:1px 0}.ej-prio span{display:block;font-size:12.5px}.ej-prio em{display:block;font-style:normal;font-size:12px;color:#1D4535;margin-top:3px}.ej-l{font-weight:600}
             .ej-bien{font-size:12.5px;margin:10px 0 0}""" + TapasInforme.CSS_PLAN
         val rtl = Locale.getDefault().language == "ar"
-        val cuerpo = "<div class=\"cuerpo\">" + resumenEj + h2(b("comoVoy")) +
+        // El resumen ejecutivo es un PDF aparte (dos páginas): el resumen y la Brújula 9×9. El informe completo no lo repite («Cómo voy» ya lo cuenta).
+        if (resumen) {
+            val pie = esc(InformeFinanciero.textos(ctx).ej("pieBru", "p" to periodo, "f" to fecha))
+            return "<!doctype html><html lang=\"${Locale.getDefault().language}\"${if (Locale.getDefault().language == "ar") " dir=\"rtl\"" else ""}><head><meta charset=\"utf-8\"><style>$css</style></head><body>" +
+                "<div class=\"cuerpo\">$resumenEj${h2(b("imagen"))}${grilla(d, nombres)}<div class=\"nota\">$pie</div></div></body></html>"
+        }
+        val cuerpo = "<div class=\"cuerpo\">" + h2(b("comoVoy")) +
             "<div class=\"kpis\"><div class=\"kpi\"><span>${b("avance")}</span><b>$pctC %</b></div><div class=\"kpi\"><span>${b("escritos")}</span><b>${b("de64", "n" to pr.escritos)}</b></div>" +
             "<div class=\"kpi\"><span>${b("ganados")}</span><b>${b("de64", "n" to pr.hechos)}</b></div><div class=\"kpi\"><span>${b("evidencias")}</span><b>${d.evidencias}</b></div></div>" +
             "<div class=\"barra\"><i style=\"width:$pctC%\"></i></div>" +

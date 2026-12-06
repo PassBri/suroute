@@ -116,10 +116,13 @@ fun PlanScreen(onBack: () -> Unit, onCuenta: () -> Unit) {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(Icons.Filled.Terrain, null, Modifier.size(44.dp), tint = MaterialTheme.colorScheme.secondary)
                     Spacer(Modifier.size(6.dp))
-                    Text(stringResource(R.string.plan_titulo), fontFamily = FontFamily.Serif, style = MaterialTheme.typography.headlineSmall,
-                        color = MaterialTheme.colorScheme.primary)
+                    // La oferta como un servicio con valor propio (igual que la web)
+                    Text(stringResource(R.string.plan_eslogan), fontFamily = FontFamily.Serif, style = MaterialTheme.typography.headlineSmall,
+                        color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)
                     Text(stringResource(R.string.plan_sub), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
+                    Text(stringResource(R.string.plan_lema_fin), fontFamily = FontFamily.Serif, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
+                        style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 6.dp))
                 }
             }
             // Tu plan

@@ -29,6 +29,8 @@
   const LINEAS = { cima: ["Brújula", "Tu vida"], ascenso: ["Ascenso Financiero", "Tu dinero"], expedicion: ["Expedición", "Tu vida y tu dinero"] };
   const lista = () => { const g = window.finContenido?.lista?.("precios"); return Array.isArray(g) && g.length ? g : BASE; };
   const pesos = v => "$" + Math.round(v).toLocaleString("es-CO");
+  /** El mensaje de la oferta: un servicio con valor propio, no una donación (igual que la app). */
+  const INTRO = "Comienza gratis y descubre todo lo que puedes alcanzar con el Método Ruta a la Cima. Cuando estés preparado para dar el siguiente paso, accede a herramientas avanzadas de planificación personal, análisis financiero, informes personalizados y acompañamiento para transformar tus propósitos en resultados.";
   const PR = { periodo: "mes", edicion: null, sucio: false, ocupado: false };
 
   /** La oferta en HTML. [soloActivos]: la página de entrada (solo lo visible). [moderar]: interruptores para la moderación. */
@@ -73,8 +75,20 @@
         <div class="pr-grid">${servicios.map(servicio).join("")}</div></section>` : ""}
       ${grupales.length ? `<section class="pr-sec" aria-labelledby="prGru"><div class="pr-cab"><div><h3 id="prGru">En grupo y sesiones sueltas</h3><p>Para conocer el método o ajustar el rumbo.</p></div></div>
         <ul class="pr-lista">${grupales.map(x => `<li><div><b>${esc(x.nombre)}</b><small>${esc(x.duracion || "")}</small><span>${(x.incluye || []).map(esc).join(" · ")}</span></div><b>${pesos(x.precio)}</b></li>`).join("")}</ul></section>` : ""}
-      <p class="pr-pie">Precios en pesos colombianos. Lo esencial del método (guías, ejes, metas, hábitos, comunidad y tus datos) nunca se cobra.</p></div>`;
+      ${muestrasHtml()}
+      <p class="pr-pie">Precios en pesos colombianos. Lo esencial del método (guías, ejes, metas, hábitos, comunidad y tus datos) nunca se cobra.
+        El análisis financiero es educación financiera, no asesoría profesional. Lee las <a href="condiciones-cumbre.html" target="_blank" rel="noopener">condiciones del Plan Cumbre</a> y la <a href="privacidad.html#plan-cumbre" target="_blank" rel="noopener">política de privacidad</a>.</p></div>`;
   }
+  /** Muestras de los informes en PDF (con datos ficticios): lo que de verdad recibe quien toma un plan. */
+  const MUESTRAS = [["fin-resumen", "Resumen ejecutivo financiero", "Tu índice, tu dinero en cifras y tus tres prioridades en una página"],
+    ["fin-plan", "Escalones y plan de acción", "Los criterios de la rúbrica que te faltan, con tus cifras y su compromiso"],
+    ["fin-montana", "Balance y montaña financiera", "Mes a mes, tu saldo y cada bolsillo frente a su tope"],
+    ["bru-resumen", "Resumen de tu Brújula", "Tu cumbre, tus 8 campamentos y tus tres próximos pasos"],
+    ["bru-mis9", "Tu Brújula 1·9·81", "La cumbre y sus campamentos con su avance"]];
+  const muestrasHtml = () => `<section class="pr-sec pr-muestras" aria-labelledby="prMue"><div class="pr-cab"><div><h3 id="prMue">Mira lo que recibes</h3><p>Páginas reales de los informes en PDF, con datos de ejemplo. Toca una para verla en grande.</p></div></div>
+    <div class="pr-mu-fila">${MUESTRAS.map(([k, t, d]) => `<button type="button" class="pr-mu" data-acc="prMuestra" data-arg="${k}" aria-label="Ver la muestra: ${esc(t)}">
+      <img src="muestras/${k}.webp" alt="" loading="lazy" decoding="async" width="430" height="608"><b>${esc(t)}</b><small>${esc(d)}</small></button>`).join("")}</div>
+    <p class="pr-nota-mu">Ejemplo con datos ficticios. Cada informe se arma con tus propias cifras y tu propia Brújula.</p></section>`;
   const ahorroMax = xs => Math.max(0, ...["cima", "ascenso", "expedicion"].map(p => { const m = xs.find(x => x.plan === p && x.periodo === "mes"), a = xs.find(x => x.plan === p && x.periodo === "anio");
     return m && a ? Math.round((m.precio * 12 - a.precio) / (m.precio * 12) * 100) : 0; }));
 
@@ -99,6 +113,20 @@
   };
   document.addEventListener("input", alCambiar); document.addEventListener("change", alCambiar);
   Object.assign(ACC, {
+    /** Una muestra en grande, en un diálogo que se cierra con la tecla Esc, tocando fuera o con la X. */
+    prMuestra(_, k) {
+      const i = MUESTRAS.findIndex(x => x[0] === k); if (i < 0) return;
+      document.getElementById("dlgMuestra")?.remove();
+      const d = document.createElement("dialog"); d.id = "dlgMuestra"; d.className = "pr-mu-dlg";
+      const pintar = j => { const [kk, t, ds] = MUESTRAS[j]; d.dataset.i = j;
+        d.innerHTML = `<div class="pr-mu-dlg-cab"><div><b>${esc(t)}</b><small>${esc(ds)} · datos de ejemplo</small></div><button type="button" class="rb" data-cerrar aria-label="Cerrar">${ic("cerrar")}</button></div>
+          <img src="muestras/${kk}.webp" alt="${esc(t)}: página de muestra del informe en PDF">
+          <div class="pr-mu-dlg-pie"><button type="button" class="btn tonal" data-paso="-1">Anterior</button><span>${j + 1} de ${MUESTRAS.length}</span><button type="button" class="btn tonal" data-paso="1">Siguiente</button></div>`; };
+      pintar(i); document.body.append(d); d.showModal();
+      d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-cerrar]")) d.close();
+        const b = e.target.closest("[data-paso]"); if (b) pintar((Number(d.dataset.i) + Number(b.dataset.paso) + MUESTRAS.length) % MUESTRAS.length); });
+      d.addEventListener("close", () => d.remove());
+    },
     prPeriodo(_, p) { PR.periodo = p; document.querySelectorAll(".pr-zona").forEach(z => { z.innerHTML = preciosHtml({ soloActivos: z.dataset.solo === "1" }); }); },
     async prGuardar() {
       if (!PR.sucio || PR.ocupado) return; PR.ocupado = true; pintarDetalle();
@@ -115,11 +143,14 @@
   /** Para la página de entrada: carga lo guardado y pinta solo lo activo (si no hay nada activo, la sección no aparece). */
   window.preciosEntrada = async cont => {
     if (!cont) return;
-    const pintar = () => { const h = preciosHtml({ soloActivos: true }); cont.hidden = !h; cont.innerHTML = h ? `<div class="pr-entrada-cab"><h2>Planes y precios</h2><p>Lo esencial es gratis. Cuando quieras ir más lejos, elige tu ruta.</p></div><div class="pr-zona" data-solo="1">${h}</div>` : ""; };
+    const pintar = () => { const h = preciosHtml({ soloActivos: true }); cont.hidden = !h; cont.innerHTML = h ? `<div class="pr-entrada-cab"><h2>Tu cumbre. Tu camino. Tu próximo nivel.</h2><p>${INTRO}</p><p class="pr-lema-fin">Toda gran expedición comienza con un primer paso.</p></div><div class="pr-zona" data-solo="1">${h}</div>` : ""; };
+    // La página de entrada está fuera del detalle: sus botones (periodo y muestras) se atienden aquí
+    cont.onclick = e => { const t = e.target.closest("button[data-acc]"); if (t && !t.disabled) { e.preventDefault(); ACC[t.dataset.acc]?.(t, t.dataset.arg || ""); } };
     pintar(); try { await window.finContenidoCargar?.(); } catch { /* sin conexión */ } pintar();
   };
   window.preciosPlanHtml = () => `<div class="pr-zona" data-solo="0">${preciosHtml()}</div>` + moderarHtml();
   window.PRECIOS_BASE = BASE;
+  window.PRECIOS_INTRO = INTRO;
   /** Lo que la moderación marcó como visible, para el resumen ejecutivo del informe: [nombre, precio, cuándo se paga, lema]. */
   window.preciosActivos = () => lista().filter(x => x.activo && x.precio > 0).map(x => [x.nombre, pesos(x.precio), x.periodo === "mes" ? "al mes" : x.periodo === "anio" ? "al año" : "pago único", x.lema || (x.incluye || [])[0] || ""]);
 })();

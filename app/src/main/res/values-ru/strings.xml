@@ -1218,7 +1218,7 @@
     <string name="diag_ayuda">Если приложение закроется из‑за ошибки, оно отправит, что сломалось (версию, модель телефона и строку кода), без вашего аккаунта и содержимого. Это помогает нам исправлять ошибки.</string>
     <string name="foto_de">Фото: %1$s</string>
     <string name="foto_reportada">Изображение с жалобой</string>
-    <string name="plan_sub">Весь метод остаётся бесплатным. План «Вершина» — для тех, кто хочет пойти дальше, и он помогает SuRoute жить.</string>
+    <string name="plan_sub">Начни бесплатно и узнай, чего можно достичь с Методом Ruta a la Cima. Когда будешь готов к следующему шагу, открой продвинутые инструменты личного планирования, финансовый анализ, персональные отчёты и сопровождение, чтобы превратить цели в результаты.</string>
     <string name="plan_gratis">Бесплатно</string>
     <string name="plan_cumbre">Вершина</string>
     <string name="plan_tu_gratis">Ваш план: бесплатный</string>
@@ -3751,4 +3751,17 @@
     <string name="cu_nv_margen">Денег хватает, но копить и инвестировать почти не из чего.</string>
     <string name="cu_nv_empieza">Начни с самого тяжёлого: план действий подскажет, с чего.</string>
     <string name="cu_nv_imprevisto">Одна непредвиденная трата может выбить тебя из колеи.</string>
+    <string name="plan_eslogan">Твоя вершина. Твой путь. Твой следующий уровень.</string>
+    <string name="plan_lema_fin">Каждая большая экспедиция начинается с первого шага.</string>
+    <string name="legal_cumbre">Условия Plan Cumbre</string>
+    <string name="plan_mu_t">Посмотри, что ты получишь</string>
+    <string name="plan_mu_d">Настоящие страницы PDF-отчётов с примерными данными. Нажми, чтобы увеличить.</string>
+    <string name="plan_mu_1">Финансовое резюме</string>
+    <string name="plan_mu_2">Ступени и план действий</string>
+    <string name="plan_mu_3">Баланс и финансовая гора</string>
+    <string name="plan_mu_4">Резюме твоего Компаса</string>
+    <string name="plan_mu_5">Твой Компас 1·9·81</string>
+    <string name="plan_mu_nota">Пример с вымышленными данными. Каждый отчёт строится на твоих цифрах и твоём Компасе.</string>
+    <string name="plan_alcance">Финансовый анализ — это финансовое образование, а не профессиональная консультация.</string>
+    <string name="ib_resumen">Краткое резюме (2 страницы)</string>
 </resources>

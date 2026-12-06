@@ -1218,7 +1218,7 @@
     <string name="diag_ayuda">Si l\'app se ferme à cause d\'une erreur, elle envoie ce qui a échoué (version, modèle du téléphone et ligne de code), sans ton compte ni ton contenu. Cela nous aide à corriger.</string>
     <string name="foto_de">Photo de %1$s</string>
     <string name="foto_reportada">Image signalée</string>
-    <string name="plan_sub">Toute la méthode reste gratuite. Le Plan Sommet est pour qui veut aller plus loin, et il aide à faire vivre SuRoute.</string>
+    <string name="plan_sub">Commence gratuitement et découvre tout ce que tu peux atteindre avec la Méthode Ruta a la Cima. Quand tu seras prêt à passer à l’étape suivante, accède à des outils avancés de planification personnelle, d’analyse financière, à des rapports personnalisés et à un accompagnement pour transformer tes objectifs en résultats.</string>
     <string name="plan_gratis">Gratuit</string>
     <string name="plan_cumbre">Sommet</string>
     <string name="plan_tu_gratis">Ton plan : Gratuit</string>
@@ -3749,4 +3749,17 @@
     <string name="cu_nv_margen">Tu t’en sors, mais avec peu de marge pour épargner et investir.</string>
     <string name="cu_nv_empieza">Commence par ce qui pèse le plus : ton plan d’action te montre par où.</string>
     <string name="cu_nv_imprevisto">Un imprévu pourrait te déséquilibrer.</string>
+    <string name="plan_eslogan">Ton sommet. Ton chemin. Ton prochain niveau.</string>
+    <string name="plan_lema_fin">Toute grande expédition commence par un premier pas.</string>
+    <string name="legal_cumbre">Conditions du Plan Cumbre</string>
+    <string name="plan_mu_t">Vois ce que tu reçois</string>
+    <string name="plan_mu_d">De vraies pages des rapports PDF, avec des données d’exemple. Touche-en une pour l’agrandir.</string>
+    <string name="plan_mu_1">Résumé financier</string>
+    <string name="plan_mu_2">Paliers et plan d’action</string>
+    <string name="plan_mu_3">Bilan et montagne financière</string>
+    <string name="plan_mu_4">Résumé de ta Boussole</string>
+    <string name="plan_mu_5">Ta Boussole 1·9·81</string>
+    <string name="plan_mu_nota">Exemple avec des données fictives. Chaque rapport est fait avec tes propres chiffres et ta propre Boussole.</string>
+    <string name="plan_alcance">L’analyse financière est de l’éducation financière, pas un conseil professionnel.</string>
+    <string name="ib_resumen">Résumé (2 pages)</string>
 </resources>

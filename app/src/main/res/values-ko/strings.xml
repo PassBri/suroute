@@ -1218,7 +1218,7 @@
     <string name="diag_ayuda">앱이 오류로 닫히면 무엇이 실패했는지(버전, 휴대폰 모델, 코드 줄)를 보내요. 계정이나 내용은 포함되지 않아요. 문제 해결에 도움이 돼요.</string>
     <string name="foto_de">%1$s의 사진</string>
     <string name="foto_reportada">신고된 이미지</string>
-    <string name="plan_sub">모든 방법은 계속 무료예요. 정상 플랜은 더 멀리 가고 싶은 분을 위한 것이며, SuRoute를 지속하는 데도 도움이 돼요.</string>
+    <string name="plan_sub">무료로 시작해 Ruta a la Cima 방법으로 이룰 수 있는 모든 것을 발견하세요. 다음 단계로 나아갈 준비가 되면 고급 개인 계획 도구, 재무 분석, 맞춤 보고서, 동행 코칭으로 목표를 결과로 바꾸세요.</string>
     <string name="plan_gratis">무료</string>
     <string name="plan_cumbre">정상</string>
     <string name="plan_tu_gratis">내 플랜: 무료</string>
@@ -3749,4 +3749,17 @@
     <string name="cu_nv_margen">빠듯하게 맞추고 있지만 저축하고 투자할 여유가 적어요.</string>
     <string name="cu_nv_empieza">가장 무거운 것부터 시작하세요. 실행 계획이 어디서부터인지 알려 줘요.</string>
     <string name="cu_nv_imprevisto">예상치 못한 지출 하나로 균형이 무너질 수 있어요.</string>
+    <string name="plan_eslogan">나의 정상. 나의 길. 나의 다음 단계.</string>
+    <string name="plan_lema_fin">모든 위대한 원정은 첫걸음에서 시작돼요.</string>
+    <string name="legal_cumbre">Plan Cumbre 이용 조건</string>
+    <string name="plan_mu_t">받게 될 것을 확인하세요</string>
+    <string name="plan_mu_d">예시 데이터로 만든 PDF 보고서의 실제 페이지예요. 누르면 크게 볼 수 있어요.</string>
+    <string name="plan_mu_1">재무 핵심 요약</string>
+    <string name="plan_mu_2">단계와 실행 계획</string>
+    <string name="plan_mu_3">수지와 재무 산</string>
+    <string name="plan_mu_4">나침반 요약</string>
+    <string name="plan_mu_5">나의 1·9·81 나침반</string>
+    <string name="plan_mu_nota">가상의 데이터로 만든 예시예요. 보고서는 나의 숫자와 나의 나침반으로 만들어져요.</string>
+    <string name="plan_alcance">재무 분석은 금융 교육이며 전문 자문이 아니에요.</string>
+    <string name="ib_resumen">핵심 요약(2페이지)</string>
 </resources>
