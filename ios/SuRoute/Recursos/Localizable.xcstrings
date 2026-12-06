@@ -82849,73 +82849,150 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "المتاح لليوم"
+      "value": "المتاح من الشهر حتى هذا اليوم"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Heute verfügbar"
+      "value": "Verfügbar im Monat bis zu diesem Tag"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Available today"
+      "value": "Available this month up to this day"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Disponible del día"
+      "value": "Disponible del mes a este día"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Disponible du jour"
+      "value": "Disponible du mois jusqu’à ce jour"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "दिन का उपलब्ध"
+      "value": "इस दिन तक महीने में उपलब्ध"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Disponibile del giorno"
+      "value": "Disponibile del mese fino a oggi"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "この日の使える額"
+      "value": "この日までの今月の残り"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "이날의 가용"
+      "value": "이날까지 이번 달 남은 돈"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Disponível do dia"
+      "value": "Disponível do mês até este dia"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Свободно за день"
+      "value": "Доступно за месяц на этот день"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "当天可用"
+      "value": "本月截至当天的可用金额"
+     }
+    }
+   }
+  },
+  "cu_disp_dia_d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "خرج هذا اليوم %1$@ · دخل في الشهر %2$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Heute ausgegeben %1$@ · im Monat eingenommen %2$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Out this day %1$@ · in this month %2$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Salió este día %1$@ · entró %2$@ en el mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sorti ce jour %1$@ · entré %2$@ ce mois-ci"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "इस दिन खर्च %1$@ · महीने में आया %2$@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Uscito oggi %1$@ · entrato %2$@ nel mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "この日の支出 %1$@ · 今月の収入 %2$@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이날 나간 돈 %1$@ · 이번 달 들어온 돈 %2$@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Saiu neste dia %1$@ · entrou %2$@ no mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ушло за день %1$@ · пришло за месяц %2$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "当天支出 %1$@ · 本月收入 %2$@"
      }
     }
    }

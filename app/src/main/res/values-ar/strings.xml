@@ -1456,7 +1456,7 @@
     <string name="cu_escribe_monto">اكتب المبلغ</string>
     <string name="cu_movimientos">حركات اليوم (%1$d)</string>
     <string name="cu_sin_movs_dia">لا حركات في هذا اليوم بعد. سجّل الأولى: المبلغ وفئته يكفيان.</string>
-    <string name="cu_disp_dia">المتاح لليوم</string>
+    <string name="cu_disp_dia">المتاح من الشهر حتى هذا اليوم</string>
     <string name="cu_asi_va">هكذا يسير %1$s</string>
     <string name="cu_disponible_x">%1$s متاح</string>
     <string name="cu_mes_resumen">دخل %1$s · خرج %2$s</string>
@@ -3743,4 +3743,5 @@
     <string name="fr_leidas_t">المقروءة هذا الشهر</string>
     <string name="fr_cumbres_t">قممك في %1$d</string>
     <string name="plan_servicios_t">الخطط والخدمات · قريبًا</string>
+    <string name="cu_disp_dia_d">خرج هذا اليوم %1$s · دخل في الشهر %2$s</string>
 </resources>

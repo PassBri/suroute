@@ -1456,7 +1456,7 @@
     <string name="cu_escribe_monto">राशि लिखें</string>
     <string name="cu_movimientos">दिन के लेन-देन (%1$d)</string>
     <string name="cu_sin_movs_dia">इस दिन अभी कोई लेन-देन नहीं। पहला दर्ज करें: राशि और श्रेणी काफ़ी हैं।</string>
-    <string name="cu_disp_dia">दिन का उपलब्ध</string>
+    <string name="cu_disp_dia">इस दिन तक महीने में उपलब्ध</string>
     <string name="cu_asi_va">%1$s ऐसा चल रहा है</string>
     <string name="cu_disponible_x">%1$s उपलब्ध</string>
     <string name="cu_mes_resumen">आया %1$s · गया %2$s</string>
@@ -3739,4 +3739,5 @@
     <string name="fr_leidas_t">इस महीने पढ़े गए</string>
     <string name="fr_cumbres_t">%1$d के आपके शिखर</string>
     <string name="plan_servicios_t">योजनाएँ और सेवाएँ · जल्द आ रहा है</string>
+    <string name="cu_disp_dia_d">इस दिन खर्च %1$s · महीने में आया %2$s</string>
 </resources>

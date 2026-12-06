@@ -1458,7 +1458,7 @@
     <string name="cu_escribe_monto">Escribe el monto</string>
     <string name="cu_movimientos">Movimientos del día (%1$d)</string>
     <string name="cu_sin_movs_dia">Aún no hay movimientos este día. Anota el primero: el monto y su categoría bastan.</string>
-    <string name="cu_disp_dia">Disponible del día</string>
+    <string name="cu_disp_dia">Disponible del mes a este día</string>
     <string name="cu_asi_va">Así va %1$s</string>
     <string name="cu_disponible_x">%1$s disponible</string>
     <string name="cu_mes_resumen">Entró %1$s · salió %2$s</string>
@@ -3748,4 +3748,5 @@
     <string name="fr_leidas_t">Leídas este mes</string>
     <string name="fr_cumbres_t">Tus cumbres de %1$d</string>
     <string name="plan_servicios_t">Planes y servicios · próximamente</string>
+    <string name="cu_disp_dia_d">Salió este día %1$s · entró %2$s en el mes</string>
 </resources>

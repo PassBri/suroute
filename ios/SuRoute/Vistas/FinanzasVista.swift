@@ -275,7 +275,16 @@ struct DiaFin: View {
                     .swipeActions { Button(L("cu_quitar"), role: .destructive) { Movs.quitar(fecha, m.id) } }
                 }
                 if !movs.isEmpty {
-                    HStack { Text(L("cu_disp_dia")).fontWeight(.semibold); Spacer(); Text(Plata.texto(t.disp)).monospacedDigit().bold().foregroundStyle(t.disp < 0 ? Tema.burdeos : Tema.tinta) }
+                    // Lo disponible del mes hasta este día (lo que entró en el mes menos lo que salió hasta hoy), igual que la web y Android
+                    let acum = Movs.dias(String(fecha.prefix(7))).filter { $0 <= fecha }.reduce(into: Movs.Totales()) { a, d in for m in Movs.del(d) {
+                        switch m.t { case "ing": a.ing += m.m; case "gas": a.gas += m.m; case "aho": a.aho += m.m; case "inv": a.inv += m.m; case "gen": a.gen += m.m; default: break } } }
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(L("cu_disp_dia")).fontWeight(.semibold)
+                            Text(L("cu_disp_dia_d", Plata.texto(t.gas + t.aho + t.inv + t.gen), Plata.texto(acum.ing))).font(.caption).foregroundStyle(Tema.tintaSuave)
+                        }
+                        Spacer(); Text(Plata.texto(acum.disp)).monospacedDigit().bold().foregroundStyle(acum.disp < 0 ? Tema.burdeos : Tema.tinta)
+                    }
                 }
             }
         }

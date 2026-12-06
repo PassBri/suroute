@@ -1456,7 +1456,7 @@
     <string name="cu_escribe_monto">금액을 입력하세요</string>
     <string name="cu_movimientos">이날의 내역(%1$d)</string>
     <string name="cu_sin_movs_dia">이날은 아직 내역이 없어요. 첫 내역을 적어 보세요: 금액과 분류면 충분해요.</string>
-    <string name="cu_disp_dia">이날의 가용</string>
+    <string name="cu_disp_dia">이날까지 이번 달 남은 돈</string>
     <string name="cu_asi_va">%1$s 현황</string>
     <string name="cu_disponible_x">가용 %1$s</string>
     <string name="cu_mes_resumen">들어옴 %1$s · 나감 %2$s</string>
@@ -3739,4 +3739,5 @@
     <string name="fr_leidas_t">이번 달에 읽은 문장</string>
     <string name="fr_cumbres_t">%1$d년의 정상</string>
     <string name="plan_servicios_t">플랜과 서비스 · 곧 출시</string>
+    <string name="cu_disp_dia_d">이날 나간 돈 %1$s · 이번 달 들어온 돈 %2$s</string>
 </resources>

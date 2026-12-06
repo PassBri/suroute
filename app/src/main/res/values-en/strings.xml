@@ -1456,7 +1456,7 @@
     <string name="cu_escribe_monto">Enter the amount</string>
     <string name="cu_movimientos">Today’s entries (%1$d)</string>
     <string name="cu_sin_movs_dia">No entries for this day yet. Add the first one: the amount and its category are enough.</string>
-    <string name="cu_disp_dia">Available today</string>
+    <string name="cu_disp_dia">Available this month up to this day</string>
     <string name="cu_asi_va">How %1$s is going</string>
     <string name="cu_disponible_x">%1$s available</string>
     <string name="cu_mes_resumen">In %1$s · out %2$s</string>
@@ -3739,4 +3739,5 @@
     <string name="fr_leidas_t">Read this month</string>
     <string name="fr_cumbres_t">Your summits of %1$d</string>
     <string name="plan_servicios_t">Plans and services · coming soon</string>
+    <string name="cu_disp_dia_d">Out this day %1$s · in this month %2$s</string>
 </resources>

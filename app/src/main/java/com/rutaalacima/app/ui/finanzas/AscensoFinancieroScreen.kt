@@ -1466,8 +1466,13 @@ private fun LazyListScope.dia(f: LocalDate, libro: Libro, plata: (Double) -> Str
     }
     if (movs.isNotEmpty()) item(key = "disp") {
         Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainer).padding(14.dp)) {
-            Text(stringResource(R.string.cu_disp_dia), Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
-            Text(plata(s.disponible), fontWeight = FontWeight.SemiBold, color = if (s.disponible < 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
+            // Lo disponible del mes hasta este día (lo que entró en el mes menos lo que salió hasta hoy), igual que la web
+            val acum = Cuentas.sumar(libro.dias.filterKeys { it.startsWith("$ym-") && it <= fs }.values.flatten())
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.cu_disp_dia), fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.cu_disp_dia_d, plata(s.gas + s.aho + s.inv + s.gen), plata(acum.ing)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Text(plata(acum.disponible), fontWeight = FontWeight.SemiBold, color = if (acum.disponible < 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
         }
     }
     item(key = "cifras") { CifrasCuentas(s, plata) }

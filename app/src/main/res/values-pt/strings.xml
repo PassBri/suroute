@@ -1456,7 +1456,7 @@
     <string name="cu_escribe_monto">Digite o valor</string>
     <string name="cu_movimientos">Lançamentos do dia (%1$d)</string>
     <string name="cu_sin_movs_dia">Ainda não há lançamentos neste dia. Anote o primeiro: o valor e a categoria bastam.</string>
-    <string name="cu_disp_dia">Disponível do dia</string>
+    <string name="cu_disp_dia">Disponível do mês até este dia</string>
     <string name="cu_asi_va">Assim vai %1$s</string>
     <string name="cu_disponible_x">%1$s disponível</string>
     <string name="cu_mes_resumen">Entrou %1$s · saiu %2$s</string>
@@ -3739,4 +3739,5 @@
     <string name="fr_leidas_t">Lidas este mês</string>
     <string name="fr_cumbres_t">Seus cumes de %1$d</string>
     <string name="plan_servicios_t">Planos e serviços · em breve</string>
+    <string name="cu_disp_dia_d">Saiu neste dia %1$s · entrou %2$s no mês</string>
 </resources>

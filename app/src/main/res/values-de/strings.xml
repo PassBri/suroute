@@ -1456,7 +1456,7 @@
     <string name="cu_escribe_monto">Gib den Betrag ein</string>
     <string name="cu_movimientos">Buchungen des Tages (%1$d)</string>
     <string name="cu_sin_movs_dia">An diesem Tag noch keine Buchung. Erfasse die erste: Betrag und Kategorie genügen.</string>
-    <string name="cu_disp_dia">Heute verfügbar</string>
+    <string name="cu_disp_dia">Verfügbar im Monat bis zu diesem Tag</string>
     <string name="cu_asi_va">So läuft der %1$s</string>
     <string name="cu_disponible_x">%1$s verfügbar</string>
     <string name="cu_mes_resumen">Rein %1$s · raus %2$s</string>
@@ -3739,4 +3739,5 @@
     <string name="fr_leidas_t">Diesen Monat gelesen</string>
     <string name="fr_cumbres_t">Deine Gipfel %1$d</string>
     <string name="plan_servicios_t">Pläne und Leistungen · demnächst</string>
+    <string name="cu_disp_dia_d">Heute ausgegeben %1$s · im Monat eingenommen %2$s</string>
 </resources>

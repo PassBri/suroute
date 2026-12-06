@@ -1456,7 +1456,7 @@
     <string name="cu_escribe_monto">请输入金额</string>
     <string name="cu_movimientos">当天记录（%1$d）</string>
     <string name="cu_sin_movs_dia">这一天还没有记录。添加第一条：金额和类别就够了。</string>
-    <string name="cu_disp_dia">当天可用</string>
+    <string name="cu_disp_dia">本月截至当天的可用金额</string>
     <string name="cu_asi_va">%1$s 的情况</string>
     <string name="cu_disponible_x">可用 %1$s</string>
     <string name="cu_mes_resumen">流入 %1$s · 流出 %2$s</string>
@@ -3739,4 +3739,5 @@
     <string name="fr_leidas_t">本月已读</string>
     <string name="fr_cumbres_t">%1$d 年的山峰</string>
     <string name="plan_servicios_t">方案与服务 · 即将推出</string>
+    <string name="cu_disp_dia_d">当天支出 %1$s · 本月收入 %2$s</string>
 </resources>

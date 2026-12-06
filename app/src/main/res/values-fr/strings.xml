@@ -1456,7 +1456,7 @@
     <string name="cu_escribe_monto">Saisis le montant</string>
     <string name="cu_movimientos">Mouvements du jour (%1$d)</string>
     <string name="cu_sin_movs_dia">Pas encore de mouvement ce jour. Note le premier : le montant et sa catégorie suffisent.</string>
-    <string name="cu_disp_dia">Disponible du jour</string>
+    <string name="cu_disp_dia">Disponible du mois jusqu’à ce jour</string>
     <string name="cu_asi_va">Où en est %1$s</string>
     <string name="cu_disponible_x">%1$s disponible</string>
     <string name="cu_mes_resumen">Entré %1$s · sorti %2$s</string>
@@ -3739,4 +3739,5 @@
     <string name="fr_leidas_t">Lues ce mois-ci</string>
     <string name="fr_cumbres_t">Tes sommets de %1$d</string>
     <string name="plan_servicios_t">Formules et services · bientôt</string>
+    <string name="cu_disp_dia_d">Sorti ce jour %1$s · entré %2$s ce mois-ci</string>
 </resources>

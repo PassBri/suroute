@@ -1456,7 +1456,7 @@
     <string name="cu_escribe_monto">金額を入力してください</string>
     <string name="cu_movimientos">この日の記録（%1$d）</string>
     <string name="cu_sin_movs_dia">この日の記録はまだありません。最初の1件を：金額とカテゴリだけで十分です。</string>
-    <string name="cu_disp_dia">この日の使える額</string>
+    <string name="cu_disp_dia">この日までの今月の残り</string>
     <string name="cu_asi_va">%1$s の状況</string>
     <string name="cu_disponible_x">使える額 %1$s</string>
     <string name="cu_mes_resumen">入 %1$s・出 %2$s</string>
@@ -3739,4 +3739,5 @@
     <string name="fr_leidas_t">今月読んだフレーズ</string>
     <string name="fr_cumbres_t">%1$d年の頂</string>
     <string name="plan_servicios_t">プランとサービス · 近日公開</string>
+    <string name="cu_disp_dia_d">この日の支出 %1$s · 今月の収入 %2$s</string>
 </resources>

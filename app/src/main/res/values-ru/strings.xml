@@ -1456,7 +1456,7 @@
     <string name="cu_escribe_monto">Введи сумму</string>
     <string name="cu_movimientos">Записи дня (%1$d)</string>
     <string name="cu_sin_movs_dia">В этот день записей пока нет. Добавь первую: хватит суммы и категории.</string>
-    <string name="cu_disp_dia">Свободно за день</string>
+    <string name="cu_disp_dia">Доступно за месяц на этот день</string>
     <string name="cu_asi_va">Как идёт %1$s</string>
     <string name="cu_disponible_x">свободно %1$s</string>
     <string name="cu_mes_resumen">Пришло %1$s · ушло %2$s</string>
@@ -3741,4 +3741,5 @@
     <string name="fr_leidas_t">Прочитано в этом месяце</string>
     <string name="fr_cumbres_t">Ваши вершины %1$d года</string>
     <string name="plan_servicios_t">Планы и услуги · скоро</string>
+    <string name="cu_disp_dia_d">Ушло за день %1$s · пришло за месяц %2$s</string>
 </resources>

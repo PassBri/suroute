@@ -443,6 +443,8 @@ DET["finanzas.m"] = arg => {
       ${filas.length ? grafica(filas) + tablaPeriodos(filas, "Día", t) : `<p class="suave">Aún no hay movimientos en ${MESES[m - 1]}.</p>`}`) +
     (window.hitosHoja?.(ym, `Hitos de ${MESES[m - 1]}`) || "") + fijosHoja(ym) + (window.bolsosHoja?.(ym, t) || "") + mochilas(t) + porCategoria(t), "max-width:980px");
 };
+/** Lo disponible del mes hasta ese día (lo que entró en el mes menos lo que salió hasta ese día): un gasto del día no se mira solo. */
+const dispHasta = f => sumar(diasConMovs().filter(d => d.startsWith(f.slice(0, 7)) && d <= f).flatMap(movsDe));
 DET["finanzas.d"] = f => {
   if (window.finBloqueado?.()) return pantallaBloqueo();
   const d = deIso(f), a = d.getFullYear(), m = d.getMonth() + 1, ym = ymDe(a, m), movs = movsDe(f), s = sumar(movs), mes = totalesDe(ym + "-");
@@ -468,9 +470,10 @@ DET["finanzas.d"] = f => {
           <td class="cada-mes">${x.ag ? "" : `<label class="rep-tog" title="${x.prog ? "Programado: cuenta el día que llegue" : `Se repite cada mes el día ${d.getDate()}`}"><input type="checkbox" ${x.fx ? "checked" : ""} data-acc-change="ascRepite" data-arg="${f}|${x.id}" aria-label="Se repite cada mes el día ${d.getDate()}${x.prog ? " · programado: cuenta el día que llegue" : ""}">${ic("repetir")}</label>`}</td>
           <td class="acc-mov">${x.ag ? "" : `<button class="rb${x.r?.length ? " con" : ""}" data-acc="ascRecibos" data-arg="${f}|${x.id}" aria-label="Recibos (${x.r?.length || 0})" title="Recibos">${ic("adjunto")}${x.r?.length ? `<small>${x.r.length}</small>` : ""}</button>`}${`<button class="rb" data-acc="ascDuplicar" data-arg="${f}|${x.id}" aria-label="Duplicar al mes siguiente" title="Duplicar al mes siguiente">${ic("copiar")}</button>`}<button class="rb" data-acc="ascBorrar" data-arg="${f}|${x.id}" aria-label="Quitar este movimiento">${ic("borrar")}</button></td></tr>`).join("")
           : `<tr><td colspan="7" class="suave" style="padding:14px">Aún no hay movimientos este día. Anota el primero arriba: el monto y su categoría bastan.${window.avisoFijosAntes ? avisoFijosAntes(ym) : ""}</td></tr>`}
-      </tbody>${movs.length ? `<tfoot><tr><th colspan="4" scope="row">Disponible del día</th><td class="num ${s.disp < 0 ? "neg" : ""}">${plata(s.disp)}</td><td></td><td></td></tr></tfoot>` : ""}</table></div>`) +
+      </tbody>${movs.length ? `<tfoot>${(() => { const ac = dispHasta(f), sale = s.gas + s.aho + s.inv + s.gen; return `${sale > 0 ? `<tr class="t-dia"><th colspan="4" scope="row">Salió este día</th><td class="num">${plata(sale)}</td><td></td><td></td></tr>` : ""}
+        <tr><th colspan="4" scope="row">Disponible del mes a este día <small class="suave">entró ${plata(ac.ing)} en ${MESES[m - 1]}</small></th><td class="num ${ac.disp < 0 ? "neg" : ""}">${plata(ac.disp)}</td><td></td><td></td></tr>`; })()}</tfoot>` : ""}</table></div>`) +
     (window.hitosHoja?.(f, "Hitos de este día") || window.hitoBoton?.(f) || "") +
-    cifras(s) +
+    cifras({ ...s, disp: dispHasta(f).disp }) +
     `<button class="hoja asc-sube" data-sel="m:${ym}"><span>Así va ${MESES[m - 1]}</span><b class="${mes.disp < 0 ? "neg" : ""}">${plata(mes.disp)} disponible</b><small>Entró ${plata(mes.ing)} · salió ${plata(mes.gas + mes.aho + mes.inv + mes.gen)}</small>${ic("der")}</button>`, "max-width:980px");
 };
 /** La moneda en la que llevas tus cuentas. */
@@ -486,7 +489,7 @@ LISTAS.finanzas = () => {
   const hoyI = iso(hoyFecha()), ym = hoyI.slice(0, 7), a = new Date().getFullYear(), hoyS = sumar(movsDe(hoyI)), mesS = totalesDe(ym + "-");
   const anios = [...new Set([...diasConMovs().map(f => Number(f.slice(0, 4))), a])].sort((x, y) => y - x);
   let h = cabLista("Ascenso financiero", { buscar: false }) + `<div class="items">`;
-  h += item("d:" + hoyI, av(hoyFecha().getDate(), "var(--ok)"), "Hoy", "", hoyS.n ? `${hoyS.n} ${hoyS.n === 1 ? "movimiento" : "movimientos"} · ${plata(hoyS.disp)}` : "Anota lo que entró y salió");
+  h += item("d:" + hoyI, av(hoyFecha().getDate(), "var(--ok)"), "Hoy", "", hoyS.n ? `${hoyS.n} ${hoyS.n === 1 ? "movimiento" : "movimientos"} · ${plata(dispHasta(hoyI).disp)} del mes` : "Anota lo que entró y salió");
   h += item("m:" + ym, av(MES_C[hoyFecha().getMonth()], "var(--ok)"), mayus(MESES[hoyFecha().getMonth()]), "", `${plata(mesS.disp)} disponible`);
   h += item("b", av(ic("plata"), "var(--ok)"), "Balance general", "", `Todos tus años · ${plata(sumar(diasConMovs().flatMap(movsDe)).construido)} construidos`);
   const sf = window.saludDe ? saludDe("") : null;
