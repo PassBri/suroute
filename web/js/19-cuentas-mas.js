@@ -1376,6 +1376,12 @@ function informeFinanciero(opc = {}) {
       .ej-prio li:before{content:counter(p);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#6B2A1A;color:#fff;font:600 14px "Roboto Serif",Georgia,serif}
       .ej-prio small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#5A666B}.ej-prio b{display:block;font-size:14px;margin:1px 0}.ej-prio span{display:block;font-size:12px}.ej-prio em{display:block;font-style:normal;font-size:12px;color:#1D4535;margin-top:4px}
       .ej-bien{font-size:12.5px;margin:10px 0 0}.ej-planes{margin-top:14px;padding:10px 12px;border-radius:12px;background:#FBF1DC;display:grid;gap:3px;font-size:12px}.ej-planes>b{font:600 13px "Roboto Serif",Georgia,serif;color:#6B2A1A}
+      .ej-inds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ej-ind{position:relative;padding:6px 8px 6px 10px;border-radius:8px;background:#F5F7F8;border-left:3px solid #C9C2B8;font-size:10.5px;line-height:1.3;break-inside:avoid}
+      .ej-ind span{display:block;color:#5A666B;padding-right:52px;min-height:2.6em}.ej-ind b{display:block;font-size:14px;margin-top:1px}.ej-ind small{display:block;color:#5A666B;font-size:9.5px}.ej-ind .pill{position:absolute;top:5px;right:5px;font-size:8.5px;padding:1px 6px}
+      .ej .caja3{margin:8px 0}.ej .caja3 .kpi{padding:5px 10px}.ej .caja3 .kpi b{font-size:13px}.ej .caja3 small{font-size:9.5px}
+      .ej .ej-h{margin:12px 0 6px}.ej .ej-prio{gap:6px}.ej .ej-prio li{padding:7px 10px}.ej .ej-prio b{font-size:13px}.ej .ej-prio span,.ej .ej-prio em{font-size:11px}
+      .ej .anillo{width:120px;height:120px}.ej-cab{grid-template-columns:130px 1fr!important}.ej-tit{margin-bottom:8px!important}
+      .ej-ok{border-color:#1E7B4A}.ej-medio{border-color:#B7791F}.ej-bajo{border-color:#B3261E}
       .ej-cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ej-cf{padding:8px 10px;border-radius:10px;background:#F5F7F8;border-left:3px solid #C9C2B8}.ej-cf span{display:block;font-size:11px;color:#5A666B}.ej-cf b{font-size:15px}.ej-cf small{display:block;font-size:10.5px;color:#5A666B}
       .ej-ing{border-color:#3E5868}.ej-gas{border-color:#C9A24A}.ej-aho{border-color:#1E7B4A}.ej-inv{border-color:#2E7D52}.ej-gen{border-color:#86683A}.ej-lib{border-color:#6B2A1A}.ej-h small{font:400 11px Roboto,sans-serif;color:#5A666B;margin-left:6px}.ej-neto{grid-template-columns:1fr 1fr!important}
       .ej-fin{break-after:page}.isf-f{font-size:11.5px;color:#5A666B;margin:4px 0 8px}
@@ -1457,13 +1463,11 @@ function informeFinanciero(opc = {}) {
       const pa = window.preciosActivos ? preciosActivos().slice(0, 4) : [];
       return `<section class="ej"><h2 class="ej-tit">Resumen ejecutivo <small>Dónde estás y qué hacer primero, en un minuto</small></h2><div class="ej-cab"><div>${anillo}</div><div><span class="nivel" style="background:${nivelColor}">${r.nivel[0]}</span><p>${r.nivel[1]}</p>
           <div class="kpis ej-neto"><div class="kpi"><span>Patrimonio neto</span><b class="${r.neto < 0 ? "neg" : ""}">${plata(r.neto)}</b></div><div class="kpi"><span>Periodo</span><b>${r.nMeses} ${r.nMeses === 1 ? "mes" : "meses"}</b></div></div></div></div>
-        <h3 class="ej-h">Tu dinero en cifras <small>promedio al mes · % de lo que entra · total del periodo</small></h3>
-        <div class="ej-cifras">${[["Ingresos", r.s.ing, "ing"], ["Gastos", r.s.gas, "gas"], ["Ahorro", r.s.aho, "aho"], ["Inversión", r.s.inv, "inv"], ["Dar", r.s.gen || 0, "gen"], ["Libre", flujo, "lib"]].map(([t, v, k]) =>
-          `<div class="ej-cf ej-${k}"><span>${t}</span><b class="${v < 0 ? "neg" : ""}">${plata(Math.round(v / r.nMeses))}</b><small>${k === "ing" ? "100 %" : Math.round(v / (r.s.ing || 1) * 100) + " %"} · ${plata(Math.round(v))}</small></div>`).join("")}</div>
+        <h3 class="ej-h">Tus indicadores <small>valor · meta · estado</small></h3>
+        <div class="ej-inds">${r.ind.filter(x => !x.negocio).map(x => `<div class="ej-ind ej-${x.estado}"><span>${x.nombre}</span><b>${x.valor}</b><small>${x.metaTxt ? "Meta: " + x.metaTxt : "&nbsp;"}</small>${x.estado !== "na" ? pill(x.estado) : ""}</div>`).join("")}</div>
         ${caja}
         <h3 class="ej-h">Tus tres prioridades</h3>
         ${prios.length ? `<ol class="ej-prio">${prios.map(p => `<li><div><small>${esc(p.dim)} · ${esc(p.nivel)}</small><b>${p.t}</b>${p.dato ? `<span>${p.dato}${p.meta ? ` · ${p.meta}` : ""}</span>` : p.meta ? `<span>${p.meta}</span>` : ""}${p.como ? `<em>${p.como}</em>` : ""}</div></li>`).join("")}</ol>` : `<p>Todo está en su meta: mantén lo que haces y sube tu inversión poco a poco.</p>`}
-        ${buenos.length ? `<p class="ej-bien"><b>Lo que ya haces bien:</b> ${buenos.slice(0, 3).map(x => `${x.nombre} (${x.valor})`).join(" · ")}.</p>` : ""}
         ${e?.revision ? `<p class="ej-bien"><b>Próxima revisión:</b> ${e.revision}. Tus finanzas mes a mes están en la página siguiente.</p>` : ""}
         ${pa.length ? `<div class="ej-planes"><b>Si quieres acompañamiento</b>${pa.map(([n, p, c, l]) => `<span><b>${esc(n)}</b> ${p} ${c}${l ? ` · <small>${esc(l)}</small>` : ""}</span>`).join("")}</div>` : ""}
       </section>`; };

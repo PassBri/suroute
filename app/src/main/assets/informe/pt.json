@@ -313,7 +313,7 @@
 "firma": "Nos vemos no cume.",
 "lemaRuta": "Sua vida é a montanha.<br>Cada dia é um passo.<br>O cume é o seu propósito.",
 "lemaFin": "Cada moeda é um passo.<br>Sua liberdade financeira<br>é um cume.",
-"msjBrujula": "O que você escreveu nesta Bússola não é uma lista: é o mapa de quem você está decidindo ser. Volte a ela toda semana, celebre cada passo conquistado e, se um trecho se cobrir de névoa, dê apenas o próximo passo. Nenhum cume se alcança de um salto; alcança-se sem parar de caminhar.",
+"msjBrujula": "Não se trata simplesmente de alcançar um cume, mas de compreender para que alcançá-lo, em quem devemos nos tornar durante o caminho e o que podemos oferecer ao mundo depois de conquistá-lo.",
 "msjFin": "Estes números não definem você: eles orientam. Revise-os todo mês, pague primeiro ao seu futuro, saia das dívidas que só custam e deixe seu dinheiro trabalhar pelos seus sonhos. A liberdade financeira não chega de um salto; constrói-se com pequenas decisões, repetidas com constância.",
 "msjReg": "O que se anota pode ser visto, e o que se vê pode ser mudado. Revise para onde foi o seu dinheiro, celebre o que poupou e investiu e escolha um único ajuste para o próximo período.",
 "msjRuta": "Este relatório é uma foto do seu caminho, não um julgamento. Veja o que funcionou e repita; veja o que custou e ajuste o passo. O que se registra pode melhorar, e o que melhora um pouco a cada dia vira cume.",
@@ -336,7 +336,8 @@
 "ahoInv": "Poupança e investimento",
 "infRuta": "Relatório de Minha rota",
 "miDia": "Meu dia",
-"miCumbre": "Meu cume"
+"miCumbre": "Meu cume",
+"lemaCumbre": "Não defina apenas metas. Escolha o seu cume."
 },
 "bru": {
 "sobre": "Relatório de progresso",
@@ -523,6 +524,8 @@
 "soloResumen": "Só o resumo executivo",
 "resumen2": "Resumo executivo (2 páginas)",
 "pieFin": "Resumo executivo de {n} · {p} · {f}. A análise completa traz cada indicador, a rubrica, suas dívidas e seu plano de ação. É educação financeira, não assessoria profissional.",
-"pieBru": "Resumo executivo · {p} · {f}. O relatório completo traz cada acampamento, suas submetas, o plano de ação, sua carta e suas assinaturas."
+"pieBru": "Resumo executivo · {p} · {f}. O relatório completo traz cada acampamento, suas submetas, o plano de ação, sua carta e suas assinaturas.",
+"inds": "Seus indicadores",
+"indsSub": "valor · meta · estado"
 }
 }

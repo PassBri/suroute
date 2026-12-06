@@ -313,7 +313,7 @@
 "firma": "See you at the summit.",
 "lemaRuta": "Your life is the mountain.<br>Every day is a step.<br>The summit is your purpose.",
 "lemaFin": "Every coin is a step.<br>Your financial freedom<br>is a summit.",
-"msjBrujula": "What you wrote in this Compass is not a list: it is the map of who you are deciding to be. Come back to it every week, celebrate every step you win and, if a stretch is covered in fog, take only the next step. No summit is reached in one leap; it is reached by never stopping walking.",
+"msjBrujula": "It's not simply about reaching a summit, but about understanding why we reach it, who we must become along the way, and what we can give the world after conquering it.",
 "msjFin": "These numbers do not define you: they guide you. Review them every month, pay your future first, get out of the debts that only cost you and let your money work for your dreams. Financial freedom does not come in one leap; it is built with small decisions, repeated with consistency.",
 "msjReg": "What gets written down can be looked at, and what gets looked at can be changed. Review where your money went, celebrate what you saved and invested, and choose one single adjustment for the next period.",
 "msjRuta": "This report is a snapshot of your path, not a judgment. Look at what worked and repeat it; look at what was hard and adjust your pace. What gets recorded can be improved, and what improves a little every day becomes a summit.",
@@ -336,7 +336,8 @@
 "ahoInv": "Savings and investment",
 "infRuta": "My route report",
 "miDia": "My day",
-"miCumbre": "My summit"
+"miCumbre": "My summit",
+"lemaCumbre": "Don't just set goals. Choose your summit."
 },
 "bru": {
 "sobre": "Progress report",
@@ -523,6 +524,8 @@
 "soloResumen": "Executive summary only",
 "resumen2": "Executive summary (2 pages)",
 "pieFin": "Executive summary for {n} · {p} · {f}. The full analysis includes every indicator, the rubric, your debts and your action plan. It's financial education, not professional advice.",
-"pieBru": "Executive summary · {p} · {f}. The full report includes every camp, its sub-goals, the action plan, your letter and your signatures."
+"pieBru": "Executive summary · {p} · {f}. The full report includes every camp, its sub-goals, the action plan, your letter and your signatures.",
+"inds": "Your indicators",
+"indsSub": "value · target · status"
 }
 }

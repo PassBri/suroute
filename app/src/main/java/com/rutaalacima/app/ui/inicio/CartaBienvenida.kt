@@ -119,7 +119,8 @@ fun CartaBienvenidaScreen(onTerminar: () -> Unit) {
             alcance.launch { delay(520); abierta = true }
         }
     }
-    val parrafos = listOf(R.string.carta_p1, R.string.carta_p2, R.string.carta_p3, R.string.carta_p4, R.string.carta_p5)
+    // Antes de «Guarda esta carta», la frase central de Ruta a la Cima: para qué la cumbre, en quién convertirse y qué aportar
+    val parrafos = listOf(R.string.carta_p1, R.string.carta_p2, R.string.carta_p3, R.string.carta_p4, R.string.carta_proposito, R.string.carta_p5)
 
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.TopCenter) {
         Column(
@@ -203,6 +204,9 @@ private fun Carta(parrafos: List<Int>) {
             SelloDeCera(progreso = 0f, semilla = 0L, modifier = Modifier.size(52.dp))
             Spacer(Modifier.height(6.dp))
             Text(stringResource(R.string.app_name).uppercase() + " · " + stringResource(R.string.lema).uppercase(), fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, letterSpacing = 3.sp, color = MaterialTheme.colorScheme.primary)
+            // El lema: no solo metas, una cumbre
+            Text(stringResource(R.string.lema_cumbre), fontFamily = FontFamily.Serif, fontStyle = FontStyle.Italic, style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
             Spacer(Modifier.height(14.dp))
             androidx.compose.material3.HorizontalDivider()
         }

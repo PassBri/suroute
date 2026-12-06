@@ -407,7 +407,7 @@ async function informeBrujula({ resumen = false } = {}) {
     </div>
     <!-- Contraportada: el mismo mapa en burdeos y un mensaje para seguir subiendo -->
     ${htmlContra({ logo, sobre: "Sigue subiendo", lema: "Tu vida es la montaña.<br>Cada día es un paso.<br>La cumbre es tu propósito.",
-      msj: "Lo que escribiste en esta Brújula no es una lista: es el mapa de quien estás decidiendo ser. Vuelve a ella cada semana, celebra cada paso ganado y, si un tramo se cubre de niebla, da solo el siguiente paso. Ninguna cumbre se alcanza de un salto; se alcanza sin dejar de caminar.",
+      msj: "No se trata simplemente de alcanzar una cumbre, sino de comprender para qué alcanzarla, en quién debemos convertirnos durante el camino y qué podemos aportar al mundo después de conquistarla.",
       firma: "Nos vemos en la cumbre." })}
     </div></body></html>`;
 }

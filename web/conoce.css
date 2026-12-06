@@ -268,3 +268,12 @@ section { padding: clamp(64px, 9vw, 120px) max(20px, calc((100% - var(--ancho)) 
   .como-ruta li, .como-ruta li:nth-child(n) { margin-top: 0; }
   .como-ruta::before { left: 41px; right: auto; top: 22px; bottom: 22px; height: auto; width: 0; border-top: 0; border-left: 2px dashed color-mix(in srgb, var(--oro) 55%, transparent); transform: none; }
 }
+
+/* El lema y la frase central de Ruta a la Cima */
+.lema-cumbre { margin: 0 0 .6em; font: italic 600 clamp(1rem, 1.5vw, 1.15rem)/1.3 var(--font-titulo); color: var(--burdeos); letter-spacing: .01em; }
+.proposito { padding: clamp(40px, 7vw, 88px) 16px; background: var(--burdeos-suave); }
+.proposito blockquote { max-width: 46rem; margin: 0 auto; text-align: center; }
+.proposito blockquote p { margin: 0; font: 500 clamp(1.3rem, 2.6vw, 2rem)/1.4 var(--font-titulo); color: var(--tinta); text-wrap: balance; }
+.proposito em { font-style: italic; color: var(--burdeos); }
+.proposito footer { margin-top: 1rem; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--oro); }
+.proposito blockquote::before { content: ""; display: block; width: 48px; height: 2px; margin: 0 auto 1.4rem; background: var(--oro); }

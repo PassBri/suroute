@@ -526,15 +526,13 @@ object InformeFinanciero {
             append("<span class=\"nivel\" style=\"background:$nivelColor\">${esc(nivel?.let { ctx.getString(it.first) } ?: "")}</span><p>${esc(nivelDesc(ctx, r) ?: "")}</p><div class=\"kpis ej-neto\">")
             append("<div class=\"kpi\"><span>${esc(tx.ej("neto"))}</span><b>${neg(Math.round(r.neto).toDouble())}</b></div><div class=\"kpi\"><span>${esc(tx.ej("periodo"))}</span><b>${esc(if (r.meses == 1) tx.ej("unMes") else tx.ej("nMeses", "n" to r.meses))}</b></div>")
             append("</div></div></div>")
-            // Tu dinero en cifras: ingresos, gastos, ahorro, inversión, dar y lo libre (promedio al mes, % de lo que entra y total del periodo)
-            append("<h3 class=\"ej-h\">${esc(tx.ej("cifras"))} <small>${esc(tx.ej("cifrasSub"))}</small></h3><div class=\"ej-cifras\">")
-            listOf(Triple("cIng", r.suma.ing, "ing"), Triple("cGas", r.suma.gas, "gas"), Triple("cAho", r.suma.aho, "aho"), Triple("cInv", r.suma.inv, "inv"), Triple("cGen", r.suma.gen, "gen"), Triple("cLib", r.flujoNeto, "lib")).forEach { (k, v, c) ->
-                val pc = if (c == "ing") "100 %" else "${Math.round(v / r.suma.ing.coerceAtLeast(1.0) * 100)} %"
-                append("<div class=\"ej-cf ej-$c\"><span>${esc(tx.ej(k))}</span><b>${neg(Math.round(r.mensual(v)).toDouble())}</b><small>$pc · ${plata(Math.round(v).toDouble())}</small></div>") }
+            // Tus indicadores: valor, meta y estado de cada uno (las cifras mes a mes van en la página 2)
+            append("<h3 class=\"ej-h\">${esc(tx.ej("inds"))} <small>${esc(tx.ej("indsSub"))}</small></h3><div class=\"ej-inds\">")
+            r.indicadores.filter { it.clave !in Salud.NEGOCIO }.forEach { x -> val mt = meta(ctx, x.clave)
+                append("<div class=\"ej-ind ej-${when (x.estado) { Salud.Estado.OK -> "ok"; Salud.Estado.MEDIO -> "medio"; Salud.Estado.BAJO -> "bajo"; else -> "na" }}\"><span>${esc(nomInd(x.clave))}</span><b>${esc(valor(ctx, x))}</b><small>${if (mt.isNotEmpty()) esc(tx.t("metaDe", "m" to mt)) else "&nbsp;"}</small>${if (x.estado != Salud.Estado.NA) pill(x.estado) else ""}</div>") }
             append("</div>").append(caja).append("<h3 class=\"ej-h\">${esc(tx.ej("prio"))}</h3>")
             if (prios.isEmpty()) append("<p>${esc(tx.ej("todo"))}</p>")
             else append("<ol class=\"ej-prio\">" + prios.joinToString("") { p -> "<li><div><small>${esc(p.dim)} · ${esc(p.nivel)}</small><b>${esc(p.t)}</b>${if (p.dato.isNotBlank()) "<span>${esc(p.dato)}</span>" else ""}${if (p.como.isNotBlank()) "<em>${if (p.como.contains('<')) p.como else esc(p.como)}</em>" else ""}</div></li>" } + "</ol>")
-            if (buenos.isNotEmpty()) append("<p class=\"ej-bien\"><b>${esc(tx.ej("bien"))}</b> ${buenos.take(3).joinToString(" · ") { "${esc(nomInd(it.clave))} (${esc(valor(ctx, it))})" }}.</p>")
             dx0?.revision?.takeIf { it.isNotBlank() }?.let { append("<p class=\"ej-bien\"><b>${esc(tx.ej("rev"))}</b> ${esc(it)}. ${esc(tx.ej("revSig"))}</p>") }
             planesActivos(ctx, tx).takeIf { it.isNotEmpty() }?.let { pa -> append("<div class=\"ej-planes\"><b>${esc(tx.ej("planes"))}</b>" + pa.joinToString("") { "<span>$it</span>" } + "</div>") }
             append("</section><div class=\"ej-fin\"></div>")

@@ -440,19 +440,17 @@ enum InformeFin {
             let nm = Int(m)
             ejecutivo += "<div class=\"kpi\"><span>\(esc(ej("neto")))</span><b>\(neg(r.neto.rounded()))</b></div><div class=\"kpi\"><span>\(esc(ej("periodo")))</span><b>\(esc(nm == 1 ? ej("unMes") : ej("nMeses", ["n": nm])))</b></div>"
             ejecutivo += "</div></div></div>"
-            // Tu dinero en cifras: ingresos, gastos, ahorro, inversión, dar y lo libre (promedio al mes, % de lo que entra y total del periodo)
-            ejecutivo += "<h3 class=\"ej-h\">\(esc(ej("cifras"))) <small>\(esc(ej("cifrasSub")))</small></h3><div class=\"ej-cifras\">"
-            let cifras: [(String, Double, String)] = [("cIng", r.ing, "ing"), ("cGas", det?.gas ?? 0, "gas"), ("cAho", det?.aho ?? 0, "aho"), ("cInv", det?.inv ?? 0, "inv"), ("cGen", det?.gen ?? 0, "gen"), ("cLib", r.ing - r.egresos, "lib")]
-            for (k, v, c) in cifras {
-                let pc = c == "ing" ? "100 %" : "\(Int((v / max(1, r.ing) * 100).rounded())) %"
-                ejecutivo += "<div class=\"ej-cf ej-\(c)\"><span>\(esc(ej(k)))</span><b>\(neg((v / m).rounded()))</b><small>\(pc) · \(Plata.texto(v.rounded()))</small></div>"
+            // Tus indicadores: valor, meta y estado de cada uno (las cifras mes a mes van en la página 2)
+            ejecutivo += "<h3 class=\"ej-h\">\(esc(ej("inds"))) <small>\(esc(ej("indsSub")))</small></h3><div class=\"ej-inds\">"
+            for x in r.indicadores {
+                let mt = meta(x.clave), cls = x.estado == .ok ? "ok" : x.estado == .medio ? "medio" : x.estado == .bajo ? "bajo" : "na"
+                ejecutivo += "<div class=\"ej-ind ej-\(cls)\"><span>\(esc(nomInd(x.clave)))</span><b>\(esc(SaludFin.valor(x)))</b><small>\(mt.isEmpty ? "&nbsp;" : esc(t("metaDe", ["m": mt])))</small>\(x.estado != .na ? pill(x.estado) : "")</div>"
             }
             ejecutivo += "</div>" + caja + "<h3 class=\"ej-h\">\(esc(ej("prio")))</h3>"
             if prios.isEmpty { ejecutivo += "<p>\(esc(ej("todo")))</p>" }
             else { ejecutivo += "<ol class=\"ej-prio\">" + prios.map { p in
                 let como = p.4.hasPrefix("\u{1}") ? String(p.4.dropFirst()) : esc(p.4)
                 return "<li><div><small>\(esc(p.0)) · \(esc(p.1))</small><b>\(esc(p.2))</b>\(p.3.isEmpty ? "" : "<span>\(esc(p.3))</span>")\(como.isEmpty ? "" : "<em>\(como)</em>")</div></li>" }.joined() + "</ol>" }
-            if !buenos.isEmpty { ejecutivo += "<p class=\"ej-bien\"><b>\(esc(ej("bien")))</b> " + buenos.prefix(3).map { "\(esc(nomInd($0.clave))) (\(esc(SaludFin.valor($0))))" }.joined(separator: " · ") + ".</p>" }
             if let rv = dx0?.revision, !rv.isEmpty { ejecutivo += "<p class=\"ej-bien\"><b>\(esc(ej("rev")))</b> \(esc(rv)). \(esc(ej("revSig")))</p>" }
             ejecutivo += "</section><div class=\"ej-fin\"></div>"
         }

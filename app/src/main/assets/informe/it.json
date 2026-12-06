@@ -313,7 +313,7 @@
 "firma": "Ci vediamo in vetta.",
 "lemaRuta": "La tua vita è la montagna.<br>Ogni giorno è un passo.<br>La vetta è il tuo scopo.",
 "lemaFin": "Ogni moneta è un passo.<br>La tua libertà finanziaria<br>è una vetta.",
-"msjBrujula": "Ciò che hai scritto in questa Bussola non è un elenco: è la mappa di chi stai decidendo di essere. Torna a lei ogni settimana, festeggia ogni passo conquistato e, se un tratto si copre di nebbia, fai solo il passo successivo. Nessuna vetta si raggiunge con un salto; si raggiunge senza smettere di camminare.",
+"msjBrujula": "Non si tratta semplicemente di raggiungere una vetta, ma di capire perché raggiungerla, chi dobbiamo diventare lungo il cammino e cosa possiamo dare al mondo dopo averla conquistata.",
 "msjFin": "Questi numeri non ti definiscono: ti orientano. Rivedili ogni mese, paga prima il tuo futuro, esci dai debiti che costano soltanto e lascia che il tuo denaro lavori per i tuoi sogni. La libertà finanziaria non arriva con un salto; si costruisce con piccole decisioni ripetute con costanza.",
 "msjReg": "Ciò che si annota si può guardare, e ciò che si guarda si può cambiare. Rivedi dove sono andati i tuoi soldi, festeggia ciò che hai risparmiato e investito e scegli un solo aggiustamento per il prossimo periodo.",
 "msjRuta": "Questo rapporto è una foto del tuo cammino, non un giudizio. Guarda ciò che ha funzionato e ripetilo; guarda ciò che è costato e aggiusta il passo. Ciò che si registra si può migliorare, e ciò che migliora un poco ogni giorno diventa vetta.",
@@ -336,7 +336,8 @@
 "ahoInv": "Risparmio e investimento",
 "infRuta": "Rapporto di Il mio percorso",
 "miDia": "Il mio giorno",
-"miCumbre": "La mia vetta"
+"miCumbre": "La mia vetta",
+"lemaCumbre": "Non porti solo obiettivi. Scegli la tua vetta."
 },
 "bru": {
 "sobre": "Rapporto di avanzamento",
@@ -523,6 +524,8 @@
 "soloResumen": "Solo la sintesi",
 "resumen2": "Sintesi (2 pagine)",
 "pieFin": "Sintesi di {n} · {p} · {f}. L’analisi completa include ogni indicatore, la griglia, i tuoi debiti e il tuo piano d’azione. È educazione finanziaria, non consulenza professionale.",
-"pieBru": "Sintesi · {p} · {f}. Il rapporto completo include ogni campo, i suoi sotto-obiettivi, il piano d’azione, la tua lettera e le tue firme."
+"pieBru": "Sintesi · {p} · {f}. Il rapporto completo include ogni campo, i suoi sotto-obiettivi, il piano d’azione, la tua lettera e le tue firme.",
+"inds": "I tuoi indicatori",
+"indsSub": "valore · obiettivo · stato"
 }
 }

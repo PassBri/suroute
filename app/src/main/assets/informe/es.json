@@ -313,7 +313,7 @@
 "firma": "Nos vemos en la cumbre.",
 "lemaRuta": "Tu vida es la montaña.<br>Cada día es un paso.<br>La cumbre es tu propósito.",
 "lemaFin": "Cada peso es un paso.<br>Tu libertad financiera<br>es una cumbre.",
-"msjBrujula": "Lo que escribiste en esta Brújula no es una lista: es el mapa de quien estás decidiendo ser. Vuelve a ella cada semana, celebra cada paso ganado y, si un tramo se cubre de niebla, da solo el siguiente paso. Ninguna cumbre se alcanza de un salto; se alcanza sin dejar de caminar.",
+"msjBrujula": "No se trata simplemente de alcanzar una cumbre, sino de comprender para qué alcanzarla, en quién debemos convertirnos durante el camino y qué podemos aportar al mundo después de conquistarla.",
 "msjFin": "Estos números no te definen: te orientan. Revísalos cada mes, paga primero a tu futuro, sal de las deudas que solo cuestan y deja que tu dinero trabaje para tus sueños. La libertad financiera no llega de un salto; se construye con decisiones pequeñas, repetidas con constancia.",
 "msjReg": "Lo que se anota se puede mirar, y lo que se mira se puede cambiar. Revisa en qué se fue tu dinero, celebra lo que ahorraste e invertiste y elige un solo ajuste para el próximo periodo.",
 "msjRuta": "Este informe es una foto de tu camino, no un juicio. Mira lo que funcionó y repítelo; mira lo que costó y ajusta el paso. Lo que se registra se puede mejorar, y lo que se mejora un poco cada día se vuelve cumbre.",
@@ -336,7 +336,8 @@
 "ahoInv": "Ahorro e inversión",
 "infRuta": "Informe de Mi ruta",
 "miDia": "Mi día",
-"miCumbre": "Mi cumbre"
+"miCumbre": "Mi cumbre",
+"lemaCumbre": "No te pongas solo metas. Elige tu cumbre."
 },
 "bru": {
 "sobre": "Informe de avance",
@@ -523,6 +524,8 @@
 "soloResumen": "Solo el resumen ejecutivo",
 "resumen2": "Resumen ejecutivo (2 páginas)",
 "pieFin": "Resumen ejecutivo de {n} · {p} · {f}. El análisis completo trae cada indicador, la rúbrica, tus deudas y tu plan de acción. Es educación financiera, no asesoría profesional.",
-"pieBru": "Resumen ejecutivo · {p} · {f}. El informe completo trae cada campamento, sus sub-metas, el plan de acción, tu carta y tus firmas."
+"pieBru": "Resumen ejecutivo · {p} · {f}. El informe completo trae cada campamento, sus sub-metas, el plan de acción, tu carta y tus firmas.",
+"inds": "Tus indicadores",
+"indsSub": "valor · meta · estado"
 }
 }

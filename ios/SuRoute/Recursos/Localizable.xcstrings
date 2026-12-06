@@ -40811,6 +40811,83 @@
     }
    }
   },
+  "carta_proposito": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يتعلق الأمر ببلوغ قمة فحسب، بل بفهم لماذا نبلغها، ومن يجب أن نصبح خلال الطريق، وما الذي يمكن أن نقدّمه للعالم بعد أن نصل إليها."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Es geht nicht einfach darum, einen Gipfel zu erreichen, sondern zu verstehen, wofür wir ihn erreichen, wer wir auf dem Weg werden müssen und was wir der Welt geben können, nachdem wir ihn bezwungen haben."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "It's not simply about reaching a summit, but about understanding why we reach it, who we must become along the way, and what we can give the world after conquering it."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No se trata simplemente de alcanzar una cumbre, sino de comprender para qué alcanzarla, en quién debemos convertirnos durante el camino y qué podemos aportar al mundo después de conquistarla."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il ne s’agit pas simplement d’atteindre un sommet, mais de comprendre pourquoi l’atteindre, qui nous devons devenir en chemin et ce que nous pouvons apporter au monde après l’avoir conquis."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बात सिर्फ़ किसी शिखर तक पहुँचने की नहीं है, बल्कि यह समझने की है कि उस तक क्यों पहुँचना है, रास्ते में हमें कौन बनना है, और उसे जीतने के बाद हम दुनिया को क्या दे सकते हैं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Non si tratta semplicemente di raggiungere una vetta, ma di capire perché raggiungerla, chi dobbiamo diventare lungo il cammino e cosa possiamo dare al mondo dopo averla conquistata."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "大切なのは、ただ頂上にたどり着くことではありません。なぜそこを目指すのかを理解し、道のりの中でどんな人になるべきか、そして登りきったあとに世界へ何を届けられるかを知ることです。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "단순히 정상에 오르는 것이 아니라, 왜 오르는지 이해하고, 그 길에서 어떤 사람이 되어야 하는지, 그리고 정상을 정복한 뒤 세상에 무엇을 줄 수 있는지 아는 것입니다."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não se trata simplesmente de alcançar um cume, mas de compreender para que alcançá-lo, em quem devemos nos tornar durante o caminho e o que podemos oferecer ao mundo depois de conquistá-lo."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Дело не просто в том, чтобы достичь вершины, а в том, чтобы понять, зачем её достигать, кем мы должны стать на этом пути и что сможем дать миру, покорив её."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "重要的不只是登上一座顶峰，而是明白为何要登上它、在路上我们必须成为怎样的人，以及征服它之后我们能为世界贡献什么。"
+     }
+    }
+   }
+  },
   "carta_romper": {
    "extractionState": "manual",
    "localizations": {
@@ -194444,6 +194521,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "Summit Route"
+     }
+    }
+   }
+  },
+  "lema_cumbre": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا تكتفِ بوضع الأهداف. اختر قمّتك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Setz dir nicht nur Ziele. Wähle deinen Gipfel."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Don't just set goals. Choose your summit."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No te pongas solo metas. Elige tu cumbre."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ne te fixe pas seulement des objectifs. Choisis ton sommet."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सिर्फ़ लक्ष्य मत बनाइए। अपना शिखर चुनिए।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Non porti solo obiettivi. Scegli la tua vetta."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "目標を立てるだけでなく、自分の頂上を選ぼう。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "목표만 세우지 마세요. 나의 정상을 고르세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não defina apenas metas. Escolha o seu cume."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Не просто ставь цели. Выбери свою вершину."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "不只是设定目标。选择你的顶峰。"
      }
     }
    }

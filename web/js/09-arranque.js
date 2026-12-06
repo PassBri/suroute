@@ -35,6 +35,7 @@ async function mostrarVincular() {
         : `<div class="ac-botones"><button class="ac-btn lleno" data-acc-v="demo">Ver la demostración</button></div>
           <p class="ac-pie"><span class="pill">Demostración</span> Este sitio todavía no tiene el servidor de SuRoute configurado. Prueba la app con una ruta de ejemplo.</p>`}</div>
     </div>
+    <p class="ac-proposito">No se trata simplemente de alcanzar una cumbre, sino de comprender para qué alcanzarla, en quién debemos convertirnos durante el camino y qué podemos aportar al mundo después de conquistarla.</p>
     <!-- Para quien llega por primera vez: una senda que se dibuja hasta la cumbre y lleva a «Conoce SuRoute» -->
     <a class="ac-conoce" href="conoce.html" aria-label="¿Primera vez en SuRoute? Conoce SuRoute: planea tu vida y cúmplela, un paso cada día">
       <span class="ac-conoce-senda" aria-hidden="true"><svg viewBox="0 -8 132 80">
@@ -225,6 +226,7 @@ const CARTA = {
     "SuRoute no es una lista de tareas. Es un mapa para encontrar tu cumbre —eso que le da sentido a tu vida— y una brújula para no perderla cuando llegue la niebla.",
     "Aquí no se corre: se asciende. Un paso cada día, una jornada a la vez, con tu voluntad, tu maestría, tu voz, tu valor, tu evolución y la huella que dejarás en otros.",
     "Habrá caídas. Son parte del camino, no su final. Y no subirás solo: una cordada entera camina contigo.",
+    "No se trata simplemente de alcanzar una cumbre, sino de comprender para qué alcanzarla, en quién debemos convertirnos durante el camino y qué podemos aportar al mundo después de conquistarla.",
     "Guarda esta carta. El día que llegues arriba, vuelve a leerla.",
   ],
   cierre: "Nos vemos en la cima.", firma: "Brian Suárez", rol: "Fundador de SuRoute",
@@ -242,7 +244,7 @@ function mostrarCarta(alSeguir) {
     </div>
     <div class="carta-sellada" id="cartaSellada"><button class="btn lleno" id="cartaRomper">${ic("correo")} Abrir la carta</button></div>
     <article class="carta" id="carta" aria-label="Carta de bienvenida a SuRoute" hidden>
-      <header class="carta-membrete">${marca()}<span>SuRoute · Summit Route</span></header>
+      <header class="carta-membrete">${marca()}<span>SuRoute · Summit Route</span><em class="carta-lema">No te pongas solo metas. Elige tu cumbre.</em></header>
       <p class="carta-lugar">Floridablanca, ${fecha}</p>
       <h2>${CARTA.saludo}</h2>${CARTA.parrafos.map(t => `<p>${t}</p>`).join("")}
       <p class="carta-cierre">${CARTA.cierre}</p>

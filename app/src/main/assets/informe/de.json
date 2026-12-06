@@ -313,7 +313,7 @@
 "firma": "Wir sehen uns auf dem Gipfel.",
 "lemaRuta": "Dein Leben ist der Berg.<br>Jeder Tag ist ein Schritt.<br>Der Gipfel ist dein Ziel.",
 "lemaFin": "Jede Münze ist ein Schritt.<br>Deine finanzielle Freiheit<br>ist ein Gipfel.",
-"msjBrujula": "Was du in diesen Kompass geschrieben hast, ist keine Liste: Es ist die Karte der Person, die du sein willst. Kehre jede Woche zu ihm zurück, feiere jeden gewonnenen Schritt und, wenn ein Abschnitt im Nebel liegt, geh nur den nächsten Schritt. Kein Gipfel wird mit einem Sprung erreicht; man erreicht ihn, indem man nie aufhört zu gehen.",
+"msjBrujula": "Es geht nicht einfach darum, einen Gipfel zu erreichen, sondern zu verstehen, wofür wir ihn erreichen, wer wir auf dem Weg werden müssen und was wir der Welt geben können, nachdem wir ihn bezwungen haben.",
 "msjFin": "Diese Zahlen definieren dich nicht: Sie geben dir Orientierung. Prüfe sie jeden Monat, bezahle zuerst deine Zukunft, befreie dich von Schulden, die nur kosten, und lass dein Geld für deine Träume arbeiten. Finanzielle Freiheit kommt nicht mit einem Sprung; sie entsteht aus kleinen, beständig wiederholten Entscheidungen.",
 "msjReg": "Was notiert wird, kann man ansehen, und was man ansieht, kann man ändern. Prüfe, wohin dein Geld gegangen ist, feiere, was du gespart und investiert hast, und wähle eine einzige Anpassung für den nächsten Zeitraum.",
 "msjRuta": "Dieser Bericht ist ein Foto deines Weges, kein Urteil. Sieh, was funktioniert hat, und wiederhole es; sieh, was schwer war, und passe den Schritt an. Was aufgezeichnet wird, lässt sich verbessern, und was jeden Tag ein wenig besser wird, wird zum Gipfel.",
@@ -336,7 +336,8 @@
 "ahoInv": "Sparen und Investieren",
 "infRuta": "Bericht Meine Route",
 "miDia": "Mein Tag",
-"miCumbre": "Mein Gipfel"
+"miCumbre": "Mein Gipfel",
+"lemaCumbre": "Setz dir nicht nur Ziele. Wähle deinen Gipfel."
 },
 "bru": {
 "sobre": "Fortschrittsbericht",
@@ -523,6 +524,8 @@
 "soloResumen": "Nur die Kurzfassung",
 "resumen2": "Kurzfassung (2 Seiten)",
 "pieFin": "Kurzfassung von {n} · {p} · {f}. Die vollständige Analyse enthält jeden Indikator, die Bewertungsmatrix, deine Schulden und deinen Aktionsplan. Es ist Finanzbildung, keine professionelle Beratung.",
-"pieBru": "Kurzfassung · {p} · {f}. Der vollständige Bericht enthält jedes Lager, seine Teilziele, den Aktionsplan, deinen Brief und deine Unterschriften."
+"pieBru": "Kurzfassung · {p} · {f}. Der vollständige Bericht enthält jedes Lager, seine Teilziele, den Aktionsplan, deinen Brief und deine Unterschriften.",
+"inds": "Deine Indikatoren",
+"indsSub": "Wert · Ziel · Status"
 }
 }

@@ -75,14 +75,16 @@ private struct Carta: View {
                 Image("Sello").resizable().scaledToFit().frame(width: 52, height: 52).accessibilityHidden(true)
                 Text((L("app_name") + " · " + L("lema")).uppercased()).font(Tema.serif(.caption, .semibold)).tracking(3)
                     .foregroundStyle(Tema.burdeos).multilineTextAlignment(.center)
+                Text(L("lema_cumbre")).font(Tema.serif(.subheadline)).italic().foregroundStyle(Tema.tintaSuave).multilineTextAlignment(.center)
                 Divider().padding(.top, 8)
             }
             .frame(maxWidth: .infinity)
             Text("Floridablanca, " + Date().formatted(date: .long, time: .omitted)).font(Tema.serif(.subheadline)).italic()
                 .foregroundStyle(Tema.tintaSuave).frame(maxWidth: .infinity, alignment: .trailing)
             Text(L("carta_saludo")).font(Tema.serif(.title3, .bold)).padding(.top, 4)
-            ForEach(1...5, id: \.self) { i in
-                Text(L("carta_p\(i)")).font(Tema.serif(.body)).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
+            // Antes de «Guarda esta carta», la frase central de Ruta a la Cima
+            ForEach(["carta_p1", "carta_p2", "carta_p3", "carta_p4", "carta_proposito", "carta_p5"], id: \.self) { k in
+                Text(L(k)).font(Tema.serif(.body)).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
             }
             Text(L("carta_cierre")).font(Tema.serif(.headline)).italic().foregroundStyle(Tema.burdeos).padding(.top, 4)
             VStack(alignment: .trailing, spacing: 4) {

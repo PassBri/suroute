@@ -6964,3 +6964,7 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .pr-mu-dlg img { display: block; width: 100%; height: auto; background: #fff; }
 .pr-mu-dlg-pie { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--hoja); border-top: 1px solid var(--linea); font-size: 13px; color: var(--tinta-suave); }
 @media (prefers-reduced-motion: reduce) { .pr-mu { transition: none; } }
+
+/* El lema en la carta y la frase central en la página de entrada */
+.carta-lema { font: italic 400 14px/1.4 var(--font-titulo); color: var(--tinta-suave); }
+.ac-proposito { max-width: 46rem; margin: 22px auto 0; padding: 0 16px; text-align: center; font: italic 500 clamp(15px, 1.6vw, 18px)/1.5 var(--font-titulo); color: var(--tinta-suave); text-wrap: balance; }

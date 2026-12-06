@@ -3762,4 +3762,6 @@
     <string name="plan_mu_nota">Exemple avec des données fictives. Chaque rapport est fait avec tes propres chiffres et ta propre Boussole.</string>
     <string name="plan_alcance">L’analyse financière est de l’éducation financière, pas un conseil professionnel.</string>
     <string name="ib_resumen">Résumé (2 pages)</string>
+    <string name="carta_proposito">Il ne s’agit pas simplement d’atteindre un sommet, mais de comprendre pourquoi l’atteindre, qui nous devons devenir en chemin et ce que nous pouvons apporter au monde après l’avoir conquis.</string>
+    <string name="lema_cumbre">Ne te fixe pas seulement des objectifs. Choisis ton sommet.</string>
 </resources>

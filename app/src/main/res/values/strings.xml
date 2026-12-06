@@ -3771,4 +3771,6 @@
     <string name="plan_mu_nota">Ejemplo con datos ficticios. Cada informe se arma con tus propias cifras y tu propia Brújula.</string>
     <string name="plan_alcance">El análisis financiero es educación financiera, no asesoría profesional.</string>
     <string name="ib_resumen">Resumen ejecutivo (2 páginas)</string>
+    <string name="carta_proposito">No se trata simplemente de alcanzar una cumbre, sino de comprender para qué alcanzarla, en quién debemos convertirnos durante el camino y qué podemos aportar al mundo después de conquistarla.</string>
+    <string name="lema_cumbre">No te pongas solo metas. Elige tu cumbre.</string>
 </resources>
