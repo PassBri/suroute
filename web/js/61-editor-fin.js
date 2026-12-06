@@ -75,13 +75,15 @@
   DET["finanzas.contenido"] = () => {
     if (window.finBloqueado?.()) return pantallaBloqueo();
     const ok = typeof MOD !== "undefined" && MOD.soy;
-    return cab(av(ic("editar"), "var(--burdeos)"), "Estrategias y compromisos", "Ascenso financiero · contenido del diagnóstico", ojoAsc()) + cuerpo(
-      migasAsc([["Balance general", "b"], ["Salud financiera", "salud"], ["Estrategias y compromisos", ""]]) +
+    return cab(av(ic("editar"), "var(--burdeos)"), "Estrategias, compromisos y escalones", "Ascenso financiero · contenido del diagnóstico", ojoAsc()) + cuerpo(
+      migasAsc([["Balance general", "b"], ["Salud financiera", "salud"], ["Estrategias, compromisos y escalones", ""]]) +
       (ok ? vistaContenidoFin() : hoja(`<p>Esta sección es solo para el equipo de SuRoute.</p>`)), "max-width:860px");
   };
   /** El botón que abre el editor, en el diagnóstico (solo para la moderación). */
+  /** El mismo botón, pero abre directo la pestaña de escalones (va junto a «Escalones hacia la libertad»). */
+  window.botonEditarEscalones = () => typeof MOD !== "undefined" && MOD.soy ? `<button class="btn mini" data-acc="edfAbrirEscalones">${ic("editar")} Editar escalones</button>` : "";
   window.botonEditarContenido = () => { if (typeof MOD !== "undefined" && MOD.soy === null && Store.nube) comprobarModeracion().then(() => { if (MOD.soy && estado.sel === "salud") pintarDetalle(); });
-    return typeof MOD !== "undefined" && MOD.soy ? `<button class="btn mini" data-sel="contenido">${ic("editar")} Editar estrategias y compromisos</button>` : ""; };
+    return typeof MOD !== "undefined" && MOD.soy ? `<button class="btn mini" data-sel="contenido">${ic("editar")} Editar estrategias, compromisos y escalones</button>` : ""; };
   // Cambios en los campos: van a la copia de trabajo sin repintar (para no perder el foco)
   const alCambiar = e => {
     const el = e.target.closest?.("[data-edf]"); if (!el || !EDF.lista) return;
@@ -96,6 +98,7 @@
 
   const confirmarSalir = () => !EDF.sucio || confirm("Tienes cambios sin guardar. ¿Descartarlos?");
   Object.assign(ACC, {
+    edfAbrirEscalones() { EDF.tipo = "escalones"; cargarLista(); ir("finanzas", "contenido"); },
     edfTipo(_, k) { if (k === EDF.tipo || !confirmarSalir()) return; EDF.tipo = k; cargarLista(); pintarDetalle(); },
     edfAgregar() {
       const base = EDF.tipo === "estrategias" ? { dim: "gastar", h: 1, prio: 50, cuando: "siempre", titulo: "Nueva estrategia", fuente: "", por: "", pasos: [], mide: "" }
