@@ -283,17 +283,36 @@ section { padding: clamp(64px, 9vw, 120px) max(20px, calc((100% - var(--ancho)) 
 .saber-kicker { margin: 0 0 .4em; font-size: .82rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--oro); }
 .saber-lema { margin: -.2em 0 .8em; font: italic 500 clamp(1.05rem, 1.8vw, 1.3rem)/1.4 var(--font-titulo); color: var(--burdeos); }
 .saber .lead { margin-inline: auto; }
-.saber-libros { list-style: none; margin: clamp(28px, 5vw, 48px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 22px); max-width: 1040px; }
-.libro { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 260px; padding: 26px 20px 22px 26px; text-align: start;
-  border-radius: 4px 14px 14px 4px; color: #F3EDE0; box-shadow: 0 18px 30px -18px rgb(var(--sombra) / .55), inset 6px 0 0 rgb(0 0 0 / .18); }
-.libro::before { content: ""; position: absolute; inset: 14px 14px auto 22px; height: 1px; background: rgb(243 237 224 / .35); }
-.libro b { font: 600 clamp(1.15rem, 1.7vw, 1.4rem)/1.2 var(--font-titulo); text-wrap: balance; }
-.libro-n { font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
-.libro-v { font: italic 500 1rem/1.35 var(--font-titulo); color: #F1D9A8; }
-.l-1 { background: #6B2A1A; } .l-2 { background: #1D4535; } .l-3 { background: #3E5868; } .l-4 { background: #86683A; }
+.saber-libros { list-style: none; margin: clamp(32px, 5vw, 56px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(18px, 3vw, 36px); max-width: 1080px; perspective: 1400px; }
+/* Cada obra como un libro de verdad: tapa con lomo, borde de páginas, arte en oro y el nombre del autor */
+.libro { position: relative; aspect-ratio: 2 / 3; transform: rotateY(-14deg); transform-origin: left center; transition: transform 320ms cubic-bezier(.2,0,0,1);
+  filter: drop-shadow(18px 22px 22px rgb(var(--sombra) / .35)); }
+.libro::after { /* el borde de las páginas */ content: ""; position: absolute; top: 2.5%; bottom: 2.5%; right: -10px; width: 12px; border-radius: 0 3px 3px 0;
+  background: repeating-linear-gradient(to bottom, #F7F1E3 0 2px, #E4D9C2 2px 3px); transform: rotateY(60deg); transform-origin: left center; }
+@media (hover: hover) and (pointer: fine) { .libro:hover { transform: rotateY(-4deg) translateY(-6px); } }
+.libro-tapa { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto auto auto; justify-items: center; align-items: center; gap: 8px; padding: 18px 16px 16px 26px; text-align: center;
+  border-radius: 3px 10px 10px 3px; color: #F3EDE0; overflow: hidden;
+  background: radial-gradient(120% 70% at 70% 20%, rgb(255 255 255 / .12), transparent 60%), linear-gradient(160deg, var(--c1), var(--c2));
+  box-shadow: inset 10px 0 0 rgb(0 0 0 / .22), inset 12px 0 0 rgb(255 255 255 / .08), inset 0 0 0 1px rgb(255 255 255 / .06); }
+.libro-tapa::before { /* filetes dorados */ content: ""; position: absolute; inset: 10px 10px 10px 20px; border: 1px solid rgb(214 184 122 / .55); border-radius: 2px 6px 6px 2px; pointer-events: none; }
+.libro-tapa::after { /* textura de tela */ content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: overlay;
+  background: repeating-linear-gradient(45deg, rgb(255 255 255 / .25) 0 1px, transparent 1px 4px), repeating-linear-gradient(-45deg, rgb(0 0 0 / .25) 0 1px, transparent 1px 4px); }
+.libro-serie { margin-top: 6px; font-size: .62rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #D6B87A; }
+.libro-arte { display: grid; place-items: center; width: 62%; }
+.libro-arte svg { width: 100%; height: auto; fill: none; stroke: #D6B87A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.libro-arte .lleno, .libro-arte .lleno * { fill: #D6B87A; stroke: none; }
+.libro b { font: 600 clamp(1.02rem, 1.45vw, 1.25rem)/1.18 var(--font-titulo); letter-spacing: .01em; text-wrap: balance; }
+.libro-v { font: italic 500 .86rem/1.3 var(--font-titulo); color: #F1D9A8; text-wrap: balance; }
+.libro-autor { margin-top: 2px; padding-top: 8px; border-top: 1px solid rgb(214 184 122 / .45); font-size: .62rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #E8DCC4; }
+.libro-tipo { position: absolute; left: 0; top: 50%; width: 22px; transform: translateY(-50%); writing-mode: vertical-rl; rotate: 180deg; font-size: .55rem; letter-spacing: .22em; text-transform: uppercase; color: rgb(243 237 224 / .6); text-align: center; }
+.l-1 { --c1: #7A3220; --c2: #4E1C10; } .l-2 { --c1: #24563F; --c2: #12301F; } .l-3 { --c1: #4A6878; --c2: #263A46; } .l-4 { --c1: #9A7843; --c2: #5F4520; }
+@media (prefers-reduced-motion: reduce) { .libro { transition: none; } }
+@media (max-width: 900px) { .saber-libros { grid-template-columns: 1fr 1fr; max-width: 560px; } }
+@media (max-width: 600px) { .saber-libros { gap: 22px 18px; padding-right: 8px; } .libro { transform: rotateY(-8deg); } .libro-arte { width: 54%; } .libro-serie { font-size: .5rem; letter-spacing: .14em; } .libro-autor { font-size: .52rem; letter-spacing: .16em; } .libro-tipo { display: none; }
+   .libro b { font-size: .95rem; } .libro-v { font-size: .78rem; } .libro-tapa { padding: 14px 10px 12px 20px; gap: 5px; } }
 .saber-cierre { margin: clamp(24px, 4vw, 40px) 0 0; font: 600 clamp(1.2rem, 2.2vw, 1.6rem)/1.3 var(--font-titulo); color: var(--tinta); }
-@media (max-width: 900px) { .saber-libros { grid-template-columns: 1fr 1fr; } .libro { min-height: 210px; } }
-@media (max-width: 480px) { .saber-libros { grid-template-columns: 1fr; } .libro { min-height: 0; } }
+
+
 
 /* Mensaje de marca internacional */
 .marca-int { margin: 0 auto clamp(32px, 5vw, 56px); display: grid; gap: 6px; justify-items: center; }
