@@ -284,13 +284,14 @@ section { padding: clamp(64px, 9vw, 120px) max(20px, calc((100% - var(--ancho)) 
 .saber-lema { margin: -.2em 0 .8em; font: italic 500 clamp(1.05rem, 1.8vw, 1.3rem)/1.4 var(--font-titulo); color: var(--burdeos); }
 .saber .lead { margin-inline: auto; }
 .saber-libros { list-style: none; margin: clamp(32px, 5vw, 56px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(18px, 3vw, 36px); max-width: 1080px; align-items: start; }
-.obra { perspective: 1400px; text-align: left; }
+.obra { text-align: left; }
 /* Cada obra como un libro de verdad: tapa con lomo, borde de páginas, arte en oro y el nombre del autor */
-.libro { position: relative; aspect-ratio: 2 / 3; transform: rotateY(-14deg); transform-origin: left center; transition: transform 320ms cubic-bezier(.2,0,0,1);
-  filter: drop-shadow(18px 22px 22px rgb(var(--sombra) / .35)); }
-.libro::after { /* el borde de las páginas */ content: ""; position: absolute; top: 2.5%; bottom: 2.5%; right: -10px; width: 12px; border-radius: 0 3px 3px 0;
-  background: repeating-linear-gradient(to bottom, #F7F1E3 0 2px, #E4D9C2 2px 3px); transform: rotateY(60deg); transform-origin: left center; }
-@media (hover: hover) and (pointer: fine) { .libro:hover { transform: rotateY(-4deg) translateY(-6px); } }
+.libro { position: relative; isolation: isolate; aspect-ratio: 2 / 3; transition: transform 320ms cubic-bezier(.2,0,0,1);
+  /* Libro de frente, sin giro 3D ni filtros: así el texto y el arte se ven nítidos */
+  border-radius: 3px 8px 8px 3px; box-shadow: 0 1px 2px rgb(var(--sombra) / .18), 10px 16px 28px -8px rgb(var(--sombra) / .38); }
+.libro::after { /* el borde de las páginas */ content: ""; position: absolute; top: 2.5%; bottom: 2.5%; right: -5px; width: 6px; border-radius: 0 3px 3px 0; z-index: -1;
+  background: repeating-linear-gradient(to bottom, #F7F1E3 0 2px, #E4D9C2 2px 3px); box-shadow: 1px 0 0 #D9CBB0; }
+@media (hover: hover) and (pointer: fine) { .libro:hover { transform: translateY(-6px); } }
 .libro-tapa { position: absolute; inset: 0; display: grid; grid-template-rows: auto auto 1fr auto auto; justify-items: center; align-items: center; gap: 6px; padding: 16px 14px 14px 24px; text-align: center;
   border-radius: 3px 10px 10px 3px; color: #1D2427; overflow: hidden;
   background: linear-gradient(180deg, #FBF8F2 0%, #F4EEE2 62%, #EAE2D2 100%);
@@ -310,7 +311,7 @@ section { padding: clamp(64px, 9vw, 120px) max(20px, calc((100% - var(--ancho)) 
 .l-1 { --c1: #6B2A1A; } .l-2 { --c1: #1D4535; } .l-3 { --c1: #3E5868; } .l-4 { --c1: #86683A; }
 .libro { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .libro:focus-visible { outline: 2px solid var(--burdeos); outline-offset: 6px; }
-.libro.abierto { transform: rotateY(-4deg); }
+.libro.abierto { transform: translateY(-4px); }
 /* La sinopsis, debajo de cada libro: se abre con la portada o con el enlace */
 .libro-sin { margin-top: 18px; }
 .libro-sin summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; list-style: none; font-size: .86rem; font-weight: 600; color: var(--burdeos); text-underline-offset: 4px; }
@@ -322,7 +323,7 @@ section { padding: clamp(64px, 9vw, 120px) max(20px, calc((100% - var(--ancho)) 
 @keyframes sinAbre { from { opacity: 0; transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .libro { transition: none; } .libro-sin p { animation: none; } }
 @media (max-width: 900px) { .saber-libros { grid-template-columns: 1fr 1fr; max-width: 560px; } }
-@media (max-width: 600px) { .saber-libros { gap: 22px 18px; padding-right: 8px; } .libro { transform: rotateY(-8deg); }  .libro-serie { font-size: .5rem; letter-spacing: .14em; } .libro-autor { font-size: .52rem; letter-spacing: .16em; } .libro-tipo { display: none; }
+@media (max-width: 600px) { .saber-libros { gap: 22px 18px; padding-right: 8px; } .libro-serie { font-size: .5rem; letter-spacing: .14em; } .libro-autor { font-size: .52rem; letter-spacing: .16em; } .libro-tipo { display: none; }
    .libro b { font-size: .95rem; } .libro-v { font-size: .72rem; line-height: 1.2; } .libro-sin p { font-size: .9rem; } .libro-tapa { padding: 14px 10px 12px 20px; gap: 5px; } }
 .saber-cierre { margin: clamp(24px, 4vw, 40px) 0 0; font: 600 clamp(1.2rem, 2.2vw, 1.6rem)/1.3 var(--font-titulo); color: var(--tinta); }
 
