@@ -2,6 +2,8 @@ import SwiftUI
 import PhotosUI
 import WebKit
 import Supabase
+import CoreLocation
+import ImageIO
 
 /// Álbum (igual que la web, web/js/67-album.js, y Android, ui/album/Album.kt): recuerdos privados por fecha y viaje,
 /// armar el álbum del año o de un viaje (formato, diseño, portada, textos y qué entra, foto por foto), vista previa tipo
@@ -80,6 +82,18 @@ enum Album {
         return o
     }
     static func texto(_ c: [String: Any], _ k: String) -> String { c[k] as? String ?? "" }
+    /// Por fecha y, si la persona los acomodó a mano, en su orden; lo nuevo entra junto a lo de su misma fecha (igual que el motor)
+    static func ordenar<T>(_ items: [T], _ orden: [String], id: (T) -> String, fecha: (T) -> String) -> [T] {
+        let base = items.sorted { fecha($0) < fecha($1) }
+        guard !orden.isEmpty else { return base }
+        var pos: [String: Int] = [:]; for (i, x) in orden.enumerated() where pos[x] == nil { pos[x] = i }
+        var dentro = base.filter { pos[id($0)] != nil }.sorted { pos[id($0)]! < pos[id($1)]! }
+        for x in base where pos[id(x)] == nil {
+            let i = (dentro.lastIndex { fecha($0) <= fecha(x) } ?? -1) + 1
+            dentro.insert(x, at: i)
+        }
+        return dentro
+    }
     static func lista(_ c: [String: Any], _ k: String) -> Set<String> { Set(c[k] as? [String] ?? []) }
     static func poner(_ a: Almacen, _ alc: String, _ k: String, _ v: Any) {
         var c = cfg(a, alc); c[k] = v
@@ -172,7 +186,7 @@ enum Album {
             "idioma": Locale.current.identifier.replacingOccurrences(of: "_", with: "-"), "soloViaje": esViaje, "portadaFoto": tapa,
             "titulo": texto(c, "ti").isEmpty ? (!esAnio(alc) ? Album.nombre(a, alc) : nom.isEmpty ? L("alb_titulo_mio", alc) : L("alb_titulo_def", nom)) : texto(c, "ti"),
             "subtitulo": texto(c, "su").isEmpty ? (!esAnio(alc) ? rangoAnios(rs) : alc) : texto(c, "su"),
-            "frase": texto(c, "fr"), "carta": texto(c, "ca"), "firma": texto(c, "fi"), "tx": tx, "recuerdos": lista,
+            "frase": texto(c, "fr"), "carta": texto(c, "ca"), "firma": texto(c, "fi"), "tx": tx, "recuerdos": lista, "orden": c["ord"] as? [String] ?? [],
         ]
         return (try? JSONSerialization.data(withJSONObject: d)).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
     }
@@ -407,6 +421,7 @@ struct AccionesAlbumAnio: View {
         Hoja {
             Button { editar = .nuevo(anio == Fecha.cal.component(.year, from: Date()) ? Fecha.iso(Date()) : "\(anio)-01-01") } label: { Label(L("alb_nuevo"), systemImage: "plus") }
                 .buttonStyle(.borderedProminent).tint(Tema.burdeos).foregroundStyle(Tema.sobreColor)
+            BotonImportar(alc: String(anio)).buttonStyle(.bordered)
             NavigationLink { ArmarAlbumVista(alc: String(anio), posts: posts) } label: { Label(L("alb_armar", anio), systemImage: "book") }.buttonStyle(.bordered)
             NavigationLink { MisAlbumesVista(posts: posts) } label: { Label(L("alb_mis"), systemImage: "books.vertical") }.buttonStyle(.bordered)
             ForEach(Array(Set(rs.map(\.v).filter { !$0.isEmpty })).sorted(), id: \.self) { v in
@@ -543,6 +558,7 @@ struct ArmarAlbumVista: View {
                 }
                 Text(L("alb_cuenta", rs.count, rs.reduce(0) { $0 + $1.fotos.count })).font(.caption).foregroundStyle(Tema.tintaSuave)
                 Button { var r = Recuerdo.nuevo(rs.first?.f ?? "\(anio)-01-01"); if esViaje { r.v = String(alc.dropFirst(2)) }; editar = r } label: { Label(L("alb_nuevo"), systemImage: "plus") }
+                BotonImportar(alc: alc)
             }
             contenido(c, rs)
         }
@@ -580,27 +596,42 @@ struct ArmarAlbumVista: View {
         let ex = Album.lista(c, "ex"), exf = Album.lista(c, "exf")
         let pubs = !Album.esAnio(alc) || (c["pub"] as? Bool) == false ? [] : posts.filter { ($0.anio ?? Fecha.cal.component(.year, from: $0.fecha)) == Int(alc) }
         if !rs.isEmpty || !pubs.isEmpty {
+            // Recuerdos y publicaciones juntos, en el orden de las páginas
+            let orden = c["ord"] as? [String] ?? []
+            let entradas = rs.map { ($0.id, $0.f) } + pubs.map { ("post:\($0.id)", Fecha.iso($0.fecha)) }
+            let ids = Album.ordenar(entradas, orden, id: { $0.0 }, fecha: { $0.1 }).map(\.0)
             Section {
-                ForEach(rs.sorted { $0.f < $1.f }) { r in
-                    item(fuera: ex.contains(r.id), titulo: r.t.isEmpty ? L(Album.ocasiones.first { $0.0 == r.o }?.1 ?? "alb_oc_otro") : r.t,
-                         sub: [Fecha.de(r.f)?.formatted(date: .abbreviated, time: .omitted) ?? r.f, r.l, r.v].filter { !$0.isEmpty }.joined(separator: " · "),
-                         alternar: { Album.alternar(a, alc, "ex", r.id) }, editar: { editar = r }) {
-                        ForEach(r.fotos, id: \.r) { f in mini(fuera: exf.contains(f.r), { Album.alternar(a, alc, "exf", f.r) }) { FotoAlbum(ruta: f.r) } }
+                if !orden.isEmpty { Button { Album.poner(a, alc, "ord", [String]()) } label: { Label(L("alb_orden_fecha"), systemImage: "calendar") } }
+                ForEach(Array(ids.enumerated()), id: \.element) { i, id in
+                    let subir: (() -> Void)? = i > 0 ? { mover(ids, i, -1) } : nil
+                    let bajar: (() -> Void)? = i < ids.count - 1 ? { mover(ids, i, 1) } : nil
+                    if let r = rs.first(where: { $0.id == id }) {
+                        item(fuera: ex.contains(r.id), titulo: r.t.isEmpty ? L(Album.ocasiones.first { $0.0 == r.o }?.1 ?? "alb_oc_otro") : r.t,
+                             sub: [Fecha.de(r.f)?.formatted(date: .abbreviated, time: .omitted) ?? r.f, r.l, r.v].filter { !$0.isEmpty }.joined(separator: " · "),
+                             alternar: { Album.alternar(a, alc, "ex", r.id) }, editar: { editar = r }, subir: subir, bajar: bajar) {
+                            ForEach(r.fotos, id: \.r) { f in mini(fuera: exf.contains(f.r), { Album.alternar(a, alc, "exf", f.r) }) { FotoAlbum(ruta: f.r) } }
+                        }
+                    } else if let p = pubs.first(where: { "post:\($0.id)" == id }) {
+                        let propio = (c["txt"] as? [String: [String: String]])?["post:\(p.id)"]?["t"] ?? (p.meta_titulo ?? "")
+                        item(fuera: ex.contains("post:\(p.id)"), titulo: propio.isEmpty ? (p.texto.isEmpty ? L("alb_publicacion") : String(p.texto.prefix(60))) : propio,
+                             sub: L("alb_publicacion"), alternar: { Album.alternar(a, alc, "ex", "post:\(p.id)") }, editar: { textosPost = p }, subir: subir, bajar: bajar) {
+                            if let u = p.imagen { mini(fuera: exf.contains(u.absoluteString), { Album.alternar(a, alc, "exf", u.absoluteString) }) { AsyncImage(url: u) { $0.resizable().scaledToFill() } placeholder: { Tema.oroSuave } } }
+                        }
                     }
                 }
-                ForEach(pubs) { p in
-                    let propio = (c["txt"] as? [String: [String: String]])?["post:\(p.id)"]?["t"] ?? (p.meta_titulo ?? "")
-                    item(fuera: ex.contains("post:\(p.id)"), titulo: propio.isEmpty ? (p.texto.isEmpty ? L("alb_publicacion") : String(p.texto.prefix(60))) : propio,
-                         sub: L("alb_publicacion"), alternar: { Album.alternar(a, alc, "ex", "post:\(p.id)") }, editar: { textosPost = p }) {
-                        if let u = p.imagen { mini(fuera: exf.contains(u.absoluteString), { Album.alternar(a, alc, "exf", u.absoluteString) }) { AsyncImage(url: u) { $0.resizable().scaledToFill() } placeholder: { Tema.oroSuave } } }
-                    }
-                }
-            } header: { Text(L("alb_contenido")) } footer: { Text(L("alb_contenido_d")) }
+            } header: { Text(L("alb_contenido")) } footer: { Text(L("alb_contenido_d") + " " + L("alb_orden_d")) }
         }
     }
-    private func item<F: View>(fuera: Bool, titulo: String, sub: String, alternar: @escaping () -> Void, editar: (() -> Void)?, @ViewBuilder fotos: () -> F) -> some View {
+    private func mover(_ ids: [String], _ i: Int, _ d: Int) { var l = ids; l.swapAt(i, i + d); Album.poner(a, alc, "ord", l) }
+    private func item<F: View>(fuera: Bool, titulo: String, sub: String, alternar: @escaping () -> Void, editar: (() -> Void)?,
+                               subir: (() -> Void)? = nil, bajar: (() -> Void)? = nil, @ViewBuilder fotos: () -> F) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
+                // Flechas para cambiar el orden de las páginas
+                VStack(spacing: 2) {
+                    Button { subir?() } label: { Image(systemName: "chevron.up").frame(width: 30, height: 22) }.disabled(subir == nil).accessibilityLabel(L("alb_subir"))
+                    Button { bajar?() } label: { Image(systemName: "chevron.down").frame(width: 30, height: 22) }.disabled(bajar == nil).accessibilityLabel(L("alb_bajar"))
+                }.buttonStyle(.borderless).font(.caption.bold())
                 Button(action: alternar) { Image(systemName: fuera ? "square" : "checkmark.square.fill").font(.title3).foregroundStyle(fuera ? Tema.tintaSuave : Tema.burdeos) }.buttonStyle(.plain)
                 VStack(alignment: .leading) { Text(titulo).strikethrough(fuera).foregroundStyle(fuera ? Tema.tintaSuave : Tema.tinta); Text(sub).font(.caption).foregroundStyle(Tema.tintaSuave) }
                 Spacer()
@@ -762,6 +793,7 @@ struct MisAlbumesVista: View {
                     NavigationLink { ArmarAlbumVista(alc: an, posts: posts.filter { ($0.anio ?? Fecha.cal.component(.year, from: $0.fecha)) == Int(an) }) } label: { fila("photo", L("alb_armar_t", an), cuenta(Album.delAlcance(a, an))) }
                 }
                 Button { nuevo = .nuevo(Fecha.iso()) } label: { Label(L("alb_nuevo"), systemImage: "plus") }
+                BotonImportar(alc: "")
             }
         }
         .scrollContentBackground(.hidden).fondoPapel()
@@ -888,5 +920,143 @@ struct HojaEncuadre: View {
         let esc = max(ancho / imagen.size.width, alto / imagen.size.height)
         let w = imagen.size.width * esc, h = imagen.size.height * esc
         return eje ? (ancho - w) * (fx / 100 - 0.5) : (alto - h) * (fy / 100 - 0.5)
+    }
+}
+
+// MARK: - Importar varias fotos
+/// Abre la fototeca, agrupa las fotos por día (fecha de la foto) y crea un recuerdo por día
+struct BotonImportar: View {
+    let alc: String
+    @State private var elegidas: [PhotosPickerItem] = []
+    @State private var hoja = false
+    var body: some View {
+        PhotosPicker(selection: $elegidas, maxSelectionCount: 100, matching: .images) { Label(L("alb_importar"), systemImage: "photo.stack") }
+            .onChange(of: elegidas) { _, xs in if !xs.isEmpty { hoja = true } }
+            .sheet(isPresented: $hoja, onDismiss: { elegidas = [] }) { HojaImportar(items: elegidas, alc: alc) }
+    }
+}
+
+private struct FotoImp: Identifiable { let id = UUID(); let item: PhotosPickerItem; let f: String; let gps: CLLocation?; let deArchivo: Bool; let mini: UIImage? }
+private struct GrupoImp: Identifiable { var id: String { f }; let f: String; let fotos: [FotoImp]; var si = true; var t = ""; var l = "" }
+
+private struct HojaImportar: View {
+    @Environment(Almacen.self) private var a
+    @Environment(\.dismiss) private var cerrar
+    let items: [PhotosPickerItem]
+    let alc: String
+    @State private var grupos: [GrupoImp]?
+    @State private var v = ""
+    @State private var o = ""
+    @State private var progreso: (Int, Int)?
+    @State private var aviso: String?
+    var body: some View {
+        NavigationStack {
+            Form {
+                if let gs = grupos {
+                    let sinFecha = gs.reduce(0) { $0 + $1.fotos.filter(\.deArchivo).count }
+                    Section {
+                        Text(L("alb_importar_d", items.count, gs.count) + (sinFecha > 0 ? " " + L("alb_importar_sin_fecha", sinFecha) : "")).font(.footnote).foregroundStyle(Tema.tintaSuave)
+                        TextField(L("alb_importar_viaje"), text: $v, prompt: Text(L("alb_viaje_ph")))
+                        Picker(L("alb_importar_tema"), selection: $o) { ForEach(Album.ocasiones, id: \.0) { k, n in Text(L(n)).tag(k) } }
+                    }
+                    ForEach(Array(gs.indices), id: \.self) { i in
+                        Section {
+                            Toggle(isOn: Binding(get: { grupos?[i].si ?? false }, set: { grupos?[i].si = $0 })) {
+                                VStack(alignment: .leading) {
+                                    Text(Fecha.de(gs[i].f)?.formatted(date: .complete, time: .omitted) ?? gs[i].f).font(.subheadline.bold())
+                                    Text(L("alb_importar_n", gs[i].fotos.count)).font(.caption).foregroundStyle(Tema.tintaSuave)
+                                }
+                            }.tint(Tema.burdeos)
+                            if gs[i].si {
+                                TextField(L("alb_que"), text: Binding(get: { grupos?[i].t ?? "" }, set: { grupos?[i].t = String($0.prefix(120)) }))
+                                TextField(L("alb_lugar"), text: Binding(get: { grupos?[i].l ?? "" }, set: { grupos?[i].l = String($0.prefix(60)) }), prompt: Text(L("alb_lugar_ph")))
+                                ScrollView(.horizontal, showsIndicators: false) {
+                                    HStack(spacing: 6) {
+                                        ForEach(gs[i].fotos) { x in
+                                            Group { if let m = x.mini { Image(uiImage: m).resizable().scaledToFill() } else { Tema.oroSuave } }
+                                                .frame(width: 56, height: 56).clipShape(RoundedRectangle(cornerRadius: 8))
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if gs.contains(where: { $0.fotos.contains { $0.gps != nil } }) { Section { Text(L("alb_importar_gps")).font(.footnote).foregroundStyle(Tema.tintaSuave) } }
+                    if let pr = progreso { Section { ProgressView(value: Double(pr.0), total: Double(max(pr.1, 1))); Text(L("alb_importar_subiendo", pr.0, pr.1)).font(.footnote) } }
+                } else {
+                    Section { HStack { ProgressView(); Text(L("alb_importar_leyendo", items.count)) } }
+                }
+            }
+            .scrollContentBackground(.hidden).fondoPapel()
+            .navigationTitle(L("alb_importar_t")).navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(L("cancelar")) { cerrar() }.disabled(progreso != nil) }
+                ToolbarItem(placement: .confirmationAction) {
+                    let n = grupos?.filter(\.si).count ?? 0
+                    Button(L("alb_importar_crear", n)) { Task { await crear() } }.disabled(progreso != nil || n == 0)
+                }
+            }
+            .interactiveDismissDisabled(progreso != nil)
+            .alert(aviso ?? "", isPresented: Binding(get: { aviso != nil }, set: { if !$0 { aviso = nil; cerrar() } })) { Button("OK") { aviso = nil; cerrar() } }
+        }
+        .task { await leer() }
+    }
+
+    private func leer() async {
+        if alc.hasPrefix("v:") { v = String(alc.dropFirst(2)) }
+        if alc.hasPrefix("t:") { let c = Album.cfg(a, alc); v = Album.texto(c, "vi"); o = Album.texto(c, "oc") }
+        var fotos: [FotoImp] = []
+        for it in items {
+            guard let d = try? await it.loadTransferable(type: Data.self) else { continue }
+            fotos.append(Self.datos(it, d))
+        }
+        var gs = Dictionary(grouping: fotos, by: \.f).sorted { $0.key < $1.key }.map { GrupoImp(f: $0.key, fotos: $0.value) }
+        grupos = gs
+        // El lugar de cada día, de a uno (el servicio de mapas pide no saturarlo)
+        for i in gs.indices {
+            guard let g = gs[i].fotos.first(where: { $0.gps != nil })?.gps,
+                  let p = try? await CLGeocoder().reverseGeocodeLocation(g).first else { continue }
+            let n = p.locality ?? p.subAdministrativeArea ?? p.administrativeArea ?? ""
+            if grupos?[i].l.isEmpty == true { grupos?[i].l = n }
+            gs[i].l = n
+        }
+    }
+    /// La fecha en que se tomó la foto y su GPS (si la cámara los guardó), y una miniatura liviana
+    private static func datos(_ it: PhotosPickerItem, _ d: Data) -> FotoImp {
+        guard let src = CGImageSourceCreateWithData(d as CFData, nil) else { return FotoImp(item: it, f: Fecha.iso(Date()), gps: nil, deArchivo: true, mini: nil) }
+        let pr = CGImageSourceCopyPropertiesAtIndex(src, 0, nil) as? [CFString: Any] ?? [:]
+        let exif = pr[kCGImagePropertyExifDictionary] as? [CFString: Any], tiff = pr[kCGImagePropertyTIFFDictionary] as? [CFString: Any]
+        let texto = exif?[kCGImagePropertyExifDateTimeOriginal] as? String ?? tiff?[kCGImagePropertyTIFFDateTime] as? String
+        var f: String?
+        if let t = texto, t.count >= 10 { let x = String(t.prefix(10)).replacingOccurrences(of: ":", with: "-"); if x > "1900" { f = x } }
+        var gps: CLLocation?
+        if let g = pr[kCGImagePropertyGPSDictionary] as? [CFString: Any], var lat = g[kCGImagePropertyGPSLatitude] as? Double, var lon = g[kCGImagePropertyGPSLongitude] as? Double {
+            if (g[kCGImagePropertyGPSLatitudeRef] as? String) == "S" { lat = -lat }
+            if (g[kCGImagePropertyGPSLongitudeRef] as? String) == "W" { lon = -lon }
+            gps = CLLocation(latitude: lat, longitude: lon)
+        }
+        let op: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: 160, kCGImageSourceCreateThumbnailWithTransform: true]
+        let mini = CGImageSourceCreateThumbnailAtIndex(src, 0, op as CFDictionary).map { UIImage(cgImage: $0) }
+        return FotoImp(item: it, f: f ?? Fecha.iso(Date()), gps: gps, deArchivo: f == nil, mini: mini)
+    }
+    private func crear() async {
+        guard let gs = grupos?.filter(\.si), !gs.isEmpty else { return }
+        let total = gs.reduce(0) { $0 + $1.fotos.count }
+        var hechas = 0, fallidas = 0
+        progreso = (0, total)
+        for (n, g) in gs.enumerated() {
+            var fotos: [FotoAlb] = []
+            for x in g.fotos {
+                if let d = try? await x.item.loadTransferable(type: Data.self), let i = UIImage(data: d), let f = await Album.subir(i) { fotos.append(f) } else { fallidas += 1 }
+                hechas += 1; progreso = (hechas, total)
+            }
+            guard !fotos.isEmpty else { continue }
+            var r = Recuerdo.nuevo(g.f); r.id += String(n)
+            r.t = g.t.trimmingCharacters(in: .whitespaces); r.l = g.l.trimmingCharacters(in: .whitespaces)
+            r.v = v.trimmingCharacters(in: .whitespaces); r.o = o; r.fotos = fotos; r.c = Int64(Date().timeIntervalSince1970 * 1000)
+            Album.guardar(a, r, antes: nil)
+        }
+        progreso = nil
+        aviso = L("alb_importar_listo", gs.count, total - fallidas)
     }
 }

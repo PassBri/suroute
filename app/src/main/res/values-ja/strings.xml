@@ -4012,4 +4012,20 @@
     <string name="alb_encuadre_d">写真のいちばん大切な部分（顔など）をタップしてください。アルバム用に切り抜くとき、その部分が見えるように残ります。</string>
     <string name="alb_listo">完了</string>
     <string name="alb_centro">中央</string>
+    <string name="alb_orden_d">矢印でページの順番を変えられます。</string>
+    <string name="alb_orden_fecha">日付順に並べる</string>
+    <string name="alb_subir">上へ</string>
+    <string name="alb_bajar">下へ</string>
+    <string name="alb_importar">写真をまとめて取り込む</string>
+    <string name="alb_importar_t">写真を取り込む</string>
+    <string name="alb_importar_leyendo">%1$d 枚の写真の日付と場所を読み取り中…</string>
+    <string name="alb_importar_d">%1$d 枚の写真、%2$d 日分。1 日につき 1 つの思い出を作ります。タイトルと場所を確認してください。</string>
+    <string name="alb_importar_sin_fecha">%1$d 枚に日付がなかったため、ファイルの日付を使いました。</string>
+    <string name="alb_importar_viaje">旅行（任意・すべてに）</string>
+    <string name="alb_importar_tema">テーマ（すべてに）</string>
+    <string name="alb_importar_n">写真：%1$d</string>
+    <string name="alb_importar_crear">思い出を作る（%1$d）</string>
+    <string name="alb_importar_subiendo">%2$d 枚中 %1$d 枚をアップロード中…</string>
+    <string name="alb_importar_gps">場所は写真の座標から調べます。そのために写真が送られることはありません。</string>
+    <string name="alb_importar_listo">完了：思い出 %1$d 件、写真 %2$d 枚。</string>
 </resources>

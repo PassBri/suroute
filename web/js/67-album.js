@@ -176,6 +176,120 @@
     });
     document.body.append(d); pintar(); hidratar(d); d.showModal();
   }
+
+  /* ---------- Importar varias fotos de una vez: la fecha y el lugar salen de la foto (EXIF) ---------- */
+  /** Lee la fecha en que se tomó la foto y su GPS (si la cámara los guardó). Solo JPEG; si no hay, la fecha del archivo. */
+  async function exifDe(archivo) {
+    const out = { f: iso(new Date(archivo.lastModified || Date.now())), lat: null, lon: null, deArchivo: true };
+    try {
+      const b = new DataView(await archivo.slice(0, 256 * 1024).arrayBuffer());
+      if (b.getUint16(0) !== 0xFFD8) return out;
+      let o = 2;
+      while (o + 4 < b.byteLength) {
+        const m = b.getUint16(o), largo = b.getUint16(o + 2);
+        if (m === 0xFFE1 && b.getUint32(o + 4) === 0x45786966) { leerTiff(b, o + 10, out); break; }
+        if ((m & 0xFF00) !== 0xFF00) break;
+        o += 2 + largo;
+      }
+    } catch { /* foto sin EXIF legible: queda la fecha del archivo */ }
+    return out;
+  }
+  function leerTiff(b, t, out) {
+    const le = b.getUint16(t) === 0x4949, u16 = o => b.getUint16(o, le), u32 = o => b.getUint32(o, le);
+    const ifd = o => { const n = u16(o), m = {}; for (let i = 0; i < n; i++) { const e = o + 2 + i * 12; m[u16(e)] = { tipo: u16(e + 2), n: u32(e + 4), v: e + 8 }; } return m; };
+    const texto = x => { const o = x.n > 4 ? t + u32(x.v) : x.v; let s = ""; for (let i = 0; i < x.n - 1; i++) s += String.fromCharCode(b.getUint8(o + i)); return s; };
+    const racional = (x, i) => { const o = t + u32(x.v) + i * 8, d = u32(o + 4); return d ? u32(o) / d : 0; };
+    const grados = x => racional(x, 0) + racional(x, 1) / 60 + racional(x, 2) / 3600;
+    const cero = ifd(t + u32(t + 4));
+    if (cero[0x8769]) {
+      const ex = ifd(t + u32(cero[0x8769].v)), x = ex[0x9003] || ex[0x9004] || cero[0x0132];
+      const m = x && /^(\d{4}):(\d\d):(\d\d)/.exec(texto(x));
+      if (m && m[1] > "1900") { out.f = `${m[1]}-${m[2]}-${m[3]}`; out.deArchivo = false; }
+    }
+    if (cero[0x8825]) {
+      const g = ifd(t + u32(cero[0x8825].v));
+      if (g[2] && g[4]) {
+        let lat = grados(g[2]), lon = grados(g[4]);
+        if (g[1] && String.fromCharCode(b.getUint8(g[1].v)) === "S") lat = -lat;
+        if (g[3] && String.fromCharCode(b.getUint8(g[3].v)) === "W") lon = -lon;
+        if (lat || lon) { out.lat = lat; out.lon = lon; }
+      }
+    }
+  }
+  /** El nombre del lugar a partir del GPS (OpenStreetMap). Solo se envían las coordenadas, nunca la foto. */
+  const LUGARES = new Map();
+  async function lugarDe(lat, lon) {
+    const k = `${lat.toFixed(2)},${lon.toFixed(2)}`;
+    if (LUGARES.has(k)) return LUGARES.get(k);
+    const p = fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=es&lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}`)
+      .then(r => r.ok ? r.json() : null).then(j => { const a = j?.address || {}; return a.city || a.town || a.village || a.municipality || a.county || a.state || ""; }).catch(() => "");
+    LUGARES.set(k, p); return p;
+  }
+  /** Elegir muchas fotos, verlas agrupadas por día y crear un recuerdo por día */
+  ACC.albImportar = (_, alc) => {
+    const ent = Object.assign(document.createElement("input"), { type: "file", accept: "image/*", multiple: true });
+    ent.addEventListener("change", () => { const fs = [...ent.files]; if (fs.length) dialogoImportar(fs, String(alc || "")); });
+    ent.click();
+  };
+  async function dialogoImportar(archivos, alc) {
+    document.getElementById("dlgImp")?.remove();
+    const pre = { v: alc.startsWith("v:") ? alc.slice(2) : "", o: "" };
+    if (esTema(alc)) { const c = cfg(alc); pre.o = c.oc || ""; pre.v = c.vi || ""; }
+    const d = document.createElement("dialog"); d.id = "dlgImp"; d.className = "dlg-inf dlg-alb dlg-imp";
+    d.innerHTML = `<form method="dialog" class="alb-form"><h3>Importar fotos</h3><p class="suave">Leyendo la fecha y el lugar de ${archivos.length} ${archivos.length === 1 ? "foto" : "fotos"}…</p><div class="imp-grupos"></div>
+      <div class="botones"><button class="btn" value="cancelar" type="submit">Cancelar</button></div></form>`;
+    document.body.appendChild(d); d.showModal();
+    const datos = await Promise.all(archivos.map(async a => ({ a, ...(await exifDe(a)), url: URL.createObjectURL(a) })));
+    const grupos = new Map(); datos.sort((x, y) => (x.f < y.f ? -1 : x.f > y.f ? 1 : 0)).forEach(x => { if (!grupos.has(x.f)) grupos.set(x.f, []); grupos.get(x.f).push(x); });
+    const gs = [...grupos].map(([f, xs]) => ({ f, xs, l: "", t: "", si: true, gps: xs.find(x => x.lat != null) }));
+    const sinFecha = datos.filter(x => x.deArchivo).length;
+    const form = d.querySelector("form");
+    form.innerHTML = `<h3>Importar fotos</h3>
+      <p class="suave">${datos.length} ${datos.length === 1 ? "foto" : "fotos"} en ${gs.length} ${gs.length === 1 ? "día" : "días"}. Se crea un recuerdo por día; revisa el título y el lugar.${sinFecha ? ` ${sinFecha === 1 ? "Una foto no traía" : `${sinFecha} fotos no traían`} su fecha: se usó la del archivo.` : ""}</p>
+      <div class="form-2">${campo("Viaje (opcional, para todos)", `<input name="v" list="albViajesI" maxlength="80" value="${esc(pre.v)}" placeholder="Viaje a México">`)}${campo("Tema (para todos)", `<select name="o">${OCASIONES.map(([k, n]) => `<option value="${k}" ${pre.o === k ? "selected" : ""}>${n}</option>`).join("")}</select>`)}</div>
+      <datalist id="albViajesI">${viajes().map(x => `<option value="${esc(x)}">`).join("")}</datalist>
+      <div class="imp-grupos">${gs.map((g, i) => `<div class="imp-grupo" data-i="${i}">
+        <label class="check"><input type="checkbox" data-imp-si checked><span><b>${esc(deIso(g.f).toLocaleDateString("es", { weekday: "short", day: "numeric", month: "long", year: "numeric" }))}</b><small>${g.xs.length} ${g.xs.length === 1 ? "foto" : "fotos"}</small></span></label>
+        <div class="form-2">${campo("¿Qué pasó?", `<input data-imp-t maxlength="120" placeholder="Un día en…">`)}${campo("Lugar", `<input data-imp-l maxlength="60" placeholder="${g.gps ? "Buscando…" : "Barichara"}">`)}</div>
+        <div class="imp-fotos">${g.xs.slice(0, 12).map(x => `<img src="${x.url}" alt="" loading="lazy">`).join("")}${g.xs.length > 12 ? `<span>+${g.xs.length - 12}</span>` : ""}</div></div>`).join("")}</div>
+      ${gs.some(g => g.gps) ? `<p class="suave" style="font-size:12.5px">El lugar se busca con las coordenadas de la foto en OpenStreetMap; la foto no sale de tu equipo.</p>` : ""}
+      <p class="alb-error" role="alert"></p>
+      <div class="botones"><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit">${ic("foto")} Crear ${gs.length} ${gs.length === 1 ? "recuerdo" : "recuerdos"}</button></div>`;
+    // El lugar de cada día, de a uno (OpenStreetMap pide no más de una consulta por segundo)
+    (async () => {
+      for (const [i, g] of gs.entries()) {
+        if (!g.gps || !d.open) continue;
+        const nombre = await lugarDe(g.gps.lat, g.gps.lon);
+        const campoL = d.querySelector(`.imp-grupo[data-i="${i}"] [data-imp-l]`);
+        if (campoL) { if (!campoL.value && nombre) campoL.value = nombre; campoL.placeholder = "Barichara"; }
+        await new Promise(ok => setTimeout(ok, 1100));
+      }
+    })();
+    form.addEventListener("submit", async e => {
+      if (e.submitter?.value !== "ok") return;
+      e.preventDefault();
+      const boton = e.submitter, error = d.querySelector(".alb-error"), v = form.elements.v.value.trim(), o = form.elements.o.value;
+      const elegidos = gs.map((g, i) => ({ g, el: d.querySelector(`.imp-grupo[data-i="${i}"]`) })).filter(x => x.el.querySelector("[data-imp-si]").checked);
+      if (!elegidos.length) { error.textContent = "Marca al menos un día."; return; }
+      boton.disabled = true; let hechas = 0, fallidas = 0; const total = elegidos.reduce((n, x) => n + x.g.xs.length, 0);
+      for (const { g, el } of elegidos) {
+        const fotos = [];
+        for (const x of g.xs) {
+          boton.textContent = `Subiendo ${++hechas} de ${total}…`;
+          try { fotos.push(await subirFoto(x.a)); } catch { fallidas++; }
+        }
+        if (!fotos.length) continue;
+        const r = { f: g.f, c: Date.now(), fotos }, t = el.querySelector("[data-imp-t]").value.trim(), l = el.querySelector("[data-imp-l]").value.trim();
+        if (t) r.t = t; if (l) r.l = l; if (v) r.v = v; if (o) r.o = o;
+        responder(WB, "alb#" + nuevoId(), JSON.stringify(r));
+        await new Promise(ok => setTimeout(ok, 2));
+      }
+      datos.forEach(x => URL.revokeObjectURL(x.url));
+      d.close(); d.remove(); pintarDetalle();
+      toast(`Listo: ${elegidos.length} ${elegidos.length === 1 ? "recuerdo" : "recuerdos"} con ${total - fallidas} fotos${fallidas ? ` (${fallidas} no se pudieron leer)` : ""}`);
+    });
+    d.addEventListener("close", () => { if (d.returnValue !== "ok") { datos.forEach(x => URL.revokeObjectURL(x.url)); d.remove(); } });
+  }
   ACC.albNuevo = (_, fecha) => dialogoRecuerdo({ f: /^\d{4}-\d\d-\d\d$/.test(fecha || "") ? fecha : iso(hoyFecha()) });
   ACC.albEditar = (_, id) => { const r = recuerdos().find(x => x.id === id); if (r) dialogoRecuerdo(r); };
 
@@ -189,7 +303,7 @@
     const base = albumAnio;
     albumAnio = (a, metas) => {
       const rs = delAlcance(String(a)), vs = [...new Set(rs.map(r => r.v).filter(Boolean))];
-      const bloque = `<div class="alb-acciones"><button class="btn lleno" data-acc="albNuevo" data-arg="${a === hoyFecha().getFullYear() ? iso(hoyFecha()) : `${a}-01-01`}">${ic("mas")} Agregar recuerdo</button>
+      const bloque = `<div class="alb-acciones"><button class="btn lleno" data-acc="albNuevo" data-arg="${a === hoyFecha().getFullYear() ? iso(hoyFecha()) : `${a}-01-01`}">${ic("mas")} Agregar recuerdo</button><button class="btn" data-acc="albImportar" data-arg="${a}">${ic("cuadricula")} Importar varias fotos</button>
           <button class="btn" data-sel="album:${a}">${ic("foto")} Armar mi álbum ${a}</button><button class="btn" data-sel="albumes">${ic("cuadricula")} Mis álbumes</button>${vs.map(v => `<button class="btn" data-sel="album:v:${esc(v)}">${ic("avion")} ${esc(v)}</button>`).join("")}</div>
         ${rs.length ? `<p class="alb-sub">${ic("candado")} Recuerdos del álbum · solo tú los ves</p>${tiraPrivada(rs)}<p class="alb-sub">Tus publicaciones de ${a}</p>` : ""}`;
       return base(a, metas).replace(/(<p class="suave" style="margin:6px 0 12px">[^<]*<\/p>)/, `$1${bloque}`)
@@ -226,7 +340,7 @@
         ${ts.length ? ts.map(alc => fila(alc, "cuadricula", cfg(alc).nombre, `${criterioTxt(cfg(alc))} · ${cuenta(delAlcance(alc))}`)).join("") : `<p class="vacio-mini">Aún no has creado álbumes por tema.</p>`}`) +
       hoja(`<h3 class="alb-h">Viajes</h3>${vs.length ? vs.map(v => fila("v:" + v, "avion", v, `${rangoAnios(delAlcance("v:" + v))} · ${cuenta(delAlcance("v:" + v))}`)).join("") : `<p class="vacio-mini">Cuando un recuerdo tenga «Viaje», aparece aquí su álbum.</p>`}`) +
       hoja(`<h3 class="alb-h">Por año</h3>${anios.length ? anios.map(a => fila(a, "foto", `Álbum ${a}`, cuenta(delAlcance(a)))).join("") : `<p class="vacio-mini">Aún no hay recuerdos.</p>`}
-        <button class="btn mini" data-acc="albNuevo" data-arg="${iso(hoyFecha())}" style="margin-top:10px">${ic("mas")} Agregar recuerdo</button>`), "max-width:860px");
+        <div class="alb-acciones-mini"><button class="btn mini" data-acc="albNuevo" data-arg="${iso(hoyFecha())}">${ic("mas")} Agregar recuerdo</button><button class="btn mini" data-acc="albImportar" data-arg="">${ic("cuadricula")} Importar varias fotos</button></div>`), "max-width:860px");
   };
   /** Crear (o cambiar) un álbum por tema: su nombre y qué recuerdos reúne */
   ACC.albTema = (_, alc) => {
@@ -305,7 +419,7 @@
       subtitulo: c.su || (esViaje || tema ? rangoAnios(rs) : alc), frase: c.fr || "", carta: c.ca || "", firma: c.fi || "",
       tx: { ocasiones: Object.fromEntries(OCASIONES.filter(o => o[0])), expedicion: c.exp || "Expedición", resumen: c.res || "Resumen", anioLugares: c.lug || (esViaje || tema ? nombreAlc(alc) : `${alc} en lugares`), dias: "días", lugares: "lugares", fotos: "fotos", recuerdos: "recuerdos", viaje: "viaje", viajes: "viajes",
         aMano: c.mano || "Para escribir a mano", lema: c.lema || "Tu vida es la montaña. Cada día es un paso.", marca: "SuRoute · Ruta a la Cima", metodo: "Método Ruta a la Cima", pagina: "Página", paginas: "Páginas", de: "de", anterior: "Anterior", siguiente: "Siguiente" },
-      recuerdos: lista
+      recuerdos: lista, orden: c.ord || []
     };
   }
 
@@ -344,7 +458,7 @@
         <p class="alb-sub">Solo estas fechas (opcional)</p>
         <div class="form-2">${campo("Desde", `<input type="date" data-alb-cfg="${esc(alc)}|de" value="${esc(c.de || "")}">`)}${campo("Hasta", `<input type="date" data-alb-cfg="${esc(alc)}|a" value="${esc(c.a || "")}">`)}</div>
         <p class="suave" style="margin:10px 0 0">${rs.length} ${rs.length === 1 ? "recuerdo" : "recuerdos"} · ${nFotos} fotos${nPosts ? ` · ${nPosts} publicaciones` : ""}</p>
-        <button class="btn mini" data-acc="albNuevo" data-arg="${esc(rs[0]?.f || (anio ? anio + "-01-01" : ""))}" style="margin-top:10px">${ic("mas")} Agregar recuerdo</button>`) +
+        <div class="alb-acciones-mini"><button class="btn mini" data-acc="albNuevo" data-arg="${esc(rs[0]?.f || (anio ? anio + "-01-01" : ""))}">${ic("mas")} Agregar recuerdo</button><button class="btn mini" data-acc="albImportar" data-arg="${esc(alc)}">${ic("cuadricula")} Importar varias fotos</button></div>`) +
       contenidoHtml(alc, c, rs, !esAnio(alc)) +
       `</div><div class="alb-col alb-col-der">` +
       hoja(`<h3 class="alb-h">Tu álbum</h3><div class="alb-resumen" data-alb-resumen="${esc(alc)}"><p class="suave">Contando páginas…</p></div>
@@ -361,11 +475,13 @@
     const ex = new Set(c.ex || []), exf = new Set(c.exf || []);
     const items = rs.map(r => ({ id: r.id, f: r.f, t: r.t || OCASIONES.find(o => o[0] === r.o)?.[1] || "Recuerdo", sub: [r.l, r.v].filter(Boolean).join(" · "), fotos: (r.fotos || []).map(f => ({ k: f.r, img: `<img data-alb-ruta="${esc(f.r)}" alt="">` })), editable: true }));
     if (!esViaje && c.pub !== false) postsDe(alc).forEach(x => { const tx = (c.txt || {})["post:" + x.id] || {}; items.push({ id: "post:" + x.id, f: iso(new Date(x.creadoEn)), t: tx.t || x.metaTitulo || (x.texto || "").slice(0, 60) || "Publicación", sub: "Publicación", post: true, fotos: fotosPost(x).map(u => ({ k: u, img: `<img src="${esc(u)}" alt="" loading="lazy">` })) }); });
-    items.sort((a, b) => (a.f < b.f ? -1 : a.f > b.f ? 1 : 0));
-    if (!items.length) return "";
-    return hoja(`<h3 class="alb-h">Contenido</h3><p class="suave" style="margin:-6px 0 10px;font-size:13px">Marca qué entra en el álbum. Toca una foto para sacarla o volver a meterla.</p>
-      <div class="alb-cont">${items.map(x => { const fuera = ex.has(x.id); return `<div class="alb-item${fuera ? " fuera" : ""}">
-        <div class="alb-item-cab"><label class="check"><input type="checkbox" data-acc-change="albIncluir" data-arg="${esc(alc)}|${esc(x.id)}" ${fuera ? "" : "checked"}><span><b>${esc(x.t)}</b><small>${esc(deIso(x.f).toLocaleDateString("es", { day: "numeric", month: "short", year: "numeric" }))}${x.sub ? " · " + esc(x.sub) : ""}</small></span></label>
+    const orden = window.AlbumSR.ordenar(items, c.ord, x => x.f);
+    if (!orden.length) return "";
+    const ids = orden.map(x => x.id).join(",");
+    return hoja(`<div class="alb-cont-cab"><h3 class="alb-h">Contenido</h3>${(c.ord || []).length ? `<button class="btn mini" data-acc="albOrdenFecha" data-arg="${esc(alc)}">${ic("calendario")} Ordenar por fecha</button>` : ""}</div>
+      <p class="suave" style="margin:-6px 0 10px;font-size:13px">Marca qué entra en el álbum. Toca una foto para sacarla o volver a meterla. Con las flechas cambias el orden de las páginas.</p>
+      <div class="alb-cont" data-alb-ids="${esc(ids)}">${orden.map((x, i) => { const fuera = ex.has(x.id); return `<div class="alb-item${fuera ? " fuera" : ""}">
+        <div class="alb-item-cab"><span class="alb-orden"><button class="btn mini ico" data-acc="albMover" data-arg="${esc(alc)}|-1|${esc(x.id)}" aria-label="Subir" ${i ? "" : "disabled"}>${ic("arriba")}</button><button class="btn mini ico" data-acc="albMover" data-arg="${esc(alc)}|1|${esc(x.id)}" aria-label="Bajar" ${i < orden.length - 1 ? "" : "disabled"}>${ic("abajo")}</button></span><label class="check"><input type="checkbox" data-acc-change="albIncluir" data-arg="${esc(alc)}|${esc(x.id)}" ${fuera ? "" : "checked"}><span><b>${esc(x.t)}</b><small>${esc(deIso(x.f).toLocaleDateString("es", { day: "numeric", month: "short", year: "numeric" }))}${x.sub ? " · " + esc(x.sub) : ""}</small></span></label>
         ${x.editable ? `<button class="btn mini" data-acc="albEditar" data-arg="${esc(x.id)}">${ic("editar")} Editar</button>` : x.post ? `<button class="btn mini" data-acc="albTxtPost" data-arg="${esc(alc)}|${esc(x.id)}">${ic("editar")} Editar</button>` : ""}</div>
         ${x.fotos.length && !fuera ? `<div class="alb-item-fotos">${x.fotos.map(f => `<button class="alb-ft${exf.has(f.k) ? " fuera" : ""}" data-acc="albFoto" data-arg="${esc(alc)}|${esc(f.k)}" aria-pressed="${!exf.has(f.k)}" aria-label="${exf.has(f.k) ? "Volver a meter esta foto" : "Sacar esta foto del álbum"}">${f.img}${exf.has(f.k) ? ic("ojoNo") : ""}</button>`).join("")}</div>` : ""}</div>`; }).join("")}</div>`);
   }
@@ -405,6 +521,16 @@
   };
   const alternar = (xs, v) => xs.includes(v) ? xs.filter(x => x !== v) : [...xs, v];
   ACC.albIncluir = (el, arg) => { const [alc, ...r] = String(arg).split("|"), id = r.join("|"); guardarCfg(alc, { ex: alternar(cfg(alc).ex || [], id) }); pintarDetalle(); };
+  /** Mover un recuerdo una posición; desde ahí el álbum sigue el orden de la persona */
+  ACC.albMover = (el, arg) => {
+    const [alc, dir, ...r] = String(arg).split("|"), id = r.join("|");
+    const ids = (el.closest("[data-alb-ids]")?.dataset.albIds || "").split(",").filter(Boolean);
+    const i = ids.indexOf(id), j = i + Number(dir);
+    if (i < 0 || j < 0 || j >= ids.length) return;
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+    guardarCfg(alc, { ord: ids }); pintarDetalle();
+  };
+  ACC.albOrdenFecha = (_, alc) => { guardarCfg(alc, { ord: [] }); pintarDetalle(); };
   ACC.albFoto = (_, arg) => { const [alc, ...r] = String(arg).split("|"), k = r.join("|"); guardarCfg(alc, { exf: alternar(cfg(alc).exf || [], k) }); pintarDetalle(); };
   ACC.albPub = (el, alc) => { guardarCfg(alc, { pub: el.checked }); pintarDetalle(); };
   document.addEventListener("change", e => {

@@ -4012,4 +4012,20 @@
     <string name="alb_encuadre_d">फ़ोटो का सबसे ज़रूरी हिस्सा छुएँ (जैसे कोई चेहरा)। एल्बम के लिए काटते समय वह हिस्सा दिखता रहेगा।</string>
     <string name="alb_listo">हो गया</string>
     <string name="alb_centro">बीच में</string>
+    <string name="alb_orden_d">तीरों से पन्नों का क्रम बदलें।</string>
+    <string name="alb_orden_fecha">तारीख़ से क्रम दें</string>
+    <string name="alb_subir">ऊपर करें</string>
+    <string name="alb_bajar">नीचे करें</string>
+    <string name="alb_importar">कई फ़ोटो जोड़ें</string>
+    <string name="alb_importar_t">फ़ोटो जोड़ें</string>
+    <string name="alb_importar_leyendo">%1$d फ़ोटो की तारीख़ और जगह पढ़ी जा रही है…</string>
+    <string name="alb_importar_d">%1$d फ़ोटो, %2$d दिन। हर दिन की एक याद बनेगी; शीर्षक और जगह देख लें।</string>
+    <string name="alb_importar_sin_fecha">%1$d फ़ोटो में तारीख़ नहीं थी: फ़ाइल की तारीख़ ली गई।</string>
+    <string name="alb_importar_viaje">यात्रा (वैकल्पिक, सबके लिए)</string>
+    <string name="alb_importar_tema">विषय (सबके लिए)</string>
+    <string name="alb_importar_n">फ़ोटो: %1$d</string>
+    <string name="alb_importar_crear">यादें बनाएँ (%1$d)</string>
+    <string name="alb_importar_subiendo">%2$d में से %1$d अपलोड हो रही है…</string>
+    <string name="alb_importar_gps">जगह फ़ोटो के निर्देशांक से खोजी जाती है; इसके लिए फ़ोटो नहीं भेजी जाती।</string>
+    <string name="alb_importar_listo">हो गया: %1$d यादें, %2$d फ़ोटो।</string>
 </resources>

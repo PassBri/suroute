@@ -4012,4 +4012,20 @@
     <string name="alb_encuadre_d">Tocca la parte più importante della foto (un volto, per esempio). Quando verrà ritagliata per l\'album, quella parte resterà visibile.</string>
     <string name="alb_listo">Fatto</string>
     <string name="alb_centro">Al centro</string>
+    <string name="alb_orden_d">Con le frecce cambi l\'ordine delle pagine.</string>
+    <string name="alb_orden_fecha">Ordina per data</string>
+    <string name="alb_subir">Sposta su</string>
+    <string name="alb_bajar">Sposta giù</string>
+    <string name="alb_importar">Importa più foto</string>
+    <string name="alb_importar_t">Importa foto</string>
+    <string name="alb_importar_leyendo">Lettura di data e luogo di %1$d foto…</string>
+    <string name="alb_importar_d">%1$d foto in %2$d giorni. Si crea un ricordo per giorno; controlla titolo e luogo.</string>
+    <string name="alb_importar_sin_fecha">%1$d foto non avevano la data: è stata usata quella del file.</string>
+    <string name="alb_importar_viaje">Viaggio (facoltativo, per tutti)</string>
+    <string name="alb_importar_tema">Tema (per tutti)</string>
+    <string name="alb_importar_n">Foto: %1$d</string>
+    <string name="alb_importar_crear">Crea ricordi (%1$d)</string>
+    <string name="alb_importar_subiendo">Caricamento %1$d di %2$d…</string>
+    <string name="alb_importar_gps">Il luogo si cerca con le coordinate della foto; la foto non viene inviata per questo.</string>
+    <string name="alb_importar_listo">Fatto: %1$d ricordi con %2$d foto.</string>
 </resources>

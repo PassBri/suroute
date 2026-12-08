@@ -4012,4 +4012,20 @@
     <string name="alb_encuadre_d">点一下照片中最重要的部分（比如一张脸）。为相册裁剪时，这部分会保留在画面中。</string>
     <string name="alb_listo">完成</string>
     <string name="alb_centro">居中</string>
+    <string name="alb_orden_d">用箭头可以调整页面顺序。</string>
+    <string name="alb_orden_fecha">按日期排序</string>
+    <string name="alb_subir">上移</string>
+    <string name="alb_bajar">下移</string>
+    <string name="alb_importar">批量导入照片</string>
+    <string name="alb_importar_t">导入照片</string>
+    <string name="alb_importar_leyendo">正在读取 %1$d 张照片的日期和地点…</string>
+    <string name="alb_importar_d">%1$d 张照片，共 %2$d 天。每天生成一条回忆，请检查标题和地点。</string>
+    <string name="alb_importar_sin_fecha">%1$d 张照片没有日期，已使用文件日期。</string>
+    <string name="alb_importar_viaje">旅行（可选，全部适用）</string>
+    <string name="alb_importar_tema">主题（全部适用）</string>
+    <string name="alb_importar_n">照片：%1$d</string>
+    <string name="alb_importar_crear">创建回忆（%1$d）</string>
+    <string name="alb_importar_subiendo">正在上传 %1$d / %2$d…</string>
+    <string name="alb_importar_gps">地点根据照片的坐标查找，照片本身不会因此被发送。</string>
+    <string name="alb_importar_listo">完成：%1$d 条回忆，%2$d 张照片。</string>
 </resources>

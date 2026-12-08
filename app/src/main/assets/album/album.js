@@ -85,9 +85,23 @@
       (portada ? foto(portada[0], "viaje-ft") : ""));
   }
 
+  /** Por fecha y, si la persona los acomodó a mano, en su orden. Lo que no está en su orden (algo nuevo) entra junto a lo de su misma fecha. */
+  function ordenar(items, orden, fechaDe) {
+    var base = items.slice().sort(function (a, b) { var x = fechaDe(a), y = fechaDe(b); return x < y ? -1 : x > y ? 1 : 0; });
+    if (!orden || !orden.length) return base;
+    var pos = {}; orden.forEach(function (id, i) { pos[id] = i; });
+    var dentro = base.filter(function (x) { return pos[x.id] != null; }).sort(function (a, b) { return pos[a.id] - pos[b.id]; });
+    base.forEach(function (x) {
+      if (pos[x.id] != null) return;
+      var i = 0; for (var j = dentro.length - 1; j >= 0; j--) if (fechaDe(dentro[j]) <= fechaDe(x)) { i = j + 1; break; }
+      dentro.splice(i, 0, x);
+    });
+    return dentro;
+  }
+
   /** Todas las páginas, en orden (con pareja: el total siempre es par, como un libro). */
   function paginas(d) {
-    var rs = (d.recuerdos || []).slice().sort(function (a, b) { return a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0; });
+    var rs = ordenar(d.recuerdos || [], d.orden, function (r) { return r.fecha; });
     var nFotos = 0, viajes = {}, nViajes = 0;
     rs.forEach(function (r) { nFotos += (r.fotos || []).length; if (r.viaje) { if (!viajes[r.viaje]) { viajes[r.viaje] = []; nViajes++; } viajes[r.viaje].push(r); } });
     var out = [];
@@ -232,5 +246,5 @@
       "</body></html>";
   }
 
-  raiz.AlbumSR = { DISENOS: DISENOS, FORMATOS: FORMATOS, paginas: paginas, calidad: calidad, documento: documento, css: CSS, version: 1 };
+  raiz.AlbumSR = { DISENOS: DISENOS, FORMATOS: FORMATOS, paginas: paginas, ordenar: ordenar, calidad: calidad, documento: documento, css: CSS, version: 1 };
 })(typeof window !== "undefined" ? window : this);

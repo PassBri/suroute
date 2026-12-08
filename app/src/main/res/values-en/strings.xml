@@ -4012,4 +4012,20 @@
     <string name="alb_encuadre_d">Tap the most important part of the photo (a face, for example). When it\'s cropped for the album, that part stays in view.</string>
     <string name="alb_listo">Done</string>
     <string name="alb_centro">Center</string>
+    <string name="alb_orden_d">Use the arrows to change the order of the pages.</string>
+    <string name="alb_orden_fecha">Sort by date</string>
+    <string name="alb_subir">Move up</string>
+    <string name="alb_bajar">Move down</string>
+    <string name="alb_importar">Import several photos</string>
+    <string name="alb_importar_t">Import photos</string>
+    <string name="alb_importar_leyendo">Reading the date and place of %1$d photos…</string>
+    <string name="alb_importar_d">%1$d photos over %2$d days. One memory is created per day; check the title and place.</string>
+    <string name="alb_importar_sin_fecha">%1$d photos had no date: the file date was used.</string>
+    <string name="alb_importar_viaje">Trip (optional, for all)</string>
+    <string name="alb_importar_tema">Theme (for all)</string>
+    <string name="alb_importar_n">Photos: %1$d</string>
+    <string name="alb_importar_crear">Create memories (%1$d)</string>
+    <string name="alb_importar_subiendo">Uploading %1$d of %2$d…</string>
+    <string name="alb_importar_gps">The place is looked up from the photo\'s coordinates; the photo itself isn\'t sent for that.</string>
+    <string name="alb_importar_listo">Done: %1$d memories with %2$d photos.</string>
 </resources>

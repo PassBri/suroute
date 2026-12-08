@@ -57,6 +57,12 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.material.icons.outlined.Collections
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.CropFree
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Flight
@@ -296,6 +302,28 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
             FotoAlb(ruta, b.width, b.height)
         }.getOrNull()
     }
+    /** La fecha en que se tomó la foto y su GPS, si la cámara los guardó (si no, la fecha del archivo) */
+    data class DatoFoto(val uri: Uri, val f: String, val lat: Double?, val lon: Double?, val deArchivo: Boolean)
+    suspend fun leerFoto(uri: Uri): DatoFoto = withContext(Dispatchers.IO) {
+        val cr = c.contexto.contentResolver
+        val exif = runCatching { cr.openInputStream(uri)?.use { androidx.exifinterface.media.ExifInterface(it) } }.getOrNull()
+        val texto = exif?.getAttribute(androidx.exifinterface.media.ExifInterface.TAG_DATETIME_ORIGINAL) ?: exif?.getAttribute(androidx.exifinterface.media.ExifInterface.TAG_DATETIME)
+        val f = texto?.let { Regex("""^(\d{4}):(\d\d):(\d\d)""").find(it) }?.destructured?.let { (a, m, d) -> if (a > "1900") "$a-$m-$d" else null }
+        val ll = exif?.latLong
+        val tomada = f ?: runCatching {
+            cr.query(uri, arrayOf(android.provider.MediaStore.MediaColumns.DATE_TAKEN), null, null, null)?.use { q -> if (q.moveToFirst() && !q.isNull(0)) q.getLong(0).takeIf { it > 0 } else null }
+        }.getOrNull()?.let { Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).toLocalDate().toString() }
+        DatoFoto(uri, tomada ?: LocalDate.now().toString(), ll?.getOrNull(0), ll?.getOrNull(1), f == null)
+    }
+    /** El nombre del lugar a partir del GPS (con el servicio de lugares del teléfono). Solo se usan las coordenadas, nunca la foto. */
+    @Suppress("DEPRECATION")
+    suspend fun lugar(lat: Double, lon: Double): String = withContext(Dispatchers.IO) {
+        runCatching {
+            if (!android.location.Geocoder.isPresent()) return@runCatching ""
+            val a = android.location.Geocoder(c.contexto).getFromLocation(lat, lon, 1)?.firstOrNull() ?: return@runCatching ""
+            a.locality ?: a.subAdminArea ?: a.adminArea ?: ""
+        }.getOrDefault("")
+    }
     fun quitarArchivo(ruta: String) {
         viewModelScope.launch(Dispatchers.IO) {
             archivo(ruta).delete()
@@ -350,7 +378,7 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
             put("portadaFoto", tapa ?: JsonNull)
             put("titulo", s("ti").ifBlank { if (!esAnio(alc)) nombre(ctx, alc) else if (nom.isNotBlank()) ctx.getString(R.string.alb_titulo_def, nom) else ctx.getString(R.string.alb_titulo_mio, alc) })
             put("subtitulo", s("su").ifBlank { if (!esAnio(alc)) rangoAnios(rs) else alc })
-            put("frase", s("fr")); put("carta", s("ca")); put("firma", s("fi")); put("tx", tx); put("recuerdos", lista)
+            put("frase", s("fr")); put("carta", s("ca")); put("firma", s("fi")); put("tx", tx); put("recuerdos", lista); put("orden", cf["ord"] as? JsonArray ?: JsonArray(emptyList()))
         }.toString()
     }
 
@@ -366,6 +394,15 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
     companion object {
         const val WB = "album"
         fun esAnio(alc: String) = alc.length == 4 && alc.all(Char::isDigit)
+        /** Por fecha y, si la persona los acomodó a mano, en su orden; lo nuevo entra junto a lo de su misma fecha (igual que el motor) */
+        fun <T> ordenar(items: List<T>, orden: List<String>, id: (T) -> String, fecha: (T) -> String): List<T> {
+            val base = items.sortedBy(fecha)
+            if (orden.isEmpty()) return base
+            val pos = orden.withIndex().associate { it.value to it.index }
+            val dentro = base.filter { id(it) in pos }.sortedBy { pos[id(it)] }.toMutableList()
+            base.filter { id(it) !in pos }.forEach { x -> dentro.add(dentro.indexOfLast { fecha(it) <= fecha(x) } + 1, x) }
+            return dentro
+        }
         fun rangoAnios(rs: List<Recuerdo>): String { val a = rs.map { it.f.take(4) }.sorted(); return if (a.isEmpty()) "" else if (a.first() == a.last()) a.first() else "${a.first()} – ${a.last()}" }
     }
 }
@@ -569,6 +606,7 @@ fun AccionesAlbumAnio(anio: Int, onArmar: (String) -> Unit) {
             Button(onClick = { editar = recuerdoNuevo(if (anio == LocalDate.now().year) LocalDate.now() else LocalDate.of(anio, 1, 1)) }) {
                 Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_nuevo))
             }
+            BotonImportar(anio.toString())
             OutlinedButton(onClick = { onArmar(anio.toString()) }) { Icon(Icons.Outlined.AutoStories, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_armar, anio)) }
             OutlinedButton(onClick = { onArmar("") }) { Icon(Icons.Outlined.AutoStories, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_mis)) }
             rs.map { it.v }.filter { it.isNotBlank() }.distinct().forEach { v -> OutlinedButton(onClick = { onArmar("v:$v") }) { Icon(Icons.Filled.Flight, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(v) } }
@@ -743,6 +781,7 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
                     OutlinedButton(onClick = { editar = recuerdoNuevo(rs.firstOrNull()?.f?.let(LocalDate::parse) ?: anio.toIntOrNull()?.let { LocalDate.of(it, 1, 1) } ?: LocalDate.now()).copy(v = if (esViaje) alc.removePrefix("v:") else "") }) {
                         Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_nuevo))
                     }
+                    BotonImportar(alc, chico = true)
                 }
             }
             // El contenido: cada recuerdo (y publicación) con su casilla; tocar una foto la saca o la vuelve a meter
@@ -750,19 +789,30 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
                 val ex = lista("ex"); val exf = lista("exf")
                 val pubs = if (!esAnio || cf["pub"]?.jsonPrimitive?.booleanOrNull == false) emptyList() else ps
                 if (rs.isNotEmpty() || pubs.isNotEmpty()) Tarjeta(stringResource(R.string.alb_contenido)) {
-                    Text(stringResource(R.string.alb_contenido_d), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    rs.sortedBy { it.f }.forEach { r ->
-                        ItemContenido(r.id in ex, r.t.ifBlank { stringResource(OCASIONES.firstOrNull { it.first == r.o }?.second ?: R.string.alb_oc_otro) },
-                            listOf(LocalDate.parse(r.f).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)), r.l, r.v).filter { it.isNotBlank() }.joinToString(" · "),
-                            onIncluir = { vm.alternar(alc, "ex", r.id) }, onEditar = { editar = r }) {
-                            r.fotos.forEach { f -> MiniFoto(f.r in exf, { vm.alternar(alc, "exf", f.r) }) { FotoAlbum(vm, f.r, Modifier.fillMaxSize()) } }
-                        }
+                    Text(stringResource(R.string.alb_contenido_d) + " " + stringResource(R.string.alb_orden_d), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    // Recuerdos y publicaciones juntos, en el orden de las páginas
+                    val entradas = rs.map { r -> r.id to r.f } + pubs.map { p -> "post:${p.id}" to Instant.ofEpochMilli(p.creadoEn).atZone(ZoneId.systemDefault()).toLocalDate().toString() }
+                    val orden = lista("ord").toList()
+                    val ids = AlbumViewModel.ordenar(entradas, orden, { it.first }, { it.second }).map { it.first }
+                    if (orden.isNotEmpty()) TextButton(onClick = { vm.ponerCfg(alc, "ord", JsonArray(emptyList())) }) {
+                        Icon(Icons.Outlined.CalendarMonth, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_orden_fecha))
                     }
-                    pubs.sortedBy { it.creadoEn }.forEach { p ->
-                        val propio = (cf["txt"] as? JsonObject)?.get("post:${p.id}") as? JsonObject
-                        ItemContenido("post:${p.id}" in ex, (propio?.get("t")?.jsonPrimitive?.contentOrNull ?: p.metaTitulo).ifBlank { p.texto.take(60) }.ifBlank { stringResource(R.string.alb_publicacion) },
-                            stringResource(R.string.alb_publicacion), onIncluir = { vm.alternar(alc, "ex", "post:${p.id}") }, onEditar = { textosPost = p }) {
-                            if (p.foto.isNotBlank()) MiniFoto(p.foto in exf, { vm.alternar(alc, "exf", p.foto) }) { AsyncImage(p.foto, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+                    fun mover(i: Int, d: Int) { val l = ids.toMutableList(); java.util.Collections.swap(l, i, i + d); vm.ponerCfg(alc, "ord", JsonArray(l.map { JsonPrimitive(it) })) }
+                    ids.forEachIndexed { i, id ->
+                        val subir = if (i > 0) ({ mover(i, -1) }) else null
+                        val bajar = if (i < ids.size - 1) ({ mover(i, 1) }) else null
+                        rs.firstOrNull { it.id == id }?.let { r ->
+                            ItemContenido(r.id in ex, r.t.ifBlank { stringResource(OCASIONES.firstOrNull { it.first == r.o }?.second ?: R.string.alb_oc_otro) },
+                                listOf(LocalDate.parse(r.f).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)), r.l, r.v).filter { it.isNotBlank() }.joinToString(" · "),
+                                onIncluir = { vm.alternar(alc, "ex", r.id) }, onEditar = { editar = r }, onSubir = subir, onBajar = bajar) {
+                                r.fotos.forEach { f -> MiniFoto(f.r in exf, { vm.alternar(alc, "exf", f.r) }) { FotoAlbum(vm, f.r, Modifier.fillMaxSize()) } }
+                            }
+                        } ?: pubs.firstOrNull { "post:${it.id}" == id }?.let { p ->
+                            val propio = (cf["txt"] as? JsonObject)?.get("post:${p.id}") as? JsonObject
+                            ItemContenido("post:${p.id}" in ex, (propio?.get("t")?.jsonPrimitive?.contentOrNull ?: p.metaTitulo).ifBlank { p.texto.take(60) }.ifBlank { stringResource(R.string.alb_publicacion) },
+                                stringResource(R.string.alb_publicacion), onIncluir = { vm.alternar(alc, "ex", "post:${p.id}") }, onEditar = { textosPost = p }, onSubir = subir, onBajar = bajar) {
+                                if (p.foto.isNotBlank()) MiniFoto(p.foto in exf, { vm.alternar(alc, "exf", p.foto) }) { AsyncImage(p.foto, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+                            }
                         }
                     }
                 }
@@ -836,9 +886,15 @@ private fun MiniFoto(fuera: Boolean, onClick: () -> Unit, contenido: @Composable
 }
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ItemContenido(fuera: Boolean, titulo: String, sub: String, onIncluir: () -> Unit, onEditar: (() -> Unit)?, fotos: @Composable () -> Unit) {
+private fun ItemContenido(fuera: Boolean, titulo: String, sub: String, onIncluir: () -> Unit, onEditar: (() -> Unit)?,
+                          onSubir: (() -> Unit)? = null, onBajar: (() -> Unit)? = null, fotos: @Composable () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            // Flechas para cambiar el orden de las páginas
+            Column {
+                IconButton(onClick = { onSubir?.invoke() }, enabled = onSubir != null, modifier = Modifier.size(36.dp, 28.dp)) { Icon(Icons.Filled.KeyboardArrowUp, stringResource(R.string.alb_subir)) }
+                IconButton(onClick = { onBajar?.invoke() }, enabled = onBajar != null, modifier = Modifier.size(36.dp, 28.dp)) { Icon(Icons.Filled.KeyboardArrowDown, stringResource(R.string.alb_bajar)) }
+            }
             Checkbox(!fuera, { onIncluir() })
             Column(Modifier.weight(1f)) {
                 Text(titulo, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, textDecoration = if (fuera) TextDecoration.LineThrough else null,
@@ -974,6 +1030,7 @@ fun MisAlbumesScreen(onAbrir: (String) -> Unit, onBack: () -> Unit) {
                 Tarjeta(stringResource(R.string.alb_por_anio)) {
                     todos.map { it.f.take(4) }.distinct().sortedDescending().forEach { a -> Fila(a, Icons.Outlined.Landscape, stringResource(R.string.alb_armar_t, a), cuenta(vm.delAlcance(a, todos, cfgs))) }
                     OutlinedButton(onClick = { nuevo = recuerdoNuevo() }) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_nuevo)) }
+                    BotonImportar("", chico = true)
                 }
             }
         }
@@ -1067,4 +1124,94 @@ fun DialogoEncuadre(vm: AlbumViewModel, f: FotoAlb, onListo: (FotoAlb) -> Unit, 
             TextButton(onClick = { onListo(f.copy(fx = null, fy = null)) }) { Text(stringResource(R.string.alb_centro)) }
             TextButton(onClick = onCancelar) { Text(stringResource(R.string.cancelar)) }
         } })
+}
+
+/* ======================================================================== Importar varias fotos */
+/** Botón que abre la galería, agrupa las fotos por día (fecha de la foto) y crea un recuerdo por día */
+@Composable
+fun BotonImportar(alc: String, chico: Boolean = false) {
+    val vm = rutaViewModel { AlbumViewModel(it) }
+    var elegidas by remember { mutableStateOf<List<Uri>>(emptyList()) }
+    val galeria = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(100)) { elegidas = it }
+    val abrir = { galeria.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+    if (chico) TextButton(onClick = abrir) { Icon(Icons.Outlined.Collections, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_importar)) }
+    else OutlinedButton(onClick = abrir) { Icon(Icons.Outlined.Collections, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_importar)) }
+    if (elegidas.isNotEmpty()) HojaImportar(vm, elegidas, alc) { elegidas = emptyList() }
+}
+
+private class GrupoImp(val f: String, val fotos: List<AlbumViewModel.DatoFoto>) {
+    var si by mutableStateOf(true); var t by mutableStateOf(""); var l by mutableStateOf("")
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+private fun HojaImportar(vm: AlbumViewModel, uris: List<Uri>, alc: String, onCerrar: () -> Unit) {
+    val ctx = LocalContext.current; val alcance = rememberCoroutineScope()
+    val pre = remember(alc) { vm.cfg(alc) }
+    var v by remember { mutableStateOf(if (alc.startsWith("v:")) alc.removePrefix("v:") else if (alc.startsWith("t:")) pre["vi"]?.jsonPrimitive?.contentOrNull.orEmpty() else "") }
+    var o by remember { mutableStateOf(if (alc.startsWith("t:")) pre["oc"]?.jsonPrimitive?.contentOrNull.orEmpty() else "") }
+    var grupos by remember { mutableStateOf<List<GrupoImp>?>(null) }
+    var progreso by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+    val sinFecha = grupos?.sumOf { g -> g.fotos.count { it.deArchivo } } ?: 0
+    LaunchedEffect(uris) {
+        val datos = uris.map { vm.leerFoto(it) }
+        val gs = datos.groupBy { it.f }.toSortedMap().map { (f, xs) -> GrupoImp(f, xs) }
+        grupos = gs
+        gs.forEach { g -> g.fotos.firstOrNull { it.lat != null && it.lon != null }?.let { x -> val n = vm.lugar(x.lat!!, x.lon!!); if (g.l.isBlank()) g.l = n } }
+    }
+    ModalBottomSheet(onDismissRequest = { if (progreso == null) onCerrar() }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding().padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.alb_importar_t), style = MaterialTheme.typography.titleLarge)
+            val gs = grupos
+            if (gs == null) {
+                Row(verticalAlignment = Alignment.CenterVertically) { androidx.compose.material3.CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp); Spacer(Modifier.width(10.dp)); Text(stringResource(R.string.alb_importar_leyendo, uris.size)) }
+                return@Column
+            }
+            Text(stringResource(R.string.alb_importar_d, uris.size, gs.size) + if (sinFecha > 0) " " + stringResource(R.string.alb_importar_sin_fecha, sinFecha) else "",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            OutlinedTextField(v, { v = it.take(80) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.alb_importar_viaje)) }, placeholder = { Text(stringResource(R.string.alb_viaje_ph)) }, singleLine = true)
+            Text(stringResource(R.string.alb_importar_tema), style = MaterialTheme.typography.labelLarge)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { OCASIONES.forEach { (k, n) -> FilterChip(o == k, { o = k }, { Text(stringResource(n)) }) } }
+            gs.forEach { g ->
+                OutlinedCard(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Checkbox(g.si, { g.si = it })
+                            Column {
+                                Text(LocalDate.parse(g.f).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)), style = MaterialTheme.typography.titleSmall)
+                                Text(stringResource(R.string.alb_importar_n, g.fotos.size), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                        if (g.si) {
+                            OutlinedTextField(g.t, { g.t = it.take(120) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.alb_que)) }, singleLine = true)
+                            OutlinedTextField(g.l, { g.l = it.take(60) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.alb_lugar)) }, placeholder = { Text(stringResource(R.string.alb_lugar_ph)) }, singleLine = true)
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                items(g.fotos, key = { it.uri.toString() }) { x -> AsyncImage(x.uri, null, Modifier.size(56.dp).clip(RoundedCornerShape(8.dp)), contentScale = ContentScale.Crop) }
+                            }
+                        }
+                    }
+                }
+            }
+            if (gs.any { g -> g.fotos.any { it.lat != null } }) Text(stringResource(R.string.alb_importar_gps), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            progreso?.let { (a, b) -> LinearProgressIndicator(progress = { a / b.toFloat() }, modifier = Modifier.fillMaxWidth()); Text(stringResource(R.string.alb_importar_subiendo, a, b), style = MaterialTheme.typography.bodySmall) }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+                TextButton(onClick = onCerrar, enabled = progreso == null) { Text(stringResource(R.string.cancelar)) }
+                val elegidos = gs.filter { it.si }
+                Button(onClick = {
+                    val total = elegidos.sumOf { it.fotos.size }; progreso = 0 to total
+                    alcance.launch {
+                        var hechas = 0; var fallidas = 0
+                        elegidos.forEach { g ->
+                            val fotos = g.fotos.mapNotNull { x -> vm.subirFoto(x.uri).also { hechas++; progreso = hechas to total; if (it == null) fallidas++ } }
+                            if (fotos.isNotEmpty()) {
+                                vm.guardar(recuerdoNuevo(LocalDate.parse(g.f)).copy(id = "${System.currentTimeMillis()}${(100..999).random()}", t = g.t.trim(), l = g.l.trim(), v = v.trim(), o = o, fotos = fotos, c = System.currentTimeMillis()), null)
+                            }
+                        }
+                        android.widget.Toast.makeText(ctx, ctx.getString(R.string.alb_importar_listo, elegidos.size, total - fallidas), android.widget.Toast.LENGTH_LONG).show()
+                        progreso = null; onCerrar()
+                    }
+                }, enabled = progreso == null && elegidos.isNotEmpty()) { Text(stringResource(R.string.alb_importar_crear, elegidos.size)) }
+            }
+        }
+    }
 }

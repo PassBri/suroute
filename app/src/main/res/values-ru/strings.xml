@@ -4014,4 +4014,20 @@
     <string name="alb_encuadre_d">Нажмите на самую важную часть фото (например, лицо). При обрезке для альбома она останется в кадре.</string>
     <string name="alb_listo">Готово</string>
     <string name="alb_centro">По центру</string>
+    <string name="alb_orden_d">Стрелками можно менять порядок страниц.</string>
+    <string name="alb_orden_fecha">По дате</string>
+    <string name="alb_subir">Выше</string>
+    <string name="alb_bajar">Ниже</string>
+    <string name="alb_importar">Импорт нескольких фото</string>
+    <string name="alb_importar_t">Импорт фото</string>
+    <string name="alb_importar_leyendo">Читаем дату и место %1$d фото…</string>
+    <string name="alb_importar_d">%1$d фото за %2$d дн. На каждый день создаётся одно воспоминание; проверьте название и место.</string>
+    <string name="alb_importar_sin_fecha">У %1$d фото не было даты: взята дата файла.</string>
+    <string name="alb_importar_viaje">Поездка (необязательно, для всех)</string>
+    <string name="alb_importar_tema">Тема (для всех)</string>
+    <string name="alb_importar_n">Фото: %1$d</string>
+    <string name="alb_importar_crear">Создать воспоминания (%1$d)</string>
+    <string name="alb_importar_subiendo">Загрузка %1$d из %2$d…</string>
+    <string name="alb_importar_gps">Место ищется по координатам фото; само фото для этого не отправляется.</string>
+    <string name="alb_importar_listo">Готово: %1$d воспоминаний, %2$d фото.</string>
 </resources>

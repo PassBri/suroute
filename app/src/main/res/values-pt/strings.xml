@@ -4012,4 +4012,20 @@
     <string name="alb_encuadre_d">Toque a parte mais importante da foto (um rosto, por exemplo). Ao recortá-la para o álbum, essa parte fica à vista.</string>
     <string name="alb_listo">Pronto</string>
     <string name="alb_centro">No centro</string>
+    <string name="alb_orden_d">Com as setas você muda a ordem das páginas.</string>
+    <string name="alb_orden_fecha">Ordenar por data</string>
+    <string name="alb_subir">Subir</string>
+    <string name="alb_bajar">Descer</string>
+    <string name="alb_importar">Importar várias fotos</string>
+    <string name="alb_importar_t">Importar fotos</string>
+    <string name="alb_importar_leyendo">Lendo a data e o lugar de %1$d fotos…</string>
+    <string name="alb_importar_d">%1$d fotos em %2$d dias. É criada uma lembrança por dia; revise o título e o lugar.</string>
+    <string name="alb_importar_sin_fecha">%1$d fotos não tinham data: foi usada a do arquivo.</string>
+    <string name="alb_importar_viaje">Viagem (opcional, para todas)</string>
+    <string name="alb_importar_tema">Tema (para todas)</string>
+    <string name="alb_importar_n">Fotos: %1$d</string>
+    <string name="alb_importar_crear">Criar lembranças (%1$d)</string>
+    <string name="alb_importar_subiendo">Enviando %1$d de %2$d…</string>
+    <string name="alb_importar_gps">O lugar é buscado pelas coordenadas da foto; a foto não sai do seu telefone para isso.</string>
+    <string name="alb_importar_listo">Pronto: %1$d lembranças com %2$d fotos.</string>
 </resources>

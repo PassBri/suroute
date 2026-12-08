@@ -4012,4 +4012,20 @@
     <string name="alb_encuadre_d">Tippe auf den wichtigsten Teil des Fotos (zum Beispiel ein Gesicht). Beim Zuschneiden fürs Album bleibt dieser Teil sichtbar.</string>
     <string name="alb_listo">Fertig</string>
     <string name="alb_centro">Mittig</string>
+    <string name="alb_orden_d">Mit den Pfeilen änderst du die Reihenfolge der Seiten.</string>
+    <string name="alb_orden_fecha">Nach Datum sortieren</string>
+    <string name="alb_subir">Nach oben</string>
+    <string name="alb_bajar">Nach unten</string>
+    <string name="alb_importar">Mehrere Fotos importieren</string>
+    <string name="alb_importar_t">Fotos importieren</string>
+    <string name="alb_importar_leyendo">Datum und Ort von %1$d Fotos werden gelesen…</string>
+    <string name="alb_importar_d">%1$d Fotos an %2$d Tagen. Pro Tag entsteht eine Erinnerung; prüfe Titel und Ort.</string>
+    <string name="alb_importar_sin_fecha">%1$d Fotos hatten kein Datum: Das Dateidatum wurde verwendet.</string>
+    <string name="alb_importar_viaje">Reise (optional, für alle)</string>
+    <string name="alb_importar_tema">Thema (für alle)</string>
+    <string name="alb_importar_n">Fotos: %1$d</string>
+    <string name="alb_importar_crear">Erinnerungen anlegen (%1$d)</string>
+    <string name="alb_importar_subiendo">Lade %1$d von %2$d hoch…</string>
+    <string name="alb_importar_gps">Der Ort wird anhand der Koordinaten des Fotos gesucht; das Foto selbst wird dafür nicht gesendet.</string>
+    <string name="alb_importar_listo">Fertig: %1$d Erinnerungen mit %2$d Fotos.</string>
 </resources>

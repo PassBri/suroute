@@ -4012,4 +4012,20 @@
     <string name="alb_encuadre_d">사진에서 가장 중요한 부분(예: 얼굴)을 누르세요. 앨범용으로 자를 때 그 부분이 보이게 남아요.</string>
     <string name="alb_listo">완료</string>
     <string name="alb_centro">가운데</string>
+    <string name="alb_orden_d">화살표로 페이지 순서를 바꿀 수 있어요.</string>
+    <string name="alb_orden_fecha">날짜순 정렬</string>
+    <string name="alb_subir">위로</string>
+    <string name="alb_bajar">아래로</string>
+    <string name="alb_importar">사진 여러 장 가져오기</string>
+    <string name="alb_importar_t">사진 가져오기</string>
+    <string name="alb_importar_leyendo">사진 %1$d장의 날짜와 장소를 읽는 중…</string>
+    <string name="alb_importar_d">사진 %1$d장, %2$d일. 하루에 추억 하나가 만들어져요. 제목과 장소를 확인하세요.</string>
+    <string name="alb_importar_sin_fecha">사진 %1$d장에 날짜가 없어 파일 날짜를 사용했어요.</string>
+    <string name="alb_importar_viaje">여행 (선택, 전체 적용)</string>
+    <string name="alb_importar_tema">테마 (전체 적용)</string>
+    <string name="alb_importar_n">사진: %1$d</string>
+    <string name="alb_importar_crear">추억 만들기 (%1$d)</string>
+    <string name="alb_importar_subiendo">%2$d장 중 %1$d장 올리는 중…</string>
+    <string name="alb_importar_gps">장소는 사진의 좌표로 찾아요. 이를 위해 사진이 전송되지는 않아요.</string>
+    <string name="alb_importar_listo">완료: 추억 %1$d개, 사진 %2$d장.</string>
 </resources>

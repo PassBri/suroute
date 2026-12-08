@@ -4012,4 +4012,20 @@
     <string name="alb_encuadre_d">Touche la partie la plus importante de la photo (un visage, par exemple). Quand elle sera recadrée pour l\'album, cette partie restera visible.</string>
     <string name="alb_listo">Terminé</string>
     <string name="alb_centro">Au centre</string>
+    <string name="alb_orden_d">Avec les flèches, tu changes l\'ordre des pages.</string>
+    <string name="alb_orden_fecha">Trier par date</string>
+    <string name="alb_subir">Monter</string>
+    <string name="alb_bajar">Descendre</string>
+    <string name="alb_importar">Importer plusieurs photos</string>
+    <string name="alb_importar_t">Importer des photos</string>
+    <string name="alb_importar_leyendo">Lecture de la date et du lieu de %1$d photos…</string>
+    <string name="alb_importar_d">%1$d photos sur %2$d jours. Un souvenir est créé par jour ; vérifie le titre et le lieu.</string>
+    <string name="alb_importar_sin_fecha">%1$d photos n\'avaient pas de date : celle du fichier a été utilisée.</string>
+    <string name="alb_importar_viaje">Voyage (facultatif, pour tous)</string>
+    <string name="alb_importar_tema">Thème (pour tous)</string>
+    <string name="alb_importar_n">Photos : %1$d</string>
+    <string name="alb_importar_crear">Créer les souvenirs (%1$d)</string>
+    <string name="alb_importar_subiendo">Envoi de %1$d sur %2$d…</string>
+    <string name="alb_importar_gps">Le lieu est trouvé à partir des coordonnées de la photo ; la photo elle-même n\'est pas envoyée.</string>
+    <string name="alb_importar_listo">C\'est fait : %1$d souvenirs avec %2$d photos.</string>
 </resources>
