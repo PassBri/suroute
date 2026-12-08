@@ -126,7 +126,7 @@ enum Album {
         try? d.write(to: u); return u
     }
     /// Reduce la foto a 2400 px por el lado largo (21 cm a 290 ppp) y la guarda en JPG
-    static func subir(_ img: UIImage) async -> FotoAlb? {
+    static func subir(_ img: UIImage, carpeta: String? = nil) async -> FotoAlb? {
         let k = min(1, 2400 / max(img.size.width * img.scale, img.size.height * img.scale))
         let tam = CGSize(width: (img.size.width * img.scale * k).rounded(), height: (img.size.height * img.scale * k).rounded())
         let f = UIGraphicsImageRendererFormat(); f.scale = 1
@@ -135,9 +135,10 @@ enum Album {
         let id = "alb-\(Int64(Date().timeIntervalSince1970 * 1000))"
         var ruta = "local:\(id).jpg"
         if let sb = Red.sb, let yo = Red.yo {
-            let r = "\(yo)/\(id).jpg"
+            let r = "\(carpeta ?? yo)/\(id).jpg"
             if (try? await sb.storage.from("album").upload(r, data: datos, options: FileOptions(contentType: "image/jpeg"))) != nil { ruta = r }
         }
+        if carpeta != nil && ruta.hasPrefix("local:") { return nil }
         try? datos.write(to: archivo(ruta))
         return FotoAlb(r: ruta, w: Int(tam.width), h: Int(tam.height))
     }
@@ -159,6 +160,11 @@ enum Album {
             var o: [String: Any] = ["id": r.id, "fecha": r.f, "ocasion": r.o, "titulo": r.t, "nota": r.n, "lugar": r.l, "fotos": fotos]
             if !r.h.isEmpty { o["fin"] = r.h }; if !esViaje && !r.v.isEmpty { o["viaje"] = r.v }; if !r.ly.isEmpty { o["ly"] = r.ly }
             lista.append(o)
+        }
+        for r in await AlbumNube.shared.aportes(alc) where !ex.contains(r.id) && enRango(r.f) {
+            var fotos: [[String: Any]] = []
+            for f in r.fotos where !exf.contains(f.r) { if let u = await asegurar(f.r) { fotos.append(f.motor(u.absoluteString)) } }
+            lista.append(["id": r.id, "fecha": r.f, "titulo": r.t, "nota": r.n, "lugar": r.l, "fotos": fotos])
         }
         if esAnio(alc) && (c["pub"] as? Bool) != false {
             let propios = c["txt"] as? [String: [String: String]] ?? [:]
@@ -463,6 +469,7 @@ struct ArmarAlbumVista: View {
     @State private var aviso: String?
     @State private var cambiarTema = false
     @State private var textosPost: Post?
+    @State private var nube = AlbumNube.shared
 
     private var esViaje: Bool { alc.hasPrefix("v:") }
     private var nombre: String { Perfil(a).nombre }
@@ -561,13 +568,15 @@ struct ArmarAlbumVista: View {
                 BotonImportar(alc: alc)
             }
             contenido(c, rs)
+            SeccionCompartido(alc: alc)
         }
         .scrollContentBackground(.hidden).fondoPapel()
         .navigationTitle(Album.nombre(a, alc))
         .toolbar { if alc.hasPrefix("t:") { Button { cambiarTema = true } label: { Image(systemName: "pencil") }.accessibilityLabel(L("alb_tema_editar")) } }
         .sheet(isPresented: $cambiarTema) { HojaTema(alc: alc) }
         .sheet(item: $textosPost) { p in TextosPost(alc: alc, post: p) }
-        .task(id: "\(a.version)") {
+        .task { await nube.cargar(alc) }
+        .task(id: "\(a.version)-\(nube.version)") {
             try? await Task.sleep(nanoseconds: 400_000_000)
             let d = await Album.datos(a, alc, posts: posts, nombre: nombre)
             if let o = try? JSONSerialization.jsonObject(with: Data(d.utf8)) as? [String: Any], let xs = o["recuerdos"] as? [[String: Any]] { nFotos = xs.reduce(0) { $0 + (($1["fotos"] as? [Any])?.count ?? 0) } }
@@ -595,17 +604,24 @@ struct ArmarAlbumVista: View {
     @ViewBuilder private func contenido(_ c: [String: Any], _ rs: [Recuerdo]) -> some View {
         let ex = Album.lista(c, "ex"), exf = Album.lista(c, "exf")
         let pubs = !Album.esAnio(alc) || (c["pub"] as? Bool) == false ? [] : posts.filter { ($0.anio ?? Fecha.cal.component(.year, from: $0.fecha)) == Int(alc) }
-        if !rs.isEmpty || !pubs.isEmpty {
+        if !rs.isEmpty || !pubs.isEmpty || !nube.aportesYa(alc).isEmpty {
             // Recuerdos y publicaciones juntos, en el orden de las páginas
             let orden = c["ord"] as? [String] ?? []
-            let entradas = rs.map { ($0.id, $0.f) } + pubs.map { ("post:\($0.id)", Fecha.iso($0.fecha)) }
+            let aps = nube.aportesYa(alc)
+            let entradas = (rs + aps).map { ($0.id, $0.f) } + pubs.map { ("post:\($0.id)", Fecha.iso($0.fecha)) }
             let ids = Album.ordenar(entradas, orden, id: { $0.0 }, fecha: { $0.1 }).map(\.0)
             Section {
                 if !orden.isEmpty { Button { Album.poner(a, alc, "ord", [String]()) } label: { Label(L("alb_orden_fecha"), systemImage: "calendar") } }
                 ForEach(Array(ids.enumerated()), id: \.element) { i, id in
                     let subir: (() -> Void)? = i > 0 ? { mover(ids, i, -1) } : nil
                     let bajar: (() -> Void)? = i < ids.count - 1 ? { mover(ids, i, 1) } : nil
-                    if let r = rs.first(where: { $0.id == id }) {
+                    if let r = aps.first(where: { $0.id == id }) {
+                        item(fuera: ex.contains(r.id), titulo: r.t.isEmpty ? L("alb_aporte") : r.t,
+                             sub: [Fecha.de(r.f)?.formatted(date: .abbreviated, time: .omitted) ?? r.f, r.p.isEmpty ? L("alb_tu_aporte") : L("alb_aporte_de", r.p)].joined(separator: " · "),
+                             alternar: { Album.alternar(a, alc, "ex", r.id) }, editar: nil, subir: subir, bajar: bajar) {
+                            ForEach(r.fotos, id: \.r) { f in mini(fuera: exf.contains(f.r), { Album.alternar(a, alc, "exf", f.r) }) { FotoAlbum(ruta: f.r) } }
+                        }
+                    } else if let r = rs.first(where: { $0.id == id }) {
                         item(fuera: ex.contains(r.id), titulo: r.t.isEmpty ? L(Album.ocasiones.first { $0.0 == r.o }?.1 ?? "alb_oc_otro") : r.t,
                              sub: [Fecha.de(r.f)?.formatted(date: .abbreviated, time: .omitted) ?? r.f, r.l, r.v].filter { !$0.isEmpty }.joined(separator: " · "),
                              alternar: { Album.alternar(a, alc, "ex", r.id) }, editar: { editar = r }, subir: subir, bajar: bajar) {
@@ -769,10 +785,22 @@ struct MisAlbumesVista: View {
     let posts: [Post]
     @State private var crear = false
     @State private var nuevo: Recuerdo?
+    @State private var nube = AlbumNube.shared
+    @State private var enlace = ""
+    @State private var unirse = false
+    @State private var errorEnlace = false
     var body: some View {
         let _ = a.version
         let todos = Album.todos(a)
         List {
+            if Red.yo != nil {
+                Section(L("alb_compartidos_conmigo")) {
+                    let ms = nube.mios ?? []
+                    if ms.isEmpty { Text(L("alb_compartidos_vacio")).font(.footnote).foregroundStyle(Tema.tintaSuave) }
+                    ForEach(ms) { x in NavigationLink { AportesVista(alb: x) } label: { fila("person.2", x.nombre, L("alb_album_de", x.dueno)) } }
+                    Button { enlace = ""; unirse = true } label: { Label(L("alb_unirme"), systemImage: "link") }
+                }
+            }
             Section {
                 ForEach(Album.temas(a), id: \.self) { alc in
                     NavigationLink { ArmarAlbumVista(alc: alc, posts: []) } label: { fila("books.vertical", Album.nombre(a, alc), cuenta(Album.delAlcance(a, alc))) }
@@ -798,6 +826,13 @@ struct MisAlbumesVista: View {
         }
         .scrollContentBackground(.hidden).fondoPapel()
         .navigationTitle(L("alb_mis"))
+        .task { await nube.cargarMios() }
+        .alert(L("alb_unirme"), isPresented: $unirse) {
+            TextField("https://suroute.com/?album=…", text: $enlace).textInputAutocapitalization(.never).autocorrectionDisabled()
+            Button(L("cancelar"), role: .cancel) {}
+            Button(L("alb_listo")) { Task { errorEnlace = !(await nube.unirse(enlace)) } }
+        } message: { Text(L("alb_unirme_d")) }
+        .alert(L("alb_unirme_error"), isPresented: $errorEnlace) { Button("OK") {} }
         .sheet(isPresented: $crear) { HojaTema(alc: nil) }
         .sheet(item: $nuevo) { HojaRecuerdo($0) }
     }
@@ -1058,5 +1093,227 @@ private struct HojaImportar: View {
         }
         progreso = nil
         aviso = L("alb_importar_listo", gs.count, total - fallidas)
+    }
+}
+
+// MARK: - Álbum compartido (la familia aporta fotos con un enlace privado)
+struct FotoJ: Codable, Hashable { var r: String; var w: Int?; var h: Int? }
+struct AlbComp: Codable { let id: String; let nombre: String; let token: String; let activo: Bool }
+struct Aportante: Codable, Identifiable { let user_id: String; let nombre: String; var id: String { user_id } }
+struct Aporte: Codable, Identifiable { let id: String; let album_id: String; let autor: String; let fecha: String; let titulo: String?; let nota: String?; let lugar: String?; let fotos: [FotoJ] }
+struct MiAlbComp: Codable, Identifiable, Hashable { let id: String; let nombre: String; let dueno: String; let activo: Bool }
+
+@MainActor @Observable final class AlbumNube {
+    static let shared = AlbumNube()
+    struct Datos { var fila: AlbComp?; var gente: [Aportante]; var aportes: [Aporte] }
+    var porAlc: [String: Datos] = [:]
+    var mios: [MiAlbComp]?
+    var misAportes: [String: [Aporte]] = [:]
+    var version = 0
+
+    func cargar(_ alc: String) async {
+        guard let sb = Red.sb, let yo = Red.yo else { return }
+        let filas: [AlbComp] = (try? await sb.from("albumes_compartidos").select("id,nombre,token,activo").eq("dueno", value: yo).eq("alcance", value: alc).limit(1).execute().value) ?? []
+        var d = Datos(fila: filas.first, gente: [], aportes: [])
+        if let f = filas.first {
+            d.gente = (try? await sb.rpc("aportantes_album", params: ["p": f.id]).execute().value) ?? []
+            d.aportes = (try? await sb.from("album_aportes").select().eq("album_id", value: f.id).order("fecha").execute().value) ?? []
+        }
+        porAlc[alc] = d; version += 1
+    }
+    /// Los aportes de la familia, como recuerdos (id "ap:…"; en p, quién lo aportó)
+    func aportesYa(_ alc: String) -> [Recuerdo] {
+        guard let d = porAlc[alc] else { return [] }
+        let nombres = Dictionary(d.gente.map { ($0.user_id, $0.nombre) }, uniquingKeysWith: { x, _ in x })
+        return d.aportes.map { x in
+            var r = Recuerdo(id: "ap:\(x.id)", f: x.fecha)
+            r.t = x.titulo ?? ""; r.n = x.nota ?? ""; r.l = x.lugar ?? ""; r.p = x.autor == Red.yo ? "" : (nombres[x.autor] ?? "")
+            r.fotos = x.fotos.map { FotoAlb(r: $0.r, w: $0.w ?? 0, h: $0.h ?? 0) }
+            return r
+        }
+    }
+    func aportes(_ alc: String) -> [Recuerdo] { aportesYa(alc) }
+    func crear(_ alc: String, nombre: String) async {
+        guard let sb = Red.sb, let yo = Red.yo else { return }
+        struct F: Encodable { let dueno, alcance, nombre: String }
+        _ = try? await sb.from("albumes_compartidos").insert(F(dueno: yo, alcance: alc, nombre: String(nombre.prefix(120)))).execute()
+        await cargar(alc)
+    }
+    func activo(_ alc: String, _ si: Bool) async {
+        guard let sb = Red.sb, let id = porAlc[alc]?.fila?.id else { return }
+        _ = try? await sb.from("albumes_compartidos").update(["activo": si]).eq("id", value: id).execute()
+        await cargar(alc)
+    }
+    func quitar(_ alc: String, _ uid: String) async {
+        guard let sb = Red.sb, let id = porAlc[alc]?.fila?.id else { return }
+        _ = try? await sb.from("album_aportantes").delete().eq("album_id", value: id).eq("user_id", value: uid).execute()
+        await cargar(alc)
+    }
+    func cargarMios() async {
+        guard let sb = Red.sb, Red.yo != nil else { mios = []; return }
+        mios = (try? await sb.rpc("mis_albumes_compartidos").execute().value) ?? []
+    }
+    /// Pegar el enlace que te mandaron: quedas como aportante
+    func unirse(_ enlace: String) async -> Bool {
+        guard let sb = Red.sb else { return false }
+        let t = enlace.trimmingCharacters(in: .whitespacesAndNewlines)
+        let tk = t.range(of: "album=([a-fA-F0-9]{20,80})", options: .regularExpression).map { String(t[$0].dropFirst(6)) } ?? (t.range(of: "^[a-fA-F0-9]{20,80}$", options: .regularExpression) != nil ? t : "")
+        guard !tk.isEmpty else { return false }
+        struct R: Decodable { let id: String }
+        let r: R? = try? await sb.rpc("unirse_album", params: ["p_token": tk]).execute().value
+        guard r != nil else { return false }
+        await cargarMios(); return true
+    }
+    func cargarMisAportes(_ id: String) async {
+        guard let sb = Red.sb, let yo = Red.yo else { return }
+        misAportes[id] = (try? await sb.from("album_aportes").select().eq("album_id", value: id).eq("autor", value: yo).order("fecha").execute().value) ?? []
+    }
+    func aportar(_ id: String, fecha: String, titulo: String, lugar: String, nota: String, imagenes: [UIImage]) async -> Bool {
+        guard let sb = Red.sb, let yo = Red.yo else { return false }
+        var fotos: [FotoJ] = []
+        for i in imagenes { if let f = await Album.subir(i, carpeta: "compartido/\(id)/\(yo)") { fotos.append(FotoJ(r: f.r, w: f.w, h: f.h)) } }
+        guard !fotos.isEmpty else { return false }
+        struct F: Encodable { let album_id, autor, fecha: String; let titulo, lugar, nota: String?; let fotos: [FotoJ] }
+        let ok = (try? await sb.from("album_aportes").insert(F(album_id: id, autor: yo, fecha: fecha, titulo: titulo.isEmpty ? nil : titulo, lugar: lugar.isEmpty ? nil : lugar, nota: nota.isEmpty ? nil : nota, fotos: fotos)).execute()) != nil
+        await cargarMisAportes(id); return ok
+    }
+    func borrar(_ id: String, _ x: Aporte) async {
+        guard let sb = Red.sb else { return }
+        _ = try? await sb.from("album_aportes").delete().eq("id", value: x.id).execute()
+        if !x.fotos.isEmpty { _ = try? await sb.storage.from("album").remove(paths: x.fotos.map(\.r)) }
+        await cargarMisAportes(id)
+    }
+    func salir(_ id: String) async {
+        guard let sb = Red.sb, let yo = Red.yo else { return }
+        _ = try? await sb.from("album_aportantes").delete().eq("album_id", value: id).eq("user_id", value: yo).execute()
+        await cargarMios()
+    }
+}
+
+/// En el armador: crear el enlace privado para la familia, compartirlo, apagarlo y ver quién aporta
+private struct SeccionCompartido: View {
+    @Environment(Almacen.self) private var a
+    let alc: String
+    @State private var nube = AlbumNube.shared
+    var body: some View {
+        Section {
+            if Red.yo == nil { Text(L("alb_compartido_cuenta")).font(.footnote).foregroundStyle(Tema.tintaSuave) }
+            else if let d = nube.porAlc[alc] {
+                if let f = d.fila {
+                    let url = "https://suroute.com/?album=\(f.token)"
+                    if f.activo {
+                        Text(L("alb_compartido_activo")).font(.footnote).foregroundStyle(Tema.tintaSuave)
+                        ShareLink(item: URL(string: url)!, message: Text(L("alb_compartido_msj", f.nombre, url))) { Label(L("alb_compartido_enviar"), systemImage: "square.and.arrow.up") }
+                        Button { Task { await nube.activo(alc, false) } } label: { Label(L("alb_compartido_apagar"), systemImage: "lock") }
+                    } else {
+                        Text(L("alb_compartido_apagado")).font(.footnote).foregroundStyle(Tema.tintaSuave)
+                        Button { Task { await nube.activo(alc, true) } } label: { Label(L("alb_compartido_encender"), systemImage: "link") }
+                    }
+                    Text(d.gente.isEmpty ? L("alb_compartido_nadie") : L("alb_compartido_aportan", d.gente.count)).font(.subheadline.bold())
+                    ForEach(d.gente) { g in
+                        HStack {
+                            Text(g.nombre); Spacer()
+                            Text(L("alb_n_aportes", d.aportes.filter { $0.autor == g.user_id }.count)).font(.caption).foregroundStyle(Tema.tintaSuave)
+                            Button(L("alb_quitar")) { Task { await nube.quitar(alc, g.user_id) } }.buttonStyle(.borderless)
+                        }
+                    }
+                } else {
+                    Text(L("alb_compartido_d")).font(.footnote).foregroundStyle(Tema.tintaSuave)
+                    Button { Task { let ti = Album.texto(Album.cfg(a, alc), "ti"); await nube.crear(alc, nombre: ti.isEmpty ? Album.nombre(a, alc) : ti) } } label: { Label(L("alb_compartido_crear"), systemImage: "person.2") }
+                }
+            } else { HStack { ProgressView(); Text(L("alb_cargando")).font(.footnote) } }
+        } header: { Text(L("alb_compartido")) }
+    }
+}
+
+/// Lo que aporto a un álbum ajeno: mis aportes y el botón para sumar uno
+struct AportesVista: View {
+    @Environment(\.dismiss) private var cerrar
+    let alb: MiAlbComp
+    @State private var nube = AlbumNube.shared
+    @State private var nuevo = false
+    var body: some View {
+        List {
+            Section { Text(L("alb_aportes_d", alb.dueno)).font(.footnote).foregroundStyle(Tema.tintaSuave) }
+            Section {
+                if let mis = nube.misAportes[alb.id] {
+                    if mis.isEmpty { Text(L("alb_aportes_vacio")).font(.footnote).foregroundStyle(Tema.tintaSuave) }
+                    ForEach(mis) { x in
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                VStack(alignment: .leading) {
+                                    Text(x.titulo?.isEmpty == false ? x.titulo! : L("alb_aporte")).font(.subheadline.bold())
+                                    Text([Fecha.de(x.fecha)?.formatted(date: .abbreviated, time: .omitted) ?? x.fecha, x.lugar ?? ""].filter { !$0.isEmpty }.joined(separator: " · ")).font(.caption).foregroundStyle(Tema.tintaSuave)
+                                }
+                                Spacer()
+                                Button(L("alb_quitar")) { Task { await nube.borrar(alb.id, x) } }.buttonStyle(.borderless)
+                            }
+                            ScrollView(.horizontal, showsIndicators: false) { HStack(spacing: 6) { ForEach(x.fotos, id: \.r) { f in FotoAlbum(ruta: f.r).frame(width: 56, height: 56).clipShape(RoundedRectangle(cornerRadius: 8)) } } }
+                        }
+                    }
+                } else { ProgressView() }
+                if alb.activo { Button { nuevo = true } label: { Label(L("alb_aportar"), systemImage: "plus") } }
+                else { Text(L("alb_aportes_apagado", alb.dueno)).font(.footnote).foregroundStyle(Tema.burdeos) }
+            }
+            Section { Button(L("alb_salir"), role: .destructive) { Task { await nube.salir(alb.id); cerrar() } } }
+        }
+        .scrollContentBackground(.hidden).fondoPapel()
+        .navigationTitle(alb.nombre)
+        .task { await nube.cargarMisAportes(alb.id) }
+        .sheet(isPresented: $nuevo) { HojaAporte(id: alb.id) }
+    }
+}
+
+private struct HojaAporte: View {
+    @Environment(\.dismiss) private var cerrar
+    let id: String
+    @State private var t = ""
+    @State private var l = ""
+    @State private var n = ""
+    @State private var fecha = Date()
+    @State private var elegidas: [PhotosPickerItem] = []
+    @State private var imagenes: [UIImage] = []
+    @State private var enviando = false
+    @State private var error: String?
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField(L("alb_que"), text: $t)
+                    DatePicker(L("alb_fecha"), selection: $fecha, displayedComponents: .date)
+                    TextField(L("alb_lugar"), text: $l, prompt: Text(L("alb_lugar_ph")))
+                    TextField(L("alb_nota"), text: $n, axis: .vertical).lineLimit(2...6)
+                }
+                Section {
+                    if !imagenes.isEmpty {
+                        ScrollView(.horizontal, showsIndicators: false) { HStack(spacing: 6) { ForEach(imagenes.indices, id: \.self) { i in Image(uiImage: imagenes[i]).resizable().scaledToFill().frame(width: 64, height: 64).clipShape(RoundedRectangle(cornerRadius: 8)) } } }
+                    }
+                    PhotosPicker(selection: $elegidas, maxSelectionCount: 20, matching: .images) { Label(L("alb_galeria"), systemImage: "photo.on.rectangle") }
+                }
+                if let error { Section { Text(error).foregroundStyle(Tema.burdeos).font(.footnote) } }
+                if enviando { Section { ProgressView() } }
+            }
+            .navigationTitle(L("alb_aportar")).navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(L("cancelar")) { cerrar() }.disabled(enviando) }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("alb_enviar")) {
+                        enviando = true
+                        Task {
+                            let ok = await AlbumNube.shared.aportar(id, fecha: Fecha.iso(fecha), titulo: t.trimmingCharacters(in: .whitespaces), lugar: l.trimmingCharacters(in: .whitespaces), nota: n.trimmingCharacters(in: .whitespacesAndNewlines), imagenes: imagenes)
+                            enviando = false
+                            if ok { cerrar() } else { error = L("alb_aporte_error") }
+                        }
+                    }.disabled(enviando || imagenes.isEmpty)
+                }
+            }
+            .onChange(of: elegidas) { _, items in
+                Task {
+                    var xs: [UIImage] = []
+                    for it in items { if let d = try? await it.loadTransferable(type: Data.self), let i = UIImage(data: d) { xs.append(i) } }
+                    imagenes = xs
+                }
+            }
+        }
     }
 }

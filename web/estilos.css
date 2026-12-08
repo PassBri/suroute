@@ -7178,3 +7178,8 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .imp-fotos { display: flex; gap: 6px; overflow-x: auto; padding-top: 6px; }
 .imp-fotos img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; flex: none; }
 .imp-fotos span { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 8px; background: var(--hoja-2); color: var(--tinta-suave); font-size: 13px; flex: none; font-variant-numeric: tabular-nums; }
+
+/* Álbum compartido */
+.alb-enlace { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+.alb-enlace input { flex: 1; min-width: 0; font-size: 16px; padding: 8px 10px; border: 1px solid var(--linea); border-radius: 10px; background: var(--hoja-2); color: var(--tinta); }
+.alb-item-cab > span small { color: var(--tinta-suave); font-size: 12.5px; }

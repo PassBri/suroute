@@ -338,6 +338,7 @@
       hoja(`<div class="cab-lista-btn"><h3 class="alb-h" style="margin:0">Por tema</h3><button class="btn mini oro" data-acc="albTema" data-arg="">${ic("mas")} Crear álbum</button></div>
         <p class="suave" style="margin:6px 0 10px;font-size:13px">Un álbum que junta recuerdos de varios años: los cumpleaños de Miguel de 0 a 23 años, tu cumbre, tus metas, lugares, ideas…</p>
         ${ts.length ? ts.map(alc => fila(alc, "cuadricula", cfg(alc).nombre, `${criterioTxt(cfg(alc))} · ${cuenta(delAlcance(alc))}`)).join("") : `<p class="vacio-mini">Aún no has creado álbumes por tema.</p>`}`) +
+      (() => { if (Store.nube && COMP.mios == null) cargarMios(); const ms = Array.isArray(COMP.mios) ? COMP.mios : []; return ms.length ? hoja(`<h3 class="alb-h">Compartidos conmigo</h3>${ms.map(x => `<button class="alb-fila" data-sel="aportar:${esc(x.id)}"><span class="alb-fila-ic">${ic("compartir")}</span><span><b>${esc(x.nombre)}</b><small>El álbum de ${esc(x.dueno)}${x.activo ? "" : " · enlace apagado"}</small></span>${ic("der")}</button>`).join("")}`) : ""; })() +
       hoja(`<h3 class="alb-h">Viajes</h3>${vs.length ? vs.map(v => fila("v:" + v, "avion", v, `${rangoAnios(delAlcance("v:" + v))} · ${cuenta(delAlcance("v:" + v))}`)).join("") : `<p class="vacio-mini">Cuando un recuerdo tenga «Viaje», aparece aquí su álbum.</p>`}`) +
       hoja(`<h3 class="alb-h">Por año</h3>${anios.length ? anios.map(a => fila(a, "foto", `Álbum ${a}`, cuenta(delAlcance(a)))).join("") : `<p class="vacio-mini">Aún no hay recuerdos.</p>`}
         <div class="alb-acciones-mini"><button class="btn mini" data-acc="albNuevo" data-arg="${iso(hoyFecha())}">${ic("mas")} Agregar recuerdo</button><button class="btn mini" data-acc="albImportar" data-arg="">${ic("cuadricula")} Importar varias fotos</button></div>`), "max-width:860px");
@@ -400,6 +401,12 @@
     rutas.forEach((r, i) => { u[r] = us[i]; });
     const lista = rs.map(r => ({ id: r.id, fecha: r.f, fin: r.h, ocasion: r.o, titulo: r.t, nota: r.n, lugar: r.l, viaje: esViaje ? null : r.v, ly: r.ly,
       fotos: (r.fotos || []).filter(f => u[f.r] && !exf.has(f.r)).map(f => ({ src: u[f.r], w: f.w, h: f.h, fx: f.fx, fy: f.fy })) }));
+    const aps = aportesDe(alc).filter(x => !ex.has(x.id) && enRango(x.f));
+    if (aps.length) {
+      const ru = aps.flatMap(x => x.fotos.map(f => f.r)), uu = await urlsDe(ru);
+      ru.forEach((r, i) => { u[r] = uu[i]; });
+      aps.forEach(x => lista.push({ id: x.id, fecha: x.f, titulo: x.t, nota: x.n, lugar: x.l, fotos: x.fotos.filter(f => u[f.r] && !exf.has(f.r)).map(f => ({ src: u[f.r], w: f.w, h: f.h })) }));
+    }
     if (esAnio(alc) && c.pub !== false) {
       if (!estado.misPosts && typeof cargarMisPosts === "function") await cargarMisPosts();
       for (const x of postsDe(alc)) {
@@ -467,6 +474,7 @@
           <button class="btn" data-acc="albPdf" data-arg="${esc(alc)}">${ic("descargar")} Descargar PDF</button></div>
         <div class="alb-camino"><b>Pídelo impreso</b><p class="suave">Nosotros lo imprimimos con papel de álbum y te lo enviamos. Tú eliges la edición y el papel.</p>
           <button class="btn oro" data-acc="albPedir" data-arg="${esc(alc)}">${ic("imprimir")} Pedir impreso</button></div>`) +
+      compartidoHtml(alc) +
       (est.pedidos ? hoja(`<h3 class="alb-h">Mis pedidos</h3>${est.pedidos.length ? est.pedidos.map(p => `<div class="alb-pedido"><b>${esc(p.titulo)}</b><span>${esc(EDICIONES.find(e => e[0] === p.edicion)?.[1] || p.edicion)} · ${p.copias} ${p.copias === 1 ? "copia" : "copias"} · ${esc(ESTADO_PEDIDO[p.estado] || p.estado)}</span></div>`).join("") : `<p class="suave">Aún no has pedido álbumes.</p>`}`) : "") +
       `</div></div>`, "max-width:1180px");
   };
@@ -475,6 +483,7 @@
     const ex = new Set(c.ex || []), exf = new Set(c.exf || []);
     const items = rs.map(r => ({ id: r.id, f: r.f, t: r.t || OCASIONES.find(o => o[0] === r.o)?.[1] || "Recuerdo", sub: [r.l, r.v].filter(Boolean).join(" · "), fotos: (r.fotos || []).map(f => ({ k: f.r, img: `<img data-alb-ruta="${esc(f.r)}" alt="">` })), editable: true }));
     if (!esViaje && c.pub !== false) postsDe(alc).forEach(x => { const tx = (c.txt || {})["post:" + x.id] || {}; items.push({ id: "post:" + x.id, f: iso(new Date(x.creadoEn)), t: tx.t || x.metaTitulo || (x.texto || "").slice(0, 60) || "Publicación", sub: "Publicación", post: true, fotos: fotosPost(x).map(u => ({ k: u, img: `<img src="${esc(u)}" alt="" loading="lazy">` })) }); });
+    aportesDe(alc).forEach(x => items.push({ id: x.id, f: x.f, t: x.t || "Aporte", sub: x.autor ? `Aporte de ${x.autor}` : "Tu aporte", fotos: x.fotos.map(f => ({ k: f.r, img: `<img data-alb-ruta="${esc(f.r)}" alt="">` })) }));
     const orden = window.AlbumSR.ordenar(items, c.ord, x => x.f);
     if (!orden.length) return "";
     const ids = orden.map(x => x.id).join(",");
@@ -498,7 +507,7 @@
       ${nF < MIN_FOTOS ? `<p class="alb-aviso">${ic("info")} Agrega al menos ${MIN_FOTOS} fotos para poder pedirlo impreso (llevas ${nF}).</p>` : ""}
       ${avisos.length ? `<details class="alb-calidad"><summary>${ic("info")} ${avisos.length} ${avisos.length === 1 ? "foto se verá suave" : "fotos se verán suaves"} al imprimir</summary><ul>${avisos.map(a => `<li>Página ${a.pagina} · ${esc(a.titulo || "")}: ${a.px} px, necesita ${a.necesita} px. ${String(a.recuerdo).startsWith("post:") ? "" : `<button class="btn mini" data-acc="albEditar" data-arg="${esc(a.recuerdo)}">Cambiar</button>`}</li>`).join("")}</ul><p class="suave">Usa la foto original (no la de WhatsApp) o elige «Una foto por página» con otra combinación.</p></details>` : `<p class="alb-ok">${ic("check")} Todas las fotos tienen calidad para imprimir.</p>`}`;
   }
-  { const base = pintarDetalle; pintarDetalle = (...a) => { const r = base(...a); if (String(estado.sel || "").startsWith("album:")) { pintarResumen(); if (!estado.albArmar?.pedidos && Store.nube) cargarPedidos(); } return r; }; }
+  { const base = pintarDetalle; pintarDetalle = (...a) => { const r = base(...a); if (String(estado.sel || "").startsWith("album:")) { const alc = String(estado.sel).slice(6); if (Store.nube && !COMP.porAlc[alc]) cargarCompartido(alc); pintarResumen(); if (!estado.albArmar?.pedidos && Store.nube) cargarPedidos(); } return r; }; }
 
   ACC.albCfg = (_, arg) => { const [alc, k, ...v] = String(arg).split("|"); guardarCfg(alc, { [k]: v.join("|") }); pintarDetalle(); };
   /** El título y el texto con que entra una publicación en este álbum (la publicación no cambia) */
@@ -603,6 +612,156 @@
     });
     d.addEventListener("close", () => d.remove());
     document.body.append(d); d.showModal();
+  };
+
+  /* ---------- Álbum compartido: la familia aporta fotos con un enlace privado ---------- */
+  const SITIO = "https://suroute.com/";
+  const COMP = { porAlc: {}, mios: null };
+  const enlaceAlbum = t => `${SITIO}?album=${t}`;
+  const nombrePersona = id => COMP.gente?.[id] || "Alguien";
+  /** El álbum compartido de este alcance (si existe), quién aporta y sus aportes */
+  async function cargarCompartido(alc) {
+    if (!Store.nube || COMP.porAlc[alc]?.cargando) return;
+    COMP.porAlc[alc] = { cargando: true };
+    const sb = Store.nube.sb;
+    const { data: fila } = await sb.from("albumes_compartidos").select("id,nombre,token,activo").eq("dueno", Store.nube.dueno).eq("alcance", alc).maybeSingle();
+    let gente = [], aportes = [];
+    if (fila) {
+      const [g, a] = await Promise.all([sb.rpc("aportantes_album", { p: fila.id }), sb.from("album_aportes").select("*").eq("album_id", fila.id).order("fecha")]);
+      gente = g.data || []; aportes = a.data || [];
+      COMP.gente = { ...(COMP.gente || {}), ...Object.fromEntries(gente.map(x => [x.user_id, x.nombre])) };
+    }
+    COMP.porAlc[alc] = { fila, gente, aportes };
+    if (estado.sel === "album:" + alc) pintarDetalle();
+  }
+  /** Los aportes de la familia, como recuerdos para el editor y el motor */
+  const aportesDe = alc => (COMP.porAlc[alc]?.aportes || []).map(x => ({ id: "ap:" + x.id, f: x.fecha, t: x.titulo || "", n: x.nota || "", l: x.lugar || "", fotos: x.fotos || [], autor: x.autor === Store.nube?.dueno ? "" : nombrePersona(x.autor) }));
+  function compartidoHtml(alc) {
+    if (!Store.nube) return hoja(`<h3 class="alb-h">Álbum compartido</h3><p class="suave">Entra con tu cuenta para invitar a tu familia a aportar fotos a este álbum.</p>`);
+    const x = COMP.porAlc[alc];
+    if (!x || x.cargando) return hoja(`<h3 class="alb-h">Álbum compartido</h3><p class="suave">Cargando…</p>`);
+    if (!x.fila) return hoja(`<h3 class="alb-h">Álbum compartido</h3><p class="suave">Invita a la abuela, los tíos o los amigos del viaje a sumar sus fotos. Con el enlace, cada quien aporta desde su cuenta; tú decides qué entra.</p>
+      <button class="btn" data-acc="albCompCrear" data-arg="${esc(alc)}">${ic("compartir")} Crear enlace para la familia</button>`);
+    const f = x.fila, url = enlaceAlbum(f.token);
+    return hoja(`<h3 class="alb-h">Álbum compartido</h3>
+      ${f.activo ? `<p class="suave">Quien abra este enlace con su cuenta podrá aportar fotos. Solo tú ves todo y eliges qué entra.</p>
+        <div class="alb-enlace"><input readonly value="${esc(url)}" aria-label="Enlace del álbum compartido" onfocus="this.select()"><button class="btn mini" data-acc="albCompCopiar" data-arg="${esc(url)}">${ic("copiar")} Copiar</button></div>
+        <div class="alb-acciones-mini"><a class="btn mini" href="https://wa.me/?text=${encodeURIComponent(`Ayúdame a armar el álbum «${f.nombre}»: sube tus fotos aquí ${url}`)}" target="_blank" rel="noopener">${ic("compartir")} Enviar por WhatsApp</a>
+          <button class="btn mini" data-acc="albCompActivo" data-arg="${esc(alc)}|0">${ic("candado")} Apagar el enlace</button></div>`
+        : `<p class="suave">El enlace está apagado: nadie más puede aportar. Lo ya aportado sigue aquí.</p><button class="btn mini" data-acc="albCompActivo" data-arg="${esc(alc)}|1">${ic("compartir")} Encender el enlace</button>`}
+      <p class="alb-sub">${x.gente.length ? `Aportan (${x.gente.length})` : "Aún nadie se ha unido"}</p>
+      ${x.gente.map(g => `<div class="alb-pedido"><b>${esc(g.nombre)}</b><span>${(x.aportes.filter(a => a.autor === g.user_id).length)} aportes <button class="btn mini" data-acc="albCompQuitar" data-arg="${esc(alc)}|${esc(g.user_id)}" aria-label="Quitar a ${esc(g.nombre)}">Quitar</button></span></div>`).join("")}`);
+  }
+  ACC.albCompCrear = async (_, alc) => {
+    const { error } = await Store.nube.sb.from("albumes_compartidos").insert({ dueno: Store.nube.dueno, alcance: alc, nombre: (cfg(alc).ti || nombreAlc(alc)).slice(0, 120) });
+    if (error) { toast("No se pudo crear el enlace. ¿Ya se ejecutó la actualización del álbum compartido en Supabase?"); console.warn(error); return; }
+    delete COMP.porAlc[alc]; cargarCompartido(alc);
+  };
+  ACC.albCompCopiar = async (_, url) => { try { await navigator.clipboard.writeText(url); toast("Enlace copiado"); } catch { toast("Selecciona el enlace y cópialo"); } };
+  ACC.albCompActivo = async (_, arg) => {
+    const [alc, si] = String(arg).split("|"), f = COMP.porAlc[alc]?.fila; if (!f) return;
+    await Store.nube.sb.from("albumes_compartidos").update({ activo: si === "1" }).eq("id", f.id);
+    delete COMP.porAlc[alc]; cargarCompartido(alc);
+  };
+  ACC.albCompQuitar = async (_, arg) => {
+    const [alc, uid] = String(arg).split("|"), f = COMP.porAlc[alc]?.fila; if (!f) return;
+    await Store.nube.sb.from("album_aportantes").delete().eq("album_id", f.id).eq("user_id", uid);
+    toast("Ya no podrá aportar. Lo que aportó sigue en tu álbum hasta que lo saques."); delete COMP.porAlc[alc]; cargarCompartido(alc);
+  };
+
+  /* Quien recibe el enlace (?album=…): se une al entrar con su cuenta y llega a la pantalla para aportar */
+  {
+    const tk = (new URLSearchParams(location.search).get("album") || "").replace(/[^a-f0-9]/gi, "").slice(0, 80);
+    if (tk) { try { localStorage.setItem("suroute-album", tk); } catch { /* sin almacenamiento */ } const q = new URLSearchParams(location.search); q.delete("album"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); }
+    const vigilar = setInterval(async () => {
+      if (document.getElementById("pantallaApp")?.hidden !== false) return;
+      let pend = null; try { pend = localStorage.getItem("suroute-album"); } catch { /* sin almacenamiento */ }
+      if (!pend) { clearInterval(vigilar); return; }
+      if (!Store.nube) { clearInterval(vigilar); toast("Para aportar fotos al álbum, entra con tu cuenta de SuRoute y vuelve a abrir el enlace."); return; }
+      clearInterval(vigilar);
+      const { data, error } = await Store.nube.sb.rpc("unirse_album", { p_token: pend });
+      try { localStorage.removeItem("suroute-album"); } catch { /* sin almacenamiento */ }
+      if (error || !data) { toast(error?.message?.includes("activo") ? "Este enlace del álbum ya no está activo" : "No se pudo abrir el álbum compartido"); return; }
+      COMP.mios = null;
+      if (data.mio) { toast("Este es tu propio álbum compartido"); return; }
+      ir("ruta", "aportar:" + data.id);
+    }, 800);
+  }
+  async function cargarMios() {
+    if (!Store.nube) { COMP.mios = []; return; }
+    COMP.mios = "cargando";
+    const { data } = await Store.nube.sb.rpc("mis_albumes_compartidos");
+    COMP.mios = data || [];
+    if (["albumes"].includes(estado.sel) || String(estado.sel || "").startsWith("aportar:")) pintarDetalle();
+  }
+  const COMPA = {};
+  async function cargarAportes(id) {
+    COMPA[id] = { cargando: true };
+    const { data } = await Store.nube.sb.from("album_aportes").select("*").eq("album_id", id).eq("autor", Store.nube.dueno).order("fecha");
+    COMPA[id] = { aportes: data || [] };
+    if (estado.sel === "aportar:" + id) pintarDetalle();
+  }
+  DET["ruta.aportar"] = id => {
+    if (!Store.nube) return cab(av(ic("compartir"), "var(--burdeos)"), "Álbum compartido", "") + cuerpo(hoja(`<p class="suave">Entra con tu cuenta para aportar fotos.</p>`), "max-width:720px");
+    if (COMP.mios == null) cargarMios();
+    if (!COMPA[id]) cargarAportes(id);
+    const alb = Array.isArray(COMP.mios) ? COMP.mios.find(x => x.id === id) : null, mis = COMPA[id]?.aportes;
+    return cab(av(ic("compartir"), "var(--burdeos)"), alb ? alb.nombre : "Álbum compartido", alb ? `El álbum de ${alb.dueno}` : "Cargando…") + cuerpo(
+      `<div class="migas"><button data-sel="albumes">Mis álbumes</button> › <span>${esc(alb?.nombre || "Álbum compartido")}</span></div>` +
+      (alb && !alb.activo ? hoja(`<p class="suave">${esc(alb.dueno)} apagó el enlace de este álbum: ya no se pueden sumar fotos.</p>`) :
+      hoja(`<h3 class="alb-h">Tus aportes</h3><p class="suave" style="margin:-6px 0 10px">Lo que subas aquí lo ven solo tú y ${esc(alb?.dueno || "quien creó el álbum")}, que decide qué entra en el álbum.</p>
+        ${!mis ? `<p class="suave">Cargando…</p>` : mis.length ? `<div class="alb-cont">${mis.map(x => `<div class="alb-item"><div class="alb-item-cab"><span><b>${esc(x.titulo || "Recuerdo")}</b><small> ${esc(deIso(x.fecha).toLocaleDateString("es", { day: "numeric", month: "short", year: "numeric" }))}${x.lugar ? " · " + esc(x.lugar) : ""}</small></span>
+          <button class="btn mini" data-acc="albAporteBorrar" data-arg="${esc(id)}|${esc(x.id)}">${ic("borrar")} Quitar</button></div>
+          <div class="alb-item-fotos">${(x.fotos || []).map(f => `<span class="alb-ft"><img data-alb-ruta="${esc(f.r)}" alt=""></span>`).join("")}</div></div>`).join("")}</div>` : `<p class="vacio-mini">Aún no has aportado. Sube las fotos que tengas de esos momentos.</p>`}
+        <div class="alb-acciones-mini"><button class="btn lleno" data-acc="albAportar" data-arg="${esc(id)}">${ic("mas")} Aportar un recuerdo</button></div>`)) +
+      `<p class="suave" style="font-size:13px;margin:12px 4px">Puedes salir de este álbum cuando quieras: <button class="enlace" data-acc="albSalir" data-arg="${esc(id)}">dejar de aportar</button>.</p>`, "max-width:720px");
+  };
+  ACC.albAportar = (_, id) => {
+    document.getElementById("dlgAporte")?.remove();
+    const d = document.createElement("dialog"); d.id = "dlgAporte"; d.className = "dlg-inf dlg-alb"; const fotos = [];
+    d.innerHTML = `<form method="dialog" class="alb-form"><h3>Aportar un recuerdo</h3>
+      ${campo("¿Qué pasó?", `<input name="t" maxlength="120" placeholder="Su primer cumpleaños">`)}
+      <div class="form-2">${campo("Fecha", `<input type="date" name="f" value="${iso(hoyFecha())}" required>`)}${campo("Lugar", `<input name="l" maxlength="60" placeholder="Barichara">`)}</div>
+      ${campo("Nota", `<textarea name="n" rows="2" maxlength="600" placeholder="Lo que quieres que recuerde"></textarea>`)}
+      <div class="alb-fotos"></div>
+      <div class="alb-subir-fila"><label class="btn alb-subir">${ic("foto")} Elegir fotos<input type="file" accept="image/*" multiple hidden></label></div>
+      <p class="alb-error" role="alert"></p>
+      <div class="botones"><button class="btn" value="cancelar" type="submit" formnovalidate>Cancelar</button><button class="btn lleno" value="ok" type="submit">Enviar</button></div></form>`;
+    const caja = d.querySelector(".alb-fotos"), err = d.querySelector(".alb-error");
+    const pintar = () => { caja.innerHTML = fotos.map(f => `<div class="alb-mini"><img data-alb-ruta="${esc(f.r)}" alt=""></div>`).join(""); hidratar(caja); };
+    d.querySelector("input[type=file]").addEventListener("change", async e => {
+      const fs = [...e.target.files]; e.target.value = ""; const b = e.target.closest(".alb-subir"); b.classList.add("cargando"); err.textContent = "";
+      for (const f of fs.slice(0, 20 - fotos.length)) {
+        try {
+          const { blob, w, h } = await prepararFoto(f), ruta = `compartido/${id}/${Store.nube.dueno}/alb-${nuevoId()}.jpg`;
+          const up = await Store.nube.sb.storage.from("album").upload(ruta, blob, { contentType: "image/jpeg" });
+          if (up.error) throw up.error;
+          URLS.set(ruta, URL.createObjectURL(blob)); fotos.push({ r: ruta, w, h }); pintar();
+        } catch (x) { console.warn(x); err.textContent = `«${f.name}» no se pudo subir.`; }
+      }
+      b.classList.remove("cargando");
+    });
+    d.querySelector("form").addEventListener("submit", async e => {
+      if (e.submitter?.value !== "ok") return;
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      if (!fotos.length) { err.textContent = "Elige al menos una foto."; return; }
+      const { error } = await Store.nube.sb.from("album_aportes").insert({ album_id: id, autor: Store.nube.dueno, fecha: fd.get("f"), titulo: String(fd.get("t") || "").trim() || null, lugar: String(fd.get("l") || "").trim() || null, nota: String(fd.get("n") || "").trim() || null, fotos });
+      if (error) { err.textContent = "No se pudo enviar. Revisa tu conexión e inténtalo otra vez."; console.warn(error); return; }
+      d.close(); toast("¡Gracias! Tu aporte llegó al álbum."); cargarAportes(id);
+    });
+    d.addEventListener("close", () => { if (d.returnValue !== "ok") fotos.forEach(f => Store.nube.sb.storage.from("album").remove([f.r])); d.remove(); });
+    document.body.append(d); d.showModal();
+  };
+  ACC.albAporteBorrar = async (_, arg) => {
+    const [id, ap] = String(arg).split("|"), x = COMPA[id]?.aportes?.find(a => a.id === ap); if (!x) return;
+    await Store.nube.sb.from("album_aportes").delete().eq("id", ap);
+    if (x.fotos?.length) Store.nube.sb.storage.from("album").remove(x.fotos.map(f => f.r));
+    toast("Quitaste tu aporte"); cargarAportes(id);
+  };
+  ACC.albSalir = async (_, id) => {
+    await Store.nube.sb.from("album_aportantes").delete().eq("album_id", id).eq("user_id", Store.nube.dueno);
+    COMP.mios = null; toast("Saliste del álbum compartido"); ir("ruta", "albumes");
   };
   window.Album = { recuerdos, datosAlbum };
 })();

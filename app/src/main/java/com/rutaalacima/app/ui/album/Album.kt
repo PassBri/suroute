@@ -57,6 +57,8 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material.icons.outlined.Collections
@@ -232,6 +234,78 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
     val posts: StateFlow<List<Post>> = c.social.misPublicaciones.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val nombre: StateFlow<String> = c.perfil.perfil.map { it.nombre }.stateIn(viewModelScope, SharingStarted.Eagerly, "")
     val pedidos = MutableStateFlow<List<JsonObject>?>(null)
+
+    /* ---------- Álbum compartido: la familia aporta fotos con un enlace privado ---------- */
+    data class Compartido(val fila: JsonObject?, val gente: List<JsonObject>, val aportes: List<JsonObject>)
+    val compartidos = MutableStateFlow<Map<String, Compartido>>(emptyMap())
+    val mios = MutableStateFlow<List<JsonObject>?>(null)
+    val misAportes = MutableStateFlow<Map<String, List<JsonObject>>>(emptyMap())
+    private val yoId get() = c.supabase.sesion.value?.userId
+    val conCuenta get() = yoId != null && c.supabase.configurado
+    private fun JsonObject.t(k: String) = this[k]?.jsonPrimitive?.contentOrNull.orEmpty()
+    fun cargarCompartido(alc: String) = viewModelScope.launch {
+        val yo = yoId ?: return@launch
+        runCatching {
+            val fila = c.supabase.select("albumes_compartidos", "select=id,nombre,token,activo&dueno=eq.$yo&alcance=eq.${Uri.encode(alc)}").jsonArray.firstOrNull()?.jsonObject
+            val gente = fila?.let { c.supabase.rpc("aportantes_album", buildJsonObject { put("p", it.t("id")) }).jsonArray.map { x -> x.jsonObject } }.orEmpty()
+            val aportes = fila?.let { c.supabase.select("album_aportes", "select=*&album_id=eq.${it.t("id")}&order=fecha").jsonArray.map { x -> x.jsonObject } }.orEmpty()
+            compartidos.value = compartidos.value + (alc to Compartido(fila, gente, aportes))
+        }
+    }
+    fun crearCompartido(ctx: Context, alc: String) = viewModelScope.launch {
+        val yo = yoId ?: return@launch
+        runCatching { c.supabase.insert("albumes_compartidos", buildJsonObject { put("dueno", yo); put("alcance", alc); put("nombre", cfg(alc)["ti"]?.jsonPrimitive?.contentOrNull?.ifBlank { null } ?: nombre(ctx, alc)) }, devolver = false) }
+        cargarCompartido(alc)
+    }
+    fun activoCompartido(alc: String, si: Boolean) = viewModelScope.launch {
+        val id = compartidos.value[alc]?.fila?.t("id") ?: return@launch
+        runCatching { c.supabase.actualizar("albumes_compartidos", "id=eq.$id", buildJsonObject { put("activo", si) }) }; cargarCompartido(alc)
+    }
+    fun quitarAportante(alc: String, uid: String) = viewModelScope.launch {
+        val id = compartidos.value[alc]?.fila?.t("id") ?: return@launch
+        runCatching { c.supabase.delete("album_aportantes", "album_id=eq.$id&user_id=eq.$uid") }; cargarCompartido(alc)
+    }
+    /** Los aportes de la familia, como recuerdos (con id "ap:…" y quién lo aportó en p) */
+    fun aportesDe(alc: String): List<Recuerdo> {
+        val x = compartidos.value[alc] ?: return emptyList()
+        val nombres = x.gente.associate { it.t("user_id") to it.t("nombre") }
+        return x.aportes.map { a ->
+            Recuerdo(id = "ap:${a.t("id")}", f = a.t("fecha"), t = a.t("titulo"), n = a.t("nota"), l = a.t("lugar"), p = if (a.t("autor") == yoId) "" else nombres[a.t("autor")] ?: "",
+                fotos = (a["fotos"] as? JsonArray)?.mapNotNull { f -> (f as? JsonObject)?.let { FotoAlb(it.t("r"), it["w"]?.jsonPrimitive?.intOrNull ?: 0, it["h"]?.jsonPrimitive?.intOrNull ?: 0) } }.orEmpty())
+        }
+    }
+    fun cargarMios() = viewModelScope.launch {
+        if (!conCuenta) { mios.value = emptyList(); return@launch }
+        mios.value = runCatching { c.supabase.rpc("mis_albumes_compartidos").jsonArray.map { it.jsonObject } }.getOrNull() ?: emptyList()
+    }
+    /** Pegar el enlace que te mandaron: quedas como aportante. Devuelve el id del álbum o un mensaje de error */
+    suspend fun unirse(enlace: String): Result<String> = runCatching {
+        val tk = Regex("""album=([a-fA-F0-9]{20,80})""").find(enlace)?.groupValues?.get(1) ?: enlace.trim().takeIf { Regex("""^[a-fA-F0-9]{20,80}$""").matches(it) } ?: error("enlace")
+        val r = c.supabase.rpc("unirse_album", buildJsonObject { put("p_token", tk) }).jsonObject
+        cargarMios(); r.t("id")
+    }
+    fun cargarMisAportes(id: String) = viewModelScope.launch {
+        val yo = yoId ?: return@launch
+        misAportes.value = misAportes.value + (id to (runCatching { c.supabase.select("album_aportes", "select=*&album_id=eq.$id&autor=eq.$yo&order=fecha").jsonArray.map { it.jsonObject } }.getOrNull() ?: emptyList()))
+    }
+    suspend fun aportar(id: String, f: String, t: String, l: String, n: String, uris: List<Uri>): Boolean {
+        val yo = yoId ?: return false
+        val fotos = uris.mapNotNull { subirFoto(it, "compartido/$id/$yo") }
+        if (fotos.isEmpty()) return false
+        val ok = runCatching {
+            c.supabase.insert("album_aportes", buildJsonObject {
+                put("album_id", id); put("autor", yo); put("fecha", f); if (t.isNotBlank()) put("titulo", t); if (l.isNotBlank()) put("lugar", l); if (n.isNotBlank()) put("nota", n)
+                put("fotos", buildJsonArray { fotos.forEach { add(buildJsonObject { put("r", it.r); put("w", it.w); put("h", it.h) }) } })
+            }, devolver = false)
+        }.isSuccess
+        cargarMisAportes(id); return ok
+    }
+    fun borrarAporte(id: String, a: JsonObject) = viewModelScope.launch {
+        runCatching { c.supabase.delete("album_aportes", "id=eq.${a.t("id")}") }
+        (a["fotos"] as? JsonArray)?.forEach { f -> runCatching { c.supabase.borrarArchivo("album", (f as JsonObject).t("r")) } }
+        cargarMisAportes(id)
+    }
+    fun salir(id: String) = viewModelScope.launch { yoId?.let { yo -> runCatching { c.supabase.delete("album_aportantes", "album_id=eq.$id&user_id=eq.$yo") } }; cargarMios() }
     val conCuenta get() = c.supabase.sesion.value != null && c.supabase.configurado
 
     /** Un álbum es de un año ("2026"), de un viaje ("v:Nombre") o de un tema ("t:<id>", con sus filtros: tema, persona, viaje y años) */
@@ -283,7 +357,7 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
         runCatching { f.writeBytes(c.supabase.descargarPrivado("album", ruta)); f }.getOrNull()
     }
     /** Reduce la foto a 2400 px por el lado largo (21 cm a 290 ppp), respeta la orientación y la guarda en JPG */
-    suspend fun subirFoto(uri: Uri): FotoAlb? = withContext(Dispatchers.IO) {
+    suspend fun subirFoto(uri: Uri, carpeta: String? = null): FotoAlb? = withContext(Dispatchers.IO) {
         runCatching {
             val cr = c.contexto.contentResolver
             val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -297,7 +371,8 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
             val bytes = ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.JPEG, 86, it) }.toByteArray()
             val id = "alb-${System.currentTimeMillis()}"
             val sesion = c.supabase.sesion.value
-            val ruta = if (sesion != null && c.supabase.configurado && runCatching { c.supabase.subirPrivado("album", "${sesion.userId}/$id.jpg", bytes, "image/jpeg") }.isSuccess) "${sesion.userId}/$id.jpg" else "local:$id.jpg"
+            val destino = "${carpeta ?: sesion?.userId}/$id.jpg"
+            val ruta = if (sesion != null && c.supabase.configurado && runCatching { c.supabase.subirPrivado("album", destino, bytes, "image/jpeg") }.isSuccess) destino else if (carpeta != null) return@runCatching null else "local:$id.jpg"
             archivo(ruta).writeBytes(bytes)
             FotoAlb(ruta, b.width, b.height)
         }.getOrNull()
@@ -346,6 +421,12 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
                     put("id", r.id); put("fecha", r.f); if (r.h.isNotBlank()) put("fin", r.h); put("ocasion", r.o); put("titulo", r.t); put("nota", r.n); put("lugar", r.l)
                     if (!esViaje && r.v.isNotBlank()) put("viaje", r.v); if (r.ly.isNotBlank()) put("ly", r.ly)
                     put("fotos", buildJsonArray { r.fotos.filter { it.r !in exf }.forEach { f -> todosLosArchivos[f.r]?.let { add(buildJsonObject { put("src", Uri.fromFile(it).toString()); put("w", f.w); put("h", f.h); f.fx?.let { x -> put("fx", x) }; f.fy?.let { y -> put("fy", y) } }) } } })
+                })
+            }
+            aportesDe(alc).filter { it.id !in ex && enRango(it.f) }.forEach { r ->
+                add(buildJsonObject {
+                    put("id", r.id); put("fecha", r.f); put("titulo", r.t); put("nota", r.n); put("lugar", r.l)
+                    put("fotos", buildJsonArray { r.fotos.filter { it.r !in exf }.forEach { f -> asegurar(f.r)?.let { add(buildJsonObject { put("src", Uri.fromFile(it).toString()); put("w", f.w); put("h", f.h) }) } } })
                 })
             }
             if (esAnio(alc) && cf["pub"]?.jsonPrimitive?.booleanOrNull != false) postsDe(alc).forEach { p ->
@@ -641,6 +722,9 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
     val cfgs by vm.cfgs.collectAsStateWithLifecycle()
     val posts by vm.posts.collectAsStateWithLifecycle()
     val pedidos by vm.pedidos.collectAsStateWithLifecycle()
+    val comps by vm.compartidos.collectAsStateWithLifecycle()
+    LaunchedEffect(alc) { vm.cargarCompartido(alc) }
+    val aps = remember(comps, alc) { vm.aportesDe(alc) }
     val cf = cfgs[alc] ?: JsonObject(emptyMap())
     fun s(k: String) = cf[k]?.jsonPrimitive?.contentOrNull.orEmpty()
     fun lista(k: String) = (cf[k] as? JsonArray)?.mapNotNull { it.jsonPrimitive.contentOrNull }.orEmpty().toSet()
@@ -660,7 +744,7 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
     var editar by remember { mutableStateOf<Recuerdo?>(null) }
     var preparando by remember { mutableStateOf(false) }
     // El resumen (páginas y fotos suaves) se recalcula con el motor cuando cambia lo que entra
-    LaunchedEffect(cf, todos, posts) {
+    LaunchedEffect(cf, todos, posts, comps) {
         delay(400)
         val d = vm.datos(ctx, alc)
         nFotos = runCatching { Json.parseToJsonElement(d).jsonObject["recuerdos"]!!.jsonArray.sumOf { it.jsonObject["fotos"]!!.jsonArray.size } }.getOrDefault(0)
@@ -788,10 +872,10 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
             item {
                 val ex = lista("ex"); val exf = lista("exf")
                 val pubs = if (!esAnio || cf["pub"]?.jsonPrimitive?.booleanOrNull == false) emptyList() else ps
-                if (rs.isNotEmpty() || pubs.isNotEmpty()) Tarjeta(stringResource(R.string.alb_contenido)) {
+                if (rs.isNotEmpty() || pubs.isNotEmpty() || aps.isNotEmpty()) Tarjeta(stringResource(R.string.alb_contenido)) {
                     Text(stringResource(R.string.alb_contenido_d) + " " + stringResource(R.string.alb_orden_d), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     // Recuerdos y publicaciones juntos, en el orden de las páginas
-                    val entradas = rs.map { r -> r.id to r.f } + pubs.map { p -> "post:${p.id}" to Instant.ofEpochMilli(p.creadoEn).atZone(ZoneId.systemDefault()).toLocalDate().toString() }
+                    val entradas = (rs + aps).map { r -> r.id to r.f } + pubs.map { p -> "post:${p.id}" to Instant.ofEpochMilli(p.creadoEn).atZone(ZoneId.systemDefault()).toLocalDate().toString() }
                     val orden = lista("ord").toList()
                     val ids = AlbumViewModel.ordenar(entradas, orden, { it.first }, { it.second }).map { it.first }
                     if (orden.isNotEmpty()) TextButton(onClick = { vm.ponerCfg(alc, "ord", JsonArray(emptyList())) }) {
@@ -801,7 +885,13 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
                     ids.forEachIndexed { i, id ->
                         val subir = if (i > 0) ({ mover(i, -1) }) else null
                         val bajar = if (i < ids.size - 1) ({ mover(i, 1) }) else null
-                        rs.firstOrNull { it.id == id }?.let { r ->
+                        aps.firstOrNull { it.id == id }?.let { r ->
+                            ItemContenido(r.id in ex, r.t.ifBlank { stringResource(R.string.alb_aporte) },
+                                listOf(LocalDate.parse(r.f).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)), if (r.p.isBlank()) stringResource(R.string.alb_tu_aporte) else stringResource(R.string.alb_aporte_de, r.p)).joinToString(" · "),
+                                onIncluir = { vm.alternar(alc, "ex", r.id) }, onEditar = null, onSubir = subir, onBajar = bajar) {
+                                r.fotos.forEach { f -> MiniFoto(f.r in exf, { vm.alternar(alc, "exf", f.r) }) { FotoAlbum(vm, f.r, Modifier.fillMaxSize()) } }
+                            }
+                        } ?: rs.firstOrNull { it.id == id }?.let { r ->
                             ItemContenido(r.id in ex, r.t.ifBlank { stringResource(OCASIONES.firstOrNull { it.first == r.o }?.second ?: R.string.alb_oc_otro) },
                                 listOf(LocalDate.parse(r.f).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)), r.l, r.v).filter { it.isNotBlank() }.joinToString(" · "),
                                 onIncluir = { vm.alternar(alc, "ex", r.id) }, onEditar = { editar = r }, onSubir = subir, onBajar = bajar) {
@@ -817,6 +907,7 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
                     }
                 }
             }
+            item { TarjetaCompartido(vm, alc, comps[alc]) }
             pedidos?.takeIf { it.isNotEmpty() }?.let { lista ->
                 item {
                     Tarjeta(stringResource(R.string.alb_mis_pedidos)) {
@@ -997,6 +1088,10 @@ fun MisAlbumesScreen(onAbrir: (String) -> Unit, onBack: () -> Unit) {
     val cfgs by vm.cfgs.collectAsStateWithLifecycle()
     var crear by remember { mutableStateOf(false) }
     var nuevo by remember { mutableStateOf<Recuerdo?>(null) }
+    val mios by vm.mios.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { vm.cargarMios() }
+    var aportar by remember { mutableStateOf<JsonObject?>(null) }
+    var unirse by remember { mutableStateOf(false) }
     @Composable fun Fila(alc: String, icono: androidx.compose.ui.graphics.vector.ImageVector, titulo: String, sub: String) {
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(12.dp)).clickable { onAbrir(alc) }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.secondaryContainer), contentAlignment = Alignment.Center) { Icon(icono, null, tint = MaterialTheme.colorScheme.primary) }
@@ -1019,6 +1114,22 @@ fun MisAlbumesScreen(onAbrir: (String) -> Unit, onBack: () -> Unit) {
                     FilledTonalButton(onClick = { crear = true }) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_crear)) }
                 }
             }
+            if (vm.conCuenta) item {
+                Tarjeta(stringResource(R.string.alb_compartidos_conmigo)) {
+                    val ms = mios.orEmpty()
+                    if (ms.isEmpty()) Text(stringResource(R.string.alb_compartidos_vacio), style = MaterialTheme.typography.bodySmall)
+                    ms.forEach { x ->
+                        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(12.dp)).clickable { aportar = x }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.secondaryContainer), contentAlignment = Alignment.Center) { Icon(Icons.Filled.Share, null, tint = MaterialTheme.colorScheme.primary) }
+                            Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                                Text(x["nombre"]?.jsonPrimitive?.contentOrNull.orEmpty(), style = MaterialTheme.typography.titleSmall)
+                                Text(stringResource(R.string.alb_album_de, x["dueno"]?.jsonPrimitive?.contentOrNull.orEmpty()), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    }
+                    TextButton(onClick = { unirse = true }) { Icon(Icons.Filled.Link, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_unirme)) }
+                }
+            }
             item {
                 Tarjeta(stringResource(R.string.alb_viajes)) {
                     val vs = todos.map { it.v }.filter { it.isNotBlank() }.distinct()
@@ -1036,6 +1147,8 @@ fun MisAlbumesScreen(onAbrir: (String) -> Unit, onBack: () -> Unit) {
         }
     }
     if (crear) HojaTema(vm, null, onListo = { id -> crear = false; if (id != null) onAbrir(id) }, onQuitado = { crear = false })
+    aportar?.let { x -> HojaAportes(vm, x) { aportar = null } }
+    if (unirse) DialogoUnirse(vm, onListo = { id -> unirse = false; id?.let { i -> vm.mios.value?.firstOrNull { it["id"]?.jsonPrimitive?.contentOrNull == i }?.let { aportar = it } } }, onCancelar = { unirse = false })
     nuevo?.let { HojaRecuerdo(vm, it) { nuevo = null } }
 }
 
@@ -1212,6 +1325,132 @@ private fun HojaImportar(vm: AlbumViewModel, uris: List<Uri>, alc: String, onCer
                     }
                 }, enabled = progreso == null && elegidos.isNotEmpty()) { Text(stringResource(R.string.alb_importar_crear, elegidos.size)) }
             }
+        }
+    }
+}
+
+/* ======================================================================== Álbum compartido */
+/** En el armador: crear el enlace privado para la familia, compartirlo, apagarlo y ver quién aporta */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TarjetaCompartido(vm: AlbumViewModel, alc: String, x: AlbumViewModel.Compartido?) {
+    val ctx = LocalContext.current
+    Tarjeta(stringResource(R.string.alb_compartido)) {
+        when {
+            !vm.conCuenta -> Text(stringResource(R.string.alb_compartido_cuenta), style = MaterialTheme.typography.bodySmall)
+            x == null -> Text(stringResource(R.string.alb_cargando), style = MaterialTheme.typography.bodySmall)
+            x.fila == null -> {
+                Text(stringResource(R.string.alb_compartido_d), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                OutlinedButton(onClick = { vm.crearCompartido(ctx, alc) }) { Icon(Icons.Filled.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_compartido_crear)) }
+            }
+            else -> {
+                val f = x.fila; val activo = f["activo"]?.jsonPrimitive?.booleanOrNull != false
+                val url = "https://suroute.com/?album=" + f["token"]?.jsonPrimitive?.contentOrNull.orEmpty()
+                val nombre = f["nombre"]?.jsonPrimitive?.contentOrNull.orEmpty()
+                if (activo) {
+                    Text(stringResource(R.string.alb_compartido_activo), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(url, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilledTonalButton(onClick = {
+                            ctx.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
+                                .putExtra(android.content.Intent.EXTRA_TEXT, ctx.getString(R.string.alb_compartido_msj, nombre, url)), null))
+                        }) { Icon(Icons.Filled.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_compartido_enviar)) }
+                        OutlinedButton(onClick = { vm.activoCompartido(alc, false) }) { Icon(Icons.Filled.Lock, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_compartido_apagar)) }
+                    }
+                } else {
+                    Text(stringResource(R.string.alb_compartido_apagado), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    OutlinedButton(onClick = { vm.activoCompartido(alc, true) }) { Text(stringResource(R.string.alb_compartido_encender)) }
+                }
+                Text(if (x.gente.isEmpty()) stringResource(R.string.alb_compartido_nadie) else stringResource(R.string.alb_compartido_aportan, x.gente.size), style = MaterialTheme.typography.labelLarge)
+                x.gente.forEach { g ->
+                    val uid = g["user_id"]?.jsonPrimitive?.contentOrNull.orEmpty()
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(g["nombre"]?.jsonPrimitive?.contentOrNull.orEmpty(), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(R.string.alb_n_aportes, x.aportes.count { it["autor"]?.jsonPrimitive?.contentOrNull == uid }), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        TextButton(onClick = { vm.quitarAportante(alc, uid) }) { Text(stringResource(R.string.alb_quitar)) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Pegar el enlace que te mandaron para aportar a un álbum */
+@Composable
+private fun DialogoUnirse(vm: AlbumViewModel, onListo: (String?) -> Unit, onCancelar: () -> Unit) {
+    val alcance = rememberCoroutineScope()
+    var texto by remember { mutableStateOf("") }
+    var error by remember { mutableStateOf(false) }
+    AlertDialog(onDismissRequest = onCancelar, title = { Text(stringResource(R.string.alb_unirme)) },
+        text = { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.alb_unirme_d), style = MaterialTheme.typography.bodySmall)
+            OutlinedTextField(texto, { texto = it; error = false }, Modifier.fillMaxWidth(), placeholder = { Text("https://suroute.com/?album=…") }, singleLine = true, isError = error)
+            if (error) Text(stringResource(R.string.alb_unirme_error), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+        } },
+        confirmButton = { TextButton(onClick = { alcance.launch { vm.unirse(texto).onSuccess { onListo(it) }.onFailure { error = true } } }) { Text(stringResource(R.string.alb_listo)) } },
+        dismissButton = { TextButton(onClick = onCancelar) { Text(stringResource(R.string.cancelar)) } })
+}
+
+/** Lo que aporto a un álbum ajeno: mis aportes y el botón para sumar uno */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+private fun HojaAportes(vm: AlbumViewModel, alb: JsonObject, onCerrar: () -> Unit) {
+    val ctx = LocalContext.current; val alcance = rememberCoroutineScope()
+    val id = alb["id"]?.jsonPrimitive?.contentOrNull.orEmpty()
+    val dueno = alb["dueno"]?.jsonPrimitive?.contentOrNull.orEmpty()
+    val activo = alb["activo"]?.jsonPrimitive?.booleanOrNull != false
+    val todos by vm.misAportes.collectAsStateWithLifecycle()
+    LaunchedEffect(id) { vm.cargarMisAportes(id) }
+    var nuevo by remember { mutableStateOf(false) }
+    var t by remember { mutableStateOf("") }; var l by remember { mutableStateOf("") }; var n by remember { mutableStateOf("") }
+    var f by remember { mutableStateOf(LocalDate.now().toString()) }
+    var uris by remember { mutableStateOf<List<Uri>>(emptyList()) }
+    var enviando by remember { mutableStateOf(false) }
+    val galeria = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(20)) { if (it.isNotEmpty()) uris = it }
+    ModalBottomSheet(onDismissRequest = { if (!enviando) onCerrar() }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding().padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(alb["nombre"]?.jsonPrimitive?.contentOrNull.orEmpty(), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.alb_aportes_d, dueno), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            val mis = todos[id]
+            if (mis == null) Text(stringResource(R.string.alb_cargando), style = MaterialTheme.typography.bodySmall)
+            else if (mis.isEmpty() && !nuevo) Text(stringResource(R.string.alb_aportes_vacio), style = MaterialTheme.typography.bodySmall)
+            mis?.forEach { a ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(a["titulo"]?.jsonPrimitive?.contentOrNull?.ifBlank { null } ?: stringResource(R.string.alb_aporte), style = MaterialTheme.typography.titleSmall)
+                        Text(LocalDate.parse(a["fecha"]?.jsonPrimitive?.contentOrNull ?: LocalDate.now().toString()).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)) + " · " +
+                            stringResource(R.string.alb_importar_n, (a["fotos"] as? JsonArray)?.size ?: 0), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    TextButton(onClick = { vm.borrarAporte(id, a) }) { Text(stringResource(R.string.alb_quitar)) }
+                }
+            }
+            if (!activo) Text(stringResource(R.string.alb_aportes_apagado, dueno), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            else if (!nuevo) Button(onClick = { nuevo = true }) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_aportar)) }
+            else {
+                OutlinedTextField(t, { t = it.take(120) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.alb_que)) }, singleLine = true)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    CampoFecha(stringResource(R.string.alb_fecha), f, Modifier.weight(1f)) { if (it.isNotBlank()) f = it }
+                    OutlinedTextField(l, { l = it.take(60) }, Modifier.weight(1f), label = { Text(stringResource(R.string.alb_lugar)) }, singleLine = true)
+                }
+                OutlinedTextField(n, { n = it.take(600) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.alb_nota)) }, minLines = 2)
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { items(uris, key = { it.toString() }) { u -> AsyncImage(u, null, Modifier.size(64.dp).clip(RoundedCornerShape(8.dp)), contentScale = ContentScale.Crop) } }
+                OutlinedButton(onClick = { galeria.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }, enabled = !enviando) {
+                    Icon(Icons.Filled.PhotoLibrary, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_galeria))
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
+                    if (enviando) androidx.compose.material3.CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
+                    TextButton(onClick = { nuevo = false; uris = emptyList() }, enabled = !enviando) { Text(stringResource(R.string.cancelar)) }
+                    Button(onClick = {
+                        enviando = true
+                        alcance.launch {
+                            val ok = vm.aportar(id, f, t.trim(), l.trim(), n.trim(), uris); enviando = false
+                            android.widget.Toast.makeText(ctx, ctx.getString(if (ok) R.string.alb_aporte_ok else R.string.alb_aporte_error), android.widget.Toast.LENGTH_LONG).show()
+                            if (ok) { nuevo = false; t = ""; l = ""; n = ""; uris = emptyList() }
+                        }
+                    }, enabled = !enviando && uris.isNotEmpty()) { Text(stringResource(R.string.alb_enviar)) }
+                }
+            }
+            TextButton(onClick = { vm.salir(id); onCerrar() }) { Text(stringResource(R.string.alb_salir), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
     }
 }
