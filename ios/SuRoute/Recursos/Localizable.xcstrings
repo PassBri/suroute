@@ -4852,6 +4852,853 @@
     }
    }
   },
+  "alb_av_ahora_no": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ليس الآن"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nicht jetzt"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Not now"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ahora no"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pas maintenant"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अभी नहीं"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Non ora"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今はしない"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "나중에"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Agora não"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Не сейчас"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "暂不"
+     }
+    }
+   }
+  },
+  "alb_av_armar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إعداد الألبوم"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Album gestalten"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Make the album"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Armar el álbum"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Composer l'album"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "एल्बम बनाएँ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Crea l'album"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "アルバムを作る"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "앨범 만들기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Montar o álbum"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Собрать альбом"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "制作相册"
+     }
+    }
+   }
+  },
+  "alb_av_cum": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عيد ميلاد %1$@ بعد %2$ld أيام"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ hat in %2$ld Tagen Geburtstag"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@'s birthday is in %2$ld days"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El cumpleaños de %1$@ es en %2$ld días"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L'anniversaire de %1$@ est dans %2$ld jours"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ का जन्मदिन %2$ld दिन में है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il compleanno di %1$@ è tra %2$ld giorni"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ さんの誕生日まであと %2$ld 日"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 님 생일이 %2$ld일 남았어요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O aniversário de %1$@ é daqui a %2$ld dias"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "День рождения %1$@ через %2$ld дн."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 的生日还有 %2$ld 天"
+     }
+    }
+   }
+  },
+  "alb_av_cum_d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جهّز الكاميرا: ذكرى هذا العام تكمل ألبومه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Halte die Kamera bereit: Die Erinnerung dieses Jahres vervollständigt das Album."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Have your camera ready: this year's memory completes their album."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ten la cámara lista: el recuerdo de este año completa su álbum."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prépare l'appareil : le souvenir de cette année complète son album."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "कैमरा तैयार रखें: इस साल की याद एल्बम पूरा करेगी।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tieni pronta la fotocamera: il ricordo di quest'anno completa il suo album."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "カメラの準備を。今年の思い出でアルバムが続いていきます。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "카메라를 준비하세요: 올해의 추억이 앨범을 채워요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Deixe a câmera pronta: a lembrança deste ano completa o álbum."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Приготовьте камеру: воспоминание этого года дополнит альбом."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "准备好相机：今年的回忆会让相册更完整。"
+     }
+    }
+   }
+  },
+  "alb_av_cum_hoy": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اليوم عيد ميلاد %1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Heute hat %1$@ Geburtstag"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Today is %1$@'s birthday"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hoy es el cumpleaños de %1$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "C'est l'anniversaire de %1$@ aujourd'hui"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आज %1$@ का जन्मदिन है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Oggi è il compleanno di %1$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今日は %1$@ さんの誕生日です"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "오늘은 %1$@ 님 생일이에요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hoje é o aniversário de %1$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сегодня день рождения %1$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今天是 %1$@ 的生日"
+     }
+    }
+   }
+  },
+  "alb_av_dic": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ألبوم %1$@ جاهز للإعداد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Album %1$@ ist bereit"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your %1$@ album is ready to put together"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu álbum %1$@ ya está listo para armar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ton album %1$@ est prêt à composer"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपका %1$@ एल्बम बनाने के लिए तैयार है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il tuo album %1$@ è pronto da creare"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@年のアルバムを作る準備ができました"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 앨범을 만들 준비가 됐어요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seu álbum %1$@ está pronto para montar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ваш альбом %1$@ готов к сборке"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的 %1$@ 相册可以制作了"
+     }
+    }
+   }
+  },
+  "alb_av_dic_d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld ذكرى و%2$ld صورة هذا العام. هدية جميلة لديسمبر."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld Erinnerungen und %2$ld Fotos aus diesem Jahr. Ein schönes Dezembergeschenk."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld memories and %2$ld photos this year. A lovely December gift."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld recuerdos y %2$ld fotos de este año. Un buen regalo para diciembre."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld souvenirs et %2$ld photos cette année. Un beau cadeau pour décembre."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "इस साल की %1$ld यादें और %2$ld फ़ोटो। दिसंबर का अच्छा तोहफ़ा।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld ricordi e %2$ld foto di quest'anno. Un bel regalo per dicembre."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今年の思い出 %1$ld 件、写真 %2$ld 枚。12月の贈り物にぴったりです。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "올해 추억 %1$ld개, 사진 %2$ld장. 12월 선물로 딱이에요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld lembranças e %2$ld fotos deste ano. Um belo presente de dezembro."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld воспоминаний и %2$ld фото за год. Отличный подарок к декабрю."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今年 %1$ld 段回忆、%2$ld 张照片。很适合当作十二月的礼物。"
+     }
+    }
+   }
+  },
+  "alb_av_via": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "العودة من: %1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zurück von: %1$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Back from: %1$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De regreso: %1$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De retour : %1$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "वापसी: %1$@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Di ritorno: %1$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "おかえりなさい：%1$@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "돌아왔어요: %1$@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "De volta: %1$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Возвращение: %1$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "旅行归来：%1$@"
+     }
+    }
+   }
+  },
+  "alb_av_via_d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "في ألبومها %1$ld صورة. أعدّه والرحلة ما زالت حاضرة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Das Album hat %1$ld Fotos. Gestalte es, solange die Reise frisch ist."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Its album has %1$ld photos. Put it together while the trip is fresh."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Su álbum tiene %1$ld fotos. Ármalo ahora que el viaje está fresco."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Son album compte %1$ld photos. Compose-le tant que le voyage est frais."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "इसके एल्बम में %1$ld फ़ोटो हैं। यात्रा ताज़ा है, अभी बना लें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il suo album ha %1$ld foto. Crealo ora che il viaggio è fresco."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "アルバムには写真が %1$ld 枚。旅の記憶が新しいうちに作りましょう。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "앨범에 사진이 %1$ld장 있어요. 여행이 생생할 때 만들어 보세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O álbum tem %1$ld fotos. Monte-o agora que a viagem está fresca."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В альбоме %1$ld фото. Соберите его, пока впечатления свежи."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "相册里有 %1$ld 张照片。趁着记忆犹新把它做好吧。"
+     }
+    }
+   }
+  },
+  "alb_avisos": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تنبيهات الألبوم"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Album-Hinweise"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Album reminders"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Avisos del álbum"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rappels de l'album"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "एल्बम सूचनाएँ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Avvisi dell'album"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "アルバムのお知らせ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "앨범 알림"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Avisos do álbum"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Напоминания альбома"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "相册提醒"
+     }
+    }
+   }
+  },
+  "alb_avisos_d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "في ديسمبر عندما يجهز ألبوم السنة، وقبل عيد ميلاد بأسبوع، وعند العودة من رحلة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Im Dezember, wenn dein Jahresalbum bereit ist; eine Woche vor einem Geburtstag und nach einer Reise."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In December when your year's album is ready, a week before a birthday, and when you're back from a trip."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En diciembre, cuando tu álbum del año está listo; una semana antes de un cumpleaños, y al volver de un viaje."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En décembre, quand l'album de l'année est prêt ; une semaine avant un anniversaire, et au retour d'un voyage."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "दिसंबर में जब साल का एल्बम तैयार हो, जन्मदिन से एक हफ़्ता पहले, और यात्रा से लौटने पर।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A dicembre, quando l'album dell'anno è pronto; una settimana prima di un compleanno e al ritorno da un viaggio."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "12月に今年のアルバムが整ったとき、誕生日の1週間前、旅行から帰ったときにお知らせします。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "12월에 올해 앨범이 준비되면, 생일 일주일 전, 그리고 여행에서 돌아오면 알려 드려요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Em dezembro, quando o álbum do ano está pronto; uma semana antes de um aniversário e ao voltar de uma viagem."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В декабре, когда альбом года готов; за неделю до дня рождения и после возвращения из поездки."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "十二月年度相册就绪时、生日前一周、旅行归来后提醒你。"
+     }
+    }
+   }
+  },
   "alb_baja": {
    "extractionState": "manual",
    "localizations": {

@@ -293,6 +293,36 @@
     });
     d.addEventListener("close", () => { if (d.returnValue !== "ok") { datos.forEach(x => URL.revokeObjectURL(x.url)); d.remove(); } });
   }
+
+  /* ---------- Avisos a tiempo: el álbum de diciembre, antes de un cumpleaños y al volver de un viaje ----------
+   * Las mismas reglas en Android (notificación) e iPhone (notificación programada). En la web se ven en Mi ruta. */
+  const avisosApagados = () => respuesta("alb-avisos") === "no";
+  function avisosAlbum(hoy = hoyFecha()) {
+    if (avisosApagados()) return [];
+    const rs = recuerdos(), out = [], y = hoy.getFullYear(), hoyIso = iso(hoy), dias = (a, b) => Math.round((deIso(b) - deIso(a)) / 86400000);
+    const fotosDe = xs => xs.reduce((n, r) => n + (r.fotos || []).length, 0);
+    const delAnio = rs.filter(r => r.f.slice(0, 4) === String(y));
+    if (hoy.getMonth() === 11 && fotosDe(delAnio) >= MIN_FOTOS)
+      out.push({ k: `dic-${y}`, ic: "foto", t: `Tu álbum ${y} ya está listo para armar`, x: `${delAnio.length} recuerdos y ${fotosDe(delAnio)} fotos de este año. Un buen regalo para diciembre.`, sel: `album:${y}`, b: "Armar mi álbum" });
+    const cumple = {};
+    rs.filter(r => r.o === "CUMPLE").forEach(r => String(r.p || "").split(",").map(x => x.trim()).filter(Boolean).forEach(p => { if (!cumple[p] || r.f > cumple[p]) cumple[p] = r.f; }));
+    Object.entries(cumple).forEach(([p, f]) => {
+      let prox = `${y}${f.slice(4)}`; if (prox < hoyIso) prox = `${y + 1}${f.slice(4)}`;
+      const n = dias(hoyIso, prox);
+      if (n >= 0 && n <= 7) out.push({ k: `cum-${p}-${prox.slice(0, 4)}`, ic: "foto", t: n ? `El cumpleaños de ${p} es en ${n} ${n === 1 ? "día" : "días"}` : `Hoy es el cumpleaños de ${p}`, x: "Ten la cámara lista: el recuerdo de este año completa su álbum.", acc: "albNuevo", arg: prox, b: "Agregar recuerdo" });
+    });
+    viajes().forEach(v => {
+      const xs = rs.filter(r => r.v === v), fin = xs.map(r => r.h || r.f).sort().pop(), n = fin ? dias(fin, hoyIso) : -1;
+      if (n >= 2 && n <= 10 && fotosDe(xs)) out.push({ k: `via-${v}`, ic: "avion", t: `De regreso: ${v}`, x: `Su álbum tiene ${fotosDe(xs)} fotos. Ármalo ahora que el viaje está fresco.`, sel: `album:v:${v}`, b: "Armar su álbum" });
+    });
+    return out.filter(a => respuesta("alb-visto#" + a.k) !== "1");
+  }
+  function avisosHtml() {
+    return avisosAlbum().map(a => `<div class="alb-aviso" role="status"><span class="alb-aviso-ic">${ic(a.ic)}</span><div><b>${esc(a.t)}</b><p>${esc(a.x)}</p>
+      <div class="alb-aviso-bt">${a.sel ? `<button class="btn mini lleno" data-sel="${esc(a.sel)}">${esc(a.b)}</button>` : `<button class="btn mini lleno" data-acc="${a.acc}" data-arg="${esc(a.arg)}">${esc(a.b)}</button>`}<button class="btn mini" data-acc="albAvisoVisto" data-arg="${esc(a.k)}">Ahora no</button></div></div></div>`).join("");
+  }
+  ACC.albAvisoVisto = (_, k) => { responder(WB, "alb-visto#" + k, "1"); pintarDetalle(); };
+  ACC.albAvisos = el => { responder(WB, "alb-avisos", el.checked ? "" : "no"); pintarDetalle(); };
   ACC.albNuevo = (_, fecha) => dialogoRecuerdo({ f: /^\d{4}-\d\d-\d\d$/.test(fecha || "") ? fecha : iso(hoyFecha()) });
   ACC.albEditar = (_, id) => { const r = recuerdos().find(x => x.id === id); if (r) dialogoRecuerdo(r); };
 
@@ -306,7 +336,7 @@
     const base = albumAnio;
     albumAnio = (a, metas) => {
       const rs = delAlcance(String(a)), vs = [...new Set(rs.map(r => r.v).filter(Boolean))];
-      const bloque = `<div class="alb-acciones"><button class="btn lleno" data-acc="albNuevo" data-arg="${a === hoyFecha().getFullYear() ? iso(hoyFecha()) : `${a}-01-01`}">${ic("mas")} Agregar recuerdo</button><button class="btn" data-acc="albImportar" data-arg="${a}">${ic("cuadricula")} Importar varias fotos</button>
+      const bloque = (a === hoyFecha().getFullYear() ? avisosHtml() : "") + `<div class="alb-acciones"><button class="btn lleno" data-acc="albNuevo" data-arg="${a === hoyFecha().getFullYear() ? iso(hoyFecha()) : `${a}-01-01`}">${ic("mas")} Agregar recuerdo</button><button class="btn" data-acc="albImportar" data-arg="${a}">${ic("cuadricula")} Importar varias fotos</button>
           <button class="btn" data-sel="album:${a}">${ic("foto")} Armar mi álbum ${a}</button><button class="btn" data-sel="albumes">${ic("cuadricula")} Mis álbumes</button>${vs.map(v => `<button class="btn" data-sel="album:v:${esc(v)}">${ic("avion")} ${esc(v)}</button>`).join("")}</div>
         ${rs.length ? `<p class="alb-sub">${ic("candado")} Recuerdos del álbum · solo tú los ves</p>${tiraPrivada(rs)}<p class="alb-sub">Tus publicaciones de ${a}</p>` : ""}`;
       return base(a, metas).replace(/(<p class="suave" style="margin:6px 0 12px">[^<]*<\/p>)/, `$1${bloque}`)
@@ -338,13 +368,15 @@
     const fila = (alc, icono, titulo, sub) => `<button class="alb-fila" data-sel="album:${esc(alc)}"><span class="alb-fila-ic">${ic(icono)}</span><span><b>${esc(titulo)}</b><small>${esc(sub)}</small></span>${ic("der")}</button>`;
     const cuenta = rs => `${rs.length} ${rs.length === 1 ? "recuerdo" : "recuerdos"} · ${rs.reduce((s, r) => s + (r.fotos || []).length, 0)} fotos`;
     return cab(av(ic("cuadricula"), "var(--burdeos)"), "Mis álbumes", "Por tema, por viaje o por año") + cuerpo(
+      avisosHtml() +
       hoja(`<div class="cab-lista-btn"><h3 class="alb-h" style="margin:0">Por tema</h3><button class="btn mini oro" data-acc="albTema" data-arg="">${ic("mas")} Crear álbum</button></div>
         <p class="suave" style="margin:6px 0 10px;font-size:13px">Un álbum que junta recuerdos de varios años: los cumpleaños de Miguel de 0 a 23 años, tu cumbre, tus metas, lugares, ideas…</p>
         ${ts.length ? ts.map(alc => fila(alc, "cuadricula", cfg(alc).nombre, `${criterioTxt(cfg(alc))} · ${cuenta(delAlcance(alc))}`)).join("") : `<p class="vacio-mini">Aún no has creado álbumes por tema.</p>`}`) +
       (() => { if (Store.nube && COMP.mios == null) cargarMios(); const ms = Array.isArray(COMP.mios) ? COMP.mios : []; return ms.length ? hoja(`<h3 class="alb-h">Compartidos conmigo</h3>${ms.map(x => `<button class="alb-fila" data-sel="aportar:${esc(x.id)}"><span class="alb-fila-ic">${ic("compartir")}</span><span><b>${esc(x.nombre)}</b><small>El álbum de ${esc(x.dueno)}${x.activo ? "" : " · enlace apagado"}</small></span>${ic("der")}</button>`).join("")}`) : ""; })() +
       hoja(`<h3 class="alb-h">Viajes</h3>${vs.length ? vs.map(v => fila("v:" + v, "avion", v, `${rangoAnios(delAlcance("v:" + v))} · ${cuenta(delAlcance("v:" + v))}`)).join("") : `<p class="vacio-mini">Cuando un recuerdo tenga «Viaje», aparece aquí su álbum.</p>`}`) +
       hoja(`<h3 class="alb-h">Por año</h3>${anios.length ? anios.map(a => fila(a, "foto", `Álbum ${a}`, cuenta(delAlcance(a)))).join("") : `<p class="vacio-mini">Aún no hay recuerdos.</p>`}
-        <div class="alb-acciones-mini"><button class="btn mini" data-acc="albNuevo" data-arg="${iso(hoyFecha())}">${ic("mas")} Agregar recuerdo</button><button class="btn mini" data-acc="albImportar" data-arg="">${ic("cuadricula")} Importar varias fotos</button></div>`), "max-width:860px");
+        <div class="alb-acciones-mini"><button class="btn mini" data-acc="albNuevo" data-arg="${iso(hoyFecha())}">${ic("mas")} Agregar recuerdo</button><button class="btn mini" data-acc="albImportar" data-arg="">${ic("cuadricula")} Importar varias fotos</button></div>`) +
+      hoja(`<label class="check"><input type="checkbox" data-acc-change="albAvisos" ${avisosApagados() ? "" : "checked"}><span><b>Avisos del álbum</b><small style="display:block;color:var(--tinta-suave);font-size:12.5px">En diciembre, cuando tu álbum del año está listo; una semana antes de un cumpleaños, y al volver de un viaje.</small></span></label>`), "max-width:860px");
   };
   /** Crear (o cambiar) un álbum por tema: su nombre y qué recuerdos reúne */
   ACC.albTema = (_, alc) => {

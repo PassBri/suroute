@@ -4061,4 +4061,15 @@
     <string name="alb_media">Vídeo ou áudio (opcional)</string>
     <string name="alb_media_d">Cole o link de um vídeo ou áudio. No álbum impresso aparece um código QR para vê-lo no celular; o link deve abrir sem sua conta.</string>
     <string name="alb_tx_qr">Escaneie para ver e ouvir</string>
+    <string name="alb_avisos">Avisos do álbum</string>
+    <string name="alb_avisos_d">Em dezembro, quando o álbum do ano está pronto; uma semana antes de um aniversário e ao voltar de uma viagem.</string>
+    <string name="alb_av_dic">Seu álbum %1$s está pronto para montar</string>
+    <string name="alb_av_dic_d">%1$d lembranças e %2$d fotos deste ano. Um belo presente de dezembro.</string>
+    <string name="alb_av_cum">O aniversário de %1$s é daqui a %2$d dias</string>
+    <string name="alb_av_cum_hoy">Hoje é o aniversário de %1$s</string>
+    <string name="alb_av_cum_d">Deixe a câmera pronta: a lembrança deste ano completa o álbum.</string>
+    <string name="alb_av_via">De volta: %1$s</string>
+    <string name="alb_av_via_d">O álbum tem %1$d fotos. Monte-o agora que a viagem está fresca.</string>
+    <string name="alb_av_armar">Montar o álbum</string>
+    <string name="alb_av_ahora_no">Agora não</string>
 </resources>

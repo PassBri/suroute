@@ -4063,4 +4063,15 @@
     <string name="alb_media">Видео или аудио (необязательно)</string>
     <string name="alb_media_d">Вставьте ссылку на видео или голосовую заметку. В печатном альбоме появится QR-код для просмотра с телефона; ссылка должна открываться без вашего аккаунта.</string>
     <string name="alb_tx_qr">Отсканируйте, чтобы смотреть и слушать</string>
+    <string name="alb_avisos">Напоминания альбома</string>
+    <string name="alb_avisos_d">В декабре, когда альбом года готов; за неделю до дня рождения и после возвращения из поездки.</string>
+    <string name="alb_av_dic">Ваш альбом %1$s готов к сборке</string>
+    <string name="alb_av_dic_d">%1$d воспоминаний и %2$d фото за год. Отличный подарок к декабрю.</string>
+    <string name="alb_av_cum">День рождения %1$s через %2$d дн.</string>
+    <string name="alb_av_cum_hoy">Сегодня день рождения %1$s</string>
+    <string name="alb_av_cum_d">Приготовьте камеру: воспоминание этого года дополнит альбом.</string>
+    <string name="alb_av_via">Возвращение: %1$s</string>
+    <string name="alb_av_via_d">В альбоме %1$d фото. Соберите его, пока впечатления свежи.</string>
+    <string name="alb_av_armar">Собрать альбом</string>
+    <string name="alb_av_ahora_no">Не сейчас</string>
 </resources>

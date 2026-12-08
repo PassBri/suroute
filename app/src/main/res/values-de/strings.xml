@@ -4061,4 +4061,15 @@
     <string name="alb_media">Video oder Audio (optional)</string>
     <string name="alb_media_d">Füge den Link zu einem Video oder einer Sprachnachricht ein. Im gedruckten Album erscheint ein QR-Code zum Ansehen am Handy; der Link muss ohne dein Konto aufrufbar sein.</string>
     <string name="alb_tx_qr">Scannen zum Ansehen und Anhören</string>
+    <string name="alb_avisos">Album-Hinweise</string>
+    <string name="alb_avisos_d">Im Dezember, wenn dein Jahresalbum bereit ist; eine Woche vor einem Geburtstag und nach einer Reise.</string>
+    <string name="alb_av_dic">Dein Album %1$s ist bereit</string>
+    <string name="alb_av_dic_d">%1$d Erinnerungen und %2$d Fotos aus diesem Jahr. Ein schönes Dezembergeschenk.</string>
+    <string name="alb_av_cum">%1$s hat in %2$d Tagen Geburtstag</string>
+    <string name="alb_av_cum_hoy">Heute hat %1$s Geburtstag</string>
+    <string name="alb_av_cum_d">Halte die Kamera bereit: Die Erinnerung dieses Jahres vervollständigt das Album.</string>
+    <string name="alb_av_via">Zurück von: %1$s</string>
+    <string name="alb_av_via_d">Das Album hat %1$d Fotos. Gestalte es, solange die Reise frisch ist.</string>
+    <string name="alb_av_armar">Album gestalten</string>
+    <string name="alb_av_ahora_no">Nicht jetzt</string>
 </resources>

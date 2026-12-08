@@ -36,7 +36,7 @@ struct Raiz: View {
             else if faltaPrimerUso { OnboardingVista() }
             else { Pestanas() }
         }
-        .task(id: a.sincronizado) { if a.sincronizado { await Recordatorios.programar() } }
+        .task(id: a.sincronizado) { if a.sincronizado { await Recordatorios.programar(); await AvisosAlbum.programar(a) } }
         .onChange(of: fase) { _, f in if f == .active { Task { await a.traerDeLaNube() } } }
         .onOpenURL { u in if u.scheme == "rutacima", let c = Vinculo.codigo(u.absoluteString) { vinculo = c } }
         .sheet(item: Binding(get: { vinculo.map(AnioCodigo.init) }, set: { vinculo = $0?.id })) { x in NavigationStack { WebVista(codigoEntrante: x.id) } }

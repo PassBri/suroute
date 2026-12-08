@@ -4061,4 +4061,15 @@
     <string name="alb_media">视频或音频（可选）</string>
     <string name="alb_media_d">粘贴视频或语音的链接。印刷相册中会出现二维码，用手机即可观看；链接需无需登录即可打开。</string>
     <string name="alb_tx_qr">扫码观看收听</string>
+    <string name="alb_avisos">相册提醒</string>
+    <string name="alb_avisos_d">十二月年度相册就绪时、生日前一周、旅行归来后提醒你。</string>
+    <string name="alb_av_dic">你的 %1$s 相册可以制作了</string>
+    <string name="alb_av_dic_d">今年 %1$d 段回忆、%2$d 张照片。很适合当作十二月的礼物。</string>
+    <string name="alb_av_cum">%1$s 的生日还有 %2$d 天</string>
+    <string name="alb_av_cum_hoy">今天是 %1$s 的生日</string>
+    <string name="alb_av_cum_d">准备好相机：今年的回忆会让相册更完整。</string>
+    <string name="alb_av_via">旅行归来：%1$s</string>
+    <string name="alb_av_via_d">相册里有 %1$d 张照片。趁着记忆犹新把它做好吧。</string>
+    <string name="alb_av_armar">制作相册</string>
+    <string name="alb_av_ahora_no">暂不</string>
 </resources>

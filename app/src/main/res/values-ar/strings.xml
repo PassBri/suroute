@@ -4065,4 +4065,15 @@
     <string name="alb_media">فيديو أو صوت (اختياري)</string>
     <string name="alb_media_d">الصق رابط فيديو أو رسالة صوتية. يظهر في الألبوم المطبوع رمز QR لمشاهدته بالهاتف؛ يجب أن يفتح الرابط دون حسابك.</string>
     <string name="alb_tx_qr">امسحه للمشاهدة والاستماع</string>
+    <string name="alb_avisos">تنبيهات الألبوم</string>
+    <string name="alb_avisos_d">في ديسمبر عندما يجهز ألبوم السنة، وقبل عيد ميلاد بأسبوع، وعند العودة من رحلة.</string>
+    <string name="alb_av_dic">ألبوم %1$s جاهز للإعداد</string>
+    <string name="alb_av_dic_d">%1$d ذكرى و%2$d صورة هذا العام. هدية جميلة لديسمبر.</string>
+    <string name="alb_av_cum">عيد ميلاد %1$s بعد %2$d أيام</string>
+    <string name="alb_av_cum_hoy">اليوم عيد ميلاد %1$s</string>
+    <string name="alb_av_cum_d">جهّز الكاميرا: ذكرى هذا العام تكمل ألبومه.</string>
+    <string name="alb_av_via">العودة من: %1$s</string>
+    <string name="alb_av_via_d">في ألبومها %1$d صورة. أعدّه والرحلة ما زالت حاضرة.</string>
+    <string name="alb_av_armar">إعداد الألبوم</string>
+    <string name="alb_av_ahora_no">ليس الآن</string>
 </resources>

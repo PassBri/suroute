@@ -4,6 +4,7 @@ import WebKit
 import Supabase
 import CoreLocation
 import ImageIO
+import UserNotifications
 
 /// Álbum (igual que la web, web/js/67-album.js, y Android, ui/album/Album.kt): recuerdos privados por fecha y viaje,
 /// armar el álbum del año o de un viaje (formato, diseño, portada, textos y qué entra, foto por foto), vista previa tipo
@@ -429,6 +430,7 @@ struct AccionesAlbumAnio: View {
         let _ = a.version
         let rs = Album.delAlcance(a, String(anio))
         Hoja {
+            if anio == Fecha.cal.component(.year, from: Date()) { AvisosAlbumTarjetas { editar = .nuevo(Fecha.iso()) } }
             Button { editar = .nuevo(anio == Fecha.cal.component(.year, from: Date()) ? Fecha.iso(Date()) : "\(anio)-01-01") } label: { Label(L("alb_nuevo"), systemImage: "plus") }
                 .buttonStyle(.borderedProminent).tint(Tema.burdeos).foregroundStyle(Tema.sobreColor)
             BotonImportar(alc: String(anio)).buttonStyle(.bordered)
@@ -797,6 +799,7 @@ struct MisAlbumesVista: View {
         let _ = a.version
         let todos = Album.todos(a)
         List {
+            if !AvisosAlbum.calcular(a).isEmpty { Section { AvisosAlbumTarjetas { nuevo = .nuevo(Fecha.iso()) } }.listRowBackground(Color.clear).listRowInsets(EdgeInsets()) }
             if Red.yo != nil {
                 Section(L("alb_compartidos_conmigo")) {
                     let ms = nube.mios ?? []
@@ -826,6 +829,11 @@ struct MisAlbumesVista: View {
                 }
                 Button { nuevo = .nuevo(Fecha.iso()) } label: { Label(L("alb_nuevo"), systemImage: "plus") }
                 BotonImportar(alc: "")
+            }
+            Section {
+                Toggle(isOn: Binding(get: { !AvisosAlbum.apagados(a) }, set: { a.responder(Album.wb, "alb-avisos", $0 ? "" : "no"); Task { await AvisosAlbum.programar(a) } })) {
+                    VStack(alignment: .leading) { Text(L("alb_avisos")); Text(L("alb_avisos_d")).font(.caption).foregroundStyle(Tema.tintaSuave) }
+                }.tint(Tema.burdeos)
             }
         }
         .scrollContentBackground(.hidden).fondoPapel()
@@ -1318,6 +1326,80 @@ private struct HojaAporte: View {
                     imagenes = xs
                 }
             }
+        }
+    }
+}
+
+// MARK: - Avisos a tiempo (las mismas reglas que la web y Android)
+/// En diciembre, cuando el álbum del año ya tiene fotos; una semana antes de un cumpleaños con recuerdos; de 2 a 10 días
+/// después del último recuerdo de un viaje. iOS no corre código a diario: se dejan programados los de los próximos 30 días.
+@MainActor
+enum AvisosAlbum {
+    struct Aviso: Identifiable { let k: String; let titulo: String; let texto: String; var id: String { k } }
+    static func apagados(_ a: Almacen) -> Bool { a.respuesta("alb-avisos") == "no" }
+    static func calcular(_ a: Almacen, hoy: Date = Date()) -> [Aviso] {
+        if apagados(a) { return [] }
+        let rs = Album.todos(a), y = Fecha.cal.component(.year, from: hoy), hoyIso = Fecha.iso(hoy)
+        func dias(_ x: String, _ z: String) -> Int { guard let p = Fecha.de(x), let q = Fecha.de(z) else { return -1 }; return Fecha.cal.dateComponents([.day], from: Fecha.cal.startOfDay(for: p), to: Fecha.cal.startOfDay(for: q)).day ?? -1 }
+        var out: [Aviso] = []
+        let delAnio = rs.filter { $0.f.hasPrefix("\(y)") }, fotos = delAnio.reduce(0) { $0 + $1.fotos.count }
+        if Fecha.cal.component(.month, from: hoy) == 12 && fotos >= Album.minFotos { out.append(Aviso(k: "dic-\(y)", titulo: L("alb_av_dic", String(y)), texto: L("alb_av_dic_d", delAnio.count, fotos))) }
+        var cumple: [String: String] = [:]
+        for r in rs where r.o == "CUMPLE" { for p in r.personas where (cumple[p] ?? "") < r.f { cumple[p] = r.f } }
+        for (p, f) in cumple.sorted(by: { $0.key < $1.key }) {
+            let md = String(f.dropFirst(4)); var prox = "\(y)\(md)"; if prox < hoyIso { prox = "\(y + 1)\(md)" }
+            let n = dias(hoyIso, prox)
+            if (0...7).contains(n) { out.append(Aviso(k: "cum-\(p)-\(prox.prefix(4))", titulo: n == 0 ? L("alb_av_cum_hoy", p) : L("alb_av_cum", p, n), texto: L("alb_av_cum_d"))) }
+        }
+        for v in Array(Set(rs.map(\.v).filter { !$0.isEmpty })).sorted() {
+            let xs = rs.filter { $0.v == v }, fs = xs.reduce(0) { $0 + $1.fotos.count }
+            guard let fin = xs.map({ $0.h.isEmpty ? $0.f : $0.h }).max() else { continue }
+            let n = dias(fin, hoyIso)
+            if (2...10).contains(n) && fs > 0 { out.append(Aviso(k: "via-\(v)", titulo: L("alb_av_via", v), texto: L("alb_av_via_d", fs))) }
+        }
+        return out.filter { a.respuesta("alb-visto#\($0.k)") != "1" }
+    }
+    /// Deja programado cada aviso el primer día que corresponde (a las 7 de la noche), en los próximos 30 días
+    static func programar(_ a: Almacen) async {
+        let c = UNUserNotificationCenter.current()
+        let viejos = await c.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix("alb-") }
+        c.removePendingNotificationRequests(withIdentifiers: viejos)
+        guard !Config.demo, await c.notificationSettings().authorizationStatus == .authorized else { return }
+        let ya = Set(UserDefaults.standard.stringArray(forKey: "alb_avisados") ?? [])
+        var puestos = Set<String>(); let ahora = Date()
+        for i in 0..<30 {
+            guard let dia = Fecha.cal.date(byAdding: .day, value: i, to: ahora), let cuando = Fecha.cal.date(bySettingHour: 19, minute: 0, second: 0, of: dia), cuando > ahora else { continue }
+            for x in calcular(a, hoy: dia) where !puestos.contains(x.k) && !ya.contains(x.k) {
+                puestos.insert(x.k)
+                let n = UNMutableNotificationContent(); n.title = x.titulo; n.body = x.texto; n.sound = .default
+                try? await c.add(UNNotificationRequest(identifier: "alb-\(x.k)", content: n, trigger: UNCalendarNotificationTrigger(dateMatching: Fecha.cal.dateComponents([.year, .month, .day, .hour, .minute], from: cuando), repeats: false)))
+            }
+        }
+        // Lo que ya llegó no se repite
+        let entregados = await c.deliveredNotifications().map(\.request.identifier).filter { $0.hasPrefix("alb-") }.map { String($0.dropFirst(4)) }
+        if !entregados.isEmpty { UserDefaults.standard.set(Array(ya.union(entregados)), forKey: "alb_avisados") }
+    }
+}
+
+/// Los avisos dentro de la app, con «Ahora no»
+struct AvisosAlbumTarjetas: View {
+    @Environment(Almacen.self) private var a
+    var nuevo: () -> Void
+    var body: some View {
+        let _ = a.version
+        ForEach(AvisosAlbum.calcular(a)) { x in
+            VStack(alignment: .leading, spacing: 6) {
+                Text(x.titulo).font(.subheadline.bold())
+                Text(x.texto).font(.footnote).foregroundStyle(Tema.tintaSuave)
+                HStack {
+                    if x.k.hasPrefix("dic-") { NavigationLink { ArmarAlbumVista(alc: String(x.k.dropFirst(4)), posts: []) } label: { Text(L("alb_av_armar")) }.buttonStyle(.borderedProminent).tint(Tema.burdeos) }
+                    else if x.k.hasPrefix("via-") { NavigationLink { ArmarAlbumVista(alc: "v:" + String(x.k.dropFirst(4)), posts: []) } label: { Text(L("alb_av_armar")) }.buttonStyle(.borderedProminent).tint(Tema.burdeos) }
+                    else { Button(L("alb_nuevo"), action: nuevo).buttonStyle(.borderedProminent).tint(Tema.burdeos) }
+                    Button(L("alb_av_ahora_no")) { a.responder(Album.wb, "alb-visto#\(x.k)", "1") }.buttonStyle(.bordered)
+                }
+            }
+            .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+            .background(Tema.oroSuave.opacity(0.45), in: RoundedRectangle(cornerRadius: 14))
         }
     }
 }

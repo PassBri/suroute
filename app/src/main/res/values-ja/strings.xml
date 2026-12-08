@@ -4061,4 +4061,15 @@
     <string name="alb_media">動画または音声（任意）</string>
     <string name="alb_media_d">動画やボイスメモのリンクを貼ってください。印刷したアルバムにQRコードが入り、スマホで見られます。リンクはログインなしで開ける必要があります。</string>
     <string name="alb_tx_qr">読み取って見る・聴く</string>
+    <string name="alb_avisos">アルバムのお知らせ</string>
+    <string name="alb_avisos_d">12月に今年のアルバムが整ったとき、誕生日の1週間前、旅行から帰ったときにお知らせします。</string>
+    <string name="alb_av_dic">%1$s年のアルバムを作る準備ができました</string>
+    <string name="alb_av_dic_d">今年の思い出 %1$d 件、写真 %2$d 枚。12月の贈り物にぴったりです。</string>
+    <string name="alb_av_cum">%1$s さんの誕生日まであと %2$d 日</string>
+    <string name="alb_av_cum_hoy">今日は %1$s さんの誕生日です</string>
+    <string name="alb_av_cum_d">カメラの準備を。今年の思い出でアルバムが続いていきます。</string>
+    <string name="alb_av_via">おかえりなさい：%1$s</string>
+    <string name="alb_av_via_d">アルバムには写真が %1$d 枚。旅の記憶が新しいうちに作りましょう。</string>
+    <string name="alb_av_armar">アルバムを作る</string>
+    <string name="alb_av_ahora_no">今はしない</string>
 </resources>

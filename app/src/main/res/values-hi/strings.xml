@@ -4061,4 +4061,15 @@
     <string name="alb_media">वीडियो या ऑडियो (वैकल्पिक)</string>
     <string name="alb_media_d">किसी वीडियो या वॉइस नोट का लिंक चिपकाएँ। छपे एल्बम में QR कोड आएगा जिससे फ़ोन पर देखा जा सके; लिंक बिना आपके खाते के खुलना चाहिए।</string>
     <string name="alb_tx_qr">देखने-सुनने के लिए स्कैन करें</string>
+    <string name="alb_avisos">एल्बम सूचनाएँ</string>
+    <string name="alb_avisos_d">दिसंबर में जब साल का एल्बम तैयार हो, जन्मदिन से एक हफ़्ता पहले, और यात्रा से लौटने पर।</string>
+    <string name="alb_av_dic">आपका %1$s एल्बम बनाने के लिए तैयार है</string>
+    <string name="alb_av_dic_d">इस साल की %1$d यादें और %2$d फ़ोटो। दिसंबर का अच्छा तोहफ़ा।</string>
+    <string name="alb_av_cum">%1$s का जन्मदिन %2$d दिन में है</string>
+    <string name="alb_av_cum_hoy">आज %1$s का जन्मदिन है</string>
+    <string name="alb_av_cum_d">कैमरा तैयार रखें: इस साल की याद एल्बम पूरा करेगी।</string>
+    <string name="alb_av_via">वापसी: %1$s</string>
+    <string name="alb_av_via_d">इसके एल्बम में %1$d फ़ोटो हैं। यात्रा ताज़ा है, अभी बना लें।</string>
+    <string name="alb_av_armar">एल्बम बनाएँ</string>
+    <string name="alb_av_ahora_no">अभी नहीं</string>
 </resources>

@@ -4061,4 +4061,15 @@
     <string name="alb_media">Video o audio (facoltativo)</string>
     <string name="alb_media_d">Incolla il link di un video o di una nota vocale. Nell\'album stampato compare un codice QR per vederlo col telefono; il link deve aprirsi senza il tuo account.</string>
     <string name="alb_tx_qr">Scansiona per vedere e ascoltare</string>
+    <string name="alb_avisos">Avvisi dell\'album</string>
+    <string name="alb_avisos_d">A dicembre, quando l\'album dell\'anno è pronto; una settimana prima di un compleanno e al ritorno da un viaggio.</string>
+    <string name="alb_av_dic">Il tuo album %1$s è pronto da creare</string>
+    <string name="alb_av_dic_d">%1$d ricordi e %2$d foto di quest\'anno. Un bel regalo per dicembre.</string>
+    <string name="alb_av_cum">Il compleanno di %1$s è tra %2$d giorni</string>
+    <string name="alb_av_cum_hoy">Oggi è il compleanno di %1$s</string>
+    <string name="alb_av_cum_d">Tieni pronta la fotocamera: il ricordo di quest\'anno completa il suo album.</string>
+    <string name="alb_av_via">Di ritorno: %1$s</string>
+    <string name="alb_av_via_d">Il suo album ha %1$d foto. Crealo ora che il viaggio è fresco.</string>
+    <string name="alb_av_armar">Crea l\'album</string>
+    <string name="alb_av_ahora_no">Non ora</string>
 </resources>

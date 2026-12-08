@@ -57,6 +57,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Surface
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.LinearProgressIndicator
@@ -236,6 +237,10 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
     val posts: StateFlow<List<Post>> = c.social.misPublicaciones.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val nombre: StateFlow<String> = c.perfil.perfil.map { it.nombre }.stateIn(viewModelScope, SharingStarted.Eagerly, "")
     val pedidos = MutableStateFlow<List<JsonObject>?>(null)
+    /** Los avisos de hoy (diciembre, cumpleaños, viajes), los mismos que llegan como notificación */
+    val avisosCrudos: StateFlow<Map<String, String>> get() = respuestas
+    fun avisoVisto(k: String) = viewModelScope.launch { c.respuestas.guardar(WB, "alb-visto#$k", "1") }
+    fun avisosActivos(si: Boolean) = viewModelScope.launch { c.respuestas.guardar(WB, "alb-avisos", if (si) "" else "no") }
 
     /* ---------- Álbum compartido: la familia aporta fotos con un enlace privado ---------- */
     data class Compartido(val fila: JsonObject?, val gente: List<JsonObject>, val aportes: List<JsonObject>)
@@ -689,6 +694,7 @@ fun AccionesAlbumAnio(anio: Int, onArmar: (String) -> Unit) {
     val rs = remember(todos, anio) { vm.delAlcance(anio.toString(), todos) }
     var editar by remember { mutableStateOf<Recuerdo?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (anio == LocalDate.now().year) AvisosAlbumTarjetas(vm, onArmar) { editar = recuerdoNuevo() }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { editar = recuerdoNuevo(if (anio == LocalDate.now().year) LocalDate.now() else LocalDate.of(anio, 1, 1)) }) {
                 Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_nuevo))
@@ -1111,6 +1117,7 @@ fun MisAlbumesScreen(onAbrir: (String) -> Unit, onBack: () -> Unit) {
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent))
     }) { pad ->
         LazyColumn(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = pad.calculateTopPadding() + 4.dp, bottom = 40.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            item { AvisosAlbumTarjetas(vm, onAbrir) { nuevo = recuerdoNuevo() } }
             item {
                 Tarjeta(stringResource(R.string.alb_por_tema)) {
                     Text(stringResource(R.string.alb_por_tema_d), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -1148,6 +1155,16 @@ fun MisAlbumesScreen(onAbrir: (String) -> Unit, onBack: () -> Unit) {
                     todos.map { it.f.take(4) }.distinct().sortedDescending().forEach { a -> Fila(a, Icons.Outlined.Landscape, stringResource(R.string.alb_armar_t, a), cuenta(vm.delAlcance(a, todos, cfgs))) }
                     OutlinedButton(onClick = { nuevo = recuerdoNuevo() }) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_nuevo)) }
                     BotonImportar("", chico = true)
+                }
+            }
+            item {
+                val m by vm.avisosCrudos.collectAsStateWithLifecycle()
+                Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.alb_avisos), style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.alb_avisos_d), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(m["alb-avisos"] != "no", { vm.avisosActivos(it) })
                 }
             }
         }
@@ -1457,6 +1474,34 @@ private fun HojaAportes(vm: AlbumViewModel, alb: JsonObject, onCerrar: () -> Uni
                 }
             }
             TextButton(onClick = { vm.salir(id); onCerrar() }) { Text(stringResource(R.string.alb_salir), color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        }
+    }
+}
+
+/* ======================================================================== Avisos a tiempo */
+/** Los avisos del álbum dentro de la app (los mismos de la notificación), con «Ahora no» */
+@Composable
+fun AvisosAlbumTarjetas(vm: AlbumViewModel, onArmar: (String) -> Unit, onNuevo: (String) -> Unit) {
+    val ctx = LocalContext.current
+    val m by vm.avisosCrudos.collectAsStateWithLifecycle()
+    val avs = remember(m) { com.rutaalacima.app.notificaciones.AvisosAlbum.calcular(ctx, m) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        avs.forEach { a ->
+            Surface(color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = .55f), shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(a.titulo, style = MaterialTheme.typography.titleSmall)
+                    Text(a.texto, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        val (txt, accion) = when {
+                            a.k.startsWith("dic-") -> R.string.alb_av_armar to { onArmar(a.k.removePrefix("dic-")) }
+                            a.k.startsWith("via-") -> R.string.alb_av_armar to { onArmar("v:" + a.k.removePrefix("via-")) }
+                            else -> R.string.alb_nuevo to { onNuevo(LocalDate.now().toString()) }
+                        }
+                        Button(onClick = accion) { Text(stringResource(txt)) }
+                        TextButton(onClick = { vm.avisoVisto(a.k) }) { Text(stringResource(R.string.alb_av_ahora_no)) }
+                    }
+                }
+            }
         }
     }
 }
