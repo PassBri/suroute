@@ -16,7 +16,7 @@ struct CimaConquistada: Identifiable, Equatable {
                            ("qu", "cq_qu", "cq_qu_ph"), ("co", "cq_co", "cq_co_ph"), ("es", "cq_es", "cq_es_ph")]
 
     /// Todas las cimas, de la más reciente a la más antigua.
-    static func todas(_ a: Almacen) -> [CimaConquistada] {
+    @MainActor static func todas(_ a: Almacen) -> [CimaConquistada] {
         a.lista("respuesta").compactMap { d -> CimaConquistada? in
             let clave = d.t("clave")
             guard clave.hasPrefix("conq#"), let data = d.t("valor").data(using: .utf8),
@@ -27,14 +27,14 @@ struct CimaConquistada: Identifiable, Equatable {
             return CimaConquistada(id: String(clave.dropFirst(5)), campos: campos, creada: (o["c"] as? NSNumber)?.int64Value ?? 0)
         }.sorted { (Int($0["an"]) ?? 0, $0.creada) > (Int($1["an"]) ?? 0, $1.creada) }
     }
-    static func guardar(_ a: Almacen, id: String?, campos: [String: String], creada: Int64?) {
+    @MainActor static func guardar(_ a: Almacen, id: String?, campos: [String: String], creada: Int64?) {
         var o: [String: Any] = [:]
         for (k, v) in campos { let t = v.trimmingCharacters(in: .whitespacesAndNewlines); if !t.isEmpty || ["t", "a", "an"].contains(k) { o[k] = t } }
         o["c"] = creada ?? Int64(Date().timeIntervalSince1970 * 1000)
         guard let data = try? JSONSerialization.data(withJSONObject: o, options: [.sortedKeys]), let s = String(data: data, encoding: .utf8) else { return }
         a.responder(wb, "conq#\(id ?? String(Int64(Date().timeIntervalSince1970 * 1000)))", s)
     }
-    static func borrar(_ a: Almacen, _ id: String) { a.responder(wb, "conq#\(id)", "") }
+    @MainActor static func borrar(_ a: Almacen, _ id: String) { a.responder(wb, "conq#\(id)", "") }
 
     /// Separa una lista escrita a mano ("constancia, pedir ayuda; madrugar") en sus partes.
     static func partes(_ t: String) -> [String] { t.components(separatedBy: CharacterSet(charactersIn: ",;\n")).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty } }
