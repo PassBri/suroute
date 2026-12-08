@@ -248,7 +248,6 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
     val mios = MutableStateFlow<List<JsonObject>?>(null)
     val misAportes = MutableStateFlow<Map<String, List<JsonObject>>>(emptyMap())
     private val yoId get() = c.supabase.sesion.value?.userId
-    val conCuenta get() = yoId != null && c.supabase.configurado
     private fun JsonObject.t(k: String) = this[k]?.jsonPrimitive?.contentOrNull.orEmpty()
     fun cargarCompartido(alc: String) = viewModelScope.launch {
         val yo = yoId ?: return@launch
