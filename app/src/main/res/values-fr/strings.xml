@@ -4008,4 +4008,8 @@
     <string name="alb_txt_post_d">Ils ne changent que dans cet album ; ta publication reste la même.</string>
     <string name="alb_texto">Texte</string>
     <string name="alb_original">Revenir à l\'original</string>
+    <string name="alb_encuadre">Cadrage</string>
+    <string name="alb_encuadre_d">Touche la partie la plus importante de la photo (un visage, par exemple). Quand elle sera recadrée pour l\'album, cette partie restera visible.</string>
+    <string name="alb_listo">Terminé</string>
+    <string name="alb_centro">Au centre</string>
 </resources>

@@ -8,7 +8,12 @@ import Supabase
 /// revista, PDF a tamaño real y pedido impreso. Las páginas las arma el mismo motor de la web (assets/album/album.js).
 /// Datos: respuestas del cuaderno "album" (alb#<id> y albcfg#<alcance>, JSON); fotos en el depósito privado "album"
 /// (<cuenta>/alb-…jpg) o, sin cuenta, en el teléfono ("local:alb-…jpg").
-struct FotoAlb: Hashable { var r: String; var w: Int; var h: Int }
+/// Una foto del álbum; fx y fy (0–100) son el punto que queda a la vista al recortarla (el encuadre)
+struct FotoAlb: Hashable {
+    var r: String; var w: Int; var h: Int; var fx: Int? = nil; var fy: Int? = nil
+    /// Lo que entiende el motor del álbum
+    func motor(_ src: String) -> [String: Any] { var o: [String: Any] = ["src": src, "w": w, "h": h]; if let fx { o["fx"] = fx }; if let fy { o["fy"] = fy }; return o }
+}
 struct Recuerdo: Identifiable, Hashable {
     var id: String; var f: String; var h = ""; var o = ""; var t = ""; var l = ""; var v = ""; var p = ""; var n = ""; var ly = ""; var c: Int64 = 0
     var fotos: [FotoAlb] = []
@@ -16,7 +21,7 @@ struct Recuerdo: Identifiable, Hashable {
     func json() -> String {
         var o: [String: Any] = ["f": f, "c": c]
         for (k, x) in [("h", h), ("o", self.o), ("t", t), ("l", l), ("v", v), ("p", p), ("n", n), ("ly", ly)] where !x.isEmpty && !(k == "ly" && x == "AUTO") { o[k] = x.trimmingCharacters(in: .whitespacesAndNewlines) }
-        o["fotos"] = fotos.map { ["r": $0.r, "w": $0.w, "h": $0.h] }
+        o["fotos"] = fotos.map { f -> [String: Any] in var x: [String: Any] = ["r": f.r, "w": f.w, "h": f.h]; if let v = f.fx { x["fx"] = v }; if let v = f.fy { x["fy"] = v }; return x }
         return (try? JSONSerialization.data(withJSONObject: o, options: [.sortedKeys])).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
     }
     static func de(_ id: String, _ valor: String) -> Recuerdo? {
@@ -24,7 +29,7 @@ struct Recuerdo: Identifiable, Hashable {
         func s(_ k: String) -> String { o[k] as? String ?? "" }
         let fotos = (o["fotos"] as? [[String: Any]] ?? []).compactMap { x -> FotoAlb? in
             guard let r = x["r"] as? String else { return nil }
-            return FotoAlb(r: r, w: (x["w"] as? NSNumber)?.intValue ?? 0, h: (x["h"] as? NSNumber)?.intValue ?? 0)
+            return FotoAlb(r: r, w: (x["w"] as? NSNumber)?.intValue ?? 0, h: (x["h"] as? NSNumber)?.intValue ?? 0, fx: (x["fx"] as? NSNumber)?.intValue, fy: (x["fy"] as? NSNumber)?.intValue)
         }
         return Recuerdo(id: id, f: f, h: s("h"), o: s("o"), t: s("t"), l: s("l"), v: s("v"), p: s("p"), n: s("n"), ly: s("ly"), c: (o["c"] as? NSNumber)?.int64Value ?? 0, fotos: fotos)
     }
@@ -136,7 +141,7 @@ enum Album {
         var lista: [[String: Any]] = []
         for r in rs {
             var fotos: [[String: Any]] = []
-            for f in r.fotos where !exf.contains(f.r) { if let u = await asegurar(f.r) { fotos.append(["src": u.absoluteString, "w": f.w, "h": f.h]) } }
+            for f in r.fotos where !exf.contains(f.r) { if let u = await asegurar(f.r) { fotos.append(f.motor(u.absoluteString)) } }
             var o: [String: Any] = ["id": r.id, "fecha": r.f, "ocasion": r.o, "titulo": r.t, "nota": r.n, "lugar": r.l, "fotos": fotos]
             if !r.h.isEmpty { o["fin"] = r.h }; if !esViaje && !r.v.isEmpty { o["viaje"] = r.v }; if !r.ly.isEmpty { o["ly"] = r.ly }
             lista.append(o)
@@ -153,7 +158,7 @@ enum Album {
         }
         var tapa: Any = NSNull()
         let rt = texto(c, "tapa")
-        if !rt.isEmpty, let f = rs.flatMap(\.fotos).first(where: { $0.r == rt }), let u = await asegurar(rt) { tapa = ["src": u.absoluteString, "w": f.w, "h": f.h] }
+        if !rt.isEmpty, let f = rs.flatMap(\.fotos).first(where: { $0.r == rt }), let u = await asegurar(rt) { tapa = f.motor(u.absoluteString) }
         let nom = (per.isEmpty ? nombre : per).split(separator: " ").first.map(String.init) ?? ""
         var tx: [String: Any] = ["ocasiones": Dictionary(uniqueKeysWithValues: ocasiones.filter { !$0.0.isEmpty }.map { ($0.0, L($0.1)) })]
         for (k, l) in [("expedicion", "alb_tx_expedicion"), ("resumen", "alb_tx_resumen"), ("dias", "alb_tx_dias"), ("lugares", "alb_tx_lugares"), ("fotos", "alb_fotos_n"), ("recuerdos", "alb_tx_recuerdos"),
@@ -275,6 +280,7 @@ struct HojaRecuerdo: View {
     @State private var cargando = false
     @State private var error: String?
     @State private var borrarSeguro = false
+    @State private var encuadrar: Int?
     init(_ r: Recuerdo) { inicial = r; _r = State(initialValue: r) }
 
     private func fecha(_ s: String) -> Date { Fecha.de(s) ?? Date() }
@@ -310,6 +316,9 @@ struct HojaRecuerdo: View {
                                         Button { let x = r.fotos.remove(at: i); if subidas.contains(x.r) { Album.quitar(x.r) } } label: {
                                             Image(systemName: "xmark").font(.caption.bold()).foregroundStyle(.white).frame(width: 28, height: 28).background(.black.opacity(0.55), in: Circle())
                                         }.padding(4).accessibilityLabel(L("borrar"))
+                                        Button { encuadrar = i } label: {
+                                            Image(systemName: "viewfinder").font(.caption.bold()).foregroundStyle(.white).frame(width: 28, height: 28).background(.black.opacity(0.55), in: Circle())
+                                        }.padding(4).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).accessibilityLabel(L("alb_encuadre"))
                                         if max(f.w, f.h) < 1200 { Text(L("alb_baja")).font(.caption2).padding(.horizontal, 6).background(Tema.burdeos, in: RoundedRectangle(cornerRadius: 6)).foregroundStyle(Tema.sobreColor).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading).padding(4) }
                                     }
                                     .frame(width: 88, height: 88)
@@ -351,6 +360,11 @@ struct HojaRecuerdo: View {
                         if let d = try? await it.loadTransferable(type: Data.self), let i = UIImage(data: d), let f = await Album.subir(i) { r.fotos.append(f); subidas.append(f.r) } else { error = L("alb_foto_error") }
                     }
                     elegidas = []; cargando = false
+                }
+            }
+            .sheet(isPresented: Binding(get: { encuadrar != nil }, set: { if !$0 { encuadrar = nil } })) {
+                if let i = encuadrar, i < r.fotos.count {
+                    HojaEncuadre(foto: r.fotos[i]) { x in if i < r.fotos.count { r.fotos[i] = x } }
                 }
             }
             .fullScreenCover(isPresented: $camara) {
@@ -809,5 +823,70 @@ struct HojaTema: View {
                 }
             }
         }
+    }
+}
+
+// MARK: - Encuadre
+/// Tocar (o arrastrar) la parte más importante de la foto; las vistas muestran cómo se recorta en el álbum
+struct HojaEncuadre: View {
+    @Environment(\.dismiss) private var cerrar
+    let foto: FotoAlb
+    let listo: (FotoAlb) -> Void
+    @State private var fx: Double = 50
+    @State private var fy: Double = 50
+    @State private var imagen: UIImage?
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(L("alb_encuadre_d")).font(.footnote).foregroundStyle(Tema.tintaSuave)
+                    if let imagen {
+                        Image(uiImage: imagen).resizable().scaledToFit()
+                            .overlay(GeometryReader { g in
+                                ZStack(alignment: .topLeading) {
+                                    Color.clear.contentShape(Rectangle())
+                                        .gesture(DragGesture(minimumDistance: 0).onChanged { v in
+                                            fx = min(100, max(0, (v.location.x / g.size.width * 100).rounded()))
+                                            fy = min(100, max(0, (v.location.y / g.size.height * 100).rounded()))
+                                        })
+                                    Circle().strokeBorder(.white, lineWidth: 3).background(Circle().stroke(Tema.burdeos.opacity(0.6), lineWidth: 5))
+                                        .frame(width: 32, height: 32)
+                                        .position(x: g.size.width * fx / 100, y: g.size.height * fy / 100).allowsHitTesting(false)
+                                }
+                            })
+                            .clipShape(RoundedRectangle(cornerRadius: 8))
+                            .frame(maxHeight: 360)
+                            .frame(maxWidth: .infinity)
+                        HStack(alignment: .bottom, spacing: 10) {
+                            ForEach([1.0, 1.5, 0.75], id: \.self) { r in
+                                Color.clear.frame(width: 64 * r, height: 64)
+                                    .overlay(Image(uiImage: imagen).resizable().scaledToFill()
+                                        .frame(width: max(64 * r, 64 * imagen.size.width / imagen.size.height), height: max(64, 64 * r * imagen.size.height / imagen.size.width))
+                                        .offset(x: desplazar(ancho: 64 * r, alto: 64, eje: true), y: desplazar(ancho: 64 * r, alto: 64, eje: false)))
+                                    .clipShape(RoundedRectangle(cornerRadius: 6))
+                            }
+                        }
+                    } else { ProgressView().frame(maxWidth: .infinity, minHeight: 200) }
+                }
+                .padding()
+            }
+            .navigationTitle(L("alb_encuadre")).navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(L("cancelar")) { cerrar() } }
+                ToolbarItem(placement: .confirmationAction) { Button(L("alb_listo")) { var f = foto; f.fx = Int(fx); f.fy = Int(fy); listo(f); cerrar() } }
+                ToolbarItem(placement: .bottomBar) { Button(L("alb_centro")) { var f = foto; f.fx = nil; f.fy = nil; listo(f); cerrar() } }
+            }
+        }
+        .task {
+            fx = Double(foto.fx ?? 50); fy = Double(foto.fy ?? 50)
+            if let u = await Album.asegurar(foto.r) { imagen = UIImage(contentsOfFile: u.path) }
+        }
+    }
+    /// Cuánto mover la foto dentro del marco para que el punto elegido quede a la vista (como object-position)
+    private func desplazar(ancho: Double, alto: Double, eje: Bool) -> Double {
+        guard let imagen, imagen.size.width > 0, imagen.size.height > 0 else { return 0 }
+        let esc = max(ancho / imagen.size.width, alto / imagen.size.height)
+        let w = imagen.size.width * esc, h = imagen.size.height * esc
+        return eje ? (ancho - w) * (fx / 100 - 0.5) : (alto - h) * (fy / 100 - 0.5)
     }
 }

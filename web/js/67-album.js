@@ -112,11 +112,13 @@
     const caja = d.querySelector(".alb-fotos"), error = d.querySelector(".alb-error");
     const pintarFotos = () => {
       caja.innerHTML = fotos.map((f, i) => `<div class="alb-mini${i === 0 ? " principal" : ""}"><button type="button" data-principal="${i}" aria-label="${i === 0 ? "Foto principal" : "Hacer principal"}"><img data-alb-ruta="${esc(f.r)}" alt=""></button>
-        <button type="button" class="alb-mini-x" data-quitar="${i}" aria-label="Quitar foto">${ic("cerrar")}</button>${Math.max(f.w, f.h) < 1200 ? `<span class="alb-baja" title="Se verá suave si se imprime grande">Baja</span>` : ""}</div>`).join("") || `<p class="suave" style="margin:0">Aún no hay fotos.</p>`;
+        <button type="button" class="alb-mini-x" data-quitar="${i}" aria-label="Quitar foto">${ic("cerrar")}</button>
+        <button type="button" class="alb-mini-enc" data-encuadre="${i}" aria-label="Elegir el encuadre" title="Encuadre">${ic("ampliar")}</button>${Math.max(f.w, f.h) < 1200 ? `<span class="alb-baja" title="Se verá suave si se imprime grande">Baja</span>` : ""}</div>`).join("") || `<p class="suave" style="margin:0">Aún no hay fotos.</p>`;
       hidratar(caja);
     };
     caja.addEventListener("click", e => {
-      const p = e.target.closest("[data-principal]"), q = e.target.closest("[data-quitar]");
+      const p = e.target.closest("[data-principal]"), q = e.target.closest("[data-quitar]"), en = e.target.closest("[data-encuadre]");
+      if (en) { const i = Number(en.dataset.encuadre); encuadre(fotos[i], x => { fotos[i] = x; pintarFotos(); }); return; }
       if (q) { const [f] = fotos.splice(Number(q.dataset.quitar), 1); if (subidas.includes(f.r)) quitarArchivo(f.r); pintarFotos(); }
       else if (p && Number(p.dataset.principal) > 0) { fotos.unshift(...fotos.splice(Number(p.dataset.principal), 1)); pintarFotos(); }
     });
@@ -153,6 +155,26 @@
       if (!t && !n && !fotos.length) { e.preventDefault(); error.textContent = "Escribe qué pasó o agrega al menos una foto."; }
     });
     document.body.append(d); pintarFotos(); d.showModal();
+  }
+  /** El encuadre: tocar (o arrastrar) la parte más importante de la foto; las vistas muestran cómo se recorta */
+  function encuadre(f, listo) {
+    let fx = f.fx ?? 50, fy = f.fy ?? 50;
+    const d = document.createElement("dialog"); d.className = "dlg-inf dlg-alb dlg-enc";
+    d.innerHTML = `<form method="dialog" class="alb-form"><h3>Encuadre</h3><p class="suave">Toca la parte más importante de la foto (una cara, por ejemplo). Al recortarla para el álbum, esa parte queda a la vista.</p>
+      <div class="enc-foto"><span class="enc-marco"><img data-alb-ruta="${esc(f.r)}" alt="Foto para encuadrar" draggable="false"><i class="enc-punto"></i></span></div>
+      <div class="enc-vistas"><span><img data-alb-ruta="${esc(f.r)}" alt=""><small>Cuadrada</small></span><span class="ancha"><img data-alb-ruta="${esc(f.r)}" alt=""><small>Horizontal</small></span><span class="alta"><img data-alb-ruta="${esc(f.r)}" alt=""><small>Vertical</small></span></div>
+      <div class="botones"><button class="btn" value="centro" type="submit" style="margin-right:auto">Al centro</button><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit">Listo</button></div></form>`;
+    const caja = d.querySelector(".enc-marco"), punto = d.querySelector(".enc-punto");
+    const pintar = () => { punto.style.left = fx + "%"; punto.style.top = fy + "%"; d.querySelectorAll(".enc-vistas img").forEach(i => { i.style.objectPosition = `${fx}% ${fy}%`; }); };
+    const mover = e => { const r = caja.querySelector("img").getBoundingClientRect(); fx = Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * 100); fy = Math.round(Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) * 100); pintar(); };
+    caja.addEventListener("pointerdown", e => { caja.setPointerCapture(e.pointerId); mover(e); });
+    caja.addEventListener("pointermove", e => { if (e.buttons) mover(e); });
+    d.addEventListener("close", () => {
+      if (d.returnValue === "ok") listo({ ...f, fx, fy });
+      else if (d.returnValue === "centro") { const x = { ...f }; delete x.fx; delete x.fy; listo(x); }
+      d.remove();
+    });
+    document.body.append(d); pintar(); hidratar(d); d.showModal();
   }
   ACC.albNuevo = (_, fecha) => dialogoRecuerdo({ f: /^\d{4}-\d\d-\d\d$/.test(fecha || "") ? fecha : iso(hoyFecha()) });
   ACC.albEditar = (_, id) => { const r = recuerdos().find(x => x.id === id); if (r) dialogoRecuerdo(r); };
@@ -263,7 +285,7 @@
     const rutas = rs.flatMap(r => (r.fotos || []).map(f => f.r)).concat(c.tapa ? [c.tapa] : []), us = await urlsDe(rutas), u = {};
     rutas.forEach((r, i) => { u[r] = us[i]; });
     const lista = rs.map(r => ({ id: r.id, fecha: r.f, fin: r.h, ocasion: r.o, titulo: r.t, nota: r.n, lugar: r.l, viaje: esViaje ? null : r.v, ly: r.ly,
-      fotos: (r.fotos || []).filter(f => u[f.r] && !exf.has(f.r)).map(f => ({ src: u[f.r], w: f.w, h: f.h })) }));
+      fotos: (r.fotos || []).filter(f => u[f.r] && !exf.has(f.r)).map(f => ({ src: u[f.r], w: f.w, h: f.h, fx: f.fx, fy: f.fy })) }));
     if (esAnio(alc) && c.pub !== false) {
       if (!estado.misPosts && typeof cargarMisPosts === "function") await cargarMisPosts();
       for (const x of postsDe(alc)) {
@@ -276,7 +298,7 @@
       }
     }
     const nombre = (c.per || p.nombre || "").split(" ")[0];
-    const tapa = c.tapa && u[c.tapa] ? (() => { const r = rs.flatMap(x => x.fotos || []).find(f => f.r === c.tapa); return { src: u[c.tapa], w: r?.w, h: r?.h }; })() : null;
+    const tapa = c.tapa && u[c.tapa] ? (() => { const r = rs.flatMap(x => x.fotos || []).find(f => f.r === c.tapa); return { src: u[c.tapa], w: r?.w, h: r?.h, fx: r?.fx, fy: r?.fy }; })() : null;
     return {
       diseno: c.d || (esViaje ? "EXPEDICION" : "ANTIGUO"), formato: c.fo || "CUADRADO", logo: await logoSR(), idioma: "es", soloViaje: esViaje, portadaFoto: tapa,
       titulo: c.ti || (esViaje || tema ? nombreAlc(alc) : nombre ? `El ascenso de ${nombre}` : `Mi ascenso ${alc}`),

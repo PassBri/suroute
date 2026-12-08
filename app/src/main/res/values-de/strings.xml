@@ -4008,4 +4008,8 @@
     <string name="alb_txt_post_d">Sie ändern sich nur in diesem Album; dein Beitrag bleibt gleich.</string>
     <string name="alb_texto">Text</string>
     <string name="alb_original">Zurück zum Original</string>
+    <string name="alb_encuadre">Bildausschnitt</string>
+    <string name="alb_encuadre_d">Tippe auf den wichtigsten Teil des Fotos (zum Beispiel ein Gesicht). Beim Zuschneiden fürs Album bleibt dieser Teil sichtbar.</string>
+    <string name="alb_listo">Fertig</string>
+    <string name="alb_centro">Mittig</string>
 </resources>

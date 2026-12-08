@@ -4008,4 +4008,8 @@
     <string name="alb_txt_post_d">このアルバムの中だけ変わります。投稿はそのままです。</string>
     <string name="alb_texto">本文</string>
     <string name="alb_original">元に戻す</string>
+    <string name="alb_encuadre">フレーミング</string>
+    <string name="alb_encuadre_d">写真のいちばん大切な部分（顔など）をタップしてください。アルバム用に切り抜くとき、その部分が見えるように残ります。</string>
+    <string name="alb_listo">完了</string>
+    <string name="alb_centro">中央</string>
 </resources>

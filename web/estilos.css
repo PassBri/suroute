@@ -7145,3 +7145,15 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .alb-mas .form { margin-top: 8px; }
 .puntos .pv.con-album, .pv-dec .pv.con-album { background: color-mix(in srgb, var(--oro) 32%, transparent) !important; }
 .pv-chip i.ley-album { background: color-mix(in srgb, var(--oro) 45%, transparent); }
+.alb-mini-enc { position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgb(0 0 0 / .55); display: grid; place-items: center; cursor: pointer; }
+.alb-mini-enc svg { width: 16px; height: 16px; fill: #fff; }
+.dlg-enc .enc-foto { display: grid; justify-items: center; border-radius: 12px; background: var(--hoja-2); padding: 8px; }
+.dlg-enc .enc-marco { position: relative; display: inline-block; touch-action: none; cursor: crosshair; user-select: none; line-height: 0; }
+.dlg-enc .enc-marco img { display: block; max-width: 100%; max-height: 50vh; width: auto; height: auto; border-radius: 6px; }
+.dlg-enc .enc-punto { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--burdeos), 0 2px 8px rgb(0 0 0 / .4); pointer-events: none; }
+.dlg-enc .enc-vistas { display: flex; gap: 10px; align-items: flex-end; }
+.dlg-enc .enc-vistas span { display: grid; gap: 4px; justify-items: center; }
+.dlg-enc .enc-vistas img { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; display: block; }
+.dlg-enc .enc-vistas .ancha img { width: 104px; height: 70px; }
+.dlg-enc .enc-vistas .alta img { width: 54px; height: 72px; }
+.dlg-enc .enc-vistas small { font-size: 11.5px; color: var(--tinta-suave); }

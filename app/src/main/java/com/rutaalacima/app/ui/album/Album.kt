@@ -33,6 +33,11 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -52,6 +57,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.CropFree
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Flight
 import androidx.compose.material.icons.filled.Lock
@@ -172,7 +178,8 @@ import kotlin.math.roundToInt
  * "album" (<cuenta>/alb-…jpg) o, sin cuenta, en el teléfono ("local:alb-…jpg").
  */
 
-data class FotoAlb(val r: String, val w: Int, val h: Int)
+/** Una foto del álbum; fx y fy (0–100) son el punto que queda a la vista al recortarla (el encuadre) */
+data class FotoAlb(val r: String, val w: Int, val h: Int, val fx: Int? = null, val fy: Int? = null)
 data class Recuerdo(
     val id: String, val f: String, val h: String = "", val o: String = "", val t: String = "", val l: String = "",
     val v: String = "", val p: String = "", val n: String = "", val ly: String = "", val c: Long = 0, val fotos: List<FotoAlb> = emptyList(),
@@ -180,14 +187,14 @@ data class Recuerdo(
     fun json(): String = buildJsonObject {
         put("f", f); put("c", c)
         listOf("h" to h, "o" to o, "t" to t, "l" to l, "v" to v, "p" to p, "n" to n, "ly" to ly).forEach { (k, x) -> if (x.isNotBlank() && !(k == "ly" && x == "AUTO")) put(k, x.trim()) }
-        put("fotos", buildJsonArray { fotos.forEach { add(buildJsonObject { put("r", it.r); put("w", it.w); put("h", it.h) }) } })
+        put("fotos", buildJsonArray { fotos.forEach { add(buildJsonObject { put("r", it.r); put("w", it.w); put("h", it.h); it.fx?.let { x -> put("fx", x) }; it.fy?.let { y -> put("fy", y) } }) } })
     }.toString()
     val personas get() = p.split(',').map { it.trim() }.filter { it.isNotEmpty() }
     companion object {
         fun de(id: String, valor: String): Recuerdo? = runCatching {
             val o = Json.parseToJsonElement(valor).jsonObject
             fun s(k: String) = o[k]?.jsonPrimitive?.contentOrNull.orEmpty()
-            val fotos = (o["fotos"] as? JsonArray)?.mapNotNull { e -> (e as? JsonObject)?.let { FotoAlb(it["r"]?.jsonPrimitive?.contentOrNull ?: return@let null, it["w"]?.jsonPrimitive?.intOrNull ?: 0, it["h"]?.jsonPrimitive?.intOrNull ?: 0) } } ?: emptyList()
+            val fotos = (o["fotos"] as? JsonArray)?.mapNotNull { e -> (e as? JsonObject)?.let { FotoAlb(it["r"]?.jsonPrimitive?.contentOrNull ?: return@let null, it["w"]?.jsonPrimitive?.intOrNull ?: 0, it["h"]?.jsonPrimitive?.intOrNull ?: 0, it["fx"]?.jsonPrimitive?.intOrNull, it["fy"]?.jsonPrimitive?.intOrNull) } } ?: emptyList()
             Recuerdo(id, s("f"), s("h"), s("o"), s("t"), s("l"), s("v"), s("p"), s("n"), s("ly"), o["c"]?.jsonPrimitive?.longOrNull ?: 0, fotos)
         }.getOrNull()?.takeIf { it.f.isNotBlank() }
     }
@@ -310,7 +317,7 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
                 add(buildJsonObject {
                     put("id", r.id); put("fecha", r.f); if (r.h.isNotBlank()) put("fin", r.h); put("ocasion", r.o); put("titulo", r.t); put("nota", r.n); put("lugar", r.l)
                     if (!esViaje && r.v.isNotBlank()) put("viaje", r.v); if (r.ly.isNotBlank()) put("ly", r.ly)
-                    put("fotos", buildJsonArray { r.fotos.filter { it.r !in exf }.forEach { f -> todosLosArchivos[f.r]?.let { add(buildJsonObject { put("src", Uri.fromFile(it).toString()); put("w", f.w); put("h", f.h) }) } } })
+                    put("fotos", buildJsonArray { r.fotos.filter { it.r !in exf }.forEach { f -> todosLosArchivos[f.r]?.let { add(buildJsonObject { put("src", Uri.fromFile(it).toString()); put("w", f.w); put("h", f.h); f.fx?.let { x -> put("fx", x) }; f.fy?.let { y -> put("fy", y) } }) } } })
                 })
             }
             if (esAnio(alc) && cf["pub"]?.jsonPrimitive?.booleanOrNull != false) postsDe(alc).forEach { p ->
@@ -324,7 +331,7 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
                 })
             }
         }
-        val tapa = s("tapa").takeIf { it.isNotBlank() }?.let { r -> asegurar(r)?.let { file -> rs.flatMap { it.fotos }.firstOrNull { it.r == r }?.let { f -> buildJsonObject { put("src", Uri.fromFile(file).toString()); put("w", f.w); put("h", f.h) } } } }
+        val tapa = s("tapa").takeIf { it.isNotBlank() }?.let { r -> asegurar(r)?.let { file -> rs.flatMap { it.fotos }.firstOrNull { it.r == r }?.let { f -> buildJsonObject { put("src", Uri.fromFile(file).toString()); put("w", f.w); put("h", f.h); f.fx?.let { x -> put("fx", x) }; f.fy?.let { y -> put("fy", y) } } } } }
         val nom = per.ifBlank { nombre.value }.substringBefore(' ')
         val tx = buildJsonObject {
             put("ocasiones", buildJsonObject { OCASIONES.filter { it.first.isNotBlank() }.forEach { (k, id) -> put(k, ctx.getString(id)) } })
@@ -447,6 +454,7 @@ fun HojaRecuerdo(vm: AlbumViewModel, inicial: Recuerdo, onCerrar: () -> Unit) {
     var cargando by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<Int?>(null) }
     var borrarSeguro by remember { mutableStateOf(false) }
+    var encuadrar by remember { mutableStateOf<Int?>(null) }
     fun agregar(uris: List<Uri>) {
         if (uris.isEmpty()) return
         cargando = true; error = null
@@ -489,6 +497,9 @@ fun HojaRecuerdo(vm: AlbumViewModel, inicial: Recuerdo, onCerrar: () -> Unit) {
                     Box(Modifier.size(88.dp).clip(RoundedCornerShape(10.dp)).then(if (i == 0) Modifier.border(2.dp, MaterialTheme.colorScheme.tertiary, RoundedCornerShape(10.dp)) else Modifier)
                         .clickable { if (i > 0) { fotos.removeAt(i); fotos.add(0, f) } }) {
                         FotoAlbum(vm, f.r, Modifier.fillMaxSize())
+                        IconButton(onClick = { encuadrar = i }, modifier = Modifier.align(Alignment.TopStart).size(32.dp).padding(2.dp).clip(CircleShape).background(Color.Black.copy(alpha = .5f))) {
+                            Icon(Icons.Filled.CropFree, stringResource(R.string.alb_encuadre), tint = Color.White, modifier = Modifier.size(16.dp))
+                        }
                         IconButton(onClick = { fotos.remove(f); if (f.r in subidas) vm.quitarArchivo(f.r) }, modifier = Modifier.align(Alignment.TopEnd).size(32.dp).padding(2.dp).clip(CircleShape).background(Color.Black.copy(alpha = .5f))) {
                             Icon(Icons.Filled.Close, stringResource(R.string.borrar), tint = Color.White, modifier = Modifier.size(16.dp))
                         }
@@ -523,6 +534,7 @@ fun HojaRecuerdo(vm: AlbumViewModel, inicial: Recuerdo, onCerrar: () -> Unit) {
             }
         }
     }
+    encuadrar?.let { i -> fotos.getOrNull(i)?.let { f -> DialogoEncuadre(vm, f, onListo = { x -> if (i < fotos.size) fotos[i] = x; encuadrar = null }, onCancelar = { encuadrar = null }) } }
     if (borrarSeguro) AlertDialog(onDismissRequest = { borrarSeguro = false }, title = { Text(stringResource(R.string.alb_borrar)) },
         confirmButton = { TextButton(onClick = { vm.borrar(inicial); borrarSeguro = false; onCerrar() }) { Text(stringResource(R.string.borrar)) } },
         dismissButton = { TextButton(onClick = { borrarSeguro = false }) { Text(stringResource(R.string.cancelar)) } })
@@ -1013,4 +1025,46 @@ fun HojaTema(vm: AlbumViewModel, alc: String?, onListo: (String?) -> Unit, onQui
             }
         }
     }
+}
+
+/* ======================================================================== Encuadre */
+/** Tocar (o arrastrar) la parte más importante de la foto; las vistas muestran cómo se recorta en el álbum */
+@Composable
+fun DialogoEncuadre(vm: AlbumViewModel, f: FotoAlb, onListo: (FotoAlb) -> Unit, onCancelar: () -> Unit) {
+    var fx by remember { mutableStateOf(f.fx ?: 50) }
+    var fy by remember { mutableStateOf(f.fy ?: 50) }
+    val archivo by produceState<File?>(null, f.r) { value = vm.asegurar(f.r) }
+    val alineado = androidx.compose.ui.BiasAlignment(fx / 50f - 1f, fy / 50f - 1f)
+    AlertDialog(onDismissRequest = onCancelar, title = { Text(stringResource(R.string.alb_encuadre)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(stringResource(R.string.alb_encuadre_d), style = MaterialTheme.typography.bodySmall)
+                val prop = if (f.w > 0 && f.h > 0) f.w.toFloat() / f.h else 1f
+                Box(Modifier.fillMaxWidth().heightIn(max = 340.dp), contentAlignment = Alignment.Center) {
+                    Box(Modifier.aspectRatio(prop, matchHeightConstraintsFirst = prop < 1f).clip(RoundedCornerShape(8.dp))
+                        .pointerInput(Unit) {
+                            fun poner(o: androidx.compose.ui.geometry.Offset) { fx = (o.x / size.width * 100).roundToInt().coerceIn(0, 100); fy = (o.y / size.height * 100).roundToInt().coerceIn(0, 100) }
+                            awaitEachGesture { val d = awaitFirstDown(); poner(d.position); do { val e = awaitPointerEvent(); e.changes.firstOrNull()?.let { if (it.pressed) { poner(it.position); it.consume() } } } while (e.changes.any { it.pressed }) }
+                        }) {
+                        archivo?.let { AsyncImage(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
+                        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+                            Box(Modifier.offset(x = maxWidth * (fx / 100f) - 16.dp, y = maxHeight * (fy / 100f) - 16.dp).size(32.dp).clip(CircleShape)
+                                .border(3.dp, Color.White, CircleShape).border(5.dp, MaterialTheme.colorScheme.primary.copy(alpha = .6f), CircleShape))
+                        }
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Bottom) {
+                    listOf(1f, 1.5f, .75f).forEach { r ->
+                        Box(Modifier.height(64.dp).aspectRatio(r).clip(RoundedCornerShape(6.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
+                            archivo?.let { AsyncImage(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alignment = alineado) }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { onListo(f.copy(fx = fx, fy = fy)) }) { Text(stringResource(R.string.alb_listo)) } },
+        dismissButton = { Row {
+            TextButton(onClick = { onListo(f.copy(fx = null, fy = null)) }) { Text(stringResource(R.string.alb_centro)) }
+            TextButton(onClick = onCancelar) { Text(stringResource(R.string.cancelar)) }
+        } })
 }

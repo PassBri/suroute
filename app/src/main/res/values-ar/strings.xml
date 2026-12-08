@@ -4012,4 +4012,8 @@
     <string name="alb_txt_post_d">تتغير في هذا الألبوم فقط؛ يبقى منشورك كما هو.</string>
     <string name="alb_texto">النص</string>
     <string name="alb_original">ارجع إلى الأصل</string>
+    <string name="alb_encuadre">التأطير</string>
+    <string name="alb_encuadre_d">المس أهم جزء في الصورة (وجه مثلًا). عند قصّها للألبوم يبقى هذا الجزء ظاهرًا.</string>
+    <string name="alb_listo">تم</string>
+    <string name="alb_centro">في الوسط</string>
 </resources>

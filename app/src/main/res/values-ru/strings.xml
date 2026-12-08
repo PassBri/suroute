@@ -4010,4 +4010,8 @@
     <string name="alb_txt_post_d">Меняются только в этом альбоме; публикация остаётся прежней.</string>
     <string name="alb_texto">Текст</string>
     <string name="alb_original">Вернуть исходный</string>
+    <string name="alb_encuadre">Кадрирование</string>
+    <string name="alb_encuadre_d">Нажмите на самую важную часть фото (например, лицо). При обрезке для альбома она останется в кадре.</string>
+    <string name="alb_listo">Готово</string>
+    <string name="alb_centro">По центру</string>
 </resources>

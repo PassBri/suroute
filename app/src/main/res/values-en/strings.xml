@@ -4008,4 +4008,8 @@
     <string name="alb_txt_post_d">They only change in this album; your post stays the same.</string>
     <string name="alb_texto">Text</string>
     <string name="alb_original">Back to original</string>
+    <string name="alb_encuadre">Framing</string>
+    <string name="alb_encuadre_d">Tap the most important part of the photo (a face, for example). When it\'s cropped for the album, that part stays in view.</string>
+    <string name="alb_listo">Done</string>
+    <string name="alb_centro">Center</string>
 </resources>

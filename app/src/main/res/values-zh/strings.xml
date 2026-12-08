@@ -4008,4 +4008,8 @@
     <string name="alb_txt_post_d">只在这本相册里修改，你的帖子不变。</string>
     <string name="alb_texto">文字</string>
     <string name="alb_original">恢复原文</string>
+    <string name="alb_encuadre">取景</string>
+    <string name="alb_encuadre_d">点一下照片中最重要的部分（比如一张脸）。为相册裁剪时，这部分会保留在画面中。</string>
+    <string name="alb_listo">完成</string>
+    <string name="alb_centro">居中</string>
 </resources>

@@ -4008,4 +4008,8 @@
     <string name="alb_txt_post_d">सिर्फ़ इस एल्बम में बदलेंगे; आपकी पोस्ट वैसी ही रहेगी।</string>
     <string name="alb_texto">लेख</string>
     <string name="alb_original">मूल पर लौटें</string>
+    <string name="alb_encuadre">फ़्रेमिंग</string>
+    <string name="alb_encuadre_d">फ़ोटो का सबसे ज़रूरी हिस्सा छुएँ (जैसे कोई चेहरा)। एल्बम के लिए काटते समय वह हिस्सा दिखता रहेगा।</string>
+    <string name="alb_listo">हो गया</string>
+    <string name="alb_centro">बीच में</string>
 </resources>

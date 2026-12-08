@@ -31,7 +31,9 @@
   var MONTANA = '<svg class="medallon" viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="albclip"><circle cx="100" cy="96" r="70"/></clipPath></defs><circle cx="100" cy="96" r="70" fill="var(--hoja-clara)"/><g clip-path="url(#albclip)"><path d="M26 140 L72 84 L90 104 L118 66 L176 140 L176 200 L26 200Z" fill="var(--monte)"/><path d="M110 77 L118 66 L126 78 Z" fill="var(--hoja-clara)"/><circle cx="142" cy="70" r="9" fill="var(--sol)"/><rect x="0" y="140" width="200" height="60" fill="var(--hoja-clara)" opacity=".55"/></g><path d="M82.9 171.06 A76 76 0 1 1 117.1 171.06" fill="none" stroke="var(--lacre)" stroke-width="2.4"/><circle cx="100" cy="173" r="5.2" fill="var(--lacre)"/></svg>';
   function foto(f, clase) {
     if (!f) return "";
-    return '<div class="ft ' + (clase || "") + '"><img src="' + esc(f.src) + '" alt="" decoding="sync"></div>';
+    // El encuadre: el punto que la persona eligió (fx, fy en %) queda a la vista cuando la foto se recorta
+    var pos = f.fx != null || f.fy != null ? ' style="object-position:' + Math.max(0, Math.min(100, +f.fx || 50)) + "% " + Math.max(0, Math.min(100, +f.fy || 50)) + '%"' : "";
+    return '<div class="ft ' + (clase || "") + '"><img src="' + esc(f.src) + '" alt="" decoding="sync"' + pos + "></div>";
   }
   function pag(tipo, cuerpo, extra) { return { tipo: tipo, html: '<section class="pg pg-' + tipo + (extra ? " " + extra : "") + '">' + cuerpo + "</section>" }; }
   function nota(r) { return r.nota ? '<p class="nota">' + esc(r.nota) + "</p>" : ""; }

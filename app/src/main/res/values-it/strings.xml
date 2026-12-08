@@ -4008,4 +4008,8 @@
     <string name="alb_txt_post_d">Cambiano solo in questo album; il tuo post resta uguale.</string>
     <string name="alb_texto">Testo</string>
     <string name="alb_original">Torna all\'originale</string>
+    <string name="alb_encuadre">Inquadratura</string>
+    <string name="alb_encuadre_d">Tocca la parte più importante della foto (un volto, per esempio). Quando verrà ritagliata per l\'album, quella parte resterà visibile.</string>
+    <string name="alb_listo">Fatto</string>
+    <string name="alb_centro">Al centro</string>
 </resources>

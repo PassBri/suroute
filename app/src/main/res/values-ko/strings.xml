@@ -4008,4 +4008,8 @@
     <string name="alb_txt_post_d">이 앨범에서만 바뀌어요. 게시물은 그대로예요.</string>
     <string name="alb_texto">글</string>
     <string name="alb_original">원래대로</string>
+    <string name="alb_encuadre">구도</string>
+    <string name="alb_encuadre_d">사진에서 가장 중요한 부분(예: 얼굴)을 누르세요. 앨범용으로 자를 때 그 부분이 보이게 남아요.</string>
+    <string name="alb_listo">완료</string>
+    <string name="alb_centro">가운데</string>
 </resources>
