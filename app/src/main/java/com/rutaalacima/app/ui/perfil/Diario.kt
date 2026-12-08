@@ -194,7 +194,7 @@ fun DiarioScreen(onBack: () -> Unit, onAnio: (Int) -> Unit, onRecuerdo: (Int) ->
 /** Álbum de un año propio: quién lo ve, metas cumplidas y los recuerdos en mosaico. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AlbumAnioScreen(anio: Int, onBack: () -> Unit, onAbrirPost: (String) -> Unit, onRecuerdo: (Int) -> Unit) {
+fun AlbumAnioScreen(anio: Int, onBack: () -> Unit, onAbrirPost: (String) -> Unit, onRecuerdo: (Int) -> Unit, onArmar: (String) -> Unit = {}) {
     val vm = rutaViewModel { DiarioViewModel(it) }
     val posts by vm.posts.collectAsStateWithLifecycle()
     val cumplidas by vm.cumplidas.collectAsStateWithLifecycle()
@@ -253,6 +253,8 @@ fun AlbumAnioScreen(anio: Int, onBack: () -> Unit, onAbrirPost: (String) -> Unit
                     OutlinedButton(onClick = { onRecuerdo(anio) }) {
                         Icon(Icons.Filled.AddAPhoto, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.album_agregar, anio))
                     }
+                    // El álbum para imprimir: recuerdos privados, armar el álbum del año o de un viaje (igual que la web)
+                    com.rutaalacima.app.ui.album.AccionesAlbumAnio(anio, onArmar)
                 }
             }
             items(delAnio, key = { it.id }) { p ->

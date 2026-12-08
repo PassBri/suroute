@@ -178,6 +178,7 @@ object Rutas {
     /** Diario de vida: mis álbumes por año, el álbum de un año y el diario de otra persona. */
     const val DIARIO = "diario"
     const val ALBUM = "album/{anio}"
+    const val ALBUM_ARMAR = "albumarmar/{alc}"
     const val DIARIO_DE = "diario_de/{id}/{nombre}"
     /** Abrir la frase del día sellada desde dentro de la app. */
     const val SELLO = "sello"
@@ -201,6 +202,7 @@ object Rutas {
     }
     fun resumen(anio: Int) = "resumen/$anio"
     fun album(anio: Int) = "album/$anio"
+    fun albumArmar(alc: String) = "albumarmar/${android.net.Uri.encode(alc)}"
     fun diarioDe(id: String, nombre: String) = "diario_de/$id/${android.net.Uri.encode(nombre.ifBlank { "-" })}"
     fun post(id: String) = "post/$id"
     fun chat(id: String) = "chat/$id"
@@ -702,7 +704,11 @@ private fun AppPrincipal(inicio: String = Rutas.RUTA) {
                 com.rutaalacima.app.ui.perfil.AlbumAnioScreen(
                     anio = e.arguments?.getInt("anio") ?: java.time.LocalDate.now().year, onBack = { nav.popBackStack() },
                     onAbrirPost = { nav.navigate(Rutas.post(it)) }, onRecuerdo = { nav.navigate(Rutas.publicar("LOGRO", anio = it)) },
+                    onArmar = { nav.navigate(Rutas.albumArmar(it)) },
                 )
+            }
+            composable(Rutas.ALBUM_ARMAR, arguments = listOf(navArgument("alc") { type = NavType.StringType })) { e ->
+                com.rutaalacima.app.ui.album.ArmarAlbumScreen(alc = e.arguments?.getString("alc").orEmpty().ifBlank { java.time.LocalDate.now().year.toString() }, onBack = { nav.popBackStack() })
             }
             composable(Rutas.DIARIO_DE, arguments = listOf(navArgument("id") { type = NavType.StringType }, navArgument("nombre") { type = NavType.StringType })) { e ->
                 com.rutaalacima.app.ui.perfil.DiarioAjenoScreen(

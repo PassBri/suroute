@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Archivos que la app comparte con otras apps: la foto que toma la cámara para un recuerdo del álbum -->
+<paths>
+    <cache-path name="camara" path="camara/" />
+</paths>
