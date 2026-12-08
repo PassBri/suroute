@@ -4058,4 +4058,7 @@
     <string name="alb_aporte_ok">谢谢！你的贡献已送达相册。</string>
     <string name="alb_aporte_error">发送失败。请检查网络后重试。</string>
     <string name="alb_salir">不再为此相册添加</string>
+    <string name="alb_media">视频或音频（可选）</string>
+    <string name="alb_media_d">粘贴视频或语音的链接。印刷相册中会出现二维码，用手机即可观看；链接需无需登录即可打开。</string>
+    <string name="alb_tx_qr">扫码观看收听</string>
 </resources>

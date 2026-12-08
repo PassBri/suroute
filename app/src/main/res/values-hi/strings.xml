@@ -4058,4 +4058,7 @@
     <string name="alb_aporte_ok">धन्यवाद! आपका योगदान एल्बम में पहुँच गया।</string>
     <string name="alb_aporte_error">भेजा नहीं जा सका। कनेक्शन देखें और फिर कोशिश करें।</string>
     <string name="alb_salir">इस एल्बम में योगदान बंद करें</string>
+    <string name="alb_media">वीडियो या ऑडियो (वैकल्पिक)</string>
+    <string name="alb_media_d">किसी वीडियो या वॉइस नोट का लिंक चिपकाएँ। छपे एल्बम में QR कोड आएगा जिससे फ़ोन पर देखा जा सके; लिंक बिना आपके खाते के खुलना चाहिए।</string>
+    <string name="alb_tx_qr">देखने-सुनने के लिए स्कैन करें</string>
 </resources>

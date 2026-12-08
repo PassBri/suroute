@@ -191,10 +191,12 @@ data class FotoAlb(val r: String, val w: Int, val h: Int, val fx: Int? = null, v
 data class Recuerdo(
     val id: String, val f: String, val h: String = "", val o: String = "", val t: String = "", val l: String = "",
     val v: String = "", val p: String = "", val n: String = "", val ly: String = "", val c: Long = 0, val fotos: List<FotoAlb> = emptyList(),
+    /** Enlace a un video o una nota de voz: en el álbum impreso sale como código QR */
+    val m: String = "",
 ) {
     fun json(): String = buildJsonObject {
         put("f", f); put("c", c)
-        listOf("h" to h, "o" to o, "t" to t, "l" to l, "v" to v, "p" to p, "n" to n, "ly" to ly).forEach { (k, x) -> if (x.isNotBlank() && !(k == "ly" && x == "AUTO")) put(k, x.trim()) }
+        listOf("h" to h, "o" to o, "t" to t, "l" to l, "v" to v, "p" to p, "n" to n, "ly" to ly, "m" to m).forEach { (k, x) -> if (x.isNotBlank() && !(k == "ly" && x == "AUTO")) put(k, x.trim()) }
         put("fotos", buildJsonArray { fotos.forEach { add(buildJsonObject { put("r", it.r); put("w", it.w); put("h", it.h); it.fx?.let { x -> put("fx", x) }; it.fy?.let { y -> put("fy", y) } }) } })
     }.toString()
     val personas get() = p.split(',').map { it.trim() }.filter { it.isNotEmpty() }
@@ -203,7 +205,7 @@ data class Recuerdo(
             val o = Json.parseToJsonElement(valor).jsonObject
             fun s(k: String) = o[k]?.jsonPrimitive?.contentOrNull.orEmpty()
             val fotos = (o["fotos"] as? JsonArray)?.mapNotNull { e -> (e as? JsonObject)?.let { FotoAlb(it["r"]?.jsonPrimitive?.contentOrNull ?: return@let null, it["w"]?.jsonPrimitive?.intOrNull ?: 0, it["h"]?.jsonPrimitive?.intOrNull ?: 0, it["fx"]?.jsonPrimitive?.intOrNull, it["fy"]?.jsonPrimitive?.intOrNull) } } ?: emptyList()
-            Recuerdo(id, s("f"), s("h"), s("o"), s("t"), s("l"), s("v"), s("p"), s("n"), s("ly"), o["c"]?.jsonPrimitive?.longOrNull ?: 0, fotos)
+            Recuerdo(id, s("f"), s("h"), s("o"), s("t"), s("l"), s("v"), s("p"), s("n"), s("ly"), o["c"]?.jsonPrimitive?.longOrNull ?: 0, fotos, s("m"))
         }.getOrNull()?.takeIf { it.f.isNotBlank() }
     }
 }
@@ -419,7 +421,7 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
             rs.forEach { r ->
                 add(buildJsonObject {
                     put("id", r.id); put("fecha", r.f); if (r.h.isNotBlank()) put("fin", r.h); put("ocasion", r.o); put("titulo", r.t); put("nota", r.n); put("lugar", r.l)
-                    if (!esViaje && r.v.isNotBlank()) put("viaje", r.v); if (r.ly.isNotBlank()) put("ly", r.ly)
+                    if (!esViaje && r.v.isNotBlank()) put("viaje", r.v); if (r.ly.isNotBlank()) put("ly", r.ly); if (r.m.isNotBlank()) put("media", r.m)
                     put("fotos", buildJsonArray { r.fotos.filter { it.r !in exf }.forEach { f -> todosLosArchivos[f.r]?.let { add(buildJsonObject { put("src", Uri.fromFile(it).toString()); put("w", f.w); put("h", f.h); f.fx?.let { x -> put("fx", x) }; f.fy?.let { y -> put("fy", y) } }) } } })
                 })
             }
@@ -447,7 +449,7 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
             listOf("expedicion" to R.string.alb_tx_expedicion, "resumen" to R.string.alb_tx_resumen, "dias" to R.string.alb_tx_dias, "lugares" to R.string.alb_tx_lugares,
                 "fotos" to R.string.alb_fotos_n, "recuerdos" to R.string.alb_tx_recuerdos, "viaje" to R.string.alb_tx_viaje, "viajes" to R.string.alb_tx_viajes, "aMano" to R.string.alb_tx_mano,
                 "lema" to R.string.alb_tx_lema, "metodo" to R.string.alb_tx_metodo, "pagina" to R.string.alb_tx_pagina, "paginas" to R.string.alb_tx_paginas, "de" to R.string.alb_tx_de,
-                "anterior" to R.string.alb_tx_anterior, "siguiente" to R.string.alb_tx_siguiente).forEach { (k, id) -> put(k, ctx.getString(id)) }
+                "anterior" to R.string.alb_tx_anterior, "siguiente" to R.string.alb_tx_siguiente, "qr" to R.string.alb_tx_qr).forEach { (k, id) -> put(k, ctx.getString(id)) }
             put("anioLugares", s("lug").ifBlank { if (!esAnio(alc)) nombre(ctx, alc) else ctx.getString(R.string.alb_tx_lugares_anio, alc) })
             // Los textos fijos del álbum también se pueden cambiar
             listOf("lema" to "lema", "aMano" to "mano", "expedicion" to "exp", "resumen" to "res").forEach { (k, c) -> if (s(c).isNotBlank()) put(k, s(c)) }
@@ -607,6 +609,9 @@ fun HojaRecuerdo(vm: AlbumViewModel, inicial: Recuerdo, onCerrar: () -> Unit) {
             val viajes = vm.recuerdos.value.map { it.v }.filter { it.isNotBlank() && it != r.v }.distinct()
             if (viajes.isNotEmpty()) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) { viajes.forEach { v -> FilterChip(false, { r = r.copy(v = v) }, { Text(v) }, leadingIcon = { Icon(Icons.Filled.Flight, null, Modifier.size(16.dp)) }) } }
             OutlinedTextField(r.n, { r = r.copy(n = it.take(600)) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.alb_nota)) }, placeholder = { Text(stringResource(R.string.alb_nota_ph)) }, minLines = 3)
+            OutlinedTextField(r.m, { r = r.copy(m = it.trim().take(400)) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.alb_media)) }, placeholder = { Text("https://youtu.be/…") }, singleLine = true,
+                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Uri),
+                supportingText = { Text(stringResource(R.string.alb_media_d)) })
             Text(stringResource(R.string.alb_fotos), style = MaterialTheme.typography.titleSmall)
             Text(stringResource(R.string.alb_fotos_ayuda), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -645,6 +650,7 @@ fun HojaRecuerdo(vm: AlbumViewModel, inicial: Recuerdo, onCerrar: () -> Unit) {
                 Button(onClick = {
                     if (r.t.isBlank() && r.n.isBlank() && fotos.isEmpty()) { error = R.string.alb_falta; return@Button }
                     var x = r.copy(fotos = fotos.toList(), c = if (r.c == 0L) System.currentTimeMillis() else r.c)
+                    if (x.m.isNotBlank() && !x.m.startsWith("http", ignoreCase = true)) x = x.copy(m = "https://" + x.m)
                     if (x.h.isNotBlank() && x.h < x.f) x = x.copy(f = x.h, h = x.f)
                     if (x.h == x.f) x = x.copy(h = "")
                     vm.guardar(x, if (nuevo) null else inicial); onCerrar()

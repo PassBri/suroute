@@ -13245,6 +13245,160 @@
     }
    }
   },
+  "alb_media": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "فيديو أو صوت (اختياري)"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Video oder Audio (optional)"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Video or audio (optional)"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Video o audio (opcional)"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vidéo ou audio (facultatif)"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "वीडियो या ऑडियो (वैकल्पिक)"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Video o audio (facoltativo)"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "動画または音声（任意）"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "영상 또는 음성 (선택)"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vídeo ou áudio (opcional)"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Видео или аудио (необязательно)"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "视频或音频（可选）"
+     }
+    }
+   }
+  },
+  "alb_media_d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الصق رابط فيديو أو رسالة صوتية. يظهر في الألبوم المطبوع رمز QR لمشاهدته بالهاتف؛ يجب أن يفتح الرابط دون حسابك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Füge den Link zu einem Video oder einer Sprachnachricht ein. Im gedruckten Album erscheint ein QR-Code zum Ansehen am Handy; der Link muss ohne dein Konto aufrufbar sein."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Paste a link to a video or voice note. The printed album shows a QR code to play it on a phone; the link must open without your account."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pega el enlace de un video o una nota de voz. En el álbum impreso sale un código QR para verlo con el celular; el enlace debe abrirse sin tu cuenta."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Colle le lien d'une vidéo ou d'une note vocale. L'album imprimé affiche un code QR pour la voir sur un téléphone ; le lien doit s'ouvrir sans ton compte."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "किसी वीडियो या वॉइस नोट का लिंक चिपकाएँ। छपे एल्बम में QR कोड आएगा जिससे फ़ोन पर देखा जा सके; लिंक बिना आपके खाते के खुलना चाहिए।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Incolla il link di un video o di una nota vocale. Nell'album stampato compare un codice QR per vederlo col telefono; il link deve aprirsi senza il tuo account."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "動画やボイスメモのリンクを貼ってください。印刷したアルバムにQRコードが入り、スマホで見られます。リンクはログインなしで開ける必要があります。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "영상이나 음성 메모 링크를 붙여 넣으세요. 인쇄 앨범에 QR 코드가 들어가 휴대폰으로 볼 수 있어요. 링크는 로그인 없이 열려야 해요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cole o link de um vídeo ou áudio. No álbum impresso aparece um código QR para vê-lo no celular; o link deve abrir sem sua conta."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Вставьте ссылку на видео или голосовую заметку. В печатном альбоме появится QR-код для просмотра с телефона; ссылка должна открываться без вашего аккаунта."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "粘贴视频或语音的链接。印刷相册中会出现二维码，用手机即可观看；链接需无需登录即可打开。"
+     }
+    }
+   }
+  },
   "alb_min_fotos": {
    "extractionState": "manual",
    "localizations": {
@@ -20402,6 +20556,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "页"
+     }
+    }
+   }
+  },
+  "alb_tx_qr": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "امسحه للمشاهدة والاستماع"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scannen zum Ansehen und Anhören"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scan to watch and listen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escanéalo para verlo y oírlo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scanne pour voir et écouter"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "देखने-सुनने के लिए स्कैन करें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scansiona per vedere e ascoltare"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "読み取って見る・聴く"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "스캔해서 보고 듣기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escaneie para ver e ouvir"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Отсканируйте, чтобы смотреть и слушать"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "扫码观看收听"
      }
     }
    }

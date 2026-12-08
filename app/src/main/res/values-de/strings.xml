@@ -4058,4 +4058,7 @@
     <string name="alb_aporte_ok">Danke! Dein Beitrag ist im Album angekommen.</string>
     <string name="alb_aporte_error">Senden fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="alb_salir">Nicht mehr zu diesem Album beitragen</string>
+    <string name="alb_media">Video oder Audio (optional)</string>
+    <string name="alb_media_d">Füge den Link zu einem Video oder einer Sprachnachricht ein. Im gedruckten Album erscheint ein QR-Code zum Ansehen am Handy; der Link muss ohne dein Konto aufrufbar sein.</string>
+    <string name="alb_tx_qr">Scannen zum Ansehen und Anhören</string>
 </resources>

@@ -4058,4 +4058,7 @@
     <string name="alb_aporte_ok">고마워요! 앨범에 잘 도착했어요.</string>
     <string name="alb_aporte_error">보내지 못했어요. 연결을 확인하고 다시 시도하세요.</string>
     <string name="alb_salir">이 앨범에 그만 보태기</string>
+    <string name="alb_media">영상 또는 음성 (선택)</string>
+    <string name="alb_media_d">영상이나 음성 메모 링크를 붙여 넣으세요. 인쇄 앨범에 QR 코드가 들어가 휴대폰으로 볼 수 있어요. 링크는 로그인 없이 열려야 해요.</string>
+    <string name="alb_tx_qr">스캔해서 보고 듣기</string>
 </resources>

@@ -102,6 +102,8 @@
       <div class="form-2">${campo("Viaje (opcional)", `<input name="v" list="albViajes" maxlength="80" value="${esc(r.v || "")}" placeholder="Viaje a Barichara">`)}${campo("¿De quién es?", `<input name="p" list="albPersonas" maxlength="80" value="${esc(r.p || "")}" placeholder="Tomás">`)}</div>
       ${lista("albViajes", viajes())}${lista("albPersonas", personas())}
       ${campo("Nota", `<textarea name="n" rows="3" maxlength="600" placeholder="Lo que quieres recordar de ese momento">${esc(r.n || "")}</textarea>`)}
+      ${campo("Video o audio (opcional)", `<input name="m" type="text" inputmode="url" autocapitalize="none" autocorrect="off" maxlength="400" value="${esc(r.m || "")}" placeholder="https://youtu.be/…">`)}
+      <p class="suave alb-ayuda-qr">Pega el enlace de un video o una nota de voz (YouTube, Google Fotos, Drive…). En el álbum impreso sale un código QR para verlo con el celular. Asegúrate de que el enlace se pueda abrir sin tu cuenta.</p>
       <div class="alb-fotos-cab"><b>Fotos</b><span class="suave">La primera es la principal. Toca una para hacerla principal.</span></div>
       <div class="alb-fotos"></div>
       <div class="alb-subir-fila"><label class="btn alb-subir">${ic("foto")} Galería<input type="file" accept="image/*" multiple hidden></label>
@@ -135,7 +137,8 @@
       const v = d.returnValue, fd = new FormData(d.querySelector("form"));
       if (v === "ok") {
         const o = { c: r.c || Date.now() };
-        ["t", "f", "h", "o", "l", "v", "p", "n", "ly"].forEach(k => { const x = String(fd.get(k) || "").trim(); if (x && !(k === "ly" && x === "AUTO")) o[k] = x; });
+        ["t", "f", "h", "o", "l", "v", "p", "n", "ly", "m"].forEach(k => { const x = String(fd.get(k) || "").trim(); if (x && !(k === "ly" && x === "AUTO")) o[k] = x; });
+        if (o.m && !/^https?:\/\//i.test(o.m)) o.m = "https://" + o.m;
         if (o.h && o.h < o.f) [o.f, o.h] = [o.h, o.f];
         if (o.h === o.f) delete o.h;
         o.fotos = fotos;
@@ -399,7 +402,7 @@
     if (c.per) rs = rs.filter(r => String(r.p || "").split(",").map(s => s.trim()).includes(c.per));
     const rutas = rs.flatMap(r => (r.fotos || []).map(f => f.r)).concat(c.tapa ? [c.tapa] : []), us = await urlsDe(rutas), u = {};
     rutas.forEach((r, i) => { u[r] = us[i]; });
-    const lista = rs.map(r => ({ id: r.id, fecha: r.f, fin: r.h, ocasion: r.o, titulo: r.t, nota: r.n, lugar: r.l, viaje: esViaje ? null : r.v, ly: r.ly,
+    const lista = rs.map(r => ({ id: r.id, fecha: r.f, fin: r.h, ocasion: r.o, titulo: r.t, nota: r.n, lugar: r.l, viaje: esViaje ? null : r.v, ly: r.ly, media: r.m,
       fotos: (r.fotos || []).filter(f => u[f.r] && !exf.has(f.r)).map(f => ({ src: u[f.r], w: f.w, h: f.h, fx: f.fx, fy: f.fy })) }));
     const aps = aportesDe(alc).filter(x => !ex.has(x.id) && enRango(x.f));
     if (aps.length) {
@@ -425,7 +428,7 @@
       titulo: c.ti || (esViaje || tema ? nombreAlc(alc) : nombre ? `El ascenso de ${nombre}` : `Mi ascenso ${alc}`),
       subtitulo: c.su || (esViaje || tema ? rangoAnios(rs) : alc), frase: c.fr || "", carta: c.ca || "", firma: c.fi || "",
       tx: { ocasiones: Object.fromEntries(OCASIONES.filter(o => o[0])), expedicion: c.exp || "Expedición", resumen: c.res || "Resumen", anioLugares: c.lug || (esViaje || tema ? nombreAlc(alc) : `${alc} en lugares`), dias: "días", lugares: "lugares", fotos: "fotos", recuerdos: "recuerdos", viaje: "viaje", viajes: "viajes",
-        aMano: c.mano || "Para escribir a mano", lema: c.lema || "Tu vida es la montaña. Cada día es un paso.", marca: "SuRoute · Ruta a la Cima", metodo: "Método Ruta a la Cima", pagina: "Página", paginas: "Páginas", de: "de", anterior: "Anterior", siguiente: "Siguiente" },
+        aMano: c.mano || "Para escribir a mano", qr: "Escanéalo para verlo y oírlo", lema: c.lema || "Tu vida es la montaña. Cada día es un paso.", marca: "SuRoute · Ruta a la Cima", metodo: "Método Ruta a la Cima", pagina: "Página", paginas: "Páginas", de: "de", anterior: "Anterior", siguiente: "Siguiente" },
       recuerdos: lista, orden: c.ord || []
     };
   }

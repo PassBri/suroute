@@ -4062,4 +4062,7 @@
     <string name="alb_aporte_ok">شكرًا! وصلت مساهمتك إلى الألبوم.</string>
     <string name="alb_aporte_error">تعذّر الإرسال. تحقق من الاتصال وحاول مجددًا.</string>
     <string name="alb_salir">التوقف عن المساهمة في هذا الألبوم</string>
+    <string name="alb_media">فيديو أو صوت (اختياري)</string>
+    <string name="alb_media_d">الصق رابط فيديو أو رسالة صوتية. يظهر في الألبوم المطبوع رمز QR لمشاهدته بالهاتف؛ يجب أن يفتح الرابط دون حسابك.</string>
+    <string name="alb_tx_qr">امسحه للمشاهدة والاستماع</string>
 </resources>

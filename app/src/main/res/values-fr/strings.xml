@@ -4058,4 +4058,7 @@
     <string name="alb_aporte_ok">Merci ! Ta contribution est arrivée dans l\'album.</string>
     <string name="alb_aporte_error">Envoi impossible. Vérifie ta connexion et réessaie.</string>
     <string name="alb_salir">Ne plus contribuer à cet album</string>
+    <string name="alb_media">Vidéo ou audio (facultatif)</string>
+    <string name="alb_media_d">Colle le lien d\'une vidéo ou d\'une note vocale. L\'album imprimé affiche un code QR pour la voir sur un téléphone ; le lien doit s\'ouvrir sans ton compte.</string>
+    <string name="alb_tx_qr">Scanne pour voir et écouter</string>
 </resources>

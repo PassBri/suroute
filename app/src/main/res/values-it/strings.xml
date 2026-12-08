@@ -4058,4 +4058,7 @@
     <string name="alb_aporte_ok">Grazie! Il tuo contributo è arrivato all\'album.</string>
     <string name="alb_aporte_error">Invio non riuscito. Controlla la connessione e riprova.</string>
     <string name="alb_salir">Smetti di contribuire a questo album</string>
+    <string name="alb_media">Video o audio (facoltativo)</string>
+    <string name="alb_media_d">Incolla il link di un video o di una nota vocale. Nell\'album stampato compare un codice QR per vederlo col telefono; il link deve aprirsi senza il tuo account.</string>
+    <string name="alb_tx_qr">Scansiona per vedere e ascoltare</string>
 </resources>
