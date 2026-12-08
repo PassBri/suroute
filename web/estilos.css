@@ -7130,3 +7130,16 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .alb-ft svg { position: absolute; inset: 0; margin: auto; width: 22px; height: 22px; fill: var(--tinta); }
 .alb-item-cab .check input:checked + span, .alb-item-cab .check input:checked + span * { text-decoration: none; color: inherit; opacity: 1; }
 .alb-item-cab .check input:checked + span small { color: var(--tinta-suave); }
+.alb-fila { display: grid; grid-template-columns: 40px 1fr 20px; gap: 12px; align-items: center; width: 100%; min-height: 56px; padding: 8px 4px; border: 0; border-top: 1px solid var(--linea); background: none; color: var(--tinta); text-align: left; cursor: pointer; }
+.alb-fila:first-of-type { border-top: 0; }
+.alb-fila > span:nth-child(2) { display: grid; gap: 2px; min-width: 0; }
+.alb-fila small { font-size: 12.5px; color: var(--tinta-suave); }
+.alb-fila > svg { width: 20px; height: 20px; fill: var(--tinta-suave); }
+.alb-fila-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--oro) 18%, var(--hoja)); }
+.alb-fila-ic svg { width: 20px; height: 20px; fill: var(--burdeos); }
+.alb-criterio { display: flex; gap: 8px; align-items: center; margin: 0; font-size: 13.5px; color: var(--tinta-suave); }
+.alb-criterio svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.alb-ideas .chip { cursor: pointer; }
+.alb-mas { margin-top: 12px; }
+.alb-mas summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; font-weight: 600; color: var(--burdeos); }
+.alb-mas .form { margin-top: 8px; }

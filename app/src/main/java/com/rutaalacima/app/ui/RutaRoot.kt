@@ -179,6 +179,7 @@ object Rutas {
     const val DIARIO = "diario"
     const val ALBUM = "album/{anio}"
     const val ALBUM_ARMAR = "albumarmar/{alc}"
+    const val ALBUMES = "albumes"
     const val DIARIO_DE = "diario_de/{id}/{nombre}"
     /** Abrir la frase del día sellada desde dentro de la app. */
     const val SELLO = "sello"
@@ -704,8 +705,11 @@ private fun AppPrincipal(inicio: String = Rutas.RUTA) {
                 com.rutaalacima.app.ui.perfil.AlbumAnioScreen(
                     anio = e.arguments?.getInt("anio") ?: java.time.LocalDate.now().year, onBack = { nav.popBackStack() },
                     onAbrirPost = { nav.navigate(Rutas.post(it)) }, onRecuerdo = { nav.navigate(Rutas.publicar("LOGRO", anio = it)) },
-                    onArmar = { nav.navigate(Rutas.albumArmar(it)) },
+                    onArmar = { nav.navigate(if (it.isBlank()) Rutas.ALBUMES else Rutas.albumArmar(it)) },
                 )
+            }
+            composable(Rutas.ALBUMES) {
+                com.rutaalacima.app.ui.album.MisAlbumesScreen(onAbrir = { nav.navigate(Rutas.albumArmar(it)) }, onBack = { nav.popBackStack() })
             }
             composable(Rutas.ALBUM_ARMAR, arguments = listOf(navArgument("alc") { type = NavType.StringType })) { e ->
                 com.rutaalacima.app.ui.album.ArmarAlbumScreen(alc = e.arguments?.getString("alc").orEmpty().ifBlank { java.time.LocalDate.now().year.toString() }, onBack = { nav.popBackStack() })

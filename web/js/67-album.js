@@ -11,7 +11,7 @@
  * ===================================================================================== */
 (function () {
   const WB = "album", MIN_FOTOS = 5;
-  const OCASIONES = [["", "Sin ocasión"], ["CUMPLE", "Cumpleaños"], ["COLEGIO", "Colegio"], ["PRIMERA", "Primera vez"], ["LOGRO", "Logro"], ["FAMILIA", "Familia"], ["CELEBRACION", "Celebración"], ["VIAJE", "Viaje"], ["OTRO", "Otro momento"]];
+  const OCASIONES = [["", "Sin tema"], ["CUMPLE", "Cumpleaños"], ["COLEGIO", "Colegio"], ["PRIMERA", "Primera vez"], ["LOGRO", "Logro"], ["FAMILIA", "Familia"], ["CELEBRACION", "Celebración"], ["VIAJE", "Viaje"], ["PROPOSITO", "Propósito"], ["META", "Meta"], ["CUMBRE", "Mi cumbre"], ["IDEA", "Ideas"], ["LUGAR", "Lugares"], ["OTRO", "Otro momento"]];
   const DISENOS = [["ANTIGUO", "Antiguo", "Marfil, letra de carta y el arco de SuRoute"], ["BLANCO", "Blanco", "Tipo galería: la foto es protagonista"], ["PASTEL", "Pastel", "Suave, para bebés e infancia"], ["EXPEDICION", "Expedición", "Papel kraft y ruta: para viajes"]];
   const LAYOUTS = [["AUTO", "Automática"], ["COMPLETA", "Cada foto a página completa"], ["UNA", "Una foto por página"]];
   const EDICIONES = [["ESENCIAL", "Esencial", "Tapa blanda y papel mate.", ["MATE"]], ["CUMBRE", "Cumbre", "Tapa dura; papel mate o brillante.", ["MATE", "BRILLANTE"]], ["LEGADO", "Legado", "Papel fotográfico o de algodón, tapa de lino con dorado, sello de cera y caja.", ["FOTOGRAFICO", "ALGODON"]]];
@@ -23,7 +23,20 @@
     return Store.lista("respuesta").filter(r => r.clave.startsWith("alb#") && r.valor).map(r => { try { return { id: r.clave.slice(4), ...JSON.parse(r.valor) }; } catch { return null; } })
       .filter(x => x && x.f).sort((a, b) => (a.f < b.f ? 1 : a.f > b.f ? -1 : 0));
   }
-  const delAlcance = alc => alc.startsWith("v:") ? recuerdos().filter(r => r.v === alc.slice(2)) : recuerdos().filter(r => r.f.slice(0, 4) === alc);
+  const esAnio = alc => /^\d{4}$/.test(alc), esTema = alc => alc.startsWith("t:");
+  function delAlcance(alc) {
+    if (alc.startsWith("v:")) return recuerdos().filter(r => r.v === alc.slice(2));
+    if (esTema(alc)) {
+      const c = cfg(alc);
+      return recuerdos().filter(r => (!c.oc || r.o === c.oc) && (!c.vi || r.v === c.vi) && (!c.ad || r.f.slice(0, 4) >= String(c.ad)) && (!c.ah || r.f.slice(0, 4) <= String(c.ah))
+        && (!c.per || String(r.p || "").split(",").map(x => x.trim()).includes(c.per)));
+    }
+    return recuerdos().filter(r => r.f.slice(0, 4) === alc);
+  }
+  /** El nombre de un álbum: el año, el viaje o el tema que le puso la persona */
+  const nombreAlc = alc => alc.startsWith("v:") ? alc.slice(2) : esTema(alc) ? (cfg(alc).nombre || "Álbum") : `Álbum ${alc}`;
+  const temas = () => Store.lista("respuesta").filter(r => r.clave.startsWith("albcfg#t:") && r.valor).map(r => r.clave.slice(7)).filter(alc => cfg(alc).nombre);
+  const rangoAnios = rs => { const as = rs.map(r => r.f.slice(0, 4)).sort(); return as.length ? (as[0] === as[as.length - 1] ? as[0] : `${as[0]} – ${as[as.length - 1]}`) : ""; };
   const cfg = alc => leer("albcfg#" + alc) || {};
   const guardarCfg = (alc, cambios) => responder(WB, "albcfg#" + alc, JSON.stringify({ ...cfg(alc), ...cambios }));
   const viajes = () => [...new Set(recuerdos().map(r => r.v).filter(Boolean))];
@@ -85,7 +98,7 @@
       <p class="suave">Solo tú lo ves. Entra en el álbum de su año${r.v ? " y en el de su viaje" : ""}.</p>
       ${campo("¿Qué pasó?", `<input name="t" maxlength="120" value="${esc(r.t || "")}" placeholder="Su primer día de colegio">`)}
       <div class="form-2">${campo("Fecha", `<input type="date" name="f" value="${esc(r.f || iso(hoyFecha()))}" required>`)}${campo("Hasta (si duró varios días)", `<input type="date" name="h" value="${esc(r.h || "")}">`)}</div>
-      <div class="form-2">${campo("Ocasión", `<select name="o">${OCASIONES.map(([k, n]) => `<option value="${k}" ${r.o === k ? "selected" : ""}>${n}</option>`).join("")}</select>`)}${campo("Lugar", `<input name="l" maxlength="60" value="${esc(r.l || "")}" placeholder="Barichara">`)}</div>
+      <div class="form-2">${campo("Tema", `<select name="o">${OCASIONES.map(([k, n]) => `<option value="${k}" ${r.o === k ? "selected" : ""}>${n}</option>`).join("")}</select>`)}${campo("Lugar", `<input name="l" maxlength="60" value="${esc(r.l || "")}" placeholder="Barichara">`)}</div>
       <div class="form-2">${campo("Viaje (opcional)", `<input name="v" list="albViajes" maxlength="80" value="${esc(r.v || "")}" placeholder="Viaje a Barichara">`)}${campo("¿De quién es?", `<input name="p" list="albPersonas" maxlength="80" value="${esc(r.p || "")}" placeholder="Tomás">`)}</div>
       ${lista("albViajes", viajes())}${lista("albPersonas", personas())}
       ${campo("Nota", `<textarea name="n" rows="3" maxlength="600" placeholder="Lo que quieres recordar de ese momento">${esc(r.n || "")}</textarea>`)}
@@ -155,7 +168,7 @@
     albumAnio = (a, metas) => {
       const rs = delAlcance(String(a)), vs = [...new Set(rs.map(r => r.v).filter(Boolean))];
       const bloque = `<div class="alb-acciones"><button class="btn lleno" data-acc="albNuevo" data-arg="${a === hoyFecha().getFullYear() ? iso(hoyFecha()) : `${a}-01-01`}">${ic("mas")} Agregar recuerdo</button>
-          <button class="btn" data-sel="album:${a}">${ic("foto")} Armar mi álbum ${a}</button>${vs.map(v => `<button class="btn" data-sel="album:v:${esc(v)}">${ic("avion")} ${esc(v)}</button>`).join("")}</div>
+          <button class="btn" data-sel="album:${a}">${ic("foto")} Armar mi álbum ${a}</button><button class="btn" data-sel="albumes">${ic("cuadricula")} Mis álbumes</button>${vs.map(v => `<button class="btn" data-sel="album:v:${esc(v)}">${ic("avion")} ${esc(v)}</button>`).join("")}</div>
         ${rs.length ? `<p class="alb-sub">${ic("candado")} Recuerdos del álbum · solo tú los ves</p>${tiraPrivada(rs)}<p class="alb-sub">Tus publicaciones de ${a}</p>` : ""}`;
       return base(a, metas).replace(/(<p class="suave" style="margin:6px 0 12px">[^<]*<\/p>)/, `$1${bloque}`)
         .replace("Todavía no hay recuerdos de este año. Regístralos desde la app.", "Todavía no hay publicaciones de este año.");
@@ -166,6 +179,64 @@
     const base = DET[k]; if (!base) continue;
     DET[k] = arg => base(arg).replace("</nav>", `<button type="button" class="chip" data-acc="albNuevo" data-arg="${esc(arg)}">${ic("foto")}Recuerdo</button></nav>`);
   }
+
+  /* ---------- Mis álbumes ---------- */
+  function criterioTxt(c) {
+    const oc = OCASIONES.find(o => o[0] === c.oc)?.[1];
+    const partes = [oc ? `${oc}` : "Todos los recuerdos", c.per ? `de ${c.per}` : "", c.vi ? `del viaje «${c.vi}»` : "",
+      c.ad && c.ah ? `de ${c.ad} a ${c.ah}` : c.ad ? `desde ${c.ad}` : c.ah ? `hasta ${c.ah}` : "de todos los años"].filter(Boolean);
+    return partes.join(" ");
+  }
+  DET["ruta.albumes"] = () => {
+    const todos = recuerdos(), anios = [...new Set(todos.map(r => r.f.slice(0, 4)))].sort().reverse(), vs = viajes(), ts = temas();
+    const fila = (alc, icono, titulo, sub) => `<button class="alb-fila" data-sel="album:${esc(alc)}"><span class="alb-fila-ic">${ic(icono)}</span><span><b>${esc(titulo)}</b><small>${esc(sub)}</small></span>${ic("der")}</button>`;
+    const cuenta = rs => `${rs.length} ${rs.length === 1 ? "recuerdo" : "recuerdos"} · ${rs.reduce((s, r) => s + (r.fotos || []).length, 0)} fotos`;
+    return cab(av(ic("cuadricula"), "var(--burdeos)"), "Mis álbumes", "Por tema, por viaje o por año") + cuerpo(
+      hoja(`<div class="cab-lista-btn"><h3 class="alb-h" style="margin:0">Por tema</h3><button class="btn mini oro" data-acc="albTema" data-arg="">${ic("mas")} Crear álbum</button></div>
+        <p class="suave" style="margin:6px 0 10px;font-size:13px">Un álbum que junta recuerdos de varios años: los cumpleaños de Miguel de 0 a 23 años, tu cumbre, tus metas, lugares, ideas…</p>
+        ${ts.length ? ts.map(alc => fila(alc, "cuadricula", cfg(alc).nombre, `${criterioTxt(cfg(alc))} · ${cuenta(delAlcance(alc))}`)).join("") : `<p class="vacio-mini">Aún no has creado álbumes por tema.</p>`}`) +
+      hoja(`<h3 class="alb-h">Viajes</h3>${vs.length ? vs.map(v => fila("v:" + v, "avion", v, `${rangoAnios(delAlcance("v:" + v))} · ${cuenta(delAlcance("v:" + v))}`)).join("") : `<p class="vacio-mini">Cuando un recuerdo tenga «Viaje», aparece aquí su álbum.</p>`}`) +
+      hoja(`<h3 class="alb-h">Por año</h3>${anios.length ? anios.map(a => fila(a, "foto", `Álbum ${a}`, cuenta(delAlcance(a)))).join("") : `<p class="vacio-mini">Aún no hay recuerdos.</p>`}
+        <button class="btn mini" data-acc="albNuevo" data-arg="${iso(hoyFecha())}" style="margin-top:10px">${ic("mas")} Agregar recuerdo</button>`), "max-width:860px");
+  };
+  /** Crear (o cambiar) un álbum por tema: su nombre y qué recuerdos reúne */
+  ACC.albTema = (_, alc) => {
+    const nuevo = !alc, c = nuevo ? {} : cfg(alc);
+    document.getElementById("dlgTema")?.remove();
+    const d = document.createElement("dialog"); d.id = "dlgTema"; d.className = "dlg-inf dlg-alb";
+    const lista = (id, xs) => `<datalist id="${id}">${xs.map(x => `<option value="${esc(x)}">`).join("")}</datalist>`;
+    d.innerHTML = `<form method="dialog" class="alb-form"><h3>${nuevo ? "Nuevo álbum por tema" : "Cambiar el álbum"}</h3>
+      <p class="suave">Elige qué recuerdos reúne. Puedes dejar en blanco lo que no importe.</p>
+      <div class="chips alb-ideas">${[["Cumpleaños de…", "CUMPLE"], ["Un viaje", "VIAJE"], ["Mi cumbre", "CUMBRE"], ["Mis propósitos", "PROPOSITO"], ["Mis metas", "META"], ["Lugares", "LUGAR"], ["Ideas", "IDEA"], ["La familia", "FAMILIA"], ["Primeras veces", "PRIMERA"], ["Logros", "LOGRO"]].map(([n, o]) => `<button type="button" class="chip" data-idea="${o}">${n}</button>`).join("")}</div>
+      ${campo("Nombre del álbum", `<input name="nombre" maxlength="80" required value="${esc(c.nombre || "")}" placeholder="Cumpleaños de Miguel">`)}
+      <div class="form-2">${campo("Tema", `<select name="oc"><option value="">Todos</option>${OCASIONES.filter(o => o[0]).map(([k, n]) => `<option value="${k}" ${c.oc === k ? "selected" : ""}>${n}</option>`).join("")}</select>`)}
+        ${campo("De quién", `<input name="per" list="albTP" maxlength="80" value="${esc(c.per || "")}" placeholder="Miguel">`)}</div>
+      ${campo("Viaje", `<input name="vi" list="albTV" maxlength="80" value="${esc(c.vi || "")}" placeholder="Viaje a México">`)}
+      <div class="form-2">${campo("Desde el año", `<input name="ad" type="number" inputmode="numeric" min="1900" max="2200" value="${esc(c.ad || "")}" placeholder="2003">`)}${campo("Hasta el año", `<input name="ah" type="number" inputmode="numeric" min="1900" max="2200" value="${esc(c.ah || "")}" placeholder="${hoyFecha().getFullYear()}">`)}</div>
+      ${lista("albTP", personas())}${lista("albTV", viajes())}
+      <p class="alb-error" role="alert"></p>
+      <div class="botones">${nuevo ? "" : `<button class="btn peligro" value="borrar" type="submit" formnovalidate style="margin-right:auto">${ic("borrar")} Quitar álbum</button>`}<button class="btn" value="cancelar" type="submit" formnovalidate>Cancelar</button><button class="btn lleno" value="ok" type="submit">${nuevo ? "Crear álbum" : "Guardar"}</button></div></form>`;
+    d.querySelector(".alb-ideas").addEventListener("click", e => { const b = e.target.closest("[data-idea]"); if (!b) return; d.querySelector('[name="oc"]').value = b.dataset.idea; const n = d.querySelector('[name="nombre"]'); if (!n.value) { n.value = b.textContent.replace("…", " "); n.focus(); } });
+    d.addEventListener("close", () => {
+      const fd = new FormData(d.querySelector("form")), v = d.returnValue;
+      if (v === "ok") {
+        const id = nuevo ? "t:" + nuevoId() : alc, x = {};
+        ["nombre", "oc", "per", "vi", "ad", "ah"].forEach(k => { x[k] = String(fd.get(k) || "").trim(); });
+        guardarCfg(id, x); toast(nuevo ? "Álbum creado" : "Álbum actualizado"); ir("ruta", "album:" + id);
+      } else if (v === "borrar") {
+        const antes = respuesta("albcfg#" + alc); responder(WB, "albcfg#" + alc, ""); ir("ruta", "albumes");
+        toast("Quitaste el álbum (tus recuerdos siguen ahí)", { accion: "Deshacer", alHacer: () => { responder(WB, "albcfg#" + alc, antes); ir("ruta", "album:" + alc); } });
+      }
+      d.remove();
+    });
+    document.body.append(d); d.showModal();
+  };
+  /* Entrada en Mi ruta (debajo de «Libro de cumbres») */
+  { const base = LISTAS.ruta; LISTAS.ruta = (...a) => {
+      const h = base(...a); if (estado.filtro !== "todo") return h;
+      const n = recuerdos().length + temas().length;
+      return h.replace('<div class="items">', `<div class="items">${item("albumes", av(ic("cuadricula"), "var(--burdeos)"), "Mis álbumes", "", "Por tema, por viaje o por año", n ? `<span class="badge suave">${recuerdos().length}</span>` : "")}`);
+    }; }
 
   /* ---------- Armar el álbum ---------- */
   let LOGO = null;
@@ -178,7 +249,7 @@
   const FORMATOS = [["CUADRADO", "Cuadrado", "21 × 21 cm · el clásico"], ["VERTICAL", "Vertical", "21 × 28 cm · para fotos del celular tomadas de pie"]];
   /** Los datos que recibe el motor: recuerdos del alcance (y publicaciones del año, si se quiere) con sus enlaces */
   async function datosAlbum(alc) {
-    const c = cfg(alc), p = perfil(), esViaje = alc.startsWith("v:");
+    const c = cfg(alc), p = perfil(), esViaje = alc.startsWith("v:"), tema = esTema(alc);
     const ex = new Set(c.ex || []), exf = new Set(c.exf || []), enRango = f => (!c.de || f >= c.de) && (!c.a || f <= c.a);
     let rs = delAlcance(alc).filter(r => !ex.has(r.id) && enRango(r.f));
     if (c.per) rs = rs.filter(r => String(r.p || "").split(",").map(s => s.trim()).includes(c.per));
@@ -186,56 +257,66 @@
     rutas.forEach((r, i) => { u[r] = us[i]; });
     const lista = rs.map(r => ({ id: r.id, fecha: r.f, fin: r.h, ocasion: r.o, titulo: r.t, nota: r.n, lugar: r.l, viaje: esViaje ? null : r.v, ly: r.ly,
       fotos: (r.fotos || []).filter(f => u[f.r] && !exf.has(f.r)).map(f => ({ src: u[f.r], w: f.w, h: f.h })) }));
-    if (!esViaje && c.pub !== false) {
+    if (esAnio(alc) && c.pub !== false) {
       if (!estado.misPosts && typeof cargarMisPosts === "function") await cargarMisPosts();
       for (const x of postsDe(alc)) {
         if (ex.has("post:" + x.id) || !enRango(iso(new Date(x.creadoEn)))) continue;
         const srcs = fotosPost(x).filter(u => !exf.has(u));
         if (!srcs.length && !x.texto) continue;
         const fotos = await Promise.all(srcs.slice(0, 8).map(src => new Promise(ok => { const i = new Image(); i.onload = () => ok({ src, w: i.naturalWidth, h: i.naturalHeight }); i.onerror = () => ok(null); i.src = src; })));
-        lista.push({ id: "post:" + x.id, fecha: iso(new Date(x.creadoEn)), titulo: x.metaTitulo || "", nota: x.texto || "", fotos: fotos.filter(Boolean) });
+        const tx = (c.txt || {})["post:" + x.id] || {};
+        lista.push({ id: "post:" + x.id, fecha: iso(new Date(x.creadoEn)), titulo: tx.t ?? x.metaTitulo ?? "", nota: tx.n ?? x.texto ?? "", fotos: fotos.filter(Boolean) });
       }
     }
     const nombre = (c.per || p.nombre || "").split(" ")[0];
     const tapa = c.tapa && u[c.tapa] ? (() => { const r = rs.flatMap(x => x.fotos || []).find(f => f.r === c.tapa); return { src: u[c.tapa], w: r?.w, h: r?.h }; })() : null;
     return {
       diseno: c.d || (esViaje ? "EXPEDICION" : "ANTIGUO"), formato: c.fo || "CUADRADO", logo: await logoSR(), idioma: "es", soloViaje: esViaje, portadaFoto: tapa,
-      titulo: c.ti || (esViaje ? alc.slice(2) : nombre ? `El ascenso de ${nombre}` : `Mi ascenso ${alc}`),
-      subtitulo: c.su || (esViaje ? (rs.length ? String(rs[rs.length - 1].f).slice(0, 4) : "") : alc), frase: c.fr || "", carta: c.ca || "", firma: c.fi || "",
-      tx: { ocasiones: Object.fromEntries(OCASIONES.filter(o => o[0])), expedicion: "Expedición", resumen: "Resumen", anioLugares: esViaje ? alc.slice(2) : `${alc} en lugares`, dias: "días", lugares: "lugares", fotos: "fotos", recuerdos: "recuerdos", viaje: "viaje", viajes: "viajes",
-        aMano: "Para escribir a mano", lema: "Tu vida es la montaña. Cada día es un paso.", marca: "SuRoute · Ruta a la Cima", metodo: "Método Ruta a la Cima", pagina: "Página", paginas: "Páginas", de: "de", anterior: "Anterior", siguiente: "Siguiente" },
+      titulo: c.ti || (esViaje || tema ? nombreAlc(alc) : nombre ? `El ascenso de ${nombre}` : `Mi ascenso ${alc}`),
+      subtitulo: c.su || (esViaje || tema ? rangoAnios(rs) : alc), frase: c.fr || "", carta: c.ca || "", firma: c.fi || "",
+      tx: { ocasiones: Object.fromEntries(OCASIONES.filter(o => o[0])), expedicion: c.exp || "Expedición", resumen: c.res || "Resumen", anioLugares: c.lug || (esViaje || tema ? nombreAlc(alc) : `${alc} en lugares`), dias: "días", lugares: "lugares", fotos: "fotos", recuerdos: "recuerdos", viaje: "viaje", viajes: "viajes",
+        aMano: c.mano || "Para escribir a mano", lema: c.lema || "Tu vida es la montaña. Cada día es un paso.", marca: "SuRoute · Ruta a la Cima", metodo: "Método Ruta a la Cima", pagina: "Página", paginas: "Páginas", de: "de", anterior: "Anterior", siguiente: "Siguiente" },
       recuerdos: lista
     };
   }
 
   DET["ruta.album"] = arg => {
-    const alc = String(arg || hoyFecha().getFullYear()), c = cfg(alc), esViaje = alc.startsWith("v:"), rs = delAlcance(alc), anio = esViaje ? (rs[0]?.f || "").slice(0, 4) : alc;
-    const nFotos = rs.reduce((s, r) => s + (r.fotos || []).length, 0), nPosts = esViaje || c.pub === false ? 0 : postsDe(alc).length;
+    const alc = String(arg || hoyFecha().getFullYear()), c = cfg(alc), esViaje = alc.startsWith("v:"), tema = esTema(alc), rs = delAlcance(alc), anio = esAnio(alc) ? alc : (rs[0]?.f || "").slice(0, 4);
+    const nFotos = rs.reduce((s, r) => s + (r.fotos || []).length, 0), nPosts = !esAnio(alc) || c.pub === false ? 0 : postsDe(alc).length;
     const dis = c.d || (esViaje ? "EXPEDICION" : "ANTIGUO"), pers = personas(), est = estado.albArmar || {};
     const fotosTapa = rs.flatMap(r => r.fotos || []).slice(0, 24);
-    return cab(av(ic(esViaje ? "avion" : "foto"), "var(--burdeos)"), esViaje ? alc.slice(2) : `Álbum ${alc}`, "Arma, mira y pide tu álbum impreso") + cuerpo(
-      `<div class="migas"><button data-sel="puntos">Mi vida en años</button> › ${anio ? `<button data-sel="a:${anio}">${anio}</button> › ` : ""}<span>Álbum</span></div>` +
+    return cab(av(ic(esViaje ? "avion" : tema ? "cuadricula" : "foto"), "var(--burdeos)"), nombreAlc(alc), "Arma, mira y pide tu álbum impreso",
+        tema ? `<button class="rb" data-acc="albTema" data-arg="${esc(alc)}" aria-label="Cambiar qué reúne este álbum" title="Cambiar qué reúne este álbum">${ic("editar")}</button>` : "") + cuerpo(
+      `<div class="migas"><button data-sel="albumes">Mis álbumes</button> › ${esAnio(alc) ? `<button data-sel="a:${anio}">${anio}</button> › ` : ""}<span>${esc(nombreAlc(alc))}</span></div>` +
+      (tema ? `<p class="alb-criterio">${ic("info")} ${esc(criterioTxt(c))}</p>` : "") +
       `<div class="alb-armar"><div class="alb-col">` +
       hoja(`<h3 class="alb-h">Formato</h3><div class="alb-formatos" role="radiogroup" aria-label="Formato del álbum">${FORMATOS.map(([k, n, x]) =>
         `<button role="radio" aria-checked="${(c.fo || "CUADRADO") === k}" class="alb-fo alb-fo-${k}" data-acc="albCfg" data-arg="${esc(alc)}|fo|${k}"><i aria-hidden="true"></i><span><b>${n}</b><small>${x}</small></span></button>`).join("")}</div>`) +
       hoja(`<h3 class="alb-h">Diseño</h3><div class="alb-disenos" role="radiogroup" aria-label="Diseño del álbum">${DISENOS.map(([k, n, s]) =>
         `<button role="radio" aria-checked="${dis === k}" class="alb-dis alb-dis-${k}" data-acc="albCfg" data-arg="${esc(alc)}|d|${k}"><span class="alb-dis-tapa" aria-hidden="true"><i></i></span><b>${n}</b><small>${s}</small></button>`).join("")}</div>`) +
       hoja(`<h3 class="alb-h">Portada y textos</h3><div class="form">
-        ${campo("Título", `<input data-alb-cfg="${esc(alc)}|ti" maxlength="80" value="${esc(c.ti || "")}" placeholder="${esc(esViaje ? alc.slice(2) : "El ascenso de Tomás")}">`)}
-        ${campo("Subtítulo de la portada", `<input data-alb-cfg="${esc(alc)}|su" maxlength="60" value="${esc(c.su || "")}" placeholder="${esc(esViaje ? anio : alc)}">`)}
+        ${campo("Título", `<input data-alb-cfg="${esc(alc)}|ti" maxlength="80" value="${esc(c.ti || "")}" placeholder="${esc(esViaje || tema ? nombreAlc(alc) : "El ascenso de Tomás")}">`)}
+        ${campo("Subtítulo de la portada", `<input data-alb-cfg="${esc(alc)}|su" maxlength="60" value="${esc(c.su || "")}" placeholder="${esc(esAnio(alc) ? alc : rangoAnios(rs))}">`)}
         ${campo(esViaje ? "Frase del viaje" : "La frase del año", `<input data-alb-cfg="${esc(alc)}|fr" maxlength="120" value="${esc(c.fr || "")}" placeholder="${esViaje ? "El viaje en que caminamos el Camino Real" : "El año en que aprendió a montar bicicleta"}">`)}
         ${campo("Carta de cierre", `<textarea data-alb-cfg="${esc(alc)}|ca" rows="4" maxlength="1500" placeholder="Querido Tomás: este año subiste más alto de lo que creías…">${esc(c.ca || "")}</textarea>`)}
         ${campo("Firma", `<input data-alb-cfg="${esc(alc)}|fi" maxlength="60" value="${esc(c.fi || "")}" placeholder="Papá y mamá">`)}</div>
+        <details class="alb-mas"><summary>Más textos del álbum</summary><div class="form">
+          ${campo("Lema de la contraportada", `<input data-alb-cfg="${esc(alc)}|lema" maxlength="120" value="${esc(c.lema || "")}" placeholder="Tu vida es la montaña. Cada día es un paso.">`)}
+          ${campo("Página para escribir a mano", `<input data-alb-cfg="${esc(alc)}|mano" maxlength="60" value="${esc(c.mano || "")}" placeholder="Para escribir a mano">`)}
+          ${campo("Encabezado de cada viaje", `<input data-alb-cfg="${esc(alc)}|exp" maxlength="40" value="${esc(c.exp || "")}" placeholder="Expedición">`)}
+          ${campo("Encabezado del resumen", `<input data-alb-cfg="${esc(alc)}|res" maxlength="40" value="${esc(c.res || "")}" placeholder="Resumen">`)}
+          ${campo("Título del resumen", `<input data-alb-cfg="${esc(alc)}|lug" maxlength="80" value="${esc(c.lug || "")}" placeholder="${esc(esAnio(alc) ? `${alc} en lugares` : nombreAlc(alc))}">`)}
+        </div><p class="suave" style="font-size:12.5px;margin:8px 0 0">Los textos de cada recuerdo se cambian con «Editar» en Contenido.</p></details>
         ${fotosTapa.length ? `<p class="alb-sub">Foto de portada</p><div class="alb-tapas"><button class="alb-tapa${!c.tapa ? " sel" : ""}" data-acc="albCfg" data-arg="${esc(alc)}|tapa|" aria-pressed="${!c.tapa}">${ic("cumbre")}<span>Montaña</span></button>${fotosTapa.map(f =>
           `<button class="alb-tapa${c.tapa === f.r ? " sel" : ""}" data-acc="albCfg" data-arg="${esc(alc)}|tapa|${esc(f.r)}" aria-pressed="${c.tapa === f.r}" aria-label="Usar esta foto en la portada"><img data-alb-ruta="${esc(f.r)}" alt=""></button>`).join("")}</div>` : ""}`) +
       hoja(`<h3 class="alb-h">Qué entra</h3>
-        ${esViaje ? "" : `<label class="check"><input type="checkbox" data-acc-change="albPub" data-arg="${esc(alc)}" ${c.pub !== false ? "checked" : ""}><span>Incluir mis publicaciones de ${esc(alc)} con fotos o texto</span></label>`}
+        ${!esAnio(alc) ? "" : `<label class="check"><input type="checkbox" data-acc-change="albPub" data-arg="${esc(alc)}" ${c.pub !== false ? "checked" : ""}><span>Incluir mis publicaciones de ${esc(alc)} con fotos o texto</span></label>`}
         ${pers.length ? `<p class="alb-sub">Solo los recuerdos de</p><div class="chips"><button class="chip" data-acc="albCfg" data-arg="${esc(alc)}|per|" aria-pressed="${!c.per}">Todos</button>${pers.map(x => `<button class="chip" data-acc="albCfg" data-arg="${esc(alc)}|per|${esc(x)}" aria-pressed="${c.per === x}">${esc(x)}</button>`).join("")}</div>` : ""}
         <p class="alb-sub">Solo estas fechas (opcional)</p>
         <div class="form-2">${campo("Desde", `<input type="date" data-alb-cfg="${esc(alc)}|de" value="${esc(c.de || "")}">`)}${campo("Hasta", `<input type="date" data-alb-cfg="${esc(alc)}|a" value="${esc(c.a || "")}">`)}</div>
         <p class="suave" style="margin:10px 0 0">${rs.length} ${rs.length === 1 ? "recuerdo" : "recuerdos"} · ${nFotos} fotos${nPosts ? ` · ${nPosts} publicaciones` : ""}</p>
         <button class="btn mini" data-acc="albNuevo" data-arg="${esc(rs[0]?.f || (anio ? anio + "-01-01" : ""))}" style="margin-top:10px">${ic("mas")} Agregar recuerdo</button>`) +
-      contenidoHtml(alc, c, rs, esViaje) +
+      contenidoHtml(alc, c, rs, !esAnio(alc)) +
       `</div><div class="alb-col alb-col-der">` +
       hoja(`<h3 class="alb-h">Tu álbum</h3><div class="alb-resumen" data-alb-resumen="${esc(alc)}"><p class="suave">Contando páginas…</p></div>
         <div class="alb-botones"><button class="btn lleno" data-acc="albRevista" data-arg="${esc(alc)}">${ic("ojo")} Vista previa</button></div>
@@ -250,13 +331,13 @@
   function contenidoHtml(alc, c, rs, esViaje) {
     const ex = new Set(c.ex || []), exf = new Set(c.exf || []);
     const items = rs.map(r => ({ id: r.id, f: r.f, t: r.t || OCASIONES.find(o => o[0] === r.o)?.[1] || "Recuerdo", sub: [r.l, r.v].filter(Boolean).join(" · "), fotos: (r.fotos || []).map(f => ({ k: f.r, img: `<img data-alb-ruta="${esc(f.r)}" alt="">` })), editable: true }));
-    if (!esViaje && c.pub !== false) postsDe(alc).forEach(x => items.push({ id: "post:" + x.id, f: iso(new Date(x.creadoEn)), t: x.metaTitulo || (x.texto || "").slice(0, 60) || "Publicación", sub: "Publicación", fotos: fotosPost(x).map(u => ({ k: u, img: `<img src="${esc(u)}" alt="" loading="lazy">` })) }));
+    if (!esViaje && c.pub !== false) postsDe(alc).forEach(x => { const tx = (c.txt || {})["post:" + x.id] || {}; items.push({ id: "post:" + x.id, f: iso(new Date(x.creadoEn)), t: tx.t || x.metaTitulo || (x.texto || "").slice(0, 60) || "Publicación", sub: "Publicación", post: true, fotos: fotosPost(x).map(u => ({ k: u, img: `<img src="${esc(u)}" alt="" loading="lazy">` })) }); });
     items.sort((a, b) => (a.f < b.f ? -1 : a.f > b.f ? 1 : 0));
     if (!items.length) return "";
     return hoja(`<h3 class="alb-h">Contenido</h3><p class="suave" style="margin:-6px 0 10px;font-size:13px">Marca qué entra en el álbum. Toca una foto para sacarla o volver a meterla.</p>
       <div class="alb-cont">${items.map(x => { const fuera = ex.has(x.id); return `<div class="alb-item${fuera ? " fuera" : ""}">
         <div class="alb-item-cab"><label class="check"><input type="checkbox" data-acc-change="albIncluir" data-arg="${esc(alc)}|${esc(x.id)}" ${fuera ? "" : "checked"}><span><b>${esc(x.t)}</b><small>${esc(deIso(x.f).toLocaleDateString("es", { day: "numeric", month: "short", year: "numeric" }))}${x.sub ? " · " + esc(x.sub) : ""}</small></span></label>
-        ${x.editable ? `<button class="btn mini" data-acc="albEditar" data-arg="${esc(x.id)}">${ic("editar")} Editar</button>` : ""}</div>
+        ${x.editable ? `<button class="btn mini" data-acc="albEditar" data-arg="${esc(x.id)}">${ic("editar")} Editar</button>` : x.post ? `<button class="btn mini" data-acc="albTxtPost" data-arg="${esc(alc)}|${esc(x.id)}">${ic("editar")} Editar</button>` : ""}</div>
         ${x.fotos.length && !fuera ? `<div class="alb-item-fotos">${x.fotos.map(f => `<button class="alb-ft${exf.has(f.k) ? " fuera" : ""}" data-acc="albFoto" data-arg="${esc(alc)}|${esc(f.k)}" aria-pressed="${!exf.has(f.k)}" aria-label="${exf.has(f.k) ? "Volver a meter esta foto" : "Sacar esta foto del álbum"}">${f.img}${exf.has(f.k) ? ic("ojoNo") : ""}</button>`).join("")}</div>` : ""}</div>`; }).join("")}</div>`);
   }
   const ESTADO_PEDIDO = { NUEVO: "Recibido", COTIZADO: "Cotizado", PAGADO: "Pagado", EN_IMPRENTA: "En la imprenta", ENVIADO: "Enviado", ENTREGADO: "Entregado", CANCELADO: "Cancelado" };
@@ -275,6 +356,24 @@
   { const base = pintarDetalle; pintarDetalle = (...a) => { const r = base(...a); if (String(estado.sel || "").startsWith("album:")) { pintarResumen(); if (!estado.albArmar?.pedidos && Store.nube) cargarPedidos(); } return r; }; }
 
   ACC.albCfg = (_, arg) => { const [alc, k, ...v] = String(arg).split("|"); guardarCfg(alc, { [k]: v.join("|") }); pintarDetalle(); };
+  /** El título y el texto con que entra una publicación en este álbum (la publicación no cambia) */
+  ACC.albTxtPost = (_, arg) => {
+    const [alc, ...r] = String(arg).split("|"), id = r.join("|"), x = postsDe(alc).find(p => "post:" + p.id === id); if (!x) return;
+    const c = cfg(alc), tx = (c.txt || {})[id] || {};
+    document.getElementById("dlgTxt")?.remove();
+    const d = document.createElement("dialog"); d.id = "dlgTxt"; d.className = "dlg-inf dlg-alb";
+    d.innerHTML = `<form method="dialog" class="alb-form"><h3>Textos en el álbum</h3><p class="suave">Solo cambian en este álbum; tu publicación queda igual.</p>
+      ${campo("Título", `<input name="t" maxlength="120" value="${esc(tx.t ?? x.metaTitulo ?? "")}">`)}
+      ${campo("Texto", `<textarea name="n" rows="4" maxlength="600">${esc(tx.n ?? x.texto ?? "")}</textarea>`)}
+      <div class="botones"><button class="btn" value="original" type="submit" style="margin-right:auto">Volver al original</button><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit">Guardar</button></div></form>`;
+    d.addEventListener("close", () => {
+      const fd = new FormData(d.querySelector("form")), txt = { ...(cfg(alc).txt || {}) };
+      if (d.returnValue === "ok") txt[id] = { t: String(fd.get("t")).trim(), n: String(fd.get("n")).trim() };
+      else if (d.returnValue === "original") delete txt[id]; else { d.remove(); return; }
+      guardarCfg(alc, { txt }); pintarDetalle(); d.remove();
+    });
+    document.body.append(d); d.showModal();
+  };
   const alternar = (xs, v) => xs.includes(v) ? xs.filter(x => x !== v) : [...xs, v];
   ACC.albIncluir = (el, arg) => { const [alc, ...r] = String(arg).split("|"), id = r.join("|"); guardarCfg(alc, { ex: alternar(cfg(alc).ex || [], id) }); pintarDetalle(); };
   ACC.albFoto = (_, arg) => { const [alc, ...r] = String(arg).split("|"), k = r.join("|"); guardarCfg(alc, { exf: alternar(cfg(alc).exf || [], k) }); pintarDetalle(); };
@@ -339,7 +438,7 @@
       if (e.submitter?.value !== "ok") return;
       e.preventDefault();
       const fd = new FormData(e.target), err = d.querySelector(".alb-error"), c = cfg(alc);
-      const fila = { user_id: Store.nube.dueno, titulo: (c.ti || (alc.startsWith("v:") ? alc.slice(2) : `Álbum ${alc}`)).slice(0, 140), alcance: alc.slice(0, 140), diseno: c.d || (alc.startsWith("v:") ? "EXPEDICION" : "ANTIGUO"),
+      const fila = { user_id: Store.nube.dueno, titulo: (c.ti || nombreAlc(alc)).slice(0, 140), alcance: alc.slice(0, 140), diseno: c.d || (alc.startsWith("v:") ? "EXPEDICION" : "ANTIGUO"),
         formato: c.fo || "CUADRADO", edicion: fd.get("edicion"), papel: fd.get("papel"), paginas: Math.max(2, u?.paginas || 2), copias: Math.min(20, Math.max(1, Number(fd.get("copias")) || 1)),
         nombre: String(fd.get("nombre")).trim(), telefono: String(fd.get("telefono")).trim(), ciudad: String(fd.get("ciudad")).trim(), notas: String(fd.get("notas") || "").trim() || null };
       if (fila.telefono.replace(/\D/g, "").length < 7) { err.textContent = "Escribe un número de WhatsApp válido."; return; }

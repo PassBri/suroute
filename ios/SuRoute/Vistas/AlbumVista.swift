@@ -1,0 +1,796 @@
+import SwiftUI
+import PhotosUI
+import WebKit
+import Supabase
+
+/// Álbum (igual que la web, web/js/67-album.js, y Android, ui/album/Album.kt): recuerdos privados por fecha y viaje,
+/// armar el álbum del año o de un viaje (formato, diseño, portada, textos y qué entra, foto por foto), vista previa tipo
+/// revista, PDF a tamaño real y pedido impreso. Las páginas las arma el mismo motor de la web (assets/album/album.js).
+/// Datos: respuestas del cuaderno "album" (alb#<id> y albcfg#<alcance>, JSON); fotos en el depósito privado "album"
+/// (<cuenta>/alb-…jpg) o, sin cuenta, en el teléfono ("local:alb-…jpg").
+struct FotoAlb: Hashable { var r: String; var w: Int; var h: Int }
+struct Recuerdo: Identifiable, Hashable {
+    var id: String; var f: String; var h = ""; var o = ""; var t = ""; var l = ""; var v = ""; var p = ""; var n = ""; var ly = ""; var c: Int64 = 0
+    var fotos: [FotoAlb] = []
+    var personas: [String] { p.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty } }
+    func json() -> String {
+        var o: [String: Any] = ["f": f, "c": c]
+        for (k, x) in [("h", h), ("o", self.o), ("t", t), ("l", l), ("v", v), ("p", p), ("n", n), ("ly", ly)] where !x.isEmpty && !(k == "ly" && x == "AUTO") { o[k] = x.trimmingCharacters(in: .whitespacesAndNewlines) }
+        o["fotos"] = fotos.map { ["r": $0.r, "w": $0.w, "h": $0.h] }
+        return (try? JSONSerialization.data(withJSONObject: o, options: [.sortedKeys])).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
+    }
+    static func de(_ id: String, _ valor: String) -> Recuerdo? {
+        guard let d = valor.data(using: .utf8), let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any], let f = o["f"] as? String, !f.isEmpty else { return nil }
+        func s(_ k: String) -> String { o[k] as? String ?? "" }
+        let fotos = (o["fotos"] as? [[String: Any]] ?? []).compactMap { x -> FotoAlb? in
+            guard let r = x["r"] as? String else { return nil }
+            return FotoAlb(r: r, w: (x["w"] as? NSNumber)?.intValue ?? 0, h: (x["h"] as? NSNumber)?.intValue ?? 0)
+        }
+        return Recuerdo(id: id, f: f, h: s("h"), o: s("o"), t: s("t"), l: s("l"), v: s("v"), p: s("p"), n: s("n"), ly: s("ly"), c: (o["c"] as? NSNumber)?.int64Value ?? 0, fotos: fotos)
+    }
+    static func nuevo(_ fecha: String) -> Recuerdo { Recuerdo(id: String(Int64(Date().timeIntervalSince1970 * 1000)), f: fecha) }
+}
+
+@MainActor
+enum Album {
+    static let wb = "album", minFotos = 5
+    static let ocasiones = [("", "alb_oc_ninguna"), ("CUMPLE", "alb_oc_cumple"), ("COLEGIO", "alb_oc_colegio"), ("PRIMERA", "alb_oc_primera"), ("LOGRO", "alb_oc_logro"),
+                            ("FAMILIA", "alb_oc_familia"), ("CELEBRACION", "alb_oc_celebracion"), ("VIAJE", "alb_oc_viaje"),
+                            ("PROPOSITO", "alb_oc_proposito"), ("META", "alb_oc_meta"), ("CUMBRE", "alb_oc_cumbre"), ("IDEA", "alb_oc_idea"), ("LUGAR", "alb_oc_lugar"), ("OTRO", "alb_oc_otro")]
+    static let layouts = [("AUTO", "alb_ly_auto"), ("COMPLETA", "alb_ly_completa"), ("UNA", "alb_ly_una")]
+    static let disenos = [("ANTIGUO", "alb_d_antiguo", "alb_d_antiguo_d", 0xEFE6D3), ("BLANCO", "alb_d_blanco", "alb_d_blanco_d", 0xFFFFFF),
+                          ("PASTEL", "alb_d_pastel", "alb_d_pastel_d", 0xF4E4E1), ("EXPEDICION", "alb_d_expedicion", "alb_d_expedicion_d", 0xC9A97C)]
+    static let ediciones = [("ESENCIAL", "alb_ed_esencial", "alb_ed_esencial_d", ["MATE"]), ("CUMBRE", "alb_ed_cumbre", "alb_ed_cumbre_d", ["MATE", "BRILLANTE"]),
+                            ("LEGADO", "alb_ed_legado", "alb_ed_legado_d", ["FOTOGRAFICO", "ALGODON"])]
+    static let papeles = ["MATE": "alb_pa_mate", "BRILLANTE": "alb_pa_brillante", "FOTOGRAFICO": "alb_pa_foto", "ALGODON": "alb_pa_algodon"]
+
+    static func todos(_ a: Almacen) -> [Recuerdo] {
+        a.lista("respuesta").compactMap { d -> Recuerdo? in
+            let k = d.t("clave"); guard k.hasPrefix("alb#") else { return nil }
+            let v = d.t("valor"); return v.isEmpty ? nil : Recuerdo.de(String(k.dropFirst(4)), v)
+        }.sorted { $0.f > $1.f }
+    }
+    /// Un álbum es de un año ("2026"), de un viaje ("v:Nombre") o de un tema ("t:<id>", con sus filtros: tema, persona, viaje y años)
+    static func delAlcance(_ a: Almacen, _ alc: String) -> [Recuerdo] {
+        if alc.hasPrefix("v:") { return todos(a).filter { $0.v == String(alc.dropFirst(2)) } }
+        if alc.hasPrefix("t:") {
+            let c = cfg(a, alc), oc = texto(c, "oc"), vi = texto(c, "vi"), ad = texto(c, "ad"), ah = texto(c, "ah"), per = texto(c, "per")
+            return todos(a).filter { r in (oc.isEmpty || r.o == oc) && (vi.isEmpty || r.v == vi) && (ad.isEmpty || String(r.f.prefix(4)) >= ad) && (ah.isEmpty || String(r.f.prefix(4)) <= ah) && (per.isEmpty || r.personas.contains(per)) }
+        }
+        return todos(a).filter { $0.f.hasPrefix(alc) }
+    }
+    static func esAnio(_ alc: String) -> Bool { alc.count == 4 && alc.allSatisfy(\.isNumber) }
+    static func nombre(_ a: Almacen, _ alc: String) -> String {
+        if alc.hasPrefix("v:") { return String(alc.dropFirst(2)) }
+        if alc.hasPrefix("t:") { let n = texto(cfg(a, alc), "nombre"); return n.isEmpty ? L("alb_mis") : n }
+        return L("alb_armar_t", alc)
+    }
+    static func temas(_ a: Almacen) -> [String] {
+        a.lista("respuesta").compactMap { d -> String? in let k = d.t("clave"); guard k.hasPrefix("albcfg#t:"), !d.t("valor").isEmpty else { return nil }; return String(k.dropFirst(7)) }
+            .filter { !texto(cfg(a, $0), "nombre").isEmpty }.sorted()
+    }
+    static func rangoAnios(_ rs: [Recuerdo]) -> String { let x = rs.map { String($0.f.prefix(4)) }.sorted(); guard let p = x.first, let u = x.last else { return "" }; return p == u ? p : "\(p) – \(u)" }
+    static func cfg(_ a: Almacen, _ alc: String) -> [String: Any] {
+        guard let d = a.respuesta("albcfg#\(alc)").data(using: .utf8), let o = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { return [:] }
+        return o
+    }
+    static func texto(_ c: [String: Any], _ k: String) -> String { c[k] as? String ?? "" }
+    static func lista(_ c: [String: Any], _ k: String) -> Set<String> { Set(c[k] as? [String] ?? []) }
+    static func poner(_ a: Almacen, _ alc: String, _ k: String, _ v: Any) {
+        var c = cfg(a, alc); c[k] = v
+        if let d = try? JSONSerialization.data(withJSONObject: c, options: [.sortedKeys]), let s = String(data: d, encoding: .utf8) { a.responder(wb, "albcfg#\(alc)", s) }
+    }
+    static func alternar(_ a: Almacen, _ alc: String, _ k: String, _ valor: String) {
+        var xs = Array(lista(cfg(a, alc), k)); if let i = xs.firstIndex(of: valor) { xs.remove(at: i) } else { xs.append(valor) }
+        poner(a, alc, k, xs)
+    }
+    static func guardar(_ a: Almacen, _ r: Recuerdo, antes: Recuerdo?) {
+        a.responder(wb, "alb#\(r.id)", r.json())
+        antes?.fotos.filter { f in !r.fotos.contains { $0.r == f.r } }.forEach { quitar($0.r) }
+    }
+    static func borrar(_ a: Almacen, _ r: Recuerdo) { a.responder(wb, "alb#\(r.id)", ""); r.fotos.forEach { quitar($0.r) } }
+
+    /* ---------- Fotos ---------- */
+    static var biblioteca: URL { FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0] }
+    private static func dir(_ n: String) -> URL {
+        let base = n == "local" ? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0] : FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+        let u = base.appendingPathComponent("album", isDirectory: true); try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true); return u
+    }
+    static func archivo(_ ruta: String) -> URL {
+        ruta.hasPrefix("local:") ? dir("local").appendingPathComponent(String(ruta.dropFirst(6))) : dir("cache").appendingPathComponent((ruta as NSString).lastPathComponent)
+    }
+    /// El archivo de la foto en el teléfono (si es de la nube, se baja una vez y queda guardado)
+    static func asegurar(_ ruta: String) async -> URL? {
+        let u = archivo(ruta)
+        if FileManager.default.fileExists(atPath: u.path) { return u }
+        guard !ruta.hasPrefix("local:"), let sb = Red.sb, let d = try? await sb.storage.from("album").download(path: ruta) else { return nil }
+        try? d.write(to: u); return u
+    }
+    /// Reduce la foto a 2400 px por el lado largo (21 cm a 290 ppp) y la guarda en JPG
+    static func subir(_ img: UIImage) async -> FotoAlb? {
+        let k = min(1, 2400 / max(img.size.width * img.scale, img.size.height * img.scale))
+        let tam = CGSize(width: (img.size.width * img.scale * k).rounded(), height: (img.size.height * img.scale * k).rounded())
+        let f = UIGraphicsImageRendererFormat(); f.scale = 1
+        let lista = UIGraphicsImageRenderer(size: tam, format: f).image { _ in img.draw(in: CGRect(origin: .zero, size: tam)) }
+        guard let datos = lista.jpegData(compressionQuality: 0.86) else { return nil }
+        let id = "alb-\(Int64(Date().timeIntervalSince1970 * 1000))"
+        var ruta = "local:\(id).jpg"
+        if let sb = Red.sb, let yo = Red.yo {
+            let r = "\(yo)/\(id).jpg"
+            if (try? await sb.storage.from("album").upload(r, data: datos, options: FileOptions(contentType: "image/jpeg"))) != nil { ruta = r }
+        }
+        try? datos.write(to: archivo(ruta))
+        return FotoAlb(r: ruta, w: Int(tam.width), h: Int(tam.height))
+    }
+    static func quitar(_ ruta: String) {
+        try? FileManager.default.removeItem(at: archivo(ruta))
+        if !ruta.hasPrefix("local:") { Task { _ = try? await Red.sb?.storage.from("album").remove(paths: [ruta]) } }
+    }
+
+    /* ---------- Los datos para el motor ---------- */
+    static func datos(_ a: Almacen, _ alc: String, posts: [Post], nombre: String) async -> String {
+        let c = cfg(a, alc), esViaje = alc.hasPrefix("v:")
+        let ex = lista(c, "ex"), exf = lista(c, "exf"), de = texto(c, "de"), hasta = texto(c, "a"), per = texto(c, "per")
+        func enRango(_ f: String) -> Bool { (de.isEmpty || f >= de) && (hasta.isEmpty || f <= hasta) }
+        let rs = delAlcance(a, alc).filter { !ex.contains($0.id) && enRango($0.f) && (per.isEmpty || $0.personas.contains(per)) }
+        var lista: [[String: Any]] = []
+        for r in rs {
+            var fotos: [[String: Any]] = []
+            for f in r.fotos where !exf.contains(f.r) { if let u = await asegurar(f.r) { fotos.append(["src": u.absoluteString, "w": f.w, "h": f.h]) } }
+            var o: [String: Any] = ["id": r.id, "fecha": r.f, "ocasion": r.o, "titulo": r.t, "nota": r.n, "lugar": r.l, "fotos": fotos]
+            if !r.h.isEmpty { o["fin"] = r.h }; if !esViaje && !r.v.isEmpty { o["viaje"] = r.v }; if !r.ly.isEmpty { o["ly"] = r.ly }
+            lista.append(o)
+        }
+        if esAnio(alc) && (c["pub"] as? Bool) != false {
+            let propios = c["txt"] as? [String: [String: String]] ?? [:]
+            for p in posts where (p.anio ?? Fecha.cal.component(.year, from: p.fecha)) == Int(alc) {
+                let f = Fecha.iso(p.fecha)
+                if ex.contains("post:\(p.id)") || !enRango(f) || (p.imagen == nil && p.texto.isEmpty) { continue }
+                var fotos: [[String: Any]] = []; if let u = p.imagen?.absoluteString, !exf.contains(u) { fotos.append(["src": u]) }
+                let pr = propios["post:\(p.id)"]
+                lista.append(["id": "post:\(p.id)", "fecha": f, "titulo": pr?["t"] ?? p.meta_titulo ?? "", "nota": pr?["n"] ?? p.texto, "fotos": fotos])
+            }
+        }
+        var tapa: Any = NSNull()
+        let rt = texto(c, "tapa")
+        if !rt.isEmpty, let f = rs.flatMap(\.fotos).first(where: { $0.r == rt }), let u = await asegurar(rt) { tapa = ["src": u.absoluteString, "w": f.w, "h": f.h] }
+        let nom = (per.isEmpty ? nombre : per).split(separator: " ").first.map(String.init) ?? ""
+        var tx: [String: Any] = ["ocasiones": Dictionary(uniqueKeysWithValues: ocasiones.filter { !$0.0.isEmpty }.map { ($0.0, L($0.1)) })]
+        for (k, l) in [("expedicion", "alb_tx_expedicion"), ("resumen", "alb_tx_resumen"), ("dias", "alb_tx_dias"), ("lugares", "alb_tx_lugares"), ("fotos", "alb_fotos_n"), ("recuerdos", "alb_tx_recuerdos"),
+                       ("viaje", "alb_tx_viaje"), ("viajes", "alb_tx_viajes"), ("aMano", "alb_tx_mano"), ("lema", "alb_tx_lema"), ("metodo", "alb_tx_metodo"), ("pagina", "alb_tx_pagina"),
+                       ("paginas", "alb_tx_paginas"), ("de", "alb_tx_de"), ("anterior", "alb_tx_anterior"), ("siguiente", "alb_tx_siguiente")] { tx[k] = L(l) }
+        tx["anioLugares"] = !texto(c, "lug").isEmpty ? texto(c, "lug") : !esAnio(alc) ? nombre(a, alc) : L("alb_tx_lugares_anio", alc)
+        for (k, ck) in [("lema", "lema"), ("aMano", "mano"), ("expedicion", "exp"), ("resumen", "res")] where !texto(c, ck).isEmpty { tx[k] = texto(c, ck) }
+        let logo = Bundle.main.url(forResource: "logo", withExtension: "svg", subdirectory: "album").flatMap { try? Data(contentsOf: $0) }.map { "data:image/svg+xml;base64," + $0.base64EncodedString() } ?? ""
+        let d: [String: Any] = [
+            "diseno": texto(c, "d").isEmpty ? (esViaje ? "EXPEDICION" : "ANTIGUO") : texto(c, "d"), "formato": texto(c, "fo").isEmpty ? "CUADRADO" : texto(c, "fo"), "logo": logo,
+            "idioma": Locale.current.identifier.replacingOccurrences(of: "_", with: "-"), "soloViaje": esViaje, "portadaFoto": tapa,
+            "titulo": texto(c, "ti").isEmpty ? (!esAnio(alc) ? nombre(a, alc) : nom.isEmpty ? L("alb_titulo_mio", alc) : L("alb_titulo_def", nom)) : texto(c, "ti"),
+            "subtitulo": texto(c, "su").isEmpty ? (!esAnio(alc) ? rangoAnios(rs) : alc) : texto(c, "su"),
+            "frase": texto(c, "fr"), "carta": texto(c, "ca"), "firma": texto(c, "fi"), "tx": tx, "recuerdos": lista,
+        ]
+        return (try? JSONSerialization.data(withJSONObject: d)).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
+    }
+}
+
+/* ======================================================================== El motor (assets/album/album.js) */
+@MainActor
+final class MotorAlbum: NSObject, WKNavigationDelegate {
+    struct Resultado { let html: URL; let paginas: Int; let avisos: Int }
+    private static var vivos: [MotorAlbum] = []
+    private var web: WKWebView?
+    private var carga: CheckedContinuation<Bool, Never>?
+    /// Arma el documento con el motor compartido y lo deja en un archivo junto a las fotos (así WebKit puede leerlas)
+    static func armar(_ datos: String, modo: String) async -> Resultado? {
+        let m = MotorAlbum(); vivos.append(m); defer { vivos.removeAll { $0 === m } }
+        guard let js = Bundle.main.url(forResource: "album", withExtension: "js", subdirectory: "album") else { return nil }
+        let carpeta = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("album", isDirectory: true)
+        try? FileManager.default.createDirectory(at: carpeta, withIntermediateDirectories: true)
+        let motor = carpeta.appendingPathComponent("album.js"); try? FileManager.default.removeItem(at: motor); try? FileManager.default.copyItem(at: js, to: motor)
+        let shell = carpeta.appendingPathComponent("motor.html")
+        try? "<!doctype html><html><head><meta charset=\"utf-8\"><script src=\"album.js\"></script></head><body><script>var d=\(datos);</script></body></html>".write(to: shell, atomically: true, encoding: .utf8)
+        let w = WKWebView(frame: CGRect(x: 0, y: 0, width: 400, height: 400)); w.navigationDelegate = m; m.web = w
+        let ok = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in m.carga = c; w.loadFileURL(shell, allowingReadAccessTo: Album.biblioteca) }
+        guard ok, let r = try? await w.evaluateJavaScript("JSON.stringify({h:AlbumSR.documento(d,'\(modo)'),p:AlbumSR.paginas(d).length,a:AlbumSR.calidad(d).length})") as? String,
+              let o = try? JSONSerialization.jsonObject(with: Data(r.utf8)) as? [String: Any], let html = o["h"] as? String else { return nil }
+        let doc = carpeta.appendingPathComponent("album-\(modo).html")
+        try? html.write(to: doc, atomically: true, encoding: .utf8)
+        return Resultado(html: doc, paginas: (o["p"] as? NSNumber)?.intValue ?? 0, avisos: (o["a"] as? NSNumber)?.intValue ?? 0)
+    }
+    /// El PDF a tamaño real (21 × 21 o 21 × 28 cm), una página del álbum por hoja
+    static func pdf(_ doc: URL, nombre: String, vertical: Bool) async -> URL? {
+        let m = MotorAlbum(); vivos.append(m); defer { vivos.removeAll { $0 === m } }
+        let papel = CGRect(x: 0, y: 0, width: 595.28, height: vertical ? 793.7 : 595.28)
+        let w = WKWebView(frame: papel); w.navigationDelegate = m; m.web = w
+        let ok = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in m.carga = c; w.loadFileURL(doc, allowingReadAccessTo: Album.biblioteca) }
+        guard ok else { return nil }
+        try? await Task.sleep(nanoseconds: 900_000_000)
+        let r = UIPrintPageRenderer(); r.addPrintFormatter(w.viewPrintFormatter(), startingAtPageAt: 0)
+        r.setValue(NSValue(cgRect: papel), forKey: "paperRect"); r.setValue(NSValue(cgRect: papel), forKey: "printableRect")
+        let datos = NSMutableData()
+        UIGraphicsBeginPDFContextToData(datos, papel, nil)
+        for i in 0..<r.numberOfPages { UIGraphicsBeginPDFPage(); r.drawPage(at: i, in: UIGraphicsGetPDFContextBounds()) }
+        UIGraphicsEndPDFContext()
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent(nombre.replacingOccurrences(of: "/", with: "-") + ".pdf")
+        return (try? (datos as Data).write(to: u)) != nil ? u : nil
+    }
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { carga?.resume(returning: true); carga = nil }
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { carga?.resume(returning: false); carga = nil }
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { carga?.resume(returning: false); carga = nil }
+}
+
+/// La vista previa tipo revista: el documento del motor a pantalla completa
+struct VisorRevista: UIViewRepresentable {
+    let doc: URL
+    func makeUIView(context: Context) -> WKWebView {
+        let w = WKWebView(); w.isOpaque = false; w.backgroundColor = UIColor(red: 42 / 255, green: 38 / 255, blue: 35 / 255, alpha: 1); w.scrollView.isScrollEnabled = false
+        w.loadFileURL(doc, allowingReadAccessTo: Album.biblioteca); return w
+    }
+    func updateUIView(_ w: WKWebView, context: Context) {}
+}
+
+/// La cámara del sistema para tomar la foto de un recuerdo
+struct CamaraAlbum: UIViewControllerRepresentable {
+    let alTomar: (UIImage) -> Void
+    @Environment(\.dismiss) private var cerrar
+    func makeCoordinator() -> Coord { Coord(self) }
+    func makeUIViewController(context: Context) -> UIImagePickerController {
+        let c = UIImagePickerController(); c.sourceType = .camera; c.delegate = context.coordinator; return c
+    }
+    func updateUIViewController(_ c: UIImagePickerController, context: Context) {}
+    final class Coord: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+        let p: CamaraAlbum
+        init(_ p: CamaraAlbum) { self.p = p }
+        func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
+            if let i = info[.originalImage] as? UIImage { p.alTomar(i) }
+            p.cerrar()
+        }
+        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) { p.cerrar() }
+    }
+}
+
+/// Una foto del álbum (se baja de la nube una vez y queda en el teléfono)
+struct FotoAlbum: View {
+    let ruta: String
+    @State private var url: URL?
+    var body: some View {
+        ZStack {
+            Tema.oroSuave
+            if let url, let i = UIImage(contentsOfFile: url.path) { Image(uiImage: i).resizable().scaledToFill() }
+        }
+        .clipped()
+        .task(id: ruta) { url = await Album.asegurar(ruta) }
+    }
+}
+
+/* ======================================================================== Agregar o editar un recuerdo */
+struct HojaRecuerdo: View {
+    @Environment(Almacen.self) private var a
+    @Environment(\.dismiss) private var cerrar
+    let inicial: Recuerdo
+    @State private var r: Recuerdo
+    @State private var subidas: [String] = []
+    @State private var elegidas: [PhotosPickerItem] = []
+    @State private var camara = false
+    @State private var cargando = false
+    @State private var error: String?
+    @State private var borrarSeguro = false
+    init(_ r: Recuerdo) { inicial = r; _r = State(initialValue: r) }
+
+    private func fecha(_ s: String) -> Date { Fecha.de(s) ?? Date() }
+    var body: some View {
+        let nuevo = !Album.todos(a).contains { $0.id == inicial.id }
+        NavigationStack {
+            Form {
+                Section { Text(L("alb_privado")).font(.footnote).foregroundStyle(Tema.tintaSuave) }
+                Section(L("alb_que")) { TextField(L("alb_que_ph"), text: $r.t, axis: .vertical) }
+                Section {
+                    DatePicker(L("alb_fecha"), selection: Binding(get: { fecha(r.f) }, set: { r.f = Fecha.iso($0) }), displayedComponents: .date)
+                    Toggle(L("alb_hasta"), isOn: Binding(get: { !r.h.isEmpty }, set: { r.h = $0 ? r.f : "" }))
+                    if !r.h.isEmpty { DatePicker(L("alb_hasta_f"), selection: Binding(get: { fecha(r.h) }, set: { r.h = Fecha.iso($0) }), displayedComponents: .date) }
+                    Picker(L("alb_ocasion"), selection: $r.o) { ForEach(Album.ocasiones, id: \.0) { k, n in Text(L(n)).tag(k) } }
+                }
+                Section {
+                    TextField(L("alb_lugar"), text: $r.l, prompt: Text(L("alb_lugar_ph")))
+                    TextField(L("alb_viaje"), text: $r.v, prompt: Text(L("alb_viaje_ph")))
+                    let viajes = Array(Set(Album.todos(a).map(\.v).filter { !$0.isEmpty && $0 != r.v })).sorted()
+                    if !viajes.isEmpty { ScrollView(.horizontal, showsIndicators: false) { HStack { ForEach(viajes, id: \.self) { v in Button { r.v = v } label: { Label(v, systemImage: "airplane") }.buttonStyle(.bordered).font(.caption) } } } }
+                    TextField(L("alb_quien"), text: $r.p, prompt: Text(L("alb_quien_ph")))
+                }
+                Section(L("alb_nota")) { TextField(L("alb_nota_ph"), text: $r.n, axis: .vertical).lineLimit(3...8) }
+                Section {
+                    if !r.fotos.isEmpty {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 8) {
+                                ForEach(Array(r.fotos.enumerated()), id: \.element.r) { i, f in
+                                    ZStack(alignment: .topTrailing) {
+                                        FotoAlbum(ruta: f.r).frame(width: 88, height: 88).clipShape(RoundedRectangle(cornerRadius: 10))
+                                            .overlay(RoundedRectangle(cornerRadius: 10).stroke(i == 0 ? Tema.oro : .clear, lineWidth: 2))
+                                            .onTapGesture { if i > 0 { let x = r.fotos.remove(at: i); r.fotos.insert(x, at: 0) } }
+                                        Button { let x = r.fotos.remove(at: i); if subidas.contains(x.r) { Album.quitar(x.r) } } label: {
+                                            Image(systemName: "xmark").font(.caption.bold()).foregroundStyle(.white).frame(width: 28, height: 28).background(.black.opacity(0.55), in: Circle())
+                                        }.padding(4).accessibilityLabel(L("borrar"))
+                                        if max(f.w, f.h) < 1200 { Text(L("alb_baja")).font(.caption2).padding(.horizontal, 6).background(Tema.burdeos, in: RoundedRectangle(cornerRadius: 6)).foregroundStyle(Tema.sobreColor).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading).padding(4) }
+                                    }
+                                    .frame(width: 88, height: 88)
+                                }
+                            }
+                        }
+                    }
+                    HStack {
+                        PhotosPicker(selection: $elegidas, maxSelectionCount: 20, matching: .images) { Label(L("alb_galeria"), systemImage: "photo.on.rectangle") }
+                        Spacer()
+                        if UIImagePickerController.isSourceTypeAvailable(.camera) { Button { camara = true } label: { Label(L("alb_camara"), systemImage: "camera") } }
+                        if cargando { ProgressView() }
+                    }
+                    .buttonStyle(.borderless)
+                    Picker(L("alb_combinacion"), selection: Binding(get: { r.ly.isEmpty ? "AUTO" : r.ly }, set: { r.ly = $0 })) { ForEach(Album.layouts, id: \.0) { k, n in Text(L(n)).tag(k) } }
+                } header: { Text(L("alb_fotos")) } footer: { Text(L("alb_fotos_ayuda")) }
+                if let error { Section { Text(error).foregroundStyle(Tema.burdeos).font(.footnote) } }
+                if !nuevo { Section { Button(L("alb_borrar"), role: .destructive) { borrarSeguro = true } } }
+            }
+            .scrollContentBackground(.hidden).fondoPapel()
+            .navigationTitle(L(nuevo ? "alb_nuevo_t" : "alb_editar_t")).navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(L("cancelar")) { subidas.filter { s in !inicial.fotos.contains { $0.r == s } }.forEach(Album.quitar); cerrar() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("alb_guardar")) {
+                        if r.t.trimmingCharacters(in: .whitespaces).isEmpty && r.n.trimmingCharacters(in: .whitespaces).isEmpty && r.fotos.isEmpty { error = L("alb_falta"); return }
+                        var x = r; if x.c == 0 { x.c = Int64(Date().timeIntervalSince1970 * 1000) }
+                        if !x.h.isEmpty && x.h < x.f { (x.f, x.h) = (x.h, x.f) }
+                        if x.h == x.f { x.h = "" }
+                        Album.guardar(a, x, antes: nuevo ? nil : inicial); cerrar()
+                    }.disabled(cargando)
+                }
+            }
+            .onChange(of: elegidas) { _, items in
+                guard !items.isEmpty else { return }
+                cargando = true; error = nil
+                Task {
+                    for it in items {
+                        if let d = try? await it.loadTransferable(type: Data.self), let i = UIImage(data: d), let f = await Album.subir(i) { r.fotos.append(f); subidas.append(f.r) } else { error = L("alb_foto_error") }
+                    }
+                    elegidas = []; cargando = false
+                }
+            }
+            .fullScreenCover(isPresented: $camara) {
+                CamaraAlbum { i in cargando = true; Task { if let f = await Album.subir(i) { r.fotos.append(f); subidas.append(f.r) } else { error = L("alb_foto_error") }; cargando = false } }.ignoresSafeArea()
+            }
+            .confirmationDialog(L("alb_borrar"), isPresented: $borrarSeguro, titleVisibility: .visible) {
+                Button(L("borrar"), role: .destructive) { Album.borrar(a, inicial); cerrar() }
+                Button(L("cancelar"), role: .cancel) {}
+            }
+        }
+    }
+}
+
+/// Lo que el álbum del año agrega: agregar recuerdo, armar el álbum, sus viajes y los recuerdos privados.
+struct AccionesAlbumAnio: View {
+    @Environment(Almacen.self) private var a
+    let anio: Int
+    let posts: [Post]
+    @State private var editar: Recuerdo?
+    var body: some View {
+        let _ = a.version
+        let rs = Album.delAlcance(a, String(anio))
+        Hoja {
+            Button { editar = .nuevo(anio == Fecha.cal.component(.year, from: Date()) ? Fecha.iso(Date()) : "\(anio)-01-01") } label: { Label(L("alb_nuevo"), systemImage: "plus") }
+                .buttonStyle(.borderedProminent).tint(Tema.burdeos).foregroundStyle(Tema.sobreColor)
+            NavigationLink { ArmarAlbumVista(alc: String(anio), posts: posts) } label: { Label(L("alb_armar", anio), systemImage: "book") }.buttonStyle(.bordered)
+            NavigationLink { MisAlbumesVista(posts: posts) } label: { Label(L("alb_mis"), systemImage: "books.vertical") }.buttonStyle(.bordered)
+            ForEach(Array(Set(rs.map(\.v).filter { !$0.isEmpty })).sorted(), id: \.self) { v in
+                NavigationLink { ArmarAlbumVista(alc: "v:\(v)", posts: []) } label: { Label(v, systemImage: "airplane") }.buttonStyle(.bordered)
+            }
+            if !rs.isEmpty {
+                Label(L("alb_privados"), systemImage: "lock").font(.caption).foregroundStyle(Tema.tintaSuave).padding(.top, 4)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 10) {
+                        ForEach(rs) { r in
+                            Button { editar = r } label: {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Group { if let f = r.fotos.first { FotoAlbum(ruta: f.r) } else { Tema.oroSuave } }.frame(width: 120, height: 150).clipShape(RoundedRectangle(cornerRadius: 12))
+                                    Text(r.t.isEmpty ? L(Album.ocasiones.first { $0.0 == r.o }?.1 ?? "alb_oc_otro") : r.t).font(.subheadline.weight(.medium)).lineLimit(2)
+                                    Text(Fecha.de(r.f)?.formatted(date: .abbreviated, time: .omitted) ?? r.f).font(.caption).foregroundStyle(Tema.tintaSuave)
+                                }.frame(width: 120, alignment: .leading)
+                            }.buttonStyle(.plain)
+                        }
+                    }
+                }
+            }
+        }
+        .sheet(item: $editar) { HojaRecuerdo($0) }
+    }
+}
+
+/* ======================================================================== Armar el álbum */
+struct ArmarAlbumVista: View {
+    @Environment(Almacen.self) private var a
+    let alc: String
+    let posts: [Post]
+    @State private var resumen: MotorAlbum.Resultado?
+    @State private var nFotos = 0
+    @State private var visor: URL?
+    @State private var pdf: URL?
+    @State private var pedir = false
+    @State private var editar: Recuerdo?
+    @State private var preparando = false
+    @State private var aviso: String?
+    @State private var cambiarTema = false
+    @State private var textosPost: Post?
+
+    private var esViaje: Bool { alc.hasPrefix("v:") }
+    private var nombre: String { Perfil(a).nombre }
+    private func armar(_ modo: String) async -> MotorAlbum.Resultado? { await MotorAlbum.armar(await Album.datos(a, alc, posts: posts, nombre: nombre), modo: modo) }
+
+    var body: some View {
+        let _ = a.version
+        let c = Album.cfg(a, alc), rs = Album.delAlcance(a, alc)
+        let formato = Album.texto(c, "fo").isEmpty ? "CUADRADO" : Album.texto(c, "fo")
+        let diseno = Album.texto(c, "d").isEmpty ? (esViaje ? "EXPEDICION" : "ANTIGUO") : Album.texto(c, "d")
+        let anio = Album.esAnio(alc) ? alc : String(rs.last?.f.prefix(4) ?? "")
+        List {
+            Section {
+                HStack {
+                    cifra(resumen.map { String($0.paginas) } ?? "…", L("alb_paginas")); cifra(String(nFotos), L("alb_fotos_n")); cifra(formato == "VERTICAL" ? "21 × 28" : "21 × 21", "cm")
+                }
+                if nFotos < Album.minFotos { Label(L("alb_min_fotos", Album.minFotos, nFotos), systemImage: "info.circle").font(.footnote).foregroundStyle(Tema.burdeos) }
+                if let r = resumen { if r.avisos > 0 { Label(L("alb_calidad_mal", r.avisos), systemImage: "exclamationmark.circle").font(.footnote).foregroundStyle(Tema.burdeos); Text(L("alb_calidad_ayuda")).font(.caption) } else { Label(L("alb_calidad_ok"), systemImage: "checkmark").font(.footnote) } }
+                Button { Task { preparando = true; visor = await armar("revista")?.html; preparando = false } } label: { Label(L(preparando ? "alb_preparando" : "alb_vista"), systemImage: "book").frame(maxWidth: .infinity) }
+                    .buttonStyle(.borderedProminent).tint(Tema.burdeos).foregroundStyle(Tema.sobreColor).disabled(preparando)
+            } header: { Text(L("alb_tu_album")) }
+            Section {
+                Text(L("alb_tu_d")).font(.footnote).foregroundStyle(Tema.tintaSuave)
+                Button { Task { preparando = true; if let d = await armar("imprimir") { pdf = await MotorAlbum.pdf(d.html, nombre: Album.nombre(a, alc), vertical: formato == "VERTICAL") }; preparando = false } } label: { Label(L("alb_pdf"), systemImage: "arrow.down.circle") }
+            } header: { Text(L("alb_tu_t")) }
+            Section {
+                Text(L("alb_pide_d")).font(.footnote).foregroundStyle(Tema.tintaSuave)
+                Button { if nFotos < Album.minFotos { aviso = L("alb_min_fotos", Album.minFotos, nFotos) } else if Red.yo == nil || Red.sb == nil { aviso = L("alb_pedido_cuenta") } else { pedir = true } } label: { Label(L("alb_pedir"), systemImage: "printer") }
+            } header: { Text(L("alb_pide_t")) }
+            Section(L("alb_formato")) {
+                Picker(L("alb_formato"), selection: Binding(get: { formato }, set: { Album.poner(a, alc, "fo", $0) })) {
+                    Text(L("alb_fo_cuadrado")).tag("CUADRADO"); Text(L("alb_fo_vertical")).tag("VERTICAL")
+                }.pickerStyle(.segmented)
+                Text(L(formato == "VERTICAL" ? "alb_fo_vertical_d" : "alb_fo_cuadrado_d")).font(.caption).foregroundStyle(Tema.tintaSuave)
+            }
+            Section(L("alb_diseno")) {
+                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                    ForEach(Album.disenos, id: \.0) { k, n, d, color in
+                        Button { Album.poner(a, alc, "d", k) } label: {
+                            VStack(alignment: .leading, spacing: 4) {
+                                RoundedRectangle(cornerRadius: 4).fill(Color(red: Double((color >> 16) & 0xFF) / 255, green: Double((color >> 8) & 0xFF) / 255, blue: Double(color & 0xFF) / 255))
+                                    .frame(height: 60).overlay(Image(systemName: "mountain.2").foregroundStyle(Color(red: 0.48, green: 0.54, blue: 0.48)))
+                                Text(L(n)).font(.subheadline.weight(.semibold)); Text(L(d)).font(.caption2).foregroundStyle(Tema.tintaSuave).lineLimit(2)
+                            }
+                            .padding(8).background(RoundedRectangle(cornerRadius: 12).stroke(diseno == k ? Tema.burdeos : Tema.linea, lineWidth: diseno == k ? 2 : 1))
+                        }.buttonStyle(.plain).accessibilityAddTraits(diseno == k ? .isSelected : [])
+                    }
+                }
+            }
+            Section(L("alb_portada")) {
+                CampoCfg(alc: alc, k: "ti", etiqueta: L("alb_titulo"), ejemplo: !Album.esAnio(alc) ? Album.nombre(a, alc) : L("alb_titulo_def", "Tomás"))
+                CampoCfg(alc: alc, k: "su", etiqueta: L("alb_subtitulo"), ejemplo: Album.esAnio(alc) ? alc : Album.rangoAnios(rs))
+                CampoCfg(alc: alc, k: "fr", etiqueta: L(esViaje ? "alb_frase_viaje" : "alb_frase_anio"), ejemplo: "")
+                CampoCfg(alc: alc, k: "ca", etiqueta: L("alb_carta"), ejemplo: L("alb_carta_ph"), largo: true)
+                CampoCfg(alc: alc, k: "fi", etiqueta: L("alb_firma"), ejemplo: L("alb_firma_ph"))
+                DisclosureGroup(L("alb_mas_textos")) {
+                    CampoCfg(alc: alc, k: "lema", etiqueta: L("alb_lema"), ejemplo: L("alb_tx_lema"))
+                    CampoCfg(alc: alc, k: "mano", etiqueta: L("alb_mano"), ejemplo: L("alb_tx_mano"))
+                    CampoCfg(alc: alc, k: "exp", etiqueta: L("alb_enc_viaje"), ejemplo: L("alb_tx_expedicion"))
+                    CampoCfg(alc: alc, k: "res", etiqueta: L("alb_enc_resumen"), ejemplo: L("alb_tx_resumen"))
+                    CampoCfg(alc: alc, k: "lug", etiqueta: L("alb_tit_resumen"), ejemplo: Album.esAnio(alc) ? L("alb_tx_lugares_anio", alc) : Album.nombre(a, alc))
+                    Text(L("alb_mas_textos_d")).font(.caption).foregroundStyle(Tema.tintaSuave)
+                }.tint(Tema.burdeos)
+                let fotos = Array(rs.flatMap(\.fotos).prefix(24))
+                if !fotos.isEmpty {
+                    Text(L("alb_foto_portada")).font(.caption).foregroundStyle(Tema.tintaSuave)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            Button { Album.poner(a, alc, "tapa", "") } label: { VStack { Image(systemName: "mountain.2"); Text(L("alb_montana")).font(.caption2) }.frame(width: 64, height: 64) }
+                                .buttonStyle(.plain).overlay(RoundedRectangle(cornerRadius: 10).stroke(Album.texto(c, "tapa").isEmpty ? Tema.burdeos : Tema.linea, lineWidth: 2))
+                            ForEach(fotos, id: \.r) { f in
+                                Button { Album.poner(a, alc, "tapa", f.r) } label: { FotoAlbum(ruta: f.r).frame(width: 64, height: 64).clipShape(RoundedRectangle(cornerRadius: 10)) }
+                                    .buttonStyle(.plain).overlay(RoundedRectangle(cornerRadius: 10).stroke(Album.texto(c, "tapa") == f.r ? Tema.burdeos : .clear, lineWidth: 2))
+                            }
+                        }
+                    }
+                }
+            }
+            Section(L("alb_entra")) {
+                if Album.esAnio(alc) { Toggle(L("alb_incluir_pub", alc), isOn: Binding(get: { (c["pub"] as? Bool) != false }, set: { Album.poner(a, alc, "pub", $0) })) }
+                let pers = Array(Set(Album.todos(a).flatMap(\.personas))).sorted()
+                if !pers.isEmpty {
+                    Picker(L("alb_solo_de"), selection: Binding(get: { Album.texto(c, "per") }, set: { Album.poner(a, alc, "per", $0) })) {
+                        Text(L("alb_todos")).tag(""); ForEach(pers, id: \.self) { Text($0).tag($0) }
+                    }
+                }
+                Toggle(L("alb_fechas"), isOn: Binding(get: { !Album.texto(c, "de").isEmpty || !Album.texto(c, "a").isEmpty }, set: { si in
+                    Album.poner(a, alc, "de", si ? (rs.last?.f ?? "\(anio)-01-01") : ""); Album.poner(a, alc, "a", si ? (rs.first?.f ?? "\(anio)-12-31") : "")
+                }))
+                if !Album.texto(c, "de").isEmpty || !Album.texto(c, "a").isEmpty {
+                    DatePicker(L("alb_desde"), selection: Binding(get: { Fecha.de(Album.texto(c, "de")) ?? Date() }, set: { Album.poner(a, alc, "de", Fecha.iso($0)) }), displayedComponents: .date)
+                    DatePicker(L("alb_hasta_f"), selection: Binding(get: { Fecha.de(Album.texto(c, "a")) ?? Date() }, set: { Album.poner(a, alc, "a", Fecha.iso($0)) }), displayedComponents: .date)
+                }
+                Text(L("alb_cuenta", rs.count, rs.reduce(0) { $0 + $1.fotos.count })).font(.caption).foregroundStyle(Tema.tintaSuave)
+                Button { var r = Recuerdo.nuevo(rs.first?.f ?? "\(anio)-01-01"); if esViaje { r.v = String(alc.dropFirst(2)) }; editar = r } label: { Label(L("alb_nuevo"), systemImage: "plus") }
+            }
+            contenido(c, rs)
+        }
+        .scrollContentBackground(.hidden).fondoPapel()
+        .navigationTitle(Album.nombre(a, alc))
+        .toolbar { if alc.hasPrefix("t:") { Button { cambiarTema = true } label: { Image(systemName: "pencil") }.accessibilityLabel(L("alb_tema_editar")) } }
+        .sheet(isPresented: $cambiarTema) { HojaTema(alc: alc) }
+        .sheet(item: $textosPost) { p in TextosPost(alc: alc, post: p) }
+        .task(id: "\(a.version)") {
+            try? await Task.sleep(nanoseconds: 400_000_000)
+            let d = await Album.datos(a, alc, posts: posts, nombre: nombre)
+            if let o = try? JSONSerialization.jsonObject(with: Data(d.utf8)) as? [String: Any], let xs = o["recuerdos"] as? [[String: Any]] { nFotos = xs.reduce(0) { $0 + (($1["fotos"] as? [Any])?.count ?? 0) } }
+            resumen = await MotorAlbum.armar(d, modo: "revista")
+        }
+        .fullScreenCover(item: $visor) { u in
+            ZStack(alignment: .topTrailing) {
+                VisorRevista(doc: u).ignoresSafeArea()
+                Button { visor = nil } label: { Image(systemName: "xmark").font(.title3).foregroundStyle(Color(red: 0.94, green: 0.9, blue: 0.83)).frame(width: 48, height: 48).background(.black.opacity(0.4), in: Circle()) }
+                    .padding(12).accessibilityLabel(L("alb_cerrar"))
+            }
+            .background(Color(red: 42 / 255, green: 38 / 255, blue: 35 / 255))
+        }
+        .sheet(item: $pdf) { HojaCompartir(url: $0) }
+        .sheet(isPresented: $pedir) { HojaPedido(alc: alc, paginas: resumen?.paginas ?? 2, formato: formato) }
+        .sheet(item: $editar) { HojaRecuerdo($0) }
+        .alert(aviso ?? "", isPresented: Binding(get: { aviso != nil }, set: { if !$0 { aviso = nil } })) { Button("OK") { aviso = nil } }
+    }
+
+    private func cifra(_ v: String, _ e: String) -> some View {
+        VStack(alignment: .leading) { Text(v).font(Tema.serif(.title3)).foregroundStyle(Tema.burdeos).monospacedDigit(); Text(e).font(.caption).foregroundStyle(Tema.tintaSuave) }.frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// El contenido: cada recuerdo (y publicación) con su casilla; tocar una foto la saca o la vuelve a meter
+    @ViewBuilder private func contenido(_ c: [String: Any], _ rs: [Recuerdo]) -> some View {
+        let ex = Album.lista(c, "ex"), exf = Album.lista(c, "exf")
+        let pubs = !Album.esAnio(alc) || (c["pub"] as? Bool) == false ? [] : posts.filter { ($0.anio ?? Fecha.cal.component(.year, from: $0.fecha)) == Int(alc) }
+        if !rs.isEmpty || !pubs.isEmpty {
+            Section {
+                ForEach(rs.sorted { $0.f < $1.f }) { r in
+                    item(fuera: ex.contains(r.id), titulo: r.t.isEmpty ? L(Album.ocasiones.first { $0.0 == r.o }?.1 ?? "alb_oc_otro") : r.t,
+                         sub: [Fecha.de(r.f)?.formatted(date: .abbreviated, time: .omitted) ?? r.f, r.l, r.v].filter { !$0.isEmpty }.joined(separator: " · "),
+                         alternar: { Album.alternar(a, alc, "ex", r.id) }, editar: { editar = r }) {
+                        ForEach(r.fotos, id: \.r) { f in mini(fuera: exf.contains(f.r), { Album.alternar(a, alc, "exf", f.r) }) { FotoAlbum(ruta: f.r) } }
+                    }
+                }
+                ForEach(pubs) { p in
+                    let propio = (c["txt"] as? [String: [String: String]])?["post:\(p.id)"]?["t"] ?? (p.meta_titulo ?? "")
+                    item(fuera: ex.contains("post:\(p.id)"), titulo: propio.isEmpty ? (p.texto.isEmpty ? L("alb_publicacion") : String(p.texto.prefix(60))) : propio,
+                         sub: L("alb_publicacion"), alternar: { Album.alternar(a, alc, "ex", "post:\(p.id)") }, editar: { textosPost = p }) {
+                        if let u = p.imagen { mini(fuera: exf.contains(u.absoluteString), { Album.alternar(a, alc, "exf", u.absoluteString) }) { AsyncImage(url: u) { $0.resizable().scaledToFill() } placeholder: { Tema.oroSuave } } }
+                    }
+                }
+            } header: { Text(L("alb_contenido")) } footer: { Text(L("alb_contenido_d")) }
+        }
+    }
+    private func item<F: View>(fuera: Bool, titulo: String, sub: String, alternar: @escaping () -> Void, editar: (() -> Void)?, @ViewBuilder fotos: () -> F) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Button(action: alternar) { Image(systemName: fuera ? "square" : "checkmark.square.fill").font(.title3).foregroundStyle(fuera ? Tema.tintaSuave : Tema.burdeos) }.buttonStyle(.plain)
+                VStack(alignment: .leading) { Text(titulo).strikethrough(fuera).foregroundStyle(fuera ? Tema.tintaSuave : Tema.tinta); Text(sub).font(.caption).foregroundStyle(Tema.tintaSuave) }
+                Spacer()
+                if let editar { Button(action: editar) { Image(systemName: "pencil") }.buttonStyle(.borderless).accessibilityLabel(L("alb_editar")) }
+            }
+            if !fuera { ScrollView(.horizontal, showsIndicators: false) { HStack(spacing: 6) { fotos() } }.padding(.leading, 34) }
+        }
+    }
+    private func mini<C: View>(fuera: Bool, _ alternar: @escaping () -> Void, @ViewBuilder _ c: () -> C) -> some View {
+        Button(action: alternar) {
+            ZStack { c().frame(width: 56, height: 56).clipShape(RoundedRectangle(cornerRadius: 8)).opacity(fuera ? 0.3 : 1); if fuera { Image(systemName: "eye.slash").foregroundStyle(Tema.tinta) } }
+        }.buttonStyle(.plain)
+    }
+}
+
+/// Un campo de la portada que se guarda solo, un momento después de dejar de escribir
+private struct CampoCfg: View {
+    @Environment(Almacen.self) private var a
+    let alc: String, k: String, etiqueta: String, ejemplo: String
+    var largo = false
+    @State private var texto = ""
+    @State private var listo = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(etiqueta).font(.caption).foregroundStyle(Tema.tintaSuave)
+            TextField(ejemplo, text: $texto, axis: .vertical).lineLimit(largo ? 3...8 : 1...2)
+        }
+        .onAppear { if !listo { texto = Album.texto(Album.cfg(a, alc), k); listo = true } }
+        .task(id: texto) { guard listo else { return }; try? await Task.sleep(nanoseconds: 700_000_000); if texto != Album.texto(Album.cfg(a, alc), k) { Album.poner(a, alc, k, texto.trimmingCharacters(in: .whitespacesAndNewlines)) } }
+    }
+}
+
+/* ======================================================================== Pedir impreso */
+private struct HojaPedido: View {
+    @Environment(Almacen.self) private var a
+    @Environment(\.dismiss) private var cerrar
+    let alc: String, paginas: Int, formato: String
+    @State private var edicion = "CUMBRE"
+    @State private var papel = "MATE"
+    @State private var copias = 1
+    @State private var nombre = ""
+    @State private var tel = ""
+    @State private var ciudad = ""
+    @State private var notas = ""
+    @State private var acepto = false
+    @State private var error: String?
+    @State private var enviando = false
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section { Text("\(paginas) \(L("alb_paginas")) · \(formato == "VERTICAL" ? "21 × 28" : "21 × 21") cm. " + L("alb_pedir_d")).font(.footnote) }
+                Section {
+                    ForEach(Album.ediciones, id: \.0) { k, n, d, pps in
+                        Button { edicion = k; if !pps.contains(papel) { papel = pps[0] } } label: {
+                            HStack(alignment: .top) {
+                                Image(systemName: edicion == k ? "largecircle.fill.circle" : "circle").foregroundStyle(Tema.burdeos)
+                                VStack(alignment: .leading) { Text(L(n)).font(.headline); Text(L(d)).font(.caption).foregroundStyle(Tema.tintaSuave) }
+                            }
+                        }.buttonStyle(.plain)
+                    }
+                    Picker(L("alb_papel"), selection: $papel) { ForEach(Album.ediciones.first { $0.0 == edicion }?.3 ?? ["MATE"], id: \.self) { Text(L(Album.papeles[$0] ?? "alb_pa_mate")).tag($0) } }
+                    Stepper("\(L("alb_copias")): \(copias)", value: $copias, in: 1...20)
+                } footer: { Text(L("alb_descuento")) }
+                Section {
+                    TextField(L("alb_nombre"), text: $nombre).textContentType(.name)
+                    TextField(L("alb_whatsapp"), text: $tel).keyboardType(.phonePad).textContentType(.telephoneNumber)
+                    TextField(L("alb_ciudad"), text: $ciudad).textContentType(.addressCity)
+                    TextField(L("alb_notas"), text: $notas, axis: .vertical)
+                    Toggle(L("alb_acepto"), isOn: $acepto)
+                }
+                if let error { Section { Text(error).foregroundStyle(Tema.burdeos).font(.footnote) } }
+            }
+            .scrollContentBackground(.hidden).fondoPapel()
+            .navigationTitle(L("alb_pedir_t")).navigationBarTitleDisplayMode(.inline)
+            .onAppear { if nombre.isEmpty { nombre = Perfil(a).nombre } }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(L("cancelar")) { cerrar() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L("alb_enviar")) { Task { await enviar() } }.disabled(!acepto || enviando || nombre.trimmingCharacters(in: .whitespaces).isEmpty || ciudad.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+            }
+        }
+    }
+    private func enviar() async {
+        guard tel.filter(\.isNumber).count >= 7 else { error = L("alb_tel_error"); return }
+        guard let sb = Red.sb, let yo = Red.yo else { error = L("alb_pedido_cuenta"); return }
+        enviando = true; defer { enviando = false }
+        let c = Album.cfg(a, alc), esViaje = alc.hasPrefix("v:")
+        struct Fila: Encodable { let user_id, titulo, alcance, diseno, formato, edicion, papel: String; let paginas, copias: Int; let nombre, telefono, ciudad: String; let notas: String? }
+        let ti = Album.texto(c, "ti"), d = Album.texto(c, "d")
+        let fila = Fila(user_id: yo, titulo: String((ti.isEmpty ? (esViaje ? String(alc.dropFirst(2)) : "Álbum \(alc)") : ti).prefix(140)), alcance: String(alc.prefix(140)),
+                        diseno: d.isEmpty ? (esViaje ? "EXPEDICION" : "ANTIGUO") : d, formato: formato, edicion: edicion, papel: papel, paginas: max(2, paginas), copias: copias,
+                        nombre: nombre.trimmingCharacters(in: .whitespaces), telefono: tel.trimmingCharacters(in: .whitespaces), ciudad: ciudad.trimmingCharacters(in: .whitespaces),
+                        notas: notas.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : notas)
+        do { try await sb.from("pedidos_album").insert(fila).execute(); cerrar() } catch { self.error = L("alb_pedido_error") }
+    }
+}
+
+/// El título y el texto con que entra una publicación en este álbum (la publicación no cambia)
+private struct TextosPost: View {
+    @Environment(Almacen.self) private var a
+    @Environment(\.dismiss) private var cerrar
+    let alc: String, post: Post
+    @State private var t = ""
+    @State private var n = ""
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section { Text(L("alb_txt_post_d")).font(.footnote).foregroundStyle(Tema.tintaSuave) }
+                Section(L("alb_titulo")) { TextField("", text: $t, axis: .vertical) }
+                Section(L("alb_texto")) { TextField("", text: $n, axis: .vertical).lineLimit(3...8) }
+                Section { Button(L("alb_original")) { var x = Album.cfg(a, alc)["txt"] as? [String: [String: String]] ?? [:]; x["post:\(post.id)"] = nil; Album.poner(a, alc, "txt", x); cerrar() } }
+            }
+            .scrollContentBackground(.hidden).fondoPapel()
+            .navigationTitle(L("alb_txt_post_t")).navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                let pr = (Album.cfg(a, alc)["txt"] as? [String: [String: String]])?["post:\(post.id)"]
+                t = pr?["t"] ?? post.meta_titulo ?? ""; n = pr?["n"] ?? post.texto
+            }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(L("cancelar")) { cerrar() } }
+                ToolbarItem(placement: .confirmationAction) { Button(L("alb_guardar")) {
+                    var x = Album.cfg(a, alc)["txt"] as? [String: [String: String]] ?? [:]
+                    x["post:\(post.id)"] = ["t": t.trimmingCharacters(in: .whitespacesAndNewlines), "n": n.trimmingCharacters(in: .whitespacesAndNewlines)]
+                    Album.poner(a, alc, "txt", x); cerrar()
+                } }
+            }
+        }
+    }
+}
+
+/* ======================================================================== Mis álbumes */
+struct MisAlbumesVista: View {
+    @Environment(Almacen.self) private var a
+    let posts: [Post]
+    @State private var crear = false
+    @State private var nuevo: Recuerdo?
+    var body: some View {
+        let _ = a.version
+        let todos = Album.todos(a)
+        func cuenta(_ rs: [Recuerdo]) -> String { L("alb_cuenta", rs.count, rs.reduce(0) { $0 + $1.fotos.count }) }
+        List {
+            Section {
+                ForEach(Album.temas(a), id: \.self) { alc in
+                    NavigationLink { ArmarAlbumVista(alc: alc, posts: []) } label: { fila("books.vertical", Album.nombre(a, alc), cuenta(Album.delAlcance(a, alc))) }
+                }
+                if Album.temas(a).isEmpty { Text(L("alb_sin_temas")).font(.footnote).foregroundStyle(Tema.tintaSuave) }
+                Button { crear = true } label: { Label(L("alb_crear"), systemImage: "plus") }
+            } header: { Text(L("alb_por_tema")) } footer: { Text(L("alb_por_tema_d")) }
+            Section(L("alb_viajes")) {
+                let vs = Array(Set(todos.map(\.v).filter { !$0.isEmpty })).sorted()
+                if vs.isEmpty { Text(L("alb_sin_viajes")).font(.footnote).foregroundStyle(Tema.tintaSuave) }
+                ForEach(vs, id: \.self) { v in
+                    let rs = Album.delAlcance(a, "v:\(v)")
+                    NavigationLink { ArmarAlbumVista(alc: "v:\(v)", posts: []) } label: { fila("airplane", v, "\(Album.rangoAnios(rs)) · \(cuenta(rs))") }
+                }
+            }
+            Section(L("alb_por_anio")) {
+                ForEach(Array(Set(todos.map { String($0.f.prefix(4)) })).sorted(by: >), id: \.self) { an in
+                    NavigationLink { ArmarAlbumVista(alc: an, posts: posts.filter { ($0.anio ?? Fecha.cal.component(.year, from: $0.fecha)) == Int(an) }) } label: { fila("photo", L("alb_armar_t", an), cuenta(Album.delAlcance(a, an))) }
+                }
+                Button { nuevo = .nuevo(Fecha.iso()) } label: { Label(L("alb_nuevo"), systemImage: "plus") }
+            }
+        }
+        .scrollContentBackground(.hidden).fondoPapel()
+        .navigationTitle(L("alb_mis"))
+        .sheet(isPresented: $crear) { HojaTema(alc: nil) }
+        .sheet(item: $nuevo) { HojaRecuerdo($0) }
+    }
+    private func fila(_ icono: String, _ titulo: String, _ sub: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: icono).foregroundStyle(Tema.burdeos).frame(width: 40, height: 40).background(Tema.oroSuave, in: RoundedRectangle(cornerRadius: 12))
+            VStack(alignment: .leading, spacing: 2) { Text(titulo).font(.subheadline.weight(.semibold)); Text(sub).font(.caption).foregroundStyle(Tema.tintaSuave) }
+        }
+    }
+}
+
+/// Crear (o cambiar) un álbum por tema: su nombre y qué recuerdos reúne
+struct HojaTema: View {
+    @Environment(Almacen.self) private var a
+    @Environment(\.dismiss) private var cerrar
+    let alc: String?
+    @State private var nombre = ""
+    @State private var oc = ""
+    @State private var per = ""
+    @State private var vi = ""
+    @State private var ad = ""
+    @State private var ah = ""
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section { Text(L("alb_tema_ayuda")).font(.footnote).foregroundStyle(Tema.tintaSuave) }
+                Section(L("alb_tema_nombre")) { TextField(L("alb_tema_nombre_ph"), text: $nombre) }
+                Section {
+                    Picker(L("alb_ocasion"), selection: $oc) { Text(L("alb_todos")).tag(""); ForEach(Album.ocasiones.filter { !$0.0.isEmpty }, id: \.0) { k, n in Text(L(n)).tag(k) } }
+                    TextField(L("alb_quien"), text: $per, prompt: Text(L("alb_quien_ph")))
+                    TextField(L("alb_viaje"), text: $vi, prompt: Text(L("alb_viaje_ph")))
+                    TextField(L("alb_anio_desde"), text: $ad).keyboardType(.numberPad)
+                    TextField(L("alb_anio_hasta"), text: $ah).keyboardType(.numberPad)
+                }
+                if let alc { Section { Button(L("alb_quitar"), role: .destructive) { a.responder(Album.wb, "albcfg#\(alc)", ""); cerrar() } } }
+            }
+            .scrollContentBackground(.hidden).fondoPapel()
+            .navigationTitle(L(alc == nil ? "alb_tema_nuevo" : "alb_tema_editar")).navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                guard let alc else { return }
+                let c = Album.cfg(a, alc)
+                nombre = Album.texto(c, "nombre"); oc = Album.texto(c, "oc"); per = Album.texto(c, "per"); vi = Album.texto(c, "vi"); ad = Album.texto(c, "ad"); ah = Album.texto(c, "ah")
+            }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(L("cancelar")) { cerrar() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(L(alc == nil ? "alb_crear" : "alb_guardar")) {
+                        let id = alc ?? "t:\(Int64(Date().timeIntervalSince1970 * 1000))"
+                        var c = Album.cfg(a, id)
+                        for (k, v) in [("nombre", nombre), ("oc", oc), ("per", per), ("vi", vi), ("ad", String(ad.filter(\.isNumber).prefix(4))), ("ah", String(ah.filter(\.isNumber).prefix(4)))] { c[k] = v.trimmingCharacters(in: .whitespaces) }
+                        if let d = try? JSONSerialization.data(withJSONObject: c, options: [.sortedKeys]), let s = String(data: d, encoding: .utf8) { a.responder(Album.wb, "albcfg#\(id)", s) }
+                        cerrar()
+                    }.disabled(nombre.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+            }
+        }
+    }
+}

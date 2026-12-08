@@ -194,7 +194,8 @@ data class Recuerdo(
 }
 
 val OCASIONES = listOf("" to R.string.alb_oc_ninguna, "CUMPLE" to R.string.alb_oc_cumple, "COLEGIO" to R.string.alb_oc_colegio, "PRIMERA" to R.string.alb_oc_primera,
-    "LOGRO" to R.string.alb_oc_logro, "FAMILIA" to R.string.alb_oc_familia, "CELEBRACION" to R.string.alb_oc_celebracion, "VIAJE" to R.string.alb_oc_viaje, "OTRO" to R.string.alb_oc_otro)
+    "LOGRO" to R.string.alb_oc_logro, "FAMILIA" to R.string.alb_oc_familia, "CELEBRACION" to R.string.alb_oc_celebracion, "VIAJE" to R.string.alb_oc_viaje,
+    "PROPOSITO" to R.string.alb_oc_proposito, "META" to R.string.alb_oc_meta, "CUMBRE" to R.string.alb_oc_cumbre, "IDEA" to R.string.alb_oc_idea, "LUGAR" to R.string.alb_oc_lugar, "OTRO" to R.string.alb_oc_otro)
 private val LAYOUTS = listOf("AUTO" to R.string.alb_ly_auto, "COMPLETA" to R.string.alb_ly_completa, "UNA" to R.string.alb_ly_una)
 private val DISENOS = listOf(Triple("ANTIGUO", R.string.alb_d_antiguo, R.string.alb_d_antiguo_d), Triple("BLANCO", R.string.alb_d_blanco, R.string.alb_d_blanco_d),
     Triple("PASTEL", R.string.alb_d_pastel, R.string.alb_d_pastel_d), Triple("EXPEDICION", R.string.alb_d_expedicion, R.string.alb_d_expedicion_d))
@@ -220,9 +221,29 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
     val pedidos = MutableStateFlow<List<JsonObject>?>(null)
     val conCuenta get() = c.supabase.sesion.value != null && c.supabase.configurado
 
-    fun delAlcance(alc: String, todos: List<Recuerdo> = recuerdos.value) =
-        if (alc.startsWith("v:")) todos.filter { it.v == alc.removePrefix("v:") } else todos.filter { it.f.take(4) == alc }
-    fun postsDe(alc: String) = if (alc.startsWith("v:")) emptyList() else posts.value.filter { it.anio.toString() == alc }
+    /** Un álbum es de un año ("2026"), de un viaje ("v:Nombre") o de un tema ("t:<id>", con sus filtros: tema, persona, viaje y años) */
+    fun delAlcance(alc: String, todos: List<Recuerdo> = recuerdos.value, cf: Map<String, JsonObject> = cfgs.value): List<Recuerdo> = when {
+        alc.startsWith("v:") -> todos.filter { it.v == alc.removePrefix("v:") }
+        alc.startsWith("t:") -> {
+            val c = cf[alc] ?: JsonObject(emptyMap()); fun s(k: String) = c[k]?.jsonPrimitive?.contentOrNull.orEmpty()
+            todos.filter { r -> (s("oc").isBlank() || r.o == s("oc")) && (s("vi").isBlank() || r.v == s("vi")) && (s("ad").isBlank() || r.f.take(4) >= s("ad")) &&
+                (s("ah").isBlank() || r.f.take(4) <= s("ah")) && (s("per").isBlank() || s("per") in r.personas) }
+        }
+        else -> todos.filter { it.f.take(4) == alc }
+    }
+    fun postsDe(alc: String) = if (!esAnio(alc)) emptyList() else posts.value.filter { it.anio.toString() == alc }
+    fun nombre(ctx: Context, alc: String) = when {
+        alc.startsWith("v:") -> alc.removePrefix("v:")
+        alc.startsWith("t:") -> cfg(alc)["nombre"]?.jsonPrimitive?.contentOrNull.orEmpty().ifBlank { ctx.getString(R.string.alb_mis) }
+        else -> ctx.getString(R.string.alb_armar_t, alc)
+    }
+    fun temas() = cfgs.value.filter { (k, v) -> k.startsWith("t:") && v["nombre"]?.jsonPrimitive?.contentOrNull.orEmpty().isNotBlank() }.keys.sorted()
+    fun crearTema(datos: Map<String, String>, alc: String?): String {
+        val id = alc ?: "t:${System.currentTimeMillis()}"
+        viewModelScope.launch { c.respuestas.guardar(WB, "albcfg#$id", JsonObject(cfg(id) + datos.mapValues { JsonPrimitive(it.value.trim()) }).toString()) }
+        return id
+    }
+    fun quitarTema(alc: String) = viewModelScope.launch { c.respuestas.guardar(WB, "albcfg#$alc", "") }
     fun cfg(alc: String) = cfgs.value[alc] ?: JsonObject(emptyMap())
     fun ponerCfg(alc: String, k: String, v: JsonElement) = viewModelScope.launch {
         c.respuestas.guardar(WB, "albcfg#$alc", JsonObject(cfg(alc) + (k to v)).toString())
@@ -292,11 +313,13 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
                     put("fotos", buildJsonArray { r.fotos.filter { it.r !in exf }.forEach { f -> todosLosArchivos[f.r]?.let { add(buildJsonObject { put("src", Uri.fromFile(it).toString()); put("w", f.w); put("h", f.h) }) } } })
                 })
             }
-            if (!esViaje && cf["pub"]?.jsonPrimitive?.booleanOrNull != false) postsDe(alc).forEach { p ->
+            if (esAnio(alc) && cf["pub"]?.jsonPrimitive?.booleanOrNull != false) postsDe(alc).forEach { p ->
                 val f = Instant.ofEpochMilli(p.creadoEn).atZone(ZoneId.systemDefault()).toLocalDate().toString()
                 if ("post:${p.id}" in ex || !enRango(f) || (p.foto.isBlank() && p.texto.isBlank())) return@forEach
+                val propio = (cf["txt"] as? JsonObject)?.get("post:${p.id}") as? JsonObject
                 add(buildJsonObject {
-                    put("id", "post:${p.id}"); put("fecha", f); put("titulo", p.metaTitulo); put("nota", p.texto)
+                    put("id", "post:${p.id}"); put("fecha", f)
+                    put("titulo", propio?.get("t")?.jsonPrimitive?.contentOrNull ?: p.metaTitulo); put("nota", propio?.get("n")?.jsonPrimitive?.contentOrNull ?: p.texto)
                     put("fotos", buildJsonArray { if (p.foto.isNotBlank() && p.foto !in exf) add(buildJsonObject { put("src", p.foto) }) })
                 })
             }
@@ -309,15 +332,17 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
                 "fotos" to R.string.alb_fotos_n, "recuerdos" to R.string.alb_tx_recuerdos, "viaje" to R.string.alb_tx_viaje, "viajes" to R.string.alb_tx_viajes, "aMano" to R.string.alb_tx_mano,
                 "lema" to R.string.alb_tx_lema, "metodo" to R.string.alb_tx_metodo, "pagina" to R.string.alb_tx_pagina, "paginas" to R.string.alb_tx_paginas, "de" to R.string.alb_tx_de,
                 "anterior" to R.string.alb_tx_anterior, "siguiente" to R.string.alb_tx_siguiente).forEach { (k, id) -> put(k, ctx.getString(id)) }
-            put("anioLugares", if (esViaje) alc.removePrefix("v:") else ctx.getString(R.string.alb_tx_lugares_anio, alc))
+            put("anioLugares", s("lug").ifBlank { if (!esAnio(alc)) nombre(ctx, alc) else ctx.getString(R.string.alb_tx_lugares_anio, alc) })
+            // Los textos fijos del álbum también se pueden cambiar
+            listOf("lema" to "lema", "aMano" to "mano", "expedicion" to "exp", "resumen" to "res").forEach { (k, c) -> if (s(c).isNotBlank()) put(k, s(c)) }
         }
         val logo = runCatching { "data:image/svg+xml;base64," + Base64.encodeToString(ctx.assets.open("album/logo.svg").use { it.readBytes() }, Base64.NO_WRAP) }.getOrDefault("")
         return buildJsonObject {
             put("diseno", s("d").ifBlank { if (esViaje) "EXPEDICION" else "ANTIGUO" }); put("formato", s("fo").ifBlank { "CUADRADO" }); put("logo", logo)
             put("idioma", ctx.resources.configuration.locales[0].toLanguageTag()); put("soloViaje", esViaje)
             put("portadaFoto", tapa ?: JsonNull)
-            put("titulo", s("ti").ifBlank { if (esViaje) alc.removePrefix("v:") else if (nom.isNotBlank()) ctx.getString(R.string.alb_titulo_def, nom) else ctx.getString(R.string.alb_titulo_mio, alc) })
-            put("subtitulo", s("su").ifBlank { if (esViaje) rs.lastOrNull()?.f?.take(4).orEmpty() else alc })
+            put("titulo", s("ti").ifBlank { if (!esAnio(alc)) nombre(ctx, alc) else if (nom.isNotBlank()) ctx.getString(R.string.alb_titulo_def, nom) else ctx.getString(R.string.alb_titulo_mio, alc) })
+            put("subtitulo", s("su").ifBlank { if (!esAnio(alc)) rangoAnios(rs) else alc })
             put("frase", s("fr")); put("carta", s("ca")); put("firma", s("fi")); put("tx", tx); put("recuerdos", lista)
         }.toString()
     }
@@ -331,7 +356,11 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
         val uid = c.supabase.sesion.value?.userId ?: return@launch
         pedidos.value = runCatching { c.supabase.select("pedidos_album", "select=titulo,edicion,copias,estado,creado&user_id=eq.$uid&order=creado.desc&limit=20").jsonArray.map { it.jsonObject } }.getOrNull() ?: emptyList()
     }
-    companion object { const val WB = "album" }
+    companion object {
+        const val WB = "album"
+        fun esAnio(alc: String) = alc.length == 4 && alc.all(Char::isDigit)
+        fun rangoAnios(rs: List<Recuerdo>): String { val a = rs.map { it.f.take(4) }.sorted(); return if (a.isEmpty()) "" else if (a.first() == a.last()) a.first() else "${a.first()} – ${a.last()}" }
+    }
 }
 
 /* ======================================================================== El motor (assets/album/album.js) */
@@ -515,6 +544,7 @@ fun AccionesAlbumAnio(anio: Int, onArmar: (String) -> Unit) {
                 Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_nuevo))
             }
             OutlinedButton(onClick = { onArmar(anio.toString()) }) { Icon(Icons.Outlined.AutoStories, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_armar, anio)) }
+            OutlinedButton(onClick = { onArmar("") }) { Icon(Icons.Outlined.AutoStories, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_mis)) }
             rs.map { it.v }.filter { it.isNotBlank() }.distinct().forEach { v -> OutlinedButton(onClick = { onArmar("v:$v") }) { Icon(Icons.Filled.Flight, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(v) } }
         }
         if (rs.isNotEmpty()) {
@@ -551,9 +581,12 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
     fun s(k: String) = cf[k]?.jsonPrimitive?.contentOrNull.orEmpty()
     fun lista(k: String) = (cf[k] as? JsonArray)?.mapNotNull { it.jsonPrimitive.contentOrNull }.orEmpty().toSet()
     val esViaje = alc.startsWith("v:")
-    val rs = remember(todos, alc) { vm.delAlcance(alc, todos) }
+    val rs = remember(todos, cfgs, alc) { vm.delAlcance(alc, todos, cfgs) }
+    val esAnio = AlbumViewModel.esAnio(alc)
+    var cambiarTema by remember { mutableStateOf(false) }
+    var textosPost by remember { mutableStateOf<Post?>(null) }
     val ps = remember(posts, alc) { vm.postsDe(alc) }
-    val anio = if (esViaje) rs.lastOrNull()?.f?.take(4).orEmpty() else alc
+    val anio = if (esAnio) alc else rs.lastOrNull()?.f?.take(4).orEmpty()
     val diseno = s("d").ifBlank { if (esViaje) "EXPEDICION" else "ANTIGUO" }
     val formato = s("fo").ifBlank { "CUADRADO" }
     var resumen by remember { mutableStateOf<MotorAlbum.Resultado?>(null) }
@@ -571,7 +604,8 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
     }
     LaunchedEffect(Unit) { if (vm.conCuenta) vm.cargarPedidos() }
     Scaffold(topBar = {
-        TopAppBar(title = { Column { Text(if (esViaje) alc.removePrefix("v:") else stringResource(R.string.alb_armar_t, alc)); Text(stringResource(R.string.alb_armar_sub), style = MaterialTheme.typography.bodySmall) } },
+        TopAppBar(title = { Column { Text(vm.nombre(ctx, alc)); Text(stringResource(R.string.alb_armar_sub), style = MaterialTheme.typography.bodySmall) } },
+            actions = { if (alc.startsWith("t:")) IconButton(onClick = { cambiarTema = true }) { Icon(Icons.Outlined.Edit, stringResource(R.string.alb_tema_editar)) } },
             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.volver)) } },
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent))
     }) { pad ->
@@ -592,7 +626,7 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
                     HorizontalDivider(Modifier.padding(vertical = 6.dp))
                     Text(stringResource(R.string.alb_tu_t), style = MaterialTheme.typography.titleSmall)
                     Text(stringResource(R.string.alb_tu_d), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    OutlinedButton(onClick = { alcance.launch { MotorAlbum.armar(ctx, vm.datos(ctx, alc), "imprimir")?.let { MotorAlbum.imprimir(ctx, it.html, if (esViaje) alc.removePrefix("v:") else "Album $alc", formato == "VERTICAL") } } },
+                    OutlinedButton(onClick = { alcance.launch { MotorAlbum.armar(ctx, vm.datos(ctx, alc), "imprimir")?.let { MotorAlbum.imprimir(ctx, it.html, vm.nombre(ctx, alc), formato == "VERTICAL") } } },
                         Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Icon(Icons.Filled.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.alb_pdf)) }
                     HorizontalDivider(Modifier.padding(vertical = 6.dp))
                     Text(stringResource(R.string.alb_pide_t), style = MaterialTheme.typography.titleSmall)
@@ -635,11 +669,21 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
             }
             item {
                 Tarjeta(stringResource(R.string.alb_portada)) {
-                    CampoCfg(vm, alc, "ti", s("ti"), stringResource(R.string.alb_titulo), if (esViaje) alc.removePrefix("v:") else stringResource(R.string.alb_titulo_def, "Tomás"))
-                    CampoCfg(vm, alc, "su", s("su"), stringResource(R.string.alb_subtitulo), if (esViaje) anio else alc)
+                    CampoCfg(vm, alc, "ti", s("ti"), stringResource(R.string.alb_titulo), if (!esAnio) vm.nombre(ctx, alc) else stringResource(R.string.alb_titulo_def, "Tomás"))
+                    CampoCfg(vm, alc, "su", s("su"), stringResource(R.string.alb_subtitulo), if (esAnio) alc else AlbumViewModel.rangoAnios(rs))
                     CampoCfg(vm, alc, "fr", s("fr"), stringResource(if (esViaje) R.string.alb_frase_viaje else R.string.alb_frase_anio), "")
                     CampoCfg(vm, alc, "ca", s("ca"), stringResource(R.string.alb_carta), stringResource(R.string.alb_carta_ph), lineas = 4)
                     CampoCfg(vm, alc, "fi", s("fi"), stringResource(R.string.alb_firma), stringResource(R.string.alb_firma_ph))
+                    var mas by rememberSaveable { mutableStateOf(false) }
+                    TextButton(onClick = { mas = !mas }) { Text(stringResource(R.string.alb_mas_textos)) }
+                    if (mas) {
+                        CampoCfg(vm, alc, "lema", s("lema"), stringResource(R.string.alb_lema), stringResource(R.string.alb_tx_lema))
+                        CampoCfg(vm, alc, "mano", s("mano"), stringResource(R.string.alb_mano), stringResource(R.string.alb_tx_mano))
+                        CampoCfg(vm, alc, "exp", s("exp"), stringResource(R.string.alb_enc_viaje), stringResource(R.string.alb_tx_expedicion))
+                        CampoCfg(vm, alc, "res", s("res"), stringResource(R.string.alb_enc_resumen), stringResource(R.string.alb_tx_resumen))
+                        CampoCfg(vm, alc, "lug", s("lug"), stringResource(R.string.alb_tit_resumen), if (esAnio) stringResource(R.string.alb_tx_lugares_anio, alc) else vm.nombre(ctx, alc))
+                        Text(stringResource(R.string.alb_mas_textos_d), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                     val fotosTapa = rs.flatMap { it.fotos }.take(24)
                     if (fotosTapa.isNotEmpty()) {
                         Text(stringResource(R.string.alb_foto_portada), style = MaterialTheme.typography.labelLarge)
@@ -652,7 +696,7 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
             }
             item {
                 Tarjeta(stringResource(R.string.alb_entra)) {
-                    if (!esViaje) Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (esAnio) Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(R.string.alb_incluir_pub, alc), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                         Switch(cf["pub"]?.jsonPrimitive?.booleanOrNull != false, { vm.ponerCfg(alc, "pub", JsonPrimitive(it)) })
                     }
@@ -678,7 +722,7 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
             // El contenido: cada recuerdo (y publicación) con su casilla; tocar una foto la saca o la vuelve a meter
             item {
                 val ex = lista("ex"); val exf = lista("exf")
-                val pubs = if (esViaje || cf["pub"]?.jsonPrimitive?.booleanOrNull == false) emptyList() else ps
+                val pubs = if (!esAnio || cf["pub"]?.jsonPrimitive?.booleanOrNull == false) emptyList() else ps
                 if (rs.isNotEmpty() || pubs.isNotEmpty()) Tarjeta(stringResource(R.string.alb_contenido)) {
                     Text(stringResource(R.string.alb_contenido_d), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     rs.sortedBy { it.f }.forEach { r ->
@@ -689,8 +733,9 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
                         }
                     }
                     pubs.sortedBy { it.creadoEn }.forEach { p ->
-                        ItemContenido("post:${p.id}" in ex, p.metaTitulo.ifBlank { p.texto.take(60) }.ifBlank { stringResource(R.string.alb_publicacion) },
-                            stringResource(R.string.alb_publicacion), onIncluir = { vm.alternar(alc, "ex", "post:${p.id}") }, onEditar = null) {
+                        val propio = (cf["txt"] as? JsonObject)?.get("post:${p.id}") as? JsonObject
+                        ItemContenido("post:${p.id}" in ex, (propio?.get("t")?.jsonPrimitive?.contentOrNull ?: p.metaTitulo).ifBlank { p.texto.take(60) }.ifBlank { stringResource(R.string.alb_publicacion) },
+                            stringResource(R.string.alb_publicacion), onIncluir = { vm.alternar(alc, "ex", "post:${p.id}") }, onEditar = { textosPost = p }) {
                             if (p.foto.isNotBlank()) MiniFoto(p.foto in exf, { vm.alternar(alc, "exf", p.foto) }) { AsyncImage(p.foto, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
                         }
                     }
@@ -713,6 +758,24 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
     visor?.let { html -> VisorRevista(html) { visor = null } }
     if (pedir) HojaPedido(vm, alc, cf, resumen?.paginas ?: 2, formato) { pedir = false }
     editar?.let { HojaRecuerdo(vm, it) { editar = null } }
+    textosPost?.let { p ->
+        val propio = (cf["txt"] as? JsonObject)?.get("post:${p.id}") as? JsonObject
+        var t by remember(p.id) { mutableStateOf(propio?.get("t")?.jsonPrimitive?.contentOrNull ?: p.metaTitulo) }
+        var n by remember(p.id) { mutableStateOf(propio?.get("n")?.jsonPrimitive?.contentOrNull ?: p.texto) }
+        val todosTxt = (cf["txt"] as? JsonObject) ?: JsonObject(emptyMap())
+        AlertDialog(onDismissRequest = { textosPost = null }, title = { Text(stringResource(R.string.alb_txt_post_t)) },
+            text = { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.alb_txt_post_d), style = MaterialTheme.typography.bodySmall)
+                OutlinedTextField(t, { t = it.take(120) }, label = { Text(stringResource(R.string.alb_titulo)) })
+                OutlinedTextField(n, { n = it.take(600) }, label = { Text(stringResource(R.string.alb_texto)) }, minLines = 3)
+            } },
+            confirmButton = { TextButton(onClick = { vm.ponerCfg(alc, "txt", JsonObject(todosTxt + ("post:${p.id}" to buildJsonObject { put("t", t.trim()); put("n", n.trim()) }))); textosPost = null }) { Text(stringResource(R.string.alb_guardar)) } },
+            dismissButton = { Row {
+                TextButton(onClick = { vm.ponerCfg(alc, "txt", JsonObject(todosTxt - "post:${p.id}")); textosPost = null }) { Text(stringResource(R.string.alb_original)) }
+                TextButton(onClick = { textosPost = null }) { Text(stringResource(R.string.cancelar)) }
+            } })
+    }
+    if (cambiarTema) HojaTema(vm, alc, onListo = { cambiarTema = false }, onQuitado = { cambiarTema = false; onBack() })
 }
 
 @Composable
@@ -828,7 +891,7 @@ private fun HojaPedido(vm: AlbumViewModel, alc: String, cf: JsonObject, paginas:
                     alcance.launch {
                         val esViaje = alc.startsWith("v:")
                         val fila = buildJsonObject {
-                            put("titulo", (cf["ti"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() } ?: if (esViaje) alc.removePrefix("v:") else "Álbum $alc").take(140)); put("alcance", alc.take(140))
+                            put("titulo", (cf["ti"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() } ?: vm.nombre(ctx, alc)).take(140)); put("alcance", alc.take(140))
                             put("diseno", cf["d"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() } ?: if (esViaje) "EXPEDICION" else "ANTIGUO"); put("formato", formato)
                             put("edicion", edicion); put("papel", papel); put("paginas", paginas.coerceAtLeast(2)); put("copias", (copias.toIntOrNull() ?: 1).coerceIn(1, 20))
                             put("nombre", nombre.trim()); put("telefono", tel.trim()); put("ciudad", ciudad.trim()); if (notas.isNotBlank()) put("notas", notas.trim())
@@ -837,6 +900,102 @@ private fun HojaPedido(vm: AlbumViewModel, alc: String, cf: JsonObject, paginas:
                         if (ok) { android.widget.Toast.makeText(ctx, R.string.alb_pedido_ok, android.widget.Toast.LENGTH_LONG).show(); onCerrar() } else error = R.string.alb_pedido_error
                     }
                 }) { Text(stringResource(R.string.alb_enviar)) }
+            }
+        }
+    }
+}
+
+/* ======================================================================== Mis álbumes */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MisAlbumesScreen(onAbrir: (String) -> Unit, onBack: () -> Unit) {
+    val ctx = LocalContext.current
+    val vm = rutaViewModel { AlbumViewModel(it) }
+    val todos by vm.recuerdos.collectAsStateWithLifecycle()
+    val cfgs by vm.cfgs.collectAsStateWithLifecycle()
+    var crear by remember { mutableStateOf(false) }
+    var nuevo by remember { mutableStateOf<Recuerdo?>(null) }
+    @Composable fun Fila(alc: String, icono: androidx.compose.ui.graphics.vector.ImageVector, titulo: String, sub: String) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(12.dp)).clickable { onAbrir(alc) }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.secondaryContainer), contentAlignment = Alignment.Center) { Icon(icono, null, tint = MaterialTheme.colorScheme.primary) }
+            Column(Modifier.weight(1f).padding(start = 12.dp)) { Text(titulo, style = MaterialTheme.typography.titleSmall); Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        }
+    }
+    fun cuenta(rs: List<Recuerdo>) = ctx.getString(R.string.alb_cuenta, rs.size, rs.sumOf { it.fotos.size })
+    Scaffold(topBar = {
+        TopAppBar(title = { Column { Text(stringResource(R.string.alb_mis)); Text(stringResource(R.string.alb_mis_sub), style = MaterialTheme.typography.bodySmall) } },
+            navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.volver)) } },
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent))
+    }) { pad ->
+        LazyColumn(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = pad.calculateTopPadding() + 4.dp, bottom = 40.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            item {
+                Tarjeta(stringResource(R.string.alb_por_tema)) {
+                    Text(stringResource(R.string.alb_por_tema_d), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    val ts = cfgs.filter { (k, v) -> k.startsWith("t:") && v["nombre"]?.jsonPrimitive?.contentOrNull.orEmpty().isNotBlank() }.keys.sorted()
+                    if (ts.isEmpty()) Text(stringResource(R.string.alb_sin_temas), style = MaterialTheme.typography.bodySmall)
+                    ts.forEach { alc -> Fila(alc, Icons.Outlined.AutoStories, vm.nombre(ctx, alc), cuenta(vm.delAlcance(alc, todos, cfgs))) }
+                    FilledTonalButton(onClick = { crear = true }) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_crear)) }
+                }
+            }
+            item {
+                Tarjeta(stringResource(R.string.alb_viajes)) {
+                    val vs = todos.map { it.v }.filter { it.isNotBlank() }.distinct()
+                    if (vs.isEmpty()) Text(stringResource(R.string.alb_sin_viajes), style = MaterialTheme.typography.bodySmall)
+                    vs.forEach { v -> val rs = vm.delAlcance("v:$v", todos, cfgs); Fila("v:$v", Icons.Filled.Flight, v, "${AlbumViewModel.rangoAnios(rs)} · ${cuenta(rs)}") }
+                }
+            }
+            item {
+                Tarjeta(stringResource(R.string.alb_por_anio)) {
+                    todos.map { it.f.take(4) }.distinct().sortedDescending().forEach { a -> Fila(a, Icons.Outlined.Landscape, stringResource(R.string.alb_armar_t, a), cuenta(vm.delAlcance(a, todos, cfgs))) }
+                    OutlinedButton(onClick = { nuevo = recuerdoNuevo() }) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_nuevo)) }
+                }
+            }
+        }
+    }
+    if (crear) HojaTema(vm, null, onListo = { id -> crear = false; if (id != null) onAbrir(id) }, onQuitado = { crear = false })
+    nuevo?.let { HojaRecuerdo(vm, it) { nuevo = null } }
+}
+
+/** Crear (o cambiar) un álbum por tema: su nombre y qué recuerdos reúne */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+fun HojaTema(vm: AlbumViewModel, alc: String?, onListo: (String?) -> Unit, onQuitado: () -> Unit) {
+    val c = alc?.let { vm.cfg(it) } ?: JsonObject(emptyMap())
+    fun s(k: String) = c[k]?.jsonPrimitive?.contentOrNull.orEmpty()
+    var nombre by remember { mutableStateOf(s("nombre")) }
+    var oc by remember { mutableStateOf(s("oc")) }
+    var per by remember { mutableStateOf(s("per")) }
+    var vi by remember { mutableStateOf(s("vi")) }
+    var ad by remember { mutableStateOf(s("ad")) }
+    var ah by remember { mutableStateOf(s("ah")) }
+    val todos = vm.recuerdos.value
+    ModalBottomSheet(onDismissRequest = { onListo(null) }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding().padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(if (alc == null) R.string.alb_tema_nuevo else R.string.alb_tema_editar), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.alb_tema_ayuda), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            OutlinedTextField(nombre, { nombre = it.take(80) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.alb_tema_nombre)) }, placeholder = { Text(stringResource(R.string.alb_tema_nombre_ph)) }, singleLine = true)
+            Text(stringResource(R.string.alb_ocasion), style = MaterialTheme.typography.labelLarge)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                FilterChip(oc.isBlank(), { oc = "" }, { Text(stringResource(R.string.alb_todos)) })
+                OCASIONES.filter { it.first.isNotBlank() }.forEach { (k, n) -> FilterChip(oc == k, { oc = k }, { Text(stringResource(n)) }) }
+            }
+            OutlinedTextField(per, { per = it.take(80) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.alb_quien)) }, placeholder = { Text(stringResource(R.string.alb_quien_ph)) }, singleLine = true)
+            val ps = todos.flatMap { it.personas }.distinct().filter { it != per }
+            if (ps.isNotEmpty()) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) { ps.forEach { x -> FilterChip(false, { per = x }, { Text(x) }) } }
+            OutlinedTextField(vi, { vi = it.take(80) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.alb_viaje)) }, placeholder = { Text(stringResource(R.string.alb_viaje_ph)) }, singleLine = true)
+            val vs = todos.map { it.v }.filter { it.isNotBlank() && it != vi }.distinct()
+            if (vs.isNotEmpty()) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) { vs.forEach { x -> FilterChip(false, { vi = x }, { Text(x) }) } }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(ad, { ad = it.filter(Char::isDigit).take(4) }, Modifier.weight(1f), label = { Text(stringResource(R.string.alb_anio_desde)) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true)
+                OutlinedTextField(ah, { ah = it.filter(Char::isDigit).take(4) }, Modifier.weight(1f), label = { Text(stringResource(R.string.alb_anio_hasta)) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true)
+            }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                if (alc != null) TextButton(onClick = { vm.quitarTema(alc); onQuitado() }) { Icon(Icons.Outlined.Delete, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text(stringResource(R.string.alb_quitar)) }
+                Spacer(Modifier.weight(1f))
+                TextButton(onClick = { onListo(null) }) { Text(stringResource(R.string.cancelar)) }
+                Button(enabled = nombre.isNotBlank(), onClick = { onListo(vm.crearTema(mapOf("nombre" to nombre, "oc" to oc, "per" to per, "vi" to vi, "ad" to ad, "ah" to ah), alc)) }) {
+                    Text(stringResource(if (alc == null) R.string.alb_crear else R.string.alb_guardar))
+                }
             }
         }
     }

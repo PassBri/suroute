@@ -43,6 +43,10 @@ targets:
       - path: ../app/src/main/assets/preguntas
         type: folder
         buildPhase: resources
+      # El motor del álbum (el mismo de la web y Android) y el logo de SuRoute
+      - path: ../app/src/main/assets/album
+        type: folder
+        buildPhase: resources
       # El diagnóstico de salud financiera en 12 idiomas (los mismos de Android)
       - path: ../app/src/main/assets/diagnostico
         type: folder

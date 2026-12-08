@@ -107,6 +107,8 @@ struct AlbumAnioVista: View {
                     Text(L(v == "PUBLICA" ? "album_nota_publica" : v == "SEGUIDORES" ? "album_nota_seguidores" : "album_nota_privada"))
                         .font(.caption).foregroundStyle(Tema.tintaSuave)
                 }
+                // El álbum para imprimir: recuerdos privados, armar el álbum del año o de un viaje (igual que la web y Android)
+                AccionesAlbumAnio(anio: anio, posts: posts)
                 if !metas.isEmpty {
                     Hoja {
                         Text(L("album_metas")).font(.headline)
