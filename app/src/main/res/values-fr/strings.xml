@@ -4072,4 +4072,9 @@
     <string name="alb_av_via_d">Son album compte %1$d photos. Compose-le tant que le voyage est frais.</string>
     <string name="alb_av_armar">Composer l\'album</string>
     <string name="alb_av_ahora_no">Pas maintenant</string>
+    <string name="alb_precio_confirmar">Prix à confirmer</string>
+    <string name="alb_precio_confirmar_d">On te l\'envoie par WhatsApp avant de facturer quoi que ce soit.</string>
+    <string name="alb_precio_estimado">Prix estimé pour %1$d exemplaires, TVA incluse. On le confirme avant de facturer.</string>
+    <string name="alb_precio_envio">Livraison incluse (%1$s).</string>
+    <string name="alb_pagar">Payer</string>
 </resources>

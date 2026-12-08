@@ -4072,4 +4072,9 @@
     <string name="alb_av_via_d">앨범에 사진이 %1$d장 있어요. 여행이 생생할 때 만들어 보세요.</string>
     <string name="alb_av_armar">앨범 만들기</string>
     <string name="alb_av_ahora_no">나중에</string>
+    <string name="alb_precio_confirmar">가격 확인 중</string>
+    <string name="alb_precio_confirmar_d">결제 전에 WhatsApp으로 알려 드려요.</string>
+    <string name="alb_precio_estimado">%1$d부 예상 가격, 세금 포함. 결제 전에 확인해 드려요.</string>
+    <string name="alb_precio_envio">배송비 포함 (%1$s).</string>
+    <string name="alb_pagar">결제</string>
 </resources>

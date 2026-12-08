@@ -4072,4 +4072,9 @@
     <string name="alb_av_via_d">इसके एल्बम में %1$d फ़ोटो हैं। यात्रा ताज़ा है, अभी बना लें।</string>
     <string name="alb_av_armar">एल्बम बनाएँ</string>
     <string name="alb_av_ahora_no">अभी नहीं</string>
+    <string name="alb_precio_confirmar">कीमत की पुष्टि बाकी</string>
+    <string name="alb_precio_confirmar_d">कुछ भी लेने से पहले WhatsApp पर बताएँगे।</string>
+    <string name="alb_precio_estimado">%1$d प्रतियों की अनुमानित कीमत, टैक्स सहित। लेने से पहले पुष्टि करेंगे।</string>
+    <string name="alb_precio_envio">शिपिंग सहित (%1$s)।</string>
+    <string name="alb_pagar">भुगतान करें</string>
 </resources>

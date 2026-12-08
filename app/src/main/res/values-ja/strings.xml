@@ -4072,4 +4072,9 @@
     <string name="alb_av_via_d">アルバムには写真が %1$d 枚。旅の記憶が新しいうちに作りましょう。</string>
     <string name="alb_av_armar">アルバムを作る</string>
     <string name="alb_av_ahora_no">今はしない</string>
+    <string name="alb_precio_confirmar">価格は確認中</string>
+    <string name="alb_precio_confirmar_d">請求前に WhatsApp でお知らせします。</string>
+    <string name="alb_precio_estimado">%1$d 部の見積もり価格（税込）。請求前に確認します。</string>
+    <string name="alb_precio_envio">送料込み（%1$s）。</string>
+    <string name="alb_pagar">支払う</string>
 </resources>

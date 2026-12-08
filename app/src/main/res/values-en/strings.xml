@@ -4072,4 +4072,9 @@
     <string name="alb_av_via_d">Its album has %1$d photos. Put it together while the trip is fresh.</string>
     <string name="alb_av_armar">Make the album</string>
     <string name="alb_av_ahora_no">Not now</string>
+    <string name="alb_precio_confirmar">Price to be confirmed</string>
+    <string name="alb_precio_confirmar_d">We\'ll send it on WhatsApp before charging anything.</string>
+    <string name="alb_precio_estimado">Estimated price for %1$d copies, tax included. We\'ll confirm before charging.</string>
+    <string name="alb_precio_envio">Includes shipping (%1$s).</string>
+    <string name="alb_pagar">Pay</string>
 </resources>

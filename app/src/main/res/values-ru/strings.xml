@@ -4074,4 +4074,9 @@
     <string name="alb_av_via_d">В альбоме %1$d фото. Соберите его, пока впечатления свежи.</string>
     <string name="alb_av_armar">Собрать альбом</string>
     <string name="alb_av_ahora_no">Не сейчас</string>
+    <string name="alb_precio_confirmar">Цена уточняется</string>
+    <string name="alb_precio_confirmar_d">Сообщим в WhatsApp до любой оплаты.</string>
+    <string name="alb_precio_estimado">Примерная цена за %1$d экз. с налогом. Подтвердим до оплаты.</string>
+    <string name="alb_precio_envio">Включая доставку (%1$s).</string>
+    <string name="alb_pagar">Оплатить</string>
 </resources>

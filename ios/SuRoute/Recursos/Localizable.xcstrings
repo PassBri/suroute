@@ -16864,6 +16864,83 @@
     }
    }
   },
+  "alb_pagar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ادفع"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bezahlen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pay"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pagar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Payer"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "भुगतान करें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Paga"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "支払う"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "결제"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pagar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Оплатить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "付款"
+     }
+    }
+   }
+  },
   "alb_paginas": {
    "extractionState": "manual",
    "localizations": {
@@ -18015,6 +18092,314 @@
      "stringUnit": {
       "state": "translated",
       "value": "封面和文字"
+     }
+    }
+   }
+  },
+  "alb_precio_confirmar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "السعر قيد التأكيد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Preis folgt"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Price to be confirmed"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Precio por confirmar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prix à confirmer"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "कीमत की पुष्टि बाकी"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prezzo da confermare"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "価格は確認中"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "가격 확인 중"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Preço a confirmar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Цена уточняется"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "价格待确认"
+     }
+    }
+   }
+  },
+  "alb_precio_confirmar_d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نرسله لك عبر واتساب قبل أي دفع."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wir schicken ihn per WhatsApp, bevor etwas berechnet wird."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "We'll send it on WhatsApp before charging anything."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Te lo enviamos por WhatsApp antes de cobrar nada."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "On te l'envoie par WhatsApp avant de facturer quoi que ce soit."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "कुछ भी लेने से पहले WhatsApp पर बताएँगे।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Te lo inviamo su WhatsApp prima di addebitare qualsiasi cosa."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "請求前に WhatsApp でお知らせします。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "결제 전에 WhatsApp으로 알려 드려요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enviamos por WhatsApp antes de cobrar qualquer coisa."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сообщим в WhatsApp до любой оплаты."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "收费前会通过 WhatsApp 告知你。"
+     }
+    }
+   }
+  },
+  "alb_precio_envio": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يشمل الشحن (%1$@)."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inklusive Versand (%1$@)."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Includes shipping (%1$@)."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Incluye envío (%1$@)."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Livraison incluse (%1$@)."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "शिपिंग सहित (%1$@)।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spedizione inclusa (%1$@)."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "送料込み（%1$@）。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "배송비 포함 (%1$@)."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inclui frete (%1$@)."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Включая доставку (%1$@)."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "含运费（%1$@）。"
+     }
+    }
+   }
+  },
+  "alb_precio_estimado": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "السعر التقديري لـ %1$ld نسخ شامل الضريبة. نؤكده قبل الدفع."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Geschätzter Preis für %1$ld Exemplare inkl. MwSt. Wir bestätigen vor der Abrechnung."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estimated price for %1$ld copies, tax included. We'll confirm before charging."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Precio estimado por %1$ld copias, IVA incluido. Te lo confirmamos antes de cobrar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prix estimé pour %1$ld exemplaires, TVA incluse. On le confirme avant de facturer."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld प्रतियों की अनुमानित कीमत, टैक्स सहित। लेने से पहले पुष्टि करेंगे।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prezzo stimato per %1$ld copie, IVA inclusa. Lo confermiamo prima dell'addebito."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld 部の見積もり価格（税込）。請求前に確認します。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld부 예상 가격, 세금 포함. 결제 전에 확인해 드려요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Preço estimado para %1$ld cópias, impostos incluídos. Confirmamos antes de cobrar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Примерная цена за %1$ld экз. с налогом. Подтвердим до оплаты."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld 本的预估价格，含税。收费前会再确认。"
      }
     }
    }

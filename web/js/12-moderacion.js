@@ -29,6 +29,8 @@ async function cargarModeracion() {
     // Pedidos del álbum impreso (si la tabla aún no existe en Supabase, la sección no se muestra)
     const pa = await Store.nube.sb.from("pedidos_album").select("*").order("creado", { ascending: false }).limit(100);
     MOD.pedidosAlbum = pa.error ? null : (pa.data || []);
+    const pr = await Store.nube.sb.from("precios_album").select("*").order("edicion").order("formato");
+    MOD.preciosAlbum = pr.error ? null : (pr.data || []);
     MOD.coach = cr.error ? null : (cr.data || []);
     if (p.error) throw p.error;
     MOD.casos = p.data || []; MOD.hist = h.data || []; MOD.errores = e.data || []; MOD.metricas = m.data || null;
@@ -90,9 +92,38 @@ function pedidosAlbumHtml() {
     ${xs.length ? xs.map(x => `<div class="mod-hist"><div><b>${esc(x.titulo)}</b> · ${ED[x.edicion] || x.edicion}, papel ${PA[x.papel] || x.papel} · ${x.formato === "VERTICAL" ? "21 × 28" : "21 × 21"} cm · ${x.paginas} págs. · ${x.copias} ${x.copias === 1 ? "copia" : "copias"}</div>
       <div class="suave">${esc(x.nombre)} · <a href="https://wa.me/${esc(String(x.telefono).replace(/\D/g, "").replace(/^(?=3\d{9}$)/, "57"))}" target="_blank" rel="noopener">${esc(x.telefono)}</a> · ${esc(x.ciudad)} · ${fechaMod(x.creado)}</div>
       ${x.notas ? `<div class="suave">${esc(x.notas)}</div>` : ""}
-      <label class="campo" style="margin-top:6px;max-width:240px"><span>Estado</span><select data-acc-change="estadoPedidoAlbum" data-arg="${esc(x.id)}">${ESTADOS_PEDIDO.map(([k, n]) => `<option value="${k}" ${x.estado === k ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>`).join("")
-      : `<p class="vacio-mini">Todavía no hay pedidos.</p>`}`);
+      <div class="form-2" style="margin-top:6px;align-items:end">
+        <label class="campo"><span>Estado</span><select data-acc-change="estadoPedidoAlbum" data-arg="${esc(x.id)}">${ESTADOS_PEDIDO.map(([k, n]) => `<option value="${k}" ${x.estado === k ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+        ${"precio" in x ? `<label class="campo"><span>Precio final (pesos, IVA incluido)</span><input type="number" min="1" step="100" inputmode="numeric" value="${x.precio || ""}" data-acc-change="pedidoAlbumCampo" data-arg="${esc(x.id)}|precio"></label>` : ""}</div>
+      ${"pago_url" in x ? `<label class="campo"><span>Enlace de pago (link de Wompi o Mercado Pago)</span><input type="url" inputmode="url" placeholder="https://checkout.wompi.co/l/…" value="${esc(x.pago_url || "")}" data-acc-change="pedidoAlbumCampo" data-arg="${esc(x.id)}|pago_url"></label>
+        <p class="suave" style="font-size:12px;margin:2px 0 0">Al guardar el precio y el enlace, pon el estado en «Cotizado»: la persona verá el botón «Pagar» en su álbum.</p>` : ""}</div>`).join("")
+      : `<p class="vacio-mini">Todavía no hay pedidos.</p>`}`) + preciosAlbumHtml();
 }
+/** La tabla de precios del álbum impreso (la persona la ve como precio estimado al pedir) */
+function preciosAlbumHtml() {
+  const xs = MOD.preciosAlbum; if (!xs) return "";
+  const ED = { ESENCIAL: "Esencial", CUMBRE: "Cumbre", LEGADO: "Legado" };
+  const campo = (x, k, t) => `<label class="campo"><span>${t}</span><input type="number" min="0" step="100" inputmode="numeric" value="${x[k] ?? ""}" data-acc-change="precioAlbumCampo" data-arg="${x.edicion}|${x.formato}|${k}"></label>`;
+  return hoja(`<h3 style="margin-top:0">Precios del álbum impreso</h3>
+    <p class="suave" style="font-size:12.5px">En pesos, IVA incluido. Precio = base (hasta las páginas base) + cada página extra + envío; desde 2 copias 10 % menos por copia y desde 3, 15 %. Mientras el precio base esté vacío, la persona ve «Precio por confirmar».</p>
+    ${xs.map(x => `<div class="mod-hist"><b>${ED[x.edicion] || x.edicion} · ${x.formato === "VERTICAL" ? "21 × 28" : "21 × 21"} cm</b>
+      <div class="form-2" style="margin-top:6px">${campo(x, "precio_base", "Precio base")}${campo(x, "paginas_base", "Páginas base")}</div>
+      <div class="form-2">${campo(x, "precio_pagina", "Cada página extra")}${campo(x, "envio", "Envío")}</div></div>`).join("")}`);
+}
+ACC.precioAlbumCampo = async (el, arg) => {
+  const [ed, fo, k] = String(arg).split("|"), v = el.value === "" ? null : Math.max(0, Math.round(Number(el.value)));
+  if (k !== "precio_base" && v == null) return;
+  const { error } = await Store.nube.sb.from("precios_album").update({ [k]: k === "precio_base" && v === 0 ? null : v, actualizado: new Date().toISOString() }).eq("edicion", ed).eq("formato", fo);
+  toast(error ? "No se pudo guardar el precio" : "Precio guardado");
+};
+ACC.pedidoAlbumCampo = async (el, arg) => {
+  const [id, k] = String(arg).split("|"); let v = el.value.trim();
+  if (k === "precio") v = v ? Math.round(Number(v)) : null;
+  if (k === "pago_url") { if (v && !/^https:\/\//.test(v)) { toast("El enlace de pago debe empezar con https://"); return; } v = v || null; }
+  const { error } = await Store.nube.sb.from("pedidos_album").update({ [k]: v }).eq("id", id);
+  toast(error ? "No se pudo guardar" : "Guardado");
+  if (!error) { const x = MOD.pedidosAlbum?.find(y => y.id === id); if (x) x[k] = v; }
+};
 ACC.estadoPedidoAlbum = async (el, id) => {
   const { error } = await Store.nube.sb.from("pedidos_album").update({ estado: el.value }).eq("id", id);
   toast(error ? "No se pudo cambiar el estado" : "Estado del pedido actualizado");

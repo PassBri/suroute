@@ -4076,4 +4076,9 @@
     <string name="alb_av_via_d">في ألبومها %1$d صورة. أعدّه والرحلة ما زالت حاضرة.</string>
     <string name="alb_av_armar">إعداد الألبوم</string>
     <string name="alb_av_ahora_no">ليس الآن</string>
+    <string name="alb_precio_confirmar">السعر قيد التأكيد</string>
+    <string name="alb_precio_confirmar_d">نرسله لك عبر واتساب قبل أي دفع.</string>
+    <string name="alb_precio_estimado">السعر التقديري لـ %1$d نسخ شامل الضريبة. نؤكده قبل الدفع.</string>
+    <string name="alb_precio_envio">يشمل الشحن (%1$s).</string>
+    <string name="alb_pagar">ادفع</string>
 </resources>

@@ -4072,4 +4072,9 @@
     <string name="alb_av_via_d">相册里有 %1$d 张照片。趁着记忆犹新把它做好吧。</string>
     <string name="alb_av_armar">制作相册</string>
     <string name="alb_av_ahora_no">暂不</string>
+    <string name="alb_precio_confirmar">价格待确认</string>
+    <string name="alb_precio_confirmar_d">收费前会通过 WhatsApp 告知你。</string>
+    <string name="alb_precio_estimado">%1$d 本的预估价格，含税。收费前会再确认。</string>
+    <string name="alb_precio_envio">含运费（%1$s）。</string>
+    <string name="alb_pagar">付款</string>
 </resources>

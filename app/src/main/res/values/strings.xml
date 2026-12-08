@@ -4081,4 +4081,9 @@
     <string name="alb_av_via_d">Su álbum tiene %1$d fotos. Ármalo ahora que el viaje está fresco.</string>
     <string name="alb_av_armar">Armar el álbum</string>
     <string name="alb_av_ahora_no">Ahora no</string>
+    <string name="alb_precio_confirmar">Precio por confirmar</string>
+    <string name="alb_precio_confirmar_d">Te lo enviamos por WhatsApp antes de cobrar nada.</string>
+    <string name="alb_precio_estimado">Precio estimado por %1$d copias, IVA incluido. Te lo confirmamos antes de cobrar.</string>
+    <string name="alb_precio_envio">Incluye envío (%1$s).</string>
+    <string name="alb_pagar">Pagar</string>
 </resources>

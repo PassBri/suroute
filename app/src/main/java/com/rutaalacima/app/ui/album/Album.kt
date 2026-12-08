@@ -476,7 +476,23 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
     }.getOrDefault(false).also { if (it) cargarPedidos() }
     fun cargarPedidos() = viewModelScope.launch {
         val uid = c.supabase.sesion.value?.userId ?: return@launch
-        pedidos.value = runCatching { c.supabase.select("pedidos_album", "select=titulo,edicion,copias,estado,creado&user_id=eq.$uid&order=creado.desc&limit=20").jsonArray.map { it.jsonObject } }.getOrNull() ?: emptyList()
+        pedidos.value = runCatching { c.supabase.select("pedidos_album", "select=titulo,edicion,copias,estado,creado,precio,pago_url&user_id=eq.$uid&order=creado.desc&limit=20").jsonArray.map { it.jsonObject } }.getOrNull()
+            ?: runCatching { c.supabase.select("pedidos_album", "select=titulo,edicion,copias,estado,creado&user_id=eq.$uid&order=creado.desc&limit=20").jsonArray.map { it.jsonObject } }.getOrNull() ?: emptyList()
+    }
+    /** La tabla de precios del álbum impreso (la llena la moderación con la cotización de la imprenta) */
+    val precios = MutableStateFlow<List<JsonObject>>(emptyList())
+    fun cargarPrecios() = viewModelScope.launch {
+        if (!c.supabase.configurado) return@launch
+        precios.value = runCatching { c.supabase.select("precios_album", "select=*").jsonArray.map { it.jsonObject } }.getOrNull() ?: emptyList()
+    }
+    /** Total estimado (con descuento por copias y envío), o null si aún no hay precio. Igual que la web. */
+    fun precio(edicion: String, formato: String, paginas: Int, copias: Int): Pair<Long, Long>? {
+        val x = precios.value.firstOrNull { it["edicion"]?.jsonPrimitive?.contentOrNull == edicion && it["formato"]?.jsonPrimitive?.contentOrNull == formato } ?: return null
+        val base = x["precio_base"]?.jsonPrimitive?.longOrNull ?: return null
+        val una = base + maxOf(0, paginas - (x["paginas_base"]?.jsonPrimitive?.intOrNull ?: 24)) * (x["precio_pagina"]?.jsonPrimitive?.longOrNull ?: 0L)
+        val desc = if (copias >= 3) .15 else if (copias == 2) .10 else 0.0
+        val envio = x["envio"]?.jsonPrimitive?.longOrNull ?: 0L
+        return Math.round(una + una * (copias - 1) * (1 - desc) + envio) to envio
     }
     companion object {
         const val WB = "album"
@@ -925,8 +941,13 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
                         lista.forEach { p ->
                             fun t(k: String) = p[k]?.jsonPrimitive?.contentOrNull.orEmpty()
                             Text(t("titulo"), style = MaterialTheme.typography.titleSmall)
-                            Text("${EDICIONES.firstOrNull { it.first.first == t("edicion") }?.let { stringResource(it.first.second) } ?: t("edicion")} · ${t("copias")} · ${ESTADOS[t("estado")]?.let { stringResource(it) } ?: t("estado")}",
-                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("${EDICIONES.firstOrNull { it.first.first == t("edicion") }?.let { stringResource(it.first.second) } ?: t("edicion")} · ${t("copias")} · ${ESTADOS[t("estado")]?.let { stringResource(it) } ?: t("estado")}" +
+                                (t("precio").toLongOrNull()?.let { " · " + pesos(it) } ?: ""), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            if (t("estado") == "COTIZADO" && t("pago_url").startsWith("https://")) {
+                                Button(onClick = { runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse(t("pago_url")))) } }) {
+                                    Icon(Icons.Filled.Lock, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_pagar) + (t("precio").toLongOrNull()?.let { " " + pesos(it) } ?: ""))
+                                }
+                            }
                         }
                     }
                 }
@@ -1046,6 +1067,8 @@ private fun HojaPedido(vm: AlbumViewModel, alc: String, cf: JsonObject, paginas:
     var acepto by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<Int?>(null) }
     var enviando by remember { mutableStateOf(false) }
+    val precios by vm.precios.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { vm.cargarPrecios() }
     ModalBottomSheet(onDismissRequest = onCerrar, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding().padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(stringResource(R.string.alb_pedir_t), style = MaterialTheme.typography.titleLarge)
@@ -1061,6 +1084,16 @@ private fun HojaPedido(vm: AlbumViewModel, alc: String, cf: JsonObject, paginas:
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { EDICIONES.first { it.first.first == edicion }.second.forEach { k -> FilterChip(papel == k, { papel = k }, { Text(stringResource(PAPELES.getValue(k))) }) } }
             OutlinedTextField(copias, { copias = it.filter(Char::isDigit).take(2) }, label = { Text(stringResource(R.string.alb_copias)) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true)
             Text(stringResource(R.string.alb_descuento), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            // El precio estimado (o «por confirmar» mientras no haya cotización)
+            val n = (copias.toIntOrNull() ?: 1).coerceIn(1, 20)
+            val pr = remember(precios, edicion, n) { vm.precio(edicion, formato, paginas.coerceAtLeast(2), n) }
+            Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp)) {
+                    Text(pr?.let { pesos(it.first) } ?: stringResource(R.string.alb_precio_confirmar), style = MaterialTheme.typography.titleMedium)
+                    Text(if (pr == null) stringResource(R.string.alb_precio_confirmar_d) else stringResource(R.string.alb_precio_estimado, n) + if (pr.second > 0) " " + stringResource(R.string.alb_precio_envio, pesos(pr.second)) else "",
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
             OutlinedTextField(nombre, { nombre = it.take(120) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.alb_nombre)) }, singleLine = true)
             OutlinedTextField(tel, { tel = it.take(30); error = null }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.alb_whatsapp)) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone), singleLine = true)
             OutlinedTextField(ciudad, { ciudad = it.take(80) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.alb_ciudad)) }, singleLine = true)
@@ -1504,3 +1537,6 @@ fun AvisosAlbumTarjetas(vm: AlbumViewModel, onArmar: (String) -> Unit, onNuevo: 
         }
     }
 }
+
+/** Pesos colombianos sin decimales: $213.000 */
+fun pesos(n: Long): String = "$" + java.text.NumberFormat.getIntegerInstance(java.util.Locale.forLanguageTag("es-CO")).format(n)

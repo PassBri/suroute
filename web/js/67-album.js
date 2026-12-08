@@ -510,7 +510,7 @@
         <div class="alb-camino"><b>Pídelo impreso</b><p class="suave">Nosotros lo imprimimos con papel de álbum y te lo enviamos. Tú eliges la edición y el papel.</p>
           <button class="btn oro" data-acc="albPedir" data-arg="${esc(alc)}">${ic("imprimir")} Pedir impreso</button></div>`) +
       compartidoHtml(alc) +
-      (est.pedidos ? hoja(`<h3 class="alb-h">Mis pedidos</h3>${est.pedidos.length ? est.pedidos.map(p => `<div class="alb-pedido"><b>${esc(p.titulo)}</b><span>${esc(EDICIONES.find(e => e[0] === p.edicion)?.[1] || p.edicion)} · ${p.copias} ${p.copias === 1 ? "copia" : "copias"} · ${esc(ESTADO_PEDIDO[p.estado] || p.estado)}</span></div>`).join("") : `<p class="suave">Aún no has pedido álbumes.</p>`}`) : "") +
+      (est.pedidos ? hoja(`<h3 class="alb-h">Mis pedidos</h3>${est.pedidos.length ? est.pedidos.map(p => `<div class="alb-pedido"><b>${esc(p.titulo)}</b><span>${esc(EDICIONES.find(e => e[0] === p.edicion)?.[1] || p.edicion)} · ${p.copias} ${p.copias === 1 ? "copia" : "copias"} · ${esc(ESTADO_PEDIDO[p.estado] || p.estado)}${p.precio ? ` · ${pesos(p.precio)}` : ""}</span>${p.pago_url && p.estado === "COTIZADO" ? `<a class="btn mini oro" href="${esc(p.pago_url)}" target="_blank" rel="noopener">${ic("candado")} Pagar ${p.precio ? pesos(p.precio) : ""}</a>` : ""}</div>`).join("") : `<p class="suave">Aún no has pedido álbumes.</p>`}`) : "") +
       `</div></div>`, "max-width:1180px");
   };
   /** El editor del contenido: cada recuerdo (y publicación) con su casilla y sus fotos; tocar una foto la saca o la vuelve a meter */
@@ -605,10 +605,28 @@
     };
   };
 
+  /* ---------- Precio del álbum impreso (la tabla la llena la moderación con la cotización de la imprenta) ---------- */
+  let PRECIOS = null;
+  async function cargarPrecios() {
+    if (PRECIOS || !Store.nube) return PRECIOS;
+    const { data, error } = await Store.nube.sb.from("precios_album").select("*");
+    PRECIOS = error ? [] : (data || []); return PRECIOS;
+  }
+  /** Total estimado con el descuento por copias, o null si aún no hay precio */
+  function precioAlbum(edicion, formato, paginas, copias) {
+    const x = (PRECIOS || []).find(p => p.edicion === edicion && p.formato === formato);
+    if (!x || !x.precio_base) return null;
+    const una = x.precio_base + Math.max(0, paginas - x.paginas_base) * (x.precio_pagina || 0);
+    const desc = copias >= 3 ? 0.15 : copias === 2 ? 0.10 : 0;
+    return { total: Math.round(una + una * (copias - 1) * (1 - desc) + (x.envio || 0)), una, envio: x.envio || 0 };
+  }
+  const pesos = n => "$" + Number(n).toLocaleString("es-CO");
+
   /* ---------- Pedir el álbum impreso ---------- */
   async function cargarPedidos() {
     estado.albArmar = { ...(estado.albArmar || {}), pedidos: [] };
-    const { data } = await Store.nube.sb.from("pedidos_album").select("titulo,edicion,copias,estado,creado").eq("user_id", Store.nube.dueno).order("creado", { ascending: false }).limit(20);
+    let { data, error } = await Store.nube.sb.from("pedidos_album").select("titulo,edicion,copias,estado,creado,precio,pago_url").eq("user_id", Store.nube.dueno).order("creado", { ascending: false }).limit(20);
+    if (error) ({ data } = await Store.nube.sb.from("pedidos_album").select("titulo,edicion,copias,estado,creado").eq("user_id", Store.nube.dueno).order("creado", { ascending: false }).limit(20));
     estado.albArmar.pedidos = data || []; if (String(estado.sel || "").startsWith("album:") && data?.length) pintarDetalle();
   }
   ACC.albPedir = async (_, alc) => {
@@ -622,6 +640,7 @@
       <div class="alb-ediciones" role="radiogroup" aria-label="Edición">${EDICIONES.map(([k, n, s], i) => `<label class="alb-ed"><input type="radio" name="edicion" value="${k}" ${i === 1 ? "checked" : ""}><span><b>${n}</b><small>${s}</small></span></label>`).join("")}</div>
       <div class="form-2">${campo("Papel", `<select name="papel"></select>`)}${campo("Copias", `<input type="number" name="copias" min="1" max="20" value="1" inputmode="numeric">`)}</div>
       <p class="alb-desc suave">Desde 2 copias del mismo álbum, 10 % menos por copia; desde 3, 15 % menos.</p>
+      <div class="alb-precio" aria-live="polite"></div>
       <div class="form-2">${campo("Nombre", `<input name="nombre" autocomplete="name" maxlength="120" value="${esc(p.nombre || "")}" required>`)}${campo("WhatsApp", `<input name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>`)}</div>
       ${campo("Ciudad", `<input name="ciudad" autocomplete="address-level2" maxlength="80" required placeholder="Bucaramanga">`)}
       ${campo("Notas (opcional)", `<textarea name="notas" rows="2" maxlength="600" placeholder="Para regalo, una fecha especial…"></textarea>`)}
@@ -632,7 +651,14 @@
       const ed = EDICIONES.find(e => e[0] === d.querySelector('[name="edicion"]:checked').value);
       sel.innerHTML = ed[3].map(k => `<option value="${k}">${PAPELES[k]}</option>`).join("");
     };
-    d.addEventListener("change", e => { if (e.target.name === "edicion") papeles(); }); papeles();
+    const caja = d.querySelector(".alb-precio"), precio = () => {
+      const ed = d.querySelector('[name="edicion"]:checked').value, n = Math.min(20, Math.max(1, Number(d.querySelector('[name="copias"]').value) || 1));
+      const x = precioAlbum(ed, cfg(alc).fo || "CUADRADO", Math.max(2, u?.paginas || 2), n);
+      caja.innerHTML = x ? `<b>${pesos(x.total)}</b><span>Precio estimado${n > 1 ? ` por ${n} copias` : ""}, IVA incluido${x.envio ? ` y envío (${pesos(x.envio)})` : ""}. Te lo confirmamos antes de cobrar.</span>` : `<b>Precio por confirmar</b><span>Te lo enviamos por WhatsApp antes de cobrar nada.</span>`;
+    };
+    d.addEventListener("change", e => { if (e.target.name === "edicion") papeles(); precio(); });
+    d.addEventListener("input", e => { if (e.target.name === "copias") precio(); });
+    papeles(); cargarPrecios().then(precio); precio();
     d.querySelector("form").addEventListener("submit", async e => {
       if (e.submitter?.value !== "ok") return;
       e.preventDefault();

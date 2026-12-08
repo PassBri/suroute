@@ -575,13 +575,14 @@ struct ArmarAlbumVista: View {
             }
             contenido(c, rs)
             SeccionCompartido(alc: alc)
+            SeccionPedidos()
         }
         .scrollContentBackground(.hidden).fondoPapel()
         .navigationTitle(Album.nombre(a, alc))
         .toolbar { if alc.hasPrefix("t:") { Button { cambiarTema = true } label: { Image(systemName: "pencil") }.accessibilityLabel(L("alb_tema_editar")) } }
         .sheet(isPresented: $cambiarTema) { HojaTema(alc: alc) }
         .sheet(item: $textosPost) { p in TextosPost(alc: alc, post: p) }
-        .task { await nube.cargar(alc) }
+        .task { await nube.cargar(alc); await nube.cargarPrecios(); await nube.cargarPedidos() }
         .task(id: "\(a.version)-\(nube.version)") {
             try? await Task.sleep(nanoseconds: 400_000_000)
             let d = await Album.datos(a, alc, posts: posts, nombre: nombre)
@@ -701,6 +702,7 @@ private struct HojaPedido: View {
     @State private var acepto = false
     @State private var error: String?
     @State private var enviando = false
+    @State private var nube = AlbumNube.shared
     var body: some View {
         NavigationStack {
             Form {
@@ -717,6 +719,14 @@ private struct HojaPedido: View {
                     Picker(L("alb_papel"), selection: $papel) { ForEach(Album.ediciones.first { $0.0 == edicion }?.3 ?? ["MATE"], id: \.self) { Text(L(Album.papeles[$0] ?? "alb_pa_mate")).tag($0) } }
                     Stepper("\(L("alb_copias")): \(copias)", value: $copias, in: 1...20)
                 } footer: { Text(L("alb_descuento")) }
+                // El precio estimado (o «por confirmar» mientras no haya cotización)
+                Section {
+                    let pr = nube.precio(edicion, formato, max(2, paginas), copias)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(pr.map { pesos($0.0) } ?? L("alb_precio_confirmar")).font(.title3.bold()).monospacedDigit()
+                        Text(pr == nil ? L("alb_precio_confirmar_d") : L("alb_precio_estimado", copias) + ((pr?.1 ?? 0) > 0 ? " " + L("alb_precio_envio", pesos(pr!.1)) : "")).font(.caption).foregroundStyle(Tema.tintaSuave)
+                    }
+                }
                 Section {
                     TextField(L("alb_nombre"), text: $nombre).textContentType(.name)
                     TextField(L("alb_whatsapp"), text: $tel).keyboardType(.phonePad).textContentType(.telephoneNumber)
@@ -748,7 +758,7 @@ private struct HojaPedido: View {
                         diseno: d.isEmpty ? (esViaje ? "EXPEDICION" : "ANTIGUO") : d, formato: formato, edicion: edicion, papel: papel, paginas: max(2, paginas), copias: copias,
                         nombre: nombre.trimmingCharacters(in: .whitespaces), telefono: tel.trimmingCharacters(in: .whitespaces), ciudad: ciudad.trimmingCharacters(in: .whitespaces),
                         notas: notas.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : notas)
-        do { try await sb.from("pedidos_album").insert(fila).execute(); cerrar() } catch { self.error = L("alb_pedido_error") }
+        do { try await sb.from("pedidos_album").insert(fila).execute(); await nube.cargarPedidos(); cerrar() } catch { self.error = L("alb_pedido_error") }
     }
 }
 
@@ -1123,6 +1133,27 @@ struct MiAlbComp: Codable, Identifiable, Hashable { let id: String; let nombre: 
     var misAportes: [String: [Aporte]] = [:]
     var version = 0
 
+    /* El precio del álbum impreso (la tabla la llena la moderación) y mis pedidos con su enlace de pago */
+    struct Precio: Codable { let edicion: String; let formato: String; let paginas_base: Int; let precio_base: Int?; let precio_pagina: Int; let envio: Int }
+    struct Pedido: Codable, Identifiable { let titulo: String; let edicion: String; let copias: Int; let estado: String; let creado: String; let precio: Int?; let pago_url: String?; var id: String { creado + titulo } }
+    var precios: [Precio] = []
+    var pedidos: [Pedido] = []
+    func cargarPrecios() async {
+        guard let sb = Red.sb, precios.isEmpty else { return }
+        precios = (try? await sb.from("precios_album").select().execute().value) ?? []
+    }
+    /// Total estimado (con descuento por copias y envío) y el envío, o nil si aún no hay precio. Igual que la web.
+    func precio(_ edicion: String, _ formato: String, _ paginas: Int, _ copias: Int) -> (Int, Int)? {
+        guard let x = precios.first(where: { $0.edicion == edicion && $0.formato == formato }), let base = x.precio_base else { return nil }
+        let una = Double(base + max(0, paginas - x.paginas_base) * x.precio_pagina)
+        let desc = copias >= 3 ? 0.15 : copias == 2 ? 0.10 : 0
+        return (Int((una + una * Double(copias - 1) * (1 - desc) + Double(x.envio)).rounded()), x.envio)
+    }
+    func cargarPedidos() async {
+        guard let sb = Red.sb, let yo = Red.yo else { return }
+        pedidos = (try? await sb.from("pedidos_album").select("titulo,edicion,copias,estado,creado,precio,pago_url").eq("user_id", value: yo).order("creado", ascending: false).limit(20).execute().value) ?? []
+    }
+
     func cargar(_ alc: String) async {
         guard let sb = Red.sb, let yo = Red.yo else { return }
         let filas: [AlbComp] = (try? await sb.from("albumes_compartidos").select("id,nombre,token,activo").eq("dueno", value: yo).eq("alcance", value: alc).limit(1).execute().value) ?? []
@@ -1400,6 +1431,29 @@ struct AvisosAlbumTarjetas: View {
             }
             .padding(12).frame(maxWidth: .infinity, alignment: .leading)
             .background(Tema.oroSuave.opacity(0.45), in: RoundedRectangle(cornerRadius: 14))
+        }
+    }
+}
+
+/// Pesos colombianos sin decimales: $213.000
+func pesos(_ n: Int) -> String { let f = NumberFormatter(); f.numberStyle = .decimal; f.locale = Locale(identifier: "es_CO"); return "$" + (f.string(from: n as NSNumber) ?? "\(n)") }
+
+/// Mis pedidos del álbum impreso, con el botón para pagar cuando ya están cotizados
+private struct SeccionPedidos: View {
+    @State private var nube = AlbumNube.shared
+    var body: some View {
+        if !nube.pedidos.isEmpty {
+            Section(L("alb_mis_pedidos")) {
+                ForEach(nube.pedidos) { p in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(p.titulo).font(.subheadline.bold())
+                        Text("\(L(Album.ediciones.first { $0.0 == p.edicion }?.1 ?? p.edicion)) · \(p.copias) · \(L("alb_est_" + p.estado))" + (p.precio.map { " · " + pesos($0) } ?? "")).font(.caption).foregroundStyle(Tema.tintaSuave)
+                        if p.estado == "COTIZADO", let u = p.pago_url, u.hasPrefix("https://"), let url = URL(string: u) {
+                            Link(destination: url) { Label(L("alb_pagar") + (p.precio.map { " " + pesos($0) } ?? ""), systemImage: "lock") }.buttonStyle(.borderedProminent).tint(Tema.burdeos)
+                        }
+                    }
+                }
+            }
         }
     }
 }
