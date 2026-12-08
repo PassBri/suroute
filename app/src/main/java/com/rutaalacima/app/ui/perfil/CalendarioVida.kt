@@ -31,6 +31,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -138,6 +141,10 @@ fun LazyListScope.calendarioVida(
             Text(stringResource(R.string.vida_resumen, vividos, (esperanza * 12 - vividos).coerceAtLeast(0)),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
             Spacer(Modifier.height(14.dp))
+            // Los años con recuerdos del álbum también se ven como años con recuerdos
+            val albumVm = com.rutaalacima.app.ui.components.rutaViewModel { com.rutaalacima.app.ui.album.AlbumViewModel(it) }
+            val recuerdosAlbum by albumVm.recuerdos.collectAsStateWithLifecycle()
+            val aniosAlbum = remember(recuerdosAlbum) { recuerdosAlbum.mapNotNull { it.f.take(4).toIntOrNull() }.toSet() }
             val vivido = MaterialTheme.colorScheme.primary
             val recuerdo = MaterialTheme.colorScheme.secondary
             val futuro = MaterialTheme.colorScheme.surfaceVariant
@@ -154,7 +161,7 @@ fun LazyListScope.calendarioVida(
                     )
                     fila.forEach { e ->
                         val anio = anioNac + e
-                        val conRecuerdos = porAnio[anio].orEmpty().isNotEmpty()
+                        val conRecuerdos = porAnio[anio].orEmpty().isNotEmpty() || anio in aniosAlbum
                         val actual = e == edad
                         val pasado = e < edad
                         val sel = anio == anioSel

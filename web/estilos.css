@@ -7143,3 +7143,5 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .alb-mas { margin-top: 12px; }
 .alb-mas summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; font-weight: 600; color: var(--burdeos); }
 .alb-mas .form { margin-top: 8px; }
+.puntos .pv.con-album, .pv-dec .pv.con-album { background: color-mix(in srgb, var(--oro) 32%, transparent) !important; }
+.pv-chip i.ley-album { background: color-mix(in srgb, var(--oro) 45%, transparent); }

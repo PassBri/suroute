@@ -483,6 +483,8 @@ fun DayPlannerTab(vm: AgendaViewModel, bottom: Dp) {
         }
         // Trámites y plazos de este día (del inicio al final, días hábiles con festivos de Colombia)
         item(key = "tramites") { com.rutaalacima.app.ui.tramites.TramitesDia(f) }
+        // Un recuerdo de este día para el álbum (fotos con la cámara o la galería), igual que la web
+        item(key = "recuerdo-dia") { com.rutaalacima.app.ui.album.BotonRecuerdoDia(f) }
         // 3. Cierre del día y las 3 de mañana
         item { SectionTitle(stringResource(R.string.cierre_dia)) }
         item { CampoDia(stringResource(R.string.victorias_dia), d.victorias, 2) { v -> vm.editar { it.copy(victorias = v) } } }

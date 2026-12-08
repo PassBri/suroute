@@ -84,6 +84,9 @@ struct AgendaVista: View {
 
             TramitesDia(f: f)
 
+            // Un recuerdo de este día para el álbum (cámara o galería), igual que la web y Android
+            Section { BotonRecuerdoDia(fecha: f) }
+
             Section(L("cierre_dia")) {
                 CampoGuardado(titulo: L("victorias_dia"), valor: ag.t("victorias"), lineas: 2...6) { Plan.campo(a, f, "victorias", .texto($0)) }
                 CampoGuardado(titulo: L("aprendizaje"), valor: ag.t("aprendizaje"), lineas: 2...6) { Plan.campo(a, f, "aprendizaje", .texto($0)) }

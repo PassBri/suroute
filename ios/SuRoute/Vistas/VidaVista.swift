@@ -21,6 +21,8 @@ struct VidaVista: View {
                     let vividos = min(esperanza * 12, max(0, (Fecha.anio - nac) * 12 + Fecha.mes - p.mesNacimiento))
                     let edad = vividos / 12
                     let porAnio = Dictionary(grouping: posts) { $0.anio ?? Fecha.cal.component(.year, from: $0.fecha) }
+                    // Los años con recuerdos del álbum también se ven dorados
+                    let aniosAlbum = Set(Album.todos(a).compactMap { Int($0.f.prefix(4)) })
                     Reto(meses: Set((porAnio[Fecha.anio] ?? []).map { Fecha.cal.component(.month, from: $0.fecha) })) { publicar = AnioId(id: Fecha.anio) }
                     Hoja {
                         VStack(spacing: 10) {
@@ -43,7 +45,7 @@ struct VidaVista: View {
                                         Text(String(nac + d)).font(.caption2.monospacedDigit().weight(edad / 10 == d / 10 ? .bold : .regular))
                                             .foregroundStyle(edad / 10 == d / 10 ? Tema.oro : Tema.tintaSuave).frame(width: 38, alignment: .leading)
                                         ForEach(d..<min(d + 10, esperanza), id: \.self) { e in
-                                            let anio = nac + e, conR = !(porAnio[anio] ?? []).isEmpty
+                                            let anio = nac + e, conR = !(porAnio[anio] ?? []).isEmpty || aniosAlbum.contains(anio)
                                             Button { withAnimation(.easeOut(duration: 0.2)) { anioSel = anioSel == anio ? nil : anio; mesSel = nil } } label: {
                                                 Circle().fill(conR ? Tema.oro : e < edad ? Tema.burdeos.opacity(0.85) : Tema.linea)
                                                     .overlay(Circle().strokeBorder(e == edad ? Tema.oro : .clear, lineWidth: 2.5).padding(-3))

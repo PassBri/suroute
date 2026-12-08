@@ -528,6 +528,20 @@ fun HojaRecuerdo(vm: AlbumViewModel, inicial: Recuerdo, onCerrar: () -> Unit) {
         dismissButton = { TextButton(onClick = { borrarSeguro = false }) { Text(stringResource(R.string.cancelar)) } })
 }
 
+/** El botón «Recuerdo» de cada día: abre un recuerdo nuevo con la fecha de ese día */
+@Composable
+fun BotonRecuerdoDia(fecha: LocalDate) {
+    val vm = rutaViewModel { AlbumViewModel(it) }
+    var editar by remember { mutableStateOf<Recuerdo?>(null) }
+    val todos by vm.recuerdos.collectAsStateWithLifecycle()
+    val delDia = todos.filter { it.f == fecha.toString() }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        OutlinedButton(onClick = { editar = recuerdoNuevo(fecha) }) { Icon(Icons.Filled.PhotoCamera, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.alb_nuevo)) }
+        delDia.forEach { r -> r.fotos.firstOrNull()?.let { f -> FotoAlbum(vm, f.r, Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)).clickable { editar = r }) } }
+    }
+    editar?.let { HojaRecuerdo(vm, it) { editar = null } }
+}
+
 fun recuerdoNuevo(fecha: LocalDate = LocalDate.now()) = Recuerdo(id = System.currentTimeMillis().toString(), f = fecha.toString())
 
 /** Lo que el álbum del año agrega arriba: agregar recuerdo, armar el álbum, sus viajes y los recuerdos privados. */

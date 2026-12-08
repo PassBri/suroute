@@ -159,13 +159,13 @@ enum Album {
         for (k, l) in [("expedicion", "alb_tx_expedicion"), ("resumen", "alb_tx_resumen"), ("dias", "alb_tx_dias"), ("lugares", "alb_tx_lugares"), ("fotos", "alb_fotos_n"), ("recuerdos", "alb_tx_recuerdos"),
                        ("viaje", "alb_tx_viaje"), ("viajes", "alb_tx_viajes"), ("aMano", "alb_tx_mano"), ("lema", "alb_tx_lema"), ("metodo", "alb_tx_metodo"), ("pagina", "alb_tx_pagina"),
                        ("paginas", "alb_tx_paginas"), ("de", "alb_tx_de"), ("anterior", "alb_tx_anterior"), ("siguiente", "alb_tx_siguiente")] { tx[k] = L(l) }
-        tx["anioLugares"] = !texto(c, "lug").isEmpty ? texto(c, "lug") : !esAnio(alc) ? nombre(a, alc) : L("alb_tx_lugares_anio", alc)
+        tx["anioLugares"] = !texto(c, "lug").isEmpty ? texto(c, "lug") : !esAnio(alc) ? Album.nombre(a, alc) : L("alb_tx_lugares_anio", alc)
         for (k, ck) in [("lema", "lema"), ("aMano", "mano"), ("expedicion", "exp"), ("resumen", "res")] where !texto(c, ck).isEmpty { tx[k] = texto(c, ck) }
         let logo = Bundle.main.url(forResource: "logo", withExtension: "svg", subdirectory: "album").flatMap { try? Data(contentsOf: $0) }.map { "data:image/svg+xml;base64," + $0.base64EncodedString() } ?? ""
         let d: [String: Any] = [
             "diseno": texto(c, "d").isEmpty ? (esViaje ? "EXPEDICION" : "ANTIGUO") : texto(c, "d"), "formato": texto(c, "fo").isEmpty ? "CUADRADO" : texto(c, "fo"), "logo": logo,
             "idioma": Locale.current.identifier.replacingOccurrences(of: "_", with: "-"), "soloViaje": esViaje, "portadaFoto": tapa,
-            "titulo": texto(c, "ti").isEmpty ? (!esAnio(alc) ? nombre(a, alc) : nom.isEmpty ? L("alb_titulo_mio", alc) : L("alb_titulo_def", nom)) : texto(c, "ti"),
+            "titulo": texto(c, "ti").isEmpty ? (!esAnio(alc) ? Album.nombre(a, alc) : nom.isEmpty ? L("alb_titulo_mio", alc) : L("alb_titulo_def", nom)) : texto(c, "ti"),
             "subtitulo": texto(c, "su").isEmpty ? (!esAnio(alc) ? rangoAnios(rs) : alc) : texto(c, "su"),
             "frase": texto(c, "fr"), "carta": texto(c, "ca"), "firma": texto(c, "fi"), "tx": tx, "recuerdos": lista,
         ]
@@ -361,6 +361,23 @@ struct HojaRecuerdo: View {
                 Button(L("cancelar"), role: .cancel) {}
             }
         }
+    }
+}
+
+/// El botón «Recuerdo» de cada día: abre un recuerdo nuevo con la fecha de ese día
+struct BotonRecuerdoDia: View {
+    @Environment(Almacen.self) private var a
+    let fecha: String
+    @State private var editar: Recuerdo?
+    var body: some View {
+        let _ = a.version
+        let delDia = Album.todos(a).filter { $0.f == fecha }
+        HStack(spacing: 8) {
+            Button { editar = .nuevo(fecha) } label: { Label(L("alb_nuevo"), systemImage: "camera") }.buttonStyle(.borderless)
+            Spacer()
+            ForEach(delDia) { r in if let f = r.fotos.first { FotoAlbum(ruta: f.r).frame(width: 40, height: 40).clipShape(RoundedRectangle(cornerRadius: 8)).onTapGesture { editar = r } } }
+        }
+        .sheet(item: $editar) { HojaRecuerdo($0) }
     }
 }
 
@@ -710,7 +727,6 @@ struct MisAlbumesVista: View {
     var body: some View {
         let _ = a.version
         let todos = Album.todos(a)
-        func cuenta(_ rs: [Recuerdo]) -> String { L("alb_cuenta", rs.count, rs.reduce(0) { $0 + $1.fotos.count }) }
         List {
             Section {
                 ForEach(Album.temas(a), id: \.self) { alc in
@@ -739,6 +755,7 @@ struct MisAlbumesVista: View {
         .sheet(isPresented: $crear) { HojaTema(alc: nil) }
         .sheet(item: $nuevo) { HojaRecuerdo($0) }
     }
+    private func cuenta(_ rs: [Recuerdo]) -> String { L("alb_cuenta", rs.count, rs.reduce(0) { $0 + $1.fotos.count }) }
     private func fila(_ icono: String, _ titulo: String, _ sub: String) -> some View {
         HStack(spacing: 12) {
             Image(systemName: icono).foregroundStyle(Tema.burdeos).frame(width: 40, height: 40).background(Tema.oroSuave, in: RoundedRectangle(cornerRadius: 12))

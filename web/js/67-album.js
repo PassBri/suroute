@@ -174,6 +174,13 @@
         .replace("Todavía no hay recuerdos de este año. Regístralos desde la app.", "Todavía no hay publicaciones de este año.");
     };
   }
+  /* Mi vida en años: los años con recuerdos del álbum llevan una marca (y la cuenta va en las fichas) */
+  { const base = DET["ruta.puntos"] || DET.puntos; if (base) DET["ruta.puntos"] = (...a) => {
+      const anios = new Set(recuerdos().map(r => r.f.slice(0, 4)));
+      let h = base(...a); if (!anios.size) return h;
+      h = h.replace(/<button class="pv ([^"]*)" data-sel="a:(\d{4})"([^>]*)>/g, (m, cls, an, resto) => anios.has(an) ? `<button class="pv ${cls} con-album" data-sel="a:${an}"${resto.replace(/aria-label="([^"]*)"/, (x, l) => `aria-label="${l}, con recuerdos"`)}>` : m);
+      return h.replace('<span role="listitem" class="pv-chip"><i class="ley-meta"></i>', `<span role="listitem" class="pv-chip"><i class="ley-album"></i><b>${anios.size}</b> con recuerdos</span><span role="listitem" class="pv-chip"><i class="ley-meta"></i>`);
+    }; }
   /* En cada día: «Recuerdo» junto a las secciones del día */
   for (const k of ["ruta.d", "hoy.d"]) {
     const base = DET[k]; if (!base) continue;
