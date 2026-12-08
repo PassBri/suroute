@@ -36,6 +36,8 @@ cp -r app/src/main/assets/content "$DESTINO/assets/content"
 cp -r app/src/main/assets/frases "$DESTINO/assets/frases"
 cp -r app/src/main/assets/frases-fin "$DESTINO/assets/frases-fin"
 cp -r app/src/main/assets/mapas-mundo "$DESTINO/assets/mapas-mundo"
+# El motor del álbum (el mismo de Android y el iPhone)
+cp -r app/src/main/assets/album "$DESTINO/assets/album"
 # Grabaciones del autor incluidas en la app (assets/audios/{guía}/{capítulo}.mp3), si las hay
 if [ -d app/src/main/assets/audios ]; then
   cp -r app/src/main/assets/audios "$DESTINO/assets/audios"

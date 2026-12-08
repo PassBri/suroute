@@ -26,6 +26,9 @@ async function cargarModeracion() {
   try {
     const [p, h, e, m, pl, mp, cr] = await Promise.all([...["moderacion_pendientes", "moderacion_historial", "errores_recientes", "metricas_comunidad", "planes_vigentes", "metricas_plan"].map(f => Store.nube.sb.rpc(f)),
       Store.nube.sb.from("coach_reportes").select("*").order("creado", { ascending: false }).limit(100)]);
+    // Pedidos del álbum impreso (si la tabla aún no existe en Supabase, la sección no se muestra)
+    const pa = await Store.nube.sb.from("pedidos_album").select("*").order("creado", { ascending: false }).limit(100);
+    MOD.pedidosAlbum = pa.error ? null : (pa.data || []);
     MOD.coach = cr.error ? null : (cr.data || []);
     if (p.error) throw p.error;
     MOD.casos = p.data || []; MOD.hist = h.data || []; MOD.errores = e.data || []; MOD.metricas = m.data || null;
@@ -76,6 +79,25 @@ function formSuspender(c) {
     <div class="botones"><button class="btn lleno" type="submit">Confirmar</button><button class="btn" type="button" data-acc="abrirSuspender" data-arg="">Cancelar</button></div></form>`;
 }
 
+/** Pedidos del álbum impreso: quién, qué edición, papel, copias y a dónde; la moderación les cambia el estado. */
+const ESTADOS_PEDIDO = [["NUEVO", "Nuevo"], ["COTIZADO", "Cotizado"], ["PAGADO", "Pagado"], ["EN_IMPRENTA", "En la imprenta"], ["ENVIADO", "Enviado"], ["ENTREGADO", "Entregado"], ["CANCELADO", "Cancelado"]];
+function pedidosAlbumHtml() {
+  const xs = MOD.pedidosAlbum; if (!xs) return "";
+  const ED = { ESENCIAL: "Esencial", CUMBRE: "Cumbre", LEGADO: "Legado" }, PA = { MATE: "mate", BRILLANTE: "brillante", FOTOGRAFICO: "fotográfico", ALGODON: "algodón" };
+  const nuevos = xs.filter(x => x.estado === "NUEVO").length;
+  return hoja(`<h3 style="margin-top:0">Pedidos de álbum impreso${nuevos ? ` · ${nuevos} nuevos` : ""}</h3>
+    <p class="suave" style="font-size:12.5px">Escríbele a cada persona por WhatsApp para cotizar, cobrar y pedirle el PDF del álbum (lo descarga en «Armar mi álbum»).</p>
+    ${xs.length ? xs.map(x => `<div class="mod-hist"><div><b>${esc(x.titulo)}</b> · ${ED[x.edicion] || x.edicion}, papel ${PA[x.papel] || x.papel} · ${x.formato === "VERTICAL" ? "21 × 28" : "21 × 21"} cm · ${x.paginas} págs. · ${x.copias} ${x.copias === 1 ? "copia" : "copias"}</div>
+      <div class="suave">${esc(x.nombre)} · <a href="https://wa.me/${esc(String(x.telefono).replace(/\D/g, "").replace(/^(?=3\d{9}$)/, "57"))}" target="_blank" rel="noopener">${esc(x.telefono)}</a> · ${esc(x.ciudad)} · ${fechaMod(x.creado)}</div>
+      ${x.notas ? `<div class="suave">${esc(x.notas)}</div>` : ""}
+      <label class="campo" style="margin-top:6px;max-width:240px"><span>Estado</span><select data-acc-change="estadoPedidoAlbum" data-arg="${esc(x.id)}">${ESTADOS_PEDIDO.map(([k, n]) => `<option value="${k}" ${x.estado === k ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>`).join("")
+      : `<p class="vacio-mini">Todavía no hay pedidos.</p>`}`);
+}
+ACC.estadoPedidoAlbum = async (el, id) => {
+  const { error } = await Store.nube.sb.from("pedidos_album").update({ estado: el.value }).eq("id", id);
+  toast(error ? "No se pudo cambiar el estado" : "Estado del pedido actualizado");
+  if (!error) { const x = MOD.pedidosAlbum?.find(y => y.id === id); if (x) x.estado = el.value; }
+};
 /** Planes: dar el Plan Cumbre a pilotos, instituciones o como regalo, y ver quiénes lo tienen. */
 function vistaPlanes() {
   const mp = MOD.metricasPlan || {}, ps = MOD.planes || [];
@@ -94,6 +116,7 @@ function vistaPlanes() {
         <label class="campo"><span>Nota interna (opcional)</span><input name="nota" maxlength="300" placeholder="Ej.: Colegio piloto, grado 11"></label>
         <div class="botones"><button class="btn lleno" type="submit">Dar el plan</button></div>
       </form>`) +
+    pedidosAlbumHtml() +
     hoja(`<h3 style="margin-top:0">Planes vigentes</h3>${ps.length ? ps.map(p => `<div class="mod-hist"><div>@${esc(p.usuario)} · ${ORIGEN[p.origen] || p.origen} · hasta ${fechaMod(p.hasta)}</div>
       ${p.nota ? `<div class="suave">${esc(p.nota)}</div>` : ""}<button class="btn mini peligro" data-acc="quitarPlan" data-arg="${esc(p.usuario)}" style="margin-top:6px">Quitar</button></div>`).join("")
       : `<p class="vacio-mini">Nadie tiene el plan todavía.</p>`}`);

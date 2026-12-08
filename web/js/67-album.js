@@ -1,0 +1,330 @@
+"use strict";
+/* =====================================================================================
+ * Álbum (Mi ruta › cada año): recuerdos por fecha, viajes como Expediciones y el álbum impreso.
+ * La estructura sigue la de los libros de viaje (portada con foto, título interior, mapa y datos, una sección por
+ * parada con la combinación de fotos que se elija, mínimo 5 fotos para imprimir), con la identidad de SuRoute.
+ *  · Los recuerdos son PRIVADOS: respuestas del cuaderno "album" (alb#<id>, JSON) y sus fotos en el depósito
+ *    privado "album" (<cuenta>/alb-…jpg, enlaces firmados). Sin cuenta, en este navegador.
+ *  · El álbum de un año (o de un viaje) junta esos recuerdos y, si se quiere, las publicaciones del año.
+ *  · El mismo motor (assets/album/album.js) arma la vista previa tipo revista y el PDF en la web y en las apps.
+ *  · «Pedir impreso» registra el pedido (pedidos_album); la moderación lo cotiza y lo manda a la imprenta.
+ * ===================================================================================== */
+(function () {
+  const WB = "album", MIN_FOTOS = 5;
+  const OCASIONES = [["", "Sin ocasión"], ["CUMPLE", "Cumpleaños"], ["COLEGIO", "Colegio"], ["PRIMERA", "Primera vez"], ["LOGRO", "Logro"], ["FAMILIA", "Familia"], ["CELEBRACION", "Celebración"], ["VIAJE", "Viaje"], ["OTRO", "Otro momento"]];
+  const DISENOS = [["ANTIGUO", "Antiguo", "Marfil, letra de carta y el arco de SuRoute"], ["BLANCO", "Blanco", "Tipo galería: la foto es protagonista"], ["PASTEL", "Pastel", "Suave, para bebés e infancia"], ["EXPEDICION", "Expedición", "Papel kraft y ruta: para viajes"]];
+  const LAYOUTS = [["AUTO", "Automática"], ["COMPLETA", "Cada foto a página completa"], ["UNA", "Una foto por página"]];
+  const EDICIONES = [["ESENCIAL", "Esencial", "Tapa blanda y papel mate.", ["MATE"]], ["CUMBRE", "Cumbre", "Tapa dura; papel mate o brillante.", ["MATE", "BRILLANTE"]], ["LEGADO", "Legado", "Papel fotográfico o de algodón, tapa de lino con dorado, sello de cera y caja.", ["FOTOGRAFICO", "ALGODON"]]];
+  const PAPELES = { MATE: "Mate", BRILLANTE: "Brillante", FOTOGRAFICO: "Fotográfico perlado", ALGODON: "Algodón texturizado" };
+  const leer = k => { try { return JSON.parse(respuesta(k) || "null"); } catch { return null; } };
+
+  /* ---------- Datos ---------- */
+  function recuerdos() {
+    return Store.lista("respuesta").filter(r => r.clave.startsWith("alb#") && r.valor).map(r => { try { return { id: r.clave.slice(4), ...JSON.parse(r.valor) }; } catch { return null; } })
+      .filter(x => x && x.f).sort((a, b) => (a.f < b.f ? 1 : a.f > b.f ? -1 : 0));
+  }
+  const delAlcance = alc => alc.startsWith("v:") ? recuerdos().filter(r => r.v === alc.slice(2)) : recuerdos().filter(r => r.f.slice(0, 4) === alc);
+  const cfg = alc => leer("albcfg#" + alc) || {};
+  const guardarCfg = (alc, cambios) => responder(WB, "albcfg#" + alc, JSON.stringify({ ...cfg(alc), ...cambios }));
+  const viajes = () => [...new Set(recuerdos().map(r => r.v).filter(Boolean))];
+  const personas = () => [...new Set(recuerdos().flatMap(r => String(r.p || "").split(",").map(s => s.trim())).filter(Boolean))];
+  const postsDe = a => (estado.misPosts || []).filter(p => (p.anio ?? new Date(p.creadoEn).getFullYear()) === Number(a));
+
+  /* ---------- Fotos: depósito privado (enlaces firmados) o este navegador ---------- */
+  const URLS = new Map();
+  async function urlsDe(rutas) {
+    const faltan = [...new Set(rutas)].filter(r => r && !URLS.has(r));
+    const locales = faltan.filter(r => r.startsWith("local:")), nube = faltan.filter(r => !r.startsWith("local:"));
+    for (const r of locales) { const b = await IDB.leer(r).catch(() => null); URLS.set(r, b ? URL.createObjectURL(b) : ""); }
+    if (nube.length && Store.nube) {
+      const { data } = await Store.nube.sb.storage.from("album").createSignedUrls(nube, 3600);
+      (data || []).forEach(x => URLS.set(x.path, x.signedUrl || ""));
+    }
+    return rutas.map(r => URLS.get(r) || "");
+  }
+  /** Las miniaturas se pintan con data-alb-ruta y se llenan solas cuando llega su enlace */
+  function hidratar(raiz = document) {
+    const imgs = [...raiz.querySelectorAll("img[data-alb-ruta]:not([src])")]; if (!imgs.length) return;
+    urlsDe(imgs.map(i => i.dataset.albRuta)).then(us => imgs.forEach((i, k) => { if (us[k]) i.src = us[k]; }));
+  }
+  new MutationObserver(() => hidratar()).observe(document.documentElement, { childList: true, subtree: true });
+
+  /** Reduce la foto a 2400 px por el lado largo (suficiente para 21 cm a 290 ppp) y la guarda en JPG */
+  async function prepararFoto(archivo) {
+    const bmp = await createImageBitmap(archivo).catch(() => null);
+    if (!bmp) throw new Error("formato");
+    const k = Math.min(1, 2400 / Math.max(bmp.width, bmp.height)), w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
+    const c = Object.assign(document.createElement("canvas"), { width: w, height: h }); c.getContext("2d").drawImage(bmp, 0, 0, w, h);
+    const blob = await new Promise(ok => c.toBlob(ok, "image/jpeg", 0.86));
+    return { blob, w, h };
+  }
+  async function subirFoto(archivo) {
+    const { blob, w, h } = await prepararFoto(archivo), id = "alb-" + nuevoId();
+    if (Store.nube) {
+      const ruta = `${Store.nube.dueno}/${id}.jpg`;
+      const up = await Store.nube.sb.storage.from("album").upload(ruta, blob, { contentType: "image/jpeg", upsert: false });
+      if (!up.error) { URLS.set(ruta, URL.createObjectURL(blob)); return { r: ruta, w, h }; }
+      console.warn("álbum: sin depósito en la nube, se guarda en este navegador", up.error);
+    }
+    const ruta = `local:${id}.jpg`; await IDB.poner(ruta, blob); URLS.set(ruta, URL.createObjectURL(blob));
+    return { r: ruta, w, h };
+  }
+  function quitarArchivo(ruta) {
+    if (!ruta) return;
+    if (ruta.startsWith("local:")) IDB.quitar?.(ruta); else Store.nube?.sb.storage.from("album").remove([ruta]);
+  }
+
+  /* ---------- Agregar o editar un recuerdo ---------- */
+  function dialogoRecuerdo(r) {
+    document.getElementById("dlgAlb")?.remove();
+    const nuevo = !r.id, fotos = [...(r.fotos || [])], subidas = [];
+    const d = document.createElement("dialog"); d.id = "dlgAlb"; d.className = "dlg-inf dlg-alb";
+    const lista = (id, xs) => `<datalist id="${id}">${xs.map(x => `<option value="${esc(x)}">`).join("")}</datalist>`;
+    d.innerHTML = `<form method="dialog" class="alb-form"><h3>${nuevo ? "Nuevo recuerdo" : "Editar recuerdo"}</h3>
+      <p class="suave">Solo tú lo ves. Entra en el álbum de su año${r.v ? " y en el de su viaje" : ""}.</p>
+      ${campo("¿Qué pasó?", `<input name="t" maxlength="120" value="${esc(r.t || "")}" placeholder="Su primer día de colegio">`)}
+      <div class="form-2">${campo("Fecha", `<input type="date" name="f" value="${esc(r.f || iso(hoyFecha()))}" required>`)}${campo("Hasta (si duró varios días)", `<input type="date" name="h" value="${esc(r.h || "")}">`)}</div>
+      <div class="form-2">${campo("Ocasión", `<select name="o">${OCASIONES.map(([k, n]) => `<option value="${k}" ${r.o === k ? "selected" : ""}>${n}</option>`).join("")}</select>`)}${campo("Lugar", `<input name="l" maxlength="60" value="${esc(r.l || "")}" placeholder="Barichara">`)}</div>
+      <div class="form-2">${campo("Viaje (opcional)", `<input name="v" list="albViajes" maxlength="80" value="${esc(r.v || "")}" placeholder="Viaje a Barichara">`)}${campo("¿De quién es?", `<input name="p" list="albPersonas" maxlength="80" value="${esc(r.p || "")}" placeholder="Tomás">`)}</div>
+      ${lista("albViajes", viajes())}${lista("albPersonas", personas())}
+      ${campo("Nota", `<textarea name="n" rows="3" maxlength="600" placeholder="Lo que quieres recordar de ese momento">${esc(r.n || "")}</textarea>`)}
+      <div class="alb-fotos-cab"><b>Fotos</b><span class="suave">La primera es la principal. Toca una para hacerla principal.</span></div>
+      <div class="alb-fotos"></div>
+      <label class="btn alb-subir">${ic("foto")} Agregar fotos<input type="file" accept="image/*" multiple hidden></label>
+      ${campo("Combinación de fotos en el álbum", `<select name="ly">${LAYOUTS.map(([k, n]) => `<option value="${k}" ${(r.ly || "AUTO") === k ? "selected" : ""}>${n}</option>`).join("")}</select>`)}
+      <p class="alb-error" role="alert"></p>
+      <div class="botones">${nuevo ? "" : `<button class="btn peligro" value="borrar" type="submit" style="margin-right:auto">${ic("borrar")} Borrar</button>`}<button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit">Guardar</button></div></form>`;
+    const caja = d.querySelector(".alb-fotos"), error = d.querySelector(".alb-error");
+    const pintarFotos = () => {
+      caja.innerHTML = fotos.map((f, i) => `<div class="alb-mini${i === 0 ? " principal" : ""}"><button type="button" data-principal="${i}" aria-label="${i === 0 ? "Foto principal" : "Hacer principal"}"><img data-alb-ruta="${esc(f.r)}" alt=""></button>
+        <button type="button" class="alb-mini-x" data-quitar="${i}" aria-label="Quitar foto">${ic("cerrar")}</button>${Math.max(f.w, f.h) < 1200 ? `<span class="alb-baja" title="Se verá suave si se imprime grande">Baja</span>` : ""}</div>`).join("") || `<p class="suave" style="margin:0">Aún no hay fotos.</p>`;
+      hidratar(caja);
+    };
+    caja.addEventListener("click", e => {
+      const p = e.target.closest("[data-principal]"), q = e.target.closest("[data-quitar]");
+      if (q) { const [f] = fotos.splice(Number(q.dataset.quitar), 1); if (subidas.includes(f.r)) quitarArchivo(f.r); pintarFotos(); }
+      else if (p && Number(p.dataset.principal) > 0) { fotos.unshift(...fotos.splice(Number(p.dataset.principal), 1)); pintarFotos(); }
+    });
+    d.querySelector("input[type=file]").addEventListener("change", async e => {
+      const fs = [...e.target.files]; e.target.value = ""; if (!fs.length) return;
+      const boton = d.querySelector(".alb-subir"); boton.classList.add("cargando"); error.textContent = "";
+      for (const f of fs) {
+        try { const x = await subirFoto(f); fotos.push(x); subidas.push(x.r); pintarFotos(); }
+        catch { error.textContent = `«${f.name}» no se pudo leer. Prueba con una foto JPG o PNG.`; }
+      }
+      boton.classList.remove("cargando");
+    });
+    d.addEventListener("close", () => {
+      const v = d.returnValue, fd = new FormData(d.querySelector("form"));
+      if (v === "ok") {
+        const o = { c: r.c || Date.now() };
+        ["t", "f", "h", "o", "l", "v", "p", "n", "ly"].forEach(k => { const x = String(fd.get(k) || "").trim(); if (x && !(k === "ly" && x === "AUTO")) o[k] = x; });
+        if (o.h && o.h < o.f) [o.f, o.h] = [o.h, o.f];
+        if (o.h === o.f) delete o.h;
+        o.fotos = fotos;
+        responder(WB, "alb#" + (r.id || nuevoId()), JSON.stringify(o));
+        (r.fotos || []).filter(f => !fotos.some(x => x.r === f.r)).forEach(f => quitarArchivo(f.r));
+        toast(nuevo ? "Recuerdo guardado en tu álbum" : "Recuerdo actualizado"); pintarDetalle();
+      } else if (v === "borrar") {
+        const clave = "alb#" + r.id, antes = respuesta(clave);
+        responder(WB, clave, ""); pintarDetalle();
+        toast("Borraste el recuerdo", { accion: "Deshacer", alHacer: () => { responder(WB, clave, antes); pintarDetalle(); } });
+      } else subidas.forEach(quitarArchivo);
+      d.remove();
+    });
+    // Guardar sin título ni fotos no tiene sentido: se avisa en vez de cerrar
+    d.querySelector('button[value="ok"]').addEventListener("click", e => {
+      const t = d.querySelector('[name="t"]').value.trim(), n = d.querySelector('[name="n"]').value.trim();
+      if (!t && !n && !fotos.length) { e.preventDefault(); error.textContent = "Escribe qué pasó o agrega al menos una foto."; }
+    });
+    document.body.append(d); pintarFotos(); d.showModal();
+  }
+  ACC.albNuevo = (_, fecha) => dialogoRecuerdo({ f: /^\d{4}-\d\d-\d\d$/.test(fecha || "") ? fecha : iso(hoyFecha()) });
+  ACC.albEditar = (_, id) => { const r = recuerdos().find(x => x.id === id); if (r) dialogoRecuerdo(r); };
+
+  /* ---------- En el año (Mi ruta › año › Álbum) ---------- */
+  function tiraPrivada(rs) {
+    return `<div class="album album-tira alb-tira">${rs.map(r => `<button class="recuerdo alb-rec" data-acc="albEditar" data-arg="${esc(r.id)}">${r.fotos?.[0] ? `<img data-alb-ruta="${esc(r.fotos[0].r)}" alt="">` : ""}
+      <span><b>${esc(r.t || OCASIONES.find(o => o[0] === r.o)?.[1] || "Recuerdo")}</b>${esc(deIso(r.f).toLocaleDateString("es", { day: "numeric", month: "short" }))}${r.v ? ` · ${esc(r.v)}` : ""}</span>
+      ${r.fotos?.length > 1 ? `<i class="alb-n">${r.fotos.length}</i>` : ""}</button>`).join("")}</div>`;
+  }
+  if (typeof albumAnio === "function") {
+    const base = albumAnio;
+    albumAnio = (a, metas) => {
+      const rs = delAlcance(String(a)), vs = [...new Set(rs.map(r => r.v).filter(Boolean))];
+      const bloque = `<div class="alb-acciones"><button class="btn lleno" data-acc="albNuevo" data-arg="${a === hoyFecha().getFullYear() ? iso(hoyFecha()) : `${a}-01-01`}">${ic("mas")} Agregar recuerdo</button>
+          <button class="btn" data-sel="album:${a}">${ic("foto")} Armar mi álbum ${a}</button>${vs.map(v => `<button class="btn" data-sel="album:v:${esc(v)}">${ic("avion")} ${esc(v)}</button>`).join("")}</div>
+        ${rs.length ? `<p class="alb-sub">${ic("candado")} Recuerdos del álbum · solo tú los ves</p>${tiraPrivada(rs)}<p class="alb-sub">Tus publicaciones de ${a}</p>` : ""}`;
+      return base(a, metas).replace(/(<p class="suave" style="margin:6px 0 12px">[^<]*<\/p>)/, `$1${bloque}`)
+        .replace("Todavía no hay recuerdos de este año. Regístralos desde la app.", "Todavía no hay publicaciones de este año.");
+    };
+  }
+  /* En cada día: «Recuerdo» junto a las secciones del día */
+  for (const k of ["ruta.d", "hoy.d"]) {
+    const base = DET[k]; if (!base) continue;
+    DET[k] = arg => base(arg).replace("</nav>", `<button type="button" class="chip" data-acc="albNuevo" data-arg="${esc(arg)}">${ic("foto")}Recuerdo</button></nav>`);
+  }
+
+  /* ---------- Armar el álbum ---------- */
+  let LOGO = null;
+  /** El logo de SuRoute (assets/album/logo.svg, el mismo de las apps) como dato, para que viaje dentro del PDF */
+  async function logoSR() {
+    if (LOGO !== null) return LOGO;
+    try { const t = await (await fetch("assets/album/logo.svg")).text(); LOGO = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(t))); } catch { LOGO = ""; }
+    return LOGO;
+  }
+  const FORMATOS = [["CUADRADO", "Cuadrado", "21 × 21 cm · el clásico"], ["VERTICAL", "Vertical", "21 × 28 cm · para fotos del celular tomadas de pie"]];
+  /** Los datos que recibe el motor: recuerdos del alcance (y publicaciones del año, si se quiere) con sus enlaces */
+  async function datosAlbum(alc) {
+    const c = cfg(alc), p = perfil(), esViaje = alc.startsWith("v:");
+    let rs = delAlcance(alc);
+    if (c.per) rs = rs.filter(r => String(r.p || "").split(",").map(s => s.trim()).includes(c.per));
+    const rutas = rs.flatMap(r => (r.fotos || []).map(f => f.r)).concat(c.tapa ? [c.tapa] : []), us = await urlsDe(rutas), u = {};
+    rutas.forEach((r, i) => { u[r] = us[i]; });
+    const lista = rs.map(r => ({ id: r.id, fecha: r.f, fin: r.h, ocasion: r.o, titulo: r.t, nota: r.n, lugar: r.l, viaje: esViaje ? null : r.v, ly: r.ly,
+      fotos: (r.fotos || []).filter(f => u[f.r]).map(f => ({ src: u[f.r], w: f.w, h: f.h })) }));
+    if (!esViaje && c.pub !== false) {
+      if (!estado.misPosts && typeof cargarMisPosts === "function") await cargarMisPosts();
+      for (const x of postsDe(alc)) {
+        const srcs = [...(x.foto ? [x.foto] : []), ...(x.media || []).filter(m => m?.u && m.t !== "vid" && m.u !== x.foto).map(m => m.u)];
+        if (!srcs.length && !x.texto) continue;
+        const fotos = await Promise.all(srcs.slice(0, 8).map(src => new Promise(ok => { const i = new Image(); i.onload = () => ok({ src, w: i.naturalWidth, h: i.naturalHeight }); i.onerror = () => ok(null); i.src = src; })));
+        lista.push({ id: "post:" + x.id, fecha: iso(new Date(x.creadoEn)), titulo: x.metaTitulo || "", nota: x.texto || "", fotos: fotos.filter(Boolean) });
+      }
+    }
+    const nombre = (c.per || p.nombre || "").split(" ")[0];
+    const tapa = c.tapa && u[c.tapa] ? (() => { const r = rs.flatMap(x => x.fotos || []).find(f => f.r === c.tapa); return { src: u[c.tapa], w: r?.w, h: r?.h }; })() : null;
+    return {
+      diseno: c.d || (esViaje ? "EXPEDICION" : "ANTIGUO"), formato: c.fo || "CUADRADO", logo: await logoSR(), idioma: "es", soloViaje: esViaje, portadaFoto: tapa,
+      titulo: c.ti || (esViaje ? alc.slice(2) : nombre ? `El ascenso de ${nombre}` : `Mi ascenso ${alc}`),
+      subtitulo: esViaje ? (rs.length ? String(rs[rs.length - 1].f).slice(0, 4) : "") : alc, frase: c.fr || "", carta: c.ca || "", firma: c.fi || "",
+      tx: { ocasiones: Object.fromEntries(OCASIONES.filter(o => o[0])), expedicion: "Expedición", resumen: "Resumen", anioLugares: esViaje ? alc.slice(2) : `${alc} en lugares`, dias: "días", lugares: "lugares", fotos: "fotos", recuerdos: "recuerdos", viaje: "viaje", viajes: "viajes",
+        aMano: "Para escribir a mano", lema: "Tu vida es la montaña. Cada día es un paso.", marca: "SuRoute · Ruta a la Cima", metodo: "Método Ruta a la Cima", pagina: "Página", paginas: "Páginas", de: "de", anterior: "Anterior", siguiente: "Siguiente" },
+      recuerdos: lista
+    };
+  }
+
+  DET["ruta.album"] = arg => {
+    const alc = String(arg || hoyFecha().getFullYear()), c = cfg(alc), esViaje = alc.startsWith("v:"), rs = delAlcance(alc), anio = esViaje ? (rs[0]?.f || "").slice(0, 4) : alc;
+    const nFotos = rs.reduce((s, r) => s + (r.fotos || []).length, 0), nPosts = esViaje || c.pub === false ? 0 : postsDe(alc).length;
+    const dis = c.d || (esViaje ? "EXPEDICION" : "ANTIGUO"), pers = personas(), est = estado.albArmar || {};
+    const fotosTapa = rs.flatMap(r => r.fotos || []).slice(0, 24);
+    return cab(av(ic(esViaje ? "avion" : "foto"), "var(--burdeos)"), esViaje ? alc.slice(2) : `Álbum ${alc}`, "Arma, mira y pide tu álbum impreso") + cuerpo(
+      `<div class="migas"><button data-sel="puntos">Mi vida en años</button> › ${anio ? `<button data-sel="a:${anio}">${anio}</button> › ` : ""}<span>Álbum</span></div>` +
+      `<div class="alb-armar"><div class="alb-col">` +
+      hoja(`<h3 class="alb-h">Formato</h3><div class="alb-formatos" role="radiogroup" aria-label="Formato del álbum">${FORMATOS.map(([k, n, x]) =>
+        `<button role="radio" aria-checked="${(c.fo || "CUADRADO") === k}" class="alb-fo alb-fo-${k}" data-acc="albCfg" data-arg="${esc(alc)}|fo|${k}"><i aria-hidden="true"></i><span><b>${n}</b><small>${x}</small></span></button>`).join("")}</div>`) +
+      hoja(`<h3 class="alb-h">Diseño</h3><div class="alb-disenos" role="radiogroup" aria-label="Diseño del álbum">${DISENOS.map(([k, n, s]) =>
+        `<button role="radio" aria-checked="${dis === k}" class="alb-dis alb-dis-${k}" data-acc="albCfg" data-arg="${esc(alc)}|d|${k}"><span class="alb-dis-tapa" aria-hidden="true"><i></i></span><b>${n}</b><small>${s}</small></button>`).join("")}</div>`) +
+      hoja(`<h3 class="alb-h">Portada y textos</h3><div class="form">
+        ${campo("Título", `<input data-alb-cfg="${esc(alc)}|ti" maxlength="80" value="${esc(c.ti || "")}" placeholder="${esc(esViaje ? alc.slice(2) : "El ascenso de Tomás")}">`)}
+        ${campo(esViaje ? "Frase del viaje" : "La frase del año", `<input data-alb-cfg="${esc(alc)}|fr" maxlength="120" value="${esc(c.fr || "")}" placeholder="${esViaje ? "El viaje en que caminamos el Camino Real" : "El año en que aprendió a montar bicicleta"}">`)}
+        ${campo("Carta de cierre", `<textarea data-alb-cfg="${esc(alc)}|ca" rows="4" maxlength="1500" placeholder="Querido Tomás: este año subiste más alto de lo que creías…">${esc(c.ca || "")}</textarea>`)}
+        ${campo("Firma", `<input data-alb-cfg="${esc(alc)}|fi" maxlength="60" value="${esc(c.fi || "")}" placeholder="Papá y mamá">`)}</div>
+        ${fotosTapa.length ? `<p class="alb-sub">Foto de portada</p><div class="alb-tapas"><button class="alb-tapa${!c.tapa ? " sel" : ""}" data-acc="albCfg" data-arg="${esc(alc)}|tapa|" aria-pressed="${!c.tapa}">${ic("cumbre")}<span>Montaña</span></button>${fotosTapa.map(f =>
+          `<button class="alb-tapa${c.tapa === f.r ? " sel" : ""}" data-acc="albCfg" data-arg="${esc(alc)}|tapa|${esc(f.r)}" aria-pressed="${c.tapa === f.r}" aria-label="Usar esta foto en la portada"><img data-alb-ruta="${esc(f.r)}" alt=""></button>`).join("")}</div>` : ""}`) +
+      hoja(`<h3 class="alb-h">Qué entra</h3>
+        ${esViaje ? "" : `<label class="check"><input type="checkbox" data-acc-change="albPub" data-arg="${esc(alc)}" ${c.pub !== false ? "checked" : ""}><span>Incluir mis publicaciones de ${esc(alc)} con fotos o texto</span></label>`}
+        ${pers.length ? `<p class="alb-sub">Solo los recuerdos de</p><div class="chips"><button class="chip" data-acc="albCfg" data-arg="${esc(alc)}|per|" aria-pressed="${!c.per}">Todos</button>${pers.map(x => `<button class="chip" data-acc="albCfg" data-arg="${esc(alc)}|per|${esc(x)}" aria-pressed="${c.per === x}">${esc(x)}</button>`).join("")}</div>` : ""}
+        <p class="suave" style="margin:10px 0 0">${rs.length} ${rs.length === 1 ? "recuerdo" : "recuerdos"} · ${nFotos} fotos${nPosts ? ` · ${nPosts} publicaciones` : ""}</p>
+        <button class="btn mini" data-acc="albNuevo" data-arg="${esc(rs[0]?.f || (anio ? anio + "-01-01" : ""))}" style="margin-top:10px">${ic("mas")} Agregar recuerdo</button>`) +
+      `</div><div class="alb-col alb-col-der">` +
+      hoja(`<h3 class="alb-h">Tu álbum</h3><div class="alb-resumen" data-alb-resumen="${esc(alc)}"><p class="suave">Contando páginas…</p></div>
+        <div class="alb-botones"><button class="btn lleno" data-acc="albRevista" data-arg="${esc(alc)}">${ic("ojo")} Vista previa</button></div>
+        <div class="alb-camino"><b>Imprímelo tú</b><p class="suave">Descarga el PDF a tamaño real y llévalo a la imprenta que quieras, o imprímelo en casa. En el diálogo elige «Guardar como PDF».</p>
+          <button class="btn" data-acc="albPdf" data-arg="${esc(alc)}">${ic("descargar")} Descargar PDF</button></div>
+        <div class="alb-camino"><b>Pídelo impreso</b><p class="suave">Nosotros lo imprimimos con papel de álbum y te lo enviamos. Tú eliges la edición y el papel.</p>
+          <button class="btn oro" data-acc="albPedir" data-arg="${esc(alc)}">${ic("imprimir")} Pedir impreso</button></div>`) +
+      (est.pedidos ? hoja(`<h3 class="alb-h">Mis pedidos</h3>${est.pedidos.length ? est.pedidos.map(p => `<div class="alb-pedido"><b>${esc(p.titulo)}</b><span>${esc(EDICIONES.find(e => e[0] === p.edicion)?.[1] || p.edicion)} · ${p.copias} ${p.copias === 1 ? "copia" : "copias"} · ${esc(ESTADO_PEDIDO[p.estado] || p.estado)}</span></div>`).join("") : `<p class="suave">Aún no has pedido álbumes.</p>`}`) : "") +
+      `</div></div>`, "max-width:1180px");
+  };
+  const ESTADO_PEDIDO = { NUEVO: "Recibido", COTIZADO: "Cotizado", PAGADO: "Pagado", EN_IMPRENTA: "En la imprenta", ENVIADO: "Enviado", ENTREGADO: "Entregado", CANCELADO: "Cancelado" };
+
+  /* El resumen (páginas y avisos de calidad) se calcula con el motor después de pintar */
+  async function pintarResumen() {
+    const caja = document.querySelector("[data-alb-resumen]"); if (!caja || !window.AlbumSR) return;
+    const alc = caja.dataset.albResumen, d = await datosAlbum(alc);
+    if (!document.body.contains(caja)) return;
+    const pags = AlbumSR.paginas(d), avisos = AlbumSR.calidad(d), nF = d.recuerdos.reduce((s, r) => s + r.fotos.length, 0);
+    estado.albUltimo = { alc, paginas: pags.length, fotos: nF, formato: d.formato };
+    caja.innerHTML = `<div class="alb-cifras"><div><b>${pags.length}</b><span>páginas</span></div><div><b>${nF}</b><span>fotos</span></div><div><b>${d.formato === "VERTICAL" ? "21 × 28" : "21 × 21"}</b><span>cm</span></div></div>
+      ${nF < MIN_FOTOS ? `<p class="alb-aviso">${ic("info")} Agrega al menos ${MIN_FOTOS} fotos para poder pedirlo impreso (llevas ${nF}).</p>` : ""}
+      ${avisos.length ? `<details class="alb-calidad"><summary>${ic("info")} ${avisos.length} ${avisos.length === 1 ? "foto se verá suave" : "fotos se verán suaves"} al imprimir</summary><ul>${avisos.map(a => `<li>Página ${a.pagina} · ${esc(a.titulo || "")}: ${a.px} px, necesita ${a.necesita} px. ${String(a.recuerdo).startsWith("post:") ? "" : `<button class="btn mini" data-acc="albEditar" data-arg="${esc(a.recuerdo)}">Cambiar</button>`}</li>`).join("")}</ul><p class="suave">Usa la foto original (no la de WhatsApp) o elige «Una foto por página» con otra combinación.</p></details>` : `<p class="alb-ok">${ic("check")} Todas las fotos tienen calidad para imprimir.</p>`}`;
+  }
+  { const base = pintarDetalle; pintarDetalle = (...a) => { const r = base(...a); if (String(estado.sel || "").startsWith("album:")) { pintarResumen(); if (!estado.albArmar?.pedidos && Store.nube) cargarPedidos(); } return r; }; }
+
+  ACC.albCfg = (_, arg) => { const [alc, k, ...v] = String(arg).split("|"); guardarCfg(alc, { [k]: v.join("|") }); pintarDetalle(); };
+  ACC.albPub = (el, alc) => { guardarCfg(alc, { pub: el.checked }); pintarDetalle(); };
+  document.addEventListener("change", e => {
+    const x = e.target.closest?.("[data-alb-cfg]"); if (!x) return;
+    const [alc, k] = x.dataset.albCfg.split("|"); guardarCfg(alc, { [k]: x.value.trim() }); pintarResumen();
+  });
+
+  /* ---------- Vista previa tipo revista y PDF ---------- */
+  ACC.albRevista = async (_, alc) => {
+    toast("Armando la vista previa…");
+    const doc = AlbumSR.documento(await datosAlbum(alc), "revista");
+    document.getElementById("albVisor")?.remove();
+    const v = document.createElement("dialog"); v.id = "albVisor"; v.className = "alb-visor";
+    v.innerHTML = `<button class="alb-visor-x" aria-label="Cerrar la vista previa">${ic("cerrar")}</button><iframe title="Vista previa del álbum"></iframe>`;
+    document.body.append(v); v.querySelector("iframe").srcdoc = doc; v.showModal();
+    v.querySelector(".alb-visor-x").onclick = () => v.close(); v.addEventListener("close", () => v.remove());
+  };
+  ACC.albPdf = async (_, alc) => {
+    toast("Preparando el PDF…");
+    const d = await datosAlbum(alc), html = AlbumSR.documento(d, "imprimir");
+    const f = Object.assign(document.createElement("iframe"), { title: "Álbum para imprimir" });
+    f.style.cssText = "position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0";
+    document.body.append(f); f.srcdoc = html;
+    f.onload = async () => {
+      const imgs = [...f.contentDocument.images]; await Promise.all(imgs.map(i => i.complete ? 0 : new Promise(ok => { i.onload = i.onerror = ok; })));
+      f.contentDocument.title = (d.titulo || "album").replace(/[\\/:*?"<>|]/g, "");
+      f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 60000);
+    };
+  };
+
+  /* ---------- Pedir el álbum impreso ---------- */
+  async function cargarPedidos() {
+    estado.albArmar = { ...(estado.albArmar || {}), pedidos: [] };
+    const { data } = await Store.nube.sb.from("pedidos_album").select("titulo,edicion,copias,estado,creado").eq("user_id", Store.nube.dueno).order("creado", { ascending: false }).limit(20);
+    estado.albArmar.pedidos = data || []; if (String(estado.sel || "").startsWith("album:") && data?.length) pintarDetalle();
+  }
+  ACC.albPedir = async (_, alc) => {
+    const u = estado.albUltimo?.alc === alc ? estado.albUltimo : null;
+    if (u && u.fotos < MIN_FOTOS) { toast(`Agrega al menos ${MIN_FOTOS} fotos para pedirlo impreso`); return; }
+    if (!Store.nube) { toast("Para pedir el álbum impreso entra con tu cuenta"); return; }
+    document.getElementById("dlgPedido")?.remove();
+    const p = perfil(), d = document.createElement("dialog"); d.id = "dlgPedido"; d.className = "dlg-inf dlg-alb";
+    d.innerHTML = `<form method="dialog" class="alb-form"><h3>Pedir mi álbum impreso</h3>
+      <p class="suave">${u ? `${u.paginas} páginas · ${u.formato === "VERTICAL" ? "21 × 28" : "21 × 21"} cm. ` : ""}Te escribiremos por WhatsApp para confirmar el precio, el pago y el envío. <b>Hoy no se cobra nada.</b></p>
+      <div class="alb-ediciones" role="radiogroup" aria-label="Edición">${EDICIONES.map(([k, n, s], i) => `<label class="alb-ed"><input type="radio" name="edicion" value="${k}" ${i === 1 ? "checked" : ""}><span><b>${n}</b><small>${s}</small></span></label>`).join("")}</div>
+      <div class="form-2">${campo("Papel", `<select name="papel"></select>`)}${campo("Copias", `<input type="number" name="copias" min="1" max="20" value="1" inputmode="numeric">`)}</div>
+      <p class="alb-desc suave">Desde 2 copias del mismo álbum, 10 % menos por copia; desde 3, 15 % menos.</p>
+      <div class="form-2">${campo("Nombre", `<input name="nombre" autocomplete="name" maxlength="120" value="${esc(p.nombre || "")}" required>`)}${campo("WhatsApp", `<input name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>`)}</div>
+      ${campo("Ciudad", `<input name="ciudad" autocomplete="address-level2" maxlength="80" required placeholder="Bucaramanga">`)}
+      ${campo("Notas (opcional)", `<textarea name="notas" rows="2" maxlength="600" placeholder="Para regalo, una fecha especial…"></textarea>`)}
+      <label class="check"><input type="checkbox" name="acepto" required><span>Acepto las <a href="condiciones-cumbre.html#album" target="_blank" rel="noopener">condiciones del álbum impreso</a>.</span></label>
+      <p class="alb-error" role="alert"></p>
+      <div class="botones"><button class="btn" value="cancelar" type="submit" formnovalidate>Cancelar</button><button class="btn lleno" value="ok" type="submit">Enviar pedido</button></div></form>`;
+    const sel = d.querySelector('[name="papel"]'), papeles = () => {
+      const ed = EDICIONES.find(e => e[0] === d.querySelector('[name="edicion"]:checked').value);
+      sel.innerHTML = ed[3].map(k => `<option value="${k}">${PAPELES[k]}</option>`).join("");
+    };
+    d.addEventListener("change", e => { if (e.target.name === "edicion") papeles(); }); papeles();
+    d.querySelector("form").addEventListener("submit", async e => {
+      if (e.submitter?.value !== "ok") return;
+      e.preventDefault();
+      const fd = new FormData(e.target), err = d.querySelector(".alb-error"), c = cfg(alc);
+      const fila = { user_id: Store.nube.dueno, titulo: (c.ti || (alc.startsWith("v:") ? alc.slice(2) : `Álbum ${alc}`)).slice(0, 140), alcance: alc.slice(0, 140), diseno: c.d || (alc.startsWith("v:") ? "EXPEDICION" : "ANTIGUO"),
+        formato: c.fo || "CUADRADO", edicion: fd.get("edicion"), papel: fd.get("papel"), paginas: Math.max(2, u?.paginas || 2), copias: Math.min(20, Math.max(1, Number(fd.get("copias")) || 1)),
+        nombre: String(fd.get("nombre")).trim(), telefono: String(fd.get("telefono")).trim(), ciudad: String(fd.get("ciudad")).trim(), notas: String(fd.get("notas") || "").trim() || null };
+      if (fila.telefono.replace(/\D/g, "").length < 7) { err.textContent = "Escribe un número de WhatsApp válido."; return; }
+      const { error } = await Store.nube.sb.from("pedidos_album").insert(fila);
+      if (error) { err.textContent = "No se pudo enviar el pedido. Revisa tu conexión e inténtalo otra vez."; console.warn(error); return; }
+      d.close(); toast("Pedido recibido. Te escribiremos por WhatsApp."); cargarPedidos();
+    });
+    d.addEventListener("close", () => d.remove());
+    document.body.append(d); d.showModal();
+  };
+  window.Album = { recuerdos, datosAlbum };
+})();
