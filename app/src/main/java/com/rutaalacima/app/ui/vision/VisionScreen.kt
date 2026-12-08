@@ -473,6 +473,9 @@ fun VisionScreen(onBack: () -> Unit, onGuia: (String) -> Unit = {}, compartir: B
     // Compañero de Ascenso: vive en el Campamento Base de la Brújula
     var companero by rememberSaveable { mutableStateOf(abrirCompanero) }
     if (companero) CompaneroHoja(datos.tituloCumbre, onCerrar = { companero = false }, onGuia = { companero = false; onGuia(CompaneroViewModel.WB) })
+    // Inventario de cimas conquistadas: los logros vividos, para volver a ellos ante una dificultad nueva
+    var conquistas by rememberSaveable { mutableStateOf(false) }
+    if (conquistas) CimasConquistadasHoja(onCerrar = { conquistas = false })
     Scaffold(
         modifier = Modifier.fondoPapel(),
         containerColor = Color.Transparent,
@@ -483,7 +486,7 @@ fun VisionScreen(onBack: () -> Unit, onGuia: (String) -> Unit = {}, compartir: B
                 title = { SelectorBrujula(anioActivo, anios, aniosConBrujula, cumbresPorAnio, perfilVida.anioNacimiento, perfilVida.esperanza(),
                     onElegir = { giradas = emptyList(); bloqueAbierto = null; vm.elegirAnio(it) }) },
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.volver)) } },
-                actions = { CompaneroAccion { companero = true }; ModeloBrujulaAccion(onCompanero = { companero = true }) },
+                actions = { CimasConquistadasAccion { conquistas = true }; CompaneroAccion { companero = true }; ModeloBrujulaAccion(onCompanero = { companero = true }) },
             )
         },
     ) { padding ->

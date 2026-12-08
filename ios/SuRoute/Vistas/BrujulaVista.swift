@@ -12,6 +12,7 @@ struct BrujulaVista: View {
     @State private var armando = false
     @State private var firmas = false
     @State private var companero = false
+    @State private var conquistas = false
     /// Copiar a este año: 0 = la Brújula general; un año = la de ese año. Pide confirmar si el año ya tiene algo.
     @State private var copiarDe: Int?
     @State private var avisoCopia: String?
@@ -89,6 +90,7 @@ struct BrujulaVista: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
+                        Button { conquistas = true } label: { Label(L("cq_boton"), systemImage: "flag") }
                         Button { companero = true } label: { Label(L("cp_titulo"), systemImage: "heart") }
                         Button { firmas = true } label: { Label(TapasInforme.grupo("fir", "boton"), systemImage: "signature") }
                     } label: { Image(systemName: "ellipsis.circle") }
@@ -103,6 +105,7 @@ struct BrujulaVista: View {
             .alert(avisoCopia ?? "", isPresented: Binding(get: { avisoCopia != nil }, set: { if !$0 { avisoCopia = nil } })) { Button("OK") { avisoCopia = nil } }
             .sheet(item: $pdf) { HojaCompartir(url: $0) }
             .sheet(isPresented: $firmas) { FirmasVista(sec: "brujula") }
+            .sheet(isPresented: $conquistas) { CimasConquistadasVista() }
             .sheet(isPresented: $companero) { CompaneroVista(cumbre: b.cumbre.map { $0.afirmacion.isEmpty ? $0.titulo : $0.afirmacion } ?? Perfil(a).cumbre) }
         }
     }

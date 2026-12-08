@@ -6968,3 +6968,71 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 /* El lema en la carta y la frase central en la página de entrada */
 .carta-lema { font: italic 400 14px/1.4 var(--font-titulo); color: var(--tinta-suave); }
 .ac-proposito { max-width: 46rem; margin: 22px auto 0; padding: 0 16px; text-align: center; font: italic 500 clamp(15px, 1.6vw, 18px)/1.5 var(--font-titulo); color: var(--tinta-suave); text-wrap: balance; }
+
+/* Inventario de cimas conquistadas (Brújula): mismo cajón plegable que el Compañero en el teléfono */
+@media (max-width: 700px) {
+  .md-cajon[data-cajon="conquistas"]:not(.abierto) .cq { display: none; }
+  .md-cajon[data-cajon="conquistas"].abierto .md-cab-conq { margin-bottom: 10px; }
+  .md-cajon[data-cajon="conquistas"]:not(.abierto) .md-cab-conq .md-cajon-x { transform: rotate(45deg); }
+}
+.md-cajon[data-cajon="conquistas"] { order: 7; }
+.cq { display: grid; gap: 12px; }
+.cq-intro { margin: 0; font: italic 15px/1.5 var(--font-titulo); color: var(--tinta-suave); }
+.cq-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 99px; background: var(--hoja-2); border: 1px solid var(--linea); }
+.cq-tabs button { min-height: 40px; border: 0; border-radius: 99px; background: transparent; color: var(--tinta-suave); font: 500 14px/1.2 inherit; font-family: inherit; cursor: pointer; padding: 0 10px; }
+.cq-tabs button[aria-selected="true"] { background: var(--hoja); color: var(--burdeos); font-weight: 600; box-shadow: 0 1px 2px rgb(var(--sombra) / .14); }
+.cq-filtros .chip { min-height: 34px; cursor: pointer; }
+.cq-lista { display: grid; gap: 8px; }
+.cq-cima { border: 1px solid var(--linea); border-radius: 16px; background: var(--hoja); }
+.cq-cima > summary { list-style: none; display: grid; grid-template-columns: 36px 1fr 20px; gap: 12px; align-items: center; padding: 10px 14px; min-height: 56px; cursor: pointer; }
+.cq-cima > summary::-webkit-details-marker { display: none; }
+.cq-cima > summary > svg { width: 20px; height: 20px; fill: var(--tinta-suave); transition: transform .2s cubic-bezier(.2, 0, 0, 1); }
+.cq-cima[open] > summary > svg { transform: rotate(180deg); }
+.cq-bandera { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--oro) 22%, var(--hoja)); }
+.cq-bandera svg { width: 18px; height: 18px; fill: var(--burdeos); }
+.cq-tit { display: grid; gap: 2px; min-width: 0; }
+.cq-tit b { font: 600 15px/1.3 var(--font-titulo); overflow-wrap: anywhere; }
+.cq-tit small { font-size: 12.5px; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.cq-cima dl { margin: 0; padding: 0 14px; display: grid; gap: 10px; }
+.cq-cima dl > div { display: grid; gap: 2px; }
+.cq-cima dt { font-size: 12.5px; color: var(--tinta-suave); }
+.cq-cima dd { margin: 0; font-size: 14.5px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.cq-cima .botones { padding: 12px 14px 14px; margin: 0; align-items: center; }
+.cq-seguro { font-size: 14px; font-weight: 600; }
+.cq-nueva { justify-self: start; }
+.cq-vacio { display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: start; padding: 14px; border-radius: 16px; background: color-mix(in srgb, var(--oro) 12%, var(--hoja)); }
+.cq-vacio p { margin: 0; font-size: 14px; line-height: 1.55; }
+.cq-vacio-ic { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--hoja); }
+.cq-vacio-ic svg { width: 24px; height: 24px; fill: var(--burdeos); }
+.cq-aviso { margin: 0; font-size: 13.5px; color: var(--tinta-suave); }
+.cq-bloque { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--linea); border-radius: 16px; }
+.cq-bloque h4 { margin: 0; font-size: 15px; }
+.cq-bloque > p { margin: 0; font-size: 13px; }
+.cq-cuenta { list-style: none; margin: 4px 0 0; padding: 0; display: grid; }
+.cq-cuenta li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--linea); font-size: 14px; }
+.cq-cuenta li:first-child { border-top: 0; }
+.cq-cuenta small { color: var(--tinta-suave); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cq-cuenta li.cq-repite span { font-weight: 600; }
+.cq-cuenta li.cq-repite small { color: var(--burdeos); font-weight: 600; }
+.cq-nota { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--tinta-suave); }
+.cq-dificultad { background: color-mix(in srgb, var(--oro) 10%, var(--hoja)); border-color: transparent; }
+.cq-preguntas { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; font: 15px/1.45 var(--font-titulo); }
+.cq-repaso { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
+.cq-repaso li { padding: 10px 12px; border-radius: 12px; background: var(--hoja); font-size: 14px; }
+.cq-repaso li > small { color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.cq-repaso p { margin: 6px 0 0; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+.cq-repaso p span { display: block; font-size: 12px; color: var(--tinta-suave); }
+.cq-form { display: grid; gap: 12px; }
+.cq-form h4 { margin: 0; font: 600 17px/1.3 var(--font-titulo); }
+.cq-campo { display: grid; gap: 4px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.cq-campo legend { padding: 0; margin-bottom: 4px; }
+.cq-campo small { font-size: 12.5px; color: var(--tinta-suave); }
+.cq-campo input[type="text"], .cq-campo textarea { width: 100%; min-height: 44px; border: 1px solid var(--linea); border-radius: 10px; background: var(--hoja); color: var(--tinta); padding: 10px 12px; font: inherit; font-size: 16px; }
+.cq-campo textarea { resize: vertical; line-height: 1.45; }
+.cq-dos { display: grid; grid-template-columns: 1fr 96px; gap: 12px; align-items: start; }
+.cq-anio input { font-variant-numeric: tabular-nums; }
+.cq-amb { display: inline-flex; align-items: center; min-height: 36px; cursor: pointer; position: relative; }
+.cq-amb input { position: absolute; opacity: 0; pointer-events: none; }
+.cq-amb:has(input:checked) { background: color-mix(in srgb, var(--burdeos) 14%, var(--hoja)); border-color: var(--burdeos); color: var(--burdeos); font-weight: 600; }
+.cq-amb:has(input:focus-visible) { outline: 2px solid var(--burdeos); outline-offset: 2px; }
+@media (max-width: 480px) { .cq-dos { grid-template-columns: 1fr; } .cq-anio { max-width: 140px; } }
