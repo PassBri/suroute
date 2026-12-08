@@ -4086,4 +4086,12 @@
     <string name="alb_precio_estimado">Precio estimado por %1$d copias, IVA incluido. Te lo confirmamos antes de cobrar.</string>
     <string name="alb_precio_envio">Incluye envío (%1$s).</string>
     <string name="alb_pagar">Pagar</string>
+    <string name="alb_d_navidad">Navidad</string>
+    <string name="alb_d_navidad_d">Pino, oro y estrellas: el álbum del año en diciembre</string>
+    <string name="alb_d_grado">Grado</string>
+    <string name="alb_d_grado_d">Azul noche y laurel dorado: para graduaciones</string>
+    <string name="alb_d_bebe">Bebé</string>
+    <string name="alb_d_bebe_d">Aguamarina, nubes y bordes suaves: su primer año</string>
+    <string name="alb_d_santander">Santander</string>
+    <string name="alb_d_santander_d">Piedra, teja y cañón del Chicamocha</string>
 </resources>

@@ -47,7 +47,9 @@ enum Album {
                             ("PROPOSITO", "alb_oc_proposito"), ("META", "alb_oc_meta"), ("CUMBRE", "alb_oc_cumbre"), ("IDEA", "alb_oc_idea"), ("LUGAR", "alb_oc_lugar"), ("OTRO", "alb_oc_otro")]
     static let layouts = [("AUTO", "alb_ly_auto"), ("COMPLETA", "alb_ly_completa"), ("UNA", "alb_ly_una")]
     static let disenos = [("ANTIGUO", "alb_d_antiguo", "alb_d_antiguo_d", 0xEFE6D3), ("BLANCO", "alb_d_blanco", "alb_d_blanco_d", 0xFFFFFF),
-                          ("PASTEL", "alb_d_pastel", "alb_d_pastel_d", 0xF4E4E1), ("EXPEDICION", "alb_d_expedicion", "alb_d_expedicion_d", 0xC9A97C)]
+                          ("PASTEL", "alb_d_pastel", "alb_d_pastel_d", 0xF4E4E1), ("EXPEDICION", "alb_d_expedicion", "alb_d_expedicion_d", 0xC9A97C),
+                          ("NAVIDAD", "alb_d_navidad", "alb_d_navidad_d", 0x2F5A44), ("GRADO", "alb_d_grado", "alb_d_grado_d", 0x1C2541),
+                          ("BEBE", "alb_d_bebe", "alb_d_bebe_d", 0xDDEBE7), ("SANTANDER", "alb_d_santander", "alb_d_santander_d", 0xD9A47F)]
     static let ediciones = [("ESENCIAL", "alb_ed_esencial", "alb_ed_esencial_d", ["MATE"]), ("CUMBRE", "alb_ed_cumbre", "alb_ed_cumbre_d", ["MATE", "BRILLANTE"]),
                             ("LEGADO", "alb_ed_legado", "alb_ed_legado_d", ["FOTOGRAFICO", "ALGODON"])]
     static let papeles = ["MATE": "alb_pa_mate", "BRILLANTE": "alb_pa_brillante", "FOTOGRAFICO": "alb_pa_foto", "ALGODON": "alb_pa_algodon"]

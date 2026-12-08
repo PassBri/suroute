@@ -4081,4 +4081,12 @@
     <string name="alb_precio_estimado">السعر التقديري لـ %1$d نسخ شامل الضريبة. نؤكده قبل الدفع.</string>
     <string name="alb_precio_envio">يشمل الشحن (%1$s).</string>
     <string name="alb_pagar">ادفع</string>
+    <string name="alb_d_navidad">عيد الميلاد</string>
+    <string name="alb_d_navidad_d">صنوبر وذهب ونجوم: ألبوم السنة في ديسمبر</string>
+    <string name="alb_d_grado">التخرج</string>
+    <string name="alb_d_grado_d">أزرق ليلي وغار ذهبي: للتخرج</string>
+    <string name="alb_d_bebe">طفل</string>
+    <string name="alb_d_bebe_d">زبرجد وغيوم وحواف ناعمة: سنته الأولى</string>
+    <string name="alb_d_santander">سانتاندر</string>
+    <string name="alb_d_santander_d">حجر وقرميد ووادي تشيكاموتشا</string>
 </resources>

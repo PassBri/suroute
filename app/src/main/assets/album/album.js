@@ -1,6 +1,6 @@
 /* =====================================================================================
  * Álbum de SuRoute: el mismo motor para la web, Android (WebView) e iPhone (WKWebView).
- * Arma las páginas de 21 × 21 cm con cuatro diseños (ANTIGUO, BLANCO, PASTEL, EXPEDICION):
+ * Arma las páginas de 21 × 21 cm con ocho diseños (ANTIGUO, BLANCO, PASTEL, EXPEDICION y los de temporada: NAVIDAD, GRADO, BEBE, SANTANDER):
  *   portada · apertura del año · los recuerdos (plantillas según cuántas fotos haya) · cada viaje
  *   como una Expedición (la ruta de sus campamentos y sus datos, como el «Travel Book» de Polarsteps)
  *   · la carta de cierre · la contraportada.
@@ -10,7 +10,7 @@
  * ===================================================================================== */
 (function (raiz) {
   "use strict";
-  var DISENOS = ["ANTIGUO", "BLANCO", "PASTEL", "EXPEDICION"];
+  var DISENOS = ["ANTIGUO", "BLANCO", "PASTEL", "EXPEDICION", "NAVIDAD", "GRADO", "BEBE", "SANTANDER"];
   var FORMATOS = { CUADRADO: { ancho: 210, alto: 210 }, VERTICAL: { ancho: 210, alto: 280 } };
   function formato(d) { return FORMATOS[d.formato] ? d.formato : "CUADRADO"; }
   var PPP_MIN = 200; // por debajo de 200 puntos por pulgada la foto impresa ya se ve suave
@@ -2400,6 +2400,22 @@
     ".alb.BLANCO{--papel:#FFFFFF;--hoja-clara:#F6F6F4;--tinta:#1E1E1E;--suave:#6E6E6E;--filete:#DADADA;--monte:#8A9A9A;--ftbg:#EEEEEE;--titulo:var(--sans)}",
     ".alb.PASTEL{--papel:#FBF3EE;--hoja-clara:#FFF9F5;--tinta:#5A4444;--suave:#8C7474;--lacre:#B76E6E;--oro:#D9A86C;--filete:#E6CFCB;--monte:#B9CDB8;--sol:#F3D9A4;--ftbg:#F1E2DC;--radio:5mm}",
     ".alb.EXPEDICION{--papel:#EADCC4;--hoja-clara:#F3E9D6;--tinta:#2E1E12;--suave:#6A513A;--lacre:#8A2E1D;--oro:#A9792C;--filete:#BFA27A;--monte:#8C7A5A;--ftbg:#D8C6A6;--marco:2.4mm}",
+    ".alb.NAVIDAD{--papel:#F7F1E6;--hoja-clara:#FFFBF3;--tinta:#22312A;--suave:#5E6B60;--lacre:#9E2B25;--oro:#B8923A;--filete:#CDB98E;--monte:#2F5A44;--sol:#E8C873;--ftbg:#E6DDCB}",
+    ".alb.GRADO{--papel:#F4F1EA;--hoja-clara:#FBF9F4;--tinta:#1C2541;--suave:#4F5874;--lacre:#1C2541;--oro:#B8923A;--filete:#C9B98F;--monte:#3A4A72;--sol:#D9B860;--ftbg:#E3DFD4}",
+    ".alb.BEBE{--papel:#EEF5F3;--hoja-clara:#F8FCFB;--tinta:#3E5157;--suave:#71868B;--lacre:#7FA7B0;--oro:#E0B26A;--filete:#CFE1DD;--monte:#A9C9C0;--sol:#F2D48F;--ftbg:#DDEBE7;--radio:6mm}",
+    ".alb.SANTANDER{--papel:#F3EBDD;--hoja-clara:#FBF6EC;--tinta:#3A2A1F;--suave:#7A5E48;--lacre:#A4472B;--oro:#B98A3E;--filete:#D2B897;--monte:#6E8B5E;--sol:#E6C07A;--ftbg:#E4D6BF}",
+    ".alb.NAVIDAD .pg-portada::before,.alb.GRADO .pg-portada::before,.alb.BEBE .pg-portada::before,.alb.SANTANDER .pg-portada::before{content:'';position:absolute;left:50%;top:12mm;width:90mm;height:18mm;transform:translateX(-50%);background:center/contain no-repeat;z-index:1}",
+    ".alb.NAVIDAD .pg-portada::before{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40'%3E%3Cg fill='%23B8923A'%3E%3Cpath d='M20 8l2 6 6 0-5 4 2 6-5-4-5 4 2-6-5-4 6 0z'/%3E%3Cpath d='M100 2l3 9 9 0-7 6 3 9-8-5-8 5 3-9-7-6 9 0z'/%3E%3Cpath d='M180 8l2 6 6 0-5 4 2 6-5-4-5 4 2-6-5-4 6 0z'/%3E%3C/g%3E%3Cg fill='none' stroke='%232F5A44' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M40 30 Q70 20 100 32 Q130 20 160 30'/%3E%3Cpath d='M55 26l-4-6M70 23l-3-7M85 26l-2-7M115 26l2-7M130 23l3-7M145 26l4-6'/%3E%3C/g%3E%3C/svg%3E\")}",
+    ".alb.GRADO .pg-portada::before{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60'%3E%3Cg fill='none' stroke='%23B8923A' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M100 54 C70 50 52 34 46 10'/%3E%3Cpath d='M100 54 C130 50 148 34 154 10'/%3E%3C/g%3E%3Cg fill='%23B8923A'%3E%3Cellipse cx='52' cy='22' rx='3' ry='7' transform='rotate(-35 52 22)'/%3E%3Cellipse cx='60' cy='34' rx='3' ry='7' transform='rotate(-55 60 34)'/%3E%3Cellipse cx='74' cy='44' rx='3' ry='7' transform='rotate(-70 74 44)'/%3E%3Cellipse cx='148' cy='22' rx='3' ry='7' transform='rotate(35 148 22)'/%3E%3Cellipse cx='140' cy='34' rx='3' ry='7' transform='rotate(55 140 34)'/%3E%3Cellipse cx='126' cy='44' rx='3' ry='7' transform='rotate(70 126 44)'/%3E%3C/g%3E%3C/svg%3E\");height:26mm}",
+    ".alb.BEBE .pg-portada::before{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50'%3E%3Cg fill='%23C4DCD6'%3E%3Cpath d='M30 38a10 10 0 0 1 4-19 13 13 0 0 1 24 3 8 8 0 0 1 2 16z'/%3E%3Cpath d='M140 30a8 8 0 0 1 3-15 11 11 0 0 1 20 3 7 7 0 0 1 2 12z'/%3E%3C/g%3E%3Ccircle cx='100' cy='18' r='7' fill='%23E9C46A'/%3E%3C/svg%3E\");height:22mm}",
+    ".alb.SANTANDER .pg-portada::before{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40'%3E%3Cpath d='M0 30 L30 14 L48 24 L70 8 L96 26 L118 12 L140 28 L164 10 L200 30' fill='none' stroke='%23A4472B' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M0 36 Q50 30 100 36 T200 36' fill='none' stroke='%236E8B5E' stroke-width='1.4'/%3E%3C/svg%3E\")}",
+    ".alb.SANTANDER .pg::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3.4mm;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M0 14 Q10 0 20 14 Q30 0 40 14' fill='none' stroke='%23A4472B' stroke-width='2'/%3E%3C/svg%3E\") left bottom/10mm 3.4mm repeat-x;opacity:.55;pointer-events:none}",
+    ".alb.SANTANDER .pg-portada.con-foto::after,.alb.SANTANDER .pg-completa::after{display:none}",
+    ".alb.NAVIDAD .pg-portada.con-foto::before,.alb.GRADO .pg-portada.con-foto::before,.alb.BEBE .pg-portada.con-foto::before,.alb.SANTANDER .pg-portada.con-foto::before{top:auto;bottom:47mm;width:60mm;height:12mm}",
+    ".alb.NAVIDAD .pg-apertura::before,.alb.GRADO .pg-apertura::before{content:'';position:absolute;inset:7mm;border:.35mm solid var(--oro);pointer-events:none}",
+    ".alb.GRADO .pg-portada h1,.alb.NAVIDAD .pg-portada h1{font-weight:400}",
+    ".alb.BEBE .ft{border:1.4mm solid #FFFFFF;box-shadow:0 .4mm 1.4mm rgba(60,90,90,.15)}",
+    ".alb.SANTANDER .ft{border:1.6mm solid #FBF6EC;box-shadow:0 .5mm 1.4mm rgba(80,50,30,.22)}",
     ".alb .pg{position:relative;width:210mm;height:var(--alto,210mm);box-sizing:border-box;overflow:hidden;background:var(--papel);color:var(--tinta);font-family:var(--serif);-webkit-print-color-adjust:exact;print-color-adjust:exact}",
     ".alb .ft{position:absolute;overflow:hidden;background:var(--ftbg);border-radius:var(--radio);box-sizing:border-box;border:var(--marco) solid #FBF8F1}",
     ".alb .ft img{width:100%;height:100%;object-fit:cover;display:block}",

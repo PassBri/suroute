@@ -4077,4 +4077,12 @@
     <string name="alb_precio_estimado">%1$d 本的预估价格，含税。收费前会再确认。</string>
     <string name="alb_precio_envio">含运费（%1$s）。</string>
     <string name="alb_pagar">付款</string>
+    <string name="alb_d_navidad">圣诞</string>
+    <string name="alb_d_navidad_d">松枝、金色与星星：十二月的年度相册</string>
+    <string name="alb_d_grado">毕业</string>
+    <string name="alb_d_grado_d">午夜蓝与金色月桂：毕业专用</string>
+    <string name="alb_d_bebe">宝宝</string>
+    <string name="alb_d_bebe_d">海蓝、云朵与柔和边角：宝宝的第一年</string>
+    <string name="alb_d_santander">桑坦德</string>
+    <string name="alb_d_santander_d">石头、陶瓦与奇卡莫查峡谷</string>
 </resources>

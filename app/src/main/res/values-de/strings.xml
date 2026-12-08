@@ -4077,4 +4077,12 @@
     <string name="alb_precio_estimado">Geschätzter Preis für %1$d Exemplare inkl. MwSt. Wir bestätigen vor der Abrechnung.</string>
     <string name="alb_precio_envio">Inklusive Versand (%1$s).</string>
     <string name="alb_pagar">Bezahlen</string>
+    <string name="alb_d_navidad">Weihnachten</string>
+    <string name="alb_d_navidad_d">Tanne, Gold und Sterne: das Jahresalbum im Dezember</string>
+    <string name="alb_d_grado">Abschluss</string>
+    <string name="alb_d_grado_d">Nachtblau und goldener Lorbeer: für Abschlüsse</string>
+    <string name="alb_d_bebe">Baby</string>
+    <string name="alb_d_bebe_d">Aquamarin, Wolken und weiche Kanten: das erste Jahr</string>
+    <string name="alb_d_santander">Santander</string>
+    <string name="alb_d_santander_d">Stein, Ziegel und der Chicamocha-Canyon</string>
 </resources>

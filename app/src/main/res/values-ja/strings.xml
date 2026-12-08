@@ -4077,4 +4077,12 @@
     <string name="alb_precio_estimado">%1$d 部の見積もり価格（税込）。請求前に確認します。</string>
     <string name="alb_precio_envio">送料込み（%1$s）。</string>
     <string name="alb_pagar">支払う</string>
+    <string name="alb_d_navidad">クリスマス</string>
+    <string name="alb_d_navidad_d">もみの木と金と星。12月の一年のアルバムに</string>
+    <string name="alb_d_grado">卒業</string>
+    <string name="alb_d_grado_d">ミッドナイトブルーと金の月桂樹。卒業に</string>
+    <string name="alb_d_bebe">ベビー</string>
+    <string name="alb_d_bebe_d">アクアマリンと雲、やわらかな角。はじめての一年に</string>
+    <string name="alb_d_santander">サンタンデール</string>
+    <string name="alb_d_santander_d">石と瓦、チカモチャ渓谷</string>
 </resources>

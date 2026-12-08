@@ -4077,4 +4077,12 @@
     <string name="alb_precio_estimado">%1$d प्रतियों की अनुमानित कीमत, टैक्स सहित। लेने से पहले पुष्टि करेंगे।</string>
     <string name="alb_precio_envio">शिपिंग सहित (%1$s)।</string>
     <string name="alb_pagar">भुगतान करें</string>
+    <string name="alb_d_navidad">क्रिसमस</string>
+    <string name="alb_d_navidad_d">चीड़, सुनहरा रंग और तारे: दिसंबर में साल का एल्बम</string>
+    <string name="alb_d_grado">स्नातक</string>
+    <string name="alb_d_grado_d">गहरा नीला और सुनहरी लॉरेल: स्नातक के लिए</string>
+    <string name="alb_d_bebe">शिशु</string>
+    <string name="alb_d_bebe_d">एक्वामरीन, बादल और नरम किनारे: पहला साल</string>
+    <string name="alb_d_santander">सांतांदेर</string>
+    <string name="alb_d_santander_d">पत्थर, खपरैल और चिकामोचा घाटी</string>
 </resources>

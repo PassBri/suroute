@@ -4077,4 +4077,12 @@
     <string name="alb_precio_estimado">Preço estimado para %1$d cópias, impostos incluídos. Confirmamos antes de cobrar.</string>
     <string name="alb_precio_envio">Inclui frete (%1$s).</string>
     <string name="alb_pagar">Pagar</string>
+    <string name="alb_d_navidad">Natal</string>
+    <string name="alb_d_navidad_d">Pinho, ouro e estrelas: o álbum do ano em dezembro</string>
+    <string name="alb_d_grado">Formatura</string>
+    <string name="alb_d_grado_d">Azul-noite e louro dourado: para formaturas</string>
+    <string name="alb_d_bebe">Bebê</string>
+    <string name="alb_d_bebe_d">Água-marinha, nuvens e bordas suaves: o primeiro ano</string>
+    <string name="alb_d_santander">Santander</string>
+    <string name="alb_d_santander_d">Pedra, telha e o cânion do Chicamocha</string>
 </resources>

@@ -216,8 +216,11 @@ val OCASIONES = listOf("" to R.string.alb_oc_ninguna, "CUMPLE" to R.string.alb_o
     "PROPOSITO" to R.string.alb_oc_proposito, "META" to R.string.alb_oc_meta, "CUMBRE" to R.string.alb_oc_cumbre, "IDEA" to R.string.alb_oc_idea, "LUGAR" to R.string.alb_oc_lugar, "OTRO" to R.string.alb_oc_otro)
 private val LAYOUTS = listOf("AUTO" to R.string.alb_ly_auto, "COMPLETA" to R.string.alb_ly_completa, "UNA" to R.string.alb_ly_una)
 private val DISENOS = listOf(Triple("ANTIGUO", R.string.alb_d_antiguo, R.string.alb_d_antiguo_d), Triple("BLANCO", R.string.alb_d_blanco, R.string.alb_d_blanco_d),
-    Triple("PASTEL", R.string.alb_d_pastel, R.string.alb_d_pastel_d), Triple("EXPEDICION", R.string.alb_d_expedicion, R.string.alb_d_expedicion_d))
-private val FONDO_DISENO = mapOf("ANTIGUO" to Color(0xFFEFE6D3), "BLANCO" to Color.White, "PASTEL" to Color(0xFFF4E4E1), "EXPEDICION" to Color(0xFFC9A97C))
+    Triple("PASTEL", R.string.alb_d_pastel, R.string.alb_d_pastel_d), Triple("EXPEDICION", R.string.alb_d_expedicion, R.string.alb_d_expedicion_d),
+    Triple("NAVIDAD", R.string.alb_d_navidad, R.string.alb_d_navidad_d), Triple("GRADO", R.string.alb_d_grado, R.string.alb_d_grado_d),
+    Triple("BEBE", R.string.alb_d_bebe, R.string.alb_d_bebe_d), Triple("SANTANDER", R.string.alb_d_santander, R.string.alb_d_santander_d))
+private val FONDO_DISENO = mapOf("ANTIGUO" to Color(0xFFEFE6D3), "BLANCO" to Color.White, "PASTEL" to Color(0xFFF4E4E1), "EXPEDICION" to Color(0xFFC9A97C),
+    "NAVIDAD" to Color(0xFF2F5A44), "GRADO" to Color(0xFF1C2541), "BEBE" to Color(0xFFDDEBE7), "SANTANDER" to Color(0xFFD9A47F))
 private val EDICIONES = listOf(Triple("ESENCIAL", R.string.alb_ed_esencial, R.string.alb_ed_esencial_d) to listOf("MATE"),
     Triple("CUMBRE", R.string.alb_ed_cumbre, R.string.alb_ed_cumbre_d) to listOf("MATE", "BRILLANTE"),
     Triple("LEGADO", R.string.alb_ed_legado, R.string.alb_ed_legado_d) to listOf("FOTOGRAFICO", "ALGODON"))

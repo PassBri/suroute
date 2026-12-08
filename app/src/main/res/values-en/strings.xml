@@ -4077,4 +4077,12 @@
     <string name="alb_precio_estimado">Estimated price for %1$d copies, tax included. We\'ll confirm before charging.</string>
     <string name="alb_precio_envio">Includes shipping (%1$s).</string>
     <string name="alb_pagar">Pay</string>
+    <string name="alb_d_navidad">Christmas</string>
+    <string name="alb_d_navidad_d">Pine, gold and stars: the year\'s album in December</string>
+    <string name="alb_d_grado">Graduation</string>
+    <string name="alb_d_grado_d">Midnight blue and golden laurel: for graduations</string>
+    <string name="alb_d_bebe">Baby</string>
+    <string name="alb_d_bebe_d">Aquamarine, clouds and soft edges: their first year</string>
+    <string name="alb_d_santander">Santander</string>
+    <string name="alb_d_santander_d">Stone, clay tiles and the Chicamocha canyon</string>
 </resources>

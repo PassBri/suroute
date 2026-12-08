@@ -31,3 +31,8 @@ grant update (paginas_base, precio_base, precio_pagina, envio, actualizado) on p
 alter table public.pedidos_album add column if not exists precio int check (precio is null or precio > 0);
 alter table public.pedidos_album add column if not exists pago_url text check (pago_url is null or (pago_url ~ '^https://' and char_length(pago_url) <= 400));
 grant update (estado, precio, pago_url) on public.pedidos_album to authenticated;
+
+-- Diseños de temporada (Navidad, Grado, Bebé, Santander)
+alter table public.pedidos_album drop constraint if exists pedidos_album_diseno_check;
+alter table public.pedidos_album add constraint pedidos_album_diseno_check
+  check (diseno in ('ANTIGUO','BLANCO','PASTEL','EXPEDICION','NAVIDAD','GRADO','BEBE','SANTANDER'));

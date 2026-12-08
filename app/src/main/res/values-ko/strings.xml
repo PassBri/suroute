@@ -4077,4 +4077,12 @@
     <string name="alb_precio_estimado">%1$d부 예상 가격, 세금 포함. 결제 전에 확인해 드려요.</string>
     <string name="alb_precio_envio">배송비 포함 (%1$s).</string>
     <string name="alb_pagar">결제</string>
+    <string name="alb_d_navidad">크리스마스</string>
+    <string name="alb_d_navidad_d">소나무, 금빛, 별: 12월의 한 해 앨범</string>
+    <string name="alb_d_grado">졸업</string>
+    <string name="alb_d_grado_d">밤하늘 파랑과 금빛 월계수: 졸업 앨범</string>
+    <string name="alb_d_bebe">아기</string>
+    <string name="alb_d_bebe_d">아쿠아마린, 구름, 부드러운 모서리: 아기의 첫해</string>
+    <string name="alb_d_santander">산탄데르</string>
+    <string name="alb_d_santander_d">돌, 기와, 치카모차 협곡</string>
 </resources>

@@ -4077,4 +4077,12 @@
     <string name="alb_precio_estimado">Prix estimé pour %1$d exemplaires, TVA incluse. On le confirme avant de facturer.</string>
     <string name="alb_precio_envio">Livraison incluse (%1$s).</string>
     <string name="alb_pagar">Payer</string>
+    <string name="alb_d_navidad">Noël</string>
+    <string name="alb_d_navidad_d">Sapin, or et étoiles : l\'album de l\'année en décembre</string>
+    <string name="alb_d_grado">Diplôme</string>
+    <string name="alb_d_grado_d">Bleu nuit et laurier doré : pour les remises de diplôme</string>
+    <string name="alb_d_bebe">Bébé</string>
+    <string name="alb_d_bebe_d">Aigue-marine, nuages et bords doux : sa première année</string>
+    <string name="alb_d_santander">Santander</string>
+    <string name="alb_d_santander_d">Pierre, tuiles et canyon du Chicamocha</string>
 </resources>
