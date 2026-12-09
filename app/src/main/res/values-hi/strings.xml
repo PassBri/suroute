@@ -4085,4 +4085,9 @@
     <string name="alb_d_bebe_d">एक्वामरीन, बादल और नरम किनारे: पहला साल</string>
     <string name="alb_d_santander">सांतांदेर</string>
     <string name="alb_d_santander_d">पत्थर, खपरैल और चिकामोचा घाटी</string>
+    <string name="alb_ly_lado">एक ओर फ़ोटो, दूसरी ओर लिखावट</string>
+    <string name="alb_ly_marco">सफ़ेद किनारे वाली फ़ोटो, गैलरी जैसी</string>
+    <string name="alb_ly_mosaico">मोज़ेक: एक पन्ने पर चार तक फ़ोटो</string>
+    <string name="alb_dz">इन पन्नों का डिज़ाइन</string>
+    <string name="alb_dz_igual">एल्बम जैसा</string>
 </resources>

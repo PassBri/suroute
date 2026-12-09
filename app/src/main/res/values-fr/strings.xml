@@ -4085,4 +4085,9 @@
     <string name="alb_d_bebe_d">Aigue-marine, nuages et bords doux : sa première année</string>
     <string name="alb_d_santander">Santander</string>
     <string name="alb_d_santander_d">Pierre, tuiles et canyon du Chicamocha</string>
+    <string name="alb_ly_lado">Photo d\'un côté, texte de l\'autre</string>
+    <string name="alb_ly_marco">Photo avec passe-partout blanc, style galerie</string>
+    <string name="alb_ly_mosaico">Mosaïque : jusqu\'à quatre photos par page</string>
+    <string name="alb_dz">Design de ses pages</string>
+    <string name="alb_dz_igual">Comme l\'album</string>
 </resources>

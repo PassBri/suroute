@@ -2294,12 +2294,31 @@
     out[0] = { tipo: out[0].tipo, html: h.slice(0, k) + '<div class="qr-sello">' + svg + "<span>" + esc(txt(d, "qr", "Escanéalo para verlo y oírlo")) + "</span></div>" + h.slice(k) };
     return out;
   }
-  function paginasRecuerdo(d, r, n) { return conQR(d, r, paginasRecuerdoBase(d, r, n)); }
+  /** Cada recuerdo puede llevar su propio diseño (r.diseno): sus páginas toman esos colores y esa letra */
+  function paginasRecuerdo(d, r, n) {
+    var out = conQR(d, r, paginasRecuerdoBase(d, r, n));
+    if (r.diseno && DISENOS.indexOf(r.diseno) >= 0 && r.diseno !== d.diseno)
+      out = out.map(function (p) { return { tipo: p.tipo, html: p.html.replace('<section class="pg ', '<section class="pg ' + r.diseno + " ") }; });
+    return out;
+  }
   function paginasRecuerdoBase(d, r, n) {
     var fs = r.fotos || [], out = [], cab = '<p class="pie">' + pie(d, r) + "</p>";
     if (!fs.length) { if (r.titulo || r.nota) out.push(pag("cita", '<div class="cita-c"><p class="cita-t">' + esc(r.nota || r.titulo) + '</p><p class="meta">' + pie(d, r) + "</p></div>")); return out; }
     var buena = function (f) { return Math.max(f.w || 0, f.h || 0) >= 1650; };
     var vertical = function (f) { return (f.h || 0) > (f.w || 0) * 1.05; };
+    if (r.ly === "LADO") { fs.forEach(function (f, k) { out.push(pag("una-v", foto(f, "alto") + (k ? "" : ficha(d, r, true)), (n + k) % 2 ? "der" : "izq")); }); return out; }
+    if (r.ly === "MARCO") { fs.forEach(function (f, k) { out.push(pag("marco", foto(f, "enmarcada") + (k ? "" : ficha(d, r, true, "centro")))); }); return out; }
+    if (r.ly === "MOSAICO") {
+      for (var m = 0; m < fs.length; m += 4) {
+        var gm = fs.slice(m, m + 4);
+        out.push(pag(gm.length === 4 ? "cuatro" : gm.length === 3 ? "tres" : gm.length === 2 ? "dos" : "una",
+          gm.length === 4 ? (m ? "" : ficha(d, r, true, "arriba")) + gm.map(function (f, k) { return foto(f, "c" + k); }).join("")
+          : gm.length === 3 ? (m ? "" : ficha(d, r, true, "arriba")) + foto(gm[0], "a") + foto(gm[1], "b") + foto(gm[2], "c")
+          : gm.length === 2 ? foto(gm[0], "a") + foto(gm[1], "b") + (m ? "" : ficha(d, r, true))
+          : foto(gm[0], "ancha") + (m ? "" : ficha(d, r, true)), gm.length === 4 && m ? "sin-ficha" : ""));
+      }
+      return out;
+    }
     if (r.ly === "COMPLETA" || r.ly === "UNA") {
       fs.forEach(function (f, k) {
         out.push(r.ly === "COMPLETA"
@@ -2381,7 +2400,7 @@
     if (d.carta) out.push(pag("carta", '<div class="carta-c"><p class="carta-t">' + esc(d.carta).replace(/\n/g, "<br>") + "</p>" + (d.firma ? '<p class="firma">' + esc(d.firma) + "</p>" : "") + "</div>" + MARCA));
     if ((out.length + 1) % 2) out.push(pag("blanca", '<p class="mano">' + esc(txt(d, "aMano", "Para escribir a mano")) + "</p>"));
     out.forEach(function (p, i) {
-      if (!/^(una|una-v|dos|tres|cuatro|cita|viaje|carta|blanca)$/.test(p.tipo)) return;
+      if (!/^(una|una-v|marco|dos|tres|cuatro|cita|viaje|carta|blanca)$/.test(p.tipo)) return;
       // El número va en la esquina exterior; en la foto vertical, del lado del texto
       var lado = p.tipo === "una-v" ? (p.html.indexOf("pg-una-v izq") >= 0 ? "der" : "izq") : (i % 2 ? "izq" : "der");
       p.html = p.html.replace(/<\/section>$/, '<span class="folio ' + lado + '">' + (i + 1) + "</span></section>");
@@ -2392,7 +2411,7 @@
 
   /** Las fotos que se verán suaves al imprimir, con la página donde quedan. */
   function calidad(d) {
-    var v = formato(d) === "VERTICAL", avisos = [], mm = { completa: v ? 280 : 210, una: 210, "una-v": v ? 280 : 210, dos: 210, tres: 182, cuatro: v ? 110 : 90, viaje: v ? 280 : 210 };
+    var v = formato(d) === "VERTICAL", avisos = [], mm = { completa: v ? 280 : 210, una: 210, marco: v ? 180 : 162, "una-v": v ? 280 : 210, dos: 210, tres: 182, cuatro: v ? 110 : 90, viaje: v ? 280 : 210 };
     paginas(d).forEach(function (p, i) {
       var srcs = p.html.match(/src="([^"]+)"/g) || [];
       srcs.forEach(function (s, k) {
@@ -2477,6 +2496,17 @@
     ".alb .ficha.arriba{grid-template-columns:1fr minmax(0,78mm) auto}.alb .ficha.arriba .qr-sello{grid-column:3;grid-row:1/span 2;margin:0;align-self:end}.alb .ficha.arriba .qr-sello svg{width:14mm;height:14mm}",
     ".alb .pg-carta{display:flex;flex-direction:column;justify-content:center;padding:0 30mm}.alb .carta-t{font-style:normal;font-size:5mm;line-height:1.75;text-wrap:pretty}.alb .firma{font-style:italic;text-align:right;font-size:4.8mm;margin:9mm 0 0}.alb .firma::before{content:'';display:inline-block;width:10mm;height:.35mm;background:var(--oro);vertical-align:middle;margin-right:3mm}",
     ".alb .pg-viaje .pie{margin-top:1mm}",
+    ".alb .pg.ANTIGUO{--papel:#F5EFE3;--hoja-clara:#FBF7EE;--tinta:#2B2622;--suave:#6B5F52;--lacre:#8A2E1D;--oro:#C9973B;--filete:#C9B997;--monte:#7A8A7A;--sol:#E9D9A8;--ftbg:#E4DCCB;--serif:'Roboto Serif',Georgia,serif;--sans:Roboto,'Helvetica Neue',Arial,sans-serif;--titulo:var(--serif);--radio:0;--marco:0;background:var(--papel);color:var(--tinta)}",
+    ".alb .pg.BLANCO{--papel:#FFFFFF;--hoja-clara:#F6F6F4;--tinta:#1E1E1E;--suave:#6E6E6E;--filete:#DADADA;--monte:#8A9A9A;--ftbg:#EEEEEE;--titulo:var(--sans);background:var(--papel);color:var(--tinta)}",
+    ".alb .pg.PASTEL{--papel:#FBF3EE;--hoja-clara:#FFF9F5;--tinta:#5A4444;--suave:#8C7474;--lacre:#B76E6E;--oro:#D9A86C;--filete:#E6CFCB;--monte:#B9CDB8;--sol:#F3D9A4;--ftbg:#F1E2DC;--radio:5mm;background:var(--papel);color:var(--tinta)}",
+    ".alb .pg.EXPEDICION{--papel:#EADCC4;--hoja-clara:#F3E9D6;--tinta:#2E1E12;--suave:#6A513A;--lacre:#8A2E1D;--oro:#A9792C;--filete:#BFA27A;--monte:#8C7A5A;--ftbg:#D8C6A6;--marco:2.4mm;background:var(--papel);color:var(--tinta)}",
+    ".alb .pg.NAVIDAD{--papel:#F7F1E6;--hoja-clara:#FFFBF3;--tinta:#22312A;--suave:#5E6B60;--lacre:#9E2B25;--oro:#B8923A;--filete:#CDB98E;--monte:#2F5A44;--sol:#E8C873;--ftbg:#E6DDCB;background:var(--papel);color:var(--tinta)}",
+    ".alb .pg.GRADO{--papel:#F4F1EA;--hoja-clara:#FBF9F4;--tinta:#1C2541;--suave:#4F5874;--lacre:#1C2541;--oro:#B8923A;--filete:#C9B98F;--monte:#3A4A72;--sol:#D9B860;--ftbg:#E3DFD4;background:var(--papel);color:var(--tinta)}",
+    ".alb .pg.BEBE{--papel:#EEF5F3;--hoja-clara:#F8FCFB;--tinta:#3E5157;--suave:#71868B;--lacre:#7FA7B0;--oro:#E0B26A;--filete:#CFE1DD;--monte:#A9C9C0;--sol:#F2D48F;--ftbg:#DDEBE7;--radio:6mm;background:var(--papel);color:var(--tinta)}",
+    ".alb .pg.SANTANDER{--papel:#F3EBDD;--hoja-clara:#FBF6EC;--tinta:#3A2A1F;--suave:#7A5E48;--lacre:#A4472B;--oro:#B98A3E;--filete:#D2B897;--monte:#6E8B5E;--sol:#E6C07A;--ftbg:#E4D6BF;background:var(--papel);color:var(--tinta)}",
+    ".alb .pg-marco .enmarcada{left:24mm;top:20mm;width:162mm;height:132mm;border:2.4mm solid #FFFFFF;box-shadow:0 .5mm 1.8mm rgba(40,30,20,.18)}",
+    ".alb .ficha.centro{left:24mm;right:24mm;top:162mm;text-align:center}.alb .ficha.centro .nota{margin-left:auto;margin-right:auto}.alb .ficha.centro .nota::before{margin-left:auto;margin-right:auto}",
+    ".alb.VERTICAL .pg-marco .enmarcada{height:196mm}.alb.VERTICAL .ficha.centro{top:228mm}",
     ".alb .pg-cita{display:flex;align-items:center;justify-content:center;padding:0 30mm;text-align:center}.alb .cita-t{font-style:italic;font-size:7.4mm;line-height:1.4;margin:0 0 8mm}",
     ".alb .pg-viaje{padding:16mm 18mm}.alb .pg-viaje .cinta{font-family:var(--sans);font-size:3.2mm;font-weight:500;color:var(--lacre);margin:0 0 2mm}",
     ".alb .pg-viaje h2{font-family:var(--titulo);font-weight:400;font-size:10mm;margin:0 0 2mm;line-height:1.1}",

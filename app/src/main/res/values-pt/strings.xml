@@ -4085,4 +4085,9 @@
     <string name="alb_d_bebe_d">Água-marinha, nuvens e bordas suaves: o primeiro ano</string>
     <string name="alb_d_santander">Santander</string>
     <string name="alb_d_santander_d">Pedra, telha e o cânion do Chicamocha</string>
+    <string name="alb_ly_lado">Foto de um lado e o texto do outro</string>
+    <string name="alb_ly_marco">Foto com moldura branca, como em galeria</string>
+    <string name="alb_ly_mosaico">Mosaico: até quatro fotos por página</string>
+    <string name="alb_dz">Design das páginas</string>
+    <string name="alb_dz_igual">Igual ao álbum</string>
 </resources>

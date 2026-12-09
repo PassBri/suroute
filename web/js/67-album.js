@@ -13,7 +13,7 @@
   const WB = "album", MIN_FOTOS = 5;
   const OCASIONES = [["", "Sin tema"], ["CUMPLE", "Cumpleaños"], ["COLEGIO", "Colegio"], ["PRIMERA", "Primera vez"], ["LOGRO", "Logro"], ["FAMILIA", "Familia"], ["CELEBRACION", "Celebración"], ["VIAJE", "Viaje"], ["PROPOSITO", "Propósito"], ["META", "Meta"], ["CUMBRE", "Mi cumbre"], ["IDEA", "Ideas"], ["LUGAR", "Lugares"], ["OTRO", "Otro momento"]];
   const DISENOS = [["ANTIGUO", "Antiguo", "Marfil, letra de carta y el arco de SuRoute"], ["BLANCO", "Blanco", "Tipo galería: la foto es protagonista"], ["PASTEL", "Pastel", "Suave, para bebés e infancia"], ["EXPEDICION", "Expedición", "Papel kraft y ruta: para viajes"], ["NAVIDAD", "Navidad", "Pino, oro y estrellas: el álbum del año en diciembre"], ["GRADO", "Grado", "Azul noche y laurel dorado: para graduaciones"], ["BEBE", "Bebé", "Aguamarina, nubes y bordes suaves: su primer año"], ["SANTANDER", "Santander", "Piedra, teja y cañón del Chicamocha"]];
-  const LAYOUTS = [["AUTO", "Automática"], ["COMPLETA", "Cada foto a página completa"], ["UNA", "Una foto por página"]];
+  const LAYOUTS = [["AUTO", "Automática (según las fotos)"], ["COMPLETA", "Cada foto a página completa"], ["UNA", "Una foto por página"], ["LADO", "Foto a un lado y el texto al otro"], ["MARCO", "Foto con marco blanco, como en galería"], ["MOSAICO", "Mosaico: hasta cuatro fotos por página"]];
   const EDICIONES = [["ESENCIAL", "Esencial", "Tapa blanda y papel mate.", ["MATE"]], ["CUMBRE", "Cumbre", "Tapa dura; papel mate o brillante.", ["MATE", "BRILLANTE"]], ["LEGADO", "Legado", "Papel fotográfico o de algodón, tapa de lino con dorado, sello de cera y caja.", ["FOTOGRAFICO", "ALGODON"]]];
   const PAPELES = { MATE: "Mate", BRILLANTE: "Brillante", FOTOGRAFICO: "Fotográfico perlado", ALGODON: "Algodón texturizado" };
   const leer = k => { try { return JSON.parse(respuesta(k) || "null"); } catch { return null; } };
@@ -108,7 +108,8 @@
       <div class="alb-fotos"></div>
       <div class="alb-subir-fila"><label class="btn alb-subir">${ic("foto")} Galería<input type="file" accept="image/*" multiple hidden></label>
         <label class="btn alb-subir">${ic("anadir")} Tomar foto<input type="file" accept="image/*" capture="environment" hidden></label></div>
-      ${campo("Combinación de fotos en el álbum", `<select name="ly">${LAYOUTS.map(([k, n]) => `<option value="${k}" ${(r.ly || "AUTO") === k ? "selected" : ""}>${n}</option>`).join("")}</select>`)}
+      <div class="form-2">${campo("Cómo van las fotos en sus páginas", `<select name="ly">${LAYOUTS.map(([k, n]) => `<option value="${k}" ${(r.ly || "AUTO") === k ? "selected" : ""}>${n}</option>`).join("")}</select>`)}
+      ${campo("Diseño de sus páginas", `<select name="dz"><option value="">Igual que el álbum</option>${DISENOS.map(([k, n]) => `<option value="${k}" ${r.dz === k ? "selected" : ""}>${n}</option>`).join("")}</select>`)}</div>
       <p class="alb-error" role="alert"></p>
       <div class="botones">${nuevo ? "" : `<button class="btn peligro" value="borrar" type="submit" style="margin-right:auto">${ic("borrar")} Borrar</button>`}<button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit">Guardar</button></div></form>`;
     const caja = d.querySelector(".alb-fotos"), error = d.querySelector(".alb-error");
@@ -137,7 +138,7 @@
       const v = d.returnValue, fd = new FormData(d.querySelector("form"));
       if (v === "ok") {
         const o = { c: r.c || Date.now() };
-        ["t", "f", "h", "o", "l", "v", "p", "n", "ly", "m"].forEach(k => { const x = String(fd.get(k) || "").trim(); if (x && !(k === "ly" && x === "AUTO")) o[k] = x; });
+        ["t", "f", "h", "o", "l", "v", "p", "n", "ly", "m", "dz"].forEach(k => { const x = String(fd.get(k) || "").trim(); if (x && !(k === "ly" && x === "AUTO")) o[k] = x; });
         if (o.m && !/^https?:\/\//i.test(o.m)) o.m = "https://" + o.m;
         if (o.h && o.h < o.f) [o.f, o.h] = [o.h, o.f];
         if (o.h === o.f) delete o.h;
@@ -453,7 +454,7 @@
     if (c.per) rs = rs.filter(r => String(r.p || "").split(",").map(s => s.trim()).includes(c.per));
     const rutas = rs.flatMap(r => (r.fotos || []).map(f => f.r)).concat(c.tapa ? [c.tapa] : []), us = await urlsDe(rutas), u = {};
     rutas.forEach((r, i) => { u[r] = us[i]; });
-    const lista = rs.map(r => ({ id: r.id, fecha: r.f, fin: r.h, ocasion: r.o, titulo: r.t, nota: r.n, lugar: r.l, viaje: esViaje ? null : r.v, ly: r.ly, media: r.m,
+    const lista = rs.map(r => ({ id: r.id, fecha: r.f, fin: r.h, ocasion: r.o, titulo: r.t, nota: r.n, lugar: r.l, viaje: esViaje ? null : r.v, ly: r.ly, media: r.m, diseno: r.dz,
       fotos: (r.fotos || []).filter(f => u[f.r] && !exf.has(f.r)).map(f => ({ src: u[f.r], w: f.w, h: f.h, fx: f.fx, fy: f.fy })) }));
     const aps = aportesDe(alc).filter(x => !ex.has(x.id) && enRango(x.f));
     if (aps.length) {

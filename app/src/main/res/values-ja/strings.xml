@@ -4085,4 +4085,9 @@
     <string name="alb_d_bebe_d">アクアマリンと雲、やわらかな角。はじめての一年に</string>
     <string name="alb_d_santander">サンタンデール</string>
     <string name="alb_d_santander_d">石と瓦、チカモチャ渓谷</string>
+    <string name="alb_ly_lado">写真を片側、文章を反対側に</string>
+    <string name="alb_ly_marco">白いマットで額装、ギャラリー風に</string>
+    <string name="alb_ly_mosaico">モザイク：1ページに最大4枚</string>
+    <string name="alb_dz">このページのデザイン</string>
+    <string name="alb_dz_igual">アルバムと同じ</string>
 </resources>

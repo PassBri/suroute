@@ -4087,4 +4087,9 @@
     <string name="alb_d_bebe_d">Аквамарин, облака и мягкие края: первый год</string>
     <string name="alb_d_santander">Сантандер</string>
     <string name="alb_d_santander_d">Камень, черепица и каньон Чикамоча</string>
+    <string name="alb_ly_lado">Фото с одной стороны, текст с другой</string>
+    <string name="alb_ly_marco">Фото в белом паспарту, как в галерее</string>
+    <string name="alb_ly_mosaico">Мозаика: до четырёх фото на странице</string>
+    <string name="alb_dz">Оформление этих страниц</string>
+    <string name="alb_dz_igual">Как в альбоме</string>
 </resources>

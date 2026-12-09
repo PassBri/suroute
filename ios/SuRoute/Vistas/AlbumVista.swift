@@ -18,12 +18,12 @@ struct FotoAlb: Hashable {
     func motor(_ src: String) -> [String: Any] { var o: [String: Any] = ["src": src, "w": w, "h": h]; if let fx { o["fx"] = fx }; if let fy { o["fy"] = fy }; return o }
 }
 struct Recuerdo: Identifiable, Hashable {
-    var id: String; var f: String; var h = ""; var o = ""; var t = ""; var l = ""; var v = ""; var p = ""; var n = ""; var ly = ""; var m = ""; var c: Int64 = 0
+    var id: String; var f: String; var h = ""; var o = ""; var t = ""; var l = ""; var v = ""; var p = ""; var n = ""; var ly = ""; var m = ""; var dz = ""; var c: Int64 = 0
     var fotos: [FotoAlb] = []
     var personas: [String] { p.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty } }
     func json() -> String {
         var o: [String: Any] = ["f": f, "c": c]
-        for (k, x) in [("h", h), ("o", self.o), ("t", t), ("l", l), ("v", v), ("p", p), ("n", n), ("ly", ly), ("m", m)] where !x.isEmpty && !(k == "ly" && x == "AUTO") { o[k] = x.trimmingCharacters(in: .whitespacesAndNewlines) }
+        for (k, x) in [("h", h), ("o", self.o), ("t", t), ("l", l), ("v", v), ("p", p), ("n", n), ("ly", ly), ("m", m), ("dz", dz)] where !x.isEmpty && !(k == "ly" && x == "AUTO") { o[k] = x.trimmingCharacters(in: .whitespacesAndNewlines) }
         o["fotos"] = fotos.map { f -> [String: Any] in var x: [String: Any] = ["r": f.r, "w": f.w, "h": f.h]; if let v = f.fx { x["fx"] = v }; if let v = f.fy { x["fy"] = v }; return x }
         return (try? JSONSerialization.data(withJSONObject: o, options: [.sortedKeys])).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
     }
@@ -34,7 +34,7 @@ struct Recuerdo: Identifiable, Hashable {
             guard let r = x["r"] as? String else { return nil }
             return FotoAlb(r: r, w: (x["w"] as? NSNumber)?.intValue ?? 0, h: (x["h"] as? NSNumber)?.intValue ?? 0, fx: (x["fx"] as? NSNumber)?.intValue, fy: (x["fy"] as? NSNumber)?.intValue)
         }
-        return Recuerdo(id: id, f: f, h: s("h"), o: s("o"), t: s("t"), l: s("l"), v: s("v"), p: s("p"), n: s("n"), ly: s("ly"), m: s("m"), c: (o["c"] as? NSNumber)?.int64Value ?? 0, fotos: fotos)
+        return Recuerdo(id: id, f: f, h: s("h"), o: s("o"), t: s("t"), l: s("l"), v: s("v"), p: s("p"), n: s("n"), ly: s("ly"), m: s("m"), dz: s("dz"), c: (o["c"] as? NSNumber)?.int64Value ?? 0, fotos: fotos)
     }
     static func nuevo(_ fecha: String) -> Recuerdo { Recuerdo(id: String(Int64(Date().timeIntervalSince1970 * 1000)), f: fecha) }
 }
@@ -45,7 +45,7 @@ enum Album {
     static let ocasiones = [("", "alb_oc_ninguna"), ("CUMPLE", "alb_oc_cumple"), ("COLEGIO", "alb_oc_colegio"), ("PRIMERA", "alb_oc_primera"), ("LOGRO", "alb_oc_logro"),
                             ("FAMILIA", "alb_oc_familia"), ("CELEBRACION", "alb_oc_celebracion"), ("VIAJE", "alb_oc_viaje"),
                             ("PROPOSITO", "alb_oc_proposito"), ("META", "alb_oc_meta"), ("CUMBRE", "alb_oc_cumbre"), ("IDEA", "alb_oc_idea"), ("LUGAR", "alb_oc_lugar"), ("OTRO", "alb_oc_otro")]
-    static let layouts = [("AUTO", "alb_ly_auto"), ("COMPLETA", "alb_ly_completa"), ("UNA", "alb_ly_una")]
+    static let layouts = [("AUTO", "alb_ly_auto"), ("COMPLETA", "alb_ly_completa"), ("UNA", "alb_ly_una"), ("LADO", "alb_ly_lado"), ("MARCO", "alb_ly_marco"), ("MOSAICO", "alb_ly_mosaico")]
     static let disenos = [("ANTIGUO", "alb_d_antiguo", "alb_d_antiguo_d", 0xEFE6D3), ("BLANCO", "alb_d_blanco", "alb_d_blanco_d", 0xFFFFFF),
                           ("PASTEL", "alb_d_pastel", "alb_d_pastel_d", 0xF4E4E1), ("EXPEDICION", "alb_d_expedicion", "alb_d_expedicion_d", 0xC9A97C),
                           ("NAVIDAD", "alb_d_navidad", "alb_d_navidad_d", 0x2F5A44), ("GRADO", "alb_d_grado", "alb_d_grado_d", 0x1C2541),
@@ -161,7 +161,7 @@ enum Album {
             var fotos: [[String: Any]] = []
             for f in r.fotos where !exf.contains(f.r) { if let u = await asegurar(f.r) { fotos.append(f.motor(u.absoluteString)) } }
             var o: [String: Any] = ["id": r.id, "fecha": r.f, "ocasion": r.o, "titulo": r.t, "nota": r.n, "lugar": r.l, "fotos": fotos]
-            if !r.h.isEmpty { o["fin"] = r.h }; if !esViaje && !r.v.isEmpty { o["viaje"] = r.v }; if !r.ly.isEmpty { o["ly"] = r.ly }; if !r.m.isEmpty { o["media"] = r.m }
+            if !r.h.isEmpty { o["fin"] = r.h }; if !esViaje && !r.v.isEmpty { o["viaje"] = r.v }; if !r.ly.isEmpty { o["ly"] = r.ly }; if !r.m.isEmpty { o["media"] = r.m }; if !r.dz.isEmpty { o["diseno"] = r.dz }
             lista.append(o)
         }
         for r in await AlbumNube.shared.aportes(alc) where !ex.contains(r.id) && enRango(r.f) {
@@ -360,6 +360,10 @@ struct HojaRecuerdo: View {
                     }
                     .buttonStyle(.borderless)
                     Picker(L("alb_combinacion"), selection: Binding(get: { r.ly.isEmpty ? "AUTO" : r.ly }, set: { r.ly = $0 })) { ForEach(Album.layouts, id: \.0) { k, n in Text(L(n)).tag(k) } }
+                    Picker(L("alb_dz"), selection: $r.dz) {
+                        Text(L("alb_dz_igual")).tag("")
+                        ForEach(Album.disenos, id: \.0) { k, n, _, _ in Text(L(n)).tag(k) }
+                    }
                 } header: { Text(L("alb_fotos")) } footer: { Text(L("alb_fotos_ayuda")) }
                 if let error { Section { Text(error).foregroundStyle(Tema.burdeos).font(.footnote) } }
                 if !nuevo { Section { Button(L("alb_borrar"), role: .destructive) { borrarSeguro = true } } }

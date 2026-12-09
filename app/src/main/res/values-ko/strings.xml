@@ -4085,4 +4085,9 @@
     <string name="alb_d_bebe_d">아쿠아마린, 구름, 부드러운 모서리: 아기의 첫해</string>
     <string name="alb_d_santander">산탄데르</string>
     <string name="alb_d_santander_d">돌, 기와, 치카모차 협곡</string>
+    <string name="alb_ly_lado">한쪽에 사진, 반대쪽에 글</string>
+    <string name="alb_ly_marco">흰 매트 액자, 갤러리처럼</string>
+    <string name="alb_ly_mosaico">모자이크: 한 페이지에 최대 4장</string>
+    <string name="alb_dz">이 페이지들의 디자인</string>
+    <string name="alb_dz_igual">앨범과 같게</string>
 </resources>

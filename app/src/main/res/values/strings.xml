@@ -4094,4 +4094,9 @@
     <string name="alb_d_bebe_d">Aguamarina, nubes y bordes suaves: su primer año</string>
     <string name="alb_d_santander">Santander</string>
     <string name="alb_d_santander_d">Piedra, teja y cañón del Chicamocha</string>
+    <string name="alb_ly_lado">Foto a un lado y el texto al otro</string>
+    <string name="alb_ly_marco">Foto con marco blanco, como en galería</string>
+    <string name="alb_ly_mosaico">Mosaico: hasta cuatro fotos por página</string>
+    <string name="alb_dz">Diseño de sus páginas</string>
+    <string name="alb_dz_igual">Igual que el álbum</string>
 </resources>

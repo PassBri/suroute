@@ -194,10 +194,12 @@ data class Recuerdo(
     val v: String = "", val p: String = "", val n: String = "", val ly: String = "", val c: Long = 0, val fotos: List<FotoAlb> = emptyList(),
     /** Enlace a un video o una nota de voz: en el álbum impreso sale como código QR */
     val m: String = "",
+    /** Diseño propio de las páginas de este recuerdo (vacío: el del álbum) */
+    val dz: String = "",
 ) {
     fun json(): String = buildJsonObject {
         put("f", f); put("c", c)
-        listOf("h" to h, "o" to o, "t" to t, "l" to l, "v" to v, "p" to p, "n" to n, "ly" to ly, "m" to m).forEach { (k, x) -> if (x.isNotBlank() && !(k == "ly" && x == "AUTO")) put(k, x.trim()) }
+        listOf("h" to h, "o" to o, "t" to t, "l" to l, "v" to v, "p" to p, "n" to n, "ly" to ly, "m" to m, "dz" to dz).forEach { (k, x) -> if (x.isNotBlank() && !(k == "ly" && x == "AUTO")) put(k, x.trim()) }
         put("fotos", buildJsonArray { fotos.forEach { add(buildJsonObject { put("r", it.r); put("w", it.w); put("h", it.h); it.fx?.let { x -> put("fx", x) }; it.fy?.let { y -> put("fy", y) } }) } })
     }.toString()
     val personas get() = p.split(',').map { it.trim() }.filter { it.isNotEmpty() }
@@ -206,7 +208,7 @@ data class Recuerdo(
             val o = Json.parseToJsonElement(valor).jsonObject
             fun s(k: String) = o[k]?.jsonPrimitive?.contentOrNull.orEmpty()
             val fotos = (o["fotos"] as? JsonArray)?.mapNotNull { e -> (e as? JsonObject)?.let { FotoAlb(it["r"]?.jsonPrimitive?.contentOrNull ?: return@let null, it["w"]?.jsonPrimitive?.intOrNull ?: 0, it["h"]?.jsonPrimitive?.intOrNull ?: 0, it["fx"]?.jsonPrimitive?.intOrNull, it["fy"]?.jsonPrimitive?.intOrNull) } } ?: emptyList()
-            Recuerdo(id, s("f"), s("h"), s("o"), s("t"), s("l"), s("v"), s("p"), s("n"), s("ly"), o["c"]?.jsonPrimitive?.longOrNull ?: 0, fotos, s("m"))
+            Recuerdo(id, s("f"), s("h"), s("o"), s("t"), s("l"), s("v"), s("p"), s("n"), s("ly"), o["c"]?.jsonPrimitive?.longOrNull ?: 0, fotos, s("m"), s("dz"))
         }.getOrNull()?.takeIf { it.f.isNotBlank() }
     }
 }
@@ -214,7 +216,8 @@ data class Recuerdo(
 val OCASIONES = listOf("" to R.string.alb_oc_ninguna, "CUMPLE" to R.string.alb_oc_cumple, "COLEGIO" to R.string.alb_oc_colegio, "PRIMERA" to R.string.alb_oc_primera,
     "LOGRO" to R.string.alb_oc_logro, "FAMILIA" to R.string.alb_oc_familia, "CELEBRACION" to R.string.alb_oc_celebracion, "VIAJE" to R.string.alb_oc_viaje,
     "PROPOSITO" to R.string.alb_oc_proposito, "META" to R.string.alb_oc_meta, "CUMBRE" to R.string.alb_oc_cumbre, "IDEA" to R.string.alb_oc_idea, "LUGAR" to R.string.alb_oc_lugar, "OTRO" to R.string.alb_oc_otro)
-private val LAYOUTS = listOf("AUTO" to R.string.alb_ly_auto, "COMPLETA" to R.string.alb_ly_completa, "UNA" to R.string.alb_ly_una)
+private val LAYOUTS = listOf("AUTO" to R.string.alb_ly_auto, "COMPLETA" to R.string.alb_ly_completa, "UNA" to R.string.alb_ly_una,
+    "LADO" to R.string.alb_ly_lado, "MARCO" to R.string.alb_ly_marco, "MOSAICO" to R.string.alb_ly_mosaico)
 private val DISENOS = listOf(Triple("ANTIGUO", R.string.alb_d_antiguo, R.string.alb_d_antiguo_d), Triple("BLANCO", R.string.alb_d_blanco, R.string.alb_d_blanco_d),
     Triple("PASTEL", R.string.alb_d_pastel, R.string.alb_d_pastel_d), Triple("EXPEDICION", R.string.alb_d_expedicion, R.string.alb_d_expedicion_d),
     Triple("NAVIDAD", R.string.alb_d_navidad, R.string.alb_d_navidad_d), Triple("GRADO", R.string.alb_d_grado, R.string.alb_d_grado_d),
@@ -428,7 +431,7 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
             rs.forEach { r ->
                 add(buildJsonObject {
                     put("id", r.id); put("fecha", r.f); if (r.h.isNotBlank()) put("fin", r.h); put("ocasion", r.o); put("titulo", r.t); put("nota", r.n); put("lugar", r.l)
-                    if (!esViaje && r.v.isNotBlank()) put("viaje", r.v); if (r.ly.isNotBlank()) put("ly", r.ly); if (r.m.isNotBlank()) put("media", r.m)
+                    if (!esViaje && r.v.isNotBlank()) put("viaje", r.v); if (r.ly.isNotBlank()) put("ly", r.ly); if (r.m.isNotBlank()) put("media", r.m); if (r.dz.isNotBlank()) put("diseno", r.dz)
                     put("fotos", buildJsonArray { r.fotos.filter { it.r !in exf }.forEach { f -> todosLosArchivos[f.r]?.let { add(buildJsonObject { put("src", Uri.fromFile(it).toString()); put("w", f.w); put("h", f.h); f.fx?.let { x -> put("fx", x) }; f.fy?.let { y -> put("fy", y) } }) } } })
                 })
             }
@@ -665,6 +668,12 @@ fun HojaRecuerdo(vm: AlbumViewModel, inicial: Recuerdo, onCerrar: () -> Unit) {
             }
             Text(stringResource(R.string.alb_combinacion), style = MaterialTheme.typography.labelLarge)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { LAYOUTS.forEach { (k, n) -> FilterChip((r.ly.ifBlank { "AUTO" }) == k, { r = r.copy(ly = k) }, { Text(stringResource(n)) }) } }
+            // El diseño de las páginas de este recuerdo (colores y letra), si quiere uno distinto al del álbum
+            Text(stringResource(R.string.alb_dz), style = MaterialTheme.typography.labelLarge)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                FilterChip(r.dz.isBlank(), { r = r.copy(dz = "") }, { Text(stringResource(R.string.alb_dz_igual)) })
+                DISENOS.forEach { (k, n, _) -> FilterChip(r.dz == k, { r = r.copy(dz = k) }, { Text(stringResource(n)) }, leadingIcon = { Box(Modifier.size(12.dp).clip(CircleShape).background(FONDO_DISENO[k] ?: Color.White).border(.5.dp, Color.Black.copy(alpha = .2f), CircleShape)) }) }
+            }
             error?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (!nuevo) TextButton(onClick = { borrarSeguro = true }) { Icon(Icons.Outlined.Delete, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text(stringResource(R.string.borrar)) }

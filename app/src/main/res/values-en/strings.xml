@@ -4085,4 +4085,9 @@
     <string name="alb_d_bebe_d">Aquamarine, clouds and soft edges: their first year</string>
     <string name="alb_d_santander">Santander</string>
     <string name="alb_d_santander_d">Stone, clay tiles and the Chicamocha canyon</string>
+    <string name="alb_ly_lado">Photo on one side, text on the other</string>
+    <string name="alb_ly_marco">Photo with a white mat, gallery style</string>
+    <string name="alb_ly_mosaico">Mosaic: up to four photos per page</string>
+    <string name="alb_dz">Design of its pages</string>
+    <string name="alb_dz_igual">Same as the album</string>
 </resources>

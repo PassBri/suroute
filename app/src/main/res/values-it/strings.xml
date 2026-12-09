@@ -4085,4 +4085,9 @@
     <string name="alb_d_bebe_d">Acquamarina, nuvole e bordi morbidi: il suo primo anno</string>
     <string name="alb_d_santander">Santander</string>
     <string name="alb_d_santander_d">Pietra, tegole e canyon del Chicamocha</string>
+    <string name="alb_ly_lado">Foto da un lato e testo dall\'altro</string>
+    <string name="alb_ly_marco">Foto con passe-partout bianco, come in galleria</string>
+    <string name="alb_ly_mosaico">Mosaico: fino a quattro foto per pagina</string>
+    <string name="alb_dz">Design delle sue pagine</string>
+    <string name="alb_dz_igual">Come l\'album</string>
 </resources>

@@ -4089,4 +4089,9 @@
     <string name="alb_d_bebe_d">زبرجد وغيوم وحواف ناعمة: سنته الأولى</string>
     <string name="alb_d_santander">سانتاندر</string>
     <string name="alb_d_santander_d">حجر وقرميد ووادي تشيكاموتشا</string>
+    <string name="alb_ly_lado">صورة في جانب والنص في الآخر</string>
+    <string name="alb_ly_marco">صورة بإطار أبيض كما في المعرض</string>
+    <string name="alb_ly_mosaico">فسيفساء: حتى أربع صور في الصفحة</string>
+    <string name="alb_dz">تصميم صفحاتها</string>
+    <string name="alb_dz_igual">مثل الألبوم</string>
 </resources>

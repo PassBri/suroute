@@ -4085,4 +4085,9 @@
     <string name="alb_d_bebe_d">Aquamarin, Wolken und weiche Kanten: das erste Jahr</string>
     <string name="alb_d_santander">Santander</string>
     <string name="alb_d_santander_d">Stein, Ziegel und der Chicamocha-Canyon</string>
+    <string name="alb_ly_lado">Foto auf einer Seite, Text auf der anderen</string>
+    <string name="alb_ly_marco">Foto mit weißem Passepartout, wie in der Galerie</string>
+    <string name="alb_ly_mosaico">Mosaik: bis zu vier Fotos pro Seite</string>
+    <string name="alb_dz">Design der Seiten</string>
+    <string name="alb_dz_igual">Wie das Album</string>
 </resources>
