@@ -260,6 +260,9 @@ enum Patrimonio {
     static let tipos = ["liquidez", "inversion", "bienes", "negocio", "otro"]
     static func lista() -> [Activo] { (Fin.shared.json(clave, [Doc].self) ?? []).map { Activo(d: $0) }.filter { !$0.id.isEmpty } }
     static func guardar(_ l: [Activo]) { Fin.shared.guardarJSON(clave, l.isEmpty ? nil : l.map(\.d)) }
+    /// El ahorro y la inversión anotados cuentan como activo solo si la persona no escribió ya el saldo de sus cuentas
+    /// e inversiones (si lo escribió, manda ese saldo y no se cuenta dos veces). Igual que la web y Android.
+    static func libroSuma(_ l: [Activo]) -> Bool { !l.contains { ($0.tipo == "liquidez" || $0.tipo == "inversion") && $0.valor > 0 } }
 }
 
 /// La tasa que escribe la persona es efectiva anual (E.A., como la informan los bancos en Colombia): su equivalente mensual. Igual que la web y Android.

@@ -388,7 +388,7 @@ enum InformeFin {
             s += "<div class=\"kpis\" style=\"margin:0 0 12px\"><div class=\"kpi\"><span>\(esc(t("activos")))</span><b>\(Plata.texto(r.activos))</b></div><div class=\"kpi\"><span>\(esc(t("pasivos")))</span><b>\(Plata.texto(r.pasivos))</b></div>"
             s += "<div class=\"kpi\"><span>\(esc(t("neto")))</span><b>\(neg(r.neto))</b></div><div class=\"kpi\"><span>\(esc(t("debesDe")))</span><b>\(r.activos > 0 ? "\(Int((r.pasivos / r.activos * 100).rounded())) %" : "—")</b></div></div><div class=\"dos\"><div>"
             s += tabla([t("loTienes"), t("valorHoy")], act.map { tr(["\(esc($0.nombre))<br><small>\(esc(L("cu_act_" + $0.tipo)))</small>", Plata.texto($0.valor)]) } +
-                       [tr(["\(esc(t("libro")))<br><small>\(esc(t("seSuma")))</small>", Plata.texto(Movs.construido())]), tr([esc(t("activosTot")), Plata.texto(r.activos)], "total")])
+                       [tr(["\(esc(t("libro")))<br><small>\(esc(t(Patrimonio.libroSuma(Patrimonio.lista()) ? "seSuma" : "noSeSuma")))</small>", Plata.texto(Movs.construido())]), tr([esc(t("activosTot")), Plata.texto(r.activos)], "total")])
             s += "</div><div>"
             s += tabla([t("loDebes"), t("saldoHoy")], (lista.isEmpty ? [tr([esc(t("sinDeudasFila")), ""])] : lista.map { tr(["\(esc($0.deuda.nombre))<br><small>\(esc(t($0.deuda.buena ? "buena" : "mala")))</small>", Plata.texto($0.actual)]) }) +
                        [tr([esc(t("pasivosTot")), Plata.texto(r.pasivos)], "total"), tr([esc(t("neto")), neg(r.neto)], "total")])

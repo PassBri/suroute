@@ -713,7 +713,8 @@ private fun nombreTipoActivo(t: String) = stringResource(when (t) {
 
 fun LazyListScope.patrimonioNivel(libro: Libro, plata: (Double) -> String, ir: (NivelCuentas) -> Unit, vm: CuentasViewModel) {
     val led = libro.total.construido
-    val act = libro.activos.sumOf { it.valor } + led; val pas = libro.deudas.sumOf { it.actual }
+    val suma = com.rutaalacima.app.domain.model.Patrimonio.libroSuma(libro.activos)
+    val act = libro.activos.sumOf { it.valor } + (if (suma) led else 0.0); val pas = libro.deudas.sumOf { it.actual }
     item(key = "p-cifras") {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Cifra(stringResource(R.string.cu_c_activos), plata(act), Modifier.weight(1f))
@@ -732,9 +733,9 @@ fun LazyListScope.patrimonioNivel(libro: Libro, plata: (Double) -> String, ir: (
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.cu_activo_libro), style = MaterialTheme.typography.bodyMedium)
-                    Text(stringResource(R.string.cu_se_suma_solo), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(if (suma) R.string.cu_se_suma_solo else R.string.cu_libro_no_suma), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Text(plata(led), fontWeight = FontWeight.SemiBold)
+                Text(plata(led), fontWeight = FontWeight.SemiBold, textDecoration = if (suma) null else androidx.compose.ui.text.style.TextDecoration.LineThrough)
             }
         }
     }

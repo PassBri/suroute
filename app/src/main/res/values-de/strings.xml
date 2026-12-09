@@ -4134,4 +4134,5 @@
     <string name="ff_historia">Frühere Zyklen</string>
     <string name="ff_ciclo_cerrado">Zyklus %1$d, abgeschlossen am %2$s</string>
     <string name="ff_guardar">Speichern</string>
+    <string name="cu_libro_no_suma">Wird nicht addiert: Du hast die Salden deiner Konten und Anlagen schon eingetragen</string>
 </resources>

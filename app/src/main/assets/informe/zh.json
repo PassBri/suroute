@@ -169,6 +169,7 @@
 "valorHoy": "当前价值",
 "libro": "账本中的储蓄和投资",
 "seSuma": "自动累加",
+"noSeSuma": "不计入：你已填写账户和投资的余额",
 "activosTot": "资产合计",
 "loDebes": "您欠的",
 "saldoHoy": "当前余额",

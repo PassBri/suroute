@@ -4134,4 +4134,5 @@
     <string name="ff_historia">पिछले चक्र</string>
     <string name="ff_ciclo_cerrado">चक्र %1$d, %2$s को बंद</string>
     <string name="ff_guardar">सहेजें</string>
+    <string name="cu_libro_no_suma">नहीं जुड़ता: आप खातों और निवेश का बैलेंस पहले ही लिख चुके हैं</string>
 </resources>

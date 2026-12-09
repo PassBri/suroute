@@ -4134,4 +4134,5 @@
     <string name="ff_historia">지난 주기</string>
     <string name="ff_ciclo_cerrado">%1$d번째 주기, %2$s 마침</string>
     <string name="ff_guardar">저장</string>
+    <string name="cu_libro_no_suma">합산 안 함: 계좌와 투자 잔액을 이미 적었어요</string>
 </resources>

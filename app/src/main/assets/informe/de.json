@@ -169,6 +169,7 @@
 "valorHoy": "Heutiger Wert",
 "libro": "Sparen und Investieren im Buch",
 "seSuma": "Wird automatisch addiert",
+"noSeSuma": "Wird nicht addiert: Du hast die Salden deiner Konten und Anlagen schon eingetragen",
 "activosTot": "Vermögen gesamt",
 "loDebes": "Was Sie schulden",
 "saldoHoy": "Heutiger Saldo",

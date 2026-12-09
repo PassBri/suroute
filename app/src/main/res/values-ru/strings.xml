@@ -4136,4 +4136,5 @@
     <string name="ff_historia">Прошлые циклы</string>
     <string name="ff_ciclo_cerrado">Цикл %1$d, закрыт %2$s</string>
     <string name="ff_guardar">Сохранить</string>
+    <string name="cu_libro_no_suma">Не прибавляется: вы уже указали остатки счетов и вложений</string>
 </resources>

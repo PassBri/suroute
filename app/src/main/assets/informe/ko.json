@@ -169,6 +169,7 @@
 "valorHoy": "현재 가치",
 "libro": "장부의 저축과 투자",
 "seSuma": "자동 합산",
+"noSeSuma": "합산 안 함: 계좌와 투자 잔액을 이미 적었어요",
 "activosTot": "총자산",
 "loDebes": "빚진 것",
 "saldoHoy": "현재 잔액",

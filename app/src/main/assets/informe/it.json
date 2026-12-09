@@ -169,6 +169,7 @@
 "valorHoy": "Valore attuale",
 "libro": "Risparmio e investimento del registro",
 "seSuma": "Si somma da solo",
+"noSeSuma": "Non si somma: hai già scritto il saldo di conti e investimenti",
 "activosTot": "Totale attività",
 "loDebes": "Ciò che devi",
 "saldoHoy": "Saldo attuale",

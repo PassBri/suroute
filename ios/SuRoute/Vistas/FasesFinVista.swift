@@ -10,7 +10,7 @@ enum FasesFin {
     static let codigos = ["ORIENTACION", "PREPARACION", "TRAVESIA", "ASCENSO", "CULMINACION", "CONTEMPLACION", "DESCENSO"]
     struct Cont: Codable { var f = ""; var t = "" }
     struct Desc: Codable { var f = "" }
-    struct Foto: Codable { var deuda = 0.0; var logradas: [String] = []; var pagadas: [String] = [] }
+    struct Foto: Codable { var deuda = 0.0; var logradas: [String] = []; var pagadas: [String] = []; var metas: [String]? }
     struct Hecho: Codable { var ciclo = 1; var cont: Cont?; var desc = Desc() }
     struct Datos: Codable { var ciclo = 1; var desde = ""; var base: Foto?; var cont: Cont?; var historia: [Hecho] = [] }
     struct Ev { var ok: Bool; var texto: String }
@@ -22,7 +22,8 @@ enum FasesFin {
     static func estado(_ a: Almacen) -> Estado {
         let d = datos(), ymDesde = String(d.desde.prefix(7)), nuevo = !d.desde.isEmpty
         let todos = Libro.todos(), metas = MetasFin.hoy(todos), deudas = Deudas.hoy(todos), s = SaludFin.de(a, anio: nil)
-        let delCiclo = nuevo ? metas.filter { $0.meta.creada >= ymDesde } : metas
+        // Las metas de este ciclo: las que no existían al cerrar el anterior
+        let delCiclo = !nuevo ? metas : d.base?.metas.map { ya in metas.filter { !ya.contains($0.meta.id) } } ?? metas.filter { $0.meta.creada > ymDesde }
         let nTopes = Bolsos.topes().values.filter { $0 > 0 }.count
         let meses = Set(Movs.dias("").map { String($0.prefix(7)) })
         let hoy = Date(), ultimos = (0..<3).compactMap { Fecha.cal.date(byAdding: .month, value: -$0, to: hoy) }.map { String(Fecha.iso($0).prefix(7)) }
@@ -51,7 +52,7 @@ enum FasesFin {
         ev.append(Ev(ok: cont, texto: cont ? "«\(d.cont?.t ?? "")»" : L("ff_e_cont_no")))
         ev.append(Ev(ok: false, texto: L("ff_e_desc_no")))
         let actual = ev.firstIndex { !$0.ok } ?? 6
-        let foto = Foto(deuda: debe, logradas: metas.filter { $0.estado == .lograda }.map(\.meta.id), pagadas: deudas.filter { $0.actual <= 0.5 }.map(\.deuda.id))
+        let foto = Foto(deuda: debe, logradas: metas.filter { $0.estado == .lograda }.map(\.meta.id), pagadas: deudas.filter { $0.actual <= 0.5 }.map(\.deuda.id), metas: metas.map(\.meta.id))
         return Estado(ciclo: d.ciclo, ev: ev, actual: actual, historia: d.historia, foto: foto)
     }
     static func contemplar(_ t: String) { var d = datos(); d.cont = Cont(f: Fecha.iso(), t: String(t.trimmingCharacters(in: .whitespacesAndNewlines).prefix(500))); guardar(d) }

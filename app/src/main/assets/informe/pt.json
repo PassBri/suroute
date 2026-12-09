@@ -169,6 +169,7 @@
 "valorHoy": "Valor hoje",
 "libro": "Poupança e investimento do livro",
 "seSuma": "Soma sozinho",
+"noSeSuma": "Não soma: você já informou o saldo das suas contas e investimentos",
 "activosTot": "Ativos totais",
 "loDebes": "O que você deve",
 "saldoHoy": "Saldo hoje",

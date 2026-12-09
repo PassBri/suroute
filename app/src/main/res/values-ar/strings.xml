@@ -4138,4 +4138,5 @@
     <string name="ff_historia">الدورات السابقة</string>
     <string name="ff_ciclo_cerrado">الدورة %1$d، أُغلقت في %2$s</string>
     <string name="ff_guardar">حفظ</string>
+    <string name="cu_libro_no_suma">لا يُضاف: كتبت رصيد حساباتك واستثماراتك بالفعل</string>
 </resources>

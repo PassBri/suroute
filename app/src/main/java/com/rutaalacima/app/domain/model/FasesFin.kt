@@ -19,7 +19,7 @@ object FasesFin {
 
     @Serializable data class Cont(val f: String = "", val t: String = "")
     @Serializable data class Desc(val f: String = "")
-    @Serializable data class Foto(val deuda: Double = 0.0, val logradas: List<String> = emptyList(), val pagadas: List<String> = emptyList())
+    @Serializable data class Foto(val deuda: Double = 0.0, val logradas: List<String> = emptyList(), val pagadas: List<String> = emptyList(), val metas: List<String>? = null)
     @Serializable data class Hecho(val ciclo: Int = 1, val cont: Cont? = null, val desc: Desc = Desc())
     @Serializable data class Datos(val ciclo: Int = 1, val desde: String = "", val base: Foto? = null, val cont: Cont? = null, val historia: List<Hecho> = emptyList())
 
@@ -34,7 +34,8 @@ object FasesFin {
     fun de(d: Datos, salud: Salud.Resultado?, metas: List<MetasFin.Hoy>, topes: Map<String, Double>, deudas: List<Deudas.Hoy>,
            mesesConMovs: Set<String>, hoy: LocalDate = LocalDate.now()): Estado {
         val ymDesde = d.desde.take(7)
-        val delCiclo = if (d.desde.isNotEmpty()) metas.filter { it.meta.creada >= ymDesde } else metas
+        // Las metas de este ciclo: las que no existían al cerrar el anterior
+        val delCiclo = if (d.desde.isEmpty()) metas else d.base?.metas?.toSet()?.let { ya -> metas.filter { it.meta.id !in ya } } ?: metas.filter { it.meta.creada > ymDesde }
         val nTopes = topes.values.count { it > 0 }
         val ultimos = (0..2).map { YearMonth.from(hoy).minusMonths(it.toLong()).toString() }
         val activos = ultimos.count { it in mesesConMovs && it >= ymDesde }
@@ -54,7 +55,7 @@ object FasesFin {
             Evidencia(false),
         )
         val actual = ev.indexOfFirst { !it.ok }.let { if (it < 0) 6 else it }
-        val foto = Foto(debe, metas.filter { it.estado == MetasFin.Estado.LOGRADA }.map { it.meta.id }, deudas.filter { it.actual <= 0.5 }.map { it.deuda.id })
+        val foto = Foto(debe, metas.filter { it.estado == MetasFin.Estado.LOGRADA }.map { it.meta.id }, deudas.filter { it.actual <= 0.5 }.map { it.deuda.id }, metas.map { it.meta.id })
         return Estado(d.ciclo, ev, actual, d.historia, foto)
     }
 

@@ -4134,4 +4134,5 @@
     <string name="ff_historia">Cycles précédents</string>
     <string name="ff_ciclo_cerrado">Cycle %1$d, clos le %2$s</string>
     <string name="ff_guardar">Enregistrer</string>
+    <string name="cu_libro_no_suma">Non ajouté : tu as déjà indiqué le solde de tes comptes et placements</string>
 </resources>

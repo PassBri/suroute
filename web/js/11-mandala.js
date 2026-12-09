@@ -13,7 +13,9 @@ const Mandala = {
   /** Los pasos van en sentido del reloj desde arriba a la izquierda. */
   RELOJ: [0, 1, 2, 5, 8, 7, 6, 3],
   /** Las 7 fases del Viaje Transformativo más el Legado (Desde la Cima). */
-  FASES: ["Orientación", "Preparación", "Travesía", "Ascenso", "Cima", "Contemplación", "Descenso", "Legado"],
+  /** Los 8 pasos de cada campamento recorren las 7 fases oficiales del Viaje Transformativo; el octavo cierra el Descenso
+   *  con el legado (no es una fase nueva). La estructura 1·9·81 no cambia. */
+  FASES: ["Orientación", "Preparación", "Travesía", "Ascenso", "Culminación", "Contemplación", "Descenso", "Descenso: legado"],
   COLORES: { CON: "#7A4A6B", CAM: "#4A5E7A" },
   NOMBRES: { CON: "Confluencia", CAM: "Campamento Base" },
   nombre(cod) { return this.NOMBRES[cod] || NOMBRE_EJE[cod] || cod; },

@@ -38,7 +38,7 @@ struct EntradasFinanzas: View {
             }
             Divider()
             NavigationLink { PatrimonioVista() } label: {
-                let neto = activos.reduce(0) { $0 + $1.valor } + Movs.construido() - deudas.reduce(0) { $0 + $1.actual }
+                let neto = activos.reduce(0) { $0 + $1.valor } + (Patrimonio.libroSuma(activos) ? Movs.construido() : 0) - deudas.reduce(0) { $0 + $1.actual }
                 Entrada(icono: "building.columns", titulo: L("cu_patrimonio_titulo"), sub: L("cu_c_neto") + " " + Plata.texto(neto))
             }
         }
@@ -394,7 +394,7 @@ struct PatrimonioVista: View {
         let _ = a.version
         let l = Patrimonio.lista(), libro = Movs.construido()
         let deudas = Deudas.hoy(Libro.todos()).filter { $0.actual > 0.005 }
-        let activos = l.reduce(0) { $0 + $1.valor } + libro, pasivos = deudas.reduce(0) { $0 + $1.actual }
+        let activos = l.reduce(0) { $0 + $1.valor } + (Patrimonio.libroSuma(l) ? libro : 0), pasivos = deudas.reduce(0) { $0 + $1.actual }
         List {
             Section {
                 HStack { Text(L("cu_activos_c")); Spacer(); Text(Plata.texto(activos)).monospacedDigit() }
@@ -403,8 +403,8 @@ struct PatrimonioVista: View {
             }
             Section {
                 HStack {
-                    VStack(alignment: .leading) { Text(L("cu_activo_libro")); Text(L("cu_se_suma_solo")).font(.caption).foregroundStyle(Tema.tintaSuave) }
-                    Spacer(); Text(Plata.texto(libro)).monospacedDigit()
+                    VStack(alignment: .leading) { Text(L("cu_activo_libro")); Text(L(Patrimonio.libroSuma(l) ? "cu_se_suma_solo" : "cu_libro_no_suma")).font(.caption).foregroundStyle(Tema.tintaSuave) }
+                    Spacer(); Text(Plata.texto(libro)).monospacedDigit().strikethrough(!Patrimonio.libroSuma(l))
                 }
                 ForEach(l) { x in
                     Button { editando = x } label: {

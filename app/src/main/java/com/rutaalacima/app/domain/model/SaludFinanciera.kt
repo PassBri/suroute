@@ -146,6 +146,9 @@ object Patrimonio {
     data class Activo(val id: String, val nombre: String, val tipo: String = "otro", val valor: Double = 0.0, val r: List<Cuentas.Recibo> = emptyList())   // r: documentos (escritura, extracto)
 
     private val ser = ListSerializer(Activo.serializer())
+    /** El ahorro y la inversión anotados cuentan como activo solo si la persona no escribió ya el saldo de sus cuentas e
+     *  inversiones (si lo escribió, manda ese saldo y no se cuenta dos veces). Igual que la web. */
+    fun libroSuma(l: List<Activo>) = l.none { (it.tipo == "liquidez" || it.tipo == "inversion") && it.valor > 0 }
     fun leer(v: String?): List<Activo> = if (v.isNullOrBlank()) emptyList() else runCatching { json.decodeFromString(ser, v) }.getOrDefault(emptyList())
     fun escribir(l: List<Activo>): String = if (l.isEmpty()) "" else json.encodeToString(ser, l)
 }
@@ -207,7 +210,7 @@ object Salud {
         val pasivos = ds.sumOf { it.actual }
         val buenas = ds.filter { it.deuda.tipo == "buena" }.sumOf { it.actual }
         val deudaMes = if (sinDeudas) 0.0 else maxOf(ds.filter { it.actual > 0 }.sumOf { it.deuda.minimo }, (s.categorias[Cuentas.Tipo.GAS to "deudas"] ?: 0.0) / meses)   // lo pagado de verdad, o las cuotas mínimas si son más
-        val totalActivos = (if (actual) activos.sumOf { it.valor } else 0.0) + hasta.construido
+        val totalActivos = (if (actual) activos.sumOf { it.valor } else 0.0) + (if (!actual || Patrimonio.libroSuma(activos)) hasta.construido else 0.0)
         // Fondo de emergencia: el ahorro de «Emergencia» más el efectivo y las cuentas que la persona declara en Activos
         // Tres cosas distintas (antes se sumaban y el fondo parecía lleno aunque la meta estuviera en cero):
         //  · Fondo real: el ahorro de «Emergencia» más lo que llevas en tus metas de tipo «Fondo de emergencia».

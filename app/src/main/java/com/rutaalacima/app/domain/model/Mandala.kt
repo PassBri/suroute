@@ -43,10 +43,11 @@ object Mandala {
     val RELOJ = listOf(0, 1, 2, 5, 8, 7, 6, 3)
 
     /**
-     * Cada bloque es un viaje: sus 8 pasos siguen las 7 fases del Viaje Transformativo y terminan en el
-     * legado (Desde la Cima). Orientación, Preparación, Travesía, Ascenso, Cima, Contemplación, Descenso, Legado.
+     * Cada bloque es un viaje: sus 8 pasos recorren las 7 fases oficiales del Viaje Transformativo (Orientación,
+     * Preparación, Travesía, Ascenso, Culminación, Contemplación y Descenso); el octavo cierra el Descenso con el
+     * legado, sin ser una fase nueva. La estructura 1·9·81 no cambia. Igual que la web.
      */
-    val FASES = listOf("ORI", "PRE", "TRV", "ASC", "CIM", "CNT", "DES", "LEG")
+    val FASES = listOf("ORI", "PRE", "TRV", "ASC", "CUL", "CNT", "DES", "DES")
 
     fun clave(casillaId: Long, paso: Int) = "mandala#$casillaId#$paso"
     fun claveHecho(casillaId: Long, paso: Int) = clave(casillaId, paso) + "#hecho"

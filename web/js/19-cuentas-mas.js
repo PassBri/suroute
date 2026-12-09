@@ -17,6 +17,9 @@
 /* ---------- Categorías propias ---------- */
 /** La tasa que escribe la persona es efectiva anual (E.A., como la informan los bancos en Colombia): su equivalente mensual. */
 function tasaMes(ea) { const t = Number(ea) || 0; return t > 0 ? Math.pow(1 + t / 100, 1 / 12) - 1 : 0; }
+/** El ahorro y la inversión anotados en el libro cuentan como activo solo si la persona no escribió ya el saldo de sus
+ *  cuentas e inversiones en Activos (si lo escribió, manda ese saldo: así no se cuenta dos veces). Igual en Android e iPhone. */
+function ledgerSuma(activos) { return !(activos || []).some(x => (x.tipo === "liquidez" || x.tipo === "inversion") && (Number(x.valor) || 0) > 0); }
 function catsPropias() { try { return JSON.parse(respuesta("fin#cats") || "{}") || {}; } catch { return {}; } }
 /** Las categorías de un tipo: las de siempre (sin "otro") + las propias + "otro" al final. */
 function categorias(t, conQuitadas = false) {
@@ -189,7 +192,7 @@ function saludDe(pref, { sinDeudas = false } = {}) {
   // Cuotas de deuda al mes: lo que de verdad se paga (pagos anotados en «Pago de deudas»), o las cuotas mínimas si son más
   const deudaMes = sinDeudas ? 0 : Math.max(deudas.filter(x => x.actual > 0).reduce((a, x) => a + (Number(x.minimo) || 0), 0), mes(s.cat["gas:deudas"] || 0));
   const declarados = actual ? activosDatos().reduce((a, x) => a + (Number(x.valor) || 0), 0) : 0;
-  const activos = declarados + hasta.construido, neto = activos - pasivos;
+  const libroSuma = !actual || ledgerSuma(activosDatos()), activos = declarados + (libroSuma ? hasta.construido : 0), neto = activos - pasivos;
   // Fondo de emergencia: el ahorro de «Emergencia» más el efectivo y las cuentas declarados en Activos
   const liquidos = actual ? activosDatos().filter(x => x.tipo === "liquidez").reduce((a, x) => a + (Number(x.valor) || 0), 0) : 0;
   // Tres cosas distintas (antes se sumaban y el fondo parecía lleno aunque la meta estuviera en cero):
@@ -253,7 +256,7 @@ function saludDe(pref, { sinDeudas = false } = {}) {
     "Deuda ÷ ingreso (DTI)": `${T(deudaMes)} ÷ ${M(s.ing)}`,
     "Relación gasto ÷ ingreso": `${M(gastos)} ÷ ${M(s.ing)}`,
     "Fondo de emergencia": `${T(fondoReal)} ÷ ${M(fijos)}`,
-    "Índice de endeudamiento": `${T(pasivos)} ÷ (${T(declarados)} + ${T(hasta.construido)})`,
+    "Índice de endeudamiento": `${T(pasivos)} ÷ (${T(declarados)} + ${T(libroSuma ? hasta.construido : 0)})`,
     "Ingresos pasivos ÷ ingresos": `${M(pasivoIng)} ÷ ${M(s.ing)}`,
     "Índice de libertad financiera": `${M(pasivoIng)} ÷ ${M(gastos)}`,
     "Pasivos buenos ÷ pasivos": `${T(buenas)} ÷ ${T(pasivos)}`,
@@ -549,8 +552,8 @@ const formPatrimonio = (form, nombre, ph, tipos) => `<form class="asc-nuevo" dat
   <button class="btn lleno" type="submit">Agregar</button></div></form>`;
 DET["finanzas.patrimonio"] = () => {
   if (finBloqueado()) return pantallaBloqueo();
-  const l = activosDatos(), led = sumar(diasConMovs().flatMap(movsDe)).construido, deudas = deudasHoy();
-  const act = l.reduce((a, x) => a + (Number(x.valor) || 0), 0) + led, pas = deudas.reduce((a, x) => a + x.actual, 0);
+  const l = activosDatos(), led = sumar(diasConMovs().flatMap(movsDe)).construido, deudas = deudasHoy(), suma = ledgerSuma(l);
+  const act = l.reduce((a, x) => a + (Number(x.valor) || 0), 0) + (suma ? led : 0), pas = deudas.reduce((a, x) => a + x.actual, 0);
   const cabeza = (n, v) => `<thead><tr><th class="asa-col"><span class="oculto">Ordenar</span></th><th>${n}</th><th>Tipo</th><th class="num">${v}</th><th><span class="oculto">Documentos y quitar</span></th></tr></thead>`;
   return cab(av(ic("flechasVert"), "var(--ok)"), "Activos y pasivos", "Ascenso financiero · tu patrimonio neto", ojoAsc()) + cuerpo(
     migasAsc([["Balance general", "b"], ["Activos y pasivos", ""]]) +
@@ -559,7 +562,7 @@ DET["finanzas.patrimonio"] = () => {
       ${formPatrimonio("activoNuevo", "Activo", "Casa, carro, cuenta de ahorros…", TIPOS_ACTIVO)}
       <div class="asc-tabla" style="margin-top:14px"><table class="asc-movs asc-pat">${cabeza("Activo", "Valor hoy")}<tbody>
         ${l.map(x => filaPatrimonio("activos", x, l.length, TIPOS_ACTIVO, Number(x.valor) || 0, "activoCampo")).join("")}
-        <tr class="fija"><td></td><th scope="row" class="pat-nom">Ahorro e inversión del libro de cuentas</th><td class="suave">Se suma solo</td><td class="num">${plata(led)}</td><td></td></tr>
+        <tr class="fija"><td></td><th scope="row" class="pat-nom">Ahorro e inversión del libro de cuentas</th><td class="suave">${suma ? "Se suma solo" : "No se suma: ya escribiste el saldo de tus cuentas e inversiones"}</td><td class="num"${suma ? "" : ' style="text-decoration:line-through;opacity:.6"'}>${plata(led)}</td><td></td></tr>
       </tbody><tfoot><tr><th colspan="3" scope="row">Activos totales</th><td class="num">${plata(act)}</td><td></td></tr></tfoot></table></div>`) +
     hoja(`<div class="cab-lista-btn"><h3 style="margin:0">Lo que debes</h3><button class="btn mini" data-sel="deudas">${ic("deuda")} Salir de deudas</button></div>
       <p class="suave" style="margin:4px 0 10px">Una deuda buena produce (negocio, estudio, vivienda); una mala solo cuesta. La tasa y la cuota mínima se completan en Salir de deudas.</p>

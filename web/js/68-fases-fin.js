@@ -29,7 +29,8 @@
     const d = datos(), ciclo = Number(d.ciclo) || 1, desde = d.desde || "", base = d.base || {}, ymDesde = desde.slice(0, 7);
     const sf = window.saludDe ? saludDe("") : null;
     const todas = window.metasFinHoy ? metasFinHoy() : [];
-    const metas = desde ? todas.filter(x => (x.creada || "") >= ymDesde) : todas;
+    // Las metas de este ciclo: las que no existían al cerrar el anterior
+    const metas = !desde ? todas : Array.isArray(base.metas) ? todas.filter(x => !base.metas.includes(x.id)) : todas.filter(x => (x.creada || "") > ymDesde);
     const topes = Object.values(window.topesFin ? topesFin() : {}).filter(v => Number(v) > 0).length;
     const deudas = window.deudasHoy ? deudasHoy() : [];
     const meses = new Set(diasConMovs().map(f => f.slice(0, 7)));
@@ -55,7 +56,7 @@
       d.desc?.f ? { ok: true, t: "Ciclo cerrado." } : { ok: false, t: "Consolida lo logrado y empieza tu siguiente ciclo." },
     ];
     const actual = ev.findIndex(x => !x.ok);
-    return { ciclo, ev, actual: actual < 0 ? 6 : actual, historia: d.historia || [], foto: { deuda: debe, logradas: todas.filter(x => x.estado === "lograda").map(x => x.id), pagadas: deudas.filter(x => x.actual <= 0.5).map(x => x.id) } };
+    return { ciclo, ev, actual: actual < 0 ? 6 : actual, historia: d.historia || [], foto: { deuda: debe, logradas: todas.filter(x => x.estado === "lograda").map(x => x.id), pagadas: deudas.filter(x => x.actual <= 0.5).map(x => x.id), metas: todas.map(x => x.id) } };
   }
   window.fasesFin = fasesFin;
 

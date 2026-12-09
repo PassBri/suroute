@@ -4134,4 +4134,5 @@
     <string name="ff_historia">Cicli precedenti</string>
     <string name="ff_ciclo_cerrado">Ciclo %1$d, chiuso il %2$s</string>
     <string name="ff_guardar">Salva</string>
+    <string name="cu_libro_no_suma">Non si somma: hai già scritto il saldo di conti e investimenti</string>
 </resources>

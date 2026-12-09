@@ -472,7 +472,7 @@ object InformeFinanciero {
             sb.append("<div class=\"kpis\" style=\"margin:0 0 12px\"><div class=\"kpi\"><span>${esc(tx.t("activos"))}</span><b>${plata(r.activos)}</b></div><div class=\"kpi\"><span>${esc(tx.t("pasivos"))}</span><b>${plata(r.pasivos)}</b></div>")
             sb.append("<div class=\"kpi\"><span>${esc(tx.t("neto"))}</span><b>${neg(r.neto)}</b></div><div class=\"kpi\"><span>${esc(tx.t("debesDe"))}</span><b>${if (r.activos > 0) "${Math.round(r.pasivos / r.activos * 100)} %" else "—"}</b></div></div><div class=\"dos\"><div>")
             sb.append(tabla(listOf(tx.t("loTienes"), tx.t("valorHoy")), libro.activos.map { a -> tr(listOf("${esc(a.nombre)}<br><small>${esc(s(ctx, "cu_act_${a.tipo}"))}</small>", plata(a.valor))) } +
-                tr(listOf("${esc(tx.t("libro"))}<br><small>${esc(tx.t("seSuma"))}</small>", plata(led))) + tr(listOf(esc(tx.t("activosTot")), plata(r.activos)), "total")))
+                tr(listOf("${esc(tx.t("libro"))}<br><small>${esc(tx.t(if (com.rutaalacima.app.domain.model.Patrimonio.libroSuma(libro.activos)) "seSuma" else "noSeSuma"))}</small>", plata(led))) + tr(listOf(esc(tx.t("activosTot")), plata(r.activos)), "total")))
             sb.append("</div><div>")
             sb.append(tabla(listOf(tx.t("loDebes"), tx.t("saldoHoy")), (if (lista.isEmpty()) listOf(tr(listOf(esc(tx.t("sinDeudasFila")), ""))) else lista.map { h -> tr(listOf("${esc(h.deuda.nombre)}<br><small>${esc(tx.t(if (h.deuda.tipo == "buena") "buena" else "mala"))}</small>", plata(h.actual))) }) +
                 tr(listOf(esc(tx.t("pasivosTot")), plata(r.pasivos)), "total") + tr(listOf(esc(tx.t("neto")), neg(r.neto)), "total")))

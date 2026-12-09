@@ -4134,4 +4134,5 @@
     <string name="ff_historia">以往周期</string>
     <string name="ff_ciclo_cerrado">第 %1$d 轮，结束于 %2$s</string>
     <string name="ff_guardar">保存</string>
+    <string name="cu_libro_no_suma">不计入：你已填写账户和投资的余额</string>
 </resources>

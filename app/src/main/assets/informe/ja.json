@@ -169,6 +169,7 @@
 "valorHoy": "現在の価値",
 "libro": "家計簿の貯蓄と投資",
 "seSuma": "自動で加算",
+"noSeSuma": "加算しません：口座と投資の残高を入力済みです",
 "activosTot": "資産合計",
 "loDebes": "借りているもの",
 "saldoHoy": "現在の残高",

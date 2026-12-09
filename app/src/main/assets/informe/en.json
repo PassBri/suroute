@@ -169,6 +169,7 @@
 "valorHoy": "Value today",
 "libro": "Saving and investing in the ledger",
 "seSuma": "Added automatically",
+"noSeSuma": "Not added: you already entered your account and investment balances",
 "activosTot": "Total assets",
 "loDebes": "What you owe",
 "saldoHoy": "Balance today",

@@ -118628,6 +118628,83 @@
     }
    }
   },
+  "cu_libro_no_suma": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا يُضاف: كتبت رصيد حساباتك واستثماراتك بالفعل"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wird nicht addiert: Du hast die Salden deiner Konten und Anlagen schon eingetragen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Not added: you already entered your account and investment balances"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No se suma: ya escribiste el saldo de tus cuentas e inversiones"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Non ajouté : tu as déjà indiqué le solde de tes comptes et placements"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "नहीं जुड़ता: आप खातों और निवेश का बैलेंस पहले ही लिख चुके हैं"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Non si somma: hai già scritto il saldo di conti e investimenti"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "加算しません：口座と投資の残高を入力済みです"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "합산 안 함: 계좌와 투자 잔액을 이미 적었어요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não soma: você já informou o saldo das suas contas e investimentos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Не прибавляется: вы уже указали остатки счетов и вложений"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "不计入：你已填写账户和投资的余额"
+     }
+    }
+   }
+  },
   "cu_listo": {
    "extractionState": "manual",
    "localizations": {

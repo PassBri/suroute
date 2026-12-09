@@ -169,6 +169,7 @@
 "valorHoy": "Valeur actuelle",
 "libro": "Épargne et investissement du registre",
 "seSuma": "S'ajoute tout seul",
+"noSeSuma": "Non ajouté : tu as déjà indiqué le solde de tes comptes et placements",
 "activosTot": "Total des actifs",
 "loDebes": "Ce que vous devez",
 "saldoHoy": "Solde actuel",

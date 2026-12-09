@@ -34,6 +34,15 @@ class SaludFinancieraTest {
         assertEquals(Salud.Estado.OK, r.indicadores.first { it.clave == "buenas" }.estado)
     }
 
+    @Test fun elSaldoDeclaradoNoSeCuentaDosVeces() {
+        // Con su cuenta de ahorros escrita en Activos, el ahorro anotado no se suma otra vez
+        assertTrue(Patrimonio.libroSuma(listOf(Patrimonio.Activo("c", "Casa", "bienes", 1.0))))
+        assertTrue(!Patrimonio.libroSuma(listOf(Patrimonio.Activo("a", "Ahorros", "liquidez", 5_000_000.0))))
+        assertTrue(!Patrimonio.libroSuma(listOf(Patrimonio.Activo("t", "CDT", "inversion", 2_000_000.0))))
+        val con = Salud.de(dias, null, emptyList(), listOf(Patrimonio.Activo("a", "Ahorros", "liquidez", 5_000_000.0)), anioActual = 2026)
+        assertEquals(5_000_000.0, con.activos, 0.5)
+    }
+
     @Test fun laTasaEsEfectivaAnual() {
         // 28 % E.A. son 2,08 % al mes (no 2,33 %, que sería tomarla como nominal)
         assertEquals(0.020785, Deudas.tasaMes(28.0), 1e-6)

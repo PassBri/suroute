@@ -4134,4 +4134,5 @@
     <string name="ff_historia">これまでのサイクル</string>
     <string name="ff_ciclo_cerrado">サイクル %1$d（%2$s に完了）</string>
     <string name="ff_guardar">保存</string>
+    <string name="cu_libro_no_suma">加算しません：口座と投資の残高を入力済みです</string>
 </resources>
