@@ -7204,3 +7204,6 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .alb-dis-GRADO .alb-dis-tapa { background: #1C2541; } .alb-dis-GRADO .alb-dis-tapa i { background: #3A4A72; border-color: #D9B860; }
 .alb-dis-BEBE .alb-dis-tapa { background: #EEF5F3; } .alb-dis-BEBE .alb-dis-tapa i { background: #A9C9C0; border-color: #FFFFFF; border-width: 3px; }
 .alb-dis-SANTANDER .alb-dis-tapa { background: #F3EBDD; } .alb-dis-SANTANDER .alb-dis-tapa i { background: #6E8B5E; border-color: #A4472B; border-radius: 2px; }
+
+/* Álbum: la flecha de volver se ve también en computador (sus pantallas van una dentro de otra) */
+#detalle .det-cab .volver.siempre, #detalle.con-vida .det-cab .volver.siempre { display: grid; }

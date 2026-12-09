@@ -294,6 +294,25 @@
     d.addEventListener("close", () => { if (d.returnValue !== "ok") { datos.forEach(x => URL.revokeObjectURL(x.url)); d.remove(); } });
   }
 
+
+  /* ---------- Volver: las pantallas del álbum van una dentro de otra (año › Mis álbumes › álbum),
+   * así que llevan siempre su flecha, también en computador, y regresan a la pantalla de donde se vino. ---------- */
+  const esAlb = x => x === "albumes" || /^(album|aportar):/.test(String(x || ""));
+  const PILA = [];
+  {
+    const elegirAntes = elegir;
+    elegir = sel => {
+      const antes = estado.sel;
+      if (esAlb(sel) && sel !== antes) {
+        const i = PILA.indexOf(sel);
+        if (i >= 0) PILA.length = i; else if (antes != null) PILA.push(antes);
+      } else if (!esAlb(sel)) PILA.length = 0;
+      elegirAntes(sel);
+    };
+  }
+  ACC.albVolver = () => { const x = PILA.pop(); if (x == null) ACC.volver(); else { PILA.push(x); elegir(x); } };
+  /** El encabezado con la flecha de volver siempre visible */
+  const cabAlb = (...a) => cab(...a).replace('class="rb volver" data-acc="volver"', 'class="rb volver siempre" data-acc="albVolver"');
   /* ---------- Avisos a tiempo: el álbum de diciembre, antes de un cumpleaños y al volver de un viaje ----------
    * Las mismas reglas en Android (notificación) e iPhone (notificación programada). En la web se ven en Mi ruta. */
   const avisosApagados = () => respuesta("alb-avisos") === "no";
@@ -367,7 +386,7 @@
     const todos = recuerdos(), anios = [...new Set(todos.map(r => r.f.slice(0, 4)))].sort().reverse(), vs = viajes(), ts = temas();
     const fila = (alc, icono, titulo, sub) => `<button class="alb-fila" data-sel="album:${esc(alc)}"><span class="alb-fila-ic">${ic(icono)}</span><span><b>${esc(titulo)}</b><small>${esc(sub)}</small></span>${ic("der")}</button>`;
     const cuenta = rs => `${rs.length} ${rs.length === 1 ? "recuerdo" : "recuerdos"} · ${rs.reduce((s, r) => s + (r.fotos || []).length, 0)} fotos`;
-    return cab(av(ic("cuadricula"), "var(--burdeos)"), "Mis álbumes", "Por tema, por viaje o por año") + cuerpo(
+    return cabAlb(av(ic("cuadricula"), "var(--burdeos)"), "Mis álbumes", "Por tema, por viaje o por año") + cuerpo(
       avisosHtml() +
       hoja(`<div class="cab-lista-btn"><h3 class="alb-h" style="margin:0">Por tema</h3><button class="btn mini oro" data-acc="albTema" data-arg="">${ic("mas")} Crear álbum</button></div>
         <p class="suave" style="margin:6px 0 10px;font-size:13px">Un álbum que junta recuerdos de varios años: los cumpleaños de Miguel de 0 a 23 años, tu cumbre, tus metas, lugares, ideas…</p>
@@ -470,7 +489,7 @@
     const nFotos = rs.reduce((s, r) => s + (r.fotos || []).length, 0), nPosts = !esAnio(alc) || c.pub === false ? 0 : postsDe(alc).length;
     const dis = c.d || (esViaje ? "EXPEDICION" : "ANTIGUO"), pers = personas(), est = estado.albArmar || {};
     const fotosTapa = rs.flatMap(r => r.fotos || []).slice(0, 24);
-    return cab(av(ic(esViaje ? "avion" : tema ? "cuadricula" : "foto"), "var(--burdeos)"), nombreAlc(alc), "Arma, mira y pide tu álbum impreso",
+    return cabAlb(av(ic(esViaje ? "avion" : tema ? "cuadricula" : "foto"), "var(--burdeos)"), nombreAlc(alc), "Arma, mira y pide tu álbum impreso",
         tema ? `<button class="rb" data-acc="albTema" data-arg="${esc(alc)}" aria-label="Cambiar qué reúne este álbum" title="Cambiar qué reúne este álbum">${ic("editar")}</button>` : "") + cuerpo(
       `<div class="migas"><button data-sel="albumes">Mis álbumes</button> › ${esAnio(alc) ? `<button data-sel="a:${anio}">${anio}</button> › ` : ""}<span>${esc(nombreAlc(alc))}</span></div>` +
       (tema ? `<p class="alb-criterio">${ic("info")} ${esc(criterioTxt(c))}</p>` : "") +
@@ -763,11 +782,11 @@
     if (estado.sel === "aportar:" + id) pintarDetalle();
   }
   DET["ruta.aportar"] = id => {
-    if (!Store.nube) return cab(av(ic("compartir"), "var(--burdeos)"), "Álbum compartido", "") + cuerpo(hoja(`<p class="suave">Entra con tu cuenta para aportar fotos.</p>`), "max-width:720px");
+    if (!Store.nube) return cabAlb(av(ic("compartir"), "var(--burdeos)"), "Álbum compartido", "") + cuerpo(hoja(`<p class="suave">Entra con tu cuenta para aportar fotos.</p>`), "max-width:720px");
     if (COMP.mios == null) cargarMios();
     if (!COMPA[id]) cargarAportes(id);
     const alb = Array.isArray(COMP.mios) ? COMP.mios.find(x => x.id === id) : null, mis = COMPA[id]?.aportes;
-    return cab(av(ic("compartir"), "var(--burdeos)"), alb ? alb.nombre : "Álbum compartido", alb ? `El álbum de ${alb.dueno}` : "Cargando…") + cuerpo(
+    return cabAlb(av(ic("compartir"), "var(--burdeos)"), alb ? alb.nombre : "Álbum compartido", alb ? `El álbum de ${alb.dueno}` : "Cargando…") + cuerpo(
       `<div class="migas"><button data-sel="albumes">Mis álbumes</button> › <span>${esc(alb?.nombre || "Álbum compartido")}</span></div>` +
       (alb && !alb.activo ? hoja(`<p class="suave">${esc(alb.dueno)} apagó el enlace de este álbum: ya no se pueden sumar fotos.</p>`) :
       hoja(`<h3 class="alb-h">Tus aportes</h3><p class="suave" style="margin:-6px 0 10px">Lo que subas aquí lo ven solo tú y ${esc(alb?.dueno || "quien creó el álbum")}, que decide qué entra en el álbum.</p>
