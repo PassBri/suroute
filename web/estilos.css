@@ -7207,3 +7207,20 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 
 /* Álbum: la flecha de volver se ve también en computador (sus pantallas van una dentro de otra) */
 #detalle .det-cab .volver.siempre, #detalle.con-vida .det-cab .volver.siempre { display: grid; }
+
+/* Ascenso financiero: las siete fases del Viaje Transformativo */
+.fin-fases { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.fin-fase { display: grid; grid-template-columns: 34px 1fr; gap: 14px; position: relative; padding-bottom: 18px; }
+.fin-fase:not(:last-child)::before { content: ""; position: absolute; left: 16px; top: 34px; bottom: 0; width: 2px; background: var(--linea); }
+.fin-fase.hecha:not(:last-child)::before { background: color-mix(in srgb, var(--ok) 55%, var(--linea)); }
+.fin-fase .num { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-variant-numeric: tabular-nums; border: 2px solid var(--linea); background: var(--hoja); color: var(--tinta-suave); }
+.fin-fase.hecha .num { background: var(--ok); border-color: var(--ok); color: #fff; }
+.fin-fase.hecha .num svg { width: 18px; height: 18px; fill: currentColor; }
+.fin-fase.ahora .num { border-color: var(--burdeos); color: var(--burdeos); box-shadow: 0 0 0 4px color-mix(in srgb, var(--burdeos) 14%, transparent); }
+.fin-fase b { display: block; font-size: 16px; line-height: 34px; }
+.fin-fase .que { display: block; font-size: 13.5px; color: var(--tinta-suave); margin-top: -4px; }
+.fin-fase .ev { margin: 6px 0 8px; font-size: 14px; }
+.fin-fase.luego .ev { color: var(--tinta-suave); }
+.fin-fase.luego b { color: var(--tinta-suave); }
+.fin-ciclo { padding: 10px 0; border-top: 1px solid var(--linea); font-size: 14px; }
+.fin-ciclo p { margin: 4px 0 0; font-style: italic; color: var(--tinta-suave); }

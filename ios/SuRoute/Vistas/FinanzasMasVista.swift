@@ -8,6 +8,12 @@ struct EntradasFinanzas: View {
         let todos = Libro.todos()
         let metas = MetasFin.hoy(todos), deudas = Deudas.hoy(todos), fijos = Fijos.activosHoy, activos = Patrimonio.lista()
         Hoja {
+            // Las siete fases del Viaje Transformativo
+            NavigationLink { FasesFinVista() } label: {
+                let f = FasesFin.estado(a)
+                Entrada(icono: "flag", titulo: L("ff_titulo"), sub: L("ff_resumen", f.ciclo, f.actual + 1, L("ff_n_" + FasesFin.codigos[f.actual])))
+            }
+            Divider()
             NavigationLink { GraficaVista() } label: { Entrada(icono: "chart.xyaxis.line", titulo: L("gr_titulo"), sub: L("gr_acceso_sub")) }
             Divider()
             NavigationLink { InformeVista() } label: { Entrada(icono: "arrow.down.circle", titulo: L("cu_informe_titulo"), sub: InformeFin.t("dlgAyuda")) }

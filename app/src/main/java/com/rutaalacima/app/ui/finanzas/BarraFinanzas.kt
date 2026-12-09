@@ -162,6 +162,7 @@ fun BarraFinanzas(nivel: NivelCuentas, libro: Libro, plata: (Double) -> String, 
                 atajo(NivelCuentas.Balance, Icons.Filled.AttachMoney, R.string.cu_balance)
                 atajo(NivelCuentas.GraficaN, Icons.Filled.CandlestickChart, R.string.gr_titulo)
                 atajo(NivelCuentas.SaludN(null), Icons.Filled.MonitorHeart, R.string.cu_salud)
+                atajo(NivelCuentas.FasesN, Icons.Filled.Flag, R.string.ff_titulo)
                 separador()
                 atajo(NivelCuentas.FijosN, Icons.Filled.Repeat, R.string.fb_fijos)
                 atajo(NivelCuentas.MetasN, Icons.Filled.Savings, R.string.mf_titulo)

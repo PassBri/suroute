@@ -391,6 +391,8 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
 
     fun elegirMoneda(m: String) = viewModelScope.launch { escribir(Cuentas.CLAVE_MONEDA, m) }
     private fun poner(clave: String, v: String) = viewModelScope.launch { escribir(clave, v) }
+    /** Las siete fases: guardar lo aprendido o cerrar el ciclo. */
+    fun ponerFases(d: com.rutaalacima.app.domain.model.FasesFin.Datos) = poner(com.rutaalacima.app.domain.model.FasesFin.CLAVE, com.rutaalacima.app.domain.model.FasesFin.escribir(d))
     /** Hitos: crear o editar, borrar y marcar como logrado (hoy). */
     fun hitoGuardar(h: com.rutaalacima.app.domain.model.Hitos.Hito) = poner(com.rutaalacima.app.domain.model.Hitos.CLAVE,
         com.rutaalacima.app.domain.model.Hitos.escribir(com.rutaalacima.app.domain.model.Hitos.guardar(libro.value.hitos, h)))
@@ -661,16 +663,18 @@ sealed interface NivelCuentas {
     data object HitosN : NivelCuentas
     /** Mi negocio: las cuentas de cada negocio, aparte de las finanzas personales. */
     data object NegocioN : NivelCuentas
+    /** Tu expedición financiera: las siete fases del Viaje Transformativo. */
+    data object FasesN : NivelCuentas
     /** Registro: todo lo anotado, por año, mes, semana o día (escala: anio|mes|semana|dia). */
     data class RegistroN(val escala: String, val f: LocalDate, val cat: String? = null) : NivelCuentas
 
-    fun codigo(): String = when (this) { Balance -> "b"; is Anio -> "a:$a"; is Mes -> "m:$ym"; is Dia -> "d:$f"; DeudasN -> "deudas"; PatrimonioN -> "patrimonio"; is SaludN -> if (a == null) "salud" else "salud:$a"; GraficaN -> "grafica"; MetasN -> "metasfin"; FijosN -> "fijos"; HitosN -> "hitos"; NegocioN -> "negocio"; is RegistroN -> "r:$escala,$f" + (cat?.let { ",$it" } ?: "") }
-    fun arriba(): NivelCuentas? = when (this) { Balance -> null; is Anio -> Balance; is Mes -> Anio(ym.year); is Dia -> Mes(YearMonth.from(f)); DeudasN, PatrimonioN, is SaludN, GraficaN, MetasN, FijosN, HitosN, NegocioN, is RegistroN -> Balance }
+    fun codigo(): String = when (this) { Balance -> "b"; is Anio -> "a:$a"; is Mes -> "m:$ym"; is Dia -> "d:$f"; DeudasN -> "deudas"; PatrimonioN -> "patrimonio"; is SaludN -> if (a == null) "salud" else "salud:$a"; GraficaN -> "grafica"; MetasN -> "metasfin"; FijosN -> "fijos"; HitosN -> "hitos"; NegocioN -> "negocio"; FasesN -> "fases"; is RegistroN -> "r:$escala,$f" + (cat?.let { ",$it" } ?: "") }
+    fun arriba(): NivelCuentas? = when (this) { Balance -> null; is Anio -> Balance; is Mes -> Anio(ym.year); is Dia -> Mes(YearMonth.from(f)); DeudasN, PatrimonioN, is SaludN, GraficaN, MetasN, FijosN, HitosN, NegocioN, FasesN, is RegistroN -> Balance }
 
     companion object {
         fun de(c: String?): NivelCuentas = runCatching {
             val (t, v) = (c ?: "b").split(":", limit = 2).let { it[0] to it.getOrElse(1) { "" } }
-            when (t) { "a" -> Anio(v.toInt()); "m" -> Mes(YearMonth.parse(v)); "d" -> Dia(LocalDate.parse(v)); "deudas" -> DeudasN; "patrimonio" -> PatrimonioN; "salud" -> SaludN(v.toIntOrNull()); "grafica" -> GraficaN; "metasfin" -> MetasN; "fijos" -> FijosN; "hitos" -> HitosN; "negocio" -> NegocioN; "r" -> v.split(",").let { RegistroN(EscalaReg.de(it[0]).codigo, LocalDate.parse(it[1]), it.getOrNull(2)) }; else -> Balance }
+            when (t) { "a" -> Anio(v.toInt()); "m" -> Mes(YearMonth.parse(v)); "d" -> Dia(LocalDate.parse(v)); "deudas" -> DeudasN; "patrimonio" -> PatrimonioN; "salud" -> SaludN(v.toIntOrNull()); "grafica" -> GraficaN; "fases" -> FasesN; "metasfin" -> MetasN; "fijos" -> FijosN; "hitos" -> HitosN; "negocio" -> NegocioN; "r" -> v.split(",").let { RegistroN(EscalaReg.de(it[0]).codigo, LocalDate.parse(it[1]), it.getOrNull(2)) }; else -> Balance }
         }.getOrDefault(Balance)
     }
 }
@@ -846,6 +850,7 @@ fun AscensoFinancieroScreen(inicial: String?, onBack: () -> Unit, onAprende: () 
                         NivelCuentas.FijosN -> item(key = "fijos-solo") { FijosCard(libro, null, plata, vm) }
                         NivelCuentas.HitosN -> item(key = "hitos-solo") { HitosBalance(libro, plata, vm) }
                         NivelCuentas.NegocioN -> item(key = "negocio-solo") { NegocioPantalla(libro, plata, vm) }
+                        NivelCuentas.FasesN -> item(key = "fases-solo") { FasesFinPantalla(libro, plata, vm, ir) }
                         is NivelCuentas.SaludN -> saludNivel(n.a, libro, plata, ir)
                         is NivelCuentas.RegistroN -> registro(n, libro, plata, ir)
                         NivelCuentas.GraficaN -> item(key = "grafica-sola") { if (libro.dias.isEmpty()) RutaCard { Text(stringResource(R.string.gr_vacia), style = MaterialTheme.typography.bodyMedium) } else GraficaAscensoCard(libro, plata) }
@@ -872,6 +877,7 @@ private fun Migas(n: NivelCuentas, ir: (NivelCuentas) -> Unit) {
             NivelCuentas.FijosN -> add(stringResource(R.string.fb_fijos) to n)
             NivelCuentas.HitosN -> add(stringResource(R.string.hi_mis) to n)
             NivelCuentas.NegocioN -> add(stringResource(R.string.ng_titulo) to n)
+            NivelCuentas.FasesN -> add(stringResource(R.string.ff_titulo) to n)
             is NivelCuentas.SaludN -> add(stringResource(R.string.cu_salud) to n)
             NivelCuentas.GraficaN -> add(stringResource(R.string.gr_titulo) to n)
             is NivelCuentas.RegistroN -> add(stringResource(R.string.reg_titulo) to n)
@@ -1256,6 +1262,7 @@ private fun LazyListScope.balance(libro: Libro, plata: (Double) -> String, ir: (
     // Las tarjetas del balance, en el orden que eligió la persona (igual que la web: "fin#orden-balance")
     val secciones = mutableListOf<Pair<String, @Composable () -> Unit>>()
     fun sec(k: String, c: @Composable () -> Unit) { secciones += k to c }
+    sec("fases") { FasesFinResumen(libro) { ir(NivelCuentas.FasesN) } }
     sec("salud") { SaludAcceso(libro.salud(null), null) { ir(NivelCuentas.SaludN(null)) } }
     sec("cifras") { CifrasCuentas(t, plata) }
     sec("dona") { DonaDestino(t, plata) }
