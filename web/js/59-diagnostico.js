@@ -188,10 +188,10 @@
     const cats = Object.entries(s.cat).filter(([k, v]) => k.startsWith("gas:") && v > 0).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => {
       const c = k.slice(4), pi = v / s.ing, tp = TOPES[c]; return { n: catDe("gas", c)?.[1] || c, m: M(v), pi, pg: v / (s.gas || 1), alto: tp ? pi > tp[0] : false, tope: tp?.[0], txt: tp?.[1] || "" }; });
     // Deudas: lo que cuestan en intereses y la más cara
-    const intMes = deudas.reduce((a, x) => a + x.actual * (Number(x.tasa) || 0) / 100 / 12, 0), cara = deudas.filter(x => Number(x.tasa) > 0).sort((a, b) => b.tasa - a.tasa)[0];
+    const intMes = deudas.reduce((a, x) => a + x.actual * tasaMes(x.tasa), 0), cara = deudas.filter(x => Number(x.tasa) > 0).sort((a, b) => b.tasa - a.tasa)[0];
     // Cada deuda con su costo: interés del mes (saldo × tasa ÷ 12) y cuándo queda libre según el plan
     const filasDeuda = deudas.map(x => ({ nombre: x.nombre, buena: x.tipo === "buena", saldo: x.actual, tasa: Number(x.tasa) || 0, cuota: Number(x.minimo) || 0,
-      intM: x.actual * (Number(x.tasa) || 0) / 100 / 12, fin: plan?.fin?.[x.id] })).sort((a, b) => b.tasa - a.tasa || b.saldo - a.saldo);
+      intM: x.actual * tasaMes(x.tasa), fin: plan?.fin?.[x.id] })).sort((a, b) => b.tasa - a.tasa || b.saldo - a.saldo);
     const sinTasa = filasDeuda.filter(x => !x.tasa).map(x => x.nombre);
     const deudaInfo = deudas.length ? { total: r.pasivos, intMes, intIng: intMes / ingM, cara, malas: malas.length, plan, filas: filasDeuda, sinTasa } : null;
     // Metas: si el aporte que piden cabe en tu margen. Una meta con la fecha encima o vencida pide todo de una vez: no es realista y no se suma

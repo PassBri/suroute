@@ -34,6 +34,14 @@ class SaludFinancieraTest {
         assertEquals(Salud.Estado.OK, r.indicadores.first { it.clave == "buenas" }.estado)
     }
 
+    @Test fun laTasaEsEfectivaAnual() {
+        // 28 % E.A. son 2,08 % al mes (no 2,33 %, que sería tomarla como nominal)
+        assertEquals(0.020785, Deudas.tasaMes(28.0), 1e-6)
+        assertEquals(0.0, Deudas.tasaMes(0.0), 0.0)
+        // Doce meses a la tasa mensual dan exactamente la E.A.
+        assertEquals(1.28, Math.pow(1 + Deudas.tasaMes(28.0), 12.0), 1e-9)
+    }
+
     @Test fun planDeDeudas() {
         val p = Deudas.plan(Deudas.hoy(datos, emptyMap(), "2026-12-31"), "bola", 500_000.0)
         assertTrue(p.meses!! in 50..80)

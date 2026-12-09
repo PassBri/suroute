@@ -200,7 +200,7 @@ object DiagnosticoFin {
             Cat(nombreCat(Cuentas.Tipo.GAS, c), M(v), pi, tp, tp != null && pi > tp, if (tp != null && pi > tp) tx.s("topes", c) else tx.ui("sano")) }
 
         // Deudas
-        val intMes = vivas.sumOf { it.actual * it.deuda.tasa / 100 / 12 }; val cara = vivas.filter { it.deuda.tasa > 0 }.maxByOrNull { it.deuda.tasa }
+        val intMes = vivas.sumOf { it.actual * Deudas.tasaMes(it.deuda.tasa) }; val cara = vivas.filter { it.deuda.tasa > 0 }.maxByOrNull { it.deuda.tasa }
         val filas = vivas.map { FilaDeuda(it.deuda.nombre, it.deuda.tipo == "buena", it.actual, it.deuda.tasa, it.deuda.minimo, it.actual * it.deuda.tasa / 1200, plan?.fin?.get(it.deuda.id)?.let(mesTxt)) }
             .sortedWith(compareByDescending<FilaDeuda> { it.tasa }.thenByDescending { it.saldo })
         val sinTasa = filas.filter { it.tasa == 0.0 }.map { "«${it.nombre}»" }

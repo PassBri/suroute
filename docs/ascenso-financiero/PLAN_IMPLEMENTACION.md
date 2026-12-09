@@ -1,0 +1,37 @@
+# Plan de implementación — Ascenso Financiero
+
+Reglas para todo el plan:
+- No se quita ni se rompe nada de lo que ya existe; solo se mejora.
+- Cada cambio es pequeño, va en la web, Android e iPhone a la vez, lleva su prueba y se compila antes de seguir.
+- Toda fórmula nueva se escribe igual en los tres lenguajes y se prueba con los mismos números.
+
+## Etapa 1. Estabilizar las cifras (sin funciones nuevas)
+
+| Paso | Qué | Hallazgo | Estado |
+|---|---|---|---|
+| 1.1 | La tasa de las deudas se toma como **E.A.** y se convierte a mensual con `(1+EA)^(1/12)−1` en todos los motores: plan mes a mes, avance del crédito, cuotas restantes, diagnóstico y prueba de resistencia. La etiqueta pasa a decir «% E.A.». | H1 | Hecho |
+| 1.2 | Patrimonio sin doble conteo: el saldo de un activo declarado de ahorro o inversión manda sobre el ahorro anotado. | H2 | Espera la decisión de Brian |
+| 1.3 | El capital de las deudas no cuenta como gasto de consumo en la relación gasto/ingreso. | H3 | Pendiente |
+| 1.4 | Categorías de ingreso «Desembolso de crédito» (no cuenta como ingreso) y «Extraordinario» (no se promedia como recurrente). | H4 | Pendiente |
+| 1.5 | Aviso del peor mes cuando el promedio oculta un mes en rojo. | H5 | Pendiente |
+| 1.6 | Indicador de calidad de los datos y diagnóstico «provisional» cuando faltan datos. | H6 | Pendiente |
+| 1.7 | Explicar cómo se relacionan el ISF y la rúbrica de las 4 dimensiones. | H7 | Pendiente |
+| 1.8 | Corregir el comentario del ISF en Android. Las fases de la mándala quedan **sin tocar** hasta que Brian lo decida: es otra parte de la app. | H8, H9 | H9 hecho |
+
+## Etapa 2. Las tres herramientas prioritarias
+
+1. **Detector de fugas.** Encuentra recurrentes y suscripciones, gastos hormiga, compras repetidas, posibles duplicados, alzas anormales frente al promedio, comisiones e intereses. Para cada uno da el ahorro al mes y al año, la prioridad y la confianza del análisis. No marca como fuga la salud, la educación, la inversión ni el ahorro. Incluye un plan de 30 días.
+2. **Comparador de deudas.** Muestra lado a lado avalancha, bola de nieve, híbrido, flujo y solo mínimos, con el costo total, la fecha de liberación, el ahorro y el flujo que se libera. Incluye simuladores de abono extra, compra de cartera y refinanciación.
+3. **Plan de recuperación de 90 días.** Tres etapas (estabilizar, fortalecer y crecer) armadas con los hallazgos anteriores. Cada acción lleva objetivo, indicador, fecha e impacto en pesos. Se pasa a la Brújula y a Mi ruta solo cuando la persona lo confirma.
+
+## Etapa 3. Crecer
+
+Mapa de afluentes (con el índice de concentración de ingresos), sistema de reservas por escalones con sus escenarios, explorador de oportunidades, ascenso profesional, proyección patrimonial y libertad financiera.
+
+## Etapa 4. Integración e inteligencia
+
+Coach financiero que solo interpreta las cifras calculadas por el motor, panel ordenado por las 5 preguntas, mejoras del informe PDF (resumen ejecutivo y calidad de datos) y permisos por plan centralizados, todavía sin activar.
+
+## Entregables pendientes
+
+Con cada etapa se irán sumando: `FORMULAS_E_INDICADORES.md`, `MODELO_DE_DATOS.md`, `PLAN_DE_PRUEBAS.md`, `SEGURIDAD_Y_PRIVACIDAD.md`, `CHANGELOG.md` y `ESTADO_IMPLEMENTACION.md`.

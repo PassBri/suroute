@@ -596,7 +596,7 @@ private fun FilaDeuda(h: Deudas.Hoy, orden: Int, fin: Int?, plata: (Double) -> S
     }
     if (pagar) {
         // Las opciones de los bancos: la cuota o pago mínimo, un abono a capital que reduce el plazo o la cuota, o el pago total
-        val c = x.minimo; val r = x.tasa / 100 / 12; val interes = Math.round(h.actual * r).toDouble()
+        val c = x.minimo; val r = Deudas.tasaMes(x.tasa); val interes = Math.round(h.actual * r).toDouble()
         val restan = Deudas.cuotasRestantes(h.actual, c, x.tasa) ?: h.avance?.faltan
         var tipo by remember { mutableStateOf("cuota") }
         var monto by remember { mutableStateOf(Cuentas.numero(minOf(h.actual, c.takeIf { it > 0 } ?: h.actual))) }

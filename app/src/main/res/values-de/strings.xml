@@ -1598,7 +1598,7 @@
     <string name="cu_deuda_buena">Gute Schuld (bringt etwas)</string>
     <string name="cu_deuda_det">%1$s %% p. a. · Minimum %2$s</string>
     <string name="cu_saldo_inicial">Saldo beim Eintragen</string>
-    <string name="cu_interes_anual">Jahreszins %</string>
+    <string name="cu_interes_anual">Jahreszins % (effektiv p. a.)</string>
     <string name="cu_minimo">Mindestrate</string>
     <string name="cu_nueva_deuda">Neue Schuld</string>
     <string name="cu_deuda">Schuld</string>

@@ -1598,7 +1598,7 @@
     <string name="cu_deuda_buena">Good debt (it produces)</string>
     <string name="cu_deuda_det">%1$s %% a year · minimum %2$s</string>
     <string name="cu_saldo_inicial">Balance when you added it</string>
-    <string name="cu_interes_anual">Annual interest %</string>
+    <string name="cu_interes_anual">Annual interest % (effective annual)</string>
     <string name="cu_minimo">Minimum payment</string>
     <string name="cu_nueva_deuda">New debt</string>
     <string name="cu_deuda">Debt</string>

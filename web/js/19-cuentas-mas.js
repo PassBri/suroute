@@ -15,6 +15,8 @@
  * ====================================================================== */
 
 /* ---------- Categorías propias ---------- */
+/** La tasa que escribe la persona es efectiva anual (E.A., como la informan los bancos en Colombia): su equivalente mensual. */
+function tasaMes(ea) { const t = Number(ea) || 0; return t > 0 ? Math.pow(1 + t / 100, 1 / 12) - 1 : 0; }
 function catsPropias() { try { return JSON.parse(respuesta("fin#cats") || "{}") || {}; } catch { return {}; } }
 /** Las categorías de un tipo: las de siempre (sin "otro") + las propias + "otro" al final. */
 function categorias(t, conQuitadas = false) {
@@ -100,7 +102,7 @@ function deudasHoy() {
 function avanceCredito(x, pagos) {
   const n = Math.round(Number(x.cuotas) || 0); if (!n) return null;
   const meses = new Set(pagos.filter(([f, y]) => y.d === x.id && !y.ab && (!x.pagadasF || f > x.pagadasF || (f === x.pagadasF && tsMov(y) > (Number(x.pagadasT) || 0)))).map(([f]) => f.slice(0, 7)));
-  const k = Math.min(n, Math.round(Number(x.pagadas) || 0) + meses.size), c = Number(x.minimo) || 0, r = (Number(x.tasa) || 0) / 100 / 12;
+  const k = Math.min(n, Math.round(Number(x.pagadas) || 0) + meses.size), c = Number(x.minimo) || 0, r = tasaMes(x.tasa);
   const prestado = Number(x.prestado) || (c ? (r ? c * (1 - Math.pow(1 + r, -n)) / r : c * n) : 0);
   // Capital pagado: con el monto prestado escrito, lo prestado menos lo que se debe hoy; si es estimado, la tabla de amortización
   const saldoK = r ? prestado * Math.pow(1 + r, k) - c * (Math.pow(1 + r, k) - 1) / r : prestado - c * k;
@@ -116,7 +118,7 @@ function fijarSaldo(x, v = saldoHoy(x)) { x.saldo = Math.max(0, v); x.desde = is
  * los mínimos de las deudas ya pagadas) va a la deuda elegida por el método. Igual que Deudas.plan en la app.
  */
 function planDeudas(lista, metodo, extra) {
-  const ds = lista.filter(x => x.actual > 0.005).map((x, k) => ({ id: x.id, b: x.actual, r: (Number(x.tasa) || 0) / 100 / 12, min: Number(x.minimo) || 0, fin: 0, k }));
+  const ds = lista.filter(x => x.actual > 0.005).map((x, k) => ({ id: x.id, b: x.actual, r: tasaMes(x.tasa), min: Number(x.minimo) || 0, fin: 0, k }));
   const minimos = metodo === "minimos", total = () => ds.reduce((a, d) => a + Math.max(0, d.b), 0);
   const ordenar = {
     avalancha: (a, b) => b.r - a.r || a.b - b.b,
@@ -926,7 +928,7 @@ DET["finanzas.deudas"] = () => {
       <form class="asc-nuevo" data-form="deudaNueva" style="margin-top:14px"><div class="asc-fila-nueva deuda-nueva">
         <label class="campo"><span>Deuda</span><input name="texto" maxlength="60" placeholder="Tarjeta de crédito" required></label>
         <label class="campo"><span>Debes hoy</span><input name="saldo" inputmode="decimal" placeholder="${plata(1000000)}" required></label>
-        <label class="campo"><span>Interés anual %</span><input name="tasa" inputmode="decimal" placeholder="28"></label>
+        <label class="campo"><span>Interés anual % (E.A.)</span><input name="tasa" inputmode="decimal" placeholder="28"></label>
         <label class="campo"><span>Pago mínimo</span><input name="minimo" inputmode="decimal" placeholder="${plata(80000)}"></label>
         <label class="campo"><span>Tipo</span><select name="tipo"><option value="mala">Mala · solo cuesta</option><option value="buena">Buena · produce (negocio, estudio, vivienda)</option></select></label>
         <button class="btn lleno" type="submit">Agregar</button></div></form>`) +
@@ -1011,7 +1013,7 @@ Object.assign(ACC, {
    *  extraordinario a capital que reduce el plazo o la cuota, u otro valor. */
   deudaPagar(_, id) {
     const x = deudasHoy().find(y => y.id === id); if (!x) return;
-    const r = (Number(x.tasa) || 0) / 100 / 12, interes = Math.round(x.actual * r), c = Number(x.minimo) || 0;
+    const r = tasaMes(x.tasa), interes = Math.round(x.actual * r), c = Number(x.minimo) || 0;
     const nResto = (B, cuota) => !cuota ? null : r ? (cuota <= B * r ? null : Math.ceil(-Math.log(1 - B * r / cuota) / Math.log(1 + r))) : Math.ceil(B / cuota);
     const cuotaPara = (B, n) => !n ? null : r ? B * r / (1 - Math.pow(1 + r, -n)) : B / n;
     // Las cuotas que faltan según el saldo, la cuota y la tasa (así el antes y el después se comparan igual)
@@ -1487,7 +1489,7 @@ function informeFinanciero(opc = {}) {
           return h2("Mis hitos") + hs.map(h => `<div class="hit"><i style="background:${h.ok ? "#1E7B4A" : "#86683A"}">${h.ok ? "✓" : "◷"}</i><div><b>${esc(h.t)}</b><br><small>${h.ok ? "Logrado el " : "Planeado para el "}${fL(h.f)}${h.n ? " · " + esc(h.n) : ""}</small></div><span class="n">${h.m ? plata(Number(h.m)) : ""}</span></div>`).join(""); })() : ""}`;
     bloque.deudas = () => `${si("deudas") ? (lista.length ? "" : h2("Tus deudas") + `<p>No tienes deudas registradas.</p>`) + `${lista.length ? h2("Tus deudas") + `<p>Método <b>${metodo}</b>${dd.extra ? ` con ${plata(dd.extra)} extra al mes` : ""}. ${vivas.length ? (plan.meses ? `Quedas libre en <b>${mesesDespues(plan.meses)}</b> y pagas cerca de <b>${plata(Math.round(plan.interes))}</b> en intereses.` : "Con estos pagos la deuda no baja: sube el pago o renegocia la tasa.") : "¡Sin deudas!"}</p>` +
           lista.map(x => { const a = x.avance, fin = plan.fin[x.id];
-            return `<div class="deuda"><header><b>${esc(x.nombre)}</b><small>${x.tipo === "buena" ? "Buena · produce" : "Mala · solo cuesta"} · interés ${Number(x.tasa) || 0} % anual</small></header>
+            return `<div class="deuda"><header><b>${esc(x.nombre)}</b><small>${x.tipo === "buena" ? "Buena · produce" : "Mala · solo cuesta"} · interés ${Number(x.tasa) || 0} % E.A.</small></header>
               <div class="mini"><div><span>Debes hoy</span><b>${plata(x.actual)}</b></div><div><span>Cuota</span><b>${plata(x.minimo || 0)}</b></div>
                 <div><span>Cuotas</span><b>${a ? `${a.k} de ${a.n}` : "—"}</b></div><div><span>${x.actual > 0 ? "Libre en" : "Estado"}</span><b>${x.actual > 0 ? (fin ? mesesDespues(fin) : "Sin fecha") : "Pagada"}</b></div></div>
               ${a ? `<div class="barra"><i style="width:${a.k / a.n * 100}%;background:#1E7B4A"></i></div>${x.minimo ? `<p>Has pagado <b>${plata(Math.round(a.pagadoTotal))}</b>: ${plata(Math.round(a.capital))} a capital y ${plata(Math.round(a.intereses))} a intereses${a.faltan ? `. Faltan ${a.faltan} cuotas (terminas en ${a.fin})` : ""}.${a.estimado ? ` <small>Prestado estimado: ${plata(Math.round(a.prestado))}.</small>` : ""}</p>` : ""}` : ""}</div>`; }).join("") : ""}` : ""}`;

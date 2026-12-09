@@ -1600,7 +1600,7 @@
     <string name="cu_deuda_buena">Deuda buena (produce)</string>
     <string name="cu_deuda_det">%1$s %% anual · mínimo %2$s</string>
     <string name="cu_saldo_inicial">Saldo cuando la anotaste</string>
-    <string name="cu_interes_anual">Interés anual %</string>
+    <string name="cu_interes_anual">Interés anual % (E.A.)</string>
     <string name="cu_minimo">Pago mínimo</string>
     <string name="cu_nueva_deuda">Nueva deuda</string>
     <string name="cu_deuda">Deuda</string>

@@ -1598,7 +1598,7 @@
     <string name="cu_deuda_buena">دين جيد (منتِج)</string>
     <string name="cu_deuda_det">%1$s %% سنويًا · الحد الأدنى %2$s</string>
     <string name="cu_saldo_inicial">الرصيد عند تسجيله</string>
-    <string name="cu_interes_anual">الفائدة السنوية %</string>
+    <string name="cu_interes_anual">الفائدة السنوية % (فعلي سنوي)</string>
     <string name="cu_minimo">الحد الأدنى للدفع</string>
     <string name="cu_nueva_deuda">دين جديد</string>
     <string name="cu_deuda">الدين</string>

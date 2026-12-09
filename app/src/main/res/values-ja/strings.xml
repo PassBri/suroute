@@ -1598,7 +1598,7 @@
     <string name="cu_deuda_buena">良い借入（価値を生む）</string>
     <string name="cu_deuda_det">年利 %1$s %%・最低 %2$s</string>
     <string name="cu_saldo_inicial">登録時の残高</string>
-    <string name="cu_interes_anual">年利 %</string>
+    <string name="cu_interes_anual">年利 %（実効年率）</string>
     <string name="cu_minimo">最低返済額</string>
     <string name="cu_nueva_deuda">新しい借金</string>
     <string name="cu_deuda">借金</string>

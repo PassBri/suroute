@@ -1598,7 +1598,7 @@
     <string name="cu_deuda_buena">良性负债（能产生价值）</string>
     <string name="cu_deuda_det">年利率 %1$s %% · 最低 %2$s</string>
     <string name="cu_saldo_inicial">录入时的余额</string>
-    <string name="cu_interes_anual">年利率 %</string>
+    <string name="cu_interes_anual">年利率 %（年实际利率）</string>
     <string name="cu_minimo">最低还款</string>
     <string name="cu_nueva_deuda">新债务</string>
     <string name="cu_deuda">债务</string>

@@ -15,6 +15,9 @@ object Deudas {
     val METODOS = listOf("avalancha", "bola", "flujo", "hibrido", "propio")
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
+    /** La tasa que escribe la persona es efectiva anual (E.A., como la informan los bancos en Colombia): su equivalente mensual. Igual que la web. */
+    fun tasaMes(ea: Double): Double = if (ea > 0) Math.pow(1 + ea / 100, 1.0 / 12) - 1 else 0.0
+
     @Serializable
     data class Deuda(val id: String, val nombre: String, val saldo: Double, val tasa: Double = 0.0, val minimo: Double = 0.0, val tipo: String = "mala",
                      val r: List<Cuentas.Recibo> = emptyList(),   // r: documentos (extracto, contrato)
@@ -48,19 +51,19 @@ object Deudas {
     }
     /** Cuántas cuotas faltan con este saldo y esta cuota (null si la cuota no alcanza ni para los intereses). */
     fun cuotasRestantes(saldo: Double, cuota: Double, tasaAnual: Double): Int? {
-        val r = tasaAnual / 100 / 12
+        val r = tasaMes(tasaAnual)
         if (cuota <= 0) return null
         return if (r > 0) { if (cuota <= saldo * r) null else Math.ceil(-Math.log(1 - saldo * r / cuota) / Math.log(1 + r)).toInt() } else Math.ceil(saldo / cuota).toInt()
     }
     /** La cuota para pagar este saldo en n cuotas. */
     fun cuotaPara(saldo: Double, n: Int, tasaAnual: Double): Double? {
-        val r = tasaAnual / 100 / 12
+        val r = tasaMes(tasaAnual)
         if (n <= 0) return null
         return if (r > 0) saldo * r / (1 - Math.pow(1 + r, -n.toDouble())) else saldo / n
     }
     fun avance(x: Deuda, actual: Double, mesesPagados: Int): Avance? {
         if (x.cuotas <= 0) return null
-        val n = x.cuotas; val k = minOf(n, x.pagadas + mesesPagados); val c = x.minimo; val r = x.tasa / 100 / 12
+        val n = x.cuotas; val k = minOf(n, x.pagadas + mesesPagados); val c = x.minimo; val r = tasaMes(x.tasa)
         val prestado = if (x.prestado > 0) x.prestado else if (c <= 0) 0.0 else if (r > 0) c * (1 - Math.pow(1 + r, -n.toDouble())) / r else c * n
         // Capital pagado: con el monto prestado escrito, lo prestado menos lo que se debe hoy; si es estimado, la tabla de amortización
         val saldoK = if (r > 0) prestado * Math.pow(1 + r, k.toDouble()) - c * (Math.pow(1 + r, k.toDouble()) - 1) / r else prestado - c * k
@@ -98,7 +101,7 @@ object Deudas {
      */
     fun plan(lista: List<Hoy>, metodo: String, extra: Double): Plan {
         class D(val id: String, var b: Double, val r: Double, val min: Double, val k: Int, var fin: Int? = null)
-        val ds = lista.filter { it.actual > 0.005 }.mapIndexed { k, h -> D(h.deuda.id, h.actual, h.deuda.tasa / 100 / 12, h.deuda.minimo, k) }
+        val ds = lista.filter { it.actual > 0.005 }.mapIndexed { k, h -> D(h.deuda.id, h.actual, tasaMes(h.deuda.tasa), h.deuda.minimo, k) }
         val minimos = metodo == "minimos"
         val extraPos = extra.coerceAtLeast(0.0)
         fun rapida(d: D) = d.b <= 3 * (d.min + extraPos)
@@ -149,7 +152,7 @@ object Patrimonio {
 
 /**
  * Salud financiera de un periodo (promedio mensual de los meses con movimientos), con el Índice de
- * Salud Financiera (ISF): 80-100 excelente, 50-79 buena, 20-49 moderada, menos de 20 en riesgo.
+ * Salud Financiera (ISF): 80-100 Sólida, 60-79 Estable, 40-59 Frágil, menos de 40 Vulnerable (los nombres del enum son históricos).
  */
 object Salud {
     enum class Estado { OK, MEDIO, BAJO, NA }

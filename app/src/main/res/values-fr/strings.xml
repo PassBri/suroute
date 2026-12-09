@@ -1598,7 +1598,7 @@
     <string name="cu_deuda_buena">Bonne dette (elle produit)</string>
     <string name="cu_deuda_det">%1$s %% par an · minimum %2$s</string>
     <string name="cu_saldo_inicial">Solde lors de l’ajout</string>
-    <string name="cu_interes_anual">Taux annuel %</string>
+    <string name="cu_interes_anual">Taux annuel % (effectif annuel)</string>
     <string name="cu_minimo">Paiement minimum</string>
     <string name="cu_nueva_deuda">Nouvelle dette</string>
     <string name="cu_deuda">Dette</string>

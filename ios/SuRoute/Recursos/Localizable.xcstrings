@@ -117787,73 +117787,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "الفائدة السنوية %"
+      "value": "الفائدة السنوية % (فعلي سنوي)"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Jahreszins %"
+      "value": "Jahreszins % (effektiv p. a.)"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Annual interest %"
+      "value": "Annual interest % (effective annual)"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Interés anual %"
+      "value": "Interés anual % (E.A.)"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Taux annuel %"
+      "value": "Taux annuel % (effectif annuel)"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "सालाना ब्याज %"
+      "value": "सालाना ब्याज % (प्रभावी वार्षिक)"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Interesse annuo %"
+      "value": "Interesse annuo % (effettivo annuo)"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "年利 %"
+      "value": "年利 %（実効年率）"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "연이율 %"
+      "value": "연이율 % (실효 연이율)"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Juros anuais %"
+      "value": "Juros anuais % (efetiva anual)"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Годовая ставка %"
+      "value": "Годовая ставка % (эффективная годовая)"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "年利率 %"
+      "value": "年利率 %（年实际利率）"
      }
     }
    }

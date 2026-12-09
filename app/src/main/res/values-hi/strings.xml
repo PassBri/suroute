@@ -1598,7 +1598,7 @@
     <string name="cu_deuda_buena">अच्छा कर्ज़ (उत्पादक)</string>
     <string name="cu_deuda_det">%1$s %% सालाना · न्यूनतम %2$s</string>
     <string name="cu_saldo_inicial">दर्ज करते समय बकाया</string>
-    <string name="cu_interes_anual">सालाना ब्याज %</string>
+    <string name="cu_interes_anual">सालाना ब्याज % (प्रभावी वार्षिक)</string>
     <string name="cu_minimo">न्यूनतम भुगतान</string>
     <string name="cu_nueva_deuda">नया कर्ज़</string>
     <string name="cu_deuda">कर्ज़</string>

@@ -211,7 +211,7 @@ enum Deudas {
     static func planFin(_ l: [Hoy], metodo: String, extra: Double) -> (meses: Int?, interes: Double, fin: [String: Int]) {
         final class D { let id: String; var b: Double; let r, min: Double; let k: Int
             init(_ id: String, _ b: Double, _ r: Double, _ min: Double, _ k: Int) { self.id = id; self.b = b; self.r = r; self.min = min; self.k = k } }
-        let ds = l.filter { $0.actual > 0.005 }.enumerated().map { D($1.deuda.id, $1.actual, $1.deuda.tasa / 1200, $1.deuda.minimo, $0) }
+        let ds = l.filter { $0.actual > 0.005 }.enumerated().map { D($1.deuda.id, $1.actual, tasaMes($1.deuda.tasa), $1.deuda.minimo, $0) }
         guard !ds.isEmpty else { return (0, 0, [:]) }
         let ex = max(0, extra)
         func rapida(_ d: D) -> Bool { d.b <= 3 * (d.min + ex) }
@@ -261,3 +261,6 @@ enum Patrimonio {
     static func lista() -> [Activo] { (Fin.shared.json(clave, [Doc].self) ?? []).map { Activo(d: $0) }.filter { !$0.id.isEmpty } }
     static func guardar(_ l: [Activo]) { Fin.shared.guardarJSON(clave, l.isEmpty ? nil : l.map(\.d)) }
 }
+
+/// La tasa que escribe la persona es efectiva anual (E.A., como la informan los bancos en Colombia): su equivalente mensual. Igual que la web y Android.
+func tasaMes(_ ea: Double) -> Double { ea > 0 ? pow(1 + ea / 100, 1.0 / 12) - 1 : 0 }

@@ -1598,7 +1598,7 @@
     <string name="cu_deuda_buena">Хороший долг (приносит)</string>
     <string name="cu_deuda_det">%1$s %% годовых · минимум %2$s</string>
     <string name="cu_saldo_inicial">Остаток при добавлении</string>
-    <string name="cu_interes_anual">Годовая ставка %</string>
+    <string name="cu_interes_anual">Годовая ставка % (эффективная годовая)</string>
     <string name="cu_minimo">Минимальный платёж</string>
     <string name="cu_nueva_deuda">Новый долг</string>
     <string name="cu_deuda">Долг</string>

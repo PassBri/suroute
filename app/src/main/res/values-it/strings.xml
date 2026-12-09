@@ -1598,7 +1598,7 @@
     <string name="cu_deuda_buena">Debito buono (produce)</string>
     <string name="cu_deuda_det">%1$s %% annuo · minimo %2$s</string>
     <string name="cu_saldo_inicial">Saldo quando l’hai annotato</string>
-    <string name="cu_interes_anual">Interesse annuo %</string>
+    <string name="cu_interes_anual">Interesse annuo % (effettivo annuo)</string>
     <string name="cu_minimo">Rata minima</string>
     <string name="cu_nueva_deuda">Nuovo debito</string>
     <string name="cu_deuda">Debito</string>

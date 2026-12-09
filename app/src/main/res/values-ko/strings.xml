@@ -1598,7 +1598,7 @@
     <string name="cu_deuda_buena">좋은 빚(생산적)</string>
     <string name="cu_deuda_det">연 %1$s %% · 최소 %2$s</string>
     <string name="cu_saldo_inicial">등록 당시 잔액</string>
-    <string name="cu_interes_anual">연이율 %</string>
+    <string name="cu_interes_anual">연이율 % (실효 연이율)</string>
     <string name="cu_minimo">최소 상환액</string>
     <string name="cu_nueva_deuda">새 빚</string>
     <string name="cu_deuda">빚</string>

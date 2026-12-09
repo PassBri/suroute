@@ -1598,7 +1598,7 @@
     <string name="cu_deuda_buena">Dívida boa (produz)</string>
     <string name="cu_deuda_det">%1$s %% ao ano · mínimo %2$s</string>
     <string name="cu_saldo_inicial">Saldo quando anotou</string>
-    <string name="cu_interes_anual">Juros anuais %</string>
+    <string name="cu_interes_anual">Juros anuais % (efetiva anual)</string>
     <string name="cu_minimo">Pagamento mínimo</string>
     <string name="cu_nueva_deuda">Nova dívida</string>
     <string name="cu_deuda">Dívida</string>

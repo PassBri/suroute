@@ -220,8 +220,8 @@ enum DiagnosticoFin {
         let cats = gastosCat.prefix(8).map { kv -> Cat in let c = String(kv.key.dropFirst(4)), pi = kv.value / r.ing, tp = topes[c]
             return Cat(nombre: nombreCat("gas", c), mes: M(kv.value), pctIng: pi, tope: tp, alto: tp.map { pi > $0 } ?? false, txt: (tp.map { pi > $0 } ?? false) ? s("topes", c) : ui("sano")) }
         // Deudas
-        let intMes = vivas.reduce(0) { $0 + $1.actual * $1.deuda.tasa / 1200 }, cara = vivas.filter { $0.deuda.tasa > 0 }.max { $0.deuda.tasa < $1.deuda.tasa }
-        let filas = vivas.map { FilaDeuda(nombre: $0.deuda.nombre, buena: $0.deuda.buena, saldo: $0.actual, tasa: $0.deuda.tasa, cuota: $0.deuda.minimo, intMes: $0.actual * $0.deuda.tasa / 1200, libreEn: plan?.fin[$0.deuda.id].map(mes)) }
+        let intMes = vivas.reduce(0) { $0 + $1.actual * tasaMes($1.deuda.tasa) }, cara = vivas.filter { $0.deuda.tasa > 0 }.max { $0.deuda.tasa < $1.deuda.tasa }
+        let filas = vivas.map { FilaDeuda(nombre: $0.deuda.nombre, buena: $0.deuda.buena, saldo: $0.actual, tasa: $0.deuda.tasa, cuota: $0.deuda.minimo, intMes: $0.actual * tasaMes($0.deuda.tasa), libreEn: plan?.fin[$0.deuda.id].map(mes)) }
             .sorted { $0.tasa != $1.tasa ? $0.tasa > $1.tasa : $0.saldo > $1.saldo }
         let sinTasa = filas.filter { $0.tasa == 0 }.map { "«\($0.nombre)»" }
         let infoDeudas: InfoDeudas? = vivas.isEmpty ? nil : InfoDeudas(total: r.pasivos, intMes: intMes, filas: filas, nota: [llenar(ui("deudaTxt"), ["v": Plata.texto(intMes)]),
@@ -306,7 +306,7 @@ enum DiagnosticoFin {
         for m in metas where m.estado != .lograda { if let k = m.llegaEn { hs.append((k, llenar(ui("hitoMeta"), ["m": m.meta.nombre]))) } }
         if cons < 0.2 { hs.append((Int(((0.2 - cons) * 100).rounded(.up)), ui("hito20"))) }
         let hitos = hs.sorted { $0.0 < $1.0 }.prefix(10).map { Hito(fecha: mes($0.0), txt: $0.1, cuando: cuando($0.0)) }
-        func amort(_ a: Int) -> Double { vivas.reduce(0) { t, x in let cap = max(0, x.deuda.minimo - x.actual * x.deuda.tasa / 1200); return t + min(x.actual, cap * 12 * Double(a)) } }
+        func amort(_ a: Int) -> Double { vivas.reduce(0) { t, x in let cap = max(0, x.deuda.minimo - x.actual * tasaMes(x.deuda.tasa)); return t + min(x.actual, cap * 12 * Double(a)) } }
         func igual(_ a: Int) -> Double { r.neto + construyeM * 12 * Double(a) + amort(a) }
         func conPlan(_ a: Int) -> Double { var ex = 0.0; for m in 1...(12 * a) { ex += min(faltaConstr, ingM * 0.01 * Double(m)) }
             let lib = ordenPlan.reduce(0.0) { $0 + $1.deuda.minimo * Double(max(0, 12 * a - plan!.fin[$1.deuda.id]!)) }; return igual(a) + ex + lib }
