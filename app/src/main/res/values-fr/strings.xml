@@ -391,7 +391,7 @@
     <string name="dias_objetivo">Jours cibles dans le mois : %1$d</string>
     <string name="dias_objetivo_ayuda">Chaque jour que tu coches fait avancer cet objectif et toute la cascade.</string>
     <string name="plan_titulo">Plan Sommet</string>
-    <string name="plan_ayuda">Ajoute les premiers pas. Tu peux les prendre dans la banque d\'actions.</string>
+    <string name="plan_ayuda">Coche chaque étape quand tu la fais : ton avancée est enregistrée et figure dans le rapport. «Je m\'engage» accepte l\'engagement, et l\'autre bouton t\'amène à l\'outil.</string>
     <string name="nueva_accion">Nouvelle action</string>
     <string name="banco_acciones">Banque d\'actions</string>
     <string name="meta_creada_texto">Il est déjà dans ta cascade. Coche-le chaque jour dans Aujourd\'hui et regarde ton sommet grandir.</string>
@@ -2522,7 +2522,7 @@
     <string name="submeta_ganado">Marquer comme gagné</string>
     <string name="submeta_sincro">Synchronisé avec ta Boussole : les 8 premiers sont ses étapes.</string>
     <string name="plan_accion">Plan d’action</string>
-    <string name="plan_hechos">%1$d sur %2$d faits</string>
+    <string name="plan_hechos">%1$d étapes faites sur %2$d</string>
     <string name="plan_vacio">Pas encore d’étapes. Ajoute celles qu’il te faut pour atteindre cet objectif.</string>
     <string name="plan_guarda_meta">Enregistre l’objectif pour commencer son plan d’action.</string>
     <string name="foco_mes_titulo">Quels objectifs de %1$d je travaille en %2$s ?</string>
@@ -4549,4 +4549,13 @@
     <string name="alb_ed_portada">Couverture</string>
     <string name="alb_ed_hojear">Feuilleter comme un magazine</string>
     <string name="alb_ed_guardado">Les changements s\'enregistrent et la page se met à jour.</string>
+    <string name="plan_pasos_de">%1$d étapes sur %2$d</string>
+    <string name="plan_hecha">Faite ! Toutes les étapes terminées</string>
+    <string name="plan_comprometo">Je m\'engage</string>
+    <string name="plan_quitar_comp">Retirer mon engagement</string>
+    <string name="plan_comp_ok">Tu t\'es engagé le %1$s</string>
+    <string name="plan_ir_topes">Programmer mes plafonds</string>
+    <string name="plan_ir_metas">Aller à mes objectifs</string>
+    <string name="plan_ir_deudas">Aller à Sortir des dettes</string>
+    <string name="plan_hecho_toast">Étape faite. Un pas de plus vers le sommet !</string>
 </resources>

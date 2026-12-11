@@ -386,7 +386,7 @@ fun SaludAcceso(r: Salud.Resultado, anio: Int?, onAbrir: () -> Unit) {
 }
 
 /** La pantalla de salud financiera: el periodo (últimos 12 meses o un año) y todos sus gráficos. */
-fun LazyListScope.saludNivel(anio: Int?, libro: Libro, plata: (Double) -> String, ir: (NivelCuentas) -> Unit) {
+fun LazyListScope.saludNivel(anio: Int?, libro: Libro, plata: (Double) -> String, ir: (NivelCuentas) -> Unit, onPlan: (String) -> Unit = {}) {
     item(key = "periodos") {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(anio == null, { ir(NivelCuentas.SaludN(null)) }, { Text(stringResource(R.string.cu_ultimos_12)) }, leadingIcon = if (anio == null) { { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Check, null, androidx.compose.ui.Modifier.size(androidx.compose.material3.FilterChipDefaults.IconSize)) } } else null)
@@ -396,7 +396,7 @@ fun LazyListScope.saludNivel(anio: Int?, libro: Libro, plata: (Double) -> String
     val r = libro.salud(anio)
     item(key = "salud-${anio ?: 0}") {
         if (r.suma.n == 0) RutaCard { Text(stringResource(R.string.cu_salud_vacia), style = MaterialTheme.typography.bodyMedium) }
-        else SaludCard(r, anio, libro, plata) { ir(NivelCuentas.NegocioN) }
+        else SaludCard(r, anio, libro, plata, irNegocio = { ir(NivelCuentas.NegocioN) }, onPlan = onPlan, irDim = { d -> ir(when (d) { "gastar" -> NivelCuentas.TopesN; "deber" -> NivelCuentas.DeudasN; else -> NivelCuentas.MetasN }) })
     }
     item(key = "atajos-salud") {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

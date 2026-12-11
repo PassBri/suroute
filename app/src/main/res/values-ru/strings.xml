@@ -391,7 +391,7 @@
     <string name="dias_objetivo">Целевых дней в месяце: %1$d</string>
     <string name="dias_objetivo_ayuda">Каждый отмеченный день добавляет прогресс этой цели и всему каскаду.</string>
     <string name="plan_titulo">План «Вершина»</string>
-    <string name="plan_ayuda">Добавь первые шаги. Можно взять их из банка действий.</string>
+    <string name="plan_ayuda">Отмечайте каждый шаг, когда его сделаете: прогресс сохраняется и попадает в отчёт. «Я обязуюсь» — принять обязательство, другая кнопка ведёт к нужному инструменту.</string>
     <string name="nueva_accion">Новое действие</string>
     <string name="banco_acciones">Банк действий</string>
     <string name="meta_creada_texto">Она уже в твоём каскаде. Отмечай её каждый день в «Сегодня», и ты увидишь, как растёт твоя вершина.</string>
@@ -2522,7 +2522,7 @@
     <string name="submeta_ganado">Отметить как достигнутое</string>
     <string name="submeta_sincro">Синхронизировано с компасом: первые 8 — его шаги.</string>
     <string name="plan_accion">План действий</string>
-    <string name="plan_hechos">Сделано %1$d из %2$d</string>
+    <string name="plan_hechos">Сделано %1$d из %2$d шагов</string>
     <string name="plan_vacio">Пока нет шагов. Добавь столько, сколько нужно для этой цели.</string>
     <string name="plan_guarda_meta">Сохрани цель, чтобы начать её план действий.</string>
     <string name="foco_mes_titulo">Над какими целями %1$d я работаю в %2$s?</string>
@@ -4551,4 +4551,13 @@
     <string name="alb_ed_portada">Обложка</string>
     <string name="alb_ed_hojear">Листать как журнал</string>
     <string name="alb_ed_guardado">Изменения сохраняются, страница обновляется.</string>
+    <string name="plan_pasos_de">%1$d из %2$d шагов</string>
+    <string name="plan_hecha">Готово! Все шаги выполнены</string>
+    <string name="plan_comprometo">Я обязуюсь</string>
+    <string name="plan_quitar_comp">Убрать обязательство</string>
+    <string name="plan_comp_ok">Обязательство с %1$s</string>
+    <string name="plan_ir_topes">Задать лимиты</string>
+    <string name="plan_ir_metas">К моим целям</string>
+    <string name="plan_ir_deudas">К выходу из долгов</string>
+    <string name="plan_hecho_toast">Шаг сделан. Ещё ближе к вершине!</string>
 </resources>

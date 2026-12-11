@@ -242,7 +242,7 @@ fun colorEstado(e: Salud.Estado) = when (e) {
 /** Salud financiera: el Índice (ISF) con su escala, cada peso que entra, los medidores, lo que tienes y debes, mes a mes y las cifras. */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-fun SaludCard(r: Salud.Resultado, anio: Int?, libro: Libro, plata: (Double) -> String, irNegocio: (() -> Unit)? = null) {
+fun SaludCard(r: Salud.Resultado, anio: Int?, libro: Libro, plata: (Double) -> String, irNegocio: (() -> Unit)? = null, onPlan: (String) -> Unit = {}, irDim: ((String) -> Unit)? = null) {
     if (r.suma.n == 0) return
     val ctx = LocalContext.current
     var cifras by remember { mutableStateOf(false) }
@@ -326,7 +326,7 @@ fun SaludCard(r: Salud.Resultado, anio: Int?, libro: Libro, plata: (Double) -> S
         }
     }
     // El diagnóstico automático: rúbrica, etapa, plan de acción, ruta en el tiempo y compromisos (igual que la web)
-    DiagnosticoCard(r, libro, anio, plata)
+    DiagnosticoCard(r, libro, anio, plata, onPlan, irDim)
     val negocio = r.indicadores.filter { it.clave in Salud.NEGOCIO }
     if (negocio.isNotEmpty()) {
         TituloAmbito(Icons.Filled.Storefront, stringResource(R.string.sal_negocio), stringResource(R.string.sal_negocio_sub))

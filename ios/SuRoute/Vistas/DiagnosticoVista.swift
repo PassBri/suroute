@@ -79,6 +79,7 @@ struct IndicadorFichaVista: View {
 
 /// El diagnóstico completo, en secciones de la lista.
 struct DiagnosticoSecciones: View {
+    @Environment(Almacen.self) private var almacen
     let d: DiagnosticoFin.Resultado; let r: SaludFin.Resultado
     @State private var abiertas: Set<String> = []
     private var niveles: [String] { D.lista("niveles") }
@@ -205,19 +206,23 @@ struct DiagnosticoSecciones: View {
         }
         if !d.cumbre.isEmpty { Section { ForEach(d.cumbre) { EscalonFila(e: $0) } } header: { Text(D.ui("cumbreT")) } footer: { Text(d.cumbreAyuda) } }
 
-        ForEach(Array(d.plan.enumerated()), id: \.offset) { n, hz in
-            Section { ForEach(hz.1) { e in
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(e.titulo).font(.subheadline.weight(.semibold))
-                    Text(e.rub.isEmpty ? e.dim : e.rub).font(.caption2).padding(.horizontal, 8).padding(.vertical, 2).background(Tema.oro.opacity(0.18), in: Capsule())
-                    Text(e.por).font(.subheadline)
-                    ForEach(e.pasos, id: \.self) { p in HStack(alignment: .top, spacing: 8) { Image(systemName: "square").font(.caption).foregroundStyle(Tema.tintaSuave); Text(p).font(.caption) } }
-                    (Text(D.ui("funciona") + " ").bold() + Text(e.mide)).font(.caption)
-                    if !e.compromiso.isEmpty { (Text(D.ui("tuCompromiso") + " ").bold() + Text(e.compromiso)).font(.caption) }
-                    Text(D.ui("fuente") + " " + e.fuente).font(.caption2).foregroundStyle(Tema.tintaSuave)
-                }
-                .padding(.vertical, 4)
-            } } header: { Text(n == 0 ? D.ui("hPlan") + " · " + hz.0 : hz.0) } footer: { if n == 0 { Text(D.ui("ayudaPlan2")) } }
+        // Plan de acción interactivo y ordenado como la rúbrica (igual que la web y Android): por dimensión, de la más débil a la más fuerte;
+        // cada paso se marca al hacerlo y el compromiso se acepta con un toque (fin#planpasos)
+        let _ = almacen.version
+        let pp = PlanPasos.leer()
+        let conHz = d.plan.flatMap { hz in hz.1.map { (hz.0, $0) } }
+        let ordenDims = d.escGrupos.map(\.k) + conHz.map { $0.1.k }.reduce(into: [String]()) { a, k in if !a.contains(k) && !d.escGrupos.contains(where: { $0.k == k }) { a.append(k) } }
+        let nPasos = conHz.reduce(0) { $0 + $1.1.pasos.count }, nHechos = conHz.reduce(0) { a, x in a + x.1.pasos.indices.filter { pp.pasos(x.1.eid).contains($0) }.count }
+        if nPasos > 0 { Section {
+            HStack { Text(L("plan_hechos", nHechos, nPasos)).font(.subheadline.weight(.semibold)); ProgressView(value: Double(nHechos), total: Double(nPasos)).tint(Tema.ok) }
+        } header: { Text(D.ui("hPlan")) } footer: { Text(L("plan_ayuda")) } }
+        ForEach(ordenDims, id: \.self) { k in
+            let xs = conHz.filter { $0.1.k == k }
+            if !xs.isEmpty {
+                let g = d.escGrupos.first { $0.k == k }
+                Section { ForEach(Array(xs.enumerated()), id: \.offset) { _, x in TarjetaEstrategia(e: x.1, hz: x.0) } }
+                    header: { HStack { Text(g?.t ?? xs[0].1.dim); Spacer(); if let g { Text("\(nivel(g.idx)) · \(g.p) / 100").monospacedDigit() } } }
+            }
         }
 
         Section { Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 6) {
@@ -253,5 +258,80 @@ private struct EscalonFila: View {
             if !e.plan.isEmpty { Text(e.plan).font(.caption2).foregroundStyle(Tema.ok) }
             if !e.nota.isEmpty { Text(e.nota).font(.caption2).foregroundStyle(Tema.tintaSuave) }
         }
+    }
+}
+
+/// Pasos hechos y compromisos aceptados del plan de acción: {"<estrategia>": [pasos], "c:<estrategia>": "aaaa-mm-dd"} (igual que la web y Android).
+@MainActor
+struct PlanPasos {
+    static let clave = "fin#planpasos"
+    var o: [String: Any]
+    static func leer() -> PlanPasos {
+        PlanPasos(o: (try? JSONSerialization.jsonObject(with: Data(Fin.shared.valor(clave).utf8))) as? [String: Any] ?? [:])
+    }
+    func pasos(_ id: String) -> Set<Int> { Set((o[id] as? [Any] ?? []).compactMap { ($0 as? NSNumber)?.intValue }) }
+    func comp(_ id: String) -> String? { o["c:" + id] as? String }
+    private static func guardar(_ o: [String: Any]) {
+        let t = o.isEmpty ? "" : ((try? JSONSerialization.data(withJSONObject: o, options: [.sortedKeys])).flatMap { String(data: $0, encoding: .utf8) } ?? "")
+        Fin.shared.guardar(clave, t)
+    }
+    func conPaso(_ id: String, _ i: Int, _ si: Bool) {
+        var xs = pasos(id); if si { xs.insert(i) } else { xs.remove(i) }
+        var m = o; if xs.isEmpty { m.removeValue(forKey: id) } else { m[id] = xs.sorted() }; PlanPasos.guardar(m)
+    }
+    func conComp(_ id: String, _ fecha: String?) { var m = o; m["c:" + id] = fecha; if fecha == nil { m.removeValue(forKey: "c:" + id) }; PlanPasos.guardar(m) }
+}
+
+/// Una estrategia del plan: sus pasos con casillas de verdad, el avance, el compromiso y el atajo a su herramienta
+private struct TarjetaEstrategia: View {
+    @Environment(Almacen.self) private var a
+    let e: DiagnosticoFin.Estrategia
+    let hz: String
+    var body: some View {
+        let _ = a.version
+        let pp = PlanPasos.leer()
+        let hechos = pp.pasos(e.eid), n = e.pasos.indices.filter { hechos.contains($0) }.count, lista = n > 0 && n == e.pasos.count
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(e.titulo).font(.subheadline.weight(.semibold))
+                Spacer()
+                Text(hz).font(.caption2.weight(.semibold)).padding(.horizontal, 8).padding(.vertical, 2).background(Tema.burdeosSuave, in: Capsule())
+            }
+            Text(e.por).font(.subheadline)
+            if !e.eid.isEmpty && !e.pasos.isEmpty {
+                HStack { ProgressView(value: Double(n), total: Double(e.pasos.count)).tint(Tema.ok); Text(lista ? L("plan_hecha") : L("plan_pasos_de", n, e.pasos.count)).font(.caption2).foregroundStyle(lista ? Tema.ok : Tema.tintaSuave) }
+            }
+            ForEach(Array(e.pasos.enumerated()), id: \.offset) { i, p in
+                let si = hechos.contains(i)
+                Button { if !e.eid.isEmpty { pp.conPaso(e.eid, i, !si) } } label: {
+                    HStack(alignment: .top, spacing: 10) {
+                        Image(systemName: si ? "checkmark.square.fill" : "square").font(.body).foregroundStyle(si ? Tema.ok : Tema.tintaSuave)
+                        Text(p).font(.subheadline).strikethrough(si).foregroundStyle(si ? Tema.tintaSuave : Tema.tinta).multilineTextAlignment(.leading)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 32, alignment: .leading).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain).accessibilityAddTraits(si ? .isSelected : [])
+            }
+            (Text(D.ui("funciona") + " ").bold() + Text(e.mide)).font(.caption)
+            if !e.compromiso.isEmpty {
+                (Text(D.ui("tuCompromiso") + " ").bold() + Text(e.compromiso)).font(.caption)
+                if let f = pp.comp(e.eid) { Label(L("plan_comp_ok", Fecha.de(f)?.formatted(.dateTime.day().month(.abbreviated)) ?? f), systemImage: "checkmark").font(.caption.weight(.semibold)).foregroundStyle(Tema.ok) }
+            }
+            if !e.eid.isEmpty {
+                HStack(spacing: 8) {
+                    if !e.compromiso.isEmpty {
+                        if pp.comp(e.eid) != nil { Button(L("plan_quitar_comp")) { pp.conComp(e.eid, nil) }.buttonStyle(.bordered) }
+                        else { Button(L("plan_comprometo")) { pp.conComp(e.eid, Fecha.iso()) }.buttonStyle(.borderedProminent).tint(Tema.burdeos).foregroundStyle(Tema.sobreColor) }
+                    }
+                    NavigationLink {
+                        switch e.k { case "gastar": TopesPlanVista(); case "deber": DeudasVista(); default: MetasFinVista() }
+                    } label: { Text(L(e.k == "gastar" ? "plan_ir_topes" : e.k == "deber" ? "plan_ir_deudas" : "plan_ir_metas")) }
+                    .buttonStyle(.bordered)
+                }
+                .font(.subheadline)
+            }
+            Text(D.ui("fuente") + " " + e.fuente).font(.caption2).foregroundStyle(Tema.tintaSuave)
+        }
+        .padding(.vertical, 4)
     }
 }

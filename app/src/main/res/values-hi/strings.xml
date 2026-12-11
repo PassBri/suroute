@@ -391,7 +391,7 @@
     <string name="dias_objetivo">महीने में लक्ष्य दिन: %1$d</string>
     <string name="dias_objetivo_ayuda">आप जो भी दिन टिक करेंगे वह इस लक्ष्य और पूरे झरने में प्रगति जोड़ेगा।</string>
     <string name="plan_titulo">शिखर प्लान</string>
-    <string name="plan_ayuda">पहले कदम जोड़ें। आप उन्हें कार्य बैंक से ले सकते हैं।</string>
+    <string name="plan_ayuda">हर कदम करते ही उस पर निशान लगाएँ: आपकी प्रगति सहेजी जाती है और रिपोर्ट में आती है। «मैं वादा करता हूँ» से वादा स्वीकार करें, दूसरा बटन आपको टूल तक ले जाता है।</string>
     <string name="nueva_accion">नया कार्य</string>
     <string name="banco_acciones">कार्य बैंक</string>
     <string name="meta_creada_texto">यह अब आपके झरने में है। इसे रोज़ आज में टिक करें और अपनी चोटी को बढ़ते देखें।</string>
@@ -2522,7 +2522,7 @@
     <string name="submeta_ganado">पूरा हुआ चिह्नित करें</string>
     <string name="submeta_sincro">आपके कम्पास से सिंक: पहले 8 उसके कदम हैं।</string>
     <string name="plan_accion">कार्य योजना</string>
-    <string name="plan_hechos">%2$d में से %1$d पूरे</string>
+    <string name="plan_hechos">%2$d में से %1$d कदम पूरे</string>
     <string name="plan_vacio">अभी कोई कदम नहीं। इस लक्ष्य के लिए जितने चाहिए उतने जोड़ें।</string>
     <string name="plan_guarda_meta">कार्य योजना शुरू करने के लिए लक्ष्य सहेजें।</string>
     <string name="foco_mes_titulo">%2$s में मैं %1$d के कौन-से लक्ष्यों पर काम करूँ?</string>
@@ -4549,4 +4549,13 @@
     <string name="alb_ed_portada">कवर</string>
     <string name="alb_ed_hojear">पत्रिका की तरह पलटें</string>
     <string name="alb_ed_guardado">बदलाव सहेजे जाते हैं और पन्ना अपडेट होता है।</string>
+    <string name="plan_pasos_de">%2$d में से %1$d कदम</string>
+    <string name="plan_hecha">हो गया! सारे कदम पूरे</string>
+    <string name="plan_comprometo">मैं वादा करता हूँ</string>
+    <string name="plan_quitar_comp">मेरा वादा हटाएँ</string>
+    <string name="plan_comp_ok">आपने %1$s को वादा किया</string>
+    <string name="plan_ir_topes">मेरी सीमाएँ तय करें</string>
+    <string name="plan_ir_metas">मेरे लक्ष्य</string>
+    <string name="plan_ir_deudas">कर्ज़ से निकलें पर जाएँ</string>
+    <string name="plan_hecho_toast">कदम पूरा। शिखर की ओर एक कदम और!</string>
 </resources>

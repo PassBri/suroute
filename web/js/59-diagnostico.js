@@ -338,10 +338,30 @@
 ⟦metas⟧      ${e.metas.length ? `<${h}>Tus metas financieras</${h}><div class="dx-tabla"><table><thead><tr><th>Meta</th><th class="n">Avance</th><th class="n">Aporte que pide</th><th>Estado</th></tr></thead><tbody>${e.metas.map(m => `<tr><th>${esc(m.nombre)}</th><td class="n">${Math.round(m.pct * 100)} %</td><td class="n">${m.irreal ? "—" : m.aporteMes ? plata(Math.ceil(m.aporteMes)) + "/mes" : "—"}</td><td>${m.irreal ? "Fecha irreal: ponle una nueva" : ({ lograda: "¡Lograda!", atiempo: "Vas a tiempo", atrasada: "Atrasada", vencida: "Se pasó la fecha", sinfecha: "Sin fecha" })[m.estado]}</td></tr>`).join("")}</tbody></table></div>
         <p class="dx-ayuda">${e.metas.some(m => m.irreal) ? "Las metas con fecha irreal piden todo de una vez y no se cuentan: muévelas a una fecha alcanzable. " : ""}${e.aporteMetas ? (e.aporteMetas <= e.margen ? `Tus metas piden ${plata(Math.round(e.aporteMetas))} al mes y tu margen (ahorro + lo libre) es de ${plata(Math.round(e.margen))}: caben.` : `Tus metas piden ${plata(Math.round(e.aporteMetas))} al mes, pero tu margen es de ${plata(Math.round(e.margen))}: ajusta fechas o prioriza una.`) : ""}</p>` : ""}`; })()}
 ⟦plan⟧      ${(() => { const e = d.extra, H = { 1: "Este mes", 3: "En los próximos 3 meses", 12: "En los próximos 12 meses" };
-        const plan = e.estrategias.filter(([, xs]) => xs.length).map(([hz, xs]) => `<div class="dx-hz"><h5>${H[hz]}</h5>${xs.map(x => `<article class="dx-est">
-          <header><b>${esc(x.titulo)}</b><span class="dx-dimchip">${esc(x.rub || window.finContenido?.DIMS[x.dim] || "")}</span></header>
-          <p class="dx-por">${x.por}</p><ol class="dx-pasos">${x.pasos.map(p => `<li><span class="dx-caja"></span>${p}</li>`).join("")}</ol>
-          <p class="dx-mide"><b>Sabrás que funciona cuando:</b> ${x.mide}</p>${x.compromiso?.texto ? `<p class="dx-mide"><b>Tu compromiso:</b> ${esc(x.compromiso.texto)}</p>` : ""}<p class="dx-fuente">Fuente: ${esc(x.fuente)}</p></article>`).join("")}</div>`).join("");
+        // Cada paso se marca al hacerlo (se guarda en fin#planpasos); el compromiso se acepta con un toque y la estrategia lleva a su herramienta
+        const pp = window.planPasos?.() || {}, todasEst = e.estrategias.flatMap(([, xs]) => xs);
+        const nPasos = todasEst.reduce((a, x) => a + x.pasos.length, 0), nHechos = todasEst.reduce((a, x) => a + x.pasos.filter((_, i) => (pp[x.id] || []).includes(i)).length, 0);
+        const IR = { gastar: ["topes", "Programar mis topes"], ahorrar: ["metasfin", "Ir a mis metas"], deber: ["deudas", "Ir a Salir de deudas"], crecer: ["metasfin", "Ir a mis metas"] };
+        const fechaC = f => deIso(f).toLocaleDateString("es", { day: "numeric", month: "short" });
+        const HC = { 1: "Este mes", 3: "En 3 meses", 12: "En 12 meses" };
+        const tarjeta = (x, hz) => { const hechos = pp[x.id] || [], n = x.pasos.filter((_, i) => hechos.includes(i)).length, lista = n === x.pasos.length && n > 0, comp = pp["c:" + x.id], ir = IR[x.dim];
+          return `<article class="dx-est${lista ? " lista" : ""}">
+          <header><b>${esc(x.titulo)}</b><span class="dx-hzchip dx-hz${hz}">${HC[hz]}</span></header>
+          <p class="dx-por">${x.por}</p>
+          ${pdf ? "" : `<div class="dx-avance" aria-hidden="true"><span class="dx-avance-riel"><i style="width:${x.pasos.length ? n / x.pasos.length * 100 : 0}%"></i></span><small>${lista ? "¡Hecha! Todos los pasos listos" : `${n} de ${x.pasos.length} pasos`}</small></div>`}
+          <ol class="dx-pasos">${x.pasos.map((p, i) => pdf ? `<li><span class="dx-caja${hechos.includes(i) ? " si" : ""}"></span>${p}</li>`
+            : `<li><label class="dx-paso"><input type="checkbox" data-acc-change="planPaso" data-arg="${esc(x.id)}|${i}" ${hechos.includes(i) ? "checked" : ""}><span>${p}</span></label></li>`).join("")}</ol>
+          <p class="dx-mide"><b>Sabrás que funciona cuando:</b> ${x.mide}</p>${x.compromiso?.texto ? `<p class="dx-mide"><b>Tu compromiso:</b> ${esc(x.compromiso.texto)}${comp ? ` <span class="dx-comp-ok">✓ Te comprometiste el ${fechaC(comp)}</span>` : ""}</p>` : ""}
+          ${pdf ? "" : `<div class="dx-est-acc">${x.compromiso?.texto ? `<button class="btn mini${comp ? "" : " lleno"}" data-acc="planComp" data-arg="${esc(x.id)}">${comp ? "Quitar mi compromiso" : "Me comprometo"}</button>` : ""}${ir ? `<button class="btn mini" data-sel="${ir[0]}">${ir[1]}</button>` : ""}</div>`}
+          <p class="dx-fuente">Fuente: ${esc(x.fuente)}</p></article>`; };
+        // Ordenadas según la rúbrica: por dimensión, de la más débil a la más fuerte (como los escalones); dentro, de lo de este mes a lo del año
+        const NVp = ["solida", "estable", "fragil", "vulnerable"], NTp = ["Sólida", "Estable", "Frágil", "Vulnerable"];
+        const conHz = e.estrategias.flatMap(([hz, xs]) => xs.map(x => [hz, x]));
+        const ordenDims = e.ruta.escalones.map(g => g.k).concat([...new Set(conHz.map(([, x]) => x.dim))].filter(k => !e.ruta.escalones.some(g => g.k === k)));
+        const plan = ordenDims.map(k => { const xs = conHz.filter(([, x]) => x.dim === k).sort((a, b) => a[0] - b[0]); if (!xs.length) return "";
+          const g = e.ruta.escalones.find(y => y.k === k), nombre = g?.t || window.finContenido?.DIMS[k] || k;
+          return `<section class="dx-pdim"><header><b>${esc(nombre)}</b>${g ? `<span class="dx-nv dx-${NVp[g.idx]}">${NTp[g.idx]}</span><small>${g.p} / 100${g.idx ? ` · meta: ${NTp[g.idx - 1]}` : " · mantente"}</small>` : ""}</header>
+            ${xs.map(([hz, x]) => tarjeta(x, hz)).join("")}</section>`; }).join("");
         const r2 = e.ruta, NV = ["solida", "estable", "fragil", "vulnerable"], NT = ["Sólida", "Estable", "Frágil", "Vulnerable"];
         // El escalón de ahora: el primero que falta en la dimensión más débil
         const primero = r2.escalones.flatMap(g => g.pasos.flatMap(p => p.items)).find(x => !x.ok) || r2.cumbre.find(x => !x.ok);
@@ -353,7 +373,8 @@
         const cumbre = r2.cumbre.length ? `<section class="dx-re"><header><b>La cumbre: libertad financiera</b></header><p class="dx-ayuda">Hoy tus ingresos pasivos son ${plata(Math.round(r2.pasivoM))} al mes${r2.vidaM ? ` (${P(Math.min(1, r2.pasivoM / r2.vidaM))} de tu costo de vida sin cuotas de deuda)` : ""}. Los tiempos suponen que lo invertido rinde un 4 % al año por encima de la inflación.</p><ol class="dx-escalera">${r2.cumbre.map(item).join("")}</ol></section>` : "";
         return `<${h}>Tus escalones según la rúbrica ${pdf ? "" : window.botonEditarEscalones?.() || ""}</${h}><p class="dx-ayuda">Cada escalón es un criterio de la rúbrica de evaluación: cuando cumples los de un nivel, esa dimensión sube. Empiezan por tu dimensión más débil. Tu puntaje hoy: <b>${r2.isf} de 100${r2.nivTxt ? ` (${r2.nivTxt})` : ""}</b>.</p>
       <div class="dx-res">${grupos}${cumbre}</div>
-      <${h}>Plan de acción: tus estrategias</${h}><p class="dx-ayuda">Elegidas según el nivel de cada dimensión en la rúbrica, empezando por la más débil. Cada una trae sus pasos, cómo saber que funciona y su compromiso.</p>${plan}
+      <${h}>Plan de acción: tus estrategias</${h}><p class="dx-ayuda">Ordenadas como la rúbrica: cada dimensión con su nivel de hoy, empezando por la más débil, y dentro de ella lo de este mes primero. ${pdf ? "Cada una trae sus pasos, cómo saber que funciona y su compromiso." : "Marca cada paso cuando lo hagas: tu avance se guarda y sale en el informe. Con «Me comprometo» aceptas el compromiso, y el botón de al lado te lleva a la herramienta para hacerlo."}</p>
+      ${nPasos ? `<div class="dx-plan-res"><b>${nHechos} de ${nPasos}</b><span>pasos hechos</span><span class="dx-avance-riel"><i style="width:${nHechos / nPasos * 100}%"></i></span></div>` : ""}${plan}
       <h5 class="dx-sub">Tu patrimonio neto: si sigues igual o si sigues el plan</h5>
       <div class="dx-tabla"><table><thead><tr><th>Dentro de</th><th class="n">Si sigues igual</th><th class="n">Si sigues el plan</th><th class="n">Diferencia</th></tr></thead><tbody>
         <tr><th>Hoy</th><td class="n">${plata(Math.round(d.r.neto))}</td><td class="n">${plata(Math.round(d.r.neto))}</td><td class="n">—</td></tr>
@@ -375,3 +396,20 @@
     return html.trim() ? `<div class="dx${pdf ? " dx-pdf" : ""}">${html}</div>` : "";
   };
 })();
+
+/* ---------- Plan de acción interactivo: pasos hechos y compromisos aceptados (fin#planpasos, igual en Android e iPhone) ---------- */
+window.planPasos = () => { try { return JSON.parse(respuesta("fin#planpasos") || "{}") || {}; } catch { return {}; } };
+const guardarPlanPasos = o => responder(ASC.WB, "fin#planpasos", Object.keys(o).length ? JSON.stringify(o) : "");
+Object.assign(ACC, {
+  planPaso(el, arg) {
+    const [id, i] = arg.split("|"), o = planPasos(), xs = new Set(o[id] || []);
+    if (el.checked) xs.add(Number(i)); else xs.delete(Number(i));
+    if (xs.size) o[id] = [...xs].sort((a, b) => a - b); else delete o[id];
+    guardarPlanPasos(o); if (el.checked) toast("Paso hecho. ¡Un paso más hacia la cumbre!"); pintarDetalle();
+  },
+  planComp(_, id) {
+    const o = planPasos(), k = "c:" + id;
+    if (o[k]) delete o[k]; else o[k] = iso(hoyFecha());
+    guardarPlanPasos(o); toast(o[k] ? "Compromiso aceptado: lo verás marcado aquí y en tu informe" : "Quitaste tu compromiso"); pintarDetalle();
+  },
+});

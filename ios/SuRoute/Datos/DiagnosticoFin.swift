@@ -31,7 +31,7 @@ enum DiagnosticoFin {
     struct FilaDeuda: Identifiable { let nombre: String; let buena: Bool; let saldo, tasa, cuota, intMes: Double; let libreEn: String?; var id: String { nombre } }
     struct InfoDeudas { let total, intMes: Double; let filas: [FilaDeuda]; let nota: String }
     struct FilaMeta: Identifiable { let nombre: String; let avance: Double; let aporte, estado: String; var id: String { nombre } }
-    struct Estrategia: Identifiable { let titulo, dim, por: String; let pasos: [String]; let mide, fuente: String; var rub = "", compromiso = "", k = ""; var id: String { titulo } }
+    struct Estrategia: Identifiable { let titulo, dim, por: String; let pasos: [String]; let mide, fuente: String; var rub = "", compromiso = "", k = "", eid = ""; var id: String { titulo } }
     /** Los escalones de una dimensión de la rúbrica: su nivel hoy y los criterios de cada nivel que le falta. */
     struct GrupoEsc: Identifiable { let t: String; let idx, p: Int; let pasos: [(Int, [Escalon])]; var k = ""; var id: String { t } }
     struct Hito: Identifiable { let fecha, txt, cuando: String; var id: String { fecha + txt } }
@@ -276,7 +276,7 @@ enum DiagnosticoFin {
         let elegidas = [1, 3, 12].map { h in Array(ests.filter { Int(num($0, "h")) == h }.prefix(3)) }
         let planAccion = zip([1, 3, 12], ["hz1", "hz3", "hz12"]).enumerated().map { i, hk in (ui(hk.1), elegidas[i].map { e in
             Estrategia(titulo: e["titulo"] as? String ?? "", dim: s("dimsCorto", dimDe(e)), por: llenar(e["por"] as? String ?? "", vars),
-                       pasos: (e["pasos"] as? [String] ?? []).map { llenar($0, vars) }, mide: llenar(e["mide"] as? String ?? "", vars), fuente: e["fuente"] as? String ?? "", rub: rub(e), compromiso: comp(e), k: dimDe(e)) }) }.filter { !$0.1.isEmpty }
+                       pasos: (e["pasos"] as? [String] ?? []).map { llenar($0, vars) }, mide: llenar(e["mide"] as? String ?? "", vars), fuente: e["fuente"] as? String ?? "", rub: rub(e), compromiso: comp(e), k: dimDe(e), eid: e["id"] as? String ?? "") }) }.filter { !$0.1.isEmpty }
         // Los compromisos salen de las estrategias elegidas (cada una trae el suyo); siempre cierra la revisión
         let vistas = Set(elegidas.flatMap { $0 }.compactMap { $0["id"] as? String })
         var conComp = ests.filter { vistas.contains($0["id"] as? String ?? "") && $0["compromiso"] is [String: Any] }.prefix(5).map { $0 }

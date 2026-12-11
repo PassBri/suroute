@@ -391,7 +391,7 @@
     <string name="dias_objetivo">Dias-alvo no mês: %1$d</string>
     <string name="dias_objetivo_ayuda">Cada dia que você marcar soma progresso a esta meta e a toda a cascata.</string>
     <string name="plan_titulo">Plano Cume</string>
-    <string name="plan_ayuda">Adicione os primeiros passos. Você pode pegá-los do banco de ações.</string>
+    <string name="plan_ayuda">Marque cada passo ao fazê-lo: seu avanço é salvo e aparece no relatório. Com «Eu me comprometo» você aceita o compromisso, e o outro botão leva à ferramenta.</string>
     <string name="nueva_accion">Nova ação</string>
     <string name="banco_acciones">Banco de ações</string>
     <string name="meta_creada_texto">Ela já está na sua cascata. Marque-a todo dia em Hoje e veja seu cume crescer.</string>
@@ -2522,7 +2522,7 @@
     <string name="submeta_ganado">Marcar como conquistado</string>
     <string name="submeta_sincro">Sincronizada com sua Bússola: as 8 primeiras são seus passos.</string>
     <string name="plan_accion">Plano de ação</string>
-    <string name="plan_hechos">%1$d de %2$d feitos</string>
+    <string name="plan_hechos">%1$d de %2$d passos feitos</string>
     <string name="plan_vacio">Ainda sem passos. Adicione os que precisar para alcançar esta meta.</string>
     <string name="plan_guarda_meta">Salve a meta para começar seu plano de ação.</string>
     <string name="foco_mes_titulo">Quais metas de %1$d trabalho em %2$s?</string>
@@ -4549,4 +4549,13 @@
     <string name="alb_ed_portada">Capa</string>
     <string name="alb_ed_hojear">Folhear como revista</string>
     <string name="alb_ed_guardado">As mudanças são salvas e a página se atualiza.</string>
+    <string name="plan_pasos_de">%1$d de %2$d passos</string>
+    <string name="plan_hecha">Feita! Todos os passos prontos</string>
+    <string name="plan_comprometo">Eu me comprometo</string>
+    <string name="plan_quitar_comp">Remover meu compromisso</string>
+    <string name="plan_comp_ok">Você se comprometeu em %1$s</string>
+    <string name="plan_ir_topes">Programar meus limites</string>
+    <string name="plan_ir_metas">Ir às minhas metas</string>
+    <string name="plan_ir_deudas">Ir a Sair das dívidas</string>
+    <string name="plan_hecho_toast">Passo feito. Mais um passo rumo ao cume!</string>
 </resources>

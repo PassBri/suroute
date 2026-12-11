@@ -46,6 +46,16 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.rutaalacima.app.domain.model.Cuentas
+import com.rutaalacima.app.R
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextDecoration
 import com.rutaalacima.app.domain.model.DiagnosticoFin
 import com.rutaalacima.app.domain.model.Salud
 import com.rutaalacima.app.ui.components.RutaCard
@@ -223,8 +233,9 @@ fun FichaIndicador(i: Salud.Indicador, valor: String, r: Salud.Resultado, plata:
     Text(t, style = MaterialTheme.typography.bodyMedium) }
 
 /** El diagnóstico completo, debajo de los indicadores de salud financiera. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun DiagnosticoCard(r: Salud.Resultado, libro: Libro, anio: Int?, plata: (Double) -> String) {
+fun DiagnosticoCard(r: Salud.Resultado, libro: Libro, anio: Int?, plata: (Double) -> String, onPlan: (String) -> Unit = {}, irDim: ((String) -> Unit)? = null) {
     val tx = rememberTextosDx() ?: return
     val ctx = LocalContext.current
     val d = remember(libro, anio, tx) { diagnosticoDe(ctx, tx, r, libro, anio, plata) } ?: return
@@ -389,17 +400,65 @@ fun DiagnosticoCard(r: Salud.Resultado, libro: Libro, anio: Int?, plata: (Double
             d.cumbre.forEach { EscItem(it, tx) }
         }
         // Plan de acción: estrategias elegidas por el nivel de su dimensión, cada una con su compromiso
-        Subtitulo(tx.ui("hPlan"), tx.ui("ayudaPlan2"))
-        d.plan.forEach { (hz, xs) ->
-            Text(hz, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleSmall.copy(fontFamily = FontFamily.Serif), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
-            xs.forEach { e -> Caja {
-                Text(e.titulo, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                Text(e.rub.ifBlank { e.dim }, Modifier.clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 8.dp, vertical = 2.dp),
-                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
+        // Plan interactivo (igual que la web): cada paso se marca al hacerlo y el compromiso se acepta con un toque (fin#planpasos)
+        val pp = remember(libro.respuestas["fin#planpasos"]) { PlanPasos.leer(libro.respuestas["fin#planpasos"]) }
+        Subtitulo(tx.ui("hPlan"), stringResource(R.string.plan_ayuda))
+        val todasEst = d.plan.flatMap { it.second }
+        val nPasos = todasEst.sumOf { it.pasos.size }; val nHechos = todasEst.sumOf { e -> e.pasos.indices.count { it in pp.pasos(e.id) } }
+        if (nPasos > 0) Row(Modifier.fillMaxWidth().padding(top = 6.dp).clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainer).padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.plan_hechos, nHechos, nPasos), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.width(12.dp))
+            LinearProgressIndicator(progress = { nHechos / nPasos.toFloat() }, Modifier.weight(1f).height(6.dp).clip(RoundedCornerShape(3.dp)), color = ST_OK, trackColor = MaterialTheme.colorScheme.surfaceContainerHighest, drawStopIndicator = {}, gapSize = 0.dp)
+        }
+        val ctxPlan = LocalContext.current
+        // Ordenadas como la rúbrica: por dimensión, de la más débil a la más fuerte (como los escalones); dentro, lo de este mes primero
+        val conHz = d.plan.flatMap { (hz, xs) -> xs.map { hz to it } }
+        val ordenDims = d.escGrupos.map { it.k } + conHz.map { it.second.k }.distinct().filter { k -> d.escGrupos.none { it.k == k } }
+        val nivelesPlan = tx.lista("niveles")
+        ordenDims.forEach { kDim ->
+            val xs = conHz.filter { it.second.k == kDim }
+            if (xs.isEmpty()) return@forEach
+            val g = d.escGrupos.firstOrNull { it.k == kDim }
+            Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(g?.t ?: xs.first().second.dim, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall.copy(fontFamily = FontFamily.Serif), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+                g?.let { Text("${nivelesPlan.getOrElse(it.idx) { "" }} · ${it.p} / 100", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }
+            xs.forEach { (hz, e) -> Caja {
+                val hechos = pp.pasos(e.id); val n = e.pasos.indices.count { it in hechos }; val lista = n > 0 && n == e.pasos.size
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(e.titulo, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    Text(hz, Modifier.clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 8.dp, vertical = 2.dp),
+                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
+                }
                 Text(e.por, style = MaterialTheme.typography.bodyMedium)
-                e.pasos.forEach { Paso(it) }
+                if (e.id.isNotBlank() && e.pasos.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
+                    LinearProgressIndicator(progress = { n / e.pasos.size.toFloat() }, Modifier.weight(1f).height(6.dp).clip(RoundedCornerShape(3.dp)), color = ST_OK, trackColor = MaterialTheme.colorScheme.surfaceContainerHighest, drawStopIndicator = {}, gapSize = 0.dp)
+                    Spacer(Modifier.width(10.dp))
+                    Text(if (lista) stringResource(R.string.plan_hecha) else stringResource(R.string.plan_pasos_de, n, e.pasos.size), style = MaterialTheme.typography.labelSmall, color = if (lista) ST_OK else MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                e.pasos.forEachIndexed { i, t ->
+                    if (e.id.isBlank()) Paso(t)
+                    else Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).toggleable(i in hechos, role = Role.Checkbox) { si ->
+                        onPlan(pp.conPaso(e.id, i, si)); if (si) com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(ctxPlan.getString(R.string.plan_hecho_toast)) }.padding(vertical = 2.dp), verticalAlignment = Alignment.Top) {
+                        Checkbox(i in hechos, null, colors = CheckboxDefaults.colors(checkedColor = ST_OK))
+                        Text(t, Modifier.padding(top = 12.dp).weight(1f), style = MaterialTheme.typography.bodyMedium, color = if (i in hechos) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                            textDecoration = if (i in hechos) TextDecoration.LineThrough else null)
+                    }
+                }
                 Parrafo(tx.ui("funciona"), e.mide)
-                if (e.compromiso.isNotBlank()) Parrafo(tx.ui("tuCompromiso"), e.compromiso)
+                if (e.compromiso.isNotBlank()) {
+                    Parrafo(tx.ui("tuCompromiso"), e.compromiso)
+                    pp.comp(e.id)?.let { f -> Text("✓ " + stringResource(R.string.plan_comp_ok, runCatching { java.time.LocalDate.parse(f).format(java.time.format.DateTimeFormatter.ofPattern("d MMM", java.util.Locale.getDefault())) }.getOrDefault(f)),
+                        style = MaterialTheme.typography.labelMedium, color = ST_OK, fontWeight = FontWeight.SemiBold) }
+                }
+                if (e.id.isNotBlank()) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (e.compromiso.isNotBlank()) {
+                        val ya = pp.comp(e.id) != null
+                        if (ya) OutlinedButton(onClick = { onPlan(pp.conComp(e.id, null)) }) { Text(stringResource(R.string.plan_quitar_comp)) }
+                        else Button(onClick = { onPlan(pp.conComp(e.id, java.time.LocalDate.now().toString())) }) { Text(stringResource(R.string.plan_comprometo)) }
+                    }
+                    irDim?.let { ir -> OutlinedButton(onClick = { ir(e.k) }) { Text(stringResource(when (e.k) { "gastar" -> R.string.plan_ir_topes; "deber" -> R.string.plan_ir_deudas; else -> R.string.plan_ir_metas })) } }
+                }
                 Text("${tx.ui("fuente")} ${e.fuente}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             } }
         }
@@ -431,4 +490,19 @@ fun DiagnosticoCard(r: Salud.Resultado, libro: Libro, anio: Int?, plata: (Double
 @Composable private fun nombreInd(k: String): String {
     val ctx = LocalContext.current
     val id = ctx.resources.getIdentifier("cu_ind_$k", "string", ctx.packageName); return if (id != 0) ctx.getString(id) else k
+}
+
+/** Pasos hechos y compromisos aceptados del plan de acción: {"<estrategia>": [pasos], "c:<estrategia>": "aaaa-mm-dd"} (igual que la web). */
+class PlanPasos(private val o: Map<String, kotlinx.serialization.json.JsonElement>) {
+    fun pasos(id: String): Set<Int> = (o[id] as? kotlinx.serialization.json.JsonArray)?.mapNotNull { (it as? kotlinx.serialization.json.JsonPrimitive)?.content?.toIntOrNull() }?.toSet().orEmpty()
+    fun comp(id: String): String? = (o["c:$id"] as? kotlinx.serialization.json.JsonPrimitive)?.content
+    private fun texto(m: Map<String, kotlinx.serialization.json.JsonElement>) = if (m.isEmpty()) "" else kotlinx.serialization.json.JsonObject(m).toString()
+    fun conPaso(id: String, i: Int, si: Boolean): String {
+        val xs = pasos(id).toMutableSet().apply { if (si) add(i) else remove(i) }.sorted()
+        val m = o.toMutableMap(); if (xs.isEmpty()) m.remove(id) else m[id] = kotlinx.serialization.json.JsonArray(xs.map { kotlinx.serialization.json.JsonPrimitive(it) }); return texto(m)
+    }
+    fun conComp(id: String, fecha: String?): String { val m = o.toMutableMap(); if (fecha == null) m.remove("c:$id") else m["c:$id"] = kotlinx.serialization.json.JsonPrimitive(fecha); return texto(m) }
+    companion object {
+        fun leer(v: String?): PlanPasos = PlanPasos(runCatching { kotlinx.serialization.json.Json.parseToJsonElement(v.orEmpty()) as kotlinx.serialization.json.JsonObject }.getOrNull() ?: emptyMap())
+    }
 }

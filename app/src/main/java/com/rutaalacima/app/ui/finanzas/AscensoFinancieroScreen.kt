@@ -484,6 +484,8 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
         poner("fin#topes", Cuentas.escribirTopes(m))
     }
     /** Detector de fugas: la persona marca en la lista qué es fuga y qué no (manda sobre la regla). */
+    /** El plan de acción interactivo (fin#planpasos, igual que la web): pasos hechos y compromisos aceptados. */
+    fun planPasos(v: String) = poner("fin#planpasos", v)
     fun marcarFuga(clave: String, esFuga: Boolean) {
         val m = com.rutaalacima.app.domain.model.Fugas.leerMarcas(libro.value.respuestas["fin#fugasmarca"]).toMutableMap(); m[clave] = esFuga
         poner("fin#fugasmarca", com.rutaalacima.app.domain.model.Fugas.escribirMarcas(m))
@@ -907,7 +909,7 @@ fun AscensoFinancieroScreen(inicial: String?, onBack: () -> Unit, onAprende: () 
                         NivelCuentas.TopesN -> item(key = "topes-solo") { TopesPlanPantalla(libro, plata, vm) }
                         NivelCuentas.Plan90N -> item(key = "plan90-solo") { Plan90Pantalla(libro, plata, vm) }
                         NivelCuentas.EsperaN -> item(key = "espera-solo") { EsperaPantalla(libro, plata, vm) }
-                        is NivelCuentas.SaludN -> saludNivel(n.a, libro, plata, ir)
+                        is NivelCuentas.SaludN -> saludNivel(n.a, libro, plata, ir) { vm.planPasos(it) }
                         is NivelCuentas.RegistroN -> registro(n, libro, plata, ir)
                         NivelCuentas.GraficaN -> item(key = "grafica-sola") { if (libro.dias.isEmpty()) RutaCard { Text(stringResource(R.string.gr_vacia), style = MaterialTheme.typography.bodyMedium) } else GraficaAscensoCard(libro, plata) }
                     }

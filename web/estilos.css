@@ -7638,3 +7638,30 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
   .alb-ed:not(.con-sel) .alb-ed-vacio { padding: 10px; } .alb-ed:not(.con-sel) .alb-ed-vacio svg { display: none; }
   .alb-ed-herr { width: 100%; } .alb-ed-sel span { display: none; }
 }
+
+/* Plan de acción interactivo */
+.dx-paso { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; min-height: 32px; padding: 3px 0; }
+.dx-paso input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ok); flex: none; cursor: pointer; }
+.dx-paso input:checked + span { color: var(--tinta-suave); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--tinta) 35%, transparent); }
+.dx-caja.si { background: var(--ok); border-color: var(--ok); }
+.dx-avance { display: flex; align-items: center; gap: 10px; }
+.dx-avance small { font-size: 12.5px; color: var(--tinta-suave); white-space: nowrap; }
+.dx-avance-riel { flex: 1; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--tinta) 9%, transparent); overflow: hidden; display: block; }
+.dx-avance-riel i { display: block; height: 100%; border-radius: 3px; background: var(--ok); transition: width .3s cubic-bezier(.2, 0, 0, 1); }
+.dx-est.lista { border-color: color-mix(in srgb, var(--ok) 45%, var(--linea)); background: color-mix(in srgb, var(--ok) 5%, transparent); }
+.dx-est-acc { display: flex; flex-wrap: wrap; gap: 8px; }
+.dx-comp-ok { color: var(--ok); font-weight: 600; white-space: nowrap; }
+.dx-plan-res { display: grid; grid-template-columns: auto auto minmax(80px, 1fr); gap: 8px; align-items: center; padding: 10px 14px; border-radius: 14px; background: var(--hoja-2); margin-bottom: 10px; font-size: 13.5px; }
+.dx-plan-res b { font-size: 16px; font-variant-numeric: tabular-nums; } .dx-plan-res span:first-of-type { color: var(--tinta-suave); }
+@media (prefers-reduced-motion: reduce) { .dx-avance-riel i { transition: none; } }
+/* Plan de acción ordenado por la rúbrica: una sección por dimensión, con su nivel */
+.dx-pdim { border: 1px solid var(--linea); border-radius: 18px; padding: 14px; margin-bottom: 12px; display: grid; gap: 8px; }
+.dx-pdim > header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dx-pdim > header b { flex: 1; min-width: 160px; font: 600 16px/1.3 var(--font-titulo); }
+.dx-pdim > header small { color: var(--tinta-suave); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.dx-pdim .dx-est { margin-bottom: 0; }
+.dx-hzchip { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 99px; white-space: nowrap; }
+.dx-hz1 { background: color-mix(in srgb, var(--burdeos) 12%, transparent); color: var(--burdeos); }
+.dx-hz3 { background: color-mix(in srgb, var(--oro) 18%, transparent); color: var(--tinta); }
+.dx-hz12 { background: color-mix(in srgb, var(--tinta) 8%, transparent); color: var(--tinta-suave); }
+.dx-pdim .dx-est { border: 0; border-top: 1px solid var(--linea); border-radius: 0; padding: 12px 0 2px; background: transparent; } .dx-pdim .dx-est.lista { background: transparent; } .dx-pdim .dx-est.lista header b::after { content: " ✓"; color: var(--ok); }

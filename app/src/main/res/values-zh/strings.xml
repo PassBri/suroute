@@ -391,7 +391,7 @@
     <string name="dias_objetivo">本月目标天数：%1$d</string>
     <string name="dias_objetivo_ayuda">你打卡的每一天，都会为这个目标乃至整个瀑布增加进展。</string>
     <string name="plan_titulo">顶峰计划</string>
-    <string name="plan_ayuda">添加最初的几步。你可以从行动库中选取。</string>
+    <string name="plan_ayuda">每完成一步就勾选：进度会保存并出现在报告中。点“我承诺”接受承诺，另一个按钮带你去相应工具。</string>
     <string name="nueva_accion">新行动</string>
     <string name="banco_acciones">行动库</string>
     <string name="meta_creada_texto">它已经在你的瀑布里了。每天在「今天」里打卡，你就会看到你的山巅在长高。</string>
@@ -2522,7 +2522,7 @@
     <string name="submeta_ganado">标记为已达成</string>
     <string name="submeta_sincro">已与你的罗盘同步：前 8 个就是它的步骤。</string>
     <string name="plan_accion">行动计划</string>
-    <string name="plan_hechos">已完成 %1$d / %2$d</string>
+    <string name="plan_hechos">已完成 %1$d/%2$d 步</string>
     <string name="plan_vacio">还没有步骤。添加实现这个目标所需的任意步骤。</string>
     <string name="plan_guarda_meta">先保存目标，再开始它的行动计划。</string>
     <string name="foco_mes_titulo">%2$s 我要推进 %1$d 年的哪些目标？</string>
@@ -4549,4 +4549,13 @@
     <string name="alb_ed_portada">封面</string>
     <string name="alb_ed_hojear">像杂志一样翻阅</string>
     <string name="alb_ed_guardado">更改会保存，页面随之更新。</string>
+    <string name="plan_pasos_de">%2$d 步中完成 %1$d 步</string>
+    <string name="plan_hecha">完成！所有步骤都已完成</string>
+    <string name="plan_comprometo">我承诺</string>
+    <string name="plan_quitar_comp">取消我的承诺</string>
+    <string name="plan_comp_ok">你在 %1$s 作出承诺</string>
+    <string name="plan_ir_topes">设定我的上限</string>
+    <string name="plan_ir_metas">前往我的目标</string>
+    <string name="plan_ir_deudas">前往“摆脱债务”</string>
+    <string name="plan_hecho_toast">完成一步，离山顶又近一步！</string>
 </resources>

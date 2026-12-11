@@ -391,7 +391,7 @@
     <string name="dias_objetivo">الأيام المستهدفة في الشهر: %1$d</string>
     <string name="dias_objetivo_ayuda">كل يوم تعلّمه يضيف تقدّمًا لهذا الهدف ولكل الشلّال.</string>
     <string name="plan_titulo">خطة القمة</string>
-    <string name="plan_ayuda">أضف الخطوات الأولى. يمكنك أخذها من بنك الإجراءات.</string>
+    <string name="plan_ayuda">علّم كل خطوة عندما تنجزها: يُحفظ تقدمك ويظهر في التقرير. بزر «ألتزم» تقبل الالتزام، والزر الآخر يأخذك إلى الأداة.</string>
     <string name="nueva_accion">إجراء جديد</string>
     <string name="banco_acciones">بنك الإجراءات</string>
     <string name="meta_creada_texto">أصبح في شلّالك. علّم عليه كل يوم في «اليوم» وسترى قمّتك تكبر.</string>
@@ -2522,7 +2522,7 @@
     <string name="submeta_ganado">وضع علامة كمُنجز</string>
     <string name="submeta_sincro">متزامنة مع بوصلتك: أول 8 هي خطواتها.</string>
     <string name="plan_accion">خطة العمل</string>
-    <string name="plan_hechos">تم %1$d من %2$d</string>
+    <string name="plan_hechos">أنجزت %1$d من %2$d خطوات</string>
     <string name="plan_vacio">لا توجد خطوات بعد. أضف ما تحتاجه لتحقيق هذا الهدف.</string>
     <string name="plan_guarda_meta">احفظ الهدف لتبدأ خطة عمله.</string>
     <string name="foco_mes_titulo">ما أهداف %1$d التي أعمل عليها في %2$s؟</string>
@@ -4553,4 +4553,13 @@
     <string name="alb_ed_portada">الغلاف</string>
     <string name="alb_ed_hojear">تصفح كمجلة</string>
     <string name="alb_ed_guardado">تُحفَظ التغييرات وتتحدث الصفحة.</string>
+    <string name="plan_pasos_de">%1$d من %2$d خطوات</string>
+    <string name="plan_hecha">أُنجزت! كل الخطوات جاهزة</string>
+    <string name="plan_comprometo">ألتزم</string>
+    <string name="plan_quitar_comp">إلغاء التزامي</string>
+    <string name="plan_comp_ok">التزمت في %1$s</string>
+    <string name="plan_ir_topes">ضبط حدودي</string>
+    <string name="plan_ir_metas">إلى أهدافي</string>
+    <string name="plan_ir_deudas">إلى الخروج من الديون</string>
+    <string name="plan_hecho_toast">أُنجزت خطوة. خطوة أخرى نحو القمة!</string>
 </resources>

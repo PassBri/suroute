@@ -391,7 +391,7 @@
     <string name="dias_objetivo">Zieltage im Monat: %1$d</string>
     <string name="dias_objetivo_ayuda">Jeder Tag, den du abhakst, bringt dieses Ziel und die ganze Kaskade voran.</string>
     <string name="plan_titulo">Gipfel-Plan</string>
-    <string name="plan_ayuda">Füge die ersten Schritte hinzu. Du kannst sie aus dem Aktionskatalog übernehmen.</string>
+    <string name="plan_ayuda">Hake jeden Schritt ab, wenn du ihn machst: Dein Fortschritt wird gespeichert und erscheint im Bericht. Mit «Ich verpflichte mich» nimmst du die Verpflichtung an; der andere Knopf führt zum Werkzeug.</string>
     <string name="nueva_accion">Neue Aktion</string>
     <string name="banco_acciones">Aktionskatalog</string>
     <string name="meta_creada_texto">Es ist jetzt in deiner Kaskade. Hak es jeden Tag unter Heute ab und sieh deinen Gipfel wachsen.</string>
@@ -2522,7 +2522,7 @@
     <string name="submeta_ganado">Als geschafft markieren</string>
     <string name="submeta_sincro">Mit deinem Kompass synchron: Die ersten 8 sind seine Schritte.</string>
     <string name="plan_accion">Aktionsplan</string>
-    <string name="plan_hechos">%1$d von %2$d erledigt</string>
+    <string name="plan_hechos">%1$d von %2$d Schritten erledigt</string>
     <string name="plan_vacio">Noch keine Schritte. Füge so viele hinzu, wie du für dieses Ziel brauchst.</string>
     <string name="plan_guarda_meta">Speichere das Ziel, um seinen Aktionsplan zu beginnen.</string>
     <string name="foco_mes_titulo">Welche Ziele von %1$d bearbeite ich im %2$s?</string>
@@ -4549,4 +4549,13 @@
     <string name="alb_ed_portada">Titelseite</string>
     <string name="alb_ed_hojear">Wie ein Magazin blättern</string>
     <string name="alb_ed_guardado">Änderungen werden gespeichert und die Seite aktualisiert.</string>
+    <string name="plan_pasos_de">%1$d von %2$d Schritten</string>
+    <string name="plan_hecha">Erledigt! Alle Schritte fertig</string>
+    <string name="plan_comprometo">Ich verpflichte mich</string>
+    <string name="plan_quitar_comp">Meine Verpflichtung entfernen</string>
+    <string name="plan_comp_ok">Verpflichtet am %1$s</string>
+    <string name="plan_ir_topes">Meine Grenzen festlegen</string>
+    <string name="plan_ir_metas">Zu meinen Zielen</string>
+    <string name="plan_ir_deudas">Zu Raus aus den Schulden</string>
+    <string name="plan_hecho_toast">Schritt erledigt. Ein Schritt näher am Gipfel!</string>
 </resources>

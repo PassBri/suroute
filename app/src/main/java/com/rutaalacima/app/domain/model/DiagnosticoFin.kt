@@ -44,7 +44,7 @@ object DiagnosticoFin {
     data class FilaDeuda(val nombre: String, val buena: Boolean, val saldo: Double, val tasa: Double, val cuota: Double, val intMes: Double, val libreEn: String?)
     data class InfoDeudas(val total: Double, val intMes: Double, val intPct: Double, val cara: String?, val caraTasa: Double, val filas: List<FilaDeuda>, val nota: String)
     data class FilaMeta(val nombre: String, val avance: Double, val aporte: String, val estado: String)
-    data class Estrategia(val titulo: String, val dim: String, val por: String, val pasos: List<String>, val mide: String, val fuente: String, val rub: String = "", val compromiso: String = "", val k: String = "")
+    data class Estrategia(val titulo: String, val dim: String, val por: String, val pasos: List<String>, val mide: String, val fuente: String, val rub: String = "", val compromiso: String = "", val k: String = "", val id: String = "")
     /** Los escalones de una dimensión de la rúbrica: su nivel hoy y los criterios de cada nivel que le falta. */
     data class GrupoEsc(val t: String, val idx: Int, val p: Int, val pasos: List<Pair<Int, List<Escalon>>>, val k: String = "")
     data class Hito(val fecha: String, val txt: String, val cuando: String)
@@ -249,7 +249,7 @@ object DiagnosticoFin {
         val elegidas = listOf(1, 3, 12).associateWith { h -> estrategias.filter { it.num("h").toInt() == h }.take(3) }
         val planAccion = listOf(1, 3, 12).map { h -> hz.getValue(h) to elegidas.getValue(h).map { e ->
             Estrategia(e.str("titulo"), tx.s("dimsCorto", e.str("dim")), llenar(e.str("por"), vars), (e["pasos"] as? JsonArray)?.map { llenar(it.jsonPrimitive.content, vars) }.orEmpty(),
-                llenar(e.str("mide"), vars), e.str("fuente"), rub(e), comp(e), e.str("dim")) } }.filter { it.second.isNotEmpty() }
+                llenar(e.str("mide"), vars), e.str("fuente"), rub(e), comp(e), e.str("dim"), e.str("id")) } }.filter { it.second.isNotEmpty() }
         // Los compromisos salen de las estrategias elegidas (cada una trae el suyo); siempre cierra la revisión
         val vistas = elegidas.values.flatten().toSet()
         val conComp = estrategias.filter { it in vistas && it["compromiso"] is JsonObject }.take(5).toMutableList()

@@ -391,7 +391,7 @@
     <string name="dias_objetivo">Target days in the month: %1$d</string>
     <string name="dias_objetivo_ayuda">Every day you check adds progress to this goal and to the whole cascade.</string>
     <string name="plan_titulo">Summit Plan</string>
-    <string name="plan_ayuda">Add the first steps. You can pick them from the action bank.</string>
+    <string name="plan_ayuda">Check off each step as you do it: your progress is saved and shows in the report. «I commit» accepts the commitment, and the other button takes you to the tool to do it.</string>
     <string name="nueva_accion">New action</string>
     <string name="banco_acciones">Action bank</string>
     <string name="meta_creada_texto">It\'s already in your cascade. Check it off every day in Today and watch your summit grow.</string>
@@ -2522,7 +2522,7 @@
     <string name="submeta_ganado">Mark as earned</string>
     <string name="submeta_sincro">Synced with your Compass: the first 8 are its steps.</string>
     <string name="plan_accion">Action plan</string>
-    <string name="plan_hechos">%1$d of %2$d done</string>
+    <string name="plan_hechos">%1$d of %2$d steps done</string>
     <string name="plan_vacio">No steps yet. Add as many as you need to reach this goal.</string>
     <string name="plan_guarda_meta">Save the goal to start its action plan.</string>
     <string name="foco_mes_titulo">Which %1$d goals do I work on in %2$s?</string>
@@ -4549,4 +4549,13 @@
     <string name="alb_ed_portada">Cover</string>
     <string name="alb_ed_hojear">Flip through like a magazine</string>
     <string name="alb_ed_guardado">Changes are saved and the page updates.</string>
+    <string name="plan_pasos_de">%1$d of %2$d steps</string>
+    <string name="plan_hecha">Done! All steps complete</string>
+    <string name="plan_comprometo">I commit</string>
+    <string name="plan_quitar_comp">Remove my commitment</string>
+    <string name="plan_comp_ok">You committed on %1$s</string>
+    <string name="plan_ir_topes">Set my limits</string>
+    <string name="plan_ir_metas">Go to my goals</string>
+    <string name="plan_ir_deudas">Go to Get out of debt</string>
+    <string name="plan_hecho_toast">Step done. One more step toward the summit!</string>
 </resources>

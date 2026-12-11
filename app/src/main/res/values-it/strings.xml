@@ -391,7 +391,7 @@
     <string name="dias_objetivo">Giorni obiettivo nel mese: %1$d</string>
     <string name="dias_objetivo_ayuda">Ogni giorno che spunti fa avanzare questo obiettivo e tutta la cascata.</string>
     <string name="plan_titulo">Piano Vetta</string>
-    <string name="plan_ayuda">Aggiungi i primi passi. Puoi prenderli dalla banca di azioni.</string>
+    <string name="plan_ayuda">Spunta ogni passo quando lo fai: il tuo avanzamento si salva ed esce nel report. Con «Mi impegno» accetti l\'impegno, e l\'altro pulsante ti porta allo strumento.</string>
     <string name="nueva_accion">Nuova azione</string>
     <string name="banco_acciones">Banca di azioni</string>
     <string name="meta_creada_texto">È già nella tua cascata. Segnalo ogni giorno in Oggi e vedrai crescere la tua vetta.</string>
@@ -2522,7 +2522,7 @@
     <string name="submeta_ganado">Segna come conquistato</string>
     <string name="submeta_sincro">Sincronizzato con la tua Bussola: i primi 8 sono i suoi passi.</string>
     <string name="plan_accion">Piano d’azione</string>
-    <string name="plan_hechos">%1$d di %2$d fatti</string>
+    <string name="plan_hechos">%1$d di %2$d passi fatti</string>
     <string name="plan_vacio">Ancora nessun passo. Aggiungi quelli che ti servono per raggiungere questo obiettivo.</string>
     <string name="plan_guarda_meta">Salva l’obiettivo per iniziare il suo piano d’azione.</string>
     <string name="foco_mes_titulo">Su quali obiettivi del %1$d lavoro a %2$s?</string>
@@ -4549,4 +4549,13 @@
     <string name="alb_ed_portada">Copertina</string>
     <string name="alb_ed_hojear">Sfoglia come una rivista</string>
     <string name="alb_ed_guardado">Le modifiche si salvano e la pagina si aggiorna.</string>
+    <string name="plan_pasos_de">%1$d di %2$d passi</string>
+    <string name="plan_hecha">Fatta! Tutti i passi completati</string>
+    <string name="plan_comprometo">Mi impegno</string>
+    <string name="plan_quitar_comp">Togli il mio impegno</string>
+    <string name="plan_comp_ok">Ti sei impegnato il %1$s</string>
+    <string name="plan_ir_topes">Imposta i miei tetti</string>
+    <string name="plan_ir_metas">Vai ai miei obiettivi</string>
+    <string name="plan_ir_deudas">Vai a Uscire dai debiti</string>
+    <string name="plan_hecho_toast">Passo fatto. Un passo in più verso la vetta!</string>
 </resources>

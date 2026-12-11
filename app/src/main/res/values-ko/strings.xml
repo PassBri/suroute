@@ -391,7 +391,7 @@
     <string name="dias_objetivo">이달의 목표 일수: %1$d</string>
     <string name="dias_objetivo_ayuda">체크하는 하루하루가 이 목표와 폭포 전체의 진행률을 올려 줘요.</string>
     <string name="plan_titulo">정상 플랜</string>
-    <string name="plan_ayuda">첫 단계들을 추가하세요. 행동 뱅크에서 가져올 수도 있어요.</string>
+    <string name="plan_ayuda">단계를 할 때마다 체크하세요. 진행 상황이 저장되고 보고서에 나와요. «약속할게요»로 약속을 받아들이고, 다른 버튼은 도구로 데려가요.</string>
     <string name="nueva_accion">새 행동</string>
     <string name="banco_acciones">행동 뱅크</string>
     <string name="meta_creada_texto">이제 폭포에 들어갔어요. 오늘 탭에서 매일 체크하면 나의 정상이 자라는 걸 볼 수 있어요.</string>
@@ -2522,7 +2522,7 @@
     <string name="submeta_ganado">달성으로 표시</string>
     <string name="submeta_sincro">나침반과 동기화됨: 처음 8개가 그 단계예요.</string>
     <string name="plan_accion">실행 계획</string>
-    <string name="plan_hechos">%2$d개 중 %1$d개 완료</string>
+    <string name="plan_hechos">%2$d단계 중 %1$d 완료</string>
     <string name="plan_vacio">아직 단계가 없어요. 이 목표에 필요한 만큼 추가하세요.</string>
     <string name="plan_guarda_meta">목표를 저장하면 실행 계획을 시작할 수 있어요.</string>
     <string name="foco_mes_titulo">%2$s에는 %1$d년의 어떤 목표를 할까요?</string>
@@ -4549,4 +4549,13 @@
     <string name="alb_ed_portada">표지</string>
     <string name="alb_ed_hojear">잡지처럼 넘겨 보기</string>
     <string name="alb_ed_guardado">바뀐 내용은 저장되고 페이지가 새로 고쳐져요.</string>
+    <string name="plan_pasos_de">%2$d단계 중 %1$d</string>
+    <string name="plan_hecha">완료! 모든 단계를 마쳤어요</string>
+    <string name="plan_comprometo">약속할게요</string>
+    <string name="plan_quitar_comp">약속 취소</string>
+    <string name="plan_comp_ok">%1$s에 약속했어요</string>
+    <string name="plan_ir_topes">한도 정하기</string>
+    <string name="plan_ir_metas">내 목표로</string>
+    <string name="plan_ir_deudas">빚 탈출로</string>
+    <string name="plan_hecho_toast">한 단계 완료. 정상에 한 걸음 더!</string>
 </resources>

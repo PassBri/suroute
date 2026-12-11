@@ -289985,73 +289985,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "أضف الخطوات الأولى. يمكنك أخذها من بنك الإجراءات."
+      "value": "علّم كل خطوة عندما تنجزها: يُحفظ تقدمك ويظهر في التقرير. بزر «ألتزم» تقبل الالتزام، والزر الآخر يأخذك إلى الأداة."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Füge die ersten Schritte hinzu. Du kannst sie aus dem Aktionskatalog übernehmen."
+      "value": "Hake jeden Schritt ab, wenn du ihn machst: Dein Fortschritt wird gespeichert und erscheint im Bericht. Mit «Ich verpflichte mich» nimmst du die Verpflichtung an; der andere Knopf führt zum Werkzeug."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Add the first steps. You can pick them from the action bank."
+      "value": "Check off each step as you do it: your progress is saved and shows in the report. «I commit» accepts the commitment, and the other button takes you to the tool to do it."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Agrega los primeros pasos. Puedes tomarlos del banco de acciones."
+      "value": "Marca cada paso cuando lo hagas: tu avance se guarda y sale en el informe. Con «Me comprometo» aceptas el compromiso, y el otro botón te lleva a la herramienta para hacerlo."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ajoute les premiers pas. Tu peux les prendre dans la banque d'actions."
+      "value": "Coche chaque étape quand tu la fais : ton avancée est enregistrée et figure dans le rapport. «Je m'engage» accepte l'engagement, et l'autre bouton t'amène à l'outil."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "पहले कदम जोड़ें। आप उन्हें कार्य बैंक से ले सकते हैं।"
+      "value": "हर कदम करते ही उस पर निशान लगाएँ: आपकी प्रगति सहेजी जाती है और रिपोर्ट में आती है। «मैं वादा करता हूँ» से वादा स्वीकार करें, दूसरा बटन आपको टूल तक ले जाता है।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Aggiungi i primi passi. Puoi prenderli dalla banca di azioni."
+      "value": "Spunta ogni passo quando lo fai: il tuo avanzamento si salva ed esce nel report. Con «Mi impegno» accetti l'impegno, e l'altro pulsante ti porta allo strumento."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "最初のステップを追加しましょう。アクションバンクから選ぶこともできます。"
+      "value": "やったステップにチェックを入れると、進み具合が保存されレポートに出ます。「約束する」で約束を受け入れ、もう一つのボタンでツールへ移動します。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "첫 단계들을 추가하세요. 행동 뱅크에서 가져올 수도 있어요."
+      "value": "단계를 할 때마다 체크하세요. 진행 상황이 저장되고 보고서에 나와요. «약속할게요»로 약속을 받아들이고, 다른 버튼은 도구로 데려가요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Adicione os primeiros passos. Você pode pegá-los do banco de ações."
+      "value": "Marque cada passo ao fazê-lo: seu avanço é salvo e aparece no relatório. Com «Eu me comprometo» você aceita o compromisso, e o outro botão leva à ferramenta."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Добавь первые шаги. Можно взять их из банка действий."
+      "value": "Отмечайте каждый шаг, когда его сделаете: прогресс сохраняется и попадает в отчёт. «Я обязуюсь» — принять обязательство, другая кнопка ведёт к нужному инструменту."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "添加最初的几步。你可以从行动库中选取。"
+      "value": "每完成一步就勾选：进度会保存并出现在报告中。点“我承诺”接受承诺，另一个按钮带你去相应工具。"
      }
     }
    }
@@ -290826,6 +290826,160 @@
     }
    }
   },
+  "plan_comp_ok": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التزمت في %1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verpflichtet am %1$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You committed on %1$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Te comprometiste el %1$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu t'es engagé le %1$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपने %1$@ को वादा किया"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ti sei impegnato il %1$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ に約束しました"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@에 약속했어요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Você se comprometeu em %1$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Обязательство с %1$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你在 %1$@ 作出承诺"
+     }
+    }
+   }
+  },
+  "plan_comprometo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ألتزم"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ich verpflichte mich"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I commit"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Me comprometo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Je m'engage"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मैं वादा करता हूँ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mi impegno"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "約束する"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "약속할게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eu me comprometo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Я обязуюсь"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "我承诺"
+     }
+    }
+   }
+  },
   "plan_cumbre": {
    "extractionState": "manual",
    "localizations": {
@@ -291365,79 +291519,233 @@
     }
    }
   },
+  "plan_hecha": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أُنجزت! كل الخطوات جاهزة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Erledigt! Alle Schritte fertig"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Done! All steps complete"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¡Hecha! Todos los pasos listos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Faite ! Toutes les étapes terminées"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हो गया! सारे कदम पूरे"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fatta! Tutti i passi completati"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "完了！すべてのステップが終わりました"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "완료! 모든 단계를 마쳤어요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Feita! Todos os passos prontos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Готово! Все шаги выполнены"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "完成！所有步骤都已完成"
+     }
+    }
+   }
+  },
+  "plan_hecho_toast": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أُنجزت خطوة. خطوة أخرى نحو القمة!"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Schritt erledigt. Ein Schritt näher am Gipfel!"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Step done. One more step toward the summit!"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Paso hecho. ¡Un paso más hacia la cumbre!"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Étape faite. Un pas de plus vers le sommet !"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "कदम पूरा। शिखर की ओर एक कदम और!"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Passo fatto. Un passo in più verso la vetta!"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ステップ完了。頂上へまた一歩！"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한 단계 완료. 정상에 한 걸음 더!"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Passo feito. Mais um passo rumo ao cume!"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Шаг сделан. Ещё ближе к вершине!"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "完成一步，离山顶又近一步！"
+     }
+    }
+   }
+  },
   "plan_hechos": {
    "extractionState": "manual",
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "تم %1$ld من %2$ld"
+      "value": "أنجزت %1$ld من %2$ld خطوات"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld von %2$ld erledigt"
+      "value": "%1$ld von %2$ld Schritten erledigt"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld of %2$ld done"
+      "value": "%1$ld of %2$ld steps done"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld de %2$ld hechos"
+      "value": "%1$ld de %2$ld pasos hechos"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld sur %2$ld faits"
+      "value": "%1$ld étapes faites sur %2$ld"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "%2$ld में से %1$ld पूरे"
+      "value": "%2$ld में से %1$ld कदम पूरे"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld di %2$ld fatti"
+      "value": "%1$ld di %2$ld passi fatti"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "%2$ld 件中 %1$ld 件完了"
+      "value": "%2$ld 中 %1$ld ステップ完了"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "%2$ld개 중 %1$ld개 완료"
+      "value": "%2$ld단계 중 %1$ld 완료"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld de %2$ld feitos"
+      "value": "%1$ld de %2$ld passos feitos"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Сделано %1$ld из %2$ld"
+      "value": "Сделано %1$ld из %2$ld шагов"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "已完成 %1$ld / %2$ld"
+      "value": "已完成 %1$ld/%2$ld 步"
      }
     }
    }
@@ -291515,6 +291823,237 @@
      "stringUnit": {
       "state": "translated",
       "value": "在此之前，所有功能仍对所有人开放。"
+     }
+    }
+   }
+  },
+  "plan_ir_deudas": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إلى الخروج من الديون"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zu Raus aus den Schulden"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Go to Get out of debt"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ir a Salir de deudas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aller à Sortir des dettes"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "कर्ज़ से निकलें पर जाएँ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vai a Uscire dai debiti"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "借金から抜け出すへ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "빚 탈출로"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ir a Sair das dívidas"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "К выходу из долгов"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "前往“摆脱债务”"
+     }
+    }
+   }
+  },
+  "plan_ir_metas": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إلى أهدافي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zu meinen Zielen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Go to my goals"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ir a mis metas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aller à mes objectifs"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मेरे लक्ष्य"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vai ai miei obiettivi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "目標へ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "내 목표로"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ir às minhas metas"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "К моим целям"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "前往我的目标"
+     }
+    }
+   }
+  },
+  "plan_ir_topes": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ضبط حدودي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meine Grenzen festlegen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Set my limits"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Programar mis topes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Programmer mes plafonds"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मेरी सीमाएँ तय करें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Imposta i miei tetti"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限を設定する"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한도 정하기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Programar meus limites"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Задать лимиты"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "设定我的上限"
      }
     }
    }
@@ -292443,6 +292982,83 @@
     }
    }
   },
+  "plan_pasos_de": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld من %2$ld خطوات"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld von %2$ld Schritten"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld of %2$ld steps"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld de %2$ld pasos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld étapes sur %2$ld"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%2$ld में से %1$ld कदम"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld di %2$ld passi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%2$ld ステップ中 %1$ld"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%2$ld단계 중 %1$ld"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld de %2$ld passos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld из %2$ld шагов"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%2$ld 步中完成 %1$ld 步"
+     }
+    }
+   }
+  },
   "plan_precio": {
    "extractionState": "manual",
    "localizations": {
@@ -292593,6 +293209,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "参考价格（哥伦比亚比索），目前尚未收费。"
+     }
+    }
+   }
+  },
+  "plan_quitar_comp": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إلغاء التزامي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meine Verpflichtung entfernen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remove my commitment"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quitar mi compromiso"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Retirer mon engagement"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मेरा वादा हटाएँ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Togli il mio impegno"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "約束を取り消す"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "약속 취소"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remover meu compromisso"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Убрать обязательство"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "取消我的承诺"
      }
     }
    }
