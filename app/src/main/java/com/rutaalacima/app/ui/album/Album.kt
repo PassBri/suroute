@@ -808,6 +808,8 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
     var visor by remember { mutableStateOf<String?>(null) }
     var pedir by remember { mutableStateOf(false) }
     var editar by remember { mutableStateOf<Recuerdo?>(null) }
+    /** El editor de fotos directo desde Contenido (recuerdo y número de foto), igual que la web. */
+    var editarFoto by remember { mutableStateOf<Pair<Recuerdo, Int>?>(null) }
     var preparando by remember { mutableStateOf(false) }
     // El resumen (páginas y fotos suaves) se recalcula con el motor cuando cambia lo que entra
     LaunchedEffect(cf, todos, posts, comps) {
@@ -961,7 +963,14 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
                             ItemContenido(r.id in ex, r.t.ifBlank { stringResource(OCASIONES.firstOrNull { it.first == r.o }?.second ?: R.string.alb_oc_otro) },
                                 listOf(LocalDate.parse(r.f).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)), r.l, r.v).filter { it.isNotBlank() }.joinToString(" · "),
                                 onIncluir = { vm.alternar(alc, "ex", r.id) }, onEditar = { editar = r }, onSubir = subir, onBajar = bajar) {
-                                r.fotos.forEach { f -> MiniFoto(f.r in exf, { vm.alternar(alc, "exf", f.r) }) { FotoAlbum(vm, f.r, Modifier.fillMaxSize()) } }
+                                r.fotos.forEachIndexed { k, f ->
+                                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                        MiniFoto(f.r in exf, { vm.alternar(alc, "exf", f.r) }) { FotoAlbum(vm, f.r, Modifier.fillMaxSize()) }
+                                        if (f.r !in exf) TextButton(onClick = { editarFoto = r to k }, contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp)) {
+                                            Icon(Icons.Outlined.Edit, null, Modifier.size(14.dp)); Spacer(Modifier.width(3.dp)); Text(stringResource(R.string.ef_editar), style = MaterialTheme.typography.labelSmall)
+                                        }
+                                    }
+                                }
                             }
                         } ?: pubs.firstOrNull { "post:${it.id}" == id }?.let { p ->
                             val propio = (cf["txt"] as? JsonObject)?.get("post:${p.id}") as? JsonObject
@@ -996,6 +1005,9 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
     visor?.let { html -> VisorRevista(html) { visor = null } }
     if (pedir) HojaPedido(vm, alc, cf, resumen?.paginas ?: 2, formato) { pedir = false }
     editar?.let { HojaRecuerdo(vm, it) { editar = null } }
+    editarFoto?.let { (r, k) -> r.fotos.getOrNull(k)?.let { f ->
+        DialogoEncuadre(vm, f, onListo = { x -> vm.guardar(r.copy(fotos = r.fotos.toMutableList().also { it[k] = x }), r); editarFoto = null }, onCancelar = { editarFoto = null })
+    } }
     textosPost?.let { p ->
         val propio = (cf["txt"] as? JsonObject)?.get("post:${p.id}") as? JsonObject
         var t by remember(p.id) { mutableStateOf(propio?.get("t")?.jsonPrimitive?.contentOrNull ?: p.metaTitulo) }

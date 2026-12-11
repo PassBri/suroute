@@ -493,6 +493,8 @@ struct ArmarAlbumVista: View {
     @State private var pdf: URL?
     @State private var pedir = false
     @State private var editar: Recuerdo?
+    /// El editor de fotos directo desde Contenido (recuerdo y número de foto), igual que la web y Android.
+    @State private var editarFoto: FotoAEditar?
     @State private var preparando = false
     @State private var aviso: String?
     @State private var cambiarTema = false
@@ -622,6 +624,11 @@ struct ArmarAlbumVista: View {
         .sheet(item: $pdf) { HojaCompartir(url: $0) }
         .sheet(isPresented: $pedir) { HojaPedido(alc: alc, paginas: resumen?.paginas ?? 2, formato: formato) }
         .sheet(item: $editar) { HojaRecuerdo($0) }
+        .sheet(item: $editarFoto) { x in
+            if x.k < x.r.fotos.count {
+                HojaEncuadre(foto: x.r.fotos[x.k]) { nueva in var r = x.r; r.fotos[x.k] = nueva; Album.guardar(a, r, antes: x.r) }
+            }
+        }
         .alert(aviso ?? "", isPresented: Binding(get: { aviso != nil }, set: { if !$0 { aviso = nil } })) { Button("OK") { aviso = nil } }
     }
 
@@ -654,7 +661,15 @@ struct ArmarAlbumVista: View {
                         item(fuera: ex.contains(r.id), titulo: r.t.isEmpty ? L(Album.ocasiones.first { $0.0 == r.o }?.1 ?? "alb_oc_otro") : r.t,
                              sub: [Fecha.de(r.f)?.formatted(date: .abbreviated, time: .omitted) ?? r.f, r.l, r.v].filter { !$0.isEmpty }.joined(separator: " · "),
                              alternar: { Album.alternar(a, alc, "ex", r.id) }, editar: { editar = r }, subir: subir, bajar: bajar) {
-                            ForEach(r.fotos, id: \.r) { f in mini(fuera: exf.contains(f.r), { Album.alternar(a, alc, "exf", f.r) }) { FotoAlbum(ruta: f.r) } }
+                            ForEach(Array(r.fotos.enumerated()), id: \.element.r) { k, f in
+                                VStack(spacing: 2) {
+                                    mini(fuera: exf.contains(f.r), { Album.alternar(a, alc, "exf", f.r) }) { FotoAlbum(ruta: f.r) }
+                                    if !exf.contains(f.r) {
+                                        Button { editarFoto = FotoAEditar(r: r, k: k) } label: { Label(L("ef_editar"), systemImage: "pencil").font(.caption2.weight(.semibold)) }
+                                            .buttonStyle(.borderless).tint(Tema.burdeos)
+                                    }
+                                }
+                            }
                         }
                     } else if let p = pubs.first(where: { "post:\($0.id)" == id }) {
                         let propio = (c["txt"] as? [String: [String: String]])?["post:\(p.id)"]?["t"] ?? (p.meta_titulo ?? "")
@@ -1535,3 +1550,6 @@ private struct SeccionPedidos: View {
         }
     }
 }
+
+/// La foto que se abre en el editor desde Contenido.
+struct FotoAEditar: Identifiable { let r: Recuerdo; let k: Int; var id: String { r.id + "#\(k)" } }

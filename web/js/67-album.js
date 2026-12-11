@@ -18,6 +18,20 @@
   const PAPELES = { MATE: "Mate", BRILLANTE: "Brillante", FOTOGRAFICO: "Fotográfico perlado", ALGODON: "Algodón texturizado" };
   const leer = k => { try { return JSON.parse(respuesta(k) || "null"); } catch { return null; } };
 
+  /* La columna derecha (Tu álbum, vista previa, pedirlo, compartir) se queda a la vista y se desplaza sola cuando no cabe:
+     su alto es lo que de verdad se ve, hasta el borde del primer contenedor que recorta (el panel o la ventana). */
+  function altoColDer() {
+    document.querySelectorAll(".alb-col-der").forEach(col => {
+      let arriba = 0, abajo = window.innerHeight;
+      for (let el = col.parentElement; el && el !== document.documentElement; el = el.parentElement) {
+        const cs = getComputedStyle(el);
+        if (/(auto|scroll|hidden|clip)/.test(cs.overflowY)) { const b = el.getBoundingClientRect(); abajo = Math.min(abajo, b.bottom); arriba = Math.max(arriba, b.top); }
+      }
+      col.style.setProperty("--alb-der-alto", Math.max(320, abajo - Math.max(arriba, 0) - 24) + "px");
+    });
+  }
+  window.addEventListener("resize", altoColDer);
+
   /* ---------- Datos ---------- */
   function recuerdos() {
     return Store.lista("respuesta").filter(r => r.clave.startsWith("alb#") && r.valor).map(r => { try { return { id: r.clave.slice(4), ...JSON.parse(r.valor) }; } catch { return null; } })
@@ -116,7 +130,7 @@
     const pintarFotos = () => {
       caja.innerHTML = fotos.map((f, i) => `<div class="alb-mini${i === 0 ? " principal" : ""}"><button type="button" data-principal="${i}" aria-label="${i === 0 ? "Foto principal" : "Hacer principal"}"><img data-alb-ruta="${esc(f.r)}" alt=""></button>
         <button type="button" class="alb-mini-x" data-quitar="${i}" aria-label="Quitar foto">${ic("cerrar")}</button>
-        <button type="button" class="alb-mini-enc" data-encuadre="${i}" aria-label="Editar la foto" title="Editar foto">${ic("ampliar")}</button>${Math.max(f.w, f.h) < 1200 ? `<span class="alb-baja" title="Se verá suave si se imprime grande">Baja</span>` : ""}</div>`).join("") || `<p class="suave" style="margin:0">Aún no hay fotos.</p>`;
+        <button type="button" class="alb-mini-enc" data-encuadre="${i}" aria-label="Editar la foto" title="Editar foto">${ic("editar")}<span>Editar</span></button>${Math.max(f.w, f.h) < 1200 ? `<span class="alb-baja" title="Se verá suave si se imprime grande">Baja</span>` : ""}</div>`).join("") || `<p class="suave" style="margin:0">Aún no hay fotos.</p>`;
       hidratar(caja);
     };
     caja.addEventListener("click", e => {
@@ -375,6 +389,12 @@
   ACC.albAvisos = el => { responder(WB, "alb-avisos", el.checked ? "" : "no"); pintarDetalle(); };
   ACC.albNuevo = (_, fecha) => dialogoRecuerdo({ f: /^\d{4}-\d\d-\d\d$/.test(fecha || "") ? fecha : iso(hoyFecha()) });
   ACC.albEditar = (_, id) => { const r = recuerdos().find(x => x.id === id); if (r) dialogoRecuerdo(r); };
+  /** El editor de fotos directo desde Contenido: encuadre, zoom, voltear, filtros y luz; se guarda en su recuerdo. */
+  ACC.albEditarFoto = (_, arg) => {
+    const [id, ruta] = String(arg).split("|"), r = recuerdos().find(x => x.id === id), i = (r?.fotos || []).findIndex(f => f.r === ruta);
+    if (i < 0) return;
+    encuadre(r.fotos[i], x => { const fotos = r.fotos.slice(); fotos[i] = x; const { id: _id, ...o } = r; responder(WB, "alb#" + id, JSON.stringify({ ...o, fotos })); toast("Foto editada"); });
+  };
 
   /* ---------- En el año (Mi ruta › año › Álbum) ---------- */
   function tiraPrivada(rs) {
@@ -577,12 +597,13 @@
       <div class="alb-cont" data-alb-ids="${esc(ids)}">${orden.map((x, i) => { const fuera = ex.has(x.id); return `<div class="alb-item${fuera ? " fuera" : ""}">
         <div class="alb-item-cab"><span class="alb-orden"><button class="btn mini ico" data-acc="albMover" data-arg="${esc(alc)}|-1|${esc(x.id)}" aria-label="Subir" ${i ? "" : "disabled"}>${ic("arriba")}</button><button class="btn mini ico" data-acc="albMover" data-arg="${esc(alc)}|1|${esc(x.id)}" aria-label="Bajar" ${i < orden.length - 1 ? "" : "disabled"}>${ic("abajo")}</button></span><label class="check"><input type="checkbox" data-acc-change="albIncluir" data-arg="${esc(alc)}|${esc(x.id)}" ${fuera ? "" : "checked"}><span><b>${esc(x.t)}</b><small>${esc(deIso(x.f).toLocaleDateString("es", { day: "numeric", month: "short", year: "numeric" }))}${x.sub ? " · " + esc(x.sub) : ""}</small></span></label>
         ${x.editable ? `<button class="btn mini" data-acc="albEditar" data-arg="${esc(x.id)}">${ic("editar")} Editar</button>` : x.post ? `<button class="btn mini" data-acc="albTxtPost" data-arg="${esc(alc)}|${esc(x.id)}">${ic("editar")} Editar</button>` : ""}</div>
-        ${x.fotos.length && !fuera ? `<div class="alb-item-fotos">${x.fotos.map(f => `<button class="alb-ft${exf.has(f.k) ? " fuera" : ""}" data-acc="albFoto" data-arg="${esc(alc)}|${esc(f.k)}" aria-pressed="${!exf.has(f.k)}" aria-label="${exf.has(f.k) ? "Volver a meter esta foto" : "Sacar esta foto del álbum"}">${f.img}${exf.has(f.k) ? ic("ojoNo") : ""}</button>`).join("")}</div>` : ""}</div>`; }).join("")}</div>`);
+        ${x.fotos.length && !fuera ? `<div class="alb-item-fotos">${x.fotos.map(f => `<span class="alb-ft-caja"><button class="alb-ft${exf.has(f.k) ? " fuera" : ""}" data-acc="albFoto" data-arg="${esc(alc)}|${esc(f.k)}" aria-pressed="${!exf.has(f.k)}" aria-label="${exf.has(f.k) ? "Volver a meter esta foto" : "Sacar esta foto del álbum"}" title="${exf.has(f.k) ? "Volver a meter esta foto" : "Sacar esta foto del álbum"}">${f.img}${exf.has(f.k) ? ic("ojoNo") : ""}</button>${x.editable && !exf.has(f.k) ? `<button type="button" class="alb-ft-ed" data-acc="albEditarFoto" data-arg="${esc(x.id)}|${esc(f.k)}" aria-label="Editar esta foto: encuadre, zoom, filtros y luz" title="Editar foto">${ic("editar")}<span>Editar foto</span></button>` : ""}</span>`).join("")}</div>` : ""}</div>`; }).join("")}</div>`);
   }
   const ESTADO_PEDIDO = { NUEVO: "Recibido", COTIZADO: "Cotizado", PAGADO: "Pagado", EN_IMPRENTA: "En la imprenta", ENVIADO: "Enviado", ENTREGADO: "Entregado", CANCELADO: "Cancelado" };
 
   /* El resumen (páginas y avisos de calidad) se calcula con el motor después de pintar */
   async function pintarResumen() {
+    altoColDer();
     const caja = document.querySelector("[data-alb-resumen]"); if (!caja || !window.AlbumSR) return;
     const alc = caja.dataset.albResumen, d = await datosAlbum(alc);
     if (!document.body.contains(caja)) return;
