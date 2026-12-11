@@ -44,7 +44,7 @@ enum Fugas {
     private static let esencialRx = try! NSRegularExpression(pattern: "arriendo|alquiler|\\bapto\\b|apartamento|vivienda|hipoteca|administraci|mercado|supermercado|\\bmama\\b|\\bpapa\\b|mensualidad|aporte|fondo|pension|\\beps\\b|salud|medic|seguro|poliza|funera|exequi|previsi|impuesto|retefuente|retencion|predial|\\bdian\\b|colegio|universidad|matricula|credito|prestamo|libranza|financiera|cuota|\\bagua\\b|\\bluz\\b|energia|\\bgas\\b|internet|telefon|acueducto|servicio")
     static func esencial(_ ts: String...) -> Bool { ts.contains { let n = norm($0); return esencialRx.firstMatch(in: n, range: NSRange(n.startIndex..., in: n)) != nil } }
     private static let comision = try! NSRegularExpression(pattern: "comisi|cuota de manejo|4 ?x ?1000|gmf|gravamen|manejo de tarjeta", options: .caseInsensitive)
-    static func norm(_ s: String) -> String {
+    nonisolated static func norm(_ s: String) -> String {
         s.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "es")).lowercased()
             .components(separatedBy: .whitespacesAndNewlines).filter { !$0.isEmpty }.joined(separator: " ")
     }
