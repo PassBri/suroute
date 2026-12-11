@@ -1,0 +1,121 @@
+package com.rutaalacima.app.domain.model
+
+import java.text.Normalizer
+import java.time.LocalDate
+
+/**
+ * Detector de fugas: dónde se escapa el dinero con lo que la persona ya anotó en los últimos 3 meses.
+ * Las mismas reglas que la web (web/js/69-fugas.js) y el iPhone (Fugas.swift). No marca como fuga la salud,
+ * la educación, el ahorro ni la inversión; las deudas solo por sus intereses. Los textos los pone la pantalla.
+ */
+object Fugas {
+    enum class Tipo { COMISION, HORMIGA, SUSCRIPCION, RECURRENTE, DUPLICADO, TOPE, ALZA, INTERES }
+
+    /**
+     * Un hallazgo. [nombre]: el concepto anotado (vacío si no hay); [cat]: el bolsillo; [veces]: cuántas veces
+     * (hormiga al mes, meses de un recurrente, repeticiones de un duplicado); [ref] y [ahora]: el tope o el
+     * promedio y lo que va del mes; [tasa]: la E.A. de una deuda.
+     */
+    data class Hallazgo(
+        val tipo: Tipo, val nombre: String, val cat: String, val mensual: Double, val confianza: String,
+        val unaVez: Boolean = false, val fecha: String? = null, val veces: Int = 0,
+        val ref: Double = 0.0, val ahora: Double = 0.0, val tasa: Double = 0.0, val deuda: String? = null,
+    ) {
+        var prioridad: String = "baja"; internal set
+        val anual get() = if (unaVez) mensual else mensual * 12
+    }
+
+    data class Resultado(val hallazgos: List<Hallazgo>, val mensual: Double, val ingMes: Double, val meses: Int, val umbral: Double) {
+        val anual get() = mensual * 12
+    }
+
+    private val NO_FUGA = setOf("salud", "educacion", "deudas")
+    private val COMISION = Regex("comisi|cuota de manejo|4 ?x ?1000|gmf|gravamen|manejo de tarjeta", RegexOption.IGNORE_CASE)
+    fun norm(s: String): String = Normalizer.normalize(s, Normalizer.Form.NFD).replace(Regex("\\p{M}"), "").lowercase().replace(Regex("\\s+"), " ").trim()
+
+    private data class G(val x: Cuentas.Mov, val f: String) { val ym = f.take(7); val llave = x.id + f }
+
+    fun de(dias: Map<String, List<Cuentas.Mov>>, propias: Map<String, List<Cuentas.Propia>>, topes: Map<String, Double>,
+           deudas: List<Deudas.Hoy>, hoy: LocalDate = LocalDate.now()): Resultado {
+        val meses = listOf(2L, 1L, 0L).map { hoy.withDayOfMonth(1).minusMonths(it).toString().take(7) }
+        val mesHoy = meses[2]; val hoyS = hoy.toString()
+        val movs = dias.filterKeys { it.take(7) in meses && it <= hoyS }.flatMap { (f, xs) -> xs.filter { !it.prog }.map { G(it, f) } }
+        val gastos = movs.filter { it.x.t == "gas" && it.x.m > 0 && it.x.c !in NO_FUGA }
+        val ingMes = meses.map { m -> movs.filter { it.x.t == "ing" && it.ym == m }.sumOf { it.x.m } }.filter { it > 0 }.let { if (it.isEmpty()) 0.0 else it.average() }
+        val verde = { c: String -> Cuentas.mochila(Cuentas.Mov("", "gas", 0.0, c), propias) == Cuentas.Mochila.VERDE }
+        val out = mutableListOf<Hallazgo>()
+        val usados = mutableSetOf<String>()
+        val umbral = if (ingMes > 0) ingMes * 0.01 else 20000.0
+
+        // 1. Comisiones bancarias (cuota de manejo, 4×1000)
+        val com = gastos.filter { COMISION.containsMatchIn(it.x.n) }
+        if (com.isNotEmpty()) { com.forEach { usados += it.llave }; out += Hallazgo(Tipo.COMISION, "", "", com.sumOf { it.x.m } / com.map { it.ym }.toSet().size, "alta") }
+
+        // 2. Hormiga: 6 o más gastos pequeños en un mes, fuera de lo esencial
+        val hormiga = gastos.filter { it.llave !in usados && it.x.fx == null && (it.x.c == "hormiga" || it.x.m <= umbral) && !verde(it.x.c) }
+        val conHormiga = meses.map { m -> hormiga.filter { it.ym == m } }.filter { it.size >= 6 }
+        if (conHormiga.isNotEmpty()) {
+            conHormiga.flatten().forEach { usados += it.llave }
+            out += Hallazgo(Tipo.HORMIGA, "", "hormiga", conHormiga.map { xs -> xs.sumOf { it.x.m } }.average(), if (conHormiga.size >= 2) "alta" else "media",
+                veces = Math.round(conHormiga.map { it.size }.average()).toInt(), ref = umbral)
+        }
+
+        // 3. Recurrentes y suscripciones: el mismo gasto 1 o 2 veces al mes, en 2 o más meses, con monto parecido (±20 %)
+        val grupos = linkedMapOf<String, MutableList<G>>()
+        gastos.filter { it.llave !in usados }.forEach { g ->
+            val k = norm(g.x.n).takeIf { it.isNotEmpty() }?.let { "n:$it" } ?: if (g.x.c == "suscripciones") "cat:suscripciones" else null
+            if (k != null) grupos.getOrPut(k) { mutableListOf() } += g
+        }
+        grupos.values.forEach { xs ->
+            val conMes = meses.map { m -> xs.filter { it.ym == m } }.filter { it.isNotEmpty() }
+            if (conMes.size < 2 || conMes.any { it.size > 2 }) return@forEach
+            // Un posible duplicado del mismo día no cambia el monto del mes
+            val porMes = conMes.map { v -> v.associateBy({ "${it.f}|${it.x.m}" }, { it.x.m }).values.sum() }
+            val prom = porMes.average()
+            if (!porMes.all { kotlin.math.abs(it - prom) <= prom * 0.2 }) return@forEach
+            xs.forEach { usados += it.llave }
+            val sus = xs.any { it.x.c == "suscripciones" || it.x.fx != null }
+            out += Hallazgo(if (sus) Tipo.SUSCRIPCION else Tipo.RECURRENTE, xs[0].x.n.trim(), xs[0].x.c, prom, if (porMes.size == 3) "alta" else "media", veces = porMes.size)
+        }
+
+        // 4. Posibles duplicados: mismo día, mismo monto y mismo nombre o bolsillo (se recupera una sola vez)
+        val vistos = linkedMapOf<String, MutableList<G>>()
+        movs.filter { it.x.t == "gas" && it.x.fx == null }.forEach { g -> vistos.getOrPut("${g.f}|${g.x.m}|${norm(g.x.n).ifEmpty { g.x.c }}") { mutableListOf() } += g }
+        vistos.values.filter { it.size > 1 }.forEach { xs ->
+            out += Hallazgo(Tipo.DUPLICADO, xs[0].x.n.trim(), xs[0].x.c, xs[0].x.m * (xs.size - 1), "baja", unaVez = true, fecha = xs[0].f, veces = xs.size, ref = xs[0].x.m)
+        }
+
+        // 5. Topes superados este mes y 6. alzas frente a los 2 meses anteriores (sin lo ya contado)
+        val libres = gastos.filter { it.llave !in usados }
+        fun porCat(c: String, m: String, xs: List<G> = gastos) = xs.filter { it.x.c == c && it.ym == m }.sumOf { it.x.m }
+        val conTope = mutableSetOf<String>()
+        topes.filterKeys { it.startsWith("gas:") }.forEach { (k, tope) ->
+            val c = k.removePrefix("gas:"); val ahora = porCat(c, mesHoy)
+            if (tope > 0 && ahora > tope) { conTope += c; out += Hallazgo(Tipo.TOPE, "", c, ahora - tope, "alta", ref = tope, ahora = ahora) }
+        }
+        libres.map { it.x.c }.distinct().filter { it !in conTope && !verde(it) }.forEach { c ->
+            val ahora = porCat(c, mesHoy, libres)
+            val antes = listOf(porCat(c, meses[0], libres), porCat(c, meses[1], libres)).filter { it > 0 }
+            if (antes.isEmpty()) return@forEach
+            val prom = antes.average(); val dif = ahora - prom
+            if (ahora > prom * 1.3 && dif >= maxOf(umbral * 2, 30000.0)) out += Hallazgo(Tipo.ALZA, "", c, dif, if (antes.size == 2) "media" else "baja", ref = prom, ahora = ahora)
+        }
+
+        // Intereses de las deudas (la tasa E.A. convertida a mensual)
+        deudas.filter { it.actual > 0 && it.deuda.tasa > 0 }.forEach { d ->
+            val i = d.actual * Deudas.tasaMes(d.deuda.tasa)
+            if (i >= 1000) out += Hallazgo(Tipo.INTERES, d.deuda.nombre, "", i, "alta", tasa = d.deuda.tasa, deuda = d.deuda.id)
+        }
+
+        // Prioridad: el peso al año frente al ingreso del año
+        val base = (ingMes * 12).takeIf { it > 0 } ?: 1.0
+        out.forEach { x -> val p = x.anual / base; x.prioridad = if (x.tipo == Tipo.DUPLICADO) "media" else if (p >= 0.03) "alta" else if (p >= 0.01) "media" else "baja" }
+        val orden = mapOf("alta" to 0, "media" to 1, "baja" to 2)
+        val lista = out.sortedWith(compareBy<Hallazgo> { orden[it.prioridad] }.thenByDescending { it.anual })
+        val nMeses = movs.map { it.ym }.toSet().size
+        return Resultado(lista, lista.filter { !it.unaVez }.sumOf { it.mensual }, ingMes, nMeses, umbral)
+    }
+
+    /** Plan de 30 días: las tres fugas que más pesan, una por semana; la semana siguiente, medir. */
+    fun plan30(h: List<Hallazgo>): List<Hallazgo> = h.filter { !it.unaVez }.take(3)
+}

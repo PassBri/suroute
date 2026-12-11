@@ -665,16 +665,18 @@ sealed interface NivelCuentas {
     data object NegocioN : NivelCuentas
     /** Tu expedición financiera: las siete fases del Viaje Transformativo. */
     data object FasesN : NivelCuentas
+    /** Detector de fugas: dónde se escapa el dinero. */
+    data object FugasN : NivelCuentas
     /** Registro: todo lo anotado, por año, mes, semana o día (escala: anio|mes|semana|dia). */
     data class RegistroN(val escala: String, val f: LocalDate, val cat: String? = null) : NivelCuentas
 
-    fun codigo(): String = when (this) { Balance -> "b"; is Anio -> "a:$a"; is Mes -> "m:$ym"; is Dia -> "d:$f"; DeudasN -> "deudas"; PatrimonioN -> "patrimonio"; is SaludN -> if (a == null) "salud" else "salud:$a"; GraficaN -> "grafica"; MetasN -> "metasfin"; FijosN -> "fijos"; HitosN -> "hitos"; NegocioN -> "negocio"; FasesN -> "fases"; is RegistroN -> "r:$escala,$f" + (cat?.let { ",$it" } ?: "") }
-    fun arriba(): NivelCuentas? = when (this) { Balance -> null; is Anio -> Balance; is Mes -> Anio(ym.year); is Dia -> Mes(YearMonth.from(f)); DeudasN, PatrimonioN, is SaludN, GraficaN, MetasN, FijosN, HitosN, NegocioN, FasesN, is RegistroN -> Balance }
+    fun codigo(): String = when (this) { Balance -> "b"; is Anio -> "a:$a"; is Mes -> "m:$ym"; is Dia -> "d:$f"; DeudasN -> "deudas"; PatrimonioN -> "patrimonio"; is SaludN -> if (a == null) "salud" else "salud:$a"; GraficaN -> "grafica"; MetasN -> "metasfin"; FijosN -> "fijos"; HitosN -> "hitos"; NegocioN -> "negocio"; FasesN -> "fases"; FugasN -> "fugas"; is RegistroN -> "r:$escala,$f" + (cat?.let { ",$it" } ?: "") }
+    fun arriba(): NivelCuentas? = when (this) { Balance -> null; is Anio -> Balance; is Mes -> Anio(ym.year); is Dia -> Mes(YearMonth.from(f)); DeudasN, PatrimonioN, is SaludN, GraficaN, MetasN, FijosN, HitosN, NegocioN, FasesN, FugasN, is RegistroN -> Balance }
 
     companion object {
         fun de(c: String?): NivelCuentas = runCatching {
             val (t, v) = (c ?: "b").split(":", limit = 2).let { it[0] to it.getOrElse(1) { "" } }
-            when (t) { "a" -> Anio(v.toInt()); "m" -> Mes(YearMonth.parse(v)); "d" -> Dia(LocalDate.parse(v)); "deudas" -> DeudasN; "patrimonio" -> PatrimonioN; "salud" -> SaludN(v.toIntOrNull()); "grafica" -> GraficaN; "fases" -> FasesN; "metasfin" -> MetasN; "fijos" -> FijosN; "hitos" -> HitosN; "negocio" -> NegocioN; "r" -> v.split(",").let { RegistroN(EscalaReg.de(it[0]).codigo, LocalDate.parse(it[1]), it.getOrNull(2)) }; else -> Balance }
+            when (t) { "a" -> Anio(v.toInt()); "m" -> Mes(YearMonth.parse(v)); "d" -> Dia(LocalDate.parse(v)); "deudas" -> DeudasN; "patrimonio" -> PatrimonioN; "salud" -> SaludN(v.toIntOrNull()); "grafica" -> GraficaN; "fases" -> FasesN; "fugas" -> FugasN; "metasfin" -> MetasN; "fijos" -> FijosN; "hitos" -> HitosN; "negocio" -> NegocioN; "r" -> v.split(",").let { RegistroN(EscalaReg.de(it[0]).codigo, LocalDate.parse(it[1]), it.getOrNull(2)) }; else -> Balance }
         }.getOrDefault(Balance)
     }
 }
@@ -851,6 +853,7 @@ fun AscensoFinancieroScreen(inicial: String?, onBack: () -> Unit, onAprende: () 
                         NivelCuentas.HitosN -> item(key = "hitos-solo") { HitosBalance(libro, plata, vm) }
                         NivelCuentas.NegocioN -> item(key = "negocio-solo") { NegocioPantalla(libro, plata, vm) }
                         NivelCuentas.FasesN -> item(key = "fases-solo") { FasesFinPantalla(libro, plata, vm, ir) }
+                        NivelCuentas.FugasN -> item(key = "fugas-solo") { FugasPantalla(libro, plata) }
                         is NivelCuentas.SaludN -> saludNivel(n.a, libro, plata, ir)
                         is NivelCuentas.RegistroN -> registro(n, libro, plata, ir)
                         NivelCuentas.GraficaN -> item(key = "grafica-sola") { if (libro.dias.isEmpty()) RutaCard { Text(stringResource(R.string.gr_vacia), style = MaterialTheme.typography.bodyMedium) } else GraficaAscensoCard(libro, plata) }
@@ -878,6 +881,7 @@ private fun Migas(n: NivelCuentas, ir: (NivelCuentas) -> Unit) {
             NivelCuentas.HitosN -> add(stringResource(R.string.hi_mis) to n)
             NivelCuentas.NegocioN -> add(stringResource(R.string.ng_titulo) to n)
             NivelCuentas.FasesN -> add(stringResource(R.string.ff_titulo) to n)
+            NivelCuentas.FugasN -> add(stringResource(R.string.fuga_titulo) to n)
             is NivelCuentas.SaludN -> add(stringResource(R.string.cu_salud) to n)
             NivelCuentas.GraficaN -> add(stringResource(R.string.gr_titulo) to n)
             is NivelCuentas.RegistroN -> add(stringResource(R.string.reg_titulo) to n)
@@ -1263,6 +1267,7 @@ private fun LazyListScope.balance(libro: Libro, plata: (Double) -> String, ir: (
     val secciones = mutableListOf<Pair<String, @Composable () -> Unit>>()
     fun sec(k: String, c: @Composable () -> Unit) { secciones += k to c }
     sec("fases") { FasesFinResumen(libro) { ir(NivelCuentas.FasesN) } }
+    if (t.n > 0) sec("fugas") { FugasResumen(libro, plata) { ir(NivelCuentas.FugasN) } }
     sec("salud") { SaludAcceso(libro.salud(null), null) { ir(NivelCuentas.SaludN(null)) } }
     sec("cifras") { CifrasCuentas(t, plata) }
     sec("dona") { DonaDestino(t, plata) }

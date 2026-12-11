@@ -186382,6 +186382,3856 @@
     }
    }
   },
+  "fuga_a_alza": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عُد إلى متوسطك في %1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zurück zu deinem Schnitt bei %1$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Get back to your average in %1$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vuelve a tu promedio en %1$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Reviens à ta moyenne en %1$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ में अपने औसत पर लौटें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Torna alla tua media in %1$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ を平均に戻す"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@을 평균으로 되돌리기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Volte à sua média em %1$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Верните %1$@ к среднему"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "让 %1$@ 回到平均水平"
+     }
+    }
+   }
+  },
+  "fuga_a_comision": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اطلب من بنكك حسابًا بلا رسوم شهرية"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Frag deine Bank nach einem gebührenfreien Konto"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ask your bank for an account with no monthly fee"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pide a tu banco una cuenta sin cuota de manejo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Demande à ta banque un compte sans frais de tenue"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बैंक से बिना मासिक शुल्क वाला खाता माँगें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chiedi alla banca un conto senza canone"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "管理手数料なしの口座を銀行に頼む"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "은행에 관리비 없는 계좌 요청하기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Peça ao seu banco uma conta sem tarifa de manutenção"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Попросите в банке счёт без платы за обслуживание"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "向银行申请免管理费账户"
+     }
+    }
+   }
+  },
+  "fuga_a_hormiga": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ضع حدًا أسبوعيًا للمصروفات الصغيرة وسجّلها في يومها"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gib Kleinausgaben eine Wochengrenze und trag sie am selben Tag ein"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Give small spending a weekly limit and record it the same day"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ponle a los gastos hormiga un tope semanal y anótalos el mismo día"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fixe un plafond hebdomadaire aux petites dépenses et note-les le jour même"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "छोटे खर्चों की हफ़्ते की सीमा तय करें और उसी दिन लिखें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dai alle piccole spese un tetto settimanale e annotale lo stesso giorno"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ちょこちょこ出費に週の上限を決め、その日のうちに記録する"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "소소한 지출에 주간 한도를 두고 당일에 기록하기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Defina um limite semanal para os gastos formiguinha e anote no mesmo dia"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Задайте мелким тратам недельный лимит и записывайте их в тот же день"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "给蚂蚁开销设每周上限，并当天记账"
+     }
+    }
+   }
+  },
+  "fuga_a_interes": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سدّد من أصل %1$@ أو اطلب إعادة تمويله"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tilge %1$@ außerplanmäßig oder frag nach einer Umschuldung"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Make an extra principal payment on %1$@ or ask to refinance it"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abona a capital en %1$@ o pide una compra de cartera"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rembourse du capital sur %1$@ ou demande un rachat de crédit"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ का मूलधन चुकाएँ या कर्ज़ बदलने को कहें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rimborsa capitale su %1$@ o chiedi una surroga"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ を繰上返済するか借り換えを相談する"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 원금을 갚거나 대환을 요청하기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Amortize %1$@ ou peça a portabilidade"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Внесите досрочно по %1$@ или попросите рефинансирование"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "提前偿还 %1$@ 的本金或申请转贷"
+     }
+    }
+   }
+  },
+  "fuga_a_recurrente": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قرّر إن كان «%1$@» لا يزال يستحق تكلفته"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Entscheide, ob «%1$@» seinen Preis noch wert ist"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Decide whether «%1$@» is still worth what it costs"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Decide si «%1$@» sigue valiendo lo que cuesta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Décide si «%1$@» vaut encore son prix"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "तय करें कि «%1$@» अब भी अपनी क़ीमत के लायक है या नहीं"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Decidi se «%1$@» vale ancora quanto costa"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「%1$@」が値段に見合うか決める"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「%1$@」이 아직 그 값을 하는지 정하기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Decida se «%1$@» ainda vale o que custa"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Решите, стоит ли «%1$@» своих денег"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "判断「%1$@」是否仍物有所值"
+     }
+    }
+   }
+  },
+  "fuga_a_suscripcion": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ألغِ «%1$@» أو انتقل إلى خطة أرخص"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kündige «%1$@» oder wechsle in einen günstigeren Tarif"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cancel «%1$@» or switch to a cheaper plan"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cancela o cambia «%1$@» por un plan más barato"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Résilie «%1$@» ou passe à une formule moins chère"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "«%1$@» रद्द करें या सस्ते प्लान पर जाएँ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Disdici «%1$@» o passa a un piano più economico"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「%1$@」を解約するか安いプランに変える"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "「%1$@」을 해지하거나 더 싼 요금제로 바꾸기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cancele «%1$@» ou troque por um plano mais barato"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Отмените «%1$@» или перейдите на тариф дешевле"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "取消「%1$@」或换成更便宜的方案"
+     }
+    }
+   }
+  },
+  "fuga_a_tope": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لا تنفق أكثر على %1$@ حتى نهاية الشهر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bis Monatsende nichts mehr für %1$@ ausgeben"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Don't spend more on %1$@ until the end of the month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No gastes más en %1$@ hasta fin de mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plus de dépenses en %1$@ jusqu'à la fin du mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "महीने के अंत तक %1$@ पर और खर्च न करें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Non spendere più in %1$@ fino a fine mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "月末まで %1$@ にはもう使わない"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "월말까지 %1$@에 더 쓰지 않기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não gaste mais em %1$@ até o fim do mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Не тратьте больше на %1$@ до конца месяца"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "月底前不再在 %1$@ 上花钱"
+     }
+    }
+   }
+  },
+  "fuga_al_anio": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سنويًا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "im Jahr"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "a year"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "al año"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "par an"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हर साल"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "all'anno"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "毎年"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "매년"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "por ano"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "в год"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每年"
+     }
+    }
+   }
+  },
+  "fuga_al_mes": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شهريًا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "im Monat"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "a month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "al mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "par mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हर महीने"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "al mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "毎月"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "매달"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "por mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "в месяц"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每月"
+     }
+    }
+   }
+  },
+  "fuga_c_alta": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تحليل موثوق"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "verlässliche Analyse"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "reliable analysis"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "análisis confiable"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "analyse fiable"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "भरोसेमंद विश्लेषण"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "analisi affidabile"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "信頼できる分析"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "믿을 만한 분석"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "análise confiável"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "надёжный анализ"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "分析可靠"
+     }
+    }
+   }
+  },
+  "fuga_c_baja": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تحقق بنفسك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "bitte selbst prüfen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "check it yourself"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "revísalo tú"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "à vérifier"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ख़ुद जाँचें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "controllalo tu"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自分で確認を"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "직접 확인하세요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "confira você"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "проверьте сами"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "请自行核对"
+     }
+    }
+   }
+  },
+  "fuga_c_media": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تحليل مرجّح"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "wahrscheinlich"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "likely"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "análisis probable"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "analyse probable"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "संभावित"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "analisi probabile"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "おそらく"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "가능성 높음"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "análise provável"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "вероятно"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "分析较可能"
+     }
+    }
+   }
+  },
+  "fuga_d_alza": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "وصلت إلى %1$@ ومتوسطك %2$@."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du bist bei %1$@, dein Schnitt ist %2$@."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You're at %1$@ and your average is %2$@."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Llevas %1$@ y tu promedio es %2$@."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu en es à %1$@ et ta moyenne est %2$@."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अभी %1$@, आपका औसत %2$@।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sei a %1$@ e la tua media è %2$@."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "現在 %1$@、平均は %2$@。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "지금 %1$@, 평균은 %2$@예요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Você está em %1$@ e sua média é %2$@."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сейчас %1$@, в среднем %2$@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "目前 %1$@，你的平均为 %2$@。"
+     }
+    }
+   }
+  },
+  "fuga_d_comision": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اسأل بنكك عن حساب بلا رسوم شهرية أو ضريبة على الحركات."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Frag deine Bank nach einem Konto ohne Kontoführungsgebühr oder Transaktionssteuer."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ask your bank for an account with no monthly fee or transaction tax."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pregunta en tu banco por una cuenta sin cuota de manejo o exenta de impuestos por movimiento."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Demande à ta banque un compte sans frais de tenue ni taxe sur les opérations."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अपने बैंक से बिना मासिक शुल्क या लेन-देन कर वाला खाता पूछें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chiedi alla tua banca un conto senza canone né imposta sui movimenti."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "管理手数料や取引税のかからない口座を銀行に相談しましょう。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "관리비나 거래세가 없는 계좌를 은행에 물어보세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pergunte ao seu banco por uma conta sem tarifa de manutenção ou isenta de imposto por movimentação."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Спросите в банке счёт без платы за обслуживание и налога на операции."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "向银行询问免管理费或免交易税的账户。"
+     }
+    }
+   }
+  },
+  "fuga_d_duplicado": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "في %1$@ يظهر نفس المصروف بقيمة %3$@ %2$ld مرات. إن كان خطأً فاحذفه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Am %1$@ erscheint dieselbe Ausgabe von %3$@ %2$ld-mal. War es ein Fehler, lösche sie."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "On %1$@ the same %3$@ expense appears %2$ld times. If it was a mistake, delete it."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El %1$@ aparece %2$ld veces el mismo gasto de %3$@. Si fue un error, bórralo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le %1$@, la même dépense de %3$@ apparaît %2$ld fois. Si c'est une erreur, supprime-la."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ को %3$@ का वही खर्च %2$ld बार है। ग़लती हो तो हटा दें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il %1$@ la stessa spesa di %3$@ compare %2$ld volte. Se è un errore, eliminala."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ に同じ %3$@ の支出が %2$ld 回あります。間違いなら削除しましょう。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@에 같은 %3$@ 지출이 %2$ld번 있어요. 실수라면 지우세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Em %1$@ o mesmo gasto de %3$@ aparece %2$ld vezes. Se foi um erro, apague-o."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ один и тот же расход %3$@ записан %2$ld раза. Если это ошибка, удалите его."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 同一笔 %3$@ 的支出出现了 %2$ld 次。如果是误记，请删除。"
+     }
+    }
+   }
+  },
+  "fuga_d_hormiga": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نحو %1$ld مصروفات صغيرة شهريًا (حتى %2$@). معًا تثقل: ضع لها حدًا أسبوعيًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Etwa %1$ld kleine Ausgaben im Monat (bis %2$@). Zusammen läppert es sich: Gib ihnen eine Wochengrenze."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "About %1$ld small expenses a month (up to %2$@ each). Together they add up: give them a weekly limit."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Unos %1$ld gastos pequeños al mes (de hasta %2$@). Juntos pesan: ponles un tope semanal."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Environ %1$ld petites dépenses par mois (jusqu'à %2$@). Ensemble, elles pèsent : fixe-leur un plafond hebdomadaire."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "महीने में लगभग %1$ld छोटे खर्च (%2$@ तक)। मिलकर भारी पड़ते हैं: हफ़्ते की सीमा तय करें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Circa %1$ld piccole spese al mese (fino a %2$@). Insieme pesano: dai loro un tetto settimanale."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "月に約 %1$ld 回の小さな出費（%2$@ まで）。合わせると大きいので、週の上限を決めましょう。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한 달에 약 %1$ld건의 작은 지출(%2$@ 이하). 모이면 커요: 주간 한도를 정하세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cerca de %1$ld gastos pequenos por mês (de até %2$@). Juntos pesam: defina um limite semanal."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Около %1$ld мелких трат в месяц (до %2$@). Вместе они весомы: задайте им недельный лимит."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每月约 %1$ld 笔小额支出（每笔不超过 %2$@）。积少成多：给它们设个每周上限。"
+     }
+    }
+   }
+  },
+  "fuga_d_interes": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بفائدة سنوية فعلية %1$@%% تدفع نحو %2$@ شهريًا فوائد فقط. السداد المبكر من الأصل أو إعادة التمويل بفائدة أقل يخفّضها."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bei %1$@ %% effektiv p. a. zahlst du etwa %2$@ im Monat nur an Zinsen. Sondertilgungen oder eine Umschuldung zu niedrigerem Zins senken sie."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "At %1$@%% effective annual you pay about %2$@ a month in interest alone. Extra principal payments or refinancing at a lower rate cut it."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Al %1$@ %% E.A. pagas unos %2$@ al mes solo de intereses. Abonar a capital o una compra de cartera a menor tasa los reduce."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "À %1$@ %% annuel effectif, tu paies environ %2$@ par mois rien qu'en intérêts. Rembourser du capital ou faire racheter le crédit à un taux plus bas les réduit."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@%% प्रभावी वार्षिक दर पर आप हर महीने सिर्फ़ ब्याज में लगभग %2$@ देते हैं। मूलधन चुकाने या कम दर पर कर्ज़ बदलने से यह घटता है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Al %1$@ %% annuo effettivo paghi circa %2$@ al mese solo di interessi. Rimborsare capitale o una surroga a tasso minore li riduce."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "実質年率 %1$@%% で、利息だけで月に約 %2$@ 払っています。繰上返済や低金利への借り換えで減らせます。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "실질 연 %1$@%%로 이자만 매달 약 %2$@를 내요. 원금 상환이나 더 낮은 금리로 대환하면 줄어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A %1$@ %% a.a. você paga cerca de %2$@ por mês só de juros. Amortizar ou fazer portabilidade a uma taxa menor reduz isso."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "При %1$@ %% годовых вы платите около %2$@ в месяц только процентов. Досрочное погашение или рефинансирование под меньший процент их снижает."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "按 %1$@%% 年实际利率，你每月仅利息就约 %2$@。提前还本金或以更低利率转贷可以减少。"
+     }
+    }
+   }
+  },
+  "fuga_d_recurrente": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يتكرر في %1$ld من آخر 3 أشهر. تحقّق إن كنت لا تزال تحتاجه وإن كان هناك خيار أرخص."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wiederholt sich in %1$ld der letzten 3 Monate. Prüfe, ob du es noch brauchst und ob es günstiger geht."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "It repeats in %1$ld of the last 3 months. Check whether you still use it and if there's a cheaper option."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se repite en %1$ld de los últimos 3 meses. Revisa si todavía lo usas y si hay una opción más barata."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Revient sur %1$ld des 3 derniers mois. Vérifie si tu l'utilises encore et s'il existe moins cher."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "पिछले 3 में से %1$ld महीनों में दोहराया गया। देखें कि अब भी ज़रूरत है या कोई सस्ता विकल्प है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si ripete in %1$ld degli ultimi 3 mesi. Verifica se lo usi ancora e se c'è un'opzione più economica."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "直近 3 か月のうち %1$ld か月に繰り返しています。まだ必要か、安い選択肢がないか確認を。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "최근 3개월 중 %1$ld개월에 반복돼요. 아직 필요한지, 더 싼 방법이 있는지 보세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Repete-se em %1$ld dos últimos 3 meses. Veja se ainda usa e se há uma opção mais barata."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Повторяется в %1$ld из последних 3 месяцев. Проверьте, нужно ли ещё и нет ли варианта дешевле."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "过去 3 个月中有 %1$ld 个月重复出现。看看你是否还需要，有没有更便宜的选择。"
+     }
+    }
+   }
+  },
+  "fuga_d_suscripcion": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اشتراك أو دفعة ثابتة في %1$ld من آخر 3 أشهر. تحقّق إن كنت لا تزال تستخدمه وإن كانت هناك خطة أرخص."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abo oder fester Betrag in %1$ld der letzten 3 Monate. Prüfe, ob du es noch nutzt und ob es günstiger geht."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Subscription or fixed payment in %1$ld of the last 3 months. Check whether you still use it and if there's a cheaper plan."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Suscripción o pago fijo en %1$ld de los últimos 3 meses. Revisa si todavía lo usas y si hay un plan más barato."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abonnement ou paiement fixe sur %1$ld des 3 derniers mois. Vérifie si tu l'utilises encore et s'il existe une formule moins chère."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "पिछले 3 में से %1$ld महीनों में सदस्यता या तय भुगतान। देखें कि अब भी इस्तेमाल करते हैं या कोई सस्ता प्लान है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abbonamento o pagamento fisso in %1$ld degli ultimi 3 mesi. Verifica se lo usi ancora e se c'è un piano più economico."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "直近 3 か月のうち %1$ld か月にあるサブスクや定額払い。まだ使っているか、安いプランがないか確認を。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "최근 3개월 중 %1$ld개월에 있던 구독이나 고정 결제예요. 아직 쓰는지, 더 싼 요금제가 있는지 보세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Assinatura ou pagamento fixo em %1$ld dos últimos 3 meses. Veja se ainda usa e se há um plano mais barato."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Подписка или фиксированный платёж в %1$ld из последних 3 месяцев. Проверьте, пользуетесь ли ещё и нет ли тарифа дешевле."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "过去 3 个月中有 %1$ld 个月出现的订阅或固定付款。看看你是否还在用，有没有更便宜的方案。"
+     }
+    }
+   }
+  },
+  "fuga_d_tope": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحد %1$@، وصلت إلى %2$@."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grenze %1$@, du bist bei %2$@."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Limit %1$@, you've spent %2$@."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tope %1$@, llevas %2$@."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plafond %1$@, tu en es à %2$@."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सीमा %1$@, अब तक %2$@।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tetto %1$@, sei a %2$@."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限 %1$@、現在 %2$@。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한도 %1$@, 지금까지 %2$@."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Limite %1$@, você já gastou %2$@."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Лимит %1$@, потрачено %2$@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限 %1$@，已花 %2$@。"
+     }
+    }
+   }
+  },
+  "fuga_encontre": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ما وجدته"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Was ich gefunden habe"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "What I found"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lo que encontré"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce que j'ai trouvé"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मुझे क्या मिला"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cosa ho trovato"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "見つかったこと"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "찾은 것"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O que encontrei"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Что я нашёл"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "发现的问题"
+     }
+    }
+   }
+  },
+  "fuga_k_alza": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ارتفاع"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anstieg"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Increase"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alza"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hausse"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बढ़त"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aumento"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "増加"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "증가"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alta"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Рост"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上涨"
+     }
+    }
+   }
+  },
+  "fuga_k_comision": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "رسوم"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gebühr"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fee"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comisión"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Frais"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "शुल्क"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Commissione"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "手数料"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "수수료"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tarifa"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Комиссия"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "手续费"
+     }
+    }
+   }
+  },
+  "fuga_k_duplicado": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مكرر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Duplikat"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Duplicate"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Duplicado"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Doublon"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "दोहराव"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Duplicato"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "重複"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "중복"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Duplicado"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Дубль"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "重复记录"
+     }
+    }
+   }
+  },
+  "fuga_k_hormiga": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "صغيرة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kleinkram"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Small spending"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hormiga"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Petites dépenses"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "छोटे खर्च"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Piccole spese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ちょこちょこ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "소소한"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Formiguinha"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Мелочи"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "蚂蚁"
+     }
+    }
+   }
+  },
+  "fuga_k_interes": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "فوائد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zinsen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Interest"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Intereses"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Intérêts"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ब्याज"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Interessi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "利息"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이자"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Juros"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Проценты"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "利息"
+     }
+    }
+   }
+  },
+  "fuga_k_recurrente": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "متكرر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wiederkehrend"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recurring"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recurrente"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Récurrent"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बार-बार"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ricorrente"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "定期"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "반복"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recorrente"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Регулярный"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "重复"
+     }
+    }
+   }
+  },
+  "fuga_k_suscripcion": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اشتراك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abo"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Subscription"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Suscripción"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abonnement"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सदस्यता"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Abbonamento"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "サブスク"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "구독"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Assinatura"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Подписка"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "订阅"
+     }
+    }
+   }
+  },
+  "fuga_k_tope": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grenze"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Limit"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tope"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plafond"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सीमा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tetto"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한도"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Limite"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Лимит"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限"
+     }
+    }
+   }
+  },
+  "fuga_medir": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قارن هذا الشهر بالسابق: كم استعدت فعلًا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vergleiche diesen Monat mit dem letzten: wie viel du wirklich zurückgeholt hast"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Compare this month with the last: how much you really recovered"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Compara este mes con el anterior: cuánto recuperaste de verdad"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Compare ce mois au précédent : combien tu as vraiment récupéré"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "इस महीने की तुलना पिछले से करें: असल में कितना बचा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Confronta questo mese con il precedente: quanto hai davvero recuperato"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今月と先月を比べて、実際にいくら取り戻せたか確かめる"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이번 달과 지난달을 비교해 실제로 얼마나 되찾았는지 봐요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Compare este mês com o anterior: quanto você recuperou de verdade"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сравните этот месяц с прошлым: сколько вы действительно вернули"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "对比本月和上月：你真正省回了多少"
+     }
+    }
+   }
+  },
+  "fuga_nada": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "راجعت %1$ld من آخر 3 أشهر ولم أجد تسرّبات. واصل تسمية كل مصروف عند تسجيله: هكذا يرى الكاشف المتكرر بشكل أفضل."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ich habe %1$ld der letzten 3 Monate geprüft und keine Lecks gefunden. Benenne weiter jede Ausgabe: So erkennt der Detektor Wiederholungen besser."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I checked %1$ld of the last 3 months and found no leaks. Keep naming each expense when you record it: that helps the detector spot what repeats."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Revisé %1$ld de los últimos 3 meses y no encontré fugas. Sigue anotando con el nombre de cada gasto: así el detector ve mejor lo que se repite."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "J'ai vérifié %1$ld des 3 derniers mois sans trouver de fuite. Continue à nommer chaque dépense : le détecteur voit mieux ce qui se répète."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मैंने पिछले 3 में से %1$ld महीने देखे और कोई रिसाव नहीं मिला। हर खर्च का नाम लिखते रहें: इससे दोहराव बेहतर दिखता है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ho controllato %1$ld degli ultimi 3 mesi e non ho trovato perdite. Continua a dare un nome a ogni spesa: così il rilevatore vede meglio ciò che si ripete."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "直近 3 か月のうち %1$ld か月を確認し、もれは見つかりませんでした。支出ごとに名前を付けて記録すると、繰り返しを見つけやすくなります。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "최근 3개월 중 %1$ld개월을 살폈고 누수는 없었어요. 지출마다 이름을 적어 주세요: 반복되는 걸 더 잘 찾을 수 있어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Revisei %1$ld dos últimos 3 meses e não encontrei vazamentos. Continue anotando com o nome de cada gasto: assim o detector vê melhor o que se repete."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Я проверил %1$ld из последних 3 месяцев и утечек не нашёл. Продолжайте подписывать каждый расход: так детектор лучше видит повторы."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "我检查了过去 3 个月中的 %1$ld 个月，没有发现漏财。记账时继续写上每笔支出的名称，检测器就能更好地发现重复项。"
+     }
+    }
+   }
+  },
+  "fuga_nota": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بناءً على ما سجّلته في %1$ld من آخر 3 أشهر. لا تُحسب الصحة والتعليم والادخار والاستثمار تسرّبًا. أنت من يقرر ما تقلّصه: ليس كل مصروف متكرر سيئًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nach deinen Einträgen aus %1$ld der letzten 3 Monate. Gesundheit, Bildung, Sparen und Investieren zählen nie als Leck. Du entscheidest, was du kürzt: Nicht jede wiederkehrende Ausgabe ist schlecht."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Based on what you recorded in %1$ld of the last 3 months. Health, education, savings and investment never count as leaks. You decide what to cut: not every repeated expense is bad."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Con lo que anotaste en %1$ld de los últimos 3 meses. No cuento como fuga la salud, la educación, el ahorro ni la inversión. Tú decides qué recortar: no todo gasto que se repite es malo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "D'après ce que tu as noté sur %1$ld des 3 derniers mois. La santé, l'éducation, l'épargne et l'investissement ne comptent jamais comme fuites. C'est toi qui décides quoi réduire : toute dépense répétée n'est pas mauvaise."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "पिछले 3 में से %1$ld महीनों में आपने जो लिखा उसके आधार पर। स्वास्थ्य, शिक्षा, बचत और निवेश को रिसाव नहीं गिना जाता। क्या घटाना है, आप तय करते हैं: हर दोहराया खर्च बुरा नहीं होता।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In base a ciò che hai annotato in %1$ld degli ultimi 3 mesi. Salute, istruzione, risparmio e investimento non contano come perdite. Decidi tu cosa tagliare: non ogni spesa ripetuta è negativa."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "直近 3 か月のうち %1$ld か月の記録から。健康・教育・貯蓄・投資はもれに数えません。何を減らすかはあなたが決めます。繰り返す出費がすべて悪いわけではありません。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "최근 3개월 중 %1$ld개월의 기록으로 봤어요. 건강, 교육, 저축, 투자는 누수로 보지 않아요. 무엇을 줄일지는 당신이 정해요: 반복되는 지출이 다 나쁜 건 아니에요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Com o que você anotou em %1$ld dos últimos 3 meses. Saúde, educação, poupança e investimento não contam como vazamento. Você decide o que cortar: nem todo gasto que se repete é ruim."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "По вашим записям за %1$ld из последних 3 месяцев. Здоровье, образование, сбережения и инвестиции утечками не считаются. Что сокращать — решаете вы: не каждый повторяющийся расход плох."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "依据你在过去 3 个月中 %1$ld 个月的记录。健康、教育、储蓄和投资从不算作漏财。由你决定削减什么：并非每笔重复支出都不好。"
+     }
+    }
+   }
+  },
+  "fuga_p_alta": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أولوية عالية"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hohe Priorität"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "High priority"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prioridad alta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Priorité haute"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "उच्च प्राथमिकता"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Priorità alta"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "優先度・高"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "우선순위 높음"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prioridade alta"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Высокий приоритет"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "高优先"
+     }
+    }
+   }
+  },
+  "fuga_p_baja": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أولوية منخفضة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Niedrige Priorität"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Low priority"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prioridad baja"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Priorité basse"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "कम प्राथमिकता"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Priorità bassa"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "優先度・低"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "우선순위 낮음"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prioridade baixa"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Низкий приоритет"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "低优先"
+     }
+    }
+   }
+  },
+  "fuga_p_media": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أولوية متوسطة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mittlere Priorität"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Medium priority"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prioridad media"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Priorité moyenne"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मध्यम प्राथमिकता"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Priorità media"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "優先度・中"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "우선순위 보통"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prioridade média"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Средний приоритет"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "中优先"
+     }
+    }
+   }
+  },
+  "fuga_plan": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "خطتك لمدة 30 يومًا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein 30-Tage-Plan"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your 30-day plan"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu plan de 30 días"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ton plan sur 30 jours"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपकी 30 दिन की योजना"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il tuo piano di 30 giorni"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "30 日プラン"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "30일 계획"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seu plano de 30 dias"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ваш план на 30 дней"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的 30 天计划"
+     }
+    }
+   }
+  },
+  "fuga_recuperar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يمكنك استعادة %1$@ شهريًا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du könntest %1$@ im Monat zurückholen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You could recover %1$@ a month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Podrías recuperar %1$@ al mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu pourrais récupérer %1$@ par mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आप हर महीने %1$@ बचा सकते हैं"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Potresti recuperare %1$@ al mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "毎月 %1$@ 取り戻せるかもしれません"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "매달 %1$@를 되찾을 수 있어요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Você poderia recuperar %1$@ por mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Вы могли бы возвращать %1$@ в месяц"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你每月可省回 %1$@"
+     }
+    }
+   }
+  },
+  "fuga_recuperas": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تستعيد نحو %1$@ شهريًا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du holst etwa %1$@ im Monat zurück"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You recover about %1$@ a month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recuperas unos %1$@ al mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu récupères environ %1$@ par mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हर महीने लगभग %1$@ बचते हैं"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recuperi circa %1$@ al mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "毎月約 %1$@ 取り戻せます"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "매달 약 %1$@를 되찾아요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Você recupera cerca de %1$@ por mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Возвращаете около %1$@ в месяц"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每月约省回 %1$@"
+     }
+    }
+   }
+  },
+  "fuga_semana": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الأسبوع %1$ld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Woche %1$ld"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Week %1$ld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semana %1$ld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semaine %1$ld"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सप्ताह %1$ld"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Settimana %1$ld"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "第 %1$ld 週"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld주차"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semana %1$ld"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Неделя %1$ld"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "第 %1$ld 周"
+     }
+    }
+   }
+  },
+  "fuga_sub": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أين يتسرّب مالك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wo dein Geld versickert"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Where your money slips away"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dónde se escapa tu dinero"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Où ton argent s'échappe"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपका पैसा कहाँ खिसकता है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dove scappa il tuo denaro"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "お金がどこから漏れているか"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "돈이 새는 곳"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Para onde seu dinheiro escapa"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Куда утекают ваши деньги"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的钱从哪里溜走"
+     }
+    }
+   }
+  },
+  "fuga_t_alza": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ارتفع %1$@ هذا الشهر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ ist diesen Monat gestiegen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ went up this month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ subió este mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ a augmenté ce mois-ci"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ इस महीने बढ़ा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ è salito questo mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ が今月増えました"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 이번 달에 늘었어요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ subiu este mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ выросло в этом месяце"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 本月上升"
+     }
+    }
+   }
+  },
+  "fuga_t_comision": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الرسوم والعمولات البنكية"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bankgebühren und Kontoführung"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bank fees and account charges"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comisiones y cuotas de manejo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Frais et commissions bancaires"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बैंक शुल्क और खाता चार्ज"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Commissioni e canoni bancari"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "手数料と口座管理料"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "수수료와 계좌 관리비"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tarifas e taxas bancárias"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Комиссии и плата за обслуживание"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "手续费与账户管理费"
+     }
+    }
+   }
+  },
+  "fuga_t_duplicado": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تكرار محتمل: %1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mögliches Duplikat: %1$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Possible duplicate: %1$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Posible duplicado: %1$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Doublon possible : %1$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "संभावित दोहराव: %1$@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Possibile duplicato: %1$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "重複の可能性：%1$@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "중복 가능성: %1$@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Possível duplicado: %1$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Возможный дубль: %1$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "可能重复：%1$@"
+     }
+    }
+   }
+  },
+  "fuga_t_hormiga": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المصروفات الصغيرة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kleinausgaben"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Small daily spending"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gastos hormiga"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Petites dépenses"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "छोटे-छोटे खर्च"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Piccole spese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ちょこちょこ出費"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "소소한 지출"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gastos formiguinha"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Мелкие траты"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "蚂蚁开销"
+     }
+    }
+   }
+  },
+  "fuga_t_interes": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "فوائد %1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zinsen für %1$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Interest on %1$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Intereses de %1$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Intérêts de %1$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ का ब्याज"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Interessi di %1$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ の利息"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 이자"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Juros de %1$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Проценты по %1$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 的利息"
+     }
+    }
+   }
+  },
+  "fuga_t_tope": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تجاوزت حد %1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grenze für %1$@ überschritten"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You went over your %1$@ limit"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pasaste el tope de %1$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu as dépassé le plafond de %1$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ की सीमा पार हो गई"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hai superato il tetto di %1$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ の上限を超えました"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 한도를 넘었어요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Você passou do limite de %1$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Превышен лимит: %1$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 超出上限"
+     }
+    }
+   }
+  },
+  "fuga_titulo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كاشف التسرّبات"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Leck-Detektor"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Leak detector"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Detector de fugas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Détecteur de fuites"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "रिसाव पहचानक"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rilevatore di perdite"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "出費もれ探知"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "누수 탐지기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Detector de vazamentos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Детектор утечек"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "漏财检测"
+     }
+    }
+   }
+  },
+  "fuga_una_vez": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مرة واحدة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "einmalig"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "one time"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "una vez"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "une fois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "एक बार"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "una volta"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1 回のみ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한 번"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "uma vez"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "разово"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "一次性"
+     }
+    }
+   }
+  },
+  "fuga_vacio": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سجّل مصروفات هذا الشهر وسيبدأ الكاشف بالبحث عن مواضع تسرّب مالك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Trag die Ausgaben dieses Monats ein, dann sucht der Detektor, wo dein Geld versickert."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Record this month's expenses and the detector starts looking for where your money slips away."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anota tus gastos de este mes y el detector empieza a buscar dónde se escapa tu dinero."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Note tes dépenses de ce mois et le détecteur commence à chercher où ton argent s'échappe."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "इस महीने के खर्च लिखें, पहचानक ढूँढने लगेगा कि पैसा कहाँ खिसकता है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Annota le spese di questo mese e il rilevatore inizia a cercare dove scappa il tuo denaro."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今月の支出を記録すると、探知機がお金のもれを探し始めます。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이번 달 지출을 기록하면 탐지기가 돈이 새는 곳을 찾기 시작해요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anote seus gastos deste mês e o detector começa a procurar para onde seu dinheiro escapa."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Запишите расходы этого месяца, и детектор начнёт искать, куда утекают деньги."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "记下本月的支出，检测器就会开始寻找你的钱从哪里溜走。"
+     }
+    }
+   }
+  },
+  "fuga_x_anio": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ سنويًا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ im Jahr"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ a year"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ al año"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ par an"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "साल में %1$@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ all'anno"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "年 %1$@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "연 %1$@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ por ano"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ в год"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每年 %1$@"
+     }
+    }
+   }
+  },
   "fx_anio": {
    "extractionState": "manual",
    "localizations": {

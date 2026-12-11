@@ -69,7 +69,7 @@
     const libres = gastos.filter(x => !usados.has(x.id + x.f));
     const porCat = (c, m, xs = gastos) => xs.filter(x => x.c === c && x.ym === m).reduce((a, x) => a + x.m, 0);
     const topes = window.topesFin ? topesFin() : {}, conTope = new Set();
-    Object.entries(topes).forEach(([c, t]) => { const ahora = porCat(c, mesHoy), tope = Number(t) || 0; if (tope > 0 && ahora > tope) { conTope.add(c); nuevo("tope", `Pasaste el tope de ${nombreCat(c)}`, `Tope ${plata(tope)}, llevas ${plata(Math.round(ahora))}.`, ahora - tope, "alta", { cat: c }); } });
+    Object.entries(topes).filter(([k]) => k.startsWith("gas:")).map(([k, t]) => [k.slice(4), t]).forEach(([c, t]) => { const ahora = porCat(c, mesHoy), tope = Number(t) || 0; if (tope > 0 && ahora > tope) { conTope.add(c); nuevo("tope", `Pasaste el tope de ${nombreCat(c)}`, `Tope ${plata(tope)}, llevas ${plata(Math.round(ahora))}.`, ahora - tope, "alta", { cat: c }); } });
     [...new Set(libres.map(x => x.c))].filter(c => !conTope.has(c) && mochilaDe({ t: "gas", c }) !== "verde").forEach(c => {
       const ahora = porCat(c, mesHoy, libres), antes = [porCat(c, meses[0], libres), porCat(c, meses[1], libres)].filter(Boolean);
       if (!antes.length) return;

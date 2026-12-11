@@ -14,6 +14,12 @@ struct EntradasFinanzas: View {
                 Entrada(icono: "flag", titulo: L("ff_titulo"), sub: L("ff_resumen", f.ciclo, f.actual + 1, L("ff_n_" + FasesFin.codigos[f.actual])))
             }
             Divider()
+            // Detector de fugas: dónde se escapa el dinero
+            NavigationLink { FugasVista() } label: {
+                let fu = Fugas.de()
+                Entrada(icono: "magnifyingglass", titulo: L("fuga_titulo"), sub: fu.hallazgos.isEmpty ? L("fuga_sub") : L("fuga_recuperar", Plata.texto(fu.mensual.rounded())))
+            }
+            Divider()
             NavigationLink { GraficaVista() } label: { Entrada(icono: "chart.xyaxis.line", titulo: L("gr_titulo"), sub: L("gr_acceso_sub")) }
             Divider()
             NavigationLink { InformeVista() } label: { Entrada(icono: "arrow.down.circle", titulo: L("cu_informe_titulo"), sub: InformeFin.t("dlgAyuda")) }
