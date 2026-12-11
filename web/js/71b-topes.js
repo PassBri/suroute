@@ -58,7 +58,8 @@
   /** El sistema que conviene hoy y por qué */
   function sistemaSugerido(r) {
     const s = window.saludDe ? saludDe("") : {}, malas = window.deudasHoy ? deudasHoy().filter(x => x.actual > 0 && x.tipo !== "buena") : [];
-    const cara = malas.some(x => Number(x.tasa) >= 20), fondo = s.fondo ?? 0, verde = r.filas.filter(x => x.mo === "verde").reduce((a, x) => a + x.proy, 0);
+    // El colchón que de verdad tienes: tu fondo de emergencia y el efectivo de tus cuentas, en meses de gastos necesarios
+    const cara = malas.some(x => Number(x.tasa) >= 20), fondo = s.fijosMes > 0 ? ((s.fondoReal || 0) + (s.efectivo || 0)) / s.fijosMes : 0, verde = r.filas.filter(x => x.mo === "verde").reduce((a, x) => a + x.proy, 0);
     if (r.recibes > 0 && (r.proyGastos > r.recibes || cara)) return ["rescate", r.proyGastos > r.recibes ? "este mes sale más de lo que entra" : "tienes deudas con interés alto"];
     if (fondo < 3 || (r.recibes && verde / r.recibes > 0.6)) return ["arranque", fondo < 3 ? `tu fondo de emergencia cubre ${String(Math.round(fondo * 10) / 10).replace(".", ",")} meses` : "tus gastos necesarios pasan del 60 % de lo que recibes"];
     if (malas.length) return ["equilibrio", "aún tienes deudas de consumo"];

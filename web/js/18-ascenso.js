@@ -78,7 +78,7 @@ function movsDe(f) {
     .map(([k, t, c]) => ({ id: "ag-" + k, t, c, m: Math.abs(montoFin(ag[k])), n: "Registro del día", ag: k })).filter(x => x.m);
   const g = movsGuardados(f), fijos = (window.fijosEn?.(f) || []).filter(v => !g.some(y => y.fx === v.fx));   // los fijos del mes que no se cambiaron a mano
   const futuro = f > iso(hoyFecha());
-  const todos = [...viejos, ...fijos.map(x => ({ ...x, c: normCat(x.t, x.c) })), ...g.map(y => futuro && y.fx ? { ...y, prog: true } : y)];   // un fijo cambiado en un mes que no llega: programado
+  const todos = [...viejos, ...fijos.map(x => ({ ...x, c: normCat(x.t, x.c) })), ...g.map(y => futuro ? { ...y, prog: true } : y)];   // lo de un día que aún no llega (un fijo o algo anotado por adelantado): programado, cuenta cuando llegue
   return ordenDia(f, todos);
 }
 /** El orden que eligió la persona para las filas del día (se arrastran con el asa). Los fijos se ubican

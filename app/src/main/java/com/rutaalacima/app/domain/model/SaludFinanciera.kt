@@ -214,7 +214,7 @@ object Salud {
         val pasivos = ds.sumOf { it.actual }
         val buenas = ds.filter { it.deuda.tipo == "buena" }.sumOf { it.actual }
         val deudaMes = if (sinDeudas) 0.0 else maxOf(ds.filter { it.actual > 0 }.sumOf { it.deuda.minimo }, (s.categorias[Cuentas.Tipo.GAS to "deudas"] ?: 0.0) / meses)   // lo pagado de verdad, o las cuotas mínimas si son más
-        val totalActivos = (if (actual) activos.sumOf { it.valor } else 0.0) + (if (!actual || Patrimonio.libroSuma(activos)) hasta.construido else 0.0)
+        val totalActivos = (if (actual) activos.sumOf { it.valor } else 0.0) + (if (!actual || Patrimonio.libroSuma(activos)) hasta.construido.coerceAtLeast(0.0) else 0.0)
         // Fondo de emergencia: el ahorro de «Emergencia» más el efectivo y las cuentas que la persona declara en Activos
         // Tres cosas distintas (antes se sumaban y el fondo parecía lleno aunque la meta estuviera en cero):
         //  · Fondo real: el ahorro de «Emergencia» más lo que llevas en tus metas de tipo «Fondo de emergencia».

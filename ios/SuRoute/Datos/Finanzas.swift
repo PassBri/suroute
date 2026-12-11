@@ -200,8 +200,9 @@ enum Movs {
     static func construido() -> Double { let t = totales(""); return t.aho + t.inv }
     struct Totales { var ing = 0.0, gas = 0.0, aho = 0.0, inv = 0.0, gen = 0.0; var disp: Double { ing - gas - aho - inv - gen } }
     static func totales(_ prefijo: String) -> Totales {
-        var x = Totales()
-        for f in dias(prefijo) { for m in del(f) {
+        var x = Totales(); let hoy = Fecha.iso()
+        // Lo de un día que aún no llega (anotado por adelantado) cuenta cuando llegue, igual que la web y Android
+        for f in dias(prefijo) where f <= hoy { for m in del(f) {
             switch m.t { case "ing": x.ing += m.m; case "gas": x.gas += m.m; case "aho": x.aho += m.m; case "inv": x.inv += m.m; case "gen": x.gen += m.m; default: break }
         } }
         return x

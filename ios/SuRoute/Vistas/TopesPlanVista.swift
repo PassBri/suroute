@@ -128,7 +128,9 @@ struct SistemaRepartoHoja: View {
         let verdes = r.filas.filter { Mochilas.de($0.c) == "verde" }, amarillas = r.filas.filter { Mochilas.de($0.c) != "verde" }
         let verde = verdes.reduce(0.0) { $0 + $1.proy }, amarilla = amarillas.reduce(0.0) { $0 + $1.proy }
         let salud = SaludFin.de(a, anio: nil)
-        let fondo = salud.indicadores.first { $0.clave == "fondo" }?.valor ?? 0
+        // El colchón que de verdad tienes: tu fondo de emergencia y el efectivo de tus cuentas, en meses de gastos necesarios (igual que la web)
+        let fijosMes = (salud.det?.fijos ?? 0) / max(1, salud.det?.meses ?? 1)
+        let fondo = fijosMes > 0 ? (salud.fondoReal + salud.efectivo) / fijosMes : 0
         let malas = Deudas.hoy(Libro.todos()).filter { $0.actual > 0 && !$0.deuda.buena }
         let sug = SistemaReparto.sugerido(recibes: r.recibes, proyGastos: r.proyGastos, verde: verde, fondoMeses: fondo.isFinite ? fondo : 0, deudasMalas: malas.count, deudaCara: malas.contains { $0.deuda.tasa >= 20 })
         let elegido = SistemaReparto.de(Fin.shared.valor(SistemaReparto.clave)) ?? SistemaReparto.de(sug.0)!

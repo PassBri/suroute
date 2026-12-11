@@ -215,7 +215,7 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
         r.forEach { (k, v) -> if (k.startsWith(Cuentas.PREFIJO)) Cuentas.leer(v).takeIf { it.isNotEmpty() }?.let { dias.getOrPut(k.removePrefix(Cuentas.PREFIJO)) { mutableListOf() } += it } }
         val validos = dias.filterKeys { runCatching { LocalDate.parse(it) }.isSuccess }
         val hoyS = hoy().toString()
-        validos.forEach { (f, xs) -> if (f > hoyS) xs.forEach { if (it.fx != null) it.prog = true } }   // un fijo cambiado en un mes que no llega
+        validos.forEach { (f, xs) -> if (f > hoyS) xs.forEach { it.prog = true } }   // lo de un día que aún no llega (un fijo o algo anotado por adelantado): cuenta cuando llegue
         Libro(com.rutaalacima.app.domain.model.Fijos.unir(validos, com.rutaalacima.app.domain.model.Fijos.leer(r[com.rutaalacima.app.domain.model.Fijos.CLAVE]), hoy()), Cuentas.moneda(r[Cuentas.CLAVE_MONEDA]), r)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, Libro())
 

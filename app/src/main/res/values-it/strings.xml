@@ -4590,4 +4590,5 @@
     <string name="sr_numero_d">investito al 4 % annuo, paga la tua vita senza lavorare</string>
     <string name="sr_repartir">Ripartisci i miei tetti con questo carico</string>
     <string name="sr_repartidos">Tetti ripartiti con il carico %1$s</string>
+    <string name="fb_res_frente_dia">rispetto a %1$s al giorno %2$d</string>
 </resources>

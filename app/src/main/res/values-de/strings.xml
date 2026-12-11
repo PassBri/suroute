@@ -4590,4 +4590,5 @@
     <string name="sr_numero_d">zu 4 % jährlich angelegt, zahlt es dein Leben ohne Arbeit</string>
     <string name="sr_repartir">Meine Grenzen mit dieser Last aufteilen</string>
     <string name="sr_repartidos">Grenzen aufgeteilt mit der Last %1$s</string>
+    <string name="fb_res_frente_dia">ggü. %1$s bis Tag %2$d</string>
 </resources>

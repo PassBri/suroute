@@ -4590,4 +4590,5 @@
     <string name="sr_numero_d">invested at 4% a year, it pays for your life without working</string>
     <string name="sr_repartir">Split my limits with this load</string>
     <string name="sr_repartidos">Limits split with the %1$s load</string>
+    <string name="fb_res_frente_dia">vs %1$s up to day %2$d</string>
 </resources>

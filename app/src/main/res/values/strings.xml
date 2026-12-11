@@ -4599,4 +4599,5 @@
     <string name="sr_numero_d">invertido al 4 % anual, paga tu vida sin trabajar</string>
     <string name="sr_repartir">Repartir mis topes con esta carga</string>
     <string name="sr_repartidos">Topes repartidos con la carga %1$s</string>
+    <string name="fb_res_frente_dia">frente a %1$s al día %2$d</string>
 </resources>

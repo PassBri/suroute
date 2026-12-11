@@ -4592,4 +4592,5 @@
     <string name="sr_numero_d">вложенное под 4 % годовых, оплачивает жизнь без работы</string>
     <string name="sr_repartir">Распределить лимиты по этой укладке</string>
     <string name="sr_repartidos">Лимиты распределены по укладке %1$s</string>
+    <string name="fb_res_frente_dia">к %1$s по %2$d-е число</string>
 </resources>

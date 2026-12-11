@@ -460,7 +460,9 @@ private fun ResumenMes(libro: Libro, porMes: Map<String, Cuentas.Suma>, plata: (
     val esActual = ym == ymHoy
     val h = if (esActual) hoyR else ym.atEndOfMonth()
     val ant = ym.minusMonths(1)
-    val t = porMes[ym.toString()]; val p = porMes[ant.toString()]
+    // El mes en curso se compara con el anterior hasta el mismo día (igual que la web): a mitad de mes no todo «baja»
+    val t = porMes[ym.toString()]
+    val p = if (esActual) Cuentas.sumar(libro.dias.filterKeys { it.startsWith(ant.toString()) && (it.drop(8).toIntOrNull() ?: 99) <= hoyR.dayOfMonth }.values.flatten(), libro.propias) else porMes[ant.toString()]
     if (t == null || t.n == 0) {
         Text(stringResource(R.string.fb_res_mes_vacio, nombreMesLargo(ym.monthValue).replaceFirstChar { it.titlecase() }, ym.year), style = MaterialTheme.typography.bodySmall, color = suave)
         return
@@ -477,7 +479,7 @@ private fun ResumenMes(libro: Libro, porMes: Map<String, Cuentas.Suma>, plata: (
         Row(verticalAlignment = Alignment.Bottom) {
             Text(if (esActual) stringResource(R.string.fb_res_cifras) else stringResource(R.string.fb_res_cifras_de, nombreMesLargo(ym.monthValue).replaceFirstChar { it.titlecase() }), style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.width(6.dp))
-            Text(stringResource(R.string.fb_res_frente, nombreMesLargo(ant.monthValue).lowercase()), style = MaterialTheme.typography.labelSmall, color = suave)
+            Text(if (esActual) stringResource(R.string.fb_res_frente_dia, nombreMesLargo(ant.monthValue).lowercase(), hoyR.dayOfMonth) else stringResource(R.string.fb_res_frente, nombreMesLargo(ant.monthValue).lowercase()), style = MaterialTheme.typography.labelSmall, color = suave)
         }
         tipos.forEach { (k, n, sentido) ->
             val x = v(t, k); val px = v(p, k)
@@ -498,7 +500,8 @@ private fun ResumenMes(libro: Libro, porMes: Map<String, Cuentas.Suma>, plata: (
         }
         // Ritmo de gasto
         HorizontalDivider(Modifier.padding(top = 4.dp))
-        val prom = t.gas / h.dayOfMonth; val cierre = prom * ym.lengthOfMonth()
+        // El cierre: la proyección de cada bolsillo (igual que Topes del mes), no el gasto diario por 30
+        val prom = t.gas / h.dayOfMonth; val cierre = if (esActual) maxOf(t.gas, libro.topesPlan().proyGastos) else prom * ym.lengthOfMonth()
         val pres = kotlin.math.abs(Finanzas.monto(libro.presupuesto(ym)))
         Text(stringResource(R.string.fb_res_ritmo), style = MaterialTheme.typography.titleSmall)
         Text((if (esActual) stringResource(R.string.fb_res_ritmo_txt, plata(kotlin.math.round(prom)), nombreMesLargo(ym.monthValue).lowercase(), plata(kotlin.math.round(cierre)))

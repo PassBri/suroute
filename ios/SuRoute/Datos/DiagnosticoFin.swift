@@ -192,7 +192,9 @@ enum DiagnosticoFin {
         let porDim = dims.map { ("\($0.t) · \(niveles.indices.contains($0.idx) ? niveles[$0.idx] : "").", txt[$0.k] ?? "") }
 
         // Tendencia, estabilidad y fuentes
-        let lm = det.porMes
+        // El mes en curso aún no termina: la tendencia, el mejor y el peor mes y la estabilidad se miden con los meses cerrados (igual que la web)
+        let ymHoyDx = String(Fecha.iso().prefix(7))
+        let lm = det.porMes.count > 1 && det.porMes.last?.ym == ymHoyDx ? Array(det.porMes.dropLast()) : det.porMes
         func tramo(_ xs: ArraySlice<SaludFin.MesSuma>) -> (Double, Double, Double)? { xs.isEmpty ? nil : (xs.reduce(0) { $0 + $1.ing } / Double(xs.count), xs.reduce(0) { $0 + $1.gas } / Double(xs.count), xs.reduce(0) { $0 + $1.aho + $1.inv } / Double(xs.count)) }
         let rec = tramo(lm.suffix(3)), ant = lm.count >= 6 ? tramo(lm.dropLast(3).suffix(3)) : nil
         func cambio(_ a: Double, _ b: Double) -> Double? { b != 0 ? (a - b) / b : nil }
@@ -383,8 +385,8 @@ enum DiagnosticoFin {
         let escAyuda = llenar(ui("ayudaEscalones2"), ["v": Plata.texto(pasivoM), "p": P(vidaLib > 0 ? min(1, pasivoM / vidaLib) : 0), "c": Plata.texto(vidaLib)]) + "\n\n"
             + llenar(ui("ayudaPuntaje"), ["isf": "\(isf)", "nivel": nivelG < niveles.count ? niveles[nivelG] : ""])
         let pct = Double(det.diasConAlgo) / Double(max(1, det.diasPeriodo))
-        let conf = lm.count >= 6 && pct >= 0.3 ? "confAlta" : lm.count >= 3 ? "confMedia" : "confBaja"
-        let confianza = llenar(ui("conf"), ["n": ui(conf)]) + " " + llenar(ui("confTxt"), ["m": "\(lm.count)", "d": "\(det.diasConAlgo)", "p": P(pct)]) + " " + ui(conf == "confAlta" ? "confBien" : "confMas")
+        let conf = det.porMes.count >= 6 && pct >= 0.3 ? "confAlta" : det.porMes.count >= 3 ? "confMedia" : "confBaja"
+        let confianza = llenar(ui("conf"), ["n": ui(conf)]) + " " + llenar(ui("confTxt"), ["m": "\(det.porMes.count)", "d": "\(det.diasConAlgo)", "p": P(pct)]) + " " + ui(conf == "confAlta" ? "confBien" : "confMas")
         let glosario = (textos["glosario"] as? [[String]] ?? []).map { ($0.first ?? "", $0.last ?? "") }
         let fortalezas = r.indicadores.filter { $0.estado == .ok && !["rotneg", "pesoneg"].contains($0.clave) }.map(\.clave)
         return Resultado(isf: isf, nivel: nivelG, resumen: resumen, dims: dims, etapas: etapas, porDim: porDim, fortalezas: fortalezas, alertas: alertas, mochilas: mochilas, cats: Array(cats),

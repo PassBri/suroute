@@ -4590,4 +4590,5 @@
     <string name="sr_numero_d">年 4% で運用すれば、働かずに暮らせます</string>
     <string name="sr_repartir">この詰め方で上限を配分</string>
     <string name="sr_repartidos">%1$s の詰め方で上限を配分しました</string>
+    <string name="fb_res_frente_dia">%1$s の %2$d 日までと比較</string>
 </resources>

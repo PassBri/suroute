@@ -177,7 +177,8 @@ private fun SistemaRepartoCard(libro: Libro, r: com.rutaalacima.app.domain.model
     val mochilas = remember(libro) { Cuentas.categorias(Tipo.GAS, libro.propias).toMap() }
     val verdes = r.filas.filter { mochilas[it.c] == Cuentas.Mochila.VERDE }; val amarillas = r.filas.filter { mochilas[it.c] != Cuentas.Mochila.VERDE }
     val verde = verdes.sumOf { it.proy }; val amarilla = amarillas.sumOf { it.proy }
-    val fondo = remember(libro) { libro.salud(null).indicadores.firstOrNull { it.clave == "fondo" }?.valor ?: 0.0 }
+    // El colchón que de verdad tienes: tu fondo de emergencia y el efectivo de tus cuentas, en meses de gastos necesarios (igual que la web)
+    val fondo = remember(libro) { val s = libro.salud(null); val fm = s.fijos / s.meses.coerceAtLeast(1); if (fm > 0) (s.fondoReal + s.efectivo) / fm else 0.0 }
     val malas = libro.deudas.filter { it.actual > 0 && it.deuda.tipo != "buena" }
     val sug = SR.sugerido(r.recibes, r.proyGastos, verde, fondo, malas.size, malas.any { it.deuda.tasa >= 20 })
     val elegido = SR.de(libro.respuestas[SR.CLAVE]) ?: SR.de(sug.k)!!

@@ -161,13 +161,15 @@
     const conf = { meses: lm.length, dias: diasPer, pct: diasPer / diasTot, nivel: lm.length >= 6 && diasPer / diasTot >= 0.3 ? "alta" : lm.length >= 3 ? "media" : "baja" };
     // Tendencia: los últimos 3 meses frente a los 3 anteriores
     const tramo = xs => xs.length ? { ing: xs.reduce((a, x) => a + x.t.ing, 0) / xs.length, gas: xs.reduce((a, x) => a + x.t.gas, 0) / xs.length, con: xs.reduce((a, x) => a + x.t.aho + x.t.inv, 0) / xs.length } : null;
-    const rec = tramo(lm.slice(-3)), ant = lm.length >= 6 ? tramo(lm.slice(-6, -3)) : null;
+    // El mes en curso aún no termina: la tendencia, el mejor y el peor mes y la estabilidad se miden con los meses cerrados
+    const ymHoyDx = iso(hoyFecha()).slice(0, 7), lmC = lm.length > 1 && lm.at(-1).ym === ymHoyDx ? lm.slice(0, -1) : lm;
+    const rec = tramo(lmC.slice(-3)), ant = lmC.length >= 6 ? tramo(lmC.slice(-6, -3)) : null;
     const cambio = (a, b) => b ? (a - b) / b : null;
     const tendencia = rec && ant ? { ing: cambio(rec.ing, ant.ing), gas: cambio(rec.gas, ant.gas), con: cambio(rec.con, ant.con) } : null;
-    const mejor = lm.length ? lm.reduce((m, x) => x.t.disp > m.t.disp ? x : m) : null, peor = lm.length ? lm.reduce((m, x) => x.t.disp < m.t.disp ? x : m) : null;
+    const mejor = lmC.length ? lmC.reduce((m, x) => x.t.disp > m.t.disp ? x : m) : null, peor = lmC.length ? lmC.reduce((m, x) => x.t.disp < m.t.disp ? x : m) : null;
     // Estabilidad del ingreso y de cuántas fuentes depende
     const cvDe = vs => { if (vs.length < 2) return null; const m = vs.reduce((a, v) => a + v, 0) / vs.length; return m ? Math.sqrt(vs.reduce((a, v) => a + (v - m) ** 2, 0) / vs.length) / m : null; };
-    const cvIng = cvDe(lm.map(x => x.t.ing)), cvGas = cvDe(lm.map(x => x.t.gas));
+    const cvIng = cvDe(lmC.map(x => x.t.ing)), cvGas = cvDe(lmC.map(x => x.t.gas));
     const fuentes = Object.entries(s.cat).filter(([k, v]) => k.startsWith("ing:") && v > 0).sort((a, b) => b[1] - a[1]).map(([k, v]) => [catDe("ing", k.slice(4))?.[1] || k.slice(4), v / s.ing]);
     // Las tres mochilas frente al 50/30/20, con cuánto ajustar al mes
     const mochilas = [["verde", "Mochila verde · lo esencial", verde, 0.5, true], ["amarilla", "Mochila amarilla · gastos variables", amarilla, 0.3, true], ["roja", "Mochila roja · tu futuro", roja, 0.2, false]]

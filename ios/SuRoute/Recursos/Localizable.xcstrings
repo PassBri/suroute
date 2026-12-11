@@ -176228,6 +176228,83 @@
     }
    }
   },
+  "fb_res_frente_dia": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مقارنة بـ %1$@ حتى اليوم %2$ld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ggü. %1$@ bis Tag %2$ld"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "vs %1$@ up to day %2$ld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "frente a %1$@ al día %2$ld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "par rapport à %1$@ au jour %2$ld"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ के %2$ld दिन तक से तुलना"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "rispetto a %1$@ al giorno %2$ld"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ の %2$ld 日までと比較"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ %2$ld일까지와 비교"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "frente a %1$@ até o dia %2$ld"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "к %1$@ по %2$ld-е число"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "对比%1$@前 %2$ld 天"
+     }
+    }
+   }
+  },
   "fb_res_mes_vacio": {
    "extractionState": "manual",
    "localizations": {

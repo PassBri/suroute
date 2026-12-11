@@ -4590,4 +4590,5 @@
     <string name="sr_numero_d">investido a 4 % ao ano, paga sua vida sem trabalhar</string>
     <string name="sr_repartir">Dividir meus limites com esta carga</string>
     <string name="sr_repartidos">Limites divididos com a carga %1$s</string>
+    <string name="fb_res_frente_dia">frente a %1$s até o dia %2$d</string>
 </resources>

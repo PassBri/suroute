@@ -170,7 +170,9 @@ object DiagnosticoFin {
 
         // Análisis a fondo: tendencia, estabilidad, fuentes
         fun tramo(xs: List<Cuentas.Suma>) = if (xs.isEmpty()) null else Triple(xs.sumOf { it.ing } / xs.size, xs.sumOf { it.gas } / xs.size, xs.sumOf { it.construido } / xs.size)
-        val lm = meses.filter { it.second.n > 0 }
+        // El mes en curso aún no termina: la tendencia, el mejor y el peor mes y la estabilidad se miden con los meses cerrados (igual que la web)
+        val lm0 = meses.filter { it.second.n > 0 }; val ymHoyDx = java.time.YearMonth.now().toString()
+        val lm = if (lm0.size > 1 && lm0.last().first == ymHoyDx) lm0.dropLast(1) else lm0
         val rec = tramo(lm.takeLast(3).map { it.second }); val ant = if (lm.size >= 6) tramo(lm.dropLast(3).takeLast(3).map { it.second }) else null
         fun cambio(a: Double, b: Double) = if (b != 0.0) (a - b) / b else null
         val tendencia = if (rec != null && ant != null) listOf(Tend(tx.ui("tendIng"), cambio(rec.first, ant.first), true), Tend(tx.ui("tendGas"), cambio(rec.second, ant.second), false),
@@ -342,8 +344,8 @@ object DiagnosticoFin {
             llenar(tx.ui("ayudaPuntaje"), mapOf("isf" to "$isf", "nivel" to tx.lista("niveles").getOrElse(nivelG) { "" }))
         // Confiabilidad
         val pct = diasConAlgo.toDouble() / diasPeriodo.coerceAtLeast(1)
-        val conf = when { lm.size >= 6 && pct >= 0.3 -> "confAlta"; lm.size >= 3 -> "confMedia"; else -> "confBaja" }
-        val confianza = llenar(tx.ui("conf"), mapOf("n" to tx.ui(conf))) + " " + llenar(tx.ui("confTxt"), mapOf("m" to "${lm.size}", "d" to "$diasConAlgo", "p" to P(pct))) + " " + tx.ui(if (conf == "confAlta") "confBien" else "confMas")
+        val conf = when { lm0.size >= 6 && pct >= 0.3 -> "confAlta"; lm0.size >= 3 -> "confMedia"; else -> "confBaja" }
+        val confianza = llenar(tx.ui("conf"), mapOf("n" to tx.ui(conf))) + " " + llenar(tx.ui("confTxt"), mapOf("m" to "${lm0.size}", "d" to "$diasConAlgo", "p" to P(pct))) + " " + tx.ui(if (conf == "confAlta") "confBien" else "confMas")
         val glosario = tx.arr("glosario").map { it.jsonArray.let { a -> a[0].jsonPrimitive.content to a[1].jsonPrimitive.content } }
         return Resultado(isf, nivelG, resumen, dims, etapas, porDim, fortalezas, alertas, mochilas, cats, tendencia, estabilidad, estres, deudasInfo, filasMeta, metasNota, planAccion,
             hitosL, r.neto, escenarios, escAyuda, escalones, compromisos, revision, confianza, glosario, tx.ui("metodo"), escGrupos, cumbre, rubAyuda, cumbreAyuda)

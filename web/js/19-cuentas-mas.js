@@ -194,7 +194,8 @@ function saludDe(pref, { sinDeudas = false } = {}) {
   // Cuotas de deuda al mes: lo que de verdad se paga (pagos anotados en «Pago de deudas»), o las cuotas mínimas si son más
   const deudaMes = sinDeudas ? 0 : Math.max(deudas.filter(x => x.actual > 0).reduce((a, x) => a + (Number(x.minimo) || 0), 0), mes(s.cat["gas:deudas"] || 0));
   const declarados = actual ? activosDatos().reduce((a, x) => a + (Number(x.valor) || 0), 0) : 0;
-  const libroSuma = !actual || ledgerSuma(activosDatos()), activos = declarados + (libroSuma ? hasta.construido : 0), neto = activos - pasivos;
+  // Lo construido en el libro (ahorro + inversión) nunca resta activos: un retiro sin ahorro previo no deja activos negativos
+  const libroSuma = !actual || ledgerSuma(activosDatos()), construidoLib = Math.max(0, hasta.construido), activos = declarados + (libroSuma ? construidoLib : 0), neto = activos - pasivos;
   // Fondo de emergencia: el ahorro de «Emergencia» más el efectivo y las cuentas declarados en Activos
   const liquidos = actual ? activosDatos().filter(x => x.tipo === "liquidez").reduce((a, x) => a + (Number(x.valor) || 0), 0) : 0;
   // Tres cosas distintas (antes se sumaban y el fondo parecía lleno aunque la meta estuviera en cero):
@@ -258,7 +259,7 @@ function saludDe(pref, { sinDeudas = false } = {}) {
     "Deuda ÷ ingreso (DTI)": `${T(deudaMes)} ÷ ${M(s.ing)}`,
     "Relación gasto ÷ ingreso": `${M(gastos)} ÷ ${M(s.ing)}`,
     "Fondo de emergencia": `${T(fondoReal)} ÷ ${M(fijos)}`,
-    "Índice de endeudamiento": `${T(pasivos)} ÷ (${T(declarados)} + ${T(libroSuma ? hasta.construido : 0)})`,
+    "Índice de endeudamiento": `${T(pasivos)} ÷ (${T(declarados)} + ${T(libroSuma ? construidoLib : 0)})`,
     "Ingresos pasivos ÷ ingresos": `${M(pasivoIng)} ÷ ${M(s.ing)}`,
     "Índice de libertad financiera": `${M(pasivoIng)} ÷ ${M(gastos)}`,
     "Pasivos buenos ÷ pasivos": `${T(buenas)} ÷ ${T(pasivos)}`,

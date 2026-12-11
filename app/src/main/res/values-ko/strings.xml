@@ -4590,4 +4590,5 @@
     <string name="sr_numero_d">연 4%로 투자하면 일하지 않고 생활비를 내요</string>
     <string name="sr_repartir">이 방식대로 한도 나누기</string>
     <string name="sr_repartidos">%1$s 방식으로 한도를 나눴어요</string>
+    <string name="fb_res_frente_dia">%1$s %2$d일까지와 비교</string>
 </resources>

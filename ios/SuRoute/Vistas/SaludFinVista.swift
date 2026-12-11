@@ -53,7 +53,7 @@ enum SaludFin {
         let pasivos = ds.reduce(0) { $0 + $1.actual }, buenas = ds.filter { $0.deuda.buena }.reduce(0) { $0 + $1.actual }
         let deudaMes = max(ds.reduce(0) { $0 + $1.deuda.minimo }, deudasPag / meses)
         let act = actual ? Patrimonio.lista() : []
-        let totalActivos = act.reduce(0) { $0 + $1.valor } + (!actual || Patrimonio.libroSuma(act) ? Movs.construido() : 0)
+        let totalActivos = act.reduce(0) { $0 + $1.valor } + (!actual || Patrimonio.libroSuma(act) ? max(0, Movs.construido()) : 0)
         // Tres cosas distintas (antes se sumaban y el fondo parecía lleno aunque la meta estuviera en cero):
         //  · Fondo real: el ahorro de «Emergencia» más lo que llevas en tus metas de tipo «Fondo de emergencia».
         //  · Efectivo: el efectivo y las cuentas de Activos. · Comprometido: lo de ese efectivo que ya tiene destino.

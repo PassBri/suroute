@@ -136,7 +136,9 @@ function fbResumen(datos, sel) {
   const [a, m] = ym.split("-").map(Number), esActual = ym === ymHoy;
   const hoy = esActual ? hoyR : new Date(a, m, 0);   // un mes cerrado se mide con todos sus días
   const prev = new Date(a, m - 2, 1), ymAnt = `${prev.getFullYear()}-${pad2(prev.getMonth() + 1)}`;
-  const t = datos.porMes[ym], ant = datos.porMes[ymAnt];
+  const t = datos.porMes[ym];
+  // El mes en curso se compara con el anterior hasta el mismo día (no con el mes completo: si no, a mitad de mes todo parece bajar)
+  const ant = esActual ? sumar(diasConMovs().filter(f => f.startsWith(ymAnt) && Number(f.slice(8)) <= hoyR.getDate()).flatMap(movsDe)) : datos.porMes[ymAnt];
   if (!t?.n) return `<p class="fb-res-vacio">${mayus(MESES[m - 1])} de ${a} no tiene movimientos. Usa las flechas para ver otro mes.</p>`;
   const aviso = sel.auto ? `<p class="fb-res-vacio">${mayus(MESES[hoyR.getMonth()])} aún no tiene movimientos. Este es el resumen de ${MESES[m - 1]} de ${a}.</p>` : "";
   const TIPOS = [["ing", "Ingresos", 1], ["gas", "Gastos", -1], ["aho", "Ahorro", 1], ["inv", "Inversión", 1], ["gen", "Dar", 0]];
@@ -148,7 +150,9 @@ function fbResumen(datos, sel) {
   const filas = TIPOS.map(([k, n, sen]) => `<div class="fb-fila"><i style="background:${FB_COLOR[k]}"></i><span>${n}</span>
       <span class="num">${plata(t[k] || 0)}</span>${delta(k, sen)}<span class="fb-bar"><b style="width:${((t[k] || 0) / max * 100).toFixed(1)}%;background:${FB_COLOR[k]}"></b></span></div>`).join("");
   // Ritmo: promedio por día transcurrido y a dónde llegaría el gasto al cierre
-  const dia = hoy.getDate(), largo = diasEnMes(a, m), prom = Math.round(t.gas / dia), cierre = Math.round(t.gas / dia * largo);
+  // El cierre del mes en curso: la proyección de cada bolsillo (lo que llevas más lo programado o su promedio), no el gasto diario por 30:
+  // el arriendo o el mercado del día 2 no se repiten cada día
+  const dia = hoy.getDate(), largo = diasEnMes(a, m), prom = Math.round(t.gas / dia), cierre = Math.round(esActual && window.topesPlan ? Math.max(t.gas, topesPlan().proyGastos) : t.gas / dia * largo);
   const pres = Math.abs(montoFin(respuesta(claveFinPresupuesto(ym))));
   const ritmo = `<div class="fb-res-bloque"><b class="fb-res-t">Ritmo de gasto</b>
       <p>${esActual ? `Gastas <b>${plata(prom)}</b> al día en promedio. A este paso cerrarías ${MESES[m - 1]} con <b class="${pres && cierre > pres ? "neg" : ""}">${plata(cierre)}</b> en gastos${pres ? ` de ${plata(pres)} presupuestados` : ""}.`
@@ -162,7 +166,7 @@ function fbResumen(datos, sel) {
   const s = totalesDe(ym), cats = Object.entries(s.cat).filter(([k]) => k.startsWith("gas:")).sort((x, y) => y[1] - x[1]).slice(0, 3);
   const adonde = cats.length ? `<div class="fb-res-bloque"><b class="fb-res-t">¿A dónde se fue?</b>${cats.map(([k, v]) => { const c = k.split(":")[1], cat = catDe("gas", c);
       return `<div class="fb-fila fb-cat"><span>${esc(cat?.[1] || c)}</span><span class="num">${plata(v)}</span><small class="fb-delta">${t.gas ? Math.round(v / t.gas * 100) + " %" : ""}</small><span class="fb-bar"><b style="width:${(v / cats[0][1] * 100).toFixed(1)}%;background:${FB_COLOR.gas}"></b></span></div>`; }).join("")}</div>` : "";
-  return `${aviso}<div class="fb-res-bloque"><b class="fb-res-t">${esActual ? "El mes en cifras" : mayus(MESES[m - 1]) + " en cifras"} <small class="suave">frente a ${MESES[prev.getMonth()]}</small></b>${filas}</div>${ritmo}${construye}${adonde}`;
+  return `${aviso}<div class="fb-res-bloque"><b class="fb-res-t">${esActual ? "El mes en cifras" : mayus(MESES[m - 1]) + " en cifras"} <small class="suave">frente a ${MESES[prev.getMonth()]}${esActual ? ` al día ${hoyR.getDate()}` : ""}</small></b>${filas}</div>${ritmo}${construye}${adonde}`;
 }
 
 /** El panel del resumen: flechas para cambiar de mes (el nombre abre ese mes en el centro), «así va» si es el mes actual,
