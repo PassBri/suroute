@@ -4558,9 +4558,9 @@
     <string name="plan_ir_metas">Zu meinen Zielen</string>
     <string name="plan_ir_deudas">Zu Raus aus den Schulden</string>
     <string name="plan_hecho_toast">Schritt erledigt. Ein Schritt näher am Gipfel!</string>
-    <string name="sr_t">Dein Aufteilungssystem</string>
+    <string name="sr_t">Wie du deine Rucksäcke packst</string>
     <string name="sr_de">von %1$s im Monat</string>
-    <string name="sr_sugiero">Ich schlage %1$s vor, weil %2$s. Du kannst ein anderes wählen: Deine Rucksäcke zeigen, wie viel in jeden geht.</string>
+    <string name="sr_sugiero">Für diese Etappe schlage ich %1$s vor, weil %2$s. Du kannst eine andere Last wählen: Deine Rucksäcke zeigen, wie viel in jeden kommt.</string>
     <string name="sr_sugerido">Empfohlen</string>
     <string name="sr_rescate">Rettung</string>
     <string name="sr_arranque">Start</string>
@@ -4588,6 +4588,6 @@
     <string name="sr_colchon_d">der Notgroschen für ein halbes Jahr</string>
     <string name="sr_numero">Deine Freiheitszahl (Monatsausgaben × 300)</string>
     <string name="sr_numero_d">zu 4 % jährlich angelegt, zahlt es dein Leben ohne Arbeit</string>
-    <string name="sr_repartir">Meine Grenzen mit diesem System aufteilen</string>
-    <string name="sr_repartidos">Grenzen aufgeteilt mit %1$s</string>
+    <string name="sr_repartir">Meine Grenzen mit dieser Last aufteilen</string>
+    <string name="sr_repartidos">Grenzen aufgeteilt mit der Last %1$s</string>
 </resources>

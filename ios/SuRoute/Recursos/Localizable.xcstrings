@@ -323275,73 +323275,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "وُزّعت الحدود بـ %1$@"
+      "value": "وُزّعت الحدود بحمل %1$@"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Grenzen aufgeteilt mit %1$@"
+      "value": "Grenzen aufgeteilt mit der Last %1$@"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Limits split with %1$@"
+      "value": "Limits split with the %1$@ load"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Topes repartidos con %1$@"
+      "value": "Topes repartidos con la carga %1$@"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Plafonds répartis avec %1$@"
+      "value": "Plafonds répartis avec la charge %1$@"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@ से सीमाएँ बाँटी गईं"
+      "value": "%1$@ भार से सीमाएँ बाँटी गईं"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tetti ripartiti con %1$@"
+      "value": "Tetti ripartiti con il carico %1$@"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@ で上限を配分しました"
+      "value": "%1$@ の詰め方で上限を配分しました"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@(으)로 한도를 나눴어요"
+      "value": "%1$@ 방식으로 한도를 나눴어요"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Limites divididos com %1$@"
+      "value": "Limites divididos com a carga %1$@"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Лимиты распределены по %1$@"
+      "value": "Лимиты распределены по укладке %1$@"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "已按 %1$@ 分配上限"
+      "value": "已按 %1$@ 装法分配上限"
      }
     }
    }
@@ -323352,73 +323352,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "وزّع حدودي بهذا النظام"
+      "value": "وزّع حدودي بهذا الحمل"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Meine Grenzen mit diesem System aufteilen"
+      "value": "Meine Grenzen mit dieser Last aufteilen"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Split my limits with this system"
+      "value": "Split my limits with this load"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Repartir mis topes con este sistema"
+      "value": "Repartir mis topes con esta carga"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Répartir mes plafonds avec ce système"
+      "value": "Répartir mes plafonds avec cette charge"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "इस प्रणाली से सीमाएँ बाँटें"
+      "value": "इस भार से सीमाएँ बाँटें"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ripartisci i miei tetti con questo sistema"
+      "value": "Ripartisci i miei tetti con questo carico"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "この方式で上限を配分"
+      "value": "この詰め方で上限を配分"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "이 방식으로 한도 나누기"
+      "value": "이 방식대로 한도 나누기"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Dividir meus limites com este sistema"
+      "value": "Dividir meus limites com esta carga"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Распределить лимиты по этой системе"
+      "value": "Распределить лимиты по этой укладке"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "用此方案分配我的上限"
+      "value": "按这种装法分配上限"
      }
     }
    }
@@ -323737,73 +323737,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "أقترح %1$@ لأن %2$@. يمكنك اختيار غيره: ستخبرك حقائبك بكم يذهب لكل منها."
+      "value": "لهذه المرحلة أقترح الحمل كـ %1$@ لأن %2$@. يمكنك اختيار حمل آخر: ستخبرك حقائبك بكم يدخل في كل منها."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ich schlage %1$@ vor, weil %2$@. Du kannst ein anderes wählen: Deine Rucksäcke zeigen, wie viel in jeden geht."
+      "value": "Für diese Etappe schlage ich %1$@ vor, weil %2$@. Du kannst eine andere Last wählen: Deine Rucksäcke zeigen, wie viel in jeden kommt."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "I suggest %1$@ because %2$@. You can pick another: your backpacks will show how much goes to each."
+      "value": "For this stretch I suggest packing as %1$@ because %2$@. You can pick another load: your backpacks will show how much goes in each."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Te sugiero %1$@ porque %2$@. Puedes elegir otro: tus mochilas te dirán cuánto va a cada una."
+      "value": "Para este tramo te sugiero cargar como %1$@ porque %2$@. Puedes elegir otra carga: tus mochilas te dirán cuánto va en cada una."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Je te suggère %1$@ parce que %2$@. Tu peux en choisir un autre : tes sacs indiquent combien va à chacun."
+      "value": "Pour ce tronçon, je te suggère de charger en %1$@ parce que %2$@. Tu peux choisir une autre charge : tes sacs indiquent combien va dans chacun."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "मैं %1$@ सुझाता हूँ क्योंकि %2$@। आप कोई और भी चुन सकते हैं: आपके बैग बताएँगे किसमें कितना जाएगा।"
+      "value": "इस पड़ाव के लिए %1$@ की तरह भरने का सुझाव है क्योंकि %2$@। आप दूसरा भार भी चुन सकते हैं।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ti suggerisco %1$@ perché %2$@. Puoi sceglierne un altro: i tuoi zaini ti diranno quanto va a ciascuno."
+      "value": "Per questo tratto ti suggerisco di caricare come %1$@ perché %2$@. Puoi scegliere un altro carico: i tuoi zaini ti diranno quanto va in ciascuno."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "%2$@ので、%1$@ をおすすめします。ほかも選べます。各リュックにいくら入るか表示されます。"
+      "value": "%2$@ので、この区間は %1$@ で詰めるのがおすすめです。ほかの詰め方も選べます。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "%2$@ 그래서 %1$@을(를) 추천해요. 다른 것도 고를 수 있어요. 배낭마다 얼마가 가는지 보여 줘요."
+      "value": "%2$@ 그래서 이번 구간은 %1$@(으)로 꾸리길 추천해요. 다른 방식도 고를 수 있어요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sugiro %1$@ porque %2$@. Você pode escolher outro: suas mochilas mostram quanto vai para cada uma."
+      "value": "Para este trecho sugiro carregar como %1$@ porque %2$@. Você pode escolher outra carga: suas mochilas mostram quanto vai em cada uma."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Советую %1$@, потому что %2$@. Можно выбрать другой: рюкзаки покажут, сколько идёт в каждый."
+      "value": "На этом участке советую укладку %1$@, потому что %2$@. Можно выбрать другую: рюкзаки покажут, сколько класть в каждый."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "建议你用 %1$@，因为%2$@。也可以选别的：背包会告诉你每个放多少。"
+      "value": "这段路建议按 %1$@ 装，因为%2$@。也可以选别的装法：背包会告诉你每个装多少。"
      }
     }
    }
@@ -323814,73 +323814,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "نظام توزيعك"
+      "value": "كيف تملأ حقائبك"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Dein Aufteilungssystem"
+      "value": "Wie du deine Rucksäcke packst"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Your allocation system"
+      "value": "How you pack your backpacks"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu sistema de reparto"
+      "value": "Cómo cargas tus mochilas"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ton système de répartition"
+      "value": "Comment tu remplis tes sacs"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "आपकी बँटवारा प्रणाली"
+      "value": "अपने बैग कैसे भरें"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Il tuo sistema di ripartizione"
+      "value": "Come carichi i tuoi zaini"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "あなたの配分方式"
+      "value": "リュックの詰め方"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "나의 배분 방식"
+      "value": "배낭을 꾸리는 방법"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Seu sistema de divisão"
+      "value": "Como você carrega suas mochilas"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ваша система распределения"
+      "value": "Как вы собираете рюкзаки"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "你的分配方案"
+      "value": "你如何装背包"
      }
     }
    }

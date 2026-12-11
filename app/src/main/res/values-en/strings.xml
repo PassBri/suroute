@@ -4558,9 +4558,9 @@
     <string name="plan_ir_metas">Go to my goals</string>
     <string name="plan_ir_deudas">Go to Get out of debt</string>
     <string name="plan_hecho_toast">Step done. One more step toward the summit!</string>
-    <string name="sr_t">Your allocation system</string>
+    <string name="sr_t">How you pack your backpacks</string>
     <string name="sr_de">of %1$s a month</string>
-    <string name="sr_sugiero">I suggest %1$s because %2$s. You can pick another: your backpacks will show how much goes to each.</string>
+    <string name="sr_sugiero">For this stretch I suggest packing as %1$s because %2$s. You can pick another load: your backpacks will show how much goes in each.</string>
     <string name="sr_sugerido">Suggested</string>
     <string name="sr_rescate">Rescue</string>
     <string name="sr_arranque">Start</string>
@@ -4588,6 +4588,6 @@
     <string name="sr_colchon_d">the emergency fund that covers half a year</string>
     <string name="sr_numero">Your freedom number (monthly spend × 300)</string>
     <string name="sr_numero_d">invested at 4% a year, it pays for your life without working</string>
-    <string name="sr_repartir">Split my limits with this system</string>
-    <string name="sr_repartidos">Limits split with %1$s</string>
+    <string name="sr_repartir">Split my limits with this load</string>
+    <string name="sr_repartidos">Limits split with the %1$s load</string>
 </resources>

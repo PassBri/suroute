@@ -4558,9 +4558,9 @@
     <string name="plan_ir_metas">前往我的目标</string>
     <string name="plan_ir_deudas">前往“摆脱债务”</string>
     <string name="plan_hecho_toast">完成一步，离山顶又近一步！</string>
-    <string name="sr_t">你的分配方案</string>
+    <string name="sr_t">你如何装背包</string>
     <string name="sr_de">每月 %1$s</string>
-    <string name="sr_sugiero">建议你用 %1$s，因为%2$s。也可以选别的：背包会告诉你每个放多少。</string>
+    <string name="sr_sugiero">这段路建议按 %1$s 装，因为%2$s。也可以选别的装法：背包会告诉你每个装多少。</string>
     <string name="sr_sugerido">推荐</string>
     <string name="sr_rescate">救援</string>
     <string name="sr_arranque">起步</string>
@@ -4588,6 +4588,6 @@
     <string name="sr_colchon_d">够用半年的应急金</string>
     <string name="sr_numero">你的自由数字（月支出 × 300）</string>
     <string name="sr_numero_d">按每年 4% 投资，不工作也能维持生活</string>
-    <string name="sr_repartir">用此方案分配我的上限</string>
-    <string name="sr_repartidos">已按 %1$s 分配上限</string>
+    <string name="sr_repartir">按这种装法分配上限</string>
+    <string name="sr_repartidos">已按 %1$s 装法分配上限</string>
 </resources>

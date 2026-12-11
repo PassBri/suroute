@@ -4567,9 +4567,9 @@
     <string name="plan_ir_metas">Ir a mis metas</string>
     <string name="plan_ir_deudas">Ir a Salir de deudas</string>
     <string name="plan_hecho_toast">Paso hecho. ¡Un paso más hacia la cumbre!</string>
-    <string name="sr_t">Tu sistema de reparto</string>
+    <string name="sr_t">Cómo cargas tus mochilas</string>
     <string name="sr_de">de %1$s al mes</string>
-    <string name="sr_sugiero">Te sugiero %1$s porque %2$s. Puedes elegir otro: tus mochilas te dirán cuánto va a cada una.</string>
+    <string name="sr_sugiero">Para este tramo te sugiero cargar como %1$s porque %2$s. Puedes elegir otra carga: tus mochilas te dirán cuánto va en cada una.</string>
     <string name="sr_sugerido">Sugerido</string>
     <string name="sr_rescate">Rescate</string>
     <string name="sr_arranque">Arranque</string>
@@ -4597,6 +4597,6 @@
     <string name="sr_colchon_d">el fondo de emergencia que te cubre medio año</string>
     <string name="sr_numero">Tu número de libertad (gasto del mes × 300)</string>
     <string name="sr_numero_d">invertido al 4 % anual, paga tu vida sin trabajar</string>
-    <string name="sr_repartir">Repartir mis topes con este sistema</string>
-    <string name="sr_repartidos">Topes repartidos con %1$s</string>
+    <string name="sr_repartir">Repartir mis topes con esta carga</string>
+    <string name="sr_repartidos">Topes repartidos con la carga %1$s</string>
 </resources>

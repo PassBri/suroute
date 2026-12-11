@@ -4558,9 +4558,9 @@
     <string name="plan_ir_metas">내 목표로</string>
     <string name="plan_ir_deudas">빚 탈출로</string>
     <string name="plan_hecho_toast">한 단계 완료. 정상에 한 걸음 더!</string>
-    <string name="sr_t">나의 배분 방식</string>
+    <string name="sr_t">배낭을 꾸리는 방법</string>
     <string name="sr_de">월 %1$s 중</string>
-    <string name="sr_sugiero">%2$s 그래서 %1$s을(를) 추천해요. 다른 것도 고를 수 있어요. 배낭마다 얼마가 가는지 보여 줘요.</string>
+    <string name="sr_sugiero">%2$s 그래서 이번 구간은 %1$s(으)로 꾸리길 추천해요. 다른 방식도 고를 수 있어요.</string>
     <string name="sr_sugerido">추천</string>
     <string name="sr_rescate">구조</string>
     <string name="sr_arranque">출발</string>
@@ -4588,6 +4588,6 @@
     <string name="sr_colchon_d">반년을 버티는 비상금</string>
     <string name="sr_numero">나의 자유 숫자(월 지출 × 300)</string>
     <string name="sr_numero_d">연 4%로 투자하면 일하지 않고 생활비를 내요</string>
-    <string name="sr_repartir">이 방식으로 한도 나누기</string>
-    <string name="sr_repartidos">%1$s(으)로 한도를 나눴어요</string>
+    <string name="sr_repartir">이 방식대로 한도 나누기</string>
+    <string name="sr_repartidos">%1$s 방식으로 한도를 나눴어요</string>
 </resources>

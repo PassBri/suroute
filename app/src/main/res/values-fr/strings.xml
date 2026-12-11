@@ -4558,9 +4558,9 @@
     <string name="plan_ir_metas">Aller à mes objectifs</string>
     <string name="plan_ir_deudas">Aller à Sortir des dettes</string>
     <string name="plan_hecho_toast">Étape faite. Un pas de plus vers le sommet !</string>
-    <string name="sr_t">Ton système de répartition</string>
+    <string name="sr_t">Comment tu remplis tes sacs</string>
     <string name="sr_de">sur %1$s par mois</string>
-    <string name="sr_sugiero">Je te suggère %1$s parce que %2$s. Tu peux en choisir un autre : tes sacs indiquent combien va à chacun.</string>
+    <string name="sr_sugiero">Pour ce tronçon, je te suggère de charger en %1$s parce que %2$s. Tu peux choisir une autre charge : tes sacs indiquent combien va dans chacun.</string>
     <string name="sr_sugerido">Suggéré</string>
     <string name="sr_rescate">Sauvetage</string>
     <string name="sr_arranque">Démarrage</string>
@@ -4588,6 +4588,6 @@
     <string name="sr_colchon_d">le fonds d\'urgence qui couvre six mois</string>
     <string name="sr_numero">Ton nombre de liberté (dépense du mois × 300)</string>
     <string name="sr_numero_d">investi à 4 % par an, il paie ta vie sans travailler</string>
-    <string name="sr_repartir">Répartir mes plafonds avec ce système</string>
-    <string name="sr_repartidos">Plafonds répartis avec %1$s</string>
+    <string name="sr_repartir">Répartir mes plafonds avec cette charge</string>
+    <string name="sr_repartidos">Plafonds répartis avec la charge %1$s</string>
 </resources>

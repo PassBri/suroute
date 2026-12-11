@@ -4558,9 +4558,9 @@
     <string name="plan_ir_metas">Ir às minhas metas</string>
     <string name="plan_ir_deudas">Ir a Sair das dívidas</string>
     <string name="plan_hecho_toast">Passo feito. Mais um passo rumo ao cume!</string>
-    <string name="sr_t">Seu sistema de divisão</string>
+    <string name="sr_t">Como você carrega suas mochilas</string>
     <string name="sr_de">de %1$s por mês</string>
-    <string name="sr_sugiero">Sugiro %1$s porque %2$s. Você pode escolher outro: suas mochilas mostram quanto vai para cada uma.</string>
+    <string name="sr_sugiero">Para este trecho sugiro carregar como %1$s porque %2$s. Você pode escolher outra carga: suas mochilas mostram quanto vai em cada uma.</string>
     <string name="sr_sugerido">Sugerido</string>
     <string name="sr_rescate">Resgate</string>
     <string name="sr_arranque">Arranque</string>
@@ -4588,6 +4588,6 @@
     <string name="sr_colchon_d">a reserva que cobre meio ano</string>
     <string name="sr_numero">Seu número da liberdade (gasto do mês × 300)</string>
     <string name="sr_numero_d">investido a 4 % ao ano, paga sua vida sem trabalhar</string>
-    <string name="sr_repartir">Dividir meus limites com este sistema</string>
-    <string name="sr_repartidos">Limites divididos com %1$s</string>
+    <string name="sr_repartir">Dividir meus limites com esta carga</string>
+    <string name="sr_repartidos">Limites divididos com a carga %1$s</string>
 </resources>

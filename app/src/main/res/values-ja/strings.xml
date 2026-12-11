@@ -4558,9 +4558,9 @@
     <string name="plan_ir_metas">目標へ</string>
     <string name="plan_ir_deudas">借金から抜け出すへ</string>
     <string name="plan_hecho_toast">ステップ完了。頂上へまた一歩！</string>
-    <string name="sr_t">あなたの配分方式</string>
+    <string name="sr_t">リュックの詰め方</string>
     <string name="sr_de">月 %1$s のうち</string>
-    <string name="sr_sugiero">%2$sので、%1$s をおすすめします。ほかも選べます。各リュックにいくら入るか表示されます。</string>
+    <string name="sr_sugiero">%2$sので、この区間は %1$s で詰めるのがおすすめです。ほかの詰め方も選べます。</string>
     <string name="sr_sugerido">おすすめ</string>
     <string name="sr_rescate">立て直し</string>
     <string name="sr_arranque">スタート</string>
@@ -4588,6 +4588,6 @@
     <string name="sr_colchon_d">半年をまかなう緊急資金</string>
     <string name="sr_numero">あなたの自由の数字（月の支出 × 300）</string>
     <string name="sr_numero_d">年 4% で運用すれば、働かずに暮らせます</string>
-    <string name="sr_repartir">この方式で上限を配分</string>
-    <string name="sr_repartidos">%1$s で上限を配分しました</string>
+    <string name="sr_repartir">この詰め方で上限を配分</string>
+    <string name="sr_repartidos">%1$s の詰め方で上限を配分しました</string>
 </resources>

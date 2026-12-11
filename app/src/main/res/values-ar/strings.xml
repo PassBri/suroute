@@ -4562,9 +4562,9 @@
     <string name="plan_ir_metas">إلى أهدافي</string>
     <string name="plan_ir_deudas">إلى الخروج من الديون</string>
     <string name="plan_hecho_toast">أُنجزت خطوة. خطوة أخرى نحو القمة!</string>
-    <string name="sr_t">نظام توزيعك</string>
+    <string name="sr_t">كيف تملأ حقائبك</string>
     <string name="sr_de">من %1$s شهريًا</string>
-    <string name="sr_sugiero">أقترح %1$s لأن %2$s. يمكنك اختيار غيره: ستخبرك حقائبك بكم يذهب لكل منها.</string>
+    <string name="sr_sugiero">لهذه المرحلة أقترح الحمل كـ %1$s لأن %2$s. يمكنك اختيار حمل آخر: ستخبرك حقائبك بكم يدخل في كل منها.</string>
     <string name="sr_sugerido">مقترح</string>
     <string name="sr_rescate">إنقاذ</string>
     <string name="sr_arranque">انطلاق</string>
@@ -4592,6 +4592,6 @@
     <string name="sr_colchon_d">صندوق الطوارئ الذي يغطي نصف عام</string>
     <string name="sr_numero">رقم حريتك (إنفاق الشهر × 300)</string>
     <string name="sr_numero_d">مستثمرًا بـ 4 % سنويًا يدفع حياتك دون عمل</string>
-    <string name="sr_repartir">وزّع حدودي بهذا النظام</string>
-    <string name="sr_repartidos">وُزّعت الحدود بـ %1$s</string>
+    <string name="sr_repartir">وزّع حدودي بهذا الحمل</string>
+    <string name="sr_repartidos">وُزّعت الحدود بحمل %1$s</string>
 </resources>

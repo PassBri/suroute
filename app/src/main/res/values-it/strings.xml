@@ -4558,9 +4558,9 @@
     <string name="plan_ir_metas">Vai ai miei obiettivi</string>
     <string name="plan_ir_deudas">Vai a Uscire dai debiti</string>
     <string name="plan_hecho_toast">Passo fatto. Un passo in più verso la vetta!</string>
-    <string name="sr_t">Il tuo sistema di ripartizione</string>
+    <string name="sr_t">Come carichi i tuoi zaini</string>
     <string name="sr_de">di %1$s al mese</string>
-    <string name="sr_sugiero">Ti suggerisco %1$s perché %2$s. Puoi sceglierne un altro: i tuoi zaini ti diranno quanto va a ciascuno.</string>
+    <string name="sr_sugiero">Per questo tratto ti suggerisco di caricare come %1$s perché %2$s. Puoi scegliere un altro carico: i tuoi zaini ti diranno quanto va in ciascuno.</string>
     <string name="sr_sugerido">Suggerito</string>
     <string name="sr_rescate">Salvataggio</string>
     <string name="sr_arranque">Avvio</string>
@@ -4588,6 +4588,6 @@
     <string name="sr_colchon_d">il fondo che copre mezzo anno</string>
     <string name="sr_numero">Il tuo numero di libertà (spesa del mese × 300)</string>
     <string name="sr_numero_d">investito al 4 % annuo, paga la tua vita senza lavorare</string>
-    <string name="sr_repartir">Ripartisci i miei tetti con questo sistema</string>
-    <string name="sr_repartidos">Tetti ripartiti con %1$s</string>
+    <string name="sr_repartir">Ripartisci i miei tetti con questo carico</string>
+    <string name="sr_repartidos">Tetti ripartiti con il carico %1$s</string>
 </resources>

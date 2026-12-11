@@ -4560,9 +4560,9 @@
     <string name="plan_ir_metas">К моим целям</string>
     <string name="plan_ir_deudas">К выходу из долгов</string>
     <string name="plan_hecho_toast">Шаг сделан. Ещё ближе к вершине!</string>
-    <string name="sr_t">Ваша система распределения</string>
+    <string name="sr_t">Как вы собираете рюкзаки</string>
     <string name="sr_de">из %1$s в месяц</string>
-    <string name="sr_sugiero">Советую %1$s, потому что %2$s. Можно выбрать другой: рюкзаки покажут, сколько идёт в каждый.</string>
+    <string name="sr_sugiero">На этом участке советую укладку %1$s, потому что %2$s. Можно выбрать другую: рюкзаки покажут, сколько класть в каждый.</string>
     <string name="sr_sugerido">Советуем</string>
     <string name="sr_rescate">Спасение</string>
     <string name="sr_arranque">Старт</string>
@@ -4590,6 +4590,6 @@
     <string name="sr_colchon_d">подушка на полгода</string>
     <string name="sr_numero">Ваше число свободы (траты в месяц × 300)</string>
     <string name="sr_numero_d">вложенное под 4 % годовых, оплачивает жизнь без работы</string>
-    <string name="sr_repartir">Распределить лимиты по этой системе</string>
-    <string name="sr_repartidos">Лимиты распределены по %1$s</string>
+    <string name="sr_repartir">Распределить лимиты по этой укладке</string>
+    <string name="sr_repartidos">Лимиты распределены по укладке %1$s</string>
 </resources>

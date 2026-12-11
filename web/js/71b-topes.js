@@ -76,16 +76,16 @@
     const fila = (nom, cls, ideal, va) => { const pct = R ? va / R : 0, pasa = cls === "roja" ? va < ideal * R - 1000 : va > ideal * R + 1000;
       return `<div class="sr-fila"><span class="sr-nom"><i class="m-${cls}"></i>${nom}</span><span class="sr-riel"><i class="m-${cls}" style="width:${Math.min(100, pct * 100)}%"></i><em style="left:${ideal * 100}%"></em></span>
         <span class="sr-cifra"><b>${plata(Math.round(ideal * R))}</b><small class="${pasa ? "neg" : "ok"}">${cls === "roja" ? "llevas" : "proyectas"} ${plata(Math.round(va))}</small></span></div>`; };
-    return hoja(`<div class="cab-lista-btn"><h3 style="margin:0">Tu sistema de reparto</h3><span class="suave" style="font-size:13px">${R ? `de ${plata(Math.round(R))} al mes` : ""}</span></div>
-      <p class="suave" style="margin:4px 0 12px;font-size:13.5px">Te sugiero <b>${esc(SISTEMAS.find(y => y[0] === sug)[1])}</b> porque ${porque}. Puedes elegir otro: tus mochilas te dirán cuánto va a cada una.</p>
-      <div class="sr-opciones" role="radiogroup" aria-label="Sistema de reparto">${SISTEMAS.map(([c, n, v, a, ro]) => `<button type="button" role="radio" aria-checked="${c === k}" class="sr-op" data-acc="sistemaElegir" data-arg="${c}">
+    return hoja(`<div class="cab-lista-btn"><h3 style="margin:0">Cómo cargas tus mochilas</h3><span class="suave" style="font-size:13px">${R ? `de ${plata(Math.round(R))} al mes` : ""}</span></div>
+      <p class="suave" style="margin:4px 0 12px;font-size:13.5px">Para este tramo te sugiero cargar como <b>${esc(SISTEMAS.find(y => y[0] === sug)[1])}</b> porque ${porque}. Puedes elegir otra carga: tus mochilas te dirán cuánto va en cada una.</p>
+      <div class="sr-opciones" role="radiogroup" aria-label="Cómo cargas tus mochilas">${SISTEMAS.map(([c, n, v, a, ro]) => `<button type="button" role="radio" aria-checked="${c === k}" class="sr-op" data-acc="sistemaElegir" data-arg="${c}">
         <span class="sr-barra" aria-hidden="true"><i class="m-verde" style="flex:${v}"></i><i class="m-amarilla" style="flex:${a}"></i><i class="m-roja" style="flex:${ro}"></i></span>
         <b>${n.split(" ")[0]}</b><small>${n.split(" ")[1]}</small>${c === sug ? `<em>Sugerido</em>` : ""}</button>`).join("")}</div>
       <p class="sr-para">${esc(x[5])}</p>
       ${R ? `<div class="sr-filas">${fila("Necesidades · mochila verde", "verde", x[2], verde)}${fila("Gustos · mochila amarilla", "amarilla", x[3], amarilla)}${fila("Tu futuro · mochila roja", "roja", x[4], futuro)}</div>` : `<p class="vacio-mini">Escribe lo que esperas recibir y verás cuánto va a cada mochila.</p>`}
       ${gastoMes ? `<div class="sr-numeros"><div><small>Tu colchón (gastos necesarios × 6)</small><b>${plata(Math.round(verde * 6))}</b><span>el fondo de emergencia que te cubre medio año</span></div>
         <div><small>Tu número de libertad (gasto del mes × 300)</small><b>${plata(Math.round(gastoMes * 300))}</b><span>invertido al 4 % anual, paga tu vida sin trabajar</span></div></div>` : ""}
-      <div class="botones"><button type="button" class="btn mini lleno" data-acc="sistemaTopes" ${R ? "" : "disabled"}>${ic("grafica")} Repartir mis topes con este sistema</button></div>`);
+      <div class="botones"><button type="button" class="btn mini lleno" data-acc="sistemaTopes" ${R ? "" : "disabled"}>${ic("grafica")} Repartir mis topes con esta carga</button></div>`);
   }
   ACC.sistemaElegir = (_, k) => { responder(ASC.WB, "fin#sistema", k); pintarDetalle(); };
   /** Reparte el tope de cada bolsillo: la mochila verde y la amarilla según el sistema, en proporción a la proyección de cada bolsillo */
@@ -95,7 +95,7 @@
     const antes = JSON.stringify(topesFin());
     [["verde", x[2]], ["amarilla", x[3]]].forEach(([g, p]) => { const fs = grupos[g], base = fs.reduce((a, f) => a + Math.max(f.proy, f.prom, 1), 0), total = r.recibes * p;
       fs.forEach(f => ponerTope("gas:" + f.c, Math.round(total * Math.max(f.proy, f.prom, 1) / base / 1000) * 1000)); });
-    toast(`Topes repartidos con ${x[1]}`, { accion: "Deshacer", alHacer: () => { responder(ASC.WB, "fin#topes", antes); pintarDetalle(); } });
+    toast(`Topes repartidos con la carga ${x[1]}`, { accion: "Deshacer", alHacer: () => { responder(ASC.WB, "fin#topes", antes); pintarDetalle(); } });
     pintarDetalle();
   };
 
