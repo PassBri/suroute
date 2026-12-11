@@ -490,6 +490,7 @@ struct ArmarAlbumVista: View {
     @State private var resumen: MotorAlbum.Resultado?
     @State private var nFotos = 0
     @State private var visor: URL?
+    @State private var editorPaginas = false
     @State private var pdf: URL?
     @State private var pedir = false
     @State private var editar: Recuerdo?
@@ -518,8 +519,10 @@ struct ArmarAlbumVista: View {
                 }
                 if nFotos < Album.minFotos { Label(L("alb_min_fotos", Album.minFotos, nFotos), systemImage: "info.circle").font(.footnote).foregroundStyle(Tema.burdeos) }
                 if let r = resumen { if r.avisos > 0 { Label(L("alb_calidad_mal", r.avisos), systemImage: "exclamationmark.circle").font(.footnote).foregroundStyle(Tema.burdeos); Text(L("alb_calidad_ayuda")).font(.caption) } else { Label(L("alb_calidad_ok"), systemImage: "checkmark").font(.footnote) } }
+                Button { editorPaginas = true } label: { Label(L("alb_ed_btn"), systemImage: "square.and.pencil").frame(maxWidth: .infinity) }
+                    .buttonStyle(.borderedProminent).tint(Tema.burdeos).foregroundStyle(Tema.sobreColor)
                 Button { Task { preparando = true; visor = await armar("revista")?.html; preparando = false } } label: { Label(L(preparando ? "alb_preparando" : "alb_vista"), systemImage: "book").frame(maxWidth: .infinity) }
-                    .buttonStyle(.borderedProminent).tint(Tema.burdeos).foregroundStyle(Tema.sobreColor).disabled(preparando)
+                    .buttonStyle(.bordered).tint(Tema.burdeos).disabled(preparando)
             } header: { Text(L("alb_tu_album")) }
             Section {
                 Text(L("alb_tu_d")).font(.footnote).foregroundStyle(Tema.tintaSuave)
@@ -620,6 +623,9 @@ struct ArmarAlbumVista: View {
                     .padding(12).accessibilityLabel(L("alb_cerrar"))
             }
             .background(Color(red: 42 / 255, green: 38 / 255, blue: 35 / 255))
+        }
+        .fullScreenCover(isPresented: $editorPaginas) {
+            EditorPaginasVista(alc: alc, posts: posts, nombre: nombre) { Task { try? await Task.sleep(nanoseconds: 500_000_000); preparando = true; visor = await armar("revista")?.html; preparando = false } }
         }
         .sheet(item: $pdf) { HojaCompartir(url: $0) }
         .sheet(isPresented: $pedir) { HojaPedido(alc: alc, paginas: resumen?.paginas ?? 2, formato: formato) }

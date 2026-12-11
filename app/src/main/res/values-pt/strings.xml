@@ -4537,4 +4537,16 @@
     <string name="mf_ganar_para">Anotar renda para %1$s</string>
     <string name="mf_ganar_n">Renda para %1$s</string>
     <string name="mf_gan_d">É anotado hoje no seu livro como renda para esta meta.</string>
+    <string name="alb_ed_btn">Ver e editar páginas</string>
+    <string name="alb_ed_toca">Toque uma página para mudar o título, o local, o texto, as fotos ou o design.</string>
+    <string name="alb_ed_pagina">Página %1$d</string>
+    <string name="alb_ed_paginas">%1$d páginas</string>
+    <string name="alb_ed_ubicacion">Local</string>
+    <string name="alb_ed_igual">Igual ao álbum</string>
+    <string name="alb_ed_diseno_alb">Design do álbum</string>
+    <string name="alb_ed_mas">Mais (pessoas, fotos, link)</string>
+    <string name="alb_ed_otro">Esta página é editada em Conteúdo ou na publicação.</string>
+    <string name="alb_ed_portada">Capa</string>
+    <string name="alb_ed_hojear">Folhear como revista</string>
+    <string name="alb_ed_guardado">As mudanças são salvas e a página se atualiza.</string>
 </resources>

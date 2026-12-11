@@ -4537,4 +4537,16 @@
     <string name="mf_ganar_para">Log income for %1$s</string>
     <string name="mf_ganar_n">Income for %1$s</string>
     <string name="mf_gan_d">It\'s recorded today in your book as income for this goal.</string>
+    <string name="alb_ed_btn">View and edit pages</string>
+    <string name="alb_ed_toca">Tap a page to change its title, location, text, photo layout or design.</string>
+    <string name="alb_ed_pagina">Page %1$d</string>
+    <string name="alb_ed_paginas">%1$d pages</string>
+    <string name="alb_ed_ubicacion">Location</string>
+    <string name="alb_ed_igual">Same as the album</string>
+    <string name="alb_ed_diseno_alb">Album design</string>
+    <string name="alb_ed_mas">More (people, photos, link)</string>
+    <string name="alb_ed_otro">This page is edited from Contents or the post.</string>
+    <string name="alb_ed_portada">Cover</string>
+    <string name="alb_ed_hojear">Flip through like a magazine</string>
+    <string name="alb_ed_guardado">Changes are saved and the page updates.</string>
 </resources>

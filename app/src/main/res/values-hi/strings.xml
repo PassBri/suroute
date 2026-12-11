@@ -4537,4 +4537,16 @@
     <string name="mf_ganar_para">%1$s के लिए आय दर्ज करें</string>
     <string name="mf_ganar_n">%1$s के लिए आय</string>
     <string name="mf_gan_d">आज इस लक्ष्य की आय के रूप में दर्ज होगा।</string>
+    <string name="alb_ed_btn">पन्ने देखें और बदलें</string>
+    <string name="alb_ed_toca">शीर्षक, जगह, लेख, फ़ोटो की व्यवस्था या डिज़ाइन बदलने के लिए पन्ना छुएँ।</string>
+    <string name="alb_ed_pagina">पन्ना %1$d</string>
+    <string name="alb_ed_paginas">%1$d पन्ने</string>
+    <string name="alb_ed_ubicacion">जगह</string>
+    <string name="alb_ed_igual">एल्बम जैसा</string>
+    <string name="alb_ed_diseno_alb">एल्बम डिज़ाइन</string>
+    <string name="alb_ed_mas">और (लोग, फ़ोटो, लिंक)</string>
+    <string name="alb_ed_otro">यह पन्ना सामग्री या पोस्ट से बदला जाता है।</string>
+    <string name="alb_ed_portada">कवर</string>
+    <string name="alb_ed_hojear">पत्रिका की तरह पलटें</string>
+    <string name="alb_ed_guardado">बदलाव सहेजे जाते हैं और पन्ना अपडेट होता है।</string>
 </resources>

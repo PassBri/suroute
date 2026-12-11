@@ -2324,7 +2324,8 @@
     var out = conQR(d, r, paginasRecuerdoBase(d, r, n));
     if (r.diseno && DISENOS.indexOf(r.diseno) >= 0 && r.diseno !== d.diseno)
       out = out.map(function (p) { return { tipo: p.tipo, html: p.html.replace('<section class="pg ', '<section class="pg ' + r.diseno + " ") }; });
-    return out;
+    // Cada página sabe de qué recuerdo es: así el editor de la vista previa abre lo que la persona toca
+    return out.map(function (p) { return { tipo: p.tipo, html: p.html.replace("<section ", '<section data-r="' + esc(r.id || "") + '" ') }; });
   }
   function paginasRecuerdoBase(d, r, n) {
     var fs = r.fotos || [], out = [], cab = '<p class="pie">' + pie(d, r) + "</p>";
@@ -2551,6 +2552,21 @@
     ".alb .pg-contra .lema{font-style:italic;font-size:4.8mm;margin:0 30mm 4mm}.alb .pg-contra .marca{font-family:var(--sans);font-size:3mm;letter-spacing:.12em;color:var(--suave);margin:0}"
   ].join("\n");
 
+  /* El editor de la vista previa: todas las páginas a la vista, en miniatura; tocar una la elige para editarla */
+  var CSS_EDITOR = "html,body{margin:0;background:#E7E1D6}@media (prefers-color-scheme:dark){html,body{background:#1E1B18}}" +
+    ".alb{display:flex;flex-wrap:wrap;gap:22px 16px;padding:16px;justify-content:center;align-content:flex-start}" +
+    ".ed-c{display:grid;gap:6px;justify-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
+    ".ed-c .pg{zoom:var(--z,.36);box-shadow:0 2mm 6mm rgba(40,30,20,.25);outline:0 solid #8A2E1D;outline-offset:2mm;transition:outline-width .12s}" +
+    ".ed-c.sel .pg{outline-width:3mm}.ed-n{font:500 12px/1 Roboto,Arial,sans-serif;color:#6B5F52}@media (prefers-color-scheme:dark){.ed-n{color:#C9BBA8}}.ed-c.sel .ed-n{color:#8A2E1D;font-weight:700}" +
+    "@media (hover:hover){.ed-c:hover .pg{outline-width:1.2mm}}";
+  function guionEditor() {
+    return "(function(){var cs=[].slice.call(document.querySelectorAll('.ed-c'));" +
+      "function avisar(m){try{parent.postMessage(m,'*')}catch(e){}try{window.AlbumApp&&AlbumApp.pagina(JSON.stringify(m))}catch(e){}try{webkit.messageHandlers.album.postMessage(m)}catch(e){}}" +
+      "function elegir(i,ver){cs.forEach(function(c,k){c.classList.toggle('sel',k===i)});if(ver&&cs[i])cs[i].scrollIntoView({block:'center'})}" +
+      "cs.forEach(function(c,i){c.addEventListener('click',function(){elegir(i);var p=c.querySelector('.pg'),t=(p.className.match(/pg-([a-z-]+)/)||[])[1]||'';avisar({alb:'pagina',i:i,r:p.getAttribute('data-r')||'',tipo:t})})});" +
+      "window.elegirPagina=function(i){elegir(i,true)};window.addEventListener('message',function(e){if(e.data&&e.data.alb==='elegir')elegir(e.data.i,true)});" +
+      "function z(){var w=window.innerWidth,n=w<520?2:w<900?3:4,mm=3.7795;var pw=210*mm;document.documentElement.style.setProperty('--z',Math.min(.5,(w-16*2-16*(n-1)-2)/n/pw))}z();window.addEventListener('resize',z)})();";
+  }
   var CSS_IMPRIMIR = "html,body{margin:0;padding:0;background:#fff}.alb .pg{page-break-after:always;break-after:page}.alb .pg:last-child{page-break-after:auto;break-after:auto}";
   var CSS_REVISTA = [
     "html,body{margin:0;height:100%;background:#2A2623;overflow:hidden;font-family:Roboto,Arial,sans-serif}",
@@ -2589,6 +2605,9 @@
   /** El documento completo: "imprimir" (para el PDF) o "revista" (vista previa). */
   function documento(d, modo) {
     var c = claseDiseno(d), revista = modo === "revista";
+    if (modo === "editor")
+      return '<!doctype html><html lang="' + esc(d.idioma || "es") + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(d.titulo) + "</title><style>" + CSS + "\n" + CSS_EDITOR + "</style></head><body>" +
+        '<div class="alb ' + c + '">' + paginas(d).map(function (p, i) { return '<div class="ed-c" role="button" tabindex="0" aria-label="' + esc(txt(d, "pagina", "Página")) + " " + (i + 1) + '">' + p.html + '<span class="ed-n">' + (i + 1) + "</span></div>"; }).join("") + "</div><script>" + guionEditor() + "<\/script></body></html>";
     return '<!doctype html><html lang="' + esc(d.idioma || "es") + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>' + esc(d.titulo) + "</title><style>" + CSS + "\n" + (revista ? CSS_REVISTA : "@page{size:210mm " + FORMATOS[formato(d)].alto + "mm;margin:0}" + CSS_IMPRIMIR) + "</style></head><body>" +
       (revista
         ? '<div class="rv alb ' + c + '"><div class="rv-escena"><div class="rv-libro"></div></div><div class="rv-barra"><button class="rv-ant" aria-label="' + esc(txt(d, "anterior", "Anterior")) + '">‹</button><span class="rv-cuenta" aria-live="polite"></span><button class="rv-sig" aria-label="' + esc(txt(d, "siguiente", "Siguiente")) + '">›</button></div>' + cuerpo(d) + "</div><script>" + guionRevista(d) + "<\/script>"

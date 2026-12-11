@@ -4537,4 +4537,16 @@
     <string name="mf_ganar_para">为 %1$s 记录收入</string>
     <string name="mf_ganar_n">%1$s 的收入</string>
     <string name="mf_gan_d">今天作为该目标的收入记入账本。</string>
+    <string name="alb_ed_btn">查看和编辑页面</string>
+    <string name="alb_ed_toca">点按一页即可更改标题、地点、文字、照片排列或设计。</string>
+    <string name="alb_ed_pagina">第 %1$d 页</string>
+    <string name="alb_ed_paginas">%1$d 页</string>
+    <string name="alb_ed_ubicacion">地点</string>
+    <string name="alb_ed_igual">与相册相同</string>
+    <string name="alb_ed_diseno_alb">相册设计</string>
+    <string name="alb_ed_mas">更多（人物、照片、链接）</string>
+    <string name="alb_ed_otro">此页在“内容”或帖子中编辑。</string>
+    <string name="alb_ed_portada">封面</string>
+    <string name="alb_ed_hojear">像杂志一样翻阅</string>
+    <string name="alb_ed_guardado">更改会保存，页面随之更新。</string>
 </resources>

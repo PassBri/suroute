@@ -4546,4 +4546,16 @@
     <string name="mf_ganar_para">Anotar ingreso para %1$s</string>
     <string name="mf_ganar_n">Ingreso para %1$s</string>
     <string name="mf_gan_d">Se anota hoy en tu libro como ingreso para esta meta.</string>
+    <string name="alb_ed_btn">Ver y editar páginas</string>
+    <string name="alb_ed_toca">Toca una página para cambiar su título, la ubicación, el texto, cómo van las fotos o su diseño.</string>
+    <string name="alb_ed_pagina">Página %1$d</string>
+    <string name="alb_ed_paginas">%1$d páginas</string>
+    <string name="alb_ed_ubicacion">Ubicación</string>
+    <string name="alb_ed_igual">Igual que el álbum</string>
+    <string name="alb_ed_diseno_alb">Diseño del álbum</string>
+    <string name="alb_ed_mas">Más (personas, fotos, enlace)</string>
+    <string name="alb_ed_otro">Esta página se edita desde Contenido o la publicación.</string>
+    <string name="alb_ed_portada">Portada</string>
+    <string name="alb_ed_hojear">Hojear como revista</string>
+    <string name="alb_ed_guardado">Los cambios se guardan y la página se actualiza.</string>
 </resources>

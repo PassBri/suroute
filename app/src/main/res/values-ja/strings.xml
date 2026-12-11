@@ -4537,4 +4537,16 @@
     <string name="mf_ganar_para">%1$s の収入を記録</string>
     <string name="mf_ganar_n">%1$s の収入</string>
     <string name="mf_gan_d">今日、この目標の収入として帳簿に記録されます。</string>
+    <string name="alb_ed_btn">ページを見て編集</string>
+    <string name="alb_ed_toca">ページをタップすると、タイトル、場所、文、写真の配置、デザインを変えられます。</string>
+    <string name="alb_ed_pagina">%1$d ページ</string>
+    <string name="alb_ed_paginas">%1$d ページ</string>
+    <string name="alb_ed_ubicacion">場所</string>
+    <string name="alb_ed_igual">アルバムと同じ</string>
+    <string name="alb_ed_diseno_alb">アルバムのデザイン</string>
+    <string name="alb_ed_mas">その他（人、写真、リンク）</string>
+    <string name="alb_ed_otro">このページは「内容」か投稿から編集します。</string>
+    <string name="alb_ed_portada">表紙</string>
+    <string name="alb_ed_hojear">雑誌のようにめくる</string>
+    <string name="alb_ed_guardado">変更は保存され、ページが更新されます。</string>
 </resources>

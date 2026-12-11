@@ -4537,4 +4537,16 @@
     <string name="mf_ganar_para">%1$s 수입 기록</string>
     <string name="mf_ganar_n">%1$s 수입</string>
     <string name="mf_gan_d">오늘 이 목표의 수입으로 장부에 기록돼요.</string>
+    <string name="alb_ed_btn">페이지 보기와 편집</string>
+    <string name="alb_ed_toca">페이지를 탭하면 제목, 위치, 글, 사진 배치, 디자인을 바꿀 수 있어요.</string>
+    <string name="alb_ed_pagina">%1$d페이지</string>
+    <string name="alb_ed_paginas">%1$d페이지</string>
+    <string name="alb_ed_ubicacion">위치</string>
+    <string name="alb_ed_igual">앨범과 같게</string>
+    <string name="alb_ed_diseno_alb">앨범 디자인</string>
+    <string name="alb_ed_mas">더 보기(사람, 사진, 링크)</string>
+    <string name="alb_ed_otro">이 페이지는 내용이나 게시물에서 편집해요.</string>
+    <string name="alb_ed_portada">표지</string>
+    <string name="alb_ed_hojear">잡지처럼 넘겨 보기</string>
+    <string name="alb_ed_guardado">바뀐 내용은 저장되고 페이지가 새로 고쳐져요.</string>
 </resources>

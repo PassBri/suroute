@@ -4537,4 +4537,16 @@
     <string name="mf_ganar_para">Noter un revenu pour %1$s</string>
     <string name="mf_ganar_n">Revenu pour %1$s</string>
     <string name="mf_gan_d">C\'est noté aujourd\'hui dans ton livre comme revenu pour cet objectif.</string>
+    <string name="alb_ed_btn">Voir et modifier les pages</string>
+    <string name="alb_ed_toca">Touche une page pour changer son titre, le lieu, le texte, la disposition des photos ou son design.</string>
+    <string name="alb_ed_pagina">Page %1$d</string>
+    <string name="alb_ed_paginas">%1$d pages</string>
+    <string name="alb_ed_ubicacion">Lieu</string>
+    <string name="alb_ed_igual">Comme l\'album</string>
+    <string name="alb_ed_diseno_alb">Design de l\'album</string>
+    <string name="alb_ed_mas">Plus (personnes, photos, lien)</string>
+    <string name="alb_ed_otro">Cette page se modifie depuis Contenu ou la publication.</string>
+    <string name="alb_ed_portada">Couverture</string>
+    <string name="alb_ed_hojear">Feuilleter comme un magazine</string>
+    <string name="alb_ed_guardado">Les changements s\'enregistrent et la page se met à jour.</string>
 </resources>

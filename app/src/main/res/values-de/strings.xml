@@ -4537,4 +4537,16 @@
     <string name="mf_ganar_para">Einnahme für %1$s eintragen</string>
     <string name="mf_ganar_n">Einnahme für %1$s</string>
     <string name="mf_gan_d">Wird heute als Einnahme für dieses Ziel eingetragen.</string>
+    <string name="alb_ed_btn">Seiten ansehen und bearbeiten</string>
+    <string name="alb_ed_toca">Tippe auf eine Seite, um Titel, Ort, Text, Fotoanordnung oder Design zu ändern.</string>
+    <string name="alb_ed_pagina">Seite %1$d</string>
+    <string name="alb_ed_paginas">%1$d Seiten</string>
+    <string name="alb_ed_ubicacion">Ort</string>
+    <string name="alb_ed_igual">Wie das Album</string>
+    <string name="alb_ed_diseno_alb">Album-Design</string>
+    <string name="alb_ed_mas">Mehr (Personen, Fotos, Link)</string>
+    <string name="alb_ed_otro">Diese Seite wird unter Inhalt oder im Beitrag bearbeitet.</string>
+    <string name="alb_ed_portada">Titelseite</string>
+    <string name="alb_ed_hojear">Wie ein Magazin blättern</string>
+    <string name="alb_ed_guardado">Änderungen werden gespeichert und die Seite aktualisiert.</string>
 </resources>

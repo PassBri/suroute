@@ -4537,4 +4537,16 @@
     <string name="mf_ganar_para">Annota entrata per %1$s</string>
     <string name="mf_ganar_n">Entrata per %1$s</string>
     <string name="mf_gan_d">Si annota oggi nel tuo libro come entrata per questo obiettivo.</string>
+    <string name="alb_ed_btn">Vedi e modifica le pagine</string>
+    <string name="alb_ed_toca">Tocca una pagina per cambiare titolo, luogo, testo, disposizione delle foto o design.</string>
+    <string name="alb_ed_pagina">Pagina %1$d</string>
+    <string name="alb_ed_paginas">%1$d pagine</string>
+    <string name="alb_ed_ubicacion">Luogo</string>
+    <string name="alb_ed_igual">Come l\'album</string>
+    <string name="alb_ed_diseno_alb">Design dell\'album</string>
+    <string name="alb_ed_mas">Altro (persone, foto, link)</string>
+    <string name="alb_ed_otro">Questa pagina si modifica da Contenuto o dal post.</string>
+    <string name="alb_ed_portada">Copertina</string>
+    <string name="alb_ed_hojear">Sfoglia come una rivista</string>
+    <string name="alb_ed_guardado">Le modifiche si salvano e la pagina si aggiorna.</string>
 </resources>

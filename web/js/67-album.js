@@ -574,7 +574,7 @@
       contenidoHtml(alc, c, rs, !esAnio(alc)) +
       `</div><div class="alb-col alb-col-der">` +
       hoja(`<h3 class="alb-h">Tu álbum</h3><div class="alb-resumen" data-alb-resumen="${esc(alc)}"><p class="suave">Contando páginas…</p></div>
-        <div class="alb-botones"><button class="btn lleno" data-acc="albRevista" data-arg="${esc(alc)}">${ic("ojo")} Vista previa</button></div>
+        <div class="alb-botones"><button class="btn lleno" data-acc="albEditor" data-arg="${esc(alc)}">${ic("editar")} Ver y editar páginas</button><button class="btn" data-acc="albRevista" data-arg="${esc(alc)}">${ic("ojo")} Hojear</button></div>
         <div class="alb-camino"><b>Imprímelo tú</b><p class="suave">Descarga el PDF a tamaño real y llévalo a la imprenta que quieras, o imprímelo en casa. En el diálogo elige «Guardar como PDF».</p>
           <button class="btn" data-acc="albPdf" data-arg="${esc(alc)}">${ic("descargar")} Descargar PDF</button></div>
         <div class="alb-camino"><b>Pídelo impreso</b><p class="suave">Nosotros lo imprimimos con papel de álbum y te lo enviamos. Tú eliges la edición y el papel.</p>
@@ -674,6 +674,99 @@
       f.contentDocument.title = (d.titulo || "album").replace(/[\\/:*?"<>|]/g, "");
       f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 60000);
     };
+  };
+
+  /* ---------- Vista previa y edición: todas las páginas a la vista; tocar una abre sus textos, su ubicación y su diseño ---------- */
+  const ED = { alc: "", sel: null };
+  /** Guarda un campo de un recuerdo (alb#id) sin abrir el formulario */
+  function ponerRecuerdo(id, cambio) {
+    const r = recuerdos().find(x => x.id === id); if (!r) return;
+    const { id: _id, ...o } = r, n = { ...o, ...cambio };
+    Object.keys(cambio).forEach(k => { if (n[k] === "" || n[k] == null || (k === "ly" && n[k] === "AUTO")) delete n[k]; });
+    responder(WB, "alb#" + id, JSON.stringify(n));
+  }
+  function panelEditor() {
+    const alc = ED.alc, c = cfg(alc), s = ED.sel, cd = (k, ph = "", max = 120) => `<input data-ed-cfg="${k}" maxlength="${max}" value="${esc(c[k] || "")}" placeholder="${esc(ph)}">`;
+    const dis = c.d || (alc.startsWith("v:") ? "EXPEDICION" : "ANTIGUO");
+    const pie = `<p class="suave alb-ed-pie">Los cambios se guardan solos y la página se actualiza.</p>`;
+    if (!s) return `<div class="alb-ed-vacio">${ic("editar", "i grande")}<h3>Toca una página</h3><p class="suave">Verás todas las páginas de tu álbum. Toca una para cambiar su título, la ubicación, el texto, cómo van las fotos o su diseño.</p></div>`;
+    const cab = t => `<p class="alb-ed-pag">Página ${s.i + 1}</p><h3>${t}</h3>`;
+    if (s.tipo === "portada" || s.tipo === "apertura") {
+      const fotos = delAlcance(alc).flatMap(r => r.fotos || []).slice(0, 30);
+      return cab(s.tipo === "portada" ? "Portada" : "Apertura") + `<div class="form">
+        ${campo("Título", cd("ti", nombreAlc(alc), 80))}${campo("Subtítulo", cd("su", esAnio(alc) ? alc : "", 60))}${campo("La frase", cd("fr", "El año en que…"))}</div>
+        ${fotos.length ? `<p class="alb-sub">Foto de portada</p><div class="alb-tapas"><button class="alb-tapa${!c.tapa ? " sel" : ""}" data-ed-tapa="" aria-pressed="${!c.tapa}">${ic("cumbre")}<span>Montaña</span></button>${fotos.map(f => `<button class="alb-tapa${c.tapa === f.r ? " sel" : ""}" data-ed-tapa="${esc(f.r)}" aria-pressed="${c.tapa === f.r}" aria-label="Usar esta foto en la portada"><img data-alb-ruta="${esc(f.r)}" alt=""></button>`).join("")}</div>` : ""}` + pie;
+    }
+    if (s.tipo === "carta" || s.tipo === "blanca") return cab(s.tipo === "carta" ? "Carta de cierre" : "Página para escribir a mano") + `<div class="form">
+      ${campo("Carta de cierre", `<textarea data-ed-cfg="ca" rows="7" maxlength="1500" placeholder="Querido Tomás: este año subiste más alto de lo que creías…">${esc(c.ca || "")}</textarea>`)}${campo("Firma", cd("fi", "Papá y mamá", 60))}${campo("Texto de la página a mano", cd("mano", "Para escribir a mano", 60))}</div>` + pie;
+    if (s.tipo === "contra") return cab("Contraportada") + `<div class="form">${campo("Lema", cd("lema", "Tu vida es la montaña. Cada día es un paso."))}</div>` + pie;
+    if (s.tipo === "viaje") return cab("Apertura de viaje") + `<div class="form">${campo("Encabezado de cada viaje", cd("exp", "Expedición", 40))}${campo("Encabezado del resumen", cd("res", "Resumen", 40))}${campo("Título del resumen", cd("lug", esAnio(alc) ? `${alc} en lugares` : nombreAlc(alc), 80))}</div>
+      <p class="suave" style="font-size:13px">El nombre del viaje y sus lugares salen de tus recuerdos: cámbialos tocando sus páginas.</p>` + pie;
+    if (s.r.startsWith("post:")) {
+      const x = postsDe(alc).find(p => "post:" + p.id === s.r), tx = (c.txt || {})[s.r] || {};
+      return cab("Publicación") + `<div class="form">${campo("Título", `<input data-ed-post="t" maxlength="120" value="${esc(tx.t ?? x?.metaTitulo ?? "")}">`)}${campo("Texto", `<textarea data-ed-post="n" rows="5" maxlength="600">${esc(tx.n ?? x?.texto ?? "")}</textarea>`)}</div>
+        <p class="suave" style="font-size:13px">Solo cambia en este álbum; tu publicación queda igual.</p><button class="btn mini" data-ed-quitar="${esc(s.r)}">${ic("ojoNo")} Sacar del álbum</button>` + pie;
+    }
+    const r = recuerdos().find(x => x.id === s.r);
+    if (!r) return cab("Aporte") + `<p class="suave">Esta página es un aporte del álbum compartido: sus textos los cambia quien lo subió.</p><button class="btn mini" data-ed-quitar="${esc(s.r)}">${ic("ojoNo")} Sacar del álbum</button>`;
+    const exf = new Set(c.exf || []), lugares = [...new Set(recuerdos().map(x => x.l).filter(Boolean))];
+    return cab(esc(r.t || OCASIONES.find(o => o[0] === r.o)?.[1] || "Recuerdo")) + `<div class="form">
+      ${campo("Título", `<input data-ed-r="t" maxlength="120" value="${esc(r.t || "")}" placeholder="Qué pasó">`)}
+      <div class="form-2">${campo("Ubicación", `<input data-ed-r="l" list="albEdLug" maxlength="120" value="${esc(r.l || "")}" placeholder="Barichara, Santander">`)}${campo("Fecha", `<input type="date" data-ed-r="f" value="${esc(r.f || "")}">`)}</div>
+      <datalist id="albEdLug">${lugares.map(x => `<option value="${esc(x)}">`).join("")}</datalist>
+      ${campo("Texto", `<textarea data-ed-r="n" rows="4" maxlength="1500" placeholder="Lo que quieres recordar">${esc(r.n || "")}</textarea>`)}
+      ${campo("Cómo van las fotos", `<select data-ed-r="ly">${LAYOUTS.map(([k, n]) => `<option value="${k}" ${(r.ly || "AUTO") === k ? "selected" : ""}>${n}</option>`).join("")}</select>`)}</div>
+      <p class="alb-sub">Diseño de estas páginas</p>
+      <div class="alb-ed-dis" role="radiogroup" aria-label="Diseño de estas páginas"><button role="radio" aria-checked="${!r.dz}" class="alb-ed-d" data-ed-dz="">Igual que el álbum</button>${DISENOS.map(([k, n]) => `<button role="radio" aria-checked="${r.dz === k}" class="alb-ed-d alb-dis-${k}" data-ed-dz="${k}"><i aria-hidden="true"></i>${n}</button>`).join("")}</div>
+      ${(r.fotos || []).length ? `<p class="alb-sub">Fotos · toca para sacarla o volver a meterla</p><div class="alb-item-fotos">${r.fotos.map(f => `<span class="alb-ft-caja"><button class="alb-ft${exf.has(f.r) ? " fuera" : ""}" data-ed-foto="${esc(f.r)}" aria-pressed="${!exf.has(f.r)}" aria-label="${exf.has(f.r) ? "Volver a meter esta foto" : "Sacar esta foto del álbum"}"><img data-alb-ruta="${esc(f.r)}" alt="">${exf.has(f.r) ? ic("ojoNo") : ""}</button>${exf.has(f.r) ? "" : `<button type="button" class="alb-ft-ed" data-ed-enc="${esc(f.r)}">${ic("editar")}<span>Editar foto</span></button>`}</span>`).join("")}</div>` : ""}
+      <div class="alb-ed-acc"><button class="btn mini" data-ed-quitar="${esc(r.id)}">${ic("ojoNo")} Sacar del álbum</button><button class="btn mini" data-ed-todo="${esc(r.id)}">${ic("editar")} Más (personas, fotos, enlace)</button></div>` + pie;
+  }
+  async function pintarEditor(conservar = true) {
+    const v = document.getElementById("albEd"); if (!v) return;
+    const f = v.querySelector("iframe"), y = conservar ? f.contentWindow?.scrollY || 0 : 0, alc = ED.alc, c = cfg(alc);
+    v.querySelector(".alb-ed-lado").innerHTML = panelEditor();
+    v.querySelector(".alb-ed-dis-global").value = c.d || (alc.startsWith("v:") ? "EXPEDICION" : "ANTIGUO");
+    v.querySelectorAll("[data-ed-fo]").forEach(b => b.setAttribute("aria-checked", String((c.fo || "CUADRADO") === b.dataset.edFo)));
+    const d = await datosAlbum(alc), doc = AlbumSR.documento(d, "editor");
+    v.querySelector(".alb-ed-cuenta").textContent = `${AlbumSR.paginas(d).length} páginas`;
+    f.onload = () => { try { f.contentWindow.scrollTo(0, y); if (ED.sel) f.contentWindow.elegirPagina?.(ED.sel.i); f.contentWindow.scrollTo(0, y); } catch {} };
+    f.srcdoc = doc;
+  }
+  let edTimer = 0; const edLuego = () => { clearTimeout(edTimer); edTimer = setTimeout(() => pintarEditor(), 250); };
+  ACC.albEditor = (_, alc) => {
+    ED.alc = alc; ED.sel = null;
+    document.getElementById("albEd")?.remove();
+    const v = document.createElement("dialog"); v.id = "albEd"; v.className = "alb-ed";
+    v.innerHTML = `<header class="alb-ed-cab"><button class="rb" data-ed-cerrar aria-label="Cerrar">${ic("cerrar")}</button><div class="alb-ed-tit"><b>${esc(nombreAlc(alc))}</b><span class="alb-ed-cuenta"></span></div>
+        <div class="alb-ed-herr"><div class="alb-ed-seg" role="radiogroup" aria-label="Formato">${FORMATOS.map(([k, n]) => `<button role="radio" data-ed-fo="${k}">${n}</button>`).join("")}</div>
+        <label class="alb-ed-sel"><span>Diseño del álbum</span><select class="alb-ed-dis-global">${DISENOS.map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select></label>
+        <button class="btn mini" data-ed-revista>${ic("ojo")} Hojear como revista</button></div></header>
+      <div class="alb-ed-cuerpo"><iframe title="Todas las páginas del álbum"></iframe><aside class="alb-ed-lado" aria-live="polite"></aside></div>`;
+    document.body.append(v); v.showModal();
+    v.addEventListener("close", () => { v.remove(); window.removeEventListener("message", oir); pintarDetalle(); });
+    const oir = e => { if (e.data?.alb !== "pagina" || e.source !== v.querySelector("iframe").contentWindow) return; ED.sel = e.data; v.querySelector(".alb-ed-lado").innerHTML = panelEditor(); v.querySelector(".alb-ed-lado").scrollTop = 0; v.classList.add("con-sel"); };
+    window.addEventListener("message", oir);
+    v.addEventListener("click", e => {
+      const t = e.target.closest("button"); if (!t) return;
+      const s = ED.sel;
+      if (t.hasAttribute("data-ed-cerrar")) v.close();
+      else if (t.hasAttribute("data-ed-revista")) ACC.albRevista(null, alc);
+      else if (t.dataset.edFo) { guardarCfg(alc, { fo: t.dataset.edFo }); pintarEditor(false); }
+      else if (t.dataset.edTapa != null) { guardarCfg(alc, { tapa: t.dataset.edTapa }); pintarEditor(); }
+      else if (t.dataset.edDz != null && s) { ponerRecuerdo(s.r, { dz: t.dataset.edDz }); pintarEditor(); }
+      else if (t.dataset.edFoto) { guardarCfg(alc, { exf: alternar(cfg(alc).exf || [], t.dataset.edFoto) }); pintarEditor(); }
+      else if (t.dataset.edEnc && s) { const r = recuerdos().find(x => x.id === s.r), i = (r?.fotos || []).findIndex(f => f.r === t.dataset.edEnc); if (i >= 0) encuadre(r.fotos[i], x => { const fotos = r.fotos.slice(); fotos[i] = x; ponerRecuerdo(r.id, { fotos }); toast("Foto editada"); pintarEditor(); }); }
+      else if (t.dataset.edQuitar) { const id = t.dataset.edQuitar; guardarCfg(alc, { ex: alternar(cfg(alc).ex || [], id) }); ED.sel = null; v.classList.remove("con-sel"); toast("Lo sacaste del álbum", { accion: "Deshacer", alHacer: () => { guardarCfg(alc, { ex: (cfg(alc).ex || []).filter(x => x !== id) }); pintarEditor(); } }); pintarEditor(); }
+      else if (t.dataset.edTodo) { const r = recuerdos().find(x => x.id === t.dataset.edTodo); if (r) { dialogoRecuerdo(r); const mo = new MutationObserver(() => { if (!document.querySelector("dialog.dlg-alb:not(.alb-ed)")) { mo.disconnect(); pintarEditor(); } }); setTimeout(() => mo.observe(document.body, { childList: true }), 50); } }
+    });
+    v.addEventListener("change", e => {
+      const t = e.target, s = ED.sel;
+      if (t.classList.contains("alb-ed-dis-global")) { guardarCfg(alc, { d: t.value }); pintarEditor(); return; }
+      if (t.dataset.edCfg) { guardarCfg(alc, { [t.dataset.edCfg]: t.value.trim() }); edLuego(); }
+      else if (t.dataset.edR && s) { const k = t.dataset.edR, val = t.value.trim(); if (k === "f" && !/^\d{4}-\d\d-\d\d$/.test(val)) return; ponerRecuerdo(s.r, { [k]: val }); edLuego(); }
+      else if (t.dataset.edPost && s) { const txt = { ...(cfg(alc).txt || {}) }, x = postsDe(alc).find(p => "post:" + p.id === s.r); txt[s.r] = { t: (txt[s.r]?.t ?? x?.metaTitulo ?? ""), n: (txt[s.r]?.n ?? x?.texto ?? ""), [t.dataset.edPost]: t.value.trim() }; guardarCfg(alc, { txt }); edLuego(); }
+    });
+    pintarEditor(false);
   };
 
   /* ---------- Precio del álbum impreso (la tabla la llena la moderación con la cotización de la imprenta) ---------- */

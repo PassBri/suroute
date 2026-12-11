@@ -4541,4 +4541,16 @@
     <string name="mf_ganar_para">سجّل دخلًا لـ %1$s</string>
     <string name="mf_ganar_n">دخل لـ %1$s</string>
     <string name="mf_gan_d">يُسجَّل اليوم في دفترك كدخل لهذا الهدف.</string>
+    <string name="alb_ed_btn">عرض الصفحات وتعديلها</string>
+    <string name="alb_ed_toca">المس صفحة لتغيير عنوانها أو موقعها أو نصها أو ترتيب صورها أو تصميمها.</string>
+    <string name="alb_ed_pagina">الصفحة %1$d</string>
+    <string name="alb_ed_paginas">%1$d صفحات</string>
+    <string name="alb_ed_ubicacion">الموقع</string>
+    <string name="alb_ed_igual">مثل الألبوم</string>
+    <string name="alb_ed_diseno_alb">تصميم الألبوم</string>
+    <string name="alb_ed_mas">المزيد (الأشخاص، الصور، الرابط)</string>
+    <string name="alb_ed_otro">تُعدَّل هذه الصفحة من المحتوى أو من المنشور.</string>
+    <string name="alb_ed_portada">الغلاف</string>
+    <string name="alb_ed_hojear">تصفح كمجلة</string>
+    <string name="alb_ed_guardado">تُحفَظ التغييرات وتتحدث الصفحة.</string>
 </resources>

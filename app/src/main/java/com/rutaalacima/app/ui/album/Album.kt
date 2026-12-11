@@ -58,6 +58,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Check
@@ -243,9 +244,9 @@ data class Recuerdo(
 val OCASIONES = listOf("" to R.string.alb_oc_ninguna, "CUMPLE" to R.string.alb_oc_cumple, "COLEGIO" to R.string.alb_oc_colegio, "PRIMERA" to R.string.alb_oc_primera,
     "LOGRO" to R.string.alb_oc_logro, "FAMILIA" to R.string.alb_oc_familia, "CELEBRACION" to R.string.alb_oc_celebracion, "VIAJE" to R.string.alb_oc_viaje,
     "PROPOSITO" to R.string.alb_oc_proposito, "META" to R.string.alb_oc_meta, "CUMBRE" to R.string.alb_oc_cumbre, "IDEA" to R.string.alb_oc_idea, "LUGAR" to R.string.alb_oc_lugar, "OTRO" to R.string.alb_oc_otro)
-private val LAYOUTS = listOf("AUTO" to R.string.alb_ly_auto, "COMPLETA" to R.string.alb_ly_completa, "UNA" to R.string.alb_ly_una,
+internal val LAYOUTS = listOf("AUTO" to R.string.alb_ly_auto, "COMPLETA" to R.string.alb_ly_completa, "UNA" to R.string.alb_ly_una,
     "LADO" to R.string.alb_ly_lado, "MARCO" to R.string.alb_ly_marco, "MOSAICO" to R.string.alb_ly_mosaico)
-private val DISENOS = listOf(Triple("ANTIGUO", R.string.alb_d_antiguo, R.string.alb_d_antiguo_d), Triple("BLANCO", R.string.alb_d_blanco, R.string.alb_d_blanco_d),
+internal val DISENOS = listOf(Triple("ANTIGUO", R.string.alb_d_antiguo, R.string.alb_d_antiguo_d), Triple("BLANCO", R.string.alb_d_blanco, R.string.alb_d_blanco_d),
     Triple("PASTEL", R.string.alb_d_pastel, R.string.alb_d_pastel_d), Triple("EXPEDICION", R.string.alb_d_expedicion, R.string.alb_d_expedicion_d),
     Triple("NAVIDAD", R.string.alb_d_navidad, R.string.alb_d_navidad_d), Triple("GRADO", R.string.alb_d_grado, R.string.alb_d_grado_d),
     Triple("BEBE", R.string.alb_d_bebe, R.string.alb_d_bebe_d), Triple("SANTANDER", R.string.alb_d_santander, R.string.alb_d_santander_d))
@@ -806,6 +807,7 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
     var resumen by remember { mutableStateOf<MotorAlbum.Resultado?>(null) }
     var nFotos by remember { mutableStateOf(0) }
     var visor by remember { mutableStateOf<String?>(null) }
+    var editorPaginas by remember { mutableStateOf(false) }
     var pedir by remember { mutableStateOf(false) }
     var editar by remember { mutableStateOf<Recuerdo?>(null) }
     /** El editor de fotos directo desde Contenido (recuerdo y número de foto), igual que la web. */
@@ -836,7 +838,10 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
                     }
                     if (nFotos < MIN_FOTOS) Aviso(stringResource(R.string.alb_min_fotos, MIN_FOTOS, nFotos))
                     resumen?.let { if (it.avisos > 0) { Aviso(stringResource(R.string.alb_calidad_mal, it.avisos)); Text(stringResource(R.string.alb_calidad_ayuda), style = MaterialTheme.typography.bodySmall) } else Text("✓ " + stringResource(R.string.alb_calidad_ok), style = MaterialTheme.typography.bodySmall) }
-                    Button(onClick = { alcance.launch { preparando = true; visor = MotorAlbum.armar(ctx, vm.datos(ctx, alc), "revista")?.html; preparando = false } }, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !preparando) {
+                    Button(onClick = { editorPaginas = true }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                        Icon(Icons.Filled.Edit, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.alb_ed_btn))
+                    }
+                    OutlinedButton(onClick = { alcance.launch { preparando = true; visor = MotorAlbum.armar(ctx, vm.datos(ctx, alc), "revista")?.html; preparando = false } }, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !preparando) {
                         Icon(Icons.Outlined.AutoStories, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(if (preparando) R.string.alb_preparando else R.string.alb_vista))
                     }
                     HorizontalDivider(Modifier.padding(vertical = 6.dp))
@@ -1002,6 +1007,7 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
             }
         }
     }
+    if (editorPaginas) EditorPaginas(vm, alc, onHojear = { a -> alcance.launch { visor = MotorAlbum.armar(ctx, vm.datos(ctx, a), "revista")?.html } }) { editorPaginas = false }
     visor?.let { html -> VisorRevista(html) { visor = null } }
     if (pedir) HojaPedido(vm, alc, cf, resumen?.paginas ?: 2, formato) { pedir = false }
     editar?.let { HojaRecuerdo(vm, it) { editar = null } }

@@ -4539,4 +4539,16 @@
     <string name="mf_ganar_para">Записать доход для %1$s</string>
     <string name="mf_ganar_n">Доход для %1$s</string>
     <string name="mf_gan_d">Сегодня записывается в книгу как доход для этой цели.</string>
+    <string name="alb_ed_btn">Смотреть и править страницы</string>
+    <string name="alb_ed_toca">Коснитесь страницы, чтобы изменить заголовок, место, текст, расположение фото или дизайн.</string>
+    <string name="alb_ed_pagina">Страница %1$d</string>
+    <string name="alb_ed_paginas">Страниц: %1$d</string>
+    <string name="alb_ed_ubicacion">Место</string>
+    <string name="alb_ed_igual">Как у альбома</string>
+    <string name="alb_ed_diseno_alb">Дизайн альбома</string>
+    <string name="alb_ed_mas">Ещё (люди, фото, ссылка)</string>
+    <string name="alb_ed_otro">Эта страница правится в «Содержании» или в публикации.</string>
+    <string name="alb_ed_portada">Обложка</string>
+    <string name="alb_ed_hojear">Листать как журнал</string>
+    <string name="alb_ed_guardado">Изменения сохраняются, страница обновляется.</string>
 </resources>
