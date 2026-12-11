@@ -122,6 +122,8 @@ enum InformeBrujula {
         var ej = "<section class=\"ej\"><h2 class=\"ej-tit\">\(b("ejTit"))<small>\(b("ejSub"))</small></h2><p class=\"ej-cumbre\">\(esc(cumbre))</p>"
         ej += "<div class=\"kpis\"><div class=\"kpi\"><span>\(b("avance"))</span><b>\(pctC) %</b></div><div class=\"kpi\"><span>\(b("escritos"))</span><b>\(b("de64", ["n": escritos]))</b></div>"
         ej += "<div class=\"kpi\"><span>\(b("ganados"))</span><b>\(b("de64", ["n": hechos]))</b></div><div class=\"kpi\"><span>\(b("ejTareas"))</span><b>\(paHechas) / \(paTot)</b></div></div>"
+        let expedicion = TvtInforme.estadoAnio(a, anio).map { TvtInforme.bloque(anio.map { L("tvt_expedicion", $0) } ?? periodo, nivel: "brujula", $0) } ?? ""
+        ej += expedicion
         if cs.isEmpty { ej += "<p class=\"ej-bien\">\(b("ejSinCamps"))</p>" } else {
             ej += "<h3 class=\"ej-h\">\(b("ejCamps"))</h3><div class=\"ej-camps\">" + cs.map { x in let col = colores[Campamento.fijos[x.i]] ?? "#6B2A1A"
                 return "<div class=\"ej-c\"><span class=\"rumbo\" style=\"background:\(col)\">\(Campamento.rumbos[x.i])</span><b>\(esc(nombres[x.i]))</b>\(barra(x.pc, col))<em>\(x.pc) %</em></div>" }.joined() + "</div>"
@@ -146,6 +148,7 @@ enum InformeBrujula {
         cuerpo += "<div class=\"kpi\"><span>\(b("escritos"))</span><b>\(b("de64", ["n": escritos]))</b></div>"
         cuerpo += "<div class=\"kpi\"><span>\(b("ganados"))</span><b>\(b("de64", ["n": hechos]))</b></div></div>"
         cuerpo += "<div class=\"barra\"><i style=\"width:\(pctC)%\"></i></div>"
+        cuerpo += expedicion
         cuerpo += "<section>" + h2(b("mis9")) + v9 + "</section><div class=\"salto\"></div>" + h2(b("imagen")) + g9
         cuerpo += "<div class=\"salto\"></div>" + h2(b("campamentos")) + camps
         if !planH.isEmpty { cuerpo += "<div class=\"salto\"></div>" + h2(b("planTit")) + planH }

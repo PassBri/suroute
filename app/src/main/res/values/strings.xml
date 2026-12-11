@@ -4434,4 +4434,12 @@
     <string name="tvt_apertura">Apertura</string>
     <string name="tvt_ejecucion">Ejecución</string>
     <string name="tvt_cierre">Cierre</string>
+    <string name="tvt_inf_sugerida">sugerida</string>
+    <string name="tvt_inf_fases">Fases del viaje</string>
+    <string name="tvt_inf_nota">La fase dice en qué momento del viaje está cada cosa; el avance dice cuánto lleva. Son indicadores distintos.</string>
+    <string name="tvt_inf_proyecto">Proyecto (meta del año)</string>
+    <string name="tvt_inf_fase">Fase</string>
+    <string name="tvt_inf_sigue">Lo que sigue</string>
+    <string name="tvt_inf_completo">Ciclo completo.</string>
+    <string name="tvt_inf_fin">Tu expedición financiera · ciclo %1$d</string>
 </resources>

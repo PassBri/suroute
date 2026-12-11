@@ -4425,4 +4425,12 @@
     <string name="tvt_apertura">始まり</string>
     <string name="tvt_ejecucion">実行</string>
     <string name="tvt_cierre">締めくくり</string>
+    <string name="tvt_inf_sugerida">提案</string>
+    <string name="tvt_inf_fases">旅のフェーズ</string>
+    <string name="tvt_inf_nota">フェーズは旅のどの時点にあるか、進捗はどこまで進んだかを示します。別々の指標です。</string>
+    <string name="tvt_inf_proyecto">プロジェクト（年間目標）</string>
+    <string name="tvt_inf_fase">フェーズ</string>
+    <string name="tvt_inf_sigue">次にすること</string>
+    <string name="tvt_inf_completo">サイクル完了。</string>
+    <string name="tvt_inf_fin">あなたのお金の遠征 · サイクル %1$d</string>
 </resources>

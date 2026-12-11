@@ -217,6 +217,8 @@ fun EvaluacionScreen(inicial: String?, onBack: () -> Unit, onRuta: (String) -> U
     val datosBien by bvm.datos.collectAsState()
     val bienDe: (List<LocalDate>) -> Double? = { fs -> Bienestar.acumulado(fs, datosBien.dias, datosBien.agua).indice?.let { it / 100.0 } }
 
+    // Las fases del Viaje Transformativo (libro "metas"), para los informes del mes y del año
+    val metasR by remember { (ctx.applicationContext as com.rutaalacima.app.RutaApp).container.respuestas.observar(com.rutaalacima.app.domain.model.Tvt.WB) }.collectAsState(emptyMap())
     Scaffold(
         modifier = Modifier.fondoPapel(), containerColor = Color.Transparent,
         topBar = {
@@ -225,9 +227,11 @@ fun EvaluacionScreen(inicial: String?, onBack: () -> Unit, onRuta: (String) -> U
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.volver)) } },
                 actions = {
                     if (tab == 1 || tab == 2) IconButton(onClick = {
-                        val html = if (tab == 1) InformeRuta.mes(ctx, ym, metasEval(ym, anuales, mensuales, casillas, mandala), habitosEval(fechasHasta(ym), checks), bienDe(fechasHasta(ym)))
+                        val html = if (tab == 1) InformeRuta.mes(ctx, ym, metasEval(ym, anuales, mensuales, casillas, mandala), habitosEval(fechasHasta(ym), checks), bienDe(fechasHasta(ym)),
+                            anuales.associate { m -> m.id to com.rutaalacima.app.ui.ruta.TvtInforme.estadoMeta(m, metasR, mensuales.count { it.metaAnualId == m.id }).actual })
                         else InformeRuta.anio(ctx, anio, campsEval(anio, anuales, mensuales, casillas, mandala),
-                            (1..12).map { m -> YearMonth.of(anio, m) }.filter { !it.atDay(1).isAfter(hoy) }.map { y -> y to puntajeMes(y, anuales, mensuales, casillas, mandala, checks, bienDe) })
+                            (1..12).map { m -> YearMonth.of(anio, m) }.filter { !it.atDay(1).isAfter(hoy) }.map { y -> y to puntajeMes(y, anuales, mensuales, casillas, mandala, checks, bienDe) },
+                            com.rutaalacima.app.ui.ruta.TvtInforme.fasesAnio(ctx, anio, anuales, mensuales, casillas, mandala, metasR))
                         val tit = if (tab == 1) "${InformeRuta.nombreMes(ym.monthValue)} ${ym.year}" else "$anio"
                         InformeRuta.imprimir(ctx, html, if (tab == 1) "SuRoute-$ym" else "SuRoute-$anio", tit,
                             ctx.getString(R.string.ev_titulo))
@@ -635,21 +639,21 @@ object InformeRuta {
     private fun doc(ctx: Context, titulo: String, cuerpo: String) = "<!doctype html><html><head><meta charset=\"utf-8\"><style>$CSS</style></head><body>" +
         "<div class=\"marca\">SUROUTE · RUTA A LA CIMA</div><h1>${esc(titulo)}</h1>$cuerpo<p class=\"pie\">${esc(ctx.getString(R.string.ev_pdf_pie, LocalDate.now().toString()))}</p></body></html>"
 
-    fun mes(ctx: Context, ym: YearMonth, metas: List<MetaEval>, hab: HabEval, pBien: Double?): String {
+    fun mes(ctx: Context, ym: YearMonth, metas: List<MetaEval>, hab: HabEval, pBien: Double?, fases: Map<Long, Int> = emptyMap()): String {
         val pMetas = prom(metas.map { it.p }); val punt = prom(listOf(pMetas, hab.p, pBien))
         val k = "<div class=\"kpis\"><div><span>${ctx.getString(R.string.ev_puntaje)}</span><b>${pct(punt)}</b></div><div><span>${ctx.getString(R.string.ev_metas)}</span><b>${pct(pMetas)}</b></div>" +
             "<div><span>${ctx.getString(R.string.ev_habitos)}</span><b>${pct(hab.p)}</b></div><div><span>${ctx.getString(R.string.ev_bienestar)}</span><b>${pct(pBien)}</b></div></div>"
         val t = "<h2>${ctx.getString(R.string.ev_cumplimiento)}</h2><table>" + metas.joinToString("") { m ->
-            "<tr><td>${esc(m.titulo)}</td><td>${barra(m.p)}</td><td class=\"n\">${pct(m.p)}</td><td class=\"n\">${m.dias}</td><td class=\"n\">${if (m.total > 0) "${m.ganadas}/${m.total}" else "—"}</td></tr>" } + "</table>"
+            "<tr><td>${esc(m.titulo)}</td><td>${m.mm.metaAnualId?.let { fases[it] }?.let { com.rutaalacima.app.ui.ruta.TvtInforme.chip(ctx, it) } ?: ""}</td><td>${barra(m.p)}</td><td class=\"n\">${pct(m.p)}</td><td class=\"n\">${m.dias}</td><td class=\"n\">${if (m.total > 0) "${m.ganadas}/${m.total}" else "—"}</td></tr>" } + "</table>"
         val e = "<h2>${ctx.getString(R.string.ev_habitos_eje)}</h2><table>" + hab.porEje.entries.joinToString("") { (eje, v) ->
             if (v.second == 0) "" else "<tr><td>${esc(ctx.getString(com.rutaalacima.app.ui.i18n.Textos.nombre(eje)))}</td><td>${barra(v.first.toDouble() / v.second)}</td><td class=\"n\">${pct(v.first.toDouble() / v.second)}</td></tr>" } + "</table>"
         return doc(ctx, ctx.getString(R.string.ev_informe_de, "${nombreMesTxt(ym.monthValue)} ${ym.year}"), k + t + e)
     }
-    fun anio(ctx: Context, anio: Int, camps: List<CampEval>, meses: List<Pair<YearMonth, Double?>>): String {
+    fun anio(ctx: Context, anio: Int, camps: List<CampEval>, meses: List<Pair<YearMonth, Double?>>, fases: String = ""): String {
         val m = "<h2>${ctx.getString(R.string.ev_mes_a_mes)}</h2><table>" + meses.joinToString("") { (y, p) -> "<tr><td>${nombreMesTxt(y.monthValue)}</td><td>${barra(p)}</td><td class=\"n\">${pct(p)}</td></tr>" } + "</table>"
         val c = "<h2>${ctx.getString(R.string.ev_brujula_anio, anio)}</h2><table>" + camps.joinToString("") { x ->
             "<tr><td>${esc(x.meta.titulo)}</td><td>${barra(x.p)}</td><td class=\"n\">${pct(x.p)}</td><td class=\"n\">${if (x.total > 0) "${x.ganadas}/${x.total}" else "—"}</td></tr>" } + "</table>"
-        return doc(ctx, ctx.getString(R.string.ev_informe_de, "$anio"), m + c)
+        return doc(ctx, ctx.getString(R.string.ev_informe_de, "$anio"), m + fases + c)
     }
     /** Un día: intención, 3 cumbres, actividades por hora y cierre. */
     fun dia(ctx: Context, f: LocalDate, intencion: String, tops: List<Pair<String, Boolean>>, acts: List<Triple<Int, String, Boolean>>,
@@ -668,6 +672,8 @@ object InformeRuta {
         val f: LocalDate, val intencion: String, val tops: List<Triple<String, String, Boolean>>, val horas: Map<Int, Triple<String, String, Boolean>>,
         val habitos: List<Triple<com.rutaalacima.app.domain.model.Eje, String, Boolean>>, val bien: com.rutaalacima.app.domain.model.Bienestar.Dia,
         val agua: Int, val energia: Int, val cierre: List<Pair<String, String>>, val topsManana: List<Triple<String, String, Boolean>>,
+        /** La jornada del senderista (las 7 fases del día); null = no se muestra. */
+        val jornada: com.rutaalacima.app.domain.model.Tvt.Estado? = null,
     )
     /** El día con el formato completo del planificador (igual que la web): lo escrito va sobre su línea y lo vacío queda
      *  en blanco para llenarlo a mano. Al frente, el plan, las 24 horas y los hábitos; atrás, el bienestar y el cierre. */
@@ -712,7 +718,7 @@ object InformeRuta {
             ".fd-ejes{columns:2;column-gap:22px}.fd-eje{break-inside:avoid;margin-bottom:4px}.fd-eje b{display:flex;gap:6px;align-items:center;font-size:11.5px;margin-bottom:1px}.fd-eje b i{width:8px;height:8px;border-radius:50%}.fd-eje b small{margin-left:auto;color:#7A6E66;font-weight:400}" +
             ".fd-eje .lin{min-height:18px;font-size:11.5px;align-items:flex-start}.fd-cl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin:2px 0 4px}.fd-cl span{display:inline-flex;align-items:center;gap:4px}.fd-p{font-size:11px;color:#7A6E66}" +
             ".fd-dorso{page-break-before:always;break-before:page}.fd-dorso .lin{min-height:24px}</style>"
-        val cuerpo = "<section class=\"fd\"><div class=\"fd-cab\"><h2>${esc(fl)}</h2><span>${esc(tx.dia("miDia"))}</span></div>" +
+        val cuerpo = "<section class=\"fd\"><div class=\"fd-cab\"><h2>${esc(fl)}</h2><span>${esc(tx.dia("miDia"))}</span></div>" + (d.jornada?.let { com.rutaalacima.app.ui.ruta.TvtInforme.jornada(ctx, it) } ?: "") +
             "<h3>${esc(tx.dia("planDia"))}</h3>${lin(tx.dia("intencion"), d.intencion)}<p class=\"fd-p\" style=\"margin:6px 0 0\">${esc(tx.dia("tresCumbres"))}</p>${tops(d.tops, true)}" +
             "<h3>${esc(r("actividades_dia"))}</h3><div class=\"fd-2\">${tabla(horas.take(12))}${tabla(horas.drop(12))}</div>" +
             "<h3>${esc(tx.dia("checklist", "n" to d.habitos.count { it.third }, "m" to d.habitos.size))}</h3><div class=\"fd-ejes\">$ejes</div>" +

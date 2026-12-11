@@ -4427,4 +4427,12 @@
     <string name="tvt_apertura">Начало</string>
     <string name="tvt_ejecucion">Исполнение</string>
     <string name="tvt_cierre">Завершение</string>
+    <string name="tvt_inf_sugerida">предложена</string>
+    <string name="tvt_inf_fases">Фазы пути</string>
+    <string name="tvt_inf_nota">Фаза показывает, на каком этапе пути находится каждое дело; прогресс — сколько сделано. Это разные показатели.</string>
+    <string name="tvt_inf_proyecto">Проект (цель года)</string>
+    <string name="tvt_inf_fase">Фаза</string>
+    <string name="tvt_inf_sigue">Что дальше</string>
+    <string name="tvt_inf_completo">Цикл завершён.</string>
+    <string name="tvt_inf_fin">Ваша финансовая экспедиция · цикл %1$d</string>
 </resources>

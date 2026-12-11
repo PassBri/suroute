@@ -4429,4 +4429,12 @@
     <string name="tvt_apertura">الافتتاح</string>
     <string name="tvt_ejecucion">التنفيذ</string>
     <string name="tvt_cierre">الختام</string>
+    <string name="tvt_inf_sugerida">مقترحة</string>
+    <string name="tvt_inf_fases">مراحل الرحلة</string>
+    <string name="tvt_inf_nota">المرحلة تبيّن أين يقف كل شيء في الرحلة؛ والتقدّم يبيّن كم أُنجز. هما مؤشران مختلفان.</string>
+    <string name="tvt_inf_proyecto">المشروع (هدف العام)</string>
+    <string name="tvt_inf_fase">المرحلة</string>
+    <string name="tvt_inf_sigue">ما يلي</string>
+    <string name="tvt_inf_completo">اكتملت الدورة.</string>
+    <string name="tvt_inf_fin">رحلتك المالية · الدورة %1$d</string>
 </resources>

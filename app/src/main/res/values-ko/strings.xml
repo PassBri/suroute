@@ -4425,4 +4425,12 @@
     <string name="tvt_apertura">시작</string>
     <string name="tvt_ejecucion">실행</string>
     <string name="tvt_cierre">마무리</string>
+    <string name="tvt_inf_sugerida">제안</string>
+    <string name="tvt_inf_fases">여정의 단계</string>
+    <string name="tvt_inf_nota">단계는 여정의 어느 시점인지, 진척은 얼마나 왔는지를 보여 줘요. 서로 다른 지표예요.</string>
+    <string name="tvt_inf_proyecto">프로젝트 (올해 목표)</string>
+    <string name="tvt_inf_fase">단계</string>
+    <string name="tvt_inf_sigue">다음 할 일</string>
+    <string name="tvt_inf_completo">주기 완료.</string>
+    <string name="tvt_inf_fin">나의 재정 원정 · %1$d주기</string>
 </resources>

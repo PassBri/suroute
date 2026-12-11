@@ -10,7 +10,7 @@ func queTvt(_ nivel: String, _ i: Int) -> String {
     L("tvt_q" + (nivel == "brujula" ? "b" : nivel == "ruta" ? "r" : "d") + String(min(6, max(0, i)) + 1))
 }
 
-private func textoEv(_ e: Tvt.Ev) -> String {
+func textoEvTvt(_ e: Tvt.Ev) -> String {
     ["m4_ok", "y2", "y3", "y3_no", "y4_ok", "y5_ok"].contains(e.t) ? L("tvt_" + e.t, e.n) : L("tvt_" + e.t)
 }
 
@@ -70,7 +70,7 @@ struct PanelTvt: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(nombreFaseTvt(i)).font(.subheadline.weight(.semibold)).foregroundStyle(Tema.tinta)
                             Text(queTvt(nivel, i)).font(.caption).foregroundStyle(Tema.tintaSuave)
-                            Text(textoEv(e.ev[i])).font(.caption).foregroundStyle(ok ? c : Tema.tintaSuave)
+                            Text(textoEvTvt(e.ev[i])).font(.caption).foregroundStyle(ok ? c : Tema.tintaSuave)
                         }
                         Spacer(minLength: 0)
                     }

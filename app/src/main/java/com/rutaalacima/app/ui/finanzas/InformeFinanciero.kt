@@ -218,6 +218,12 @@ object InformeFinanciero {
         "liquidez" -> num(1.2); "libertad", "liqcorr", "rotneg" -> num(1.0); "fondo" -> ctx.getString(R.string.cu_meses_x, "3–6"); "netoing" -> ctx.getString(R.string.cu_meta_anio); else -> ""
     }
 
+    /** Las siete fases del Viaje Transformativo en tus finanzas: en qué fase vas y cuáles tienen ya su evidencia (igual que la web). */
+    private fun faseFinHtml(ctx: Context, libro: Libro): String = runCatching {
+        val f = libro.fases(); val t = com.rutaalacima.app.ui.ruta.TvtInforme
+        t.bloque(ctx, ctx.getString(com.rutaalacima.app.R.string.tvt_inf_fin, f.ciclo), t.que(ctx, "fin"), f.ev.map { it.ok to "" }, f.actual, false)
+    }.getOrDefault("")
+
     fun html(ctx: Context, libro: Libro, anio: Int?, secs: Set<String>, titular: String = "", elegidos: List<String>? = null, resumen: Boolean = false): String {
         val tx = textos(ctx); val si = { k: String -> k in secs }
         val plata: (Double) -> String = { Cuentas.formato(it, libro.moneda) }
@@ -297,6 +303,7 @@ object InformeFinanciero {
                 "<b>${esc(tx.t("deudasLbl"))}</b> " + esc(if (vivas.isEmpty()) tx.t("deudasSin") else plan.meses?.let { tx.t("deudasLibre", "v" to plata(r.pasivos), "f" to mesesDespues(it)) } ?: tx.t("deudasNoBaja")),
             )
             sb.append("<div class=\"claves\">${claves.joinToString("") { "<p>$it</p>" }}</div>")
+            sb.append(faseFinHtml(ctx, libro))
         }
 
         // Balance general y en qué se va el dinero
@@ -527,6 +534,7 @@ object InformeFinanciero {
             append("<div class=\"kpi\"><span>${esc(tx.ej("neto"))}</span><b>${neg(Math.round(r.neto).toDouble())}</b></div><div class=\"kpi\"><span>${esc(tx.ej("periodo"))}</span><b>${esc(if (r.meses == 1) tx.ej("unMes") else tx.ej("nMeses", "n" to r.meses))}</b></div>")
             append("</div></div></div>")
             // Tus indicadores: valor, meta y estado de cada uno (las cifras mes a mes van en la página 2)
+            append(faseFinHtml(ctx, libro))
             append("<h3 class=\"ej-h\">${esc(tx.ej("inds"))} <small>${esc(tx.ej("indsSub"))}</small></h3><div class=\"ej-inds\">")
             r.indicadores.filter { it.clave !in Salud.NEGOCIO }.forEach { x -> val mt = meta(ctx, x.clave)
                 append("<div class=\"ej-ind ej-${when (x.estado) { Salud.Estado.OK -> "ok"; Salud.Estado.MEDIO -> "medio"; Salud.Estado.BAJO -> "bajo"; else -> "na" }}\"><span>${esc(nomInd(x.clave))}</span><b>${esc(valor(ctx, x))}</b><small>${if (mt.isNotEmpty()) esc(tx.t("metaDe", "m" to mt)) else "&nbsp;"}</small>${if (x.estado != Salud.Estado.NA) pill(x.estado) else ""}</div>") }

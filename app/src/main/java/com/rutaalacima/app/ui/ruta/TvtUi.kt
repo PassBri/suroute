@@ -51,15 +51,15 @@ import com.rutaalacima.app.ui.finanzas.nombreFase
 
 /** Qué significa cada fase en cada nivel ("brujula", "ruta" o "dia"). */
 @Composable
-internal fun queTvt(nivel: String, i: Int): String = stringResource(when (nivel) {
-    "brujula" -> listOf(R.string.tvt_qb1, R.string.tvt_qb2, R.string.tvt_qb3, R.string.tvt_qb4, R.string.tvt_qb5, R.string.tvt_qb6, R.string.tvt_qb7)
-    "ruta" -> listOf(R.string.tvt_qr1, R.string.tvt_qr2, R.string.tvt_qr3, R.string.tvt_qr4, R.string.tvt_qr5, R.string.tvt_qr6, R.string.tvt_qr7)
-    else -> listOf(R.string.tvt_qd1, R.string.tvt_qd2, R.string.tvt_qd3, R.string.tvt_qd4, R.string.tvt_qd5, R.string.tvt_qd6, R.string.tvt_qd7)
-}[i.coerceIn(0, 6)])
+internal fun queTvt(nivel: String, i: Int): String = stringResource(queIds(nivel)[i.coerceIn(0, 6)])
 
 /** El texto de una evidencia (su código en Tvt.Ev). */
 @Composable
-private fun textoEv(e: Tvt.Ev): String {
+private fun textoEv(e: Tvt.Ev): String = textoEv(androidx.compose.ui.platform.LocalContext.current, e)
+
+/** El mismo texto fuera de Compose (los informes PDF). */
+internal fun textoEv(ctx: android.content.Context, e: Tvt.Ev): String {
+    if (e.t.startsWith("qd")) return ctx.getString(queIds("dia")[(e.t.drop(2).toIntOrNull() ?: 1) - 1])
     val id = when (e.t) {
         "m1_ok" -> R.string.tvt_m1_ok; "m1_no" -> R.string.tvt_m1_no; "m2_ok" -> R.string.tvt_m2_ok; "m2_no" -> R.string.tvt_m2_no
         "m3_ok" -> R.string.tvt_m3_ok; "m3_med" -> R.string.tvt_m3_med; "m3_no" -> R.string.tvt_m3_no
@@ -69,7 +69,14 @@ private fun textoEv(e: Tvt.Ev): String {
         "y4_ok" -> R.string.tvt_y4_ok; "y4_no" -> R.string.tvt_y4_no; "y5_ok" -> R.string.tvt_y5_ok; "y5_no" -> R.string.tvt_y5_no
         "y6_ok" -> R.string.tvt_y6_ok; "y6_no" -> R.string.tvt_y6_no; "y7_ok" -> R.string.tvt_y7_ok; else -> R.string.tvt_y7_no
     }
-    return if (e.t in setOf("m4_ok", "y2", "y3", "y3_no", "y4_ok", "y5_ok")) stringResource(id, e.n) else stringResource(id)
+    return if (e.t in setOf("m4_ok", "y2", "y3", "y3_no", "y4_ok", "y5_ok")) ctx.getString(id, e.n) else ctx.getString(id)
+}
+
+/** Los textos de qué significa cada fase en un nivel ("brujula", "ruta" o "dia"). */
+internal fun queIds(nivel: String): List<Int> = when (nivel) {
+    "brujula" -> listOf(R.string.tvt_qb1, R.string.tvt_qb2, R.string.tvt_qb3, R.string.tvt_qb4, R.string.tvt_qb5, R.string.tvt_qb6, R.string.tvt_qb7)
+    "ruta" -> listOf(R.string.tvt_qr1, R.string.tvt_qr2, R.string.tvt_qr3, R.string.tvt_qr4, R.string.tvt_qr5, R.string.tvt_qr6, R.string.tvt_qr7)
+    else -> listOf(R.string.tvt_qd1, R.string.tvt_qd2, R.string.tvt_qd3, R.string.tvt_qd4, R.string.tvt_qd5, R.string.tvt_qd6, R.string.tvt_qd7)
 }
 
 /** Las 7 fases en una línea: hechas, la de ahora (más larga) y el resto. */

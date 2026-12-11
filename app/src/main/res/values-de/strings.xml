@@ -4425,4 +4425,12 @@
     <string name="tvt_apertura">Auftakt</string>
     <string name="tvt_ejecucion">Umsetzung</string>
     <string name="tvt_cierre">Abschluss</string>
+    <string name="tvt_inf_sugerida">vorgeschlagen</string>
+    <string name="tvt_inf_fases">Phasen der Reise</string>
+    <string name="tvt_inf_nota">Die Phase sagt, wo auf der Reise etwas steht; der Fortschritt sagt, wie weit es ist. Das sind verschiedene Indikatoren.</string>
+    <string name="tvt_inf_proyecto">Projekt (Jahresziel)</string>
+    <string name="tvt_inf_fase">Phase</string>
+    <string name="tvt_inf_sigue">Was als Nächstes kommt</string>
+    <string name="tvt_inf_completo">Zyklus abgeschlossen.</string>
+    <string name="tvt_inf_fin">Deine Finanzexpedition · Zyklus %1$d</string>
 </resources>

@@ -70,6 +70,7 @@ enum InformesPdf {
             ".fd-eje .lin{min-height:18px;font-size:11.5px;align-items:flex-start}.fd-cl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin:2px 0 4px}.fd-cl span{display:inline-flex;align-items:center;gap:4px}.fd-p{font-size:11px;color:#7A6E66}" +
             ".fd-dorso{page-break-before:always;break-before:page}.fd-dorso .lin{min-height:24px}</style>"
         var s = "<section class=\"fd\"><div class=\"fd-cab\"><h2>\(esc(fl))</h2><span>\(esc(tx("dia", "miDia")))</span></div>"
+        s += TvtInforme.jornada(TvtInforme.estadoDia(a, f))
         s += "<h3>\(esc(tx("dia", "planDia")))</h3>\(lin(tx("dia", "intencion"), ag.t("intencion")))<p class=\"fd-p\" style=\"margin:6px 0 0\">\(esc(tx("dia", "tresCumbres")))</p>\(tops(Plan.tops(a, f), true))"
         s += "<h3>\(esc(L("actividades_dia")))</h3><div class=\"fd-2\">\(tabla(Array(horas.prefix(12))))\(tabla(Array(horas.suffix(12))))</div>"
         s += "<h3>\(esc(tx("dia", "checklist", ["n": hs.filter { marc.contains($0.id) }.count, "m": hs.count])))</h3><div class=\"fd-ejes\">\(ejes)</div>"

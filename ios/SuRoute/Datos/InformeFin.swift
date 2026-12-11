@@ -188,6 +188,7 @@ enum InformeFin {
             else { claves.append("<b>\(esc(t("todoMeta")))</b> \(esc(t("todoMetaTxt")))") }
             claves.append("<b>\(esc(t("deudasLbl")))</b> " + esc(vivas.isEmpty ? t("deudasSin") : plan.meses.map { t("deudasLibre", ["v": Plata.texto(r.pasivos), "f": mesesDespues($0)]) } ?? t("deudasNoBaja")))
             s += "<div class=\"claves\">" + claves.map { "<p>\($0)</p>" }.joined() + "</div>"
+            s += TvtInforme.fin(Almacen.shared)
         }
 
         siguiente("balance")
@@ -441,6 +442,7 @@ enum InformeFin {
             ejecutivo += "<div class=\"kpi\"><span>\(esc(ej("neto")))</span><b>\(neg(r.neto.rounded()))</b></div><div class=\"kpi\"><span>\(esc(ej("periodo")))</span><b>\(esc(nm == 1 ? ej("unMes") : ej("nMeses", ["n": nm])))</b></div>"
             ejecutivo += "</div></div></div>"
             // Tus indicadores: valor, meta y estado de cada uno (las cifras mes a mes van en la página 2)
+            ejecutivo += TvtInforme.fin(Almacen.shared)
             ejecutivo += "<h3 class=\"ej-h\">\(esc(ej("inds"))) <small>\(esc(ej("indsSub")))</small></h3><div class=\"ej-inds\">"
             for x in r.indicadores {
                 let mt = meta(x.clave), cls = x.estado == .ok ? "ok" : x.estado == .medio ? "medio" : x.estado == .bajo ? "bajo" : "na"

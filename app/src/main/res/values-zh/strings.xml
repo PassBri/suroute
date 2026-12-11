@@ -4425,4 +4425,12 @@
     <string name="tvt_apertura">开启</string>
     <string name="tvt_ejecucion">执行</string>
     <string name="tvt_cierre">收尾</string>
+    <string name="tvt_inf_sugerida">建议</string>
+    <string name="tvt_inf_fases">旅程的阶段</string>
+    <string name="tvt_inf_nota">阶段表示每件事处于旅程的哪个时刻；进度表示完成了多少。两者是不同的指标。</string>
+    <string name="tvt_inf_proyecto">项目（年度目标）</string>
+    <string name="tvt_inf_fase">阶段</string>
+    <string name="tvt_inf_sigue">下一步</string>
+    <string name="tvt_inf_completo">循环已完成。</string>
+    <string name="tvt_inf_fin">你的财务远征 · 第 %1$d 轮</string>
 </resources>

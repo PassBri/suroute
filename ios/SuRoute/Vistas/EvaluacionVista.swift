@@ -103,6 +103,7 @@ struct EvaluacionVista: View {
             titulo = String(anio)
             c += "<div class=\"kpis\"><div><span>\(esc(L("ev_puntaje_anio", anio)))</span><b>\(pct(Evaluar.prom(puntos.map(\.1))))</b></div></div>"
             c += "<h2>\(esc(L("ev_mes_a_mes")))</h2><table>" + puntos.map { fila(Fecha.nombreMes($0.0), $0.1) }.joined() + "</table>"
+            c += TvtInforme.fasesAnio(a, anio, metas)
             c += "<h2>\(esc(L("ev_tu_anio", anio)))</h2><table>" + metas.map { fila($0.titulo, cas.avance($0)) }.joined() + "</table>"
         }
         c += "<p class=\"pie\">SuRoute · \(esc(TapasInforme.hoyLargo))</p>"

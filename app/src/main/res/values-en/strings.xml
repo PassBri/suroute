@@ -4425,4 +4425,12 @@
     <string name="tvt_apertura">Opening</string>
     <string name="tvt_ejecucion">Execution</string>
     <string name="tvt_cierre">Closing</string>
+    <string name="tvt_inf_sugerida">suggested</string>
+    <string name="tvt_inf_fases">Phases of the journey</string>
+    <string name="tvt_inf_nota">The phase tells where in the journey each thing is; progress tells how far it has come. They are different indicators.</string>
+    <string name="tvt_inf_proyecto">Project (goal of the year)</string>
+    <string name="tvt_inf_fase">Phase</string>
+    <string name="tvt_inf_sigue">What comes next</string>
+    <string name="tvt_inf_completo">Cycle complete.</string>
+    <string name="tvt_inf_fin">Your financial expedition · cycle %1$d</string>
 </resources>

@@ -36,8 +36,10 @@ object InformeBrujula {
             val a = anio ?: LocalDate.now().year
             val vida = runCatching { (ctx.applicationContext as RutaApp).container.respuestas.cargar("vida") }.getOrDefault(emptyMap())
             val planes = runCatching { planes(ctx, anio, datos) }.getOrDefault(emptyList())
+            val tvt = runCatching { (ctx.applicationContext as RutaApp).container.respuestas.cargar(com.rutaalacima.app.domain.model.Tvt.WB) }.getOrDefault(emptyMap())
             html(ctx, datos, anio, p.nombre.ifBlank { nombre }, porcentajeCumbre, nombres, ejes, porcentajes, metas, mano,
-                vida["vida#$a#carta"].orEmpty(), vida["vida#$a#palabra"].orEmpty(), vida["vida#$a#anhelos"].orEmpty(), planes, resumen)
+                vida["vida#$a#carta"].orEmpty(), vida["vida#$a#palabra"].orEmpty(), vida["vida#$a#anhelos"].orEmpty(), planes, resumen,
+                tvt[com.rutaalacima.app.domain.model.Tvt.clave(com.rutaalacima.app.domain.model.Tvt.ambAnio(anio))].orEmpty())
         }
     }
 
@@ -79,7 +81,7 @@ object InformeBrujula {
     internal fun html(
         ctx: Context, d: DatosMandala, anio: Int?, nombre: String, pctC: Int, nombres: List<String>, ejes: List<String>,
         pcts: List<Int>, metas: Map<String, List<String>>, mano: List<Int?>, carta: String, palabra: String, anhelos: String,
-        planes: List<Pair<String, List<PasoPlan>>?> = emptyList(), resumen: Boolean = false,
+        planes: List<Pair<String, List<PasoPlan>>?> = emptyList(), resumen: Boolean = false, tvt: String = "",
     ): String {
         val tx = InformeFinanciero.textos(ctx)
         fun b(k: String, vararg v: Pair<String, Any>) = esc(tx.bru(k, *v))
@@ -150,9 +152,20 @@ object InformeBrujula {
             CampEj(i, pcts.getOrElse(i) { 0 }, ps.count { it.second }, ps.firstOrNull { it.first.isNotEmpty() && !it.second }?.first.orEmpty(), ps.count { it.first.isEmpty() },
                 planes.getOrNull(i)?.second?.firstOrNull { !it.h }?.t.orEmpty()) }
         val prox = cs.sortedBy { it.pc }.take(3); val fuerte = cs.maxByOrNull { it.pc }
+        // La fase de la expedición (Teoría del Viaje Transformativo), igual que la web
+        val expedicion = run {
+            val dt = com.rutaalacima.app.domain.model.Tvt.leer(tvt)
+            val camps = (0 until Mandala.CAMPAMENTOS).filter { d.casilla(it) != null }
+            if (camps.isEmpty() && d.tituloCumbre.isBlank()) return@run ""
+            val escritos = camps.sumOf { i -> (0 until Mandala.PASOS).count { d.paso(i, it).isNotBlank() } }
+            val hechos = camps.sumOf { i -> (0 until Mandala.PASOS).count { d.pasoCima(i, it).cumplido } }
+            val conquistados = camps.count { i -> (0 until Mandala.PASOS).all { d.pasoCima(i, it).cumplido } }
+            val e = com.rutaalacima.app.domain.model.Tvt.estado(com.rutaalacima.app.domain.model.Tvt.evAnio(d.tituloCumbre.isNotBlank(), camps.size, escritos, hechos, conquistados, dt), dt)
+            com.rutaalacima.app.ui.ruta.TvtInforme.bloque(ctx, if (anio != null) ctx.getString(com.rutaalacima.app.R.string.tvt_expedicion, anio) else periodo, "brujula", e)
+        }
         val resumenEj = "<section class=\"ej\"><h2 class=\"ej-tit\">${b("ejTit")}<small>${b("ejSub")}</small></h2><p class=\"cumbre\">${esc(d.tituloCumbre)}</p>" +
             "<div class=\"kpis\"><div class=\"kpi\"><span>${b("avance")}</span><b>$pctC %</b></div><div class=\"kpi\"><span>${b("escritos")}</span><b>${b("de64", "n" to pr.escritos)}</b></div>" +
-            "<div class=\"kpi\"><span>${b("ganados")}</span><b>${b("de64", "n" to pr.hechos)}</b></div><div class=\"kpi\"><span>${b("ejTareas")}</span><b>$paHechas / $paTot</b></div></div>" +
+            "<div class=\"kpi\"><span>${b("ganados")}</span><b>${b("de64", "n" to pr.hechos)}</b></div><div class=\"kpi\"><span>${b("ejTareas")}</span><b>$paHechas / $paTot</b></div></div>" + expedicion +
             (if (cs.isEmpty()) "<p class=\"ej-bien\">${b("ejSinCamps")}</p>" else
                 "<h3 class=\"ej-h\">${b("ejCamps")}</h3><div class=\"ej-camps\">" + cs.joinToString("") { x -> val c = col(d, x.i)
                     "<div class=\"ej-c\"><span class=\"rumbo\" style=\"background:$c\">${Mandala.RUMBOS[x.i]}</span><b>${esc(nombres[x.i])}</b><span class=\"bar\"><i style=\"width:${x.pc}%;background:$c\"></i></span><em>${x.pc} %</em></div>" } + "</div>" +
@@ -237,7 +250,7 @@ object InformeBrujula {
             "<div class=\"ritmo\"><p><b>${b("altura", "mm" to NumberFormat.getNumberInstance().format(r.mm))}</b></p><p>${b("ritmo", "t" to r.tramo + 1, "d" to r.dificultad)} · $ritmoTxt</p>" +
             (if (d.confluencias > 0) "<p>${b("confluencias", "n" to d.confluencias)}</p>" else "") +
             (if (d.enNiebla > 0) "<p>${b("niebla", "n" to d.enNiebla, "d" to Travesia.NIEBLA_DIAS)}</p>" else "") + "</div>" +
-            "<section>${h2(b("mis9"))}$vista9</section>" +
+            expedicion + "<section>${h2(b("mis9"))}$vista9</section>" +
             "<div class=\"salto\"></div>${h2(b("imagen"))}${grilla(d, nombres)}" +
             "<div class=\"salto\"></div>${h2(b("campamentos"))}$camps" +
             (if (planHtml.isNotEmpty()) "<div class=\"salto\"></div>${h2(b("planTit"))}$planHtml" else "") +

@@ -367,7 +367,13 @@ fun DayPlannerTab(vm: AgendaViewModel, bottom: Dp) {
                             bien, ag?.agua ?: d?.agua ?: 0, d?.energia ?: 0,
                             listOf(ctx.getString(R.string.victorias_dia) to d?.victorias.orEmpty(), ctx.getString(R.string.aprendizaje) to d?.aprendizaje.orEmpty(),
                                 ctx.getString(R.string.gratitud) to d?.gratitud.orEmpty(), ctx.getString(R.string.notas_importantes) to d?.notas.orEmpty()),
-                            vm.tops(f.plusDays(1), r).map { Triple(it.t, "", it.hecho) })
+                            vm.tops(f.plusDays(1), r).map { Triple(it.t, "", it.hecho) },
+                            jornada = run {
+                                val tp = vm.tops(f, r); val hs = hor.filterValues { it.isNotBlank() }.keys
+                                com.rutaalacima.app.domain.model.Tvt.estado(com.rutaalacima.app.domain.model.Tvt.evDia(d?.intencion.orEmpty(), tp.any { it.t.isNotBlank() }, hs.size,
+                                    hs.count { r["dia#$f#$it#hecho"] == "1" }, marc.size, tp.count { it.hecho && it.t.isNotBlank() }, d?.victorias.orEmpty(),
+                                    d?.aprendizaje.orEmpty().ifBlank { d?.gratitud.orEmpty() }, vm.tops(f.plusDays(1), r).any { it.t.isNotBlank() }), com.rutaalacima.app.domain.model.Tvt.Datos())
+                            })
                         com.rutaalacima.app.ui.evaluacion.InformeRuta.imprimir(ctx, com.rutaalacima.app.ui.evaluacion.InformeRuta.diaFormato(ctx, datos, formato24), "SuRoute-$f",
                             com.rutaalacima.app.ui.finanzas.InformeFinanciero.textos(ctx).tapa("miDia"), f.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.FULL)).replaceFirstChar { it.uppercase() })
                     }

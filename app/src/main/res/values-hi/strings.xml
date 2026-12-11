@@ -4425,4 +4425,12 @@
     <string name="tvt_apertura">शुरुआत</string>
     <string name="tvt_ejecucion">अमल</string>
     <string name="tvt_cierre">समापन</string>
+    <string name="tvt_inf_sugerida">सुझाया</string>
+    <string name="tvt_inf_fases">सफ़र के चरण</string>
+    <string name="tvt_inf_nota">चरण बताता है कि हर चीज़ सफ़र के किस पड़ाव पर है; प्रगति बताती है कितना हुआ। ये अलग संकेतक हैं।</string>
+    <string name="tvt_inf_proyecto">परियोजना (साल का लक्ष्य)</string>
+    <string name="tvt_inf_fase">चरण</string>
+    <string name="tvt_inf_sigue">आगे क्या</string>
+    <string name="tvt_inf_completo">चक्र पूरा।</string>
+    <string name="tvt_inf_fin">आपका वित्तीय अभियान · चक्र %1$d</string>
 </resources>
