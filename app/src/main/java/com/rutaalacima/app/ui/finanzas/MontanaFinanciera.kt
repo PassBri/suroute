@@ -102,6 +102,7 @@ fun MontanaFinancieraCard(s: Cuentas.Suma, libro: Libro, plata: (Double) -> Stri
         }
         Spacer(Modifier.height(10.dp))
         PagatePrimero(s, libro, plata, vm, anual)
+        if (!anual) BaseCero(s, libro, plata)
         Spacer(Modifier.height(10.dp))
         // Más angostos hacia arriba, como la montaña; el bolso abierto ocupa todo el ancho
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -374,5 +375,33 @@ private fun PagatePrimero(s: Cuentas.Suma, libro: Libro, plata: (Double) -> Stri
             Text(if (hecho >= meta) stringResource(R.string.pp_meta_ok, p, plata(r(meta))) else stringResource(R.string.pp_meta_falta, p, plata(r(meta)), plata(r(meta - hecho))),
                 style = MaterialTheme.typography.labelMedium)
         } else Text(stringResource(R.string.pp_sin), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/**
+ * Presupuesto base cero (el método de los sobres, igual que la web, 63-bolsos.js): todo lo que entra en el mes recibe un
+ * destino. Lo que entra es la meta de ingresos del mes o, si no hay, lo que ya entró; lo asignado son los topes de gastos y
+ * las metas de ahorro, inversión y dar. «Queda por asignar» debe llegar a cero.
+ */
+@Composable
+private fun BaseCero(s: Cuentas.Suma, libro: Libro, plata: (Double) -> String) {
+    val tp = libro.topes
+    val metaIng = tp.filterKeys { it.startsWith("ing:") }.values.sum()
+    val ingreso = if (metaIng > 0) metaIng else s.ing
+    val asignado = tp.filterKeys { k -> listOf("gas:", "aho:", "inv:", "gen:").any { k.startsWith(it) } }.values.sum() + (if (tp["aho:reserva"] == null) libro.cuotaReserva else 0.0)
+    if (ingreso <= 0 || asignado <= 0) return
+    val queda = ingreso - asignado
+    val cero = kotlin.math.abs(queda) < maxOf(1000.0, ingreso * 0.005)
+    val cs = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxWidth().padding(vertical = 8.dp).clip(RoundedCornerShape(14.dp)).border(1.dp, cs.outlineVariant, RoundedCornerShape(14.dp)).padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(stringResource(R.string.bc_titulo), style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+        Text(if (cero) stringResource(R.string.bc_queda0) else stringResource(R.string.bc_queda, plata(Math.round(queda).toDouble())), style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold, color = if (cero) colorTipo(Cuentas.Tipo.ING) else if (queda < 0) cs.error else cs.onSurface)
+        androidx.compose.material3.LinearProgressIndicator(progress = { (asignado / ingreso).toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+        Text(stringResource(R.string.bc_linea, stringResource(if (metaIng > 0) R.string.bc_espera else R.string.bc_entro), plata(Math.round(ingreso).toDouble()), plata(Math.round(asignado).toDouble())),
+            style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+        Text(when { cero -> stringResource(R.string.bc_ok); queda > 0 -> stringResource(R.string.bc_falta, plata(Math.round(queda).toDouble())); else -> stringResource(R.string.bc_pasa, plata(Math.round(-queda).toDouble())) },
+            style = MaterialTheme.typography.bodyMedium)
     }
 }

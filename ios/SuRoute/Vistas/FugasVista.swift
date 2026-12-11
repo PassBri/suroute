@@ -9,6 +9,7 @@ struct FugasVista: View {
         let r = Fugas.de()
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                Hoja { CintaFasesVista(fase: 1) }
                 if r.meses == 0 || r.hallazgos.isEmpty {
                     Hoja { Text(r.meses == 0 ? L("fuga_vacio") : L("fuga_nada", r.meses)).font(.subheadline) }
                 } else {

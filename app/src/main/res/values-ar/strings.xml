@@ -4315,4 +4315,17 @@
     <string name="alb_fl_byn">أبيض وأسود</string>
     <string name="alb_fl_sepia">بني داكن</string>
     <string name="alb_fl_noche">ليل</string>
+    <string name="ff_cinta_t">المرحلة %1$d من 7 · %2$s</string>
+    <string name="ff_cinta_aqui">هذه الأداة لمرحلتك الحالية</string>
+    <string name="ff_cinta_de">هذه الأداة للمرحلة %1$d، %2$s</string>
+    <string name="p9_intro0">بناءً على ما سجّلته، هذه خطتك للأيام الـ90 القادمة.</string>
+    <string name="bc_titulo">ميزانية الأساس الصفري</string>
+    <string name="bc_queda0">المتبقي 0</string>
+    <string name="bc_queda">المتبقي للتوزيع %1$s</string>
+    <string name="bc_linea">%1$s: %2$s · مخصّص: %3$s</string>
+    <string name="bc_entro">ما دخل</string>
+    <string name="bc_espera">ما تتوقع استلامه</string>
+    <string name="bc_ok">كل قرش هذا الشهر يعرف وجهته. حين يفرغ الظرف، ينتهي ذلك المصروف حتى الشهر القادم.</string>
+    <string name="bc_falta">بقي %1$s بلا وجهة: ضع لها حدًا أو هدفًا في جيب (ادخار أو ديون أو هدف).</string>
+    <string name="bc_pasa">خصّصت %1$s أكثر مما يدخل: خفّض حدًا أو هدفًا حتى تصل إلى الصفر.</string>
 </resources>

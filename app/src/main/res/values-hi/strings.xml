@@ -4311,4 +4311,17 @@
     <string name="alb_fl_byn">श्वेत-श्याम</string>
     <string name="alb_fl_sepia">सीपिया</string>
     <string name="alb_fl_noche">रात</string>
+    <string name="ff_cinta_t">7 में से चरण %1$d · %2$s</string>
+    <string name="ff_cinta_aqui">यह साधन आपके अभी के चरण का है</string>
+    <string name="ff_cinta_de">यह साधन चरण %1$d, %2$s का है</string>
+    <string name="p9_intro0">आपके लिखे के आधार पर अगले 90 दिनों की योजना।</string>
+    <string name="bc_titulo">शून्य-आधारित बजट</string>
+    <string name="bc_queda0">शेष 0</string>
+    <string name="bc_queda">बाँटना बाकी %1$s</string>
+    <string name="bc_linea">%1$s: %2$s · तय: %3$s</string>
+    <string name="bc_entro">जो आया</string>
+    <string name="bc_espera">जो मिलने की उम्मीद है</string>
+    <string name="bc_ok">इस महीने का हर पैसा जानता है कि कहाँ जाना है। लिफ़ाफ़ा ख़ाली हुआ तो वह खर्च अगले महीने तक बंद।</string>
+    <string name="bc_falta">%1$s का अभी कोई ठिकाना नहीं: किसी जेब (बचत, कर्ज़ या लक्ष्य) में सीमा या लक्ष्य दें।</string>
+    <string name="bc_pasa">आपने आमदनी से %1$s ज़्यादा बाँटा: शून्य तक कोई सीमा या लक्ष्य घटाएँ।</string>
 </resources>

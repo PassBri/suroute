@@ -4311,4 +4311,17 @@
     <string name="alb_fl_byn">Black and white</string>
     <string name="alb_fl_sepia">Sepia</string>
     <string name="alb_fl_noche">Night</string>
+    <string name="ff_cinta_t">Phase %1$d of 7 · %2$s</string>
+    <string name="ff_cinta_aqui">This tool belongs to your current phase</string>
+    <string name="ff_cinta_de">This tool belongs to phase %1$d, %2$s</string>
+    <string name="p9_intro0">Based on what you\'ve recorded, here\'s your plan for the next 90 days.</string>
+    <string name="bc_titulo">Zero-based budget</string>
+    <string name="bc_queda0">Nothing left to assign</string>
+    <string name="bc_queda">Left to assign %1$s</string>
+    <string name="bc_linea">%1$s: %2$s · Assigned: %3$s</string>
+    <string name="bc_entro">What came in</string>
+    <string name="bc_espera">What you expect to receive</string>
+    <string name="bc_ok">Every peso this month already knows where it\'s going. When an envelope runs out, that spending is done until next month.</string>
+    <string name="bc_falta">%1$s has no destination yet: give it a limit or goal in a pocket (savings, debts or a goal) so it doesn\'t slip away.</string>
+    <string name="bc_pasa">You assigned %1$s more than comes in: lower a limit or goal until you reach zero.</string>
 </resources>

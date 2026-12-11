@@ -140,3 +140,29 @@ struct FasesFinVista: View {
         .buttonStyle(.bordered).tint(ahora ? Tema.burdeos : Tema.tinta).controlSize(.small)
     }
 }
+
+/// Arriba de cada herramienta financiera: las 7 fases (cumplidas, la de ahora y la de esta herramienta). Abre la expedición.
+/// Igual que la web (72-cinta-fases.js) y Android (CintaFases).
+struct CintaFasesVista: View {
+    @Environment(Almacen.self) private var a
+    let fase: Int
+    var body: some View {
+        let _ = a.version
+        let f = FasesFin.estado(a)
+        NavigationLink { FasesFinVista() } label: {
+            HStack(spacing: 12) {
+                HStack(spacing: 4) {
+                    ForEach(0..<7, id: \.self) { i in
+                        Capsule().fill(i == f.actual ? Tema.burdeos : f.ev[i].ok ? Tema.ok : Tema.linea).frame(width: 12, height: 6)
+                            .overlay(Capsule().strokeBorder(i == fase ? Tema.oro : .clear, lineWidth: 1.5))
+                    }
+                }.accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(L("ff_cinta_t", f.actual + 1, L("ff_n_" + FasesFin.codigos[f.actual]))).font(.subheadline.bold()).foregroundStyle(Tema.tinta)
+                    Text(fase == f.actual ? L("ff_cinta_aqui") : L("ff_cinta_de", fase + 1, L("ff_n_" + FasesFin.codigos[fase]))).font(.caption).foregroundStyle(Tema.tintaSuave)
+                }
+                Spacer(minLength: 0)
+            }
+        }
+    }
+}

@@ -4313,4 +4313,17 @@
     <string name="alb_fl_byn">Чёрно-белый</string>
     <string name="alb_fl_sepia">Сепия</string>
     <string name="alb_fl_noche">Ночь</string>
+    <string name="ff_cinta_t">Этап %1$d из 7 · %2$s</string>
+    <string name="ff_cinta_aqui">Этот инструмент — для вашего текущего этапа</string>
+    <string name="ff_cinta_de">Этот инструмент — для этапа %1$d, %2$s</string>
+    <string name="p9_intro0">По вашим записям — план на ближайшие 90 дней.</string>
+    <string name="bc_titulo">Бюджет с нуля</string>
+    <string name="bc_queda0">Осталось 0</string>
+    <string name="bc_queda">Осталось распределить %1$s</string>
+    <string name="bc_linea">%1$s: %2$s · Распределено: %3$s</string>
+    <string name="bc_entro">Поступило</string>
+    <string name="bc_espera">Ожидаемый доход</string>
+    <string name="bc_ok">Каждый рубль этого месяца уже знает своё место. Конверт опустел — эти траты закончились до следующего месяца.</string>
+    <string name="bc_falta">%1$s пока без назначения: задайте им лимит или цель в кармане (сбережения, долги или цель).</string>
+    <string name="bc_pasa">Распределено на %1$s больше, чем поступает: снизьте лимит или цель до нуля.</string>
 </resources>

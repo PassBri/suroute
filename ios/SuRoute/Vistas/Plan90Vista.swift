@@ -42,6 +42,7 @@ struct Plan90Vista: View {
         let imp = Plan90.impacto(vista), titulos = vista.map { textos($0).0 }
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                Hoja { CintaFasesVista(fase: 3) }
                 Hoja {
                     if let d {
                         Text(L("p9_empezo", fecha(Fecha.de(d.inicio) ?? Date()))).font(.caption).foregroundStyle(Tema.tintaSuave)
@@ -58,7 +59,7 @@ struct Plan90Vista: View {
                             Button(L("p9_nuevo")) { nuevo = true }.buttonStyle(.bordered).tint(Tema.tinta)
                         }.controlSize(.small)
                     } else {
-                        Text(L("p9_intro", Plata.texto(imp))).font(.body)
+                        Text(imp > 0 ? L("p9_intro", Plata.texto(imp)) : L("p9_intro0")).font(.body)
                         Text(L("p9_intro_d")).font(.footnote).foregroundStyle(Tema.tintaSuave)
                         Button(L("p9_empezar")) { Plan90.guardar(Plan90.Datos(inicio: Fecha.iso(), acciones: vista, h: [:], ruta: nil)) }
                             .buttonStyle(.borderedProminent).tint(Tema.burdeos).padding(.top, 4)

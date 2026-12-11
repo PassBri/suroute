@@ -36037,6 +36037,699 @@
     }
    }
   },
+  "bc_entro": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ما دخل"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Was hereinkam"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "What came in"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lo que entró"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce qui est entré"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "जो आया"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ciò che è entrato"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "入ったお金"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "들어온 돈"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O que entrou"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Поступило"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已收入"
+     }
+    }
+   }
+  },
+  "bc_espera": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ما تتوقع استلامه"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Was du erwartest"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "What you expect to receive"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lo que esperas recibir"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce que tu prévois de recevoir"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "जो मिलने की उम्मीद है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ciò che prevedi di ricevere"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "受け取る予定"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "받을 예정"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O que espera receber"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ожидаемый доход"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "预计收入"
+     }
+    }
+   }
+  },
+  "bc_falta": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بقي %1$@ بلا وجهة: ضع لها حدًا أو هدفًا في جيب (ادخار أو ديون أو هدف)."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ haben noch kein Ziel: Gib ihnen eine Grenze oder ein Ziel in einer Tasche (Sparen, Schulden oder ein Ziel)."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ has no destination yet: give it a limit or goal in a pocket (savings, debts or a goal) so it doesn't slip away."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Te quedan %1$@ sin destino: ponles tope o meta en un bolsillo (ahorro, deudas o una meta) para que no se escapen."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il te reste %1$@ sans destination : donne-leur un plafond ou un objectif dans une poche (épargne, dettes ou objectif)."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ का अभी कोई ठिकाना नहीं: किसी जेब (बचत, कर्ज़ या लक्ष्य) में सीमा या लक्ष्य दें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ti restano %1$@ senza destinazione: dai loro un tetto o un obiettivo in una tasca (risparmio, debiti o un obiettivo)."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ の行き先が未定です：ポケット（貯蓄・借金・目標）に上限か目標を。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@가 갈 곳이 없어요: 주머니(저축, 부채, 목표)에 한도나 목표를 주세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Restam %1$@ sem destino: defina limite ou meta num bolso (poupança, dívidas ou uma meta) para não escaparem."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ пока без назначения: задайте им лимит или цель в кармане (сбережения, долги или цель)."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "还有 %1$@ 没有去处：在某个口袋（储蓄、还债或目标）设上限或目标，别让它溜走。"
+     }
+    }
+   }
+  },
+  "bc_linea": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: %2$@ · مخصّص: %3$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: %2$@ · Zugewiesen: %3$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: %2$@ · Assigned: %3$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: %2$@ · Con destino: %3$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ : %2$@ · Attribué : %3$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: %2$@ · तय: %3$@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: %2$@ · Assegnato: %3$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@：%2$@ · 割り当て済み：%3$@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: %2$@ · 배정됨: %3$@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: %2$@ · Com destino: %3$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@: %2$@ · Распределено: %3$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@：%2$@ · 已分配：%3$@"
+     }
+    }
+   }
+  },
+  "bc_ok": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كل قرش هذا الشهر يعرف وجهته. حين يفرغ الظرف، ينتهي ذلك المصروف حتى الشهر القادم."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jeder Euro dieses Monats weiß schon, wohin er geht. Ist ein Umschlag leer, ist diese Ausgabe bis nächsten Monat vorbei."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Every peso this month already knows where it's going. When an envelope runs out, that spending is done until next month."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cada peso de este mes ya sabe a dónde va. Cuando un sobre se vacía, ese gasto se acabó hasta el próximo mes."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chaque euro de ce mois sait déjà où il va. Quand une enveloppe est vide, cette dépense s'arrête jusqu'au mois prochain."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "इस महीने का हर पैसा जानता है कि कहाँ जाना है। लिफ़ाफ़ा ख़ाली हुआ तो वह खर्च अगले महीने तक बंद।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ogni euro di questo mese sa già dove va. Quando una busta si svuota, quella spesa finisce fino al mese prossimo."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今月のお金はすべて行き先が決まっています。封筒が空になったら、その出費は来月まで終わりです。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이번 달 돈은 모두 갈 곳이 정해졌어요. 봉투가 비면 그 지출은 다음 달까지 끝이에요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cada real deste mês já sabe para onde vai. Quando um envelope esvazia, esse gasto acabou até o próximo mês."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Каждый рубль этого месяца уже знает своё место. Конверт опустел — эти траты закончились до следующего месяца."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "本月每一分钱都已有去处。信封空了，这项支出就到下个月再说。"
+     }
+    }
+   }
+  },
+  "bc_pasa": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "خصّصت %1$@ أكثر مما يدخل: خفّض حدًا أو هدفًا حتى تصل إلى الصفر."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du hast %1$@ mehr zugewiesen als hereinkommt: Senke eine Grenze oder ein Ziel bis auf null."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You assigned %1$@ more than comes in: lower a limit or goal until you reach zero."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Asignaste %1$@ más de lo que entra: baja un tope o una meta hasta llegar a cero."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu as attribué %1$@ de plus que ce qui entre : baisse un plafond ou un objectif jusqu'à zéro."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपने आमदनी से %1$@ ज़्यादा बाँटा: शून्य तक कोई सीमा या लक्ष्य घटाएँ।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hai assegnato %1$@ più di quanto entra: abbassa un tetto o un obiettivo fino a zero."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "収入より %1$@ 多く割り当てています：上限か目標を下げてゼロに。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "들어오는 돈보다 %1$@ 더 배정했어요: 한도나 목표를 낮춰 0으로 맞추세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Você destinou %1$@ a mais do que entra: baixe um limite ou meta até chegar a zero."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Распределено на %1$@ больше, чем поступает: снизьте лимит или цель до нуля."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你分配的比收入多 %1$@：调低上限或目标直到为零。"
+     }
+    }
+   }
+  },
+  "bc_queda": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المتبقي للتوزيع %1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Noch zuzuweisen %1$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Left to assign %1$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Queda por asignar %1$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Reste à attribuer %1$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बाँटना बाकी %1$@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Da assegnare %1$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "未割り当て %1$@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "배정할 금액 %1$@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Falta destinar %1$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Осталось распределить %1$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "待分配 %1$@"
+     }
+    }
+   }
+  },
+  "bc_queda0": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المتبقي 0"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nichts mehr zuzuweisen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nothing left to assign"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Queda $0"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Reste 0"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "शेष 0"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Resta 0"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "残り 0"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "남은 금액 0"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Resta 0"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Осталось 0"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "剩余 0"
+     }
+    }
+   }
+  },
+  "bc_titulo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ميزانية الأساس الصفري"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nullbasiertes Budget"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zero-based budget"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Presupuesto base cero"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Budget base zéro"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "शून्य-आधारित बजट"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Budget a base zero"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ゼロベース予算"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "제로 베이스 예산"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Orçamento base zero"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Бюджет с нуля"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "零基预算"
+     }
+    }
+   }
+  },
   "bd_agua_agenda": {
    "extractionState": "manual",
    "localizations": {
@@ -173533,6 +174226,237 @@
     }
    }
   },
+  "ff_cinta_aqui": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذه الأداة لمرحلتك الحالية"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dieses Werkzeug gehört zu deiner aktuellen Phase"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "This tool belongs to your current phase"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta herramienta es la de tu fase de ahora"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cet outil correspond à ta phase actuelle"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "यह साधन आपके अभी के चरण का है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Questo strumento è della tua fase attuale"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このツールは今の段階のものです"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이 도구는 지금 단계의 것이에요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta ferramenta é da sua fase atual"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Этот инструмент — для вашего текущего этапа"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此工具属于你当前的阶段"
+     }
+    }
+   }
+  },
+  "ff_cinta_de": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذه الأداة للمرحلة %1$ld، %2$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dieses Werkzeug gehört zu Phase %1$ld, %2$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "This tool belongs to phase %1$ld, %2$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta herramienta es de la fase %1$ld, %2$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cet outil correspond à la phase %1$ld, %2$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "यह साधन चरण %1$ld, %2$@ का है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Questo strumento è della fase %1$ld, %2$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このツールは段階 %1$ld（%2$@）のものです"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이 도구는 %1$ld단계, %2$@의 것이에요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esta ferramenta é da fase %1$ld, %2$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Этот инструмент — для этапа %1$ld, %2$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此工具属于第 %1$ld 阶段：%2$@"
+     }
+    }
+   }
+  },
+  "ff_cinta_t": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المرحلة %1$ld من 7 · %2$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Phase %1$ld von 7 · %2$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Phase %1$ld of 7 · %2$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fase %1$ld de 7 · %2$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Phase %1$ld sur 7 · %2$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "7 में से चरण %1$ld · %2$@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fase %1$ld di 7 · %2$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "7 段階中 %1$ld · %2$@"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "7단계 중 %1$ld · %2$@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fase %1$ld de 7 · %2$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Этап %1$ld из 7 · %2$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "第 %1$ld/7 阶段 · %2$@"
+     }
+    }
+   }
+  },
   "ff_cont_campo": {
    "extractionState": "manual",
    "localizations": {
@@ -270899,6 +271823,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "根据你的记录，这是未来 90 天的计划：每月 %1$@ 重新为你所用。"
+     }
+    }
+   }
+  },
+  "p9_intro0": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "بناءً على ما سجّلته، هذه خطتك للأيام الـ90 القادمة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nach deinen Einträgen ist das dein Plan für die nächsten 90 Tage."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Based on what you've recorded, here's your plan for the next 90 days."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Con lo que ya anotaste, este es tu plan para los próximos 90 días."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "D'après ce que tu as noté, voici ton plan pour les 90 prochains jours."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपके लिखे के आधार पर अगले 90 दिनों की योजना।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Con ciò che hai annotato, ecco il tuo piano per i prossimi 90 giorni."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "記録をもとにした今後 90 日のプランです。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "기록을 바탕으로 한 앞으로 90일 계획이에요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Com o que você já anotou, este é seu plano para os próximos 90 dias."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "По вашим записям — план на ближайшие 90 дней."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "根据你的记录，这是未来 90 天的计划。"
      }
     }
    }

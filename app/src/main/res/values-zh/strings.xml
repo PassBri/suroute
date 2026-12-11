@@ -4311,4 +4311,17 @@
     <string name="alb_fl_byn">黑白</string>
     <string name="alb_fl_sepia">复古棕</string>
     <string name="alb_fl_noche">夜色</string>
+    <string name="ff_cinta_t">第 %1$d/7 阶段 · %2$s</string>
+    <string name="ff_cinta_aqui">此工具属于你当前的阶段</string>
+    <string name="ff_cinta_de">此工具属于第 %1$d 阶段：%2$s</string>
+    <string name="p9_intro0">根据你的记录，这是未来 90 天的计划。</string>
+    <string name="bc_titulo">零基预算</string>
+    <string name="bc_queda0">剩余 0</string>
+    <string name="bc_queda">待分配 %1$s</string>
+    <string name="bc_linea">%1$s：%2$s · 已分配：%3$s</string>
+    <string name="bc_entro">已收入</string>
+    <string name="bc_espera">预计收入</string>
+    <string name="bc_ok">本月每一分钱都已有去处。信封空了，这项支出就到下个月再说。</string>
+    <string name="bc_falta">还有 %1$s 没有去处：在某个口袋（储蓄、还债或目标）设上限或目标，别让它溜走。</string>
+    <string name="bc_pasa">你分配的比收入多 %1$s：调低上限或目标直到为零。</string>
 </resources>

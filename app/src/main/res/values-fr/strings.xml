@@ -4311,4 +4311,17 @@
     <string name="alb_fl_byn">Noir et blanc</string>
     <string name="alb_fl_sepia">Sépia</string>
     <string name="alb_fl_noche">Nuit</string>
+    <string name="ff_cinta_t">Phase %1$d sur 7 · %2$s</string>
+    <string name="ff_cinta_aqui">Cet outil correspond à ta phase actuelle</string>
+    <string name="ff_cinta_de">Cet outil correspond à la phase %1$d, %2$s</string>
+    <string name="p9_intro0">D\'après ce que tu as noté, voici ton plan pour les 90 prochains jours.</string>
+    <string name="bc_titulo">Budget base zéro</string>
+    <string name="bc_queda0">Reste 0</string>
+    <string name="bc_queda">Reste à attribuer %1$s</string>
+    <string name="bc_linea">%1$s : %2$s · Attribué : %3$s</string>
+    <string name="bc_entro">Ce qui est entré</string>
+    <string name="bc_espera">Ce que tu prévois de recevoir</string>
+    <string name="bc_ok">Chaque euro de ce mois sait déjà où il va. Quand une enveloppe est vide, cette dépense s\'arrête jusqu\'au mois prochain.</string>
+    <string name="bc_falta">Il te reste %1$s sans destination : donne-leur un plafond ou un objectif dans une poche (épargne, dettes ou objectif).</string>
+    <string name="bc_pasa">Tu as attribué %1$s de plus que ce qui entre : baisse un plafond ou un objectif jusqu\'à zéro.</string>
 </resources>

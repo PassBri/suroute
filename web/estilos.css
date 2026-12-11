@@ -7302,3 +7302,29 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .dlg-enc .enc-vistas .ancha .ven { width: 104px; height: 70px; }
 .dlg-enc .enc-vistas .alta .ven { width: 54px; height: 72px; }
 .dlg-enc .enc-vistas .ven img { width: 100%; height: 100%; border-radius: 0; }
+
+/* Presupuesto base cero (63-bolsos.js) */
+.base-cero { border: 1px solid var(--linea); border-radius: var(--md-shape-md); padding: 12px 14px; margin: 10px 0 14px; }
+.base-cero .bc-cab { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.base-cero .bc-cab span { font-size: 13px; color: var(--tinta-suave); }
+.base-cero .bc-cab b { font-variant-numeric: tabular-nums; }
+.base-cero .bl-barra { margin: 8px 0; }
+.base-cero p { margin: 0; font-size: 14px; }
+.base-cero small { color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.base-cero.ok .bc-cab b { color: var(--ok); }
+.base-cero.pasa .bc-cab b { color: var(--burdeos); }
+.base-cero .bl-barra { display: block; }
+
+/* Las siete fases a la vista en cada herramienta financiera (72-cinta-fases.js) */
+.cinta-fases { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  background: var(--hoja); border: 1px solid var(--linea); border-radius: var(--md-shape-md); padding: 10px 14px; min-height: 48px; }
+@media (hover: hover) and (pointer: fine) { .cinta-fases:hover { box-shadow: 0 1px 3px rgb(var(--sombra) / .14); } }
+.cinta-fases .cf-puntos { display: flex; gap: 4px; flex: 0 0 auto; }
+.cinta-fases .cf-puntos i { width: 14px; height: 6px; border-radius: 3px; background: var(--linea); }
+.cinta-fases .cf-puntos i.ok { background: var(--ok); }
+.cinta-fases .cf-puntos i.ahora { background: var(--burdeos); }
+.cinta-fases .cf-puntos i.esta { outline: 2px solid var(--oro); outline-offset: 1px; }
+.cinta-fases .cf-txt { flex: 1; display: grid; gap: 1px; }
+.cinta-fases .cf-txt b { font-size: 14px; }
+.cinta-fases .cf-txt small { font-size: 12.5px; color: var(--tinta-suave); }
+.cinta-fases > svg { width: 20px; height: 20px; color: var(--tinta-suave); flex: 0 0 auto; }

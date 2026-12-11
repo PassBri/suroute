@@ -4311,4 +4311,17 @@
     <string name="alb_fl_byn">Bianco e nero</string>
     <string name="alb_fl_sepia">Seppia</string>
     <string name="alb_fl_noche">Notte</string>
+    <string name="ff_cinta_t">Fase %1$d di 7 · %2$s</string>
+    <string name="ff_cinta_aqui">Questo strumento è della tua fase attuale</string>
+    <string name="ff_cinta_de">Questo strumento è della fase %1$d, %2$s</string>
+    <string name="p9_intro0">Con ciò che hai annotato, ecco il tuo piano per i prossimi 90 giorni.</string>
+    <string name="bc_titulo">Budget a base zero</string>
+    <string name="bc_queda0">Resta 0</string>
+    <string name="bc_queda">Da assegnare %1$s</string>
+    <string name="bc_linea">%1$s: %2$s · Assegnato: %3$s</string>
+    <string name="bc_entro">Ciò che è entrato</string>
+    <string name="bc_espera">Ciò che prevedi di ricevere</string>
+    <string name="bc_ok">Ogni euro di questo mese sa già dove va. Quando una busta si svuota, quella spesa finisce fino al mese prossimo.</string>
+    <string name="bc_falta">Ti restano %1$s senza destinazione: dai loro un tetto o un obiettivo in una tasca (risparmio, debiti o un obiettivo).</string>
+    <string name="bc_pasa">Hai assegnato %1$s più di quanto entra: abbassa un tetto o un obiettivo fino a zero.</string>
 </resources>

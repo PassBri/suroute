@@ -4311,4 +4311,17 @@
     <string name="alb_fl_byn">モノクロ</string>
     <string name="alb_fl_sepia">セピア</string>
     <string name="alb_fl_noche">夜</string>
+    <string name="ff_cinta_t">7 段階中 %1$d · %2$s</string>
+    <string name="ff_cinta_aqui">このツールは今の段階のものです</string>
+    <string name="ff_cinta_de">このツールは段階 %1$d（%2$s）のものです</string>
+    <string name="p9_intro0">記録をもとにした今後 90 日のプランです。</string>
+    <string name="bc_titulo">ゼロベース予算</string>
+    <string name="bc_queda0">残り 0</string>
+    <string name="bc_queda">未割り当て %1$s</string>
+    <string name="bc_linea">%1$s：%2$s · 割り当て済み：%3$s</string>
+    <string name="bc_entro">入ったお金</string>
+    <string name="bc_espera">受け取る予定</string>
+    <string name="bc_ok">今月のお金はすべて行き先が決まっています。封筒が空になったら、その出費は来月まで終わりです。</string>
+    <string name="bc_falta">%1$s の行き先が未定です：ポケット（貯蓄・借金・目標）に上限か目標を。</string>
+    <string name="bc_pasa">収入より %1$s 多く割り当てています：上限か目標を下げてゼロに。</string>
 </resources>

@@ -4311,4 +4311,17 @@
     <string name="alb_fl_byn">흑백</string>
     <string name="alb_fl_sepia">세피아</string>
     <string name="alb_fl_noche">밤</string>
+    <string name="ff_cinta_t">7단계 중 %1$d · %2$s</string>
+    <string name="ff_cinta_aqui">이 도구는 지금 단계의 것이에요</string>
+    <string name="ff_cinta_de">이 도구는 %1$d단계, %2$s의 것이에요</string>
+    <string name="p9_intro0">기록을 바탕으로 한 앞으로 90일 계획이에요.</string>
+    <string name="bc_titulo">제로 베이스 예산</string>
+    <string name="bc_queda0">남은 금액 0</string>
+    <string name="bc_queda">배정할 금액 %1$s</string>
+    <string name="bc_linea">%1$s: %2$s · 배정됨: %3$s</string>
+    <string name="bc_entro">들어온 돈</string>
+    <string name="bc_espera">받을 예정</string>
+    <string name="bc_ok">이번 달 돈은 모두 갈 곳이 정해졌어요. 봉투가 비면 그 지출은 다음 달까지 끝이에요.</string>
+    <string name="bc_falta">%1$s가 갈 곳이 없어요: 주머니(저축, 부채, 목표)에 한도나 목표를 주세요.</string>
+    <string name="bc_pasa">들어오는 돈보다 %1$s 더 배정했어요: 한도나 목표를 낮춰 0으로 맞추세요.</string>
 </resources>

@@ -99,6 +99,7 @@ struct MontanaFinancieraHoja: View {
                 .background(Tema.burdeos.opacity(0.05), in: RoundedRectangle(cornerRadius: 14))
             }
             PagatePrimero(ym: ym, anual: anual).padding(.top, 4)
+            if !anual { BaseCeroVista(ym: ym) }
             VStack(spacing: 8) {
                 ForEach(Array(orden.enumerated()), id: \.element) { i, t in
                     let esAbierto = abierto == t
@@ -366,5 +367,30 @@ private struct PagatePrimero: View {
         .padding(12)
         .background(Tema.oro.opacity(0.07), in: RoundedRectangle(cornerRadius: 14))
         .overlay(RoundedRectangle(cornerRadius: 14).stroke(Tema.oro.opacity(0.35)))
+    }
+}
+
+/// Presupuesto base cero (el método de los sobres, igual que la web y Android): todo lo que entra en el mes recibe un
+/// destino. Lo que entra es la meta de ingresos o, si no hay, lo que ya entró; lo asignado son los topes y las metas.
+private struct BaseCeroVista: View {
+    let ym: String
+    var body: some View {
+        let tp = Bolsos.topes()
+        let metaIng = tp.filter { $0.key.hasPrefix("ing:") }.values.reduce(0, +)
+        let ingreso = metaIng > 0 ? metaIng : Movs.totales(ym).ing
+        let asignado = tp.filter { k, _ in ["gas:", "aho:", "inv:", "gen:"].contains { k.hasPrefix($0) } }.values.reduce(0, +) + (tp["aho:reserva"] == nil ? Bolsos.cuotaReserva : 0)
+        if ingreso > 0 && asignado > 0 {
+            let queda = ingreso - asignado, cero = abs(queda) < max(1000, ingreso * 0.005)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(L("bc_titulo")).font(.caption).foregroundStyle(Tema.tintaSuave)
+                Text(cero ? L("bc_queda0") : L("bc_queda", Plata.texto(queda.rounded()))).font(.headline.monospacedDigit())
+                    .foregroundStyle(cero ? Tema.ok : queda < 0 ? Tema.burdeos : Tema.tinta)
+                ProgressView(value: min(1, asignado / ingreso)).tint(Tema.ok)
+                Text(L("bc_linea", L(metaIng > 0 ? "bc_espera" : "bc_entro"), Plata.texto(ingreso.rounded()), Plata.texto(asignado.rounded()))).font(.caption).foregroundStyle(Tema.tintaSuave)
+                Text(cero ? L("bc_ok") : queda > 0 ? L("bc_falta", Plata.texto(queda.rounded())) : L("bc_pasa", Plata.texto((-queda).rounded()))).font(.subheadline)
+            }
+            .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Tema.linea))
+        }
     }
 }

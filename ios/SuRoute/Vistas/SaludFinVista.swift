@@ -125,6 +125,7 @@ struct SaludFinVista: View {
         let _ = a.version
         let r = SaludFin.de(a, anio: anio)
         List {
+            Section { CintaFasesVista(fase: 0) }
             Picker(L("gr_periodo"), selection: $anio) {
                 Text("12 " + L("ios_meses")).tag(Int?.none)
                 ForEach((Fecha.anio - 4...Fecha.anio).reversed(), id: \.self) { Text(String($0)).tag(Int?.some($0)) }

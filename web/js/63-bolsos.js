@@ -149,6 +149,30 @@ window.meAlcanza = function (ym, t, c) {
   return `Anotado. En ${n} te quedan ${plata(queda)} de ${plata(tope)}.`;
 };
 
+/**
+ * Presupuesto base cero (el método de los sobres): todo lo que entra en el mes recibe un destino. Lo que entra es la
+ * meta de ingresos del mes o, si no hay, lo que ya entró; lo asignado son los topes de gastos y las metas de ahorro,
+ * inversión y dar. «Queda por asignar» debe llegar a cero. Igual que Android (BolsosFin.kt) e iPhone.
+ */
+function baseCero(s, tp) {
+  const metaIng = Object.entries(tp).filter(([k]) => k.startsWith("ing:")).reduce((a, [, v]) => a + (Number(v) || 0), 0);
+  const ingreso = metaIng || s.ing || 0;
+  const reserva = tp["aho:reserva"] ? 0 : cuotaReserva();
+  const asignado = Object.entries(tp).filter(([k]) => /^(gas|aho|inv|gen):/.test(k)).reduce((a, [, v]) => a + (Number(v) || 0), 0) + reserva;
+  return { ingreso, asignado, queda: ingreso - asignado, deMeta: !!metaIng };
+}
+window.baseCero = baseCero;
+function baseCeroHtml(s, tp) {
+  const b = baseCero(s, tp); if (!b.ingreso || !b.asignado) return "";
+  const cero = Math.abs(b.queda) < Math.max(1000, b.ingreso * 0.005), pct = Math.min(100, b.asignado / b.ingreso * 100);
+  const txt = cero ? "Cada peso de este mes ya sabe a dónde va. Cuando un sobre se vacía, ese gasto se acabó hasta el próximo mes."
+    : b.queda > 0 ? `Te quedan <b>${plata(Math.round(b.queda))}</b> sin destino: ponles tope o meta en un bolsillo (ahorro, deudas o una meta) para que no se escapen.`
+    : `Asignaste <b>${plata(Math.round(-b.queda))}</b> más de lo que entra: baja un tope o una meta hasta llegar a cero.`;
+  return `<div class="base-cero ${cero ? "ok" : b.queda > 0 ? "falta" : "pasa"}"><div class="bc-cab"><span>Presupuesto base cero</span><b>${cero ? "Queda $0" : `Queda por asignar ${plata(Math.round(b.queda))}`}</b></div>
+    <span class="bl-barra" role="img" aria-label="${Math.round(pct)} % de lo que entra tiene destino"><i style="width:${pct.toFixed(1)}%"></i></span>
+    <p><small>${b.deMeta ? "Lo que esperas recibir" : "Lo que entró"}: ${plata(Math.round(b.ingreso))} · Con destino: ${plata(Math.round(b.asignado))}</small><br>${txt}</p></div>`;
+}
+
 /** La hoja del mes: la montaña con sus cinco bolsos y los bolsillos de cada uno. */
 window.bolsosHoja = function (ym, s, meses = 1, enAnio = false) {
   // En el año (meses > 1) los topes y metas del mes se multiplican por los meses que van; se editan en cada mes
@@ -187,7 +211,7 @@ window.bolsosHoja = function (ym, s, meses = 1, enAnio = false) {
   };
   return hoja(`<div class="moch-cab"><h3 style="margin:0">Tu montaña financiera</h3></div>
     <p class="suave" style="margin:4px 0 10px">${anual ? `Tu año en cinco bolsos, con lo que anotaste día a día. Los topes y metas son los de cada mes por ${meses} ${meses === 1 ? "mes" : "meses"}; se cambian en cada mes.` : "Cinco bolsos, de la base a la cumbre. Ponle tope a cada bolsillo de gastos y meta a los demás: así sabes si te alcanza antes de gastar."}</p>
-    ${porque}${pagateHtml(s, anual)}<div class="bol-monte">${BOLSOS.map(bolso).join("")}</div>`, "bolsos-hoja");
+    ${porque}${pagateHtml(s, anual)}${anual ? "" : baseCeroHtml(s, tp)}<div class="bol-monte">${BOLSOS.map(bolso).join("")}</div>`, "bolsos-hoja");
 };
 
 Object.assign(ACC, {

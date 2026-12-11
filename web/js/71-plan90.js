@@ -87,7 +87,7 @@
           <div class="pm-barra" role="img" aria-label="${hechas} de ${vista.length} acciones hechas"><i style="width:${vista.length ? R(hechas * 100 / vista.length) : 0}%"></i></div>
           <div class="p90-botones">${enRuta ? `<button class="btn mini" data-ir="metas" data-arg="a:${d.ruta.meta}">${ic("ruta") || ""} Ver en Mi ruta</button>` : `<button class="btn mini lleno" data-acc="plan90Ruta">Llevar a Mi ruta y Brújula</button>`}
             <button class="btn mini" data-acc="plan90Nuevo">Armarlo de nuevo</button></div>`)
-      : hoja(`<p style="margin:0 0 8px">Con lo que ya anotaste, este es tu plan para los próximos 90 días: <b>${plata(imp)} al mes</b> que vuelven a trabajar para ti.</p>
+      : hoja(`<p style="margin:0 0 8px">Con lo que ya anotaste, este es tu plan para los próximos 90 días${imp ? `: <b>${plata(imp)} al mes</b> que vuelven a trabajar para ti` : ""}.</p>
           <p class="suave" style="margin:0 0 12px;font-size:13px">Sale de tu detector de fugas, tus deudas y tu fondo de emergencia. Al empezar se guarda tal cual y vas marcando lo que cumples.</p>
           <button class="btn lleno" data-acc="plan90Empezar">Empezar mi plan de 90 días</button>`);
     const etapas = ETAPAS.map(([n, cuando, idea], i) => { const xs = vista.filter(a => a.e === i + 1); if (!xs.length) return "";

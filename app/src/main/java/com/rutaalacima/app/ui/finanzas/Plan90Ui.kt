@@ -123,7 +123,7 @@ fun Plan90Pantalla(libro: Libro, plata: (Double) -> String, vm: CuentasViewModel
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         RutaCard {
             if (d == null) {
-                Text(stringResource(R.string.p9_intro, plata(imp)), style = MaterialTheme.typography.bodyLarge)
+                Text(if (imp > 0) stringResource(R.string.p9_intro, plata(imp)) else stringResource(R.string.p9_intro0), style = MaterialTheme.typography.bodyLarge)
                 Text(stringResource(R.string.p9_intro_d), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp, bottom = 12.dp))
                 Button(onClick = { vm.ponerPlan90(Plan90.Datos(hoy().toString(), vista)) }) { Text(stringResource(R.string.p9_empezar)) }
             } else {

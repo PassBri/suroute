@@ -869,6 +869,8 @@ fun AscensoFinancieroScreen(inicial: String?, onBack: () -> Unit, onAprende: () 
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = padding.calculateBottomPadding() + 32.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
+                    // Las siete fases a la vista en cada herramienta: en qué fase va la persona y de cuál es esta
+                    faseDe(n)?.let { fase -> item(key = "cinta-fases") { CintaFases(libro, fase) { ir(NivelCuentas.FasesN) } } }
                     when (n) {
                         NivelCuentas.Balance -> balance(libro, plata, ir, vm, onAprende)
                         is NivelCuentas.Anio -> anio(n.a, libro, plata, ir, vm)

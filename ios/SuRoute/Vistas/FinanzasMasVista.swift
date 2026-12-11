@@ -142,6 +142,7 @@ struct MetasFinVista: View {
         let _ = a.version
         let l = MetasFin.hoy(Libro.todos())
         List {
+            Section { CintaFasesVista(fase: 1) }
             if l.isEmpty {
                 Section {
                     VStack(alignment: .leading, spacing: 6) {
@@ -283,6 +284,7 @@ struct DeudasVista: View {
         let total = l.reduce(0) { $0 + $1.actual }, pagado = l.reduce(0) { $0 + $1.pagado }
         let p = Deudas.plan(l, metodo: metodo, extra: Deudas.extra)
         List {
+            Section { CintaFasesVista(fase: 3) }
             Section {
                 HStack {
                     VStack(alignment: .leading) { Text(L("cu_debes_hoy")).font(.caption).foregroundStyle(Tema.tintaSuave); Text(Plata.texto(total)).font(.title3.weight(.semibold).monospacedDigit()) }

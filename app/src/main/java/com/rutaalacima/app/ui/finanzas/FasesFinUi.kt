@@ -178,3 +178,33 @@ private fun evidencia(i: Int, e: FasesFin.Evidencia, plata: (Double) -> String, 
     5 -> if (e.ok) "«${e.texto}»" else stringResource(R.string.ff_e_cont_no)
     else -> stringResource(R.string.ff_e_desc_no)
 }
+
+/** La fase de cada herramienta (igual que la web, 72-cinta-fases.js). */
+fun faseDe(n: NivelCuentas): Int? = when (n) {
+    is NivelCuentas.SaludN -> 0
+    NivelCuentas.FugasN, NivelCuentas.MetasN -> 1
+    NivelCuentas.DeudasN, NivelCuentas.Plan90N -> 3
+    else -> null
+}
+
+/** Arriba de cada herramienta: las 7 fases (cumplidas, la de ahora y la de esta herramienta). Abre la expedición. */
+@Composable
+fun CintaFases(libro: Libro, fase: Int, onAbrir: () -> Unit) {
+    val f = libro.fases(); val cs = MaterialTheme.colorScheme
+    RutaCard(onClick = onAbrir) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                repeat(7) { i ->
+                    val c = when { i == f.actual -> cs.primary; f.ev[i].ok -> cs.tertiary; else -> cs.outlineVariant }
+                    Box(Modifier.width(12.dp).height(6.dp).clip(CircleShape).background(c).then(if (i == fase) Modifier.border(1.5.dp, cs.secondary, CircleShape) else Modifier))
+                }
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.ff_cinta_t, f.actual + 1, nombreFase(f.actual)), style = MaterialTheme.typography.titleSmall)
+                Text(if (fase == f.actual) stringResource(R.string.ff_cinta_aqui) else stringResource(R.string.ff_cinta_de, fase + 1, nombreFase(fase)),
+                    style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+            }
+        }
+    }
+}

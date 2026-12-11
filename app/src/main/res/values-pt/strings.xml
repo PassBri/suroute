@@ -4311,4 +4311,17 @@
     <string name="alb_fl_byn">Preto e branco</string>
     <string name="alb_fl_sepia">Sépia</string>
     <string name="alb_fl_noche">Noite</string>
+    <string name="ff_cinta_t">Fase %1$d de 7 · %2$s</string>
+    <string name="ff_cinta_aqui">Esta ferramenta é da sua fase atual</string>
+    <string name="ff_cinta_de">Esta ferramenta é da fase %1$d, %2$s</string>
+    <string name="p9_intro0">Com o que você já anotou, este é seu plano para os próximos 90 dias.</string>
+    <string name="bc_titulo">Orçamento base zero</string>
+    <string name="bc_queda0">Resta 0</string>
+    <string name="bc_queda">Falta destinar %1$s</string>
+    <string name="bc_linea">%1$s: %2$s · Com destino: %3$s</string>
+    <string name="bc_entro">O que entrou</string>
+    <string name="bc_espera">O que espera receber</string>
+    <string name="bc_ok">Cada real deste mês já sabe para onde vai. Quando um envelope esvazia, esse gasto acabou até o próximo mês.</string>
+    <string name="bc_falta">Restam %1$s sem destino: defina limite ou meta num bolso (poupança, dívidas ou uma meta) para não escaparem.</string>
+    <string name="bc_pasa">Você destinou %1$s a mais do que entra: baixe um limite ou meta até chegar a zero.</string>
 </resources>

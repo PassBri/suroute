@@ -4320,4 +4320,17 @@
     <string name="alb_fl_byn">Blanco y negro</string>
     <string name="alb_fl_sepia">Sepia</string>
     <string name="alb_fl_noche">Noche</string>
+    <string name="ff_cinta_t">Fase %1$d de 7 · %2$s</string>
+    <string name="ff_cinta_aqui">Esta herramienta es la de tu fase de ahora</string>
+    <string name="ff_cinta_de">Esta herramienta es de la fase %1$d, %2$s</string>
+    <string name="p9_intro0">Con lo que ya anotaste, este es tu plan para los próximos 90 días.</string>
+    <string name="bc_titulo">Presupuesto base cero</string>
+    <string name="bc_queda0">Queda $0</string>
+    <string name="bc_queda">Queda por asignar %1$s</string>
+    <string name="bc_linea">%1$s: %2$s · Con destino: %3$s</string>
+    <string name="bc_entro">Lo que entró</string>
+    <string name="bc_espera">Lo que esperas recibir</string>
+    <string name="bc_ok">Cada peso de este mes ya sabe a dónde va. Cuando un sobre se vacía, ese gasto se acabó hasta el próximo mes.</string>
+    <string name="bc_falta">Te quedan %1$s sin destino: ponles tope o meta en un bolsillo (ahorro, deudas o una meta) para que no se escapen.</string>
+    <string name="bc_pasa">Asignaste %1$s más de lo que entra: baja un tope o una meta hasta llegar a cero.</string>
 </resources>
