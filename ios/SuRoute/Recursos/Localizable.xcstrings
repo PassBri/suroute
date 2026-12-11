@@ -156512,6 +156512,237 @@
     }
    }
   },
+  "es_24": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "24 ساعة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "24 Stunden"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "24 hours"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "24 horas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "24 heures"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "24 घंटे"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "24 ore"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "24 時間"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "24시간"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "24 horas"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "24 часа"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "24 小时"
+     }
+    }
+   }
+  },
+  "es_48": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "48 ساعة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "48 Stunden"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "48 hours"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "48 horas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "48 heures"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "48 घंटे"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "48 ore"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "48 時間"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "48시간"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "48 horas"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "48 часов"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "48 小时"
+     }
+    }
+   }
+  },
+  "es_7d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "7 أيام"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "7 Tage"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "7 days"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "7 días"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "7 jours"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "7 दिन"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "7 giorni"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "7 日"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "7일"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "7 dias"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "7 дней"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "7 天"
+     }
+    }
+   }
+  },
   "es_base": {
    "extractionState": "manual",
    "localizations": {
@@ -156585,6 +156816,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "恢复默认"
+     }
+    }
+   }
+  },
+  "es_bolsillo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الجيب"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tasche"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pocket"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bolsillo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Poche"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "जेब"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tasca"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ポケット"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주머니"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bolso"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Карман"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "口袋"
      }
     }
    }
@@ -156743,6 +157051,545 @@
     }
    }
   },
+  "es_compraste": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اشتريته"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "gekauft"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "you bought it"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "lo compraste"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "acheté"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ख़रीदा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "comprato"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "買った"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "샀어요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "comprou"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "купили"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "买了"
+     }
+    }
+   }
+  },
+  "es_cuanto": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كم سعره؟"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Was kostet es?"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "How much is it?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Cuánto cuesta?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Combien ça coûte ?"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "कितने का है?"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quanto costa?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "いくら？"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "얼마예요?"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quanto custa?"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сколько стоит?"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "多少钱？"
+     }
+    }
+   }
+  },
+  "es_decidiste": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ما قررته"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Was du entschieden hast"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "What you decided"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lo que decidiste"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce que tu as décidé"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपने क्या तय किया"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cosa hai deciso"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "決めたこと"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "결정한 것"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O que você decidiu"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Что вы решили"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的决定"
+     }
+    }
+   }
+  },
+  "es_desde": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يمكنك القرار ابتداءً من %1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Entscheiden ab %1$@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You can decide from %1$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Puedes decidir desde el %1$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu pourras décider dès le %1$@"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ से तय कर सकते हैं"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Puoi decidere dal %1$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ から決められます"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@부터 결정할 수 있어요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pode decidir a partir de %1$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Решить можно с %1$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 起可以决定"
+     }
+    }
+   }
+  },
+  "es_en_espera": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قيد الانتظار"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wartet"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Waiting"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En espera"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En attente"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "प्रतीक्षा में"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In attesa"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "待機中"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "대기 중"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Em espera"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В ожидании"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "等待中"
+     }
+    }
+   }
+  },
+  "es_en_espera_n": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld قيد الانتظار"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld warten"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld waiting"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld en espera"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld en attente"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld प्रतीक्षा में"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld in attesa"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "待機中 %1$ld 件"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "대기 중 %1$ld개"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld em espera"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В ожидании: %1$ld"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld 项等待中"
+     }
+    }
+   }
+  },
+  "es_evitado": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ لم تُنفق في مشتريات اندفاعية."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ nicht für Impulskäufe ausgegeben."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ not spent on impulse buys."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ que no se fueron en compras por impulso."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ non dépensés en achats impulsifs."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ आवेग वाली ख़रीद में नहीं गए।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ non spesi in acquisti d'impulso."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "衝動買いに使わずに済んだ %1$@。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "충동구매로 나가지 않은 %1$@."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ que não foram em compras por impulso."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ не ушли на импульсивные покупки."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 没有花在冲动消费上。"
+     }
+    }
+   }
+  },
   "es_icono": {
    "extractionState": "manual",
    "localizations": {
@@ -156820,79 +157667,772 @@
     }
    }
   },
+  "es_intro": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تريد شيئًا لم يكن في خطتك؟ سجّله هنا وانتظر. إن بقيت تريده بعد الانتظار وكان في متناولك، اشترِه بلا ذنب. غالبًا تزول الرغبة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du willst etwas, das nicht im Plan war? Trag es hier ein und warte. Willst du es danach noch und reicht das Geld, kauf es ohne schlechtes Gewissen. Meist vergeht der Wunsch."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Want something that wasn't in your plan? Add it here and wait. If you still want it afterwards and can afford it, buy it guilt-free. The urge usually passes."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Quieres algo que no estaba en tu plan? Anótalo aquí y espera. Si después de la espera todavía lo quieres y te alcanza, cómpralo sin culpa. Casi siempre el antojo se pasa."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu veux quelque chose qui n'était pas prévu ? Note-le ici et attends. Si tu le veux encore après et que ça rentre dans ton budget, achète-le sans culpabilité. L'envie passe presque toujours."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "कुछ ऐसा चाहिए जो योजना में नहीं था? यहाँ लिखें और रुकें। रुकने के बाद भी चाहिए और बजट में है तो बेझिझक ख़रीदें। अक्सर इच्छा चली जाती है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vuoi qualcosa che non era nel piano? Annotalo qui e aspetta. Se dopo lo vuoi ancora e te lo puoi permettere, compralo senza sensi di colpa. Quasi sempre la voglia passa."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "計画になかった物が欲しい？ここに書いて待ちましょう。待った後もまだ欲しくて余裕があれば、気兼ねなく買って。たいてい欲しさは消えます。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "계획에 없던 게 갖고 싶나요? 여기 적고 기다려요. 기다린 뒤에도 원하고 여유가 있으면 마음 편히 사세요. 대개 충동은 지나가요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quer algo que não estava no plano? Anote aqui e espere. Se depois da espera ainda quiser e couber no bolso, compre sem culpa. Quase sempre a vontade passa."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Хотите то, чего не было в плане? Запишите сюда и подождите. Если потом всё ещё хотите и хватает денег — покупайте без чувства вины. Обычно желание проходит."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "想买计划外的东西？先记在这里等一等。等完仍想要且负担得起，就安心买。冲动几乎总会过去。"
+     }
+    }
+   }
+  },
+  "es_listas": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld جاهزة للقرار"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld bereit zur Entscheidung"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld ready to decide"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld listas para decidir"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld prêtes à décider"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld तय करने को तैयार"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld pronte da decidere"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld 件決められます"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "결정할 항목 %1$ld개"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld prontas para decidir"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Готово к решению: %1$ld"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld 项可以决定了"
+     }
+    }
+   }
+  },
+  "es_no": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم أعد أريده"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Will ich nicht mehr"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I don't want it anymore"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ya no lo quiero"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Je n'en veux plus"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अब नहीं चाहिए"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Non lo voglio più"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "もういらない"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이제 필요 없어요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não quero mais"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Уже не хочу"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "不想要了"
+     }
+    }
+   }
+  },
+  "es_no_compraste": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم تشترِه"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "nicht gekauft"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "you didn't buy it"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "no lo compraste"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "pas acheté"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "नहीं ख़रीदा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "non comprato"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "買わなかった"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "안 샀어요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "não comprou"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "не купили"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "没买"
+     }
+    }
+   }
+  },
+  "es_poner": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ضعه في الانتظار"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Auf die Liste"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Put on hold"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Poner en espera"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mettre en attente"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "प्रतीक्षा में रखें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Metti in attesa"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "待機に入れる"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "대기에 넣기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Colocar em espera"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Отложить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "放入等待"
+     }
+    }
+   }
+  },
+  "es_que": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ماذا تريد أن تشتري؟"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Was willst du kaufen?"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "What do you want to buy?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Qué quieres comprar?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Que veux-tu acheter ?"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "क्या ख़रीदना है?"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cosa vuoi comprare?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "何を買いたい？"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "무엇을 사고 싶나요?"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O que quer comprar?"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Что хотите купить?"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你想买什么？"
+     }
+    }
+   }
+  },
+  "es_si": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سأشتريه"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ich kaufe es"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I'll buy it"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lo compro"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Je l'achète"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ख़रीदूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lo compro"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "買う"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "살게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vou comprar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Покупаю"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "我要买"
+     }
+    }
+   }
+  },
+  "es_sub": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قبل الشراء الاندفاعي، انتظر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vor einem Impulskauf: warten"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Before an impulse buy, wait"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Antes de comprar por impulso, espera"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Avant un achat impulsif, attends"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आवेग में ख़रीदने से पहले रुकें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prima di un acquisto d'impulso, aspetta"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "衝動買いの前に、待つ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "충동구매 전에 기다리기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Antes de comprar por impulso, espere"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Перед импульсивной покупкой — подождите"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "冲动消费前，先等等"
+     }
+    }
+   }
+  },
   "es_titulo": {
    "extractionState": "manual",
    "localizations": {
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "اللون والأيقونة"
+      "value": "قائمة الانتظار"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Farbe und Symbol"
+      "value": "Warteliste"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Color and icon"
+      "value": "Waiting list"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Color e ícono"
+      "value": "Lista de espera"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Couleur et icône"
+      "value": "Liste d'attente"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "रंग और आइकन"
+      "value": "प्रतीक्षा सूची"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Colore e icona"
+      "value": "Lista d'attesa"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "色とアイコン"
+      "value": "待機リスト"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "색과 아이콘"
+      "value": "대기 목록"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Cor e ícone"
+      "value": "Lista de espera"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Цвет и значок"
+      "value": "Лист ожидания"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "颜色和图标"
+      "value": "等待清单"
+     }
+    }
+   }
+  },
+  "es_ya": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "انتهى الانتظار: هل ما زلت تريده؟"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die Wartezeit ist vorbei: Willst du es noch?"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The wait is over: do you still want it?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ya pasó la espera: ¿todavía lo quieres?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L'attente est finie : tu le veux encore ?"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "इंतज़ार ख़त्म: अब भी चाहिए?"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L'attesa è finita: lo vuoi ancora?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "待つ時間は終わり：まだ欲しい？"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "기다림이 끝났어요: 아직 원하나요?"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A espera acabou: ainda quer?"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ожидание прошло: всё ещё хотите?"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "等待结束了：你还想要吗？"
      }
     }
    }

@@ -183,6 +183,7 @@ private fun evidencia(i: Int, e: FasesFin.Evidencia, plata: (Double) -> String, 
 fun faseDe(n: NivelCuentas): Int? = when (n) {
     is NivelCuentas.SaludN -> 0
     NivelCuentas.FugasN, NivelCuentas.MetasN -> 1
+    NivelCuentas.EsperaN -> 2
     NivelCuentas.DeudasN, NivelCuentas.Plan90N -> 3
     else -> null
 }

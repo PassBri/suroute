@@ -3641,7 +3641,7 @@
     <string name="dp_no_lei">इस PDF से किस्तें नहीं पढ़ पाया। पासवर्ड हो तो बिना पासवर्ड सहेजें, या कर्ज़ की जानकारी से योजना बनाएँ।</string>
     <string name="dp_faltan_datos">राशि, दर, किस्तें और पहली किस्त की तारीख लिखें</string>
     <string name="dp_leyendo">भुगतान योजना पढ़ी जा रही है…</string>
-    <string name="es_titulo">रंग और आइकन</string>
+    <string name="es_titulo">प्रतीक्षा सूची</string>
     <string name="es_color">रंग</string>
     <string name="es_icono">आइकन</string>
     <string name="es_base">जैसा था</string>
@@ -4329,4 +4329,24 @@
     <string name="fuga_d_estilo">पिछले महीने आपने %1$s खर्च किए, पिछले से %2$d%% ज़्यादा, और आमदनी उतनी नहीं बढ़ी। खर्च तनख़्वाह से तेज़ बढ़े तो कभी पूरा नहीं पड़ता।</string>
     <string name="fuga_a_estilo">पिछले महीने के खर्च पर लौटें: तय करें कौन-सा नया खर्च सही है</string>
     <string name="p9_i_estilo">महीने का खर्च पिछले महीने जितना या कम</string>
+    <string name="es_sub">आवेग में ख़रीदने से पहले रुकें</string>
+    <string name="es_listas">%1$d तय करने को तैयार</string>
+    <string name="es_en_espera_n">%1$d प्रतीक्षा में</string>
+    <string name="es_intro">कुछ ऐसा चाहिए जो योजना में नहीं था? यहाँ लिखें और रुकें। रुकने के बाद भी चाहिए और बजट में है तो बेझिझक ख़रीदें। अक्सर इच्छा चली जाती है।</string>
+    <string name="es_evitado">%1$s आवेग वाली ख़रीद में नहीं गए।</string>
+    <string name="es_que">क्या ख़रीदना है?</string>
+    <string name="es_cuanto">कितने का है?</string>
+    <string name="es_bolsillo">जेब</string>
+    <string name="es_24">24 घंटे</string>
+    <string name="es_48">48 घंटे</string>
+    <string name="es_7d">7 दिन</string>
+    <string name="es_poner">प्रतीक्षा में रखें</string>
+    <string name="es_en_espera">प्रतीक्षा में</string>
+    <string name="es_ya">इंतज़ार ख़त्म: अब भी चाहिए?</string>
+    <string name="es_desde">%1$s से तय कर सकते हैं</string>
+    <string name="es_si">ख़रीदूँगा</string>
+    <string name="es_no">अब नहीं चाहिए</string>
+    <string name="es_decidiste">आपने क्या तय किया</string>
+    <string name="es_compraste">ख़रीदा</string>
+    <string name="es_no_compraste">नहीं ख़रीदा</string>
 </resources>

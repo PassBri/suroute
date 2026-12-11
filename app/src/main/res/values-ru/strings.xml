@@ -3643,7 +3643,7 @@
     <string name="dp_no_lei">Не удалось прочитать платежи из этого PDF. Если он защищён паролем, сохраните без пароля или создайте график по данным кредита.</string>
     <string name="dp_faltan_datos">Укажите сумму, ставку, число платежей и дату первого платежа</string>
     <string name="dp_leyendo">Читаю график платежей…</string>
-    <string name="es_titulo">Цвет и значок</string>
+    <string name="es_titulo">Лист ожидания</string>
     <string name="es_color">Цвет</string>
     <string name="es_icono">Значок</string>
     <string name="es_base">Как было</string>
@@ -4331,4 +4331,24 @@
     <string name="fuga_d_estilo">В прошлом месяце вы потратили %1$s, на %2$d %% больше, чем месяцем ранее, а доход так не вырос. Если траты растут быстрее зарплаты, денег не хватает никогда.</string>
     <string name="fuga_a_estilo">Вернитесь к тратам прошлого месяца: решите, что из нового того стоит</string>
     <string name="p9_i_estilo">Траты месяца не больше прошлого</string>
+    <string name="es_sub">Перед импульсивной покупкой — подождите</string>
+    <string name="es_listas">Готово к решению: %1$d</string>
+    <string name="es_en_espera_n">В ожидании: %1$d</string>
+    <string name="es_intro">Хотите то, чего не было в плане? Запишите сюда и подождите. Если потом всё ещё хотите и хватает денег — покупайте без чувства вины. Обычно желание проходит.</string>
+    <string name="es_evitado">%1$s не ушли на импульсивные покупки.</string>
+    <string name="es_que">Что хотите купить?</string>
+    <string name="es_cuanto">Сколько стоит?</string>
+    <string name="es_bolsillo">Карман</string>
+    <string name="es_24">24 часа</string>
+    <string name="es_48">48 часов</string>
+    <string name="es_7d">7 дней</string>
+    <string name="es_poner">Отложить</string>
+    <string name="es_en_espera">В ожидании</string>
+    <string name="es_ya">Ожидание прошло: всё ещё хотите?</string>
+    <string name="es_desde">Решить можно с %1$s</string>
+    <string name="es_si">Покупаю</string>
+    <string name="es_no">Уже не хочу</string>
+    <string name="es_decidiste">Что вы решили</string>
+    <string name="es_compraste">купили</string>
+    <string name="es_no_compraste">не купили</string>
 </resources>

@@ -3641,7 +3641,7 @@
     <string name="dp_no_lei">无法读取这个 PDF 的分期。如有密码，请另存为无密码版本，或用贷款信息生成计划。</string>
     <string name="dp_faltan_datos">请填写金额、利率、期数和首期日期</string>
     <string name="dp_leyendo">正在读取还款计划…</string>
-    <string name="es_titulo">颜色和图标</string>
+    <string name="es_titulo">等待清单</string>
     <string name="es_color">颜色</string>
     <string name="es_icono">图标</string>
     <string name="es_base">恢复默认</string>
@@ -4329,4 +4329,24 @@
     <string name="fuga_d_estilo">上个月你花了 %1$s，比前一个月多 %2$d%%，收入却没同样增长。开销涨得比工资快，就永远不够用。</string>
     <string name="fuga_a_estilo">回到上个月的开销：决定哪些新支出值得</string>
     <string name="p9_i_estilo">本月开销不高于上月</string>
+    <string name="es_sub">冲动消费前，先等等</string>
+    <string name="es_listas">%1$d 项可以决定了</string>
+    <string name="es_en_espera_n">%1$d 项等待中</string>
+    <string name="es_intro">想买计划外的东西？先记在这里等一等。等完仍想要且负担得起，就安心买。冲动几乎总会过去。</string>
+    <string name="es_evitado">%1$s 没有花在冲动消费上。</string>
+    <string name="es_que">你想买什么？</string>
+    <string name="es_cuanto">多少钱？</string>
+    <string name="es_bolsillo">口袋</string>
+    <string name="es_24">24 小时</string>
+    <string name="es_48">48 小时</string>
+    <string name="es_7d">7 天</string>
+    <string name="es_poner">放入等待</string>
+    <string name="es_en_espera">等待中</string>
+    <string name="es_ya">等待结束了：你还想要吗？</string>
+    <string name="es_desde">%1$s 起可以决定</string>
+    <string name="es_si">我要买</string>
+    <string name="es_no">不想要了</string>
+    <string name="es_decidiste">你的决定</string>
+    <string name="es_compraste">买了</string>
+    <string name="es_no_compraste">没买</string>
 </resources>

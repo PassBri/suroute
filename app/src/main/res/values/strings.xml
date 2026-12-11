@@ -3650,7 +3650,7 @@
     <string name="dp_no_lei">No pude leer las cuotas de ese PDF. Si tiene clave, guárdalo sin clave, o genera el plan con los datos del crédito.</string>
     <string name="dp_faltan_datos">Escribe el monto, la tasa, las cuotas y la fecha de la primera cuota</string>
     <string name="dp_leyendo">Leyendo el plan de pagos…</string>
-    <string name="es_titulo">Color e ícono</string>
+    <string name="es_titulo">Lista de espera</string>
     <string name="es_color">Color</string>
     <string name="es_icono">Ícono</string>
     <string name="es_base">Como venía</string>
@@ -4338,4 +4338,24 @@
     <string name="fuga_d_estilo">El mes pasado gastaste %1$s, %2$d %% más que el anterior, y tu ingreso no creció igual. Cuando el gasto sube más rápido que el sueldo, nunca alcanza.</string>
     <string name="fuga_a_estilo">Vuelve al gasto del mes anterior: decide qué de lo nuevo sí vale la pena</string>
     <string name="p9_i_estilo">Gasto del mes igual o menor que el del mes anterior</string>
+    <string name="es_sub">Antes de comprar por impulso, espera</string>
+    <string name="es_listas">%1$d listas para decidir</string>
+    <string name="es_en_espera_n">%1$d en espera</string>
+    <string name="es_intro">¿Quieres algo que no estaba en tu plan? Anótalo aquí y espera. Si después de la espera todavía lo quieres y te alcanza, cómpralo sin culpa. Casi siempre el antojo se pasa.</string>
+    <string name="es_evitado">%1$s que no se fueron en compras por impulso.</string>
+    <string name="es_que">¿Qué quieres comprar?</string>
+    <string name="es_cuanto">¿Cuánto cuesta?</string>
+    <string name="es_bolsillo">Bolsillo</string>
+    <string name="es_24">24 horas</string>
+    <string name="es_48">48 horas</string>
+    <string name="es_7d">7 días</string>
+    <string name="es_poner">Poner en espera</string>
+    <string name="es_en_espera">En espera</string>
+    <string name="es_ya">Ya pasó la espera: ¿todavía lo quieres?</string>
+    <string name="es_desde">Puedes decidir desde el %1$s</string>
+    <string name="es_si">Lo compro</string>
+    <string name="es_no">Ya no lo quiero</string>
+    <string name="es_decidiste">Lo que decidiste</string>
+    <string name="es_compraste">lo compraste</string>
+    <string name="es_no_compraste">no lo compraste</string>
 </resources>

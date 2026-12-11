@@ -3641,7 +3641,7 @@
     <string name="dp_no_lei">I couldn\'t read the installments in that PDF. If it has a password, save it without one, or generate the plan from the loan details.</string>
     <string name="dp_faltan_datos">Enter the amount, rate, installments and first installment date</string>
     <string name="dp_leyendo">Reading the payment plan…</string>
-    <string name="es_titulo">Color and icon</string>
+    <string name="es_titulo">Waiting list</string>
     <string name="es_color">Color</string>
     <string name="es_icono">Icon</string>
     <string name="es_base">Default</string>
@@ -4329,4 +4329,24 @@
     <string name="fuga_d_estilo">Last month you spent %1$s, %2$d%% more than the month before, and your income didn\'t grow as much. When spending rises faster than pay, it\'s never enough.</string>
     <string name="fuga_a_estilo">Get back to last month\'s spending: decide which new costs are worth it</string>
     <string name="p9_i_estilo">This month\'s spending equal to or below last month\'s</string>
+    <string name="es_sub">Before an impulse buy, wait</string>
+    <string name="es_listas">%1$d ready to decide</string>
+    <string name="es_en_espera_n">%1$d waiting</string>
+    <string name="es_intro">Want something that wasn\'t in your plan? Add it here and wait. If you still want it afterwards and can afford it, buy it guilt-free. The urge usually passes.</string>
+    <string name="es_evitado">%1$s not spent on impulse buys.</string>
+    <string name="es_que">What do you want to buy?</string>
+    <string name="es_cuanto">How much is it?</string>
+    <string name="es_bolsillo">Pocket</string>
+    <string name="es_24">24 hours</string>
+    <string name="es_48">48 hours</string>
+    <string name="es_7d">7 days</string>
+    <string name="es_poner">Put on hold</string>
+    <string name="es_en_espera">Waiting</string>
+    <string name="es_ya">The wait is over: do you still want it?</string>
+    <string name="es_desde">You can decide from %1$s</string>
+    <string name="es_si">I\'ll buy it</string>
+    <string name="es_no">I don\'t want it anymore</string>
+    <string name="es_decidiste">What you decided</string>
+    <string name="es_compraste">you bought it</string>
+    <string name="es_no_compraste">you didn\'t buy it</string>
 </resources>

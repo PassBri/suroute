@@ -3641,7 +3641,7 @@
     <string name="dp_no_lei">이 PDF에서 회차를 읽지 못했어요. 비밀번호가 있다면 없이 저장하거나 대출 정보로 계획표를 만드세요.</string>
     <string name="dp_faltan_datos">금액, 금리, 회차, 첫 납부일을 적어 주세요</string>
     <string name="dp_leyendo">상환 계획표를 읽는 중…</string>
-    <string name="es_titulo">색과 아이콘</string>
+    <string name="es_titulo">대기 목록</string>
     <string name="es_color">색</string>
     <string name="es_icono">아이콘</string>
     <string name="es_base">기본값</string>
@@ -4329,4 +4329,24 @@
     <string name="fuga_d_estilo">지난달 %1$s를 써서 전달보다 %2$d%% 늘었지만 수입은 그만큼 늘지 않았어요. 지출이 월급보다 빨리 오르면 늘 부족해요.</string>
     <string name="fuga_a_estilo">전달 지출로 돌아가기: 새 지출 중 가치 있는 것만 남기기</string>
     <string name="p9_i_estilo">이번 달 지출이 전달 이하</string>
+    <string name="es_sub">충동구매 전에 기다리기</string>
+    <string name="es_listas">결정할 항목 %1$d개</string>
+    <string name="es_en_espera_n">대기 중 %1$d개</string>
+    <string name="es_intro">계획에 없던 게 갖고 싶나요? 여기 적고 기다려요. 기다린 뒤에도 원하고 여유가 있으면 마음 편히 사세요. 대개 충동은 지나가요.</string>
+    <string name="es_evitado">충동구매로 나가지 않은 %1$s.</string>
+    <string name="es_que">무엇을 사고 싶나요?</string>
+    <string name="es_cuanto">얼마예요?</string>
+    <string name="es_bolsillo">주머니</string>
+    <string name="es_24">24시간</string>
+    <string name="es_48">48시간</string>
+    <string name="es_7d">7일</string>
+    <string name="es_poner">대기에 넣기</string>
+    <string name="es_en_espera">대기 중</string>
+    <string name="es_ya">기다림이 끝났어요: 아직 원하나요?</string>
+    <string name="es_desde">%1$s부터 결정할 수 있어요</string>
+    <string name="es_si">살게요</string>
+    <string name="es_no">이제 필요 없어요</string>
+    <string name="es_decidiste">결정한 것</string>
+    <string name="es_compraste">샀어요</string>
+    <string name="es_no_compraste">안 샀어요</string>
 </resources>

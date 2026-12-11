@@ -3645,7 +3645,7 @@
     <string name="dp_no_lei">لم أتمكن من قراءة الأقساط من هذا الملف. إن كان محميًا بكلمة مرور فاحفظه بدونها، أو أنشئ الجدول ببيانات القرض.</string>
     <string name="dp_faltan_datos">اكتب المبلغ والمعدل وعدد الأقساط وتاريخ أول قسط</string>
     <string name="dp_leyendo">جارٍ قراءة جدول السداد…</string>
-    <string name="es_titulo">اللون والأيقونة</string>
+    <string name="es_titulo">قائمة الانتظار</string>
     <string name="es_color">اللون</string>
     <string name="es_icono">الأيقونة</string>
     <string name="es_base">كما كان</string>
@@ -4333,4 +4333,24 @@
     <string name="fuga_d_estilo">أنفقت الشهر الماضي %1$s، أي أكثر بـ%2$d%% من الشهر السابق، ولم يزد دخلك بالقدر نفسه. حين يرتفع الإنفاق أسرع من الراتب، لا يكفي أبدًا.</string>
     <string name="fuga_a_estilo">عُد إلى إنفاق الشهر السابق: قرّر أي جديد يستحق</string>
     <string name="p9_i_estilo">إنفاق الشهر مساوٍ أو أقل من السابق</string>
+    <string name="es_sub">قبل الشراء الاندفاعي، انتظر</string>
+    <string name="es_listas">%1$d جاهزة للقرار</string>
+    <string name="es_en_espera_n">%1$d قيد الانتظار</string>
+    <string name="es_intro">تريد شيئًا لم يكن في خطتك؟ سجّله هنا وانتظر. إن بقيت تريده بعد الانتظار وكان في متناولك، اشترِه بلا ذنب. غالبًا تزول الرغبة.</string>
+    <string name="es_evitado">%1$s لم تُنفق في مشتريات اندفاعية.</string>
+    <string name="es_que">ماذا تريد أن تشتري؟</string>
+    <string name="es_cuanto">كم سعره؟</string>
+    <string name="es_bolsillo">الجيب</string>
+    <string name="es_24">24 ساعة</string>
+    <string name="es_48">48 ساعة</string>
+    <string name="es_7d">7 أيام</string>
+    <string name="es_poner">ضعه في الانتظار</string>
+    <string name="es_en_espera">قيد الانتظار</string>
+    <string name="es_ya">انتهى الانتظار: هل ما زلت تريده؟</string>
+    <string name="es_desde">يمكنك القرار ابتداءً من %1$s</string>
+    <string name="es_si">سأشتريه</string>
+    <string name="es_no">لم أعد أريده</string>
+    <string name="es_decidiste">ما قررته</string>
+    <string name="es_compraste">اشتريته</string>
+    <string name="es_no_compraste">لم تشترِه</string>
 </resources>

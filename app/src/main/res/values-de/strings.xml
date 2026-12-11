@@ -3641,7 +3641,7 @@
     <string name="dp_no_lei">Ich konnte die Raten aus diesem PDF nicht lesen. Hat es ein Passwort, speichere es ohne, oder erstell den Plan mit den Kreditdaten.</string>
     <string name="dp_faltan_datos">Gib Betrag, Zins, Raten und Datum der ersten Rate ein</string>
     <string name="dp_leyendo">Tilgungsplan wird gelesen…</string>
-    <string name="es_titulo">Farbe und Symbol</string>
+    <string name="es_titulo">Warteliste</string>
     <string name="es_color">Farbe</string>
     <string name="es_icono">Symbol</string>
     <string name="es_base">Standard</string>
@@ -4329,4 +4329,24 @@
     <string name="fuga_d_estilo">Letzten Monat hast du %1$s ausgegeben, %2$d %% mehr als im Vormonat, und dein Einkommen ist nicht so gestiegen. Steigen die Ausgaben schneller als das Gehalt, reicht es nie.</string>
     <string name="fuga_a_estilo">Zurück zu den Ausgaben des Vormonats: Entscheide, was Neues sich lohnt</string>
     <string name="p9_i_estilo">Ausgaben des Monats höchstens wie im Vormonat</string>
+    <string name="es_sub">Vor einem Impulskauf: warten</string>
+    <string name="es_listas">%1$d bereit zur Entscheidung</string>
+    <string name="es_en_espera_n">%1$d warten</string>
+    <string name="es_intro">Du willst etwas, das nicht im Plan war? Trag es hier ein und warte. Willst du es danach noch und reicht das Geld, kauf es ohne schlechtes Gewissen. Meist vergeht der Wunsch.</string>
+    <string name="es_evitado">%1$s nicht für Impulskäufe ausgegeben.</string>
+    <string name="es_que">Was willst du kaufen?</string>
+    <string name="es_cuanto">Was kostet es?</string>
+    <string name="es_bolsillo">Tasche</string>
+    <string name="es_24">24 Stunden</string>
+    <string name="es_48">48 Stunden</string>
+    <string name="es_7d">7 Tage</string>
+    <string name="es_poner">Auf die Liste</string>
+    <string name="es_en_espera">Wartet</string>
+    <string name="es_ya">Die Wartezeit ist vorbei: Willst du es noch?</string>
+    <string name="es_desde">Entscheiden ab %1$s</string>
+    <string name="es_si">Ich kaufe es</string>
+    <string name="es_no">Will ich nicht mehr</string>
+    <string name="es_decidiste">Was du entschieden hast</string>
+    <string name="es_compraste">gekauft</string>
+    <string name="es_no_compraste">nicht gekauft</string>
 </resources>

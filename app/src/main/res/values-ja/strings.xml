@@ -3641,7 +3641,7 @@
     <string name="dp_no_lei">このPDFから返済回を読み取れませんでした。パスワード付きなら外して保存するか、ローン情報から作成してください。</string>
     <string name="dp_faltan_datos">金額・金利・回数・初回日を入力してください</string>
     <string name="dp_leyendo">返済予定表を読み込み中…</string>
-    <string name="es_titulo">色とアイコン</string>
+    <string name="es_titulo">待機リスト</string>
     <string name="es_color">色</string>
     <string name="es_icono">アイコン</string>
     <string name="es_base">元に戻す</string>
@@ -4329,4 +4329,24 @@
     <string name="fuga_d_estilo">先月は %1$s 使い、前月より %2$d%% 増えましたが、収入は同じほど増えていません。支出が給料より速く増えると、いつまでも足りません。</string>
     <string name="fuga_a_estilo">前月の支出に戻す：新しい出費のどれが価値あるか決める</string>
     <string name="p9_i_estilo">今月の支出が前月以下</string>
+    <string name="es_sub">衝動買いの前に、待つ</string>
+    <string name="es_listas">%1$d 件決められます</string>
+    <string name="es_en_espera_n">待機中 %1$d 件</string>
+    <string name="es_intro">計画になかった物が欲しい？ここに書いて待ちましょう。待った後もまだ欲しくて余裕があれば、気兼ねなく買って。たいてい欲しさは消えます。</string>
+    <string name="es_evitado">衝動買いに使わずに済んだ %1$s。</string>
+    <string name="es_que">何を買いたい？</string>
+    <string name="es_cuanto">いくら？</string>
+    <string name="es_bolsillo">ポケット</string>
+    <string name="es_24">24 時間</string>
+    <string name="es_48">48 時間</string>
+    <string name="es_7d">7 日</string>
+    <string name="es_poner">待機に入れる</string>
+    <string name="es_en_espera">待機中</string>
+    <string name="es_ya">待つ時間は終わり：まだ欲しい？</string>
+    <string name="es_desde">%1$s から決められます</string>
+    <string name="es_si">買う</string>
+    <string name="es_no">もういらない</string>
+    <string name="es_decidiste">決めたこと</string>
+    <string name="es_compraste">買った</string>
+    <string name="es_no_compraste">買わなかった</string>
 </resources>

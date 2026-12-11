@@ -14,6 +14,12 @@ struct EntradasFinanzas: View {
                 Entrada(icono: "flag", titulo: L("ff_titulo"), sub: L("ff_resumen", f.ciclo, f.actual + 1, L("ff_n_" + FasesFin.codigos[f.actual])))
             }
             Divider()
+            // Lista de espera: la regla de oro contra las compras por impulso
+            NavigationLink { EsperaVista() } label: {
+                let n = Espera.listas, v = Espera.vivas.count
+                Entrada(icono: "hourglass", titulo: L("es_titulo"), sub: n > 0 ? L("es_listas", n) : v > 0 ? L("es_en_espera_n", v) : L("es_sub"))
+            }
+            Divider()
             // Plan de recuperación de 90 días
             NavigationLink { Plan90Vista() } label: {
                 let p9 = Plan90.datos()

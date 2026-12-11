@@ -3641,7 +3641,7 @@
     <string name="dp_no_lei">Je n’ai pas pu lire les échéances de ce PDF. S’il a un mot de passe, enregistre-le sans, ou génère l’échéancier.</string>
     <string name="dp_faltan_datos">Indique le montant, le taux, les échéances et la date de la première échéance</string>
     <string name="dp_leyendo">Lecture de l’échéancier…</string>
-    <string name="es_titulo">Couleur et icône</string>
+    <string name="es_titulo">Liste d\'attente</string>
     <string name="es_color">Couleur</string>
     <string name="es_icono">Icône</string>
     <string name="es_base">Par défaut</string>
@@ -4329,4 +4329,24 @@
     <string name="fuga_d_estilo">Le mois dernier tu as dépensé %1$s, %2$d %% de plus que le précédent, et tes revenus n\'ont pas suivi. Quand les dépenses montent plus vite que le salaire, ça ne suffit jamais.</string>
     <string name="fuga_a_estilo">Reviens aux dépenses du mois précédent : décide ce qui, parmi le nouveau, en vaut la peine</string>
     <string name="p9_i_estilo">Dépenses du mois égales ou inférieures au mois précédent</string>
+    <string name="es_sub">Avant un achat impulsif, attends</string>
+    <string name="es_listas">%1$d prêtes à décider</string>
+    <string name="es_en_espera_n">%1$d en attente</string>
+    <string name="es_intro">Tu veux quelque chose qui n\'était pas prévu ? Note-le ici et attends. Si tu le veux encore après et que ça rentre dans ton budget, achète-le sans culpabilité. L\'envie passe presque toujours.</string>
+    <string name="es_evitado">%1$s non dépensés en achats impulsifs.</string>
+    <string name="es_que">Que veux-tu acheter ?</string>
+    <string name="es_cuanto">Combien ça coûte ?</string>
+    <string name="es_bolsillo">Poche</string>
+    <string name="es_24">24 heures</string>
+    <string name="es_48">48 heures</string>
+    <string name="es_7d">7 jours</string>
+    <string name="es_poner">Mettre en attente</string>
+    <string name="es_en_espera">En attente</string>
+    <string name="es_ya">L\'attente est finie : tu le veux encore ?</string>
+    <string name="es_desde">Tu pourras décider dès le %1$s</string>
+    <string name="es_si">Je l\'achète</string>
+    <string name="es_no">Je n\'en veux plus</string>
+    <string name="es_decidiste">Ce que tu as décidé</string>
+    <string name="es_compraste">acheté</string>
+    <string name="es_no_compraste">pas acheté</string>
 </resources>
