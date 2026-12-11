@@ -48,7 +48,7 @@ object Cuentas {
 
     /** Los bolsillos de cada bolso de la montaña (los códigos son los mismos de la web y el iPhone); la mochila solo aplica a gastos. */
     val CATEGORIAS: Map<Tipo, List<Pair<String, Mochila?>>> = mapOf(
-        Tipo.ING to listOf("trabajo", "negocio", "ventas", "honorarios", "pasivo", "otro").map { it to null },
+        Tipo.ING to listOf("trabajo", "negocio", "ventas", "honorarios", "pasivo", "extra", "otro").map { it to null },
         Tipo.GAS to listOf("hogar", "alimentacion", "transporte", "salud", "educacion", "familia", "deudas").map { it to Mochila.VERDE } +
             listOf("diversion", "compras", "suscripciones", "hormiga", "otro").map { it to Mochila.AMARILLA },
         Tipo.AHO to listOf("emergencia", "reserva", "meta", "retiro", "otro").map { it to Mochila.ROJA },

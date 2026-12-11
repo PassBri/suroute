@@ -60,7 +60,7 @@ function anualesHtml() {
  * Íconos de Material (Material Symbols); los mismos nombres en Android (Icons.Filled) e iPhone (SF Symbols equivalentes). */
 const ICONOS_BOL = "account_balance,bolt,build,celebration,child_care,church,coffee,credit_card,directions_bus,directions_car,family_restroom,favorite,fitness_center,flight,home,local_gas_station,medical_services,more_horiz,payments,pets,phone_iphone,receipt_long,restaurant,savings,school,shopping_bag,shopping_cart,sports_esports,store,subscriptions,trending_up,volunteer_activism,water_drop,wifi,work".split(",");
 const COLORES_BOL = ["#6B2A1A", "#A0522D", "#86683A", "#6B7A2F", "#4C7A5A", "#2F6B4A", "#2F5D7C", "#3E5868", "#6A4A7E", "#9C4A6B"];
-const ICONO_BASE = { "ing:trabajo": "work", "ing:negocio": "store", "ing:ventas": "payments", "ing:honorarios": "receipt_long", "ing:pasivo": "trending_up",
+const ICONO_BASE = { "ing:trabajo": "work", "ing:negocio": "store", "ing:ventas": "payments", "ing:honorarios": "receipt_long", "ing:pasivo": "trending_up", "ing:extra": "celebration",
   "gas:hogar": "home", "gas:alimentacion": "shopping_cart", "gas:transporte": "directions_car", "gas:salud": "medical_services", "gas:educacion": "school", "gas:familia": "family_restroom",
   "gas:deudas": "credit_card", "gas:diversion": "celebration", "gas:compras": "shopping_bag", "gas:suscripciones": "subscriptions", "gas:hormiga": "coffee",
   "aho:emergencia": "savings", "aho:reserva": "receipt_long", "aho:meta": "flight", "aho:retiro": "account_balance",

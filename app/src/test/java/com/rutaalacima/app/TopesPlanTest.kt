@@ -36,4 +36,16 @@ class TopesPlanTest {
         val r = TopesPlan.de(dias, listOf("trabajo"), listOf("hogar"), mapOf("ing:trabajo" to 7_000_000.0), hoy)
         assertEquals(7_000_000.0, r.recibes, 0.01)
     }
+
+    @Test
+    fun laPrimaNoCuentaComoSueldo() {
+        val conPrima = dias + mapOf("2026-12-02" to listOf(Mov("i12", "ing", 6_000_000.0, "trabajo"), Mov("p12", "ing", 3_000_000.0, "extra"), Mov("h12", "gas", 1_500_000.0, "hogar")))
+        val r = TopesPlan.de(conPrima, listOf("trabajo", "extra"), listOf("hogar"), mapOf("gas:hogar" to 7_000_000.0), hoy)
+        assertEquals(6_000_000.0, r.recibes, 0.01)
+        assertEquals(3_000_000.0, r.extraMes, 0.01)
+        assertEquals(1_000_000.0, r.exceso, 0.01)                          // los topes pasan el ingreso normal
+        // Sin marcarla: un salario muy por encima del promedio pregunta si es una prima
+        val sinMarcar = dias + mapOf("2026-12-02" to listOf(Mov("i12", "ing", 9_000_000.0, "trabajo")))
+        assertEquals(3_000_000.0, TopesPlan.de(sinMarcar, listOf("trabajo", "extra"), listOf("hogar"), emptyMap(), hoy).posibleExtra, 0.01)
+    }
 }

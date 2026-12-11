@@ -4442,7 +4442,7 @@
     <string name="tpl_recibes_meta">今月の目標</string>
     <string name="tpl_recibes_prom">%1$d か月の平均</string>
     <string name="tpl_recibes_va">入ってきた額</string>
-    <string name="tpl_topes">支出の上限</string>
+    <string name="tpl_topes">上限の合計</string>
     <string name="tpl_sin_tope">上限なしのポケット：%1$d</string>
     <string name="tpl_todos">すべて上限あり</string>
     <string name="tpl_metas">貯蓄・投資・寄付</string>
@@ -4467,4 +4467,11 @@
     <string name="tpl_programar">上限を設定する</string>
     <string name="fuga_encontre_ayuda">あなたにとって漏れでなければチェックを外して。</string>
     <string name="fuga_es">漏れ</string>
+    <string name="cu_cat_ing_extra">賞与・臨時収入</string>
+    <string name="tpl_extra_t">今月の臨時収入</string>
+    <string name="tpl_extra_d">賞与・臨時収入が %1$s 入りました。給料ではないので、別に行き先を決めましょう。</string>
+    <string name="tpl_extra_sug">一案：%1$s を一番高い借金に、%2$s を緊急資金に、%3$s を目標に。</string>
+    <string name="tpl_extra_hint">今月は平均より %1$s 多く入りました。賞与ですか？「賞与・臨時収入」に移すと給料として数えません。</string>
+    <string name="tpl_aviso">上限の合計が通常月の収入を %1$s 上回っています。大きいもの：%2$s。</string>
+    <string name="tpl_con_tope">上限ありのポケット：%1$d</string>
 </resources>

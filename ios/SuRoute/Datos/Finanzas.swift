@@ -158,7 +158,7 @@ enum TipoMov: String, CaseIterable, Identifiable {
     var nombre: String { L("cu_" + rawValue) }
     var categorias: [String] {
         switch self {
-        case .ing: return ["trabajo", "negocio", "ventas", "honorarios", "pasivo", "otro"]
+        case .ing: return ["trabajo", "negocio", "ventas", "honorarios", "pasivo", "extra", "otro"]
         case .gas: return ["hogar", "alimentacion", "transporte", "salud", "educacion", "familia", "deudas", "diversion", "compras", "suscripciones", "hormiga", "otro"]
         case .aho: return ["emergencia", "reserva", "meta", "retiro", "otro"]
         case .inv: return ["educacion", "negocio", "herramientas", "fondos", "inmuebles", "otro"]

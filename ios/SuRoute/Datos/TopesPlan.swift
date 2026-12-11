@@ -11,8 +11,13 @@ enum TopesPlan {
         var pasa: Bool { tope > 0 && proy > tope } }
     struct Resultado {
         let dia: Int, diasMes: Int, ingresos: [Ing], metaIng: Double, promIng: Double, recibes: Double, filas: [Fila], topes: Double, metas: Double, proyGastos: Double, meses: Int
+        /// Las primas del mes (bolsillo «extra») y, si no se marcaron, lo que el sueldo pasó de su promedio.
+        var extraMes = 0.0, posibleExtra = 0.0
         var queda: Double { recibes - topes - metas }
         var libre: Double { recibes - proyGastos - metas }
+        /// Lo que los topes pasan de lo que se recibe en un mes normal (0 si no lo pasan).
+        var exceso: Double { recibes > 0 && topes > recibes ? topes - recibes : 0 }
+        var pesados: [Fila] { Array(filas.filter { $0.tope > 0 }.sorted { $0.tope > $1.tope }.prefix(3)) }
     }
 
     static func de(hoy: Date = Date()) -> Resultado {
@@ -32,11 +37,15 @@ enum TopesPlan {
         let tp = Bolsos.topes()
         var ingresos: [Ing] = []
         var metaIng = 0.0, promIng = 0.0
-        for c in TipoMov.ing.todasCategorias {
+        for c in TipoMov.ing.todasCategorias where c != "extra" {
             let meta: Double = tp["ing:" + c] ?? 0, pr: Double = prom("ing", c).rounded()
             ingresos.append(Ing(c: c, meta: meta, prom: pr, va: suma(llevas, "ing", c))); metaIng += meta; promIng += pr
         }
-        let recibes: Double = metaIng > 0 ? metaIng : (promIng > 0 ? promIng : suma(llevas, "ing"))
+        let extraMes: Double = suma(llevas, "ing", "extra")
+        var vaNormal = 0.0
+        for x in ingresos { vaNormal += x.va }
+        let recibes: Double = metaIng > 0 ? metaIng : (promIng > 0 ? promIng : vaNormal)
+        let posibleExtra: Double = extraMes == 0 && promIng > 0 && vaNormal > promIng * 1.3 ? (vaNormal - promIng).rounded() : 0
         var filas: [Fila] = []
         for c in TipoMov.gas.todasCategorias {
             let va: Double = suma(llevas, "gas", c), prog: Double = suma(vienen, "gas", c), p: Double = prom("gas", c)
@@ -50,6 +59,6 @@ enum TopesPlan {
         var topes = 0.0, proyGastos = 0.0
         for f in filas { topes += f.tope; proyGastos += f.proy }
         return Resultado(dia: cal.component(.day, from: hoy), diasMes: diasMes, ingresos: ingresos, metaIng: metaIng, promIng: promIng, recibes: recibes, filas: filas,
-                         topes: topes, metas: metas, proyGastos: proyGastos, meses: ant.count)
+                         topes: topes, metas: metas, proyGastos: proyGastos, meses: ant.count, extraMes: extraMes.rounded(), posibleExtra: posibleExtra)
     }
 }

@@ -4442,7 +4442,7 @@
     <string name="tpl_recibes_meta">dein Monatsziel</string>
     <string name="tpl_recibes_prom">Schnitt aus %1$d Monaten</string>
     <string name="tpl_recibes_va">was eingegangen ist</string>
-    <string name="tpl_topes">Ausgabengrenzen</string>
+    <string name="tpl_topes">Summe deiner Grenzen</string>
     <string name="tpl_sin_tope">Taschen ohne Grenze: %1$d</string>
     <string name="tpl_todos">alle mit Grenze</string>
     <string name="tpl_metas">Sparen, Investieren und Geben</string>
@@ -4467,4 +4467,11 @@
     <string name="tpl_programar">Meine Grenzen planen</string>
     <string name="fuga_encontre_ayuda">Entferne den Haken, wenn es für dich kein Leck ist.</string>
     <string name="fuga_es">Ist ein Leck</string>
+    <string name="cu_cat_ing_extra">Prämie oder Sondereinkommen</string>
+    <string name="tpl_extra_t">Sondereinkommen dieses Monats</string>
+    <string name="tpl_extra_d">%1$s kamen als Prämie oder Sondereinkommen. Das ist kein Gehalt: gib ihnen ein eigenes Ziel.</string>
+    <string name="tpl_extra_sug">Eine Idee: %1$s in deine teuerste Schuld, %2$s in deinen Notgroschen und %3$s in deine Ziele.</string>
+    <string name="tpl_extra_hint">Diesen Monat kamen %1$s mehr als üblich. Eine Prämie? Verschieb sie in die Tasche «Prämie oder Sondereinkommen», damit sie nicht als Gehalt zählt.</string>
+    <string name="tpl_aviso">Deine Grenzen liegen %1$s über deinem normalen Monatseinkommen. Am schwersten: %2$s.</string>
+    <string name="tpl_con_tope">Taschen mit Grenze: %1$d</string>
 </resources>

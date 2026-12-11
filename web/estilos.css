@@ -7467,3 +7467,5 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 @media (hover: hover) and (pointer: fine) { .ff-herr.ff-prin:hover { background: color-mix(in srgb, var(--fc, var(--burdeos)) 20%, var(--hoja)); } .ff-herr.ff-ahora:hover { background: color-mix(in srgb, var(--fc, var(--burdeos)) 88%, #000); } }
 .ff-herr:focus-visible { outline: 2px solid var(--fc, var(--burdeos)); outline-offset: 2px; }
 .fin-fase .ev { margin: 6px 0 0; }
+.tp-aviso { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--oro) 14%, var(--hoja)); font-size: 14px; }
+.tp-aviso svg { width: 18px; height: 18px; flex: none; fill: var(--burdeos); margin-top: 1px; }

@@ -4442,7 +4442,7 @@
     <string name="tpl_recibes_meta">महीने का लक्ष्य</string>
     <string name="tpl_recibes_prom">%1$d महीनों का औसत</string>
     <string name="tpl_recibes_va">जो आया है</string>
-    <string name="tpl_topes">ख़र्च की सीमाएँ</string>
+    <string name="tpl_topes">आपकी सीमाओं का जोड़</string>
     <string name="tpl_sin_tope">बिना सीमा की जेबें: %1$d</string>
     <string name="tpl_todos">सबकी सीमा तय</string>
     <string name="tpl_metas">बचत, निवेश और दान</string>
@@ -4467,4 +4467,11 @@
     <string name="tpl_programar">मेरी सीमाएँ तय करें</string>
     <string name="fuga_encontre_ayuda">जो आपके लिए रिसाव नहीं, उसका निशान हटाएँ।</string>
     <string name="fuga_es">रिसाव है</string>
+    <string name="cu_cat_ing_extra">बोनस या असाधारण आय</string>
+    <string name="tpl_extra_t">इस महीने की असाधारण आय</string>
+    <string name="tpl_extra_d">बोनस या असाधारण आय में %1$s आए। यह वेतन नहीं है: इसकी अलग जगह तय करें।</string>
+    <string name="tpl_extra_sug">एक सुझाव: %1$s सबसे महँगे कर्ज़ में, %2$s आपात कोष में और %3$s लक्ष्यों में।</string>
+    <string name="tpl_extra_hint">इस महीने औसत से %1$s ज़्यादा आए। क्या यह बोनस है? इसे «बोनस या असाधारण आय» जेब में डालें ताकि वेतन न गिना जाए।</string>
+    <string name="tpl_aviso">आपकी सीमाएँ सामान्य महीने की आय से %1$s ज़्यादा हैं। सबसे भारी: %2$s।</string>
+    <string name="tpl_con_tope">सीमा वाली जेबें: %1$d</string>
 </resources>

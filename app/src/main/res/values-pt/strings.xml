@@ -4442,7 +4442,7 @@
     <string name="tpl_recibes_meta">sua meta do mês</string>
     <string name="tpl_recibes_prom">média de %1$d meses</string>
     <string name="tpl_recibes_va">o que já entrou</string>
-    <string name="tpl_topes">Limites de gastos</string>
+    <string name="tpl_topes">Soma dos seus limites</string>
     <string name="tpl_sin_tope">Bolsos sem limite: %1$d</string>
     <string name="tpl_todos">todos com limite</string>
     <string name="tpl_metas">Poupança, investimento e doação</string>
@@ -4467,4 +4467,11 @@
     <string name="tpl_programar">Programar meus limites</string>
     <string name="fuga_encontre_ayuda">Desmarque o que não for vazamento para você.</string>
     <string name="fuga_es">É vazamento</string>
+    <string name="cu_cat_ing_extra">Bônus ou extraordinário</string>
+    <string name="tpl_extra_t">Ingresso extraordinário deste mês</string>
+    <string name="tpl_extra_d">Entraram %1$s em bônus ou ingressos extraordinários. Não contam como salário: dê um destino à parte.</string>
+    <string name="tpl_extra_sug">Uma ideia: %1$s para sua dívida mais cara, %2$s para sua reserva de emergência e %3$s para suas metas.</string>
+    <string name="tpl_extra_hint">Este mês entraram %1$s a mais que sua média. É um bônus? Mude para o bolso «Bônus ou extraordinário» para não contar como salário.</string>
+    <string name="tpl_aviso">Seus limites passam o que você recebe num mês normal em %1$s. Os que mais pesam: %2$s.</string>
+    <string name="tpl_con_tope">Bolsos com limite: %1$d</string>
 </resources>

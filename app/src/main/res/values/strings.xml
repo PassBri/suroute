@@ -4451,7 +4451,7 @@
     <string name="tpl_recibes_meta">tu meta del mes</string>
     <string name="tpl_recibes_prom">promedio de %1$d meses</string>
     <string name="tpl_recibes_va">lo que ha entrado</string>
-    <string name="tpl_topes">Topes de gastos</string>
+    <string name="tpl_topes">Suma de tus topes</string>
     <string name="tpl_sin_tope">Bolsillos sin tope: %1$d</string>
     <string name="tpl_todos">todos con tope</string>
     <string name="tpl_metas">Ahorro, inversión y dar</string>
@@ -4476,4 +4476,11 @@
     <string name="tpl_programar">Programar mis topes</string>
     <string name="fuga_encontre_ayuda">Quita la marca si alguno no es una fuga para ti.</string>
     <string name="fuga_es">Es fuga</string>
+    <string name="cu_cat_ing_extra">Prima o extraordinario</string>
+    <string name="tpl_extra_t">Ingreso extraordinario de este mes</string>
+    <string name="tpl_extra_d">Entraron %1$s en primas o ingresos extraordinarios. No cuentan como sueldo: dales destino aparte.</string>
+    <string name="tpl_extra_sug">Una idea: %1$s a tu deuda más cara, %2$s a tu fondo de emergencia y %3$s a tus metas.</string>
+    <string name="tpl_extra_hint">Este mes entraron %1$s más que tu promedio. ¿Es una prima? Cámbiala al bolsillo «Prima o extraordinario» para que no cuente como sueldo.</string>
+    <string name="tpl_aviso">Tus topes superan lo que recibes en un mes normal en %1$s. Los que más pesan: %2$s.</string>
+    <string name="tpl_con_tope">Bolsillos con tope: %1$d</string>
 </resources>

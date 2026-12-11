@@ -16,13 +16,27 @@ struct TopesPlanVista: View {
                 Hoja {
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible())], spacing: 8) {
                         caja(L("tpl_recibes"), r.recibes, r.metaIng > 0 ? L("tpl_recibes_meta") : r.promIng > 0 ? L("tpl_recibes_prom", r.meses) : L("tpl_recibes_va"))
-                        caja(L("tpl_topes"), r.topes, sinTope > 0 ? L("tpl_sin_tope", sinTope) : L("tpl_todos"))
+                        caja(L("tpl_topes"), r.topes, L("tpl_con_tope", r.filas.count - sinTope) + (sinTope > 0 ? " · " + L("tpl_sin_tope", sinTope) : ""))
                         caja(L("tpl_metas"), r.metas, L("tpl_metas_sub"))
                         caja(L("tpl_queda"), r.queda, L(cuadra ? "tpl_cuadra" : r.queda < 0 ? "tpl_pasado" : "tpl_destino"), rojo: r.queda < 0)
                     }
                     Text(L("tpl_proy", r.dia, r.diasMes, Plata.texto(r.proyGastos.rounded()), Plata.texto(r.libre.rounded()))).font(.subheadline)
                     if pasan > 0 { Text(L("tpl_pasan", pasan)).font(.subheadline).foregroundStyle(Tema.burdeos) }
+                    if r.exceso > 0 {
+                        aviso(L("tpl_aviso", Plata.texto(r.exceso.rounded()), r.pesados.map { (x: TopesPlan.Fila) -> String in "\(TipoMov.gas.nombreCat(x.c)) (\(Plata.texto(x.tope)))" }.joined(separator: ", ")))
+                    }
                     Button { ajustar = true } label: { Label(L("tpl_sugerir"), systemImage: "scalemass") }.buttonStyle(.bordered).tint(Tema.burdeos)
+                }
+                // Las primas y demás ingresos extraordinarios: aparte del sueldo, con una idea de reparto
+                if r.extraMes > 0 {
+                    Hoja {
+                        Text(L("tpl_extra_t")).font(.headline)
+                        Text(L("tpl_extra_d", Plata.texto(r.extraMes))).font(.subheadline)
+                        Text(L("tpl_extra_sug", Plata.texto((r.extraMes * 0.5).rounded()), Plata.texto((r.extraMes * 0.3).rounded()), Plata.texto((r.extraMes * 0.2).rounded())))
+                            .font(.footnote).foregroundStyle(Tema.tintaSuave)
+                    }
+                } else if r.posibleExtra > 0 {
+                    Hoja { aviso(L("tpl_extra_hint", Plata.texto(r.posibleExtra))) }
                 }
                 let ing = r.ingresos.filter { $0.meta > 0 || $0.prom > 0 || $0.va > 0 }
                 if !ing.isEmpty {
@@ -57,6 +71,13 @@ struct TopesPlanVista: View {
         .background(Tema.fondo)
         .navigationTitle(L("tpl_titulo"))
         .sheet(isPresented: $ajustar) { AjustarGastosHoja() }
+    }
+    private func aviso(_ t: String) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: "info.circle").foregroundStyle(Tema.burdeos)
+            Text(t).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(10).frame(maxWidth: .infinity, alignment: .leading).background(Tema.oroSuave.opacity(0.35), in: RoundedRectangle(cornerRadius: 12))
     }
     private func caja(_ t: String, _ v: Double, _ s: String, rojo: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 2) {

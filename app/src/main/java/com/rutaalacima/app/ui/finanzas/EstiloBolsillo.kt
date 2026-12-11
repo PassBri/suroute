@@ -53,7 +53,7 @@ object EstiloBol {
         "store" to Icons.Filled.Store, "subscriptions" to Icons.Filled.Subscriptions, "trending_up" to Icons.AutoMirrored.Filled.TrendingUp, "volunteer_activism" to Icons.Filled.VolunteerActivism,
         "water_drop" to Icons.Filled.WaterDrop, "wifi" to Icons.Filled.Wifi, "work" to Icons.Filled.Work)
     val COLORES = listOf("#6B2A1A", "#A0522D", "#86683A", "#6B7A2F", "#4C7A5A", "#2F6B4A", "#2F5D7C", "#3E5868", "#6A4A7E", "#9C4A6B")
-    private val BASE = mapOf("ing:trabajo" to "work", "ing:negocio" to "store", "ing:ventas" to "payments", "ing:honorarios" to "receipt_long", "ing:pasivo" to "trending_up",
+    private val BASE = mapOf("ing:trabajo" to "work", "ing:negocio" to "store", "ing:ventas" to "payments", "ing:honorarios" to "receipt_long", "ing:pasivo" to "trending_up", "ing:extra" to "celebration",
         "gas:hogar" to "home", "gas:alimentacion" to "shopping_cart", "gas:transporte" to "directions_car", "gas:salud" to "medical_services", "gas:educacion" to "school",
         "gas:familia" to "family_restroom", "gas:deudas" to "credit_card", "gas:diversion" to "celebration", "gas:compras" to "shopping_bag", "gas:suscripciones" to "subscriptions",
         "gas:hormiga" to "coffee", "aho:emergencia" to "savings", "aho:reserva" to "receipt_long", "aho:meta" to "flight", "aho:retiro" to "account_balance",

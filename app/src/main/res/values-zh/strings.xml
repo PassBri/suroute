@@ -4442,7 +4442,7 @@
     <string name="tpl_recibes_meta">你的本月目标</string>
     <string name="tpl_recibes_prom">%1$d 个月平均</string>
     <string name="tpl_recibes_va">已收到的</string>
-    <string name="tpl_topes">支出上限</string>
+    <string name="tpl_topes">你的上限合计</string>
     <string name="tpl_sin_tope">无上限的口袋：%1$d</string>
     <string name="tpl_todos">全部已设上限</string>
     <string name="tpl_metas">储蓄、投资与捐赠</string>
@@ -4467,4 +4467,11 @@
     <string name="tpl_programar">设定我的上限</string>
     <string name="fuga_encontre_ayuda">若对你不是漏财，取消勾选。</string>
     <string name="fuga_es">是漏财</string>
+    <string name="cu_cat_ing_extra">奖金或额外收入</string>
+    <string name="tpl_extra_t">本月额外收入</string>
+    <string name="tpl_extra_d">本月有 %1$s 奖金或额外收入。它不算工资：请单独安排去处。</string>
+    <string name="tpl_extra_sug">建议：%1$s 还最贵的债，%2$s 存应急金，%3$s 投入目标。</string>
+    <string name="tpl_extra_hint">本月收入比平均多 %1$s。是奖金吗？把它移到「奖金或额外收入」口袋，就不会算作工资。</string>
+    <string name="tpl_aviso">你的上限比平常月收入高 %1$s。占比最大的：%2$s。</string>
+    <string name="tpl_con_tope">已设上限的口袋：%1$d</string>
 </resources>

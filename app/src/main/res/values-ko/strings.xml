@@ -4442,7 +4442,7 @@
     <string name="tpl_recibes_meta">이달 목표</string>
     <string name="tpl_recibes_prom">%1$d개월 평균</string>
     <string name="tpl_recibes_va">들어온 돈</string>
-    <string name="tpl_topes">지출 한도</string>
+    <string name="tpl_topes">한도 합계</string>
     <string name="tpl_sin_tope">한도 없는 주머니: %1$d</string>
     <string name="tpl_todos">모두 한도 있음</string>
     <string name="tpl_metas">저축, 투자, 나눔</string>
@@ -4467,4 +4467,11 @@
     <string name="tpl_programar">한도 설정하기</string>
     <string name="fuga_encontre_ayuda">누수가 아니면 체크를 해제하세요.</string>
     <string name="fuga_es">누수</string>
+    <string name="cu_cat_ing_extra">상여 또는 특별 수입</string>
+    <string name="tpl_extra_t">이번 달 특별 수입</string>
+    <string name="tpl_extra_d">상여·특별 수입 %1$s이 들어왔어요. 월급이 아니니 따로 용도를 정하세요.</string>
+    <string name="tpl_extra_sug">제안: %1$s은 가장 비싼 빚에, %2$s은 비상금에, %3$s은 목표에.</string>
+    <string name="tpl_extra_hint">이번 달 평균보다 %1$s 더 들어왔어요. 상여인가요? «상여 또는 특별 수입» 주머니로 옮기면 월급으로 세지 않아요.</string>
+    <string name="tpl_aviso">한도가 평소 수입보다 %1$s 많아요. 가장 큰 것: %2$s.</string>
+    <string name="tpl_con_tope">한도 있는 주머니: %1$d</string>
 </resources>

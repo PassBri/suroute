@@ -4442,7 +4442,7 @@
     <string name="tpl_recibes_meta">ton objectif du mois</string>
     <string name="tpl_recibes_prom">moyenne de %1$d mois</string>
     <string name="tpl_recibes_va">ce qui est entré</string>
-    <string name="tpl_topes">Plafonds de dépenses</string>
+    <string name="tpl_topes">Somme de tes plafonds</string>
     <string name="tpl_sin_tope">Poches sans plafond : %1$d</string>
     <string name="tpl_todos">tous avec plafond</string>
     <string name="tpl_metas">Épargne, investissement et dons</string>
@@ -4467,4 +4467,11 @@
     <string name="tpl_programar">Programmer mes plafonds</string>
     <string name="fuga_encontre_ayuda">Décoche ce qui n\'est pas une fuite pour toi.</string>
     <string name="fuga_es">C\'est une fuite</string>
+    <string name="cu_cat_ing_extra">Prime ou exceptionnel</string>
+    <string name="tpl_extra_t">Revenu exceptionnel de ce mois</string>
+    <string name="tpl_extra_d">%1$s sont entrés en primes ou revenus exceptionnels. Ce n\'est pas du salaire : donne-leur une place à part.</string>
+    <string name="tpl_extra_sug">Une idée : %1$s sur ta dette la plus chère, %2$s à ton fonds d\'urgence et %3$s à tes objectifs.</string>
+    <string name="tpl_extra_hint">Ce mois-ci, %1$s de plus que ta moyenne sont entrés. C\'est une prime ? Passe-la dans la poche « Prime ou exceptionnel » pour qu\'elle ne compte pas comme salaire.</string>
+    <string name="tpl_aviso">Tes plafonds dépassent ce que tu reçois un mois normal de %1$s. Les plus lourds : %2$s.</string>
+    <string name="tpl_con_tope">Poches avec plafond : %1$d</string>
 </resources>

@@ -15,7 +15,7 @@ const ASC = {
   /** Categorías por tipo: [código, nombre, mochila] (la mochila solo aplica a gastos; ahorro e inversión son la roja). */
   CAT: {
     // Los bolsillos de cada bolso de la montaña (igual en Android e iPhone). Los gastos llevan su mochila: verde (esencial) o amarilla (variable).
-    ing: [["trabajo", "Trabajo o salario"], ["negocio", "Negocio"], ["ventas", "Ventas"], ["honorarios", "Honorarios"], ["pasivo", "Ingreso pasivo"], ["otro", "Otro ingreso"]],
+    ing: [["trabajo", "Trabajo o salario"], ["negocio", "Negocio"], ["ventas", "Ventas"], ["honorarios", "Honorarios"], ["pasivo", "Ingreso pasivo"], ["extra", "Prima o extraordinario"], ["otro", "Otro ingreso"]],
     gas: [["hogar", "Hogar", "verde"], ["alimentacion", "Alimentación", "verde"], ["transporte", "Transporte", "verde"], ["salud", "Salud", "verde"],
       ["educacion", "Educación de la familia", "verde"], ["familia", "Familia y cuidado", "verde"], ["deudas", "Deudas", "verde"],
       ["diversion", "Diversión", "amarilla"], ["compras", "Compras personales", "amarilla"], ["suscripciones", "Suscripciones", "amarilla"], ["hormiga", "Gastos hormiga", "amarilla"], ["otro", "Otro gasto", "amarilla"]],

@@ -12,7 +12,7 @@ enum EstiloBol {
         ("shopping_bag", "bag.fill"), ("shopping_cart", "cart.fill"), ("sports_esports", "gamecontroller.fill"), ("store", "storefront.fill"), ("subscriptions", "play.rectangle.fill"),
         ("trending_up", "chart.line.uptrend.xyaxis"), ("volunteer_activism", "hands.sparkles.fill"), ("water_drop", "drop.fill"), ("wifi", "wifi"), ("work", "briefcase.fill")]
     static let colores: [UInt32] = [0x6B2A1A, 0xA0522D, 0x86683A, 0x6B7A2F, 0x4C7A5A, 0x2F6B4A, 0x2F5D7C, 0x3E5868, 0x6A4A7E, 0x9C4A6B]
-    static let base: [String: String] = ["ing:trabajo": "work", "ing:negocio": "store", "ing:ventas": "payments", "ing:honorarios": "receipt_long", "ing:pasivo": "trending_up",
+    static let base: [String: String] = ["ing:trabajo": "work", "ing:negocio": "store", "ing:ventas": "payments", "ing:honorarios": "receipt_long", "ing:pasivo": "trending_up", "ing:extra": "celebration",
         "gas:hogar": "home", "gas:alimentacion": "shopping_cart", "gas:transporte": "directions_car", "gas:salud": "medical_services", "gas:educacion": "school", "gas:familia": "family_restroom",
         "gas:deudas": "credit_card", "gas:diversion": "celebration", "gas:compras": "shopping_bag", "gas:suscripciones": "subscriptions", "gas:hormiga": "coffee",
         "aho:emergencia": "savings", "aho:reserva": "receipt_long", "aho:meta": "flight", "aho:retiro": "account_balance", "inv:educacion": "school", "inv:negocio": "store",

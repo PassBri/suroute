@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Balance
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -63,7 +64,7 @@ fun TopesPlanPantalla(libro: Libro, plata: (Double) -> String, vm: CuentasViewMo
             val cuadra = kotlin.math.abs(r.queda) < maxOf(1000.0, r.recibes * 0.005)
             val cajas = listOf(
                 Triple(R.string.tpl_recibes, r.recibes, if (r.metaIng > 0) stringResource(R.string.tpl_recibes_meta) else if (r.promIng > 0) stringResource(R.string.tpl_recibes_prom, r.meses) else stringResource(R.string.tpl_recibes_va)),
-                Triple(R.string.tpl_topes, r.topes, if (sinTope > 0) stringResource(R.string.tpl_sin_tope, sinTope) else stringResource(R.string.tpl_todos)),
+                Triple(R.string.tpl_topes, r.topes, stringResource(R.string.tpl_con_tope, r.filas.size - sinTope) + (if (sinTope > 0) " · " + stringResource(R.string.tpl_sin_tope, sinTope) else "")),
                 Triple(R.string.tpl_metas, r.metas, stringResource(R.string.tpl_metas_sub)),
                 Triple(R.string.tpl_queda, r.queda, stringResource(if (cuadra) R.string.tpl_cuadra else if (r.queda < 0) R.string.tpl_pasado else R.string.tpl_destino)),
             )
@@ -82,11 +83,19 @@ fun TopesPlanPantalla(libro: Libro, plata: (Double) -> String, vm: CuentasViewMo
             Text(stringResource(R.string.tpl_proy, r.dia, r.diasMes, p(r.proyGastos), p(r.libre)), style = MaterialTheme.typography.bodyMedium)
             val pasan = r.filas.count { it.pasa }
             if (pasan > 0) Text(stringResource(R.string.tpl_pasan, pasan), style = MaterialTheme.typography.bodyMedium, color = cs.primary)
+            if (r.exceso > 0) Aviso(stringResource(R.string.tpl_aviso, p(r.exceso), r.pesados.map { "${nombreCategoria(Tipo.GAS, it.c)} (${p(it.tope)})" }.joinToString(", ")))
             Spacer(Modifier.height(8.dp))
             FilledTonalButton(onClick = { ajustar = true }) {
                 Icon(Icons.Filled.Balance, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.tpl_sugerir))
             }
         }
+        // Las primas y demás ingresos extraordinarios: aparte del sueldo, con una idea de reparto
+        if (r.extraMes > 0) RutaCard {
+            Text(stringResource(R.string.tpl_extra_t), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.tpl_extra_d, p(r.extraMes)), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.tpl_extra_sug, p(r.extraMes * 0.5), p(r.extraMes * 0.3), p(r.extraMes * 0.2)),
+                style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
+        } else if (r.posibleExtra > 0) RutaCard { Aviso(stringResource(R.string.tpl_extra_hint, p(r.posibleExtra))) }
         val ing = r.ingresos.filter { it.meta > 0 || it.prom > 0 || it.va > 0 }
         if (ing.isNotEmpty()) RutaCard {
             Text(stringResource(R.string.tpl_lo_recibes), style = MaterialTheme.typography.titleMedium)
@@ -121,6 +130,16 @@ fun TopesPlanPantalla(libro: Libro, plata: (Double) -> String, vm: CuentasViewMo
         }
     }
     if (ajustar) AjustarGastosDialogo(libro, plata, vm) { ajustar = false }
+}
+
+/** Un aviso con su ícono, sobre un fondo dorado suave. */
+@Composable
+private fun Aviso(texto: String) {
+    Row(Modifier.fillMaxWidth().padding(top = 8.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.5f)).padding(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Icon(Icons.Filled.Info, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+        Text(texto, style = MaterialTheme.typography.bodyMedium)
+    }
 }
 
 @Composable

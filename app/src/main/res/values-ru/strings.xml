@@ -4444,7 +4444,7 @@
     <string name="tpl_recibes_meta">ваша цель на месяц</string>
     <string name="tpl_recibes_prom">среднее за %1$d мес.</string>
     <string name="tpl_recibes_va">что поступило</string>
-    <string name="tpl_topes">Лимиты расходов</string>
+    <string name="tpl_topes">Сумма ваших лимитов</string>
     <string name="tpl_sin_tope">Карманы без лимита: %1$d</string>
     <string name="tpl_todos">у всех есть лимит</string>
     <string name="tpl_metas">Сбережения, инвестиции и помощь</string>
@@ -4469,4 +4469,11 @@
     <string name="tpl_programar">Задать лимиты</string>
     <string name="fuga_encontre_ayuda">Снимите отметку, если для вас это не утечка.</string>
     <string name="fuga_es">Это утечка</string>
+    <string name="cu_cat_ing_extra">Премия или разовый доход</string>
+    <string name="tpl_extra_t">Разовый доход этого месяца</string>
+    <string name="tpl_extra_d">Поступило %1$s премий или разового дохода. Это не зарплата: определите ему отдельное назначение.</string>
+    <string name="tpl_extra_sug">Идея: %1$s на самый дорогой долг, %2$s в резервный фонд и %3$s на цели.</string>
+    <string name="tpl_extra_hint">В этом месяце пришло на %1$s больше среднего. Это премия? Перенесите в карман «Премия или разовый доход», чтобы не считать её зарплатой.</string>
+    <string name="tpl_aviso">Ваши лимиты превышают обычный месячный доход на %1$s. Самые крупные: %2$s.</string>
+    <string name="tpl_con_tope">Карманы с лимитом: %1$d</string>
 </resources>

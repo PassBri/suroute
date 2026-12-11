@@ -4442,7 +4442,7 @@
     <string name="tpl_recibes_meta">your goal for the month</string>
     <string name="tpl_recibes_prom">average of %1$d months</string>
     <string name="tpl_recibes_va">what has come in</string>
-    <string name="tpl_topes">Spending limits</string>
+    <string name="tpl_topes">Sum of your limits</string>
     <string name="tpl_sin_tope">Pockets without a limit: %1$d</string>
     <string name="tpl_todos">all with a limit</string>
     <string name="tpl_metas">Saving, investing and giving</string>
@@ -4467,4 +4467,11 @@
     <string name="tpl_programar">Set my limits</string>
     <string name="fuga_encontre_ayuda">Untick any that isn\'t a leak for you.</string>
     <string name="fuga_es">It\'s a leak</string>
+    <string name="cu_cat_ing_extra">Bonus or one-off income</string>
+    <string name="tpl_extra_t">This month\'s one-off income</string>
+    <string name="tpl_extra_d">%1$s came in as bonuses or one-off income. It doesn\'t count as salary: give it its own job.</string>
+    <string name="tpl_extra_sug">One idea: %1$s to your most expensive debt, %2$s to your emergency fund and %3$s to your goals.</string>
+    <string name="tpl_extra_hint">%1$s more than your average came in this month. Is it a bonus? Move it to the «Bonus or one-off income» pocket so it doesn\'t count as salary.</string>
+    <string name="tpl_aviso">Your limits exceed what you receive in a normal month by %1$s. The heaviest: %2$s.</string>
+    <string name="tpl_con_tope">Pockets with a limit: %1$d</string>
 </resources>

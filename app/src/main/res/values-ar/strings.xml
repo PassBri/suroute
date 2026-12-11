@@ -4446,7 +4446,7 @@
     <string name="tpl_recibes_meta">هدفك للشهر</string>
     <string name="tpl_recibes_prom">متوسط %1$d أشهر</string>
     <string name="tpl_recibes_va">ما دخل</string>
-    <string name="tpl_topes">حدود الإنفاق</string>
+    <string name="tpl_topes">مجموع حدودك</string>
     <string name="tpl_sin_tope">جيوب بلا حد: %1$d</string>
     <string name="tpl_todos">كلها بحد</string>
     <string name="tpl_metas">الادخار والاستثمار والعطاء</string>
@@ -4471,4 +4471,11 @@
     <string name="tpl_programar">برمج حدودي</string>
     <string name="fuga_encontre_ayuda">أزل العلامة عمّا ليس تسربًا بالنسبة لك.</string>
     <string name="fuga_es">تسرّب</string>
+    <string name="cu_cat_ing_extra">مكافأة أو دخل استثنائي</string>
+    <string name="tpl_extra_t">الدخل الاستثنائي لهذا الشهر</string>
+    <string name="tpl_extra_d">دخل %1$s كمكافآت أو دخل استثنائي. ليس راتبًا: حدد له وجهة منفصلة.</string>
+    <string name="tpl_extra_sug">فكرة: %1$s لأغلى دين، و%2$s لصندوق الطوارئ، و%3$s لأهدافك.</string>
+    <string name="tpl_extra_hint">دخل هذا الشهر %1$s أكثر من متوسطك. هل هي مكافأة؟ انقلها إلى جيب «مكافأة أو دخل استثنائي» حتى لا تُحسب راتبًا.</string>
+    <string name="tpl_aviso">حدودك تتجاوز ما تتلقاه في شهر عادي بمقدار %1$s. الأثقل: %2$s.</string>
+    <string name="tpl_con_tope">جيوب بحد: %1$d</string>
 </resources>

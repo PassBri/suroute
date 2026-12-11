@@ -4442,7 +4442,7 @@
     <string name="tpl_recibes_meta">il tuo obiettivo del mese</string>
     <string name="tpl_recibes_prom">media di %1$d mesi</string>
     <string name="tpl_recibes_va">ciò che è entrato</string>
-    <string name="tpl_topes">Tetti di spesa</string>
+    <string name="tpl_topes">Somma dei tuoi tetti</string>
     <string name="tpl_sin_tope">Tasche senza tetto: %1$d</string>
     <string name="tpl_todos">tutte con tetto</string>
     <string name="tpl_metas">Risparmio, investimento e dono</string>
@@ -4467,4 +4467,11 @@
     <string name="tpl_programar">Programma i miei tetti</string>
     <string name="fuga_encontre_ayuda">Togli la spunta se per te non è una perdita.</string>
     <string name="fuga_es">È una perdita</string>
+    <string name="cu_cat_ing_extra">Premio o straordinario</string>
+    <string name="tpl_extra_t">Entrata straordinaria del mese</string>
+    <string name="tpl_extra_d">Sono entrati %1$s in premi o entrate straordinarie. Non sono stipendio: dagli una destinazione a parte.</string>
+    <string name="tpl_extra_sug">Un\'idea: %1$s al debito più caro, %2$s al fondo di emergenza e %3$s ai tuoi obiettivi.</string>
+    <string name="tpl_extra_hint">Questo mese sono entrati %1$s più della media. È un premio? Spostalo nella tasca «Premio o straordinario» perché non conti come stipendio.</string>
+    <string name="tpl_aviso">I tuoi tetti superano di %1$s ciò che ricevi in un mese normale. I più pesanti: %2$s.</string>
+    <string name="tpl_con_tope">Tasche con tetto: %1$d</string>
 </resources>

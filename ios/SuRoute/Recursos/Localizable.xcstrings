@@ -104095,6 +104095,83 @@
     }
    }
   },
+  "cu_cat_ing_extra": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مكافأة أو دخل استثنائي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prämie oder Sondereinkommen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bonus or one-off income"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prima o extraordinario"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prime ou exceptionnel"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बोनस या असाधारण आय"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Premio o straordinario"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "賞与・臨時収入"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "상여 또는 특별 수입"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bônus ou extraordinário"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Премия или разовый доход"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "奖金或额外收入"
+     }
+    }
+   }
+  },
   "cu_cat_ing_honorarios": {
    "extractionState": "manual",
    "localizations": {
@@ -321729,6 +321806,83 @@
     }
    }
   },
+  "tpl_aviso": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حدودك تتجاوز ما تتلقاه في شهر عادي بمقدار %1$@. الأثقل: %2$@."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Deine Grenzen liegen %1$@ über deinem normalen Monatseinkommen. Am schwersten: %2$@."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your limits exceed what you receive in a normal month by %1$@. The heaviest: %2$@."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tus topes superan lo que recibes en un mes normal en %1$@. Los que más pesan: %2$@."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tes plafonds dépassent ce que tu reçois un mois normal de %1$@. Les plus lourds : %2$@."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपकी सीमाएँ सामान्य महीने की आय से %1$@ ज़्यादा हैं। सबसे भारी: %2$@।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I tuoi tetti superano di %1$@ ciò che ricevi in un mese normale. I più pesanti: %2$@."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限の合計が通常月の収入を %1$@ 上回っています。大きいもの：%2$@。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한도가 평소 수입보다 %1$@ 많아요. 가장 큰 것: %2$@."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seus limites passam o que você recebe num mês normal em %1$@. Os que mais pesam: %2$@."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ваши лимиты превышают обычный месячный доход на %1$@. Самые крупные: %2$@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的上限比平常月收入高 %1$@。占比最大的：%2$@。"
+     }
+    }
+   }
+  },
   "tpl_ayuda": {
    "extractionState": "manual",
    "localizations": {
@@ -321879,6 +322033,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "你的支出口袋"
+     }
+    }
+   }
+  },
+  "tpl_con_tope": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جيوب بحد: %1$ld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Taschen mit Grenze: %1$ld"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pockets with a limit: %1$ld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bolsillos con tope: %1$ld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Poches avec plafond : %1$ld"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सीमा वाली जेबें: %1$ld"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tasche con tetto: %1$ld"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限ありのポケット：%1$ld"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한도 있는 주머니: %1$ld"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bolsos com limite: %1$ld"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Карманы с лимитом: %1$ld"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已设上限的口袋：%1$ld"
      }
     }
    }
@@ -322187,6 +322418,314 @@
      "stringUnit": {
       "state": "translated",
       "value": "本月"
+     }
+    }
+   }
+  },
+  "tpl_extra_d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "دخل %1$@ كمكافآت أو دخل استثنائي. ليس راتبًا: حدد له وجهة منفصلة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ kamen als Prämie oder Sondereinkommen. Das ist kein Gehalt: gib ihnen ein eigenes Ziel."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ came in as bonuses or one-off income. It doesn't count as salary: give it its own job."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Entraron %1$@ en primas o ingresos extraordinarios. No cuentan como sueldo: dales destino aparte."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ sont entrés en primes ou revenus exceptionnels. Ce n'est pas du salaire : donne-leur une place à part."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बोनस या असाधारण आय में %1$@ आए। यह वेतन नहीं है: इसकी अलग जगह तय करें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sono entrati %1$@ in premi o entrate straordinarie. Non sono stipendio: dagli una destinazione a parte."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "賞与・臨時収入が %1$@ 入りました。給料ではないので、別に行き先を決めましょう。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "상여·특별 수입 %1$@이 들어왔어요. 월급이 아니니 따로 용도를 정하세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Entraram %1$@ em bônus ou ingressos extraordinários. Não contam como salário: dê um destino à parte."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Поступило %1$@ премий или разового дохода. Это не зарплата: определите ему отдельное назначение."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "本月有 %1$@ 奖金或额外收入。它不算工资：请单独安排去处。"
+     }
+    }
+   }
+  },
+  "tpl_extra_hint": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "دخل هذا الشهر %1$@ أكثر من متوسطك. هل هي مكافأة؟ انقلها إلى جيب «مكافأة أو دخل استثنائي» حتى لا تُحسب راتبًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diesen Monat kamen %1$@ mehr als üblich. Eine Prämie? Verschieb sie in die Tasche «Prämie oder Sondereinkommen», damit sie nicht als Gehalt zählt."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ more than your average came in this month. Is it a bonus? Move it to the «Bonus or one-off income» pocket so it doesn't count as salary."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este mes entraron %1$@ más que tu promedio. ¿Es una prima? Cámbiala al bolsillo «Prima o extraordinario» para que no cuente como sueldo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce mois-ci, %1$@ de plus que ta moyenne sont entrés. C'est une prime ? Passe-la dans la poche « Prime ou exceptionnel » pour qu'elle ne compte pas comme salaire."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "इस महीने औसत से %1$@ ज़्यादा आए। क्या यह बोनस है? इसे «बोनस या असाधारण आय» जेब में डालें ताकि वेतन न गिना जाए।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Questo mese sono entrati %1$@ più della media. È un premio? Spostalo nella tasca «Premio o straordinario» perché non conti come stipendio."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今月は平均より %1$@ 多く入りました。賞与ですか？「賞与・臨時収入」に移すと給料として数えません。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이번 달 평균보다 %1$@ 더 들어왔어요. 상여인가요? «상여 또는 특별 수입» 주머니로 옮기면 월급으로 세지 않아요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este mês entraram %1$@ a mais que sua média. É um bônus? Mude para o bolso «Bônus ou extraordinário» para não contar como salário."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В этом месяце пришло на %1$@ больше среднего. Это премия? Перенесите в карман «Премия или разовый доход», чтобы не считать её зарплатой."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "本月收入比平均多 %1$@。是奖金吗？把它移到「奖金或额外收入」口袋，就不会算作工资。"
+     }
+    }
+   }
+  },
+  "tpl_extra_sug": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "فكرة: %1$@ لأغلى دين، و%2$@ لصندوق الطوارئ، و%3$@ لأهدافك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eine Idee: %1$@ in deine teuerste Schuld, %2$@ in deinen Notgroschen und %3$@ in deine Ziele."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One idea: %1$@ to your most expensive debt, %2$@ to your emergency fund and %3$@ to your goals."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Una idea: %1$@ a tu deuda más cara, %2$@ a tu fondo de emergencia y %3$@ a tus metas."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Une idée : %1$@ sur ta dette la plus chère, %2$@ à ton fonds d'urgence et %3$@ à tes objectifs."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "एक सुझाव: %1$@ सबसे महँगे कर्ज़ में, %2$@ आपात कोष में और %3$@ लक्ष्यों में।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un'idea: %1$@ al debito più caro, %2$@ al fondo di emergenza e %3$@ ai tuoi obiettivi."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "一案：%1$@ を一番高い借金に、%2$@ を緊急資金に、%3$@ を目標に。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "제안: %1$@은 가장 비싼 빚에, %2$@은 비상금에, %3$@은 목표에."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Uma ideia: %1$@ para sua dívida mais cara, %2$@ para sua reserva de emergência e %3$@ para suas metas."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Идея: %1$@ на самый дорогой долг, %2$@ в резервный фонд и %3$@ на цели."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "建议：%1$@ 还最贵的债，%2$@ 存应急金，%3$@ 投入目标。"
+     }
+    }
+   }
+  },
+  "tpl_extra_t": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الدخل الاستثنائي لهذا الشهر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sondereinkommen dieses Monats"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "This month's one-off income"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ingreso extraordinario de este mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Revenu exceptionnel de ce mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "इस महीने की असाधारण आय"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Entrata straordinaria del mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今月の臨時収入"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이번 달 특별 수입"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ingresso extraordinário deste mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Разовый доход этого месяца"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "本月额外收入"
      }
     }
    }
@@ -323814,73 +324353,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "حدود الإنفاق"
+      "value": "مجموع حدودك"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ausgabengrenzen"
+      "value": "Summe deiner Grenzen"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Spending limits"
+      "value": "Sum of your limits"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Topes de gastos"
+      "value": "Suma de tus topes"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Plafonds de dépenses"
+      "value": "Somme de tes plafonds"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "ख़र्च की सीमाएँ"
+      "value": "आपकी सीमाओं का जोड़"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tetti di spesa"
+      "value": "Somma dei tuoi tetti"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "支出の上限"
+      "value": "上限の合計"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "지출 한도"
+      "value": "한도 합계"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Limites de gastos"
+      "value": "Soma dos seus limites"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Лимиты расходов"
+      "value": "Сумма ваших лимитов"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "支出上限"
+      "value": "你的上限合计"
      }
     }
    }
