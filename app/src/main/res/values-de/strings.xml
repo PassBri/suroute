@@ -4291,4 +4291,24 @@
     <string name="p9_o_medir">Deinen Finanzgesundheitsindex von %1$d %% steigern</string>
     <string name="p9_o_medir0">Deinen Finanzgesundheitsindex haben</string>
     <string name="p9_i_medir">Diagnose dieses Monats ggü. vor 90 Tagen</string>
+    <string name="alb_ed_t">Foto bearbeiten</string>
+    <string name="alb_ed_d">Tippe oder ziehe auf den wichtigsten Teil (z. B. ein Gesicht): Er bleibt in jedem Zuschnitt sichtbar.</string>
+    <string name="alb_ed_acercar">Zoomen</string>
+    <string name="alb_ed_voltear">Spiegeln</string>
+    <string name="alb_ed_filtro">Filter</string>
+    <string name="alb_ed_ajustes">Anpassungen</string>
+    <string name="alb_ed_brillo">Helligkeit</string>
+    <string name="alb_ed_contraste">Kontrast</string>
+    <string name="alb_ed_saturacion">Sättigung</string>
+    <string name="alb_ed_calidez">Wärme</string>
+    <string name="alb_ed_original">Zurück zum Original</string>
+    <string name="alb_fl_">Original</string>
+    <string name="alb_fl_pelicula">Film</string>
+    <string name="alb_fl_calido">Warm</string>
+    <string name="alb_fl_fresco">Kühl</string>
+    <string name="alb_fl_suave">Sanft</string>
+    <string name="alb_fl_vivo">Lebendig</string>
+    <string name="alb_fl_byn">Schwarzweiß</string>
+    <string name="alb_fl_sepia">Sepia</string>
+    <string name="alb_fl_noche">Nacht</string>
 </resources>

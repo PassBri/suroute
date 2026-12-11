@@ -4291,4 +4291,24 @@
     <string name="p9_o_medir">재정 건강 지수를 %1$d%%에서 올리기</string>
     <string name="p9_o_medir0">재정 건강 지수 얻기</string>
     <string name="p9_i_medir">이번 달 진단과 90일 전 비교</string>
+    <string name="alb_ed_t">사진 편집</string>
+    <string name="alb_ed_d">가장 중요한 부분(얼굴 등)을 탭하거나 끌어요: 어떻게 잘려도 보여요.</string>
+    <string name="alb_ed_acercar">확대</string>
+    <string name="alb_ed_voltear">좌우 반전</string>
+    <string name="alb_ed_filtro">필터</string>
+    <string name="alb_ed_ajustes">조정</string>
+    <string name="alb_ed_brillo">밝기</string>
+    <string name="alb_ed_contraste">대비</string>
+    <string name="alb_ed_saturacion">채도</string>
+    <string name="alb_ed_calidez">따뜻함</string>
+    <string name="alb_ed_original">원본으로</string>
+    <string name="alb_fl_">원본</string>
+    <string name="alb_fl_pelicula">필름</string>
+    <string name="alb_fl_calido">따뜻하게</string>
+    <string name="alb_fl_fresco">시원하게</string>
+    <string name="alb_fl_suave">부드럽게</string>
+    <string name="alb_fl_vivo">선명하게</string>
+    <string name="alb_fl_byn">흑백</string>
+    <string name="alb_fl_sepia">세피아</string>
+    <string name="alb_fl_noche">밤</string>
 </resources>

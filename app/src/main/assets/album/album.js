@@ -29,11 +29,36 @@
   /* ---------- Las piezas de cada página ---------- */
   var MARCA = '<svg class="marca-sr" viewBox="0 0 100 100" aria-hidden="true"><path d="M41.45 85.53A38 38 0 1 1 58.55 85.53" fill="none" stroke="var(--lacre)" stroke-width="2.7"/><circle cx="50" cy="86.50" r="3.7" fill="var(--lacre)"/></svg>';
   var MONTANA = '<svg class="medallon" viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="albclip"><circle cx="100" cy="96" r="70"/></clipPath></defs><circle cx="100" cy="96" r="70" fill="var(--hoja-clara)"/><g clip-path="url(#albclip)"><path d="M26 140 L72 84 L90 104 L118 66 L176 140 L176 200 L26 200Z" fill="var(--monte)"/><path d="M110 77 L118 66 L126 78 Z" fill="var(--hoja-clara)"/><circle cx="142" cy="70" r="9" fill="var(--sol)"/><rect x="0" y="140" width="200" height="60" fill="var(--hoja-clara)" opacity=".55"/></g><path d="M82.9 171.06 A76 76 0 1 1 117.1 171.06" fill="none" stroke="var(--lacre)" stroke-width="2.4"/><circle cx="100" cy="173" r="5.2" fill="var(--lacre)"/></svg>';
+  /* La edición de cada foto (la misma en la web, Android e iPhone): fl, el filtro; br, ct, sa y ca, brillo, contraste,
+     saturación y calidez (−50 a 50); z, el acercamiento (100 a 300 %); vo, volteada. Todo con CSS: la foto original no cambia. */
+  var FILTROS = { pelicula: "contrast(1.06) saturate(.82) sepia(.14) brightness(1.02)", byn: "grayscale(1) contrast(1.12)", calido: "sepia(.22) saturate(1.12) brightness(1.02)",
+    fresco: "saturate(.9) hue-rotate(-10deg) brightness(1.04)", suave: "contrast(.88) brightness(1.07) saturate(.88)", vivo: "saturate(1.3) contrast(1.08)",
+    sepia: "sepia(.75) contrast(.95) brightness(1.02)", noche: "grayscale(.35) contrast(1.15) brightness(.92)" };
+  function num(v, a, b, d) { v = +v; return isFinite(v) && v !== null ? Math.max(a, Math.min(b, v)) : d; }
+  function filtroFoto(f) {
+    var x = [], br = num(f.br, -50, 50, 0), ct = num(f.ct, -50, 50, 0), sa = num(f.sa, -50, 50, 0), ca = num(f.ca, -50, 50, 0);
+    if (f.fl && FILTROS[f.fl]) x.push(FILTROS[f.fl]);
+    if (br) x.push("brightness(" + (1 + br / 100) + ")");
+    if (ct) x.push("contrast(" + (1 + ct / 100) + ")");
+    if (sa) x.push("saturate(" + (1 + sa / 100) + ")");
+    if (ca > 0) x.push("sepia(" + (ca / 160) + ") saturate(" + (1 + ca / 300) + ")");
+    if (ca < 0) x.push("hue-rotate(" + (ca / 4) + "deg) saturate(" + (1 + ca / 400) + ")");
+    return x.join(" ");
+  }
+  function estiloFoto(f) {
+    var fx = num(f.fx, 0, 100, 50), fy = num(f.fy, 0, 100, 50), z = num(f.z, 100, 300, 100), e = [];
+    if (f.fx != null || f.fy != null) e.push("object-position:" + fx + "% " + fy + "%");
+    // Acercar alrededor del punto importante; voltear alrededor del centro (después de voltear, el punto queda en 100 − fx)
+    if (f.vo) e.push("transform-origin:0 0;transform:translate(" + (100 - fx) + "%," + fy + "%) scale(" + z / 100 + ") translate(" + (fx - 100) + "%," + (-fy) + "%) translate(50%,0) scaleX(-1) translate(-50%,0)");
+    else if (z > 100) e.push("transform:scale(" + z / 100 + ");transform-origin:" + fx + "% " + fy + "%");
+    var fl = filtroFoto(f); if (fl) e.push("filter:" + fl);
+    return e.join(";");
+  }
   function foto(f, clase) {
     if (!f) return "";
-    // El encuadre: el punto que la persona eligió (fx, fy en %) queda a la vista cuando la foto se recorta
-    var pos = f.fx != null || f.fy != null ? ' style="object-position:' + Math.max(0, Math.min(100, isFinite(+f.fx) && f.fx !== null ? +f.fx : 50)) + "% " + Math.max(0, Math.min(100, isFinite(+f.fy) && f.fy !== null ? +f.fy : 50)) + '%"' : "";
-    return '<div class="ft ' + (clase || "") + '"><img src="' + esc(f.src) + '" alt="" decoding="sync"' + pos + "></div>";
+    // El encuadre: el punto que la persona eligió (fx, fy en %) queda a la vista cuando la foto se recorta; y su edición
+    var st = estiloFoto(f);
+    return '<div class="ft ' + (clase || "") + '"><img src="' + esc(f.src) + '" alt="" decoding="sync"' + (st ? ' style="' + st + '"' : "") + "></div>";
   }
   function pag(tipo, cuerpo, extra) { return { tipo: tipo, html: '<section class="pg pg-' + tipo + (extra ? " " + extra : "") + '">' + cuerpo + "</section>" }; }
   /** La ficha de un recuerdo, como una entrada de bitácora: el título manda; fecha y lugar en voz baja; la nota para leer */
@@ -2571,5 +2596,5 @@
       "</body></html>";
   }
 
-  raiz.AlbumSR = { DISENOS: DISENOS, FORMATOS: FORMATOS, paginas: paginas, ordenar: ordenar, calidad: calidad, documento: documento, css: CSS, version: 1 };
+  raiz.AlbumSR = { DISENOS: DISENOS, FORMATOS: FORMATOS, FILTROS: FILTROS, estiloFoto: estiloFoto, filtroFoto: filtroFoto, paginas: paginas, ordenar: ordenar, calidad: calidad, documento: documento, css: CSS, version: 2 };
 })(typeof window !== "undefined" ? window : this);

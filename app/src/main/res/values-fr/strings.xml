@@ -4291,4 +4291,24 @@
     <string name="p9_o_medir">Faire monter ton indice de santé financière depuis %1$d %%</string>
     <string name="p9_o_medir0">Obtenir ton indice de santé financière</string>
     <string name="p9_i_medir">Diagnostic de ce mois face à celui d\'il y a 90 jours</string>
+    <string name="alb_ed_t">Modifier la photo</string>
+    <string name="alb_ed_d">Touche ou fais glisser sur la partie la plus importante (un visage, par exemple) : elle reste visible dans chaque recadrage.</string>
+    <string name="alb_ed_acercar">Zoom</string>
+    <string name="alb_ed_voltear">Retourner</string>
+    <string name="alb_ed_filtro">Filtre</string>
+    <string name="alb_ed_ajustes">Réglages</string>
+    <string name="alb_ed_brillo">Luminosité</string>
+    <string name="alb_ed_contraste">Contraste</string>
+    <string name="alb_ed_saturacion">Saturation</string>
+    <string name="alb_ed_calidez">Chaleur</string>
+    <string name="alb_ed_original">Revenir à l\'original</string>
+    <string name="alb_fl_">Original</string>
+    <string name="alb_fl_pelicula">Pellicule</string>
+    <string name="alb_fl_calido">Chaud</string>
+    <string name="alb_fl_fresco">Frais</string>
+    <string name="alb_fl_suave">Doux</string>
+    <string name="alb_fl_vivo">Vif</string>
+    <string name="alb_fl_byn">Noir et blanc</string>
+    <string name="alb_fl_sepia">Sépia</string>
+    <string name="alb_fl_noche">Nuit</string>
 </resources>

@@ -116,7 +116,7 @@
     const pintarFotos = () => {
       caja.innerHTML = fotos.map((f, i) => `<div class="alb-mini${i === 0 ? " principal" : ""}"><button type="button" data-principal="${i}" aria-label="${i === 0 ? "Foto principal" : "Hacer principal"}"><img data-alb-ruta="${esc(f.r)}" alt=""></button>
         <button type="button" class="alb-mini-x" data-quitar="${i}" aria-label="Quitar foto">${ic("cerrar")}</button>
-        <button type="button" class="alb-mini-enc" data-encuadre="${i}" aria-label="Elegir el encuadre" title="Encuadre">${ic("ampliar")}</button>${Math.max(f.w, f.h) < 1200 ? `<span class="alb-baja" title="Se verá suave si se imprime grande">Baja</span>` : ""}</div>`).join("") || `<p class="suave" style="margin:0">Aún no hay fotos.</p>`;
+        <button type="button" class="alb-mini-enc" data-encuadre="${i}" aria-label="Editar la foto" title="Editar foto">${ic("ampliar")}</button>${Math.max(f.w, f.h) < 1200 ? `<span class="alb-baja" title="Se verá suave si se imprime grande">Baja</span>` : ""}</div>`).join("") || `<p class="suave" style="margin:0">Aún no hay fotos.</p>`;
       hidratar(caja);
     };
     caja.addEventListener("click", e => {
@@ -160,22 +160,52 @@
     });
     document.body.append(d); pintarFotos(); d.showModal();
   }
-  /** El encuadre: tocar (o arrastrar) la parte más importante de la foto; las vistas muestran cómo se recorta */
+  /** Lo que el motor necesita de la edición de una foto (igual que en las apps). */
+  const CAMPOS_ED = ["fx", "fy", "z", "vo", "fl", "br", "ct", "sa", "ca"];
+  function edicion(f) { const o = {}; CAMPOS_ED.forEach(k => { if (f[k] != null && f[k] !== "" && f[k] !== 0 && f[k] !== false) o[k] = f[k]; }); if (f.fx === 0) o.fx = 0; if (f.fy === 0) o.fy = 0; return o; }
+  const NOMBRES_FILTRO = [["", "Original"], ["pelicula", "Película"], ["calido", "Cálido"], ["fresco", "Fresco"], ["suave", "Suave"], ["vivo", "Vivo"], ["byn", "Blanco y negro"], ["sepia", "Sepia"], ["noche", "Noche"]];
+  const AJUSTES = [["br", "Brillo"], ["ct", "Contraste"], ["sa", "Saturación"], ["ca", "Calidez"]];
+  /**
+   * El editor de cada foto: el encuadre (tocar o arrastrar la parte más importante), acercar, voltear, un filtro y
+   * los ajustes de brillo, contraste, saturación y calidez. Se ve en vivo en los tres recortes del álbum. La foto
+   * original no cambia: el motor aplica la edición al armar la vista previa y el PDF.
+   */
   function encuadre(f, listo) {
-    let fx = f.fx ?? 50, fy = f.fy ?? 50;
-    const d = document.createElement("dialog"); d.className = "dlg-inf dlg-alb dlg-enc";
-    d.innerHTML = `<form method="dialog" class="alb-form"><h3>Encuadre</h3><p class="suave">Toca la parte más importante de la foto (una cara, por ejemplo). Al recortarla para el álbum, esa parte queda a la vista.</p>
-      <div class="enc-foto"><span class="enc-marco"><img data-alb-ruta="${esc(f.r)}" alt="Foto para encuadrar" draggable="false"><i class="enc-punto"></i></span></div>
-      <div class="enc-vistas"><span><img data-alb-ruta="${esc(f.r)}" alt=""><small>Cuadrada</small></span><span class="ancha"><img data-alb-ruta="${esc(f.r)}" alt=""><small>Horizontal</small></span><span class="alta"><img data-alb-ruta="${esc(f.r)}" alt=""><small>Vertical</small></span></div>
-      <div class="botones"><button class="btn" value="centro" type="submit" style="margin-right:auto">Al centro</button><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit">Listo</button></div></form>`;
+    const e = { fx: f.fx ?? 50, fy: f.fy ?? 50, z: f.z || 100, vo: !!f.vo, fl: f.fl || "", br: f.br || 0, ct: f.ct || 0, sa: f.sa || 0, ca: f.ca || 0 };
+    const d = document.createElement("dialog"); d.className = "dlg-inf dlg-alb dlg-enc dlg-ed";
+    d.innerHTML = `<form method="dialog" class="alb-form"><h3>Editar foto</h3>
+      <div class="ed-cuerpo"><div class="ed-lienzo">
+        <div class="enc-foto"><span class="enc-marco"><img data-alb-ruta="${esc(f.r)}" alt="Foto para editar" draggable="false"><i class="enc-punto"></i></span></div>
+        <p class="suave ed-ayuda">Toca o arrastra sobre la parte más importante (una cara, por ejemplo): queda a la vista en cualquier recorte.</p>
+        <div class="enc-vistas"><span><i class="ven"><img data-alb-ruta="${esc(f.r)}" alt=""></i><small>Cuadrada</small></span><span class="ancha"><i class="ven"><img data-alb-ruta="${esc(f.r)}" alt=""></i><small>Horizontal</small></span><span class="alta"><i class="ven"><img data-alb-ruta="${esc(f.r)}" alt=""></i><small>Vertical</small></span></div>
+      </div><div class="ed-panel">
+        <div class="ed-fila"><label class="ed-rango"><span>Acercar <output data-o="z"></output></span><input type="range" min="100" max="300" step="5" data-k="z" value="${e.z}"></label>
+          <button type="button" class="btn mini" data-voltear aria-pressed="${e.vo}">${ic("repetir") || ""} Voltear</button></div>
+        <h4>Filtro</h4><div class="ed-filtros" role="radiogroup" aria-label="Filtro">${NOMBRES_FILTRO.map(([k, n]) => `<button type="button" role="radio" aria-checked="${e.fl === k}" data-fl="${k}"><img data-alb-ruta="${esc(f.r)}" alt=""><span>${n}</span></button>`).join("")}</div>
+        <h4>Ajustes</h4>${AJUSTES.map(([k, n]) => `<label class="ed-rango"><span>${n} <output data-o="${k}"></output></span><input type="range" min="-50" max="50" step="1" data-k="${k}" value="${e[k]}"></label>`).join("")}
+      </div></div>
+      <div class="botones"><button class="btn" value="original" type="submit" style="margin-right:auto">Volver al original</button><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit">Listo</button></div></form>`;
     const caja = d.querySelector(".enc-marco"), punto = d.querySelector(".enc-punto");
-    const pintar = () => { punto.style.left = fx + "%"; punto.style.top = fy + "%"; d.querySelectorAll(".enc-vistas img").forEach(i => { i.style.objectPosition = `${fx}% ${fy}%`; }); };
-    const mover = e => { const r = caja.querySelector("img").getBoundingClientRect(); fx = Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * 100); fy = Math.round(Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) * 100); pintar(); };
-    caja.addEventListener("pointerdown", e => { caja.setPointerCapture(e.pointerId); mover(e); });
-    caja.addEventListener("pointermove", e => { if (e.buttons) mover(e); });
+    const pintar = () => {
+      const st = window.AlbumSR ? AlbumSR.estiloFoto({ ...e, fx: e.fx, fy: e.fy }) : `object-position:${e.fx}% ${e.fy}%`;
+      punto.style.left = e.fx + "%"; punto.style.top = e.fy + "%";
+      d.querySelectorAll(".enc-vistas img").forEach(i => { i.style.cssText = st + ";object-position:" + e.fx + "% " + e.fy + "%"; });
+      const fl = window.AlbumSR ? AlbumSR.filtroFoto(e) : ""; caja.querySelector("img").style.filter = fl; caja.querySelector("img").style.transform = e.vo ? "scaleX(-1)" : "";
+      d.querySelectorAll("[data-fl]").forEach(b => { b.setAttribute("aria-checked", b.dataset.fl === e.fl); b.querySelector("img").style.filter = window.AlbumSR ? AlbumSR.filtroFoto({ fl: b.dataset.fl }) : ""; });
+      d.querySelectorAll("[data-o]").forEach(o => { const v = e[o.dataset.o]; o.textContent = o.dataset.o === "z" ? v + " %" : (v > 0 ? "+" : "") + v; });
+      d.querySelector("[data-voltear]").setAttribute("aria-pressed", e.vo);
+    };
+    const mover = ev => { const r = caja.querySelector("img").getBoundingClientRect(); let x = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)); if (e.vo) x = 1 - x; e.fx = Math.round(x * 100); e.fy = Math.round(Math.max(0, Math.min(1, (ev.clientY - r.top) / r.height)) * 100); pintar(); };
+    caja.addEventListener("pointerdown", ev => { caja.setPointerCapture(ev.pointerId); mover(ev); });
+    caja.addEventListener("pointermove", ev => { if (ev.buttons) mover(ev); });
+    d.addEventListener("input", ev => { const k = ev.target.dataset?.k; if (k) { e[k] = Number(ev.target.value); pintar(); } });
+    d.addEventListener("click", ev => {
+      const b = ev.target.closest("[data-fl]"); if (b) { e.fl = b.dataset.fl; pintar(); return; }
+      if (ev.target.closest("[data-voltear]")) { e.vo = !e.vo; pintar(); }
+    });
     d.addEventListener("close", () => {
-      if (d.returnValue === "ok") listo({ ...f, fx, fy });
-      else if (d.returnValue === "centro") { const x = { ...f }; delete x.fx; delete x.fy; listo(x); }
+      if (d.returnValue === "ok") { const x = { ...f }; CAMPOS_ED.forEach(k => delete x[k]); Object.assign(x, edicion(e)); if (e.fx === 50 && e.fy === 50) { delete x.fx; delete x.fy; } listo(x); }
+      else if (d.returnValue === "original") { const x = { ...f }; CAMPOS_ED.forEach(k => delete x[k]); listo(x); }
       d.remove();
     });
     document.body.append(d); pintar(); hidratar(d); d.showModal();
@@ -455,7 +485,7 @@
     const rutas = rs.flatMap(r => (r.fotos || []).map(f => f.r)).concat(c.tapa ? [c.tapa] : []), us = await urlsDe(rutas), u = {};
     rutas.forEach((r, i) => { u[r] = us[i]; });
     const lista = rs.map(r => ({ id: r.id, fecha: r.f, fin: r.h, ocasion: r.o, titulo: r.t, nota: r.n, lugar: r.l, viaje: esViaje ? null : r.v, ly: r.ly, media: r.m, diseno: r.dz,
-      fotos: (r.fotos || []).filter(f => u[f.r] && !exf.has(f.r)).map(f => ({ src: u[f.r], w: f.w, h: f.h, fx: f.fx, fy: f.fy })) }));
+      fotos: (r.fotos || []).filter(f => u[f.r] && !exf.has(f.r)).map(f => ({ ...edicion(f), src: u[f.r], w: f.w, h: f.h })) }));
     const aps = aportesDe(alc).filter(x => !ex.has(x.id) && enRango(x.f));
     if (aps.length) {
       const ru = aps.flatMap(x => x.fotos.map(f => f.r)), uu = await urlsDe(ru);
@@ -474,7 +504,7 @@
       }
     }
     const nombre = (c.per || p.nombre || "").split(" ")[0];
-    const tapa = c.tapa && u[c.tapa] ? (() => { const r = rs.flatMap(x => x.fotos || []).find(f => f.r === c.tapa); return { src: u[c.tapa], w: r?.w, h: r?.h, fx: r?.fx, fy: r?.fy }; })() : null;
+    const tapa = c.tapa && u[c.tapa] ? (() => { const r = rs.flatMap(x => x.fotos || []).find(f => f.r === c.tapa); return { ...edicion(r || {}), src: u[c.tapa], w: r?.w, h: r?.h }; })() : null;
     return {
       diseno: c.d || (esViaje ? "EXPEDICION" : "ANTIGUO"), formato: c.fo || "CUADRADO", logo: await logoSR(), idioma: "es", soloViaje: esViaje, portadaFoto: tapa,
       titulo: c.ti || (esViaje || tema ? nombreAlc(alc) : nombre ? `El ascenso de ${nombre}` : `Mi ascenso ${alc}`),

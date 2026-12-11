@@ -1,5 +1,10 @@
 package com.rutaalacima.app.ui.album
 
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.material.icons.filled.Flip
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -187,8 +192,30 @@ import kotlin.math.roundToInt
  * "album" (<cuenta>/alb-…jpg) o, sin cuenta, en el teléfono ("local:alb-…jpg").
  */
 
-/** Una foto del álbum; fx y fy (0–100) son el punto que queda a la vista al recortarla (el encuadre) */
-data class FotoAlb(val r: String, val w: Int, val h: Int, val fx: Int? = null, val fy: Int? = null)
+/**
+ * Una foto del álbum; fx y fy (0–100) son el punto que queda a la vista al recortarla (el encuadre). Su edición, igual
+ * que la web: z, acercar (100–300 %); vo, volteada; fl, el filtro; br, ct, sa y ca, brillo, contraste, saturación y
+ * calidez (−50 a 50). La foto original no cambia: el motor del álbum aplica la edición.
+ */
+data class FotoAlb(val r: String, val w: Int, val h: Int, val fx: Int? = null, val fy: Int? = null,
+                   val z: Int = 100, val vo: Boolean = false, val fl: String = "", val br: Int = 0, val ct: Int = 0, val sa: Int = 0, val ca: Int = 0) {
+    /** Los campos de la edición que no están en su valor de siempre (para el JSON del recuerdo y del motor). */
+    fun edicion(o: kotlinx.serialization.json.JsonObjectBuilder) {
+        fx?.let { o.put("fx", it) }; fy?.let { o.put("fy", it) }
+        if (z > 100) o.put("z", z); if (vo) o.put("vo", true); if (fl.isNotEmpty()) o.put("fl", fl)
+        listOf("br" to br, "ct" to ct, "sa" to sa, "ca" to ca).forEach { (k, v) -> if (v != 0) o.put(k, v) }
+    }
+    val editada get() = z > 100 || vo || fl.isNotEmpty() || br != 0 || ct != 0 || sa != 0 || ca != 0
+    fun sinEdicion() = copy(fx = null, fy = null, z = 100, vo = false, fl = "", br = 0, ct = 0, sa = 0, ca = 0)
+    companion object {
+        fun de(it: JsonObject): FotoAlb? {
+            fun i(k: String) = it[k]?.jsonPrimitive?.intOrNull
+            return FotoAlb(it["r"]?.jsonPrimitive?.contentOrNull ?: return null, i("w") ?: 0, i("h") ?: 0, i("fx"), i("fy"),
+                (i("z") ?: 100).coerceIn(100, 300), it["vo"]?.jsonPrimitive?.booleanOrNull == true, it["fl"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+                (i("br") ?: 0).coerceIn(-50, 50), (i("ct") ?: 0).coerceIn(-50, 50), (i("sa") ?: 0).coerceIn(-50, 50), (i("ca") ?: 0).coerceIn(-50, 50))
+        }
+    }
+}
 data class Recuerdo(
     val id: String, val f: String, val h: String = "", val o: String = "", val t: String = "", val l: String = "",
     val v: String = "", val p: String = "", val n: String = "", val ly: String = "", val c: Long = 0, val fotos: List<FotoAlb> = emptyList(),
@@ -200,14 +227,14 @@ data class Recuerdo(
     fun json(): String = buildJsonObject {
         put("f", f); put("c", c)
         listOf("h" to h, "o" to o, "t" to t, "l" to l, "v" to v, "p" to p, "n" to n, "ly" to ly, "m" to m, "dz" to dz).forEach { (k, x) -> if (x.isNotBlank() && !(k == "ly" && x == "AUTO")) put(k, x.trim()) }
-        put("fotos", buildJsonArray { fotos.forEach { add(buildJsonObject { put("r", it.r); put("w", it.w); put("h", it.h); it.fx?.let { x -> put("fx", x) }; it.fy?.let { y -> put("fy", y) } }) } })
+        put("fotos", buildJsonArray { fotos.forEach { add(buildJsonObject { put("r", it.r); put("w", it.w); put("h", it.h); it.edicion(this) }) } })
     }.toString()
     val personas get() = p.split(',').map { it.trim() }.filter { it.isNotEmpty() }
     companion object {
         fun de(id: String, valor: String): Recuerdo? = runCatching {
             val o = Json.parseToJsonElement(valor).jsonObject
             fun s(k: String) = o[k]?.jsonPrimitive?.contentOrNull.orEmpty()
-            val fotos = (o["fotos"] as? JsonArray)?.mapNotNull { e -> (e as? JsonObject)?.let { FotoAlb(it["r"]?.jsonPrimitive?.contentOrNull ?: return@let null, it["w"]?.jsonPrimitive?.intOrNull ?: 0, it["h"]?.jsonPrimitive?.intOrNull ?: 0, it["fx"]?.jsonPrimitive?.intOrNull, it["fy"]?.jsonPrimitive?.intOrNull) } } ?: emptyList()
+            val fotos = (o["fotos"] as? JsonArray)?.mapNotNull { e -> (e as? JsonObject)?.let { FotoAlb.de(it) } } ?: emptyList()
             Recuerdo(id, s("f"), s("h"), s("o"), s("t"), s("l"), s("v"), s("p"), s("n"), s("ly"), o["c"]?.jsonPrimitive?.longOrNull ?: 0, fotos, s("m"), s("dz"))
         }.getOrNull()?.takeIf { it.f.isNotBlank() }
     }
@@ -432,7 +459,7 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
                 add(buildJsonObject {
                     put("id", r.id); put("fecha", r.f); if (r.h.isNotBlank()) put("fin", r.h); put("ocasion", r.o); put("titulo", r.t); put("nota", r.n); put("lugar", r.l)
                     if (!esViaje && r.v.isNotBlank()) put("viaje", r.v); if (r.ly.isNotBlank()) put("ly", r.ly); if (r.m.isNotBlank()) put("media", r.m); if (r.dz.isNotBlank()) put("diseno", r.dz)
-                    put("fotos", buildJsonArray { r.fotos.filter { it.r !in exf }.forEach { f -> todosLosArchivos[f.r]?.let { add(buildJsonObject { put("src", Uri.fromFile(it).toString()); put("w", f.w); put("h", f.h); f.fx?.let { x -> put("fx", x) }; f.fy?.let { y -> put("fy", y) } }) } } })
+                    put("fotos", buildJsonArray { r.fotos.filter { it.r !in exf }.forEach { f -> todosLosArchivos[f.r]?.let { add(buildJsonObject { put("src", Uri.fromFile(it).toString()); put("w", f.w); put("h", f.h); f.edicion(this) }) } } })
                 })
             }
             aportesDe(alc).filter { it.id !in ex && enRango(it.f) }.forEach { r ->
@@ -452,7 +479,7 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
                 })
             }
         }
-        val tapa = s("tapa").takeIf { it.isNotBlank() }?.let { r -> asegurar(r)?.let { file -> rs.flatMap { it.fotos }.firstOrNull { it.r == r }?.let { f -> buildJsonObject { put("src", Uri.fromFile(file).toString()); put("w", f.w); put("h", f.h); f.fx?.let { x -> put("fx", x) }; f.fy?.let { y -> put("fy", y) } } } } }
+        val tapa = s("tapa").takeIf { it.isNotBlank() }?.let { r -> asegurar(r)?.let { file -> rs.flatMap { it.fotos }.firstOrNull { it.r == r }?.let { f -> buildJsonObject { put("src", Uri.fromFile(file).toString()); put("w", f.w); put("h", f.h); f.edicion(this) } } } }
         val nom = per.ifBlank { nombre.value }.substringBefore(' ')
         val tx = buildJsonObject {
             put("ocasiones", buildJsonObject { OCASIONES.filter { it.first.isNotBlank() }.forEach { (k, id) -> put(k, ctx.getString(id)) } })
@@ -1264,44 +1291,122 @@ fun HojaTema(vm: AlbumViewModel, alc: String?, onListo: (String?) -> Unit, onQui
     }
 }
 
-/* ======================================================================== Encuadre */
-/** Tocar (o arrastrar) la parte más importante de la foto; las vistas muestran cómo se recorta en el álbum */
+/* ======================================================================== Editor de fotos */
+/** Los filtros del editor (los mismos nombres que el motor del álbum, assets/album/album.js). */
+val FILTROS_ALB = listOf("", "pelicula", "calido", "fresco", "suave", "vivo", "byn", "sepia", "noche")
+
+/**
+ * La edición como matriz de color, para ver la foto como saldrá en el álbum (el motor usa los mismos filtros de CSS).
+ * Cada paso es una matriz 4×5 de Android: brillo, contraste, saturación, sepia y un toque frío o cálido.
+ */
+fun matrizEdicion(f: FotoAlb): androidx.compose.ui.graphics.ColorMatrix {
+    val m = androidx.compose.ui.graphics.ColorMatrix()
+    fun por(o: FloatArray) { m.timesAssign(androidx.compose.ui.graphics.ColorMatrix(o)) }
+    fun brillo(b: Float) = por(floatArrayOf(b, 0f, 0f, 0f, 0f, 0f, b, 0f, 0f, 0f, 0f, 0f, b, 0f, 0f, 0f, 0f, 0f, 1f, 0f))
+    fun contraste(c: Float) { val t = 127.5f * (1 - c); por(floatArrayOf(c, 0f, 0f, 0f, t, 0f, c, 0f, 0f, t, 0f, 0f, c, 0f, t, 0f, 0f, 0f, 1f, 0f)) }
+    fun saturar(s: Float) { m.timesAssign(androidx.compose.ui.graphics.ColorMatrix().apply { setToSaturation(s) }) }
+    fun sepia(a: Float) { val k = 1 - a; por(floatArrayOf(.393f * a + k, .769f * a, .189f * a, 0f, 0f, .349f * a, .686f * a + k, .168f * a, 0f, 0f, .272f * a, .534f * a, .131f * a + k, 0f, 0f, 0f, 0f, 0f, 1f, 0f)) }
+    fun frio(a: Float) = por(floatArrayOf(1 - a * .5f, 0f, 0f, 0f, 0f, 0f, 1f, 0f, 0f, 0f, 0f, 0f, 1 + a * .6f, 0f, 0f, 0f, 0f, 0f, 1f, 0f))
+    when (f.fl) {
+        "pelicula" -> { contraste(1.06f); saturar(.82f); sepia(.14f); brillo(1.02f) }
+        "byn" -> { saturar(0f); contraste(1.12f) }
+        "calido" -> { sepia(.22f); saturar(1.12f); brillo(1.02f) }
+        "fresco" -> { saturar(.9f); frio(.1f); brillo(1.04f) }
+        "suave" -> { contraste(.88f); brillo(1.07f); saturar(.88f) }
+        "vivo" -> { saturar(1.3f); contraste(1.08f) }
+        "sepia" -> { sepia(.75f); contraste(.95f); brillo(1.02f) }
+        "noche" -> { saturar(.65f); contraste(1.15f); brillo(.92f) }
+    }
+    if (f.br != 0) brillo(1 + f.br / 100f)
+    if (f.ct != 0) contraste(1 + f.ct / 100f)
+    if (f.sa != 0) saturar(1 + f.sa / 100f)
+    if (f.ca > 0) { sepia(f.ca / 160f); saturar(1 + f.ca / 300f) }
+    if (f.ca < 0) frio(-f.ca / 100f)
+    return m
+}
+
+/** Una foto recortada como en el álbum: el encuadre, acercar alrededor del punto importante y voltear. */
+@Composable
+fun FotoEditada(archivo: File?, f: FotoAlb, modifier: Modifier = Modifier) {
+    val fx = (f.fx ?: 50) / 100f; val fy = (f.fy ?: 50) / 100f; val z = f.z / 100f
+    Box(modifier.clip(RoundedCornerShape(6.dp))) {
+        archivo?.let {
+            AsyncImage(it, null, Modifier.fillMaxSize().graphicsLayer {
+                scaleX = z * (if (f.vo) -1 else 1); scaleY = z
+                transformOrigin = androidx.compose.ui.graphics.TransformOrigin(if (f.vo) 1 - fx else fx, fy)
+            }, contentScale = ContentScale.Crop, alignment = androidx.compose.ui.BiasAlignment(fx * 2 - 1, fy * 2 - 1),
+                colorFilter = if (f.editada) androidx.compose.ui.graphics.ColorFilter.colorMatrix(matrizEdicion(f)) else null)
+        }
+    }
+}
+
+/**
+ * El editor de cada foto (igual que la web): tocar o arrastrar la parte más importante, acercar, voltear, un filtro y los
+ * ajustes de brillo, contraste, saturación y calidez. Las vistas muestran cómo se recorta en el álbum.
+ */
 @Composable
 fun DialogoEncuadre(vm: AlbumViewModel, f: FotoAlb, onListo: (FotoAlb) -> Unit, onCancelar: () -> Unit) {
-    var fx by remember { mutableStateOf(f.fx ?: 50) }
-    var fy by remember { mutableStateOf(f.fy ?: 50) }
+    var e by remember { mutableStateOf(f.copy(fx = f.fx ?: 50, fy = f.fy ?: 50)) }
     val archivo by produceState<File?>(null, f.r) { value = vm.asegurar(f.r) }
-    val alineado = androidx.compose.ui.BiasAlignment(fx / 50f - 1f, fy / 50f - 1f)
-    AlertDialog(onDismissRequest = onCancelar, title = { Text(stringResource(R.string.alb_encuadre)) },
+    val cs = MaterialTheme.colorScheme
+    AlertDialog(onDismissRequest = onCancelar, title = { Text(stringResource(R.string.alb_ed_t)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(stringResource(R.string.alb_encuadre_d), style = MaterialTheme.typography.bodySmall)
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 val prop = if (f.w > 0 && f.h > 0) f.w.toFloat() / f.h else 1f
-                Box(Modifier.fillMaxWidth().heightIn(max = 340.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.fillMaxWidth().heightIn(max = 300.dp), contentAlignment = Alignment.Center) {
                     Box(Modifier.aspectRatio(prop, matchHeightConstraintsFirst = prop < 1f).clip(RoundedCornerShape(8.dp))
-                        .pointerInput(Unit) {
-                            fun poner(o: androidx.compose.ui.geometry.Offset) { fx = (o.x / size.width * 100).roundToInt().coerceIn(0, 100); fy = (o.y / size.height * 100).roundToInt().coerceIn(0, 100) }
-                            awaitEachGesture { val d = awaitFirstDown(); poner(d.position); do { val e = awaitPointerEvent(); e.changes.firstOrNull()?.let { if (it.pressed) { poner(it.position); it.consume() } } } while (e.changes.any { it.pressed }) }
+                        .pointerInput(e.vo) {
+                            fun poner(o: androidx.compose.ui.geometry.Offset) {
+                                var x = (o.x / size.width).coerceIn(0f, 1f); if (e.vo) x = 1 - x
+                                e = e.copy(fx = (x * 100).roundToInt(), fy = (o.y / size.height * 100).roundToInt().coerceIn(0, 100))
+                            }
+                            awaitEachGesture { val d = awaitFirstDown(); poner(d.position); do { val ev = awaitPointerEvent(); ev.changes.firstOrNull()?.let { if (it.pressed) { poner(it.position); it.consume() } } } while (ev.changes.any { it.pressed }) }
                         }) {
-                        archivo?.let { AsyncImage(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
+                        archivo?.let { AsyncImage(it, null, Modifier.fillMaxSize().graphicsLayer { scaleX = if (e.vo) -1f else 1f }, contentScale = ContentScale.Fit,
+                            colorFilter = if (e.editada) androidx.compose.ui.graphics.ColorFilter.colorMatrix(matrizEdicion(e)) else null) }
                         androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
-                            Box(Modifier.offset(x = maxWidth * (fx / 100f) - 16.dp, y = maxHeight * (fy / 100f) - 16.dp).size(32.dp).clip(CircleShape)
-                                .border(3.dp, Color.White, CircleShape).border(5.dp, MaterialTheme.colorScheme.primary.copy(alpha = .6f), CircleShape))
+                            val px = (e.fx ?: 50) / 100f
+                            Box(Modifier.offset(x = maxWidth * (if (e.vo) 1 - px else px) - 16.dp, y = maxHeight * ((e.fy ?: 50) / 100f) - 16.dp).size(32.dp).clip(CircleShape)
+                                .border(3.dp, Color.White, CircleShape).border(5.dp, cs.primary.copy(alpha = .6f), CircleShape))
                         }
                     }
                 }
+                Text(stringResource(R.string.alb_ed_d), style = MaterialTheme.typography.bodySmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Bottom) {
-                    listOf(1f, 1.5f, .75f).forEach { r ->
-                        Box(Modifier.height(64.dp).aspectRatio(r).clip(RoundedCornerShape(6.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
-                            archivo?.let { AsyncImage(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alignment = alineado) }
+                    listOf(1f, 1.5f, .75f).forEach { r -> FotoEditada(archivo, e, Modifier.height(60.dp).aspectRatio(r).background(cs.surfaceVariant)) }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.alb_ed_acercar) + " ${e.z} %", style = MaterialTheme.typography.labelLarge, modifier = Modifier.width(110.dp))
+                    androidx.compose.material3.Slider(e.z.toFloat(), { e = e.copy(z = (it / 5).roundToInt() * 5) }, valueRange = 100f..300f, modifier = Modifier.weight(1f))
+                }
+                androidx.compose.material3.FilterChip(e.vo, { e = e.copy(vo = !e.vo) }, label = { Text(stringResource(R.string.alb_ed_voltear)) },
+                    leadingIcon = { Icon(Icons.Filled.Flip, null, Modifier.size(18.dp)) })
+                Text(stringResource(R.string.alb_ed_filtro), style = MaterialTheme.typography.titleSmall)
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FILTROS_ALB.forEach { k ->
+                        val sel = e.fl == k
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(68.dp).clip(RoundedCornerShape(10.dp)).clickable { e = e.copy(fl = k) }
+                            .semantics { selected = sel; role = androidx.compose.ui.semantics.Role.RadioButton }) {
+                            FotoEditada(archivo, FotoAlb(f.r, f.w, f.h, e.fx, e.fy, fl = k), Modifier.size(64.dp).border(2.dp, if (sel) cs.primary else Color.Transparent, RoundedCornerShape(6.dp)))
+                            val ctx = LocalContext.current
+                            Text(stringResource(ctx.resources.getIdentifier("alb_fl_$k", "string", ctx.packageName).takeIf { it != 0 } ?: R.string.alb_fl_),
+                                style = MaterialTheme.typography.labelSmall, fontWeight = if (sel) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
                         }
+                    }
+                }
+                Text(stringResource(R.string.alb_ed_ajustes), style = MaterialTheme.typography.titleSmall)
+                listOf(R.string.alb_ed_brillo to e.br, R.string.alb_ed_contraste to e.ct, R.string.alb_ed_saturacion to e.sa, R.string.alb_ed_calidez to e.ca).forEachIndexed { i, (t, v) ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(t) + " " + (if (v > 0) "+$v" else "$v"), style = MaterialTheme.typography.labelLarge, modifier = Modifier.width(110.dp))
+                        androidx.compose.material3.Slider(v.toFloat(), { n -> val x = n.roundToInt(); e = when (i) { 0 -> e.copy(br = x); 1 -> e.copy(ct = x); 2 -> e.copy(sa = x); else -> e.copy(ca = x) } },
+                            valueRange = -50f..50f, modifier = Modifier.weight(1f))
                     }
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { onListo(f.copy(fx = fx, fy = fy)) }) { Text(stringResource(R.string.alb_listo)) } },
+        confirmButton = { TextButton(onClick = { onListo(if (e.fx == 50 && e.fy == 50) e.copy(fx = null, fy = null) else e) }) { Text(stringResource(R.string.alb_listo)) } },
         dismissButton = { Row {
-            TextButton(onClick = { onListo(f.copy(fx = null, fy = null)) }) { Text(stringResource(R.string.alb_centro)) }
+            TextButton(onClick = { onListo(f.sinEdicion()) }) { Text(stringResource(R.string.alb_ed_original)) }
             TextButton(onClick = onCancelar) { Text(stringResource(R.string.cancelar)) }
         } })
 }

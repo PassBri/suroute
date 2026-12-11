@@ -4291,4 +4291,24 @@
     <string name="p9_o_medir">Subir seu Índice de Saúde Financeira a partir de %1$d %%</string>
     <string name="p9_o_medir0">Ter seu Índice de Saúde Financeira</string>
     <string name="p9_i_medir">Diagnóstico deste mês frente ao de 90 dias atrás</string>
+    <string name="alb_ed_t">Editar foto</string>
+    <string name="alb_ed_d">Toque ou arraste sobre a parte mais importante (um rosto, por exemplo): ela fica visível em qualquer recorte.</string>
+    <string name="alb_ed_acercar">Aproximar</string>
+    <string name="alb_ed_voltear">Espelhar</string>
+    <string name="alb_ed_filtro">Filtro</string>
+    <string name="alb_ed_ajustes">Ajustes</string>
+    <string name="alb_ed_brillo">Brilho</string>
+    <string name="alb_ed_contraste">Contraste</string>
+    <string name="alb_ed_saturacion">Saturação</string>
+    <string name="alb_ed_calidez">Temperatura</string>
+    <string name="alb_ed_original">Voltar ao original</string>
+    <string name="alb_fl_">Original</string>
+    <string name="alb_fl_pelicula">Filme</string>
+    <string name="alb_fl_calido">Quente</string>
+    <string name="alb_fl_fresco">Frio</string>
+    <string name="alb_fl_suave">Suave</string>
+    <string name="alb_fl_vivo">Vivo</string>
+    <string name="alb_fl_byn">Preto e branco</string>
+    <string name="alb_fl_sepia">Sépia</string>
+    <string name="alb_fl_noche">Noite</string>
 </resources>

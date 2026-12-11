@@ -4295,4 +4295,24 @@
     <string name="p9_o_medir">رفع مؤشر صحتك المالية من %1$d%%</string>
     <string name="p9_o_medir0">الحصول على مؤشر صحتك المالية</string>
     <string name="p9_i_medir">تشخيص هذا الشهر مقارنة بما قبل 90 يومًا</string>
+    <string name="alb_ed_t">تعديل الصورة</string>
+    <string name="alb_ed_d">اضغط أو اسحب على أهم جزء (وجه مثلًا): يبقى ظاهرًا في أي قصّ.</string>
+    <string name="alb_ed_acercar">تكبير</string>
+    <string name="alb_ed_voltear">قلب</string>
+    <string name="alb_ed_filtro">مرشح</string>
+    <string name="alb_ed_ajustes">تعديلات</string>
+    <string name="alb_ed_brillo">السطوع</string>
+    <string name="alb_ed_contraste">التباين</string>
+    <string name="alb_ed_saturacion">التشبع</string>
+    <string name="alb_ed_calidez">الدفء</string>
+    <string name="alb_ed_original">العودة إلى الأصل</string>
+    <string name="alb_fl_">الأصل</string>
+    <string name="alb_fl_pelicula">فيلم</string>
+    <string name="alb_fl_calido">دافئ</string>
+    <string name="alb_fl_fresco">بارد</string>
+    <string name="alb_fl_suave">ناعم</string>
+    <string name="alb_fl_vivo">حيوي</string>
+    <string name="alb_fl_byn">أبيض وأسود</string>
+    <string name="alb_fl_sepia">بني داكن</string>
+    <string name="alb_fl_noche">ليل</string>
 </resources>

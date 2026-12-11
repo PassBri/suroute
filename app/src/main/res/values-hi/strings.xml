@@ -4291,4 +4291,24 @@
     <string name="p9_o_medir">वित्तीय स्वास्थ्य सूचकांक %1$d%% से बढ़ाना</string>
     <string name="p9_o_medir0">अपना वित्तीय स्वास्थ्य सूचकांक पाना</string>
     <string name="p9_i_medir">इस महीने का निदान 90 दिन पहले से तुलना</string>
+    <string name="alb_ed_t">फ़ोटो संपादित करें</string>
+    <string name="alb_ed_d">सबसे ज़रूरी हिस्से (जैसे चेहरा) पर टैप करें या खींचें: हर कटाई में वह दिखेगा।</string>
+    <string name="alb_ed_acercar">ज़ूम</string>
+    <string name="alb_ed_voltear">पलटें</string>
+    <string name="alb_ed_filtro">फ़िल्टर</string>
+    <string name="alb_ed_ajustes">समायोजन</string>
+    <string name="alb_ed_brillo">चमक</string>
+    <string name="alb_ed_contraste">कंट्रास्ट</string>
+    <string name="alb_ed_saturacion">संतृप्ति</string>
+    <string name="alb_ed_calidez">गर्माहट</string>
+    <string name="alb_ed_original">मूल पर लौटें</string>
+    <string name="alb_fl_">मूल</string>
+    <string name="alb_fl_pelicula">फ़िल्म</string>
+    <string name="alb_fl_calido">गर्म</string>
+    <string name="alb_fl_fresco">ठंडा</string>
+    <string name="alb_fl_suave">मुलायम</string>
+    <string name="alb_fl_vivo">चटक</string>
+    <string name="alb_fl_byn">श्वेत-श्याम</string>
+    <string name="alb_fl_sepia">सीपिया</string>
+    <string name="alb_fl_noche">रात</string>
 </resources>

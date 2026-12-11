@@ -7279,3 +7279,26 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .p90-punto { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--oro); margin: 6px 0 0 10px; }
 .p90-m { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .p90-m small { display: block; font-weight: 400; font-size: 12px; color: var(--tinta-suave); }
+
+/* Álbum: editor de cada foto (encuadre, acercar, voltear, filtros y ajustes) */
+.dlg-ed { max-width: min(980px, 96vw); }
+.dlg-ed .ed-cuerpo { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(260px, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 720px) { .dlg-ed .ed-cuerpo { grid-template-columns: 1fr; } .dlg-ed .enc-marco img { max-height: 38vh; } }
+.dlg-ed .ed-ayuda { font-size: 13px; margin: 8px 0; }
+.dlg-ed .ed-panel h4 { margin: 14px 0 8px; font-size: 14px; }
+.dlg-ed .ed-fila { display: flex; gap: 12px; align-items: end; }
+.dlg-ed .ed-fila .ed-rango { flex: 1; }
+.dlg-ed .ed-rango { display: grid; gap: 4px; margin-bottom: 8px; font-size: 13px; color: var(--tinta-suave); }
+.dlg-ed .ed-rango span { display: flex; justify-content: space-between; }
+.dlg-ed .ed-rango output { font-variant-numeric: tabular-nums; color: var(--tinta); }
+.dlg-ed .ed-rango input { width: 100%; accent-color: var(--burdeos); min-height: 32px; }
+.dlg-ed [data-voltear][aria-pressed="true"] { background: var(--burdeos-suave); border-color: var(--burdeos); }
+.dlg-ed .ed-filtros { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+.dlg-ed .ed-filtros button { flex: 0 0 72px; scroll-snap-align: start; border: 0; background: none; padding: 0; font: inherit; font-size: 12px; color: var(--tinta-suave); cursor: pointer; display: grid; gap: 4px; justify-items: center; }
+.dlg-ed .ed-filtros img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; border: 2px solid transparent; }
+.dlg-ed .ed-filtros button[aria-checked="true"] img { border-color: var(--burdeos); }
+.dlg-ed .ed-filtros button[aria-checked="true"] span { color: var(--tinta); font-weight: 600; }
+.dlg-enc .enc-vistas .ven { display: block; overflow: hidden; border-radius: 6px; width: 72px; height: 72px; }
+.dlg-enc .enc-vistas .ancha .ven { width: 104px; height: 70px; }
+.dlg-enc .enc-vistas .alta .ven { width: 54px; height: 72px; }
+.dlg-enc .enc-vistas .ven img { width: 100%; height: 100%; border-radius: 0; }

@@ -4293,4 +4293,24 @@
     <string name="p9_o_medir">Поднять индекс финансового здоровья с %1$d %%</string>
     <string name="p9_o_medir0">Получить индекс финансового здоровья</string>
     <string name="p9_i_medir">Диагностика этого месяца против 90 дней назад</string>
+    <string name="alb_ed_t">Изменить фото</string>
+    <string name="alb_ed_d">Коснитесь или проведите по самой важной части (например, лицу): она останется видна при любой обрезке.</string>
+    <string name="alb_ed_acercar">Приблизить</string>
+    <string name="alb_ed_voltear">Отразить</string>
+    <string name="alb_ed_filtro">Фильтр</string>
+    <string name="alb_ed_ajustes">Настройки</string>
+    <string name="alb_ed_brillo">Яркость</string>
+    <string name="alb_ed_contraste">Контраст</string>
+    <string name="alb_ed_saturacion">Насыщенность</string>
+    <string name="alb_ed_calidez">Теплота</string>
+    <string name="alb_ed_original">Вернуть оригинал</string>
+    <string name="alb_fl_">Оригинал</string>
+    <string name="alb_fl_pelicula">Плёнка</string>
+    <string name="alb_fl_calido">Тёплый</string>
+    <string name="alb_fl_fresco">Холодный</string>
+    <string name="alb_fl_suave">Мягкий</string>
+    <string name="alb_fl_vivo">Яркий</string>
+    <string name="alb_fl_byn">Чёрно-белый</string>
+    <string name="alb_fl_sepia">Сепия</string>
+    <string name="alb_fl_noche">Ночь</string>
 </resources>

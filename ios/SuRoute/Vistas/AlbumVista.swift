@@ -12,10 +12,26 @@ import UserNotifications
 /// Datos: respuestas del cuaderno "album" (alb#<id> y albcfg#<alcance>, JSON); fotos en el depósito privado "album"
 /// (<cuenta>/alb-…jpg) o, sin cuenta, en el teléfono ("local:alb-…jpg").
 /// Una foto del álbum; fx y fy (0–100) son el punto que queda a la vista al recortarla (el encuadre)
+/// Su edición, igual que la web y Android: z, acercar (100–300 %); vo, volteada; fl, el filtro; br, ct, sa y ca, brillo,
+/// contraste, saturación y calidez (−50 a 50). La foto original no cambia: el motor del álbum aplica la edición.
 struct FotoAlb: Hashable {
     var r: String; var w: Int; var h: Int; var fx: Int? = nil; var fy: Int? = nil
+    var z = 100; var vo = false; var fl = ""; var br = 0; var ct = 0; var sa = 0; var ca = 0
+    var editada: Bool { z > 100 || vo || !fl.isEmpty || br != 0 || ct != 0 || sa != 0 || ca != 0 }
+    /// Los campos de la edición que no están en su valor de siempre
+    func edicion(_ o: inout [String: Any]) {
+        if let fx { o["fx"] = fx }; if let fy { o["fy"] = fy }
+        if z > 100 { o["z"] = z }; if vo { o["vo"] = true }; if !fl.isEmpty { o["fl"] = fl }
+        for (k, v) in [("br", br), ("ct", ct), ("sa", sa), ("ca", ca)] where v != 0 { o[k] = v }
+    }
+    static func de(_ x: [String: Any], r: String) -> FotoAlb {
+        func i(_ k: String) -> Int? { (x[k] as? NSNumber)?.intValue }
+        return FotoAlb(r: r, w: i("w") ?? 0, h: i("h") ?? 0, fx: i("fx"), fy: i("fy"), z: min(300, max(100, i("z") ?? 100)), vo: (x["vo"] as? Bool) ?? false,
+                       fl: (x["fl"] as? String) ?? "", br: min(50, max(-50, i("br") ?? 0)), ct: min(50, max(-50, i("ct") ?? 0)), sa: min(50, max(-50, i("sa") ?? 0)), ca: min(50, max(-50, i("ca") ?? 0)))
+    }
+    var sinEdicion: FotoAlb { FotoAlb(r: r, w: w, h: h) }
     /// Lo que entiende el motor del álbum
-    func motor(_ src: String) -> [String: Any] { var o: [String: Any] = ["src": src, "w": w, "h": h]; if let fx { o["fx"] = fx }; if let fy { o["fy"] = fy }; return o }
+    func motor(_ src: String) -> [String: Any] { var o: [String: Any] = ["src": src, "w": w, "h": h]; edicion(&o); return o }
 }
 struct Recuerdo: Identifiable, Hashable {
     var id: String; var f: String; var h = ""; var o = ""; var t = ""; var l = ""; var v = ""; var p = ""; var n = ""; var ly = ""; var m = ""; var dz = ""; var c: Int64 = 0
@@ -24,7 +40,7 @@ struct Recuerdo: Identifiable, Hashable {
     func json() -> String {
         var o: [String: Any] = ["f": f, "c": c]
         for (k, x) in [("h", h), ("o", self.o), ("t", t), ("l", l), ("v", v), ("p", p), ("n", n), ("ly", ly), ("m", m), ("dz", dz)] where !x.isEmpty && !(k == "ly" && x == "AUTO") { o[k] = x.trimmingCharacters(in: .whitespacesAndNewlines) }
-        o["fotos"] = fotos.map { f -> [String: Any] in var x: [String: Any] = ["r": f.r, "w": f.w, "h": f.h]; if let v = f.fx { x["fx"] = v }; if let v = f.fy { x["fy"] = v }; return x }
+        o["fotos"] = fotos.map { f -> [String: Any] in var x: [String: Any] = ["r": f.r, "w": f.w, "h": f.h]; f.edicion(&x); return x }
         return (try? JSONSerialization.data(withJSONObject: o, options: [.sortedKeys])).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
     }
     static func de(_ id: String, _ valor: String) -> Recuerdo? {
@@ -32,7 +48,7 @@ struct Recuerdo: Identifiable, Hashable {
         func s(_ k: String) -> String { o[k] as? String ?? "" }
         let fotos = (o["fotos"] as? [[String: Any]] ?? []).compactMap { x -> FotoAlb? in
             guard let r = x["r"] as? String else { return nil }
-            return FotoAlb(r: r, w: (x["w"] as? NSNumber)?.intValue ?? 0, h: (x["h"] as? NSNumber)?.intValue ?? 0, fx: (x["fx"] as? NSNumber)?.intValue, fy: (x["fy"] as? NSNumber)?.intValue)
+            return FotoAlb.de(x, r: r)
         }
         return Recuerdo(id: id, f: f, h: s("h"), o: s("o"), t: s("t"), l: s("l"), v: s("v"), p: s("p"), n: s("n"), ly: s("ly"), m: s("m"), dz: s("dz"), c: (o["c"] as? NSNumber)?.int64Value ?? 0, fotos: fotos)
     }
@@ -921,68 +937,124 @@ struct HojaTema: View {
     }
 }
 
-// MARK: - Encuadre
-/// Tocar (o arrastrar) la parte más importante de la foto; las vistas muestran cómo se recorta en el álbum
+// MARK: - Editor de fotos
+/// Los filtros del editor (los mismos nombres que el motor del álbum, assets/album/album.js).
+let FILTROS_ALB = ["", "pelicula", "calido", "fresco", "suave", "vivo", "byn", "sepia", "noche"]
+
+extension View {
+    /// La edición de color de una foto, para verla como saldrá en el álbum (el motor usa los mismos filtros de CSS).
+    func edicionAlb(_ f: FotoAlb) -> some View {
+        var sat = 1.0, con = 1.0, bri = 0.0, gris = 0.0, tinte = Color.white
+        switch f.fl {
+        case "pelicula": con = 1.06; sat = 0.82; bri = 0.02; tinte = Color(red: 1, green: 0.97, blue: 0.9)
+        case "byn": gris = 1; con = 1.12
+        case "calido": sat = 1.12; bri = 0.02; tinte = Color(red: 1, green: 0.94, blue: 0.84)
+        case "fresco": sat = 0.9; bri = 0.04; tinte = Color(red: 0.93, green: 0.97, blue: 1)
+        case "suave": con = 0.88; bri = 0.06; sat = 0.88
+        case "vivo": sat = 1.3; con = 1.08
+        case "sepia": gris = 1; con = 0.95; tinte = Color(red: 1, green: 0.88, blue: 0.7)
+        case "noche": sat = 0.65; con = 1.15; bri = -0.06
+        default: break
+        }
+        sat *= 1 + Double(f.sa) / 100; con *= 1 + Double(f.ct) / 100; bri += Double(f.br) / 200
+        if f.ca > 0 { tinte = Color(red: 1, green: 1 - Double(f.ca) / 400, blue: 1 - Double(f.ca) / 180) }
+        if f.ca < 0 { tinte = Color(red: 1 + Double(f.ca) / 250, green: 1, blue: 1) }
+        return self.grayscale(gris).saturation(sat).contrast(con).brightness(bri).colorMultiply(tinte)
+    }
+}
+
+/// Una foto recortada como en el álbum: el encuadre, acercar alrededor del punto importante y voltear.
+struct FotoEditadaAlb: View {
+    let imagen: UIImage; let f: FotoAlb; let ancho: Double; let alto: Double
+    var body: some View {
+        let fx = Double(f.fx ?? 50) / 100, fy = Double(f.fy ?? 50) / 100
+        let esc = max(ancho / max(1, imagen.size.width), alto / max(1, imagen.size.height))
+        let w = imagen.size.width * esc, h = imagen.size.height * esc
+        Color.clear.frame(width: ancho, height: alto)
+            .overlay(Image(uiImage: imagen).resizable().scaledToFill().frame(width: w, height: h)
+                .offset(x: (ancho - w) * (fx - 0.5), y: (alto - h) * (fy - 0.5))
+                .edicionAlb(f)
+                .scaleEffect(x: Double(f.z) / 100 * (f.vo ? -1 : 1), y: Double(f.z) / 100, anchor: UnitPoint(x: f.vo ? 1 - fx : fx, y: fy)))
+            .clipShape(RoundedRectangle(cornerRadius: 6))
+    }
+}
+
+/// El editor de cada foto (igual que la web y Android): tocar o arrastrar la parte más importante, acercar, voltear,
+/// un filtro y los ajustes de brillo, contraste, saturación y calidez. Las vistas muestran cómo se recorta en el álbum.
 struct HojaEncuadre: View {
     @Environment(\.dismiss) private var cerrar
     let foto: FotoAlb
     let listo: (FotoAlb) -> Void
-    @State private var fx: Double = 50
-    @State private var fy: Double = 50
+    @State private var e = FotoAlb(r: "", w: 0, h: 0)
     @State private var imagen: UIImage?
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text(L("alb_encuadre_d")).font(.footnote).foregroundStyle(Tema.tintaSuave)
                     if let imagen {
-                        Image(uiImage: imagen).resizable().scaledToFit()
+                        Image(uiImage: imagen).resizable().scaledToFit().edicionAlb(e).scaleEffect(x: e.vo ? -1 : 1, y: 1)
                             .overlay(GeometryReader { g in
                                 ZStack(alignment: .topLeading) {
                                     Color.clear.contentShape(Rectangle())
                                         .gesture(DragGesture(minimumDistance: 0).onChanged { v in
-                                            fx = min(100, max(0, (v.location.x / g.size.width * 100).rounded()))
-                                            fy = min(100, max(0, (v.location.y / g.size.height * 100).rounded()))
+                                            var x = min(1, max(0, v.location.x / g.size.width)); if e.vo { x = 1 - x }
+                                            e.fx = Int((x * 100).rounded()); e.fy = Int(min(100, max(0, (v.location.y / g.size.height * 100).rounded())))
                                         })
+                                    let px = Double(e.fx ?? 50) / 100
                                     Circle().strokeBorder(.white, lineWidth: 3).background(Circle().stroke(Tema.burdeos.opacity(0.6), lineWidth: 5))
                                         .frame(width: 32, height: 32)
-                                        .position(x: g.size.width * fx / 100, y: g.size.height * fy / 100).allowsHitTesting(false)
+                                        .position(x: g.size.width * (e.vo ? 1 - px : px), y: g.size.height * Double(e.fy ?? 50) / 100).allowsHitTesting(false)
                                 }
                             })
                             .clipShape(RoundedRectangle(cornerRadius: 8))
-                            .frame(maxHeight: 360)
+                            .frame(maxHeight: 320)
                             .frame(maxWidth: .infinity)
+                        Text(L("alb_ed_d")).font(.footnote).foregroundStyle(Tema.tintaSuave)
                         HStack(alignment: .bottom, spacing: 10) {
-                            ForEach([1.0, 1.5, 0.75], id: \.self) { r in
-                                Color.clear.frame(width: 64 * r, height: 64)
-                                    .overlay(Image(uiImage: imagen).resizable().scaledToFill()
-                                        .frame(width: max(64 * r, 64 * imagen.size.width / imagen.size.height), height: max(64, 64 * r * imagen.size.height / imagen.size.width))
-                                        .offset(x: desplazar(ancho: 64 * r, alto: 64, eje: true), y: desplazar(ancho: 64 * r, alto: 64, eje: false)))
-                                    .clipShape(RoundedRectangle(cornerRadius: 6))
+                            ForEach([1.0, 1.5, 0.75], id: \.self) { r in FotoEditadaAlb(imagen: imagen, f: e, ancho: 60 * r, alto: 60) }
+                        }
+                        HStack {
+                            Text(L("alb_ed_acercar") + " \(e.z) %").font(.subheadline).frame(width: 120, alignment: .leading)
+                            Slider(value: Binding(get: { Double(e.z) }, set: { e.z = Int(($0 / 5).rounded() * 5) }), in: 100...300)
+                        }
+                        Toggle(isOn: $e.vo) { Label(L("alb_ed_voltear"), systemImage: "arrow.left.and.right.righttriangle.left.righttriangle.right") }.toggleStyle(.button).tint(Tema.burdeos)
+                        Text(L("alb_ed_filtro")).font(.headline)
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 10) {
+                                ForEach(FILTROS_ALB, id: \.self) { k in
+                                    Button { e.fl = k } label: {
+                                        VStack(spacing: 4) {
+                                            FotoEditadaAlb(imagen: imagen, f: FotoAlb(r: e.r, w: e.w, h: e.h, fx: e.fx, fy: e.fy, fl: k), ancho: 64, alto: 64)
+                                                .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(e.fl == k ? Tema.burdeos : .clear, lineWidth: 2))
+                                            Text(L("alb_fl_" + k)).font(.caption2).fontWeight(e.fl == k ? .semibold : .regular).foregroundStyle(Tema.tinta)
+                                        }
+                                    }.buttonStyle(.plain).accessibilityAddTraits(e.fl == k ? .isSelected : [])
+                                }
                             }
                         }
+                        Text(L("alb_ed_ajustes")).font(.headline)
+                        ajuste("alb_ed_brillo", \.br); ajuste("alb_ed_contraste", \.ct); ajuste("alb_ed_saturacion", \.sa); ajuste("alb_ed_calidez", \.ca)
                     } else { ProgressView().frame(maxWidth: .infinity, minHeight: 200) }
                 }
                 .padding()
             }
-            .navigationTitle(L("alb_encuadre")).navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(L("alb_ed_t")).navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(L("cancelar")) { cerrar() } }
-                ToolbarItem(placement: .confirmationAction) { Button(L("alb_listo")) { var f = foto; f.fx = Int(fx); f.fy = Int(fy); listo(f); cerrar() } }
-                ToolbarItem(placement: .bottomBar) { Button(L("alb_centro")) { var f = foto; f.fx = nil; f.fy = nil; listo(f); cerrar() } }
+                ToolbarItem(placement: .confirmationAction) { Button(L("alb_listo")) { var f = e; if f.fx == 50 && f.fy == 50 { f.fx = nil; f.fy = nil }; listo(f); cerrar() } }
+                ToolbarItem(placement: .bottomBar) { Button(L("alb_ed_original")) { listo(foto.sinEdicion); cerrar() } }
             }
         }
         .task {
-            fx = Double(foto.fx ?? 50); fy = Double(foto.fy ?? 50)
+            e = foto; if e.fx == nil { e.fx = 50 }; if e.fy == nil { e.fy = 50 }
             if let u = await Album.asegurar(foto.r) { imagen = UIImage(contentsOfFile: u.path) }
         }
     }
-    /// Cuánto mover la foto dentro del marco para que el punto elegido quede a la vista (como object-position)
-    private func desplazar(ancho: Double, alto: Double, eje: Bool) -> Double {
-        guard let imagen, imagen.size.width > 0, imagen.size.height > 0 else { return 0 }
-        let esc = max(ancho / imagen.size.width, alto / imagen.size.height)
-        let w = imagen.size.width * esc, h = imagen.size.height * esc
-        return eje ? (ancho - w) * (fx / 100 - 0.5) : (alto - h) * (fy / 100 - 0.5)
+    private func ajuste(_ t: String, _ k: WritableKeyPath<FotoAlb, Int>) -> some View {
+        HStack {
+            Text(L(t) + " " + (e[keyPath: k] > 0 ? "+\(e[keyPath: k])" : "\(e[keyPath: k])")).font(.subheadline).frame(width: 120, alignment: .leading)
+            Slider(value: Binding(get: { Double(e[keyPath: k]) }, set: { e[keyPath: k] = Int($0.rounded()) }), in: -50...50)
+        }
     }
 }
 
