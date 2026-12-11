@@ -119,49 +119,61 @@ struct FasesFinVista: View {
                 Text(L("ff_n_" + FasesFin.codigos[i])).font(.headline).foregroundStyle(e.ok || ahora ? Tema.tinta : Tema.tintaSuave)
                 Text(L("ff_d_" + FasesFin.codigos[i])).font(.footnote).foregroundStyle(Tema.tintaSuave)
                 Text(e.texto).font(.subheadline).padding(.top, 2)
-                boton(i, ahora, e.ok, f.ciclo).padding(.top, 4)
-                herramientas(i).padding(.top, 2)
+                herramientas(i, ahora, e.ok, f.ciclo).padding(.top, 6)
             }
         }
         .padding(.bottom, 10)
         .accessibilityElement(children: .combine)
     }
 
-    /// Las herramientas de Ascenso financiero que trabajan cada fase (igual que la web y Android).
-    @ViewBuilder private func herramientas(_ i: Int) -> some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 6) {
-                switch i {
-                case 0: enlace("cu_salud") { SaludFinVista() }
-                case 1: enlace("tpl_titulo") { TopesPlanVista() }; enlaceRuta("ff_h_presupuesto", .mes(String(Fecha.iso().prefix(7)))); enlace("fb_fijos") { FijosVista() }; enlace("fuga_titulo") { FugasVista() }; enlace("mf_titulo") { MetasFinVista() }
-                case 2: enlaceRuta("cu_hoy", .dia(Fecha.iso())); enlace("es_titulo") { EsperaVista() }
-                case 3: enlace("cu_deudas") { DeudasVista() }; enlace("p9_titulo") { Plan90Vista() }; enlace("cu_patrimonio_titulo") { PatrimonioVista() }
-                case 4: enlace("ff_h_logradas") { MetasFinVista() }
-                case 5: enlace("gr_titulo") { GraficaVista() }; enlace("ff_h_diag") { SaludFinVista() }
-                default: enlace("ff_h_proximo") { Plan90Vista() }
-                }
-            }
-        }
-    }
-    private func enlace<V: View>(_ k: String, @ViewBuilder _ destino: @escaping () -> V) -> some View {
-        NavigationLink { destino() } label: { Text(L(k)).font(.caption) }.buttonStyle(.bordered).controlSize(.small).tint(Tema.tinta)
-    }
-    private func enlaceRuta(_ k: String, _ r: RutaFin) -> some View {
-        NavigationLink(value: r) { Text(L(k)).font(.caption) }.buttonStyle(.bordered).controlSize(.small).tint(Tema.tinta)
-    }
-
-    @ViewBuilder private func boton(_ i: Int, _ ahora: Bool, _ ok: Bool, _ ciclo: Int) -> some View {
-        Group {
+    /// Una sola fila por fase (igual que la web y Android): la acción principal resaltada (en la fase de ahora, llena con el
+    /// color de la fase) y las herramientas de Ascenso financiero que trabajan esa fase, con ícono y sin repetir.
+    @ViewBuilder private func herramientas(_ i: Int, _ ahora: Bool, _ ok: Bool, _ ciclo: Int) -> some View {
+        let c = Tema.fase(i)
+        Fluir(espacio: 8) {
             switch i {
-            case 0: NavigationLink { SaludFinVista() } label: { Text(L("ff_b_diag")) }
-            case 1, 4: NavigationLink { MetasFinVista() } label: { Text(L("ff_b_metas")) }
-            case 2: NavigationLink(value: RutaFin.dia(Fecha.iso())) { Text(L("ff_b_hoy")) }
-            case 3: NavigationLink { DeudasVista() } label: { Text(L("ff_b_deudas")) }
-            case 5: Button { texto = FasesFin.datos().cont?.t ?? ""; contemplar = true } label: { Text(L(ok ? "ff_b_cont_editar" : "ff_b_cont")) }
-            default: if ahora { Button { cerrar = true } label: { Text(L("ff_b_desc", ciclo)) } }
+            case 0: enlace("ff_b_diag", "waveform.path.ecg", c, ahora, principal: true) { SaludFinVista() }
+            case 1:
+                enlace("tpl_titulo", "scalemass", c, ahora, principal: true) { TopesPlanVista() }
+                enlace("mf_titulo", "banknote", c, ahora) { MetasFinVista() }
+                enlaceRuta("ff_h_presupuesto", "calendar", .mes(String(Fecha.iso().prefix(7))), c, ahora)
+                enlace("fb_fijos", "repeat", c, ahora) { FijosVista() }
+                enlace("fuga_titulo", "magnifyingglass", c, ahora) { FugasVista() }
+            case 2:
+                enlaceRuta("ff_b_hoy", "plus", .dia(Fecha.iso()), c, ahora, principal: true)
+                enlace("es_titulo", "clock", c, ahora) { EsperaVista() }
+            case 3:
+                enlace("ff_b_deudas", "creditcard", c, ahora, principal: true) { DeudasVista() }
+                enlace("p9_titulo", "point.topleft.down.curvedto.point.bottomright.up", c, ahora) { Plan90Vista() }
+                enlace("cu_patrimonio_titulo", "arrow.up.arrow.down", c, ahora) { PatrimonioVista() }
+            case 4:
+                enlace("ff_h_logradas", "banknote", c, ahora, principal: true) { MetasFinVista() }
+            case 5:
+                accion(L(ok ? "ff_b_cont_editar" : "ff_b_cont"), "pencil", c, ahora) { texto = FasesFin.datos().cont?.t ?? ""; contemplar = true }
+                enlace("gr_titulo", "chart.xyaxis.line", c, ahora) { GraficaVista() }
+                enlace("ff_h_diag", "waveform.path.ecg", c, ahora) { SaludFinVista() }
+            default:
+                if ahora { accion(L("ff_b_desc", ciclo), "flag", c, ahora) { cerrar = true } }
+                enlace("ff_h_proximo", "point.topleft.down.curvedto.point.bottomright.up", c, ahora, principal: !ahora) { Plan90Vista() }
             }
         }
-        .buttonStyle(.bordered).tint(ahora ? Tema.burdeos : Tema.tinta).controlSize(.small)
+    }
+    private func etiqueta(_ t: String, _ icono: String, _ c: Color, _ ahora: Bool, _ principal: Bool) -> some View {
+        Label(t, systemImage: icono).font(.footnote.weight(principal ? .semibold : .regular))
+            .foregroundStyle(principal && ahora ? Tema.hoja : Tema.tinta)
+            .padding(.horizontal, 12).frame(minHeight: 36)
+            .background(Capsule().fill(principal ? (ahora ? c : c.opacity(0.14)) : Color.clear))
+            .overlay(Capsule().stroke(principal ? Color.clear : c.opacity(0.45), lineWidth: 1))
+            .contentShape(Capsule())
+    }
+    private func enlace<V: View>(_ k: String, _ icono: String, _ c: Color, _ ahora: Bool, principal: Bool = false, @ViewBuilder _ destino: @escaping () -> V) -> some View {
+        NavigationLink { destino() } label: { etiqueta(L(k), icono, c, ahora, principal) }.buttonStyle(.plain)
+    }
+    private func enlaceRuta(_ k: String, _ icono: String, _ r: RutaFin, _ c: Color, _ ahora: Bool, principal: Bool = false) -> some View {
+        NavigationLink(value: r) { etiqueta(L(k), icono, c, ahora, principal) }.buttonStyle(.plain)
+    }
+    private func accion(_ t: String, _ icono: String, _ c: Color, _ ahora: Bool, _ hacer: @escaping () -> Void) -> some View {
+        Button(action: hacer) { etiqueta(t, icono, c, ahora, true) }.buttonStyle(.plain)
     }
 }
 

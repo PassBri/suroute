@@ -7456,3 +7456,14 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .alb-ft-ed svg { width: 14px; height: 14px; fill: currentColor; }
 @media (hover: hover) and (pointer: fine) { .alb-ft-ed:hover { background: color-mix(in srgb, var(--burdeos) 10%, var(--hoja)); } }
 .alb-ft-ed:focus-visible { outline: 2px solid var(--burdeos); outline-offset: 2px; }
+/* Tu expedición financiera: una fila de chips por fase (Material: chips de asistencia con ícono); la principal, tonal;
+   en la fase de ahora, llena con el color de la fase */
+.ff-herrs { gap: 8px; margin-top: 10px; }
+.ff-herr { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px 6px 10px; font-weight: 500; }
+.ff-herr svg { width: 18px; height: 18px; fill: var(--fc, var(--burdeos)); flex: none; }
+.ff-herr.ff-prin { background: color-mix(in srgb, var(--fc, var(--burdeos)) 12%, var(--hoja)); border-color: transparent; color: var(--tinta); font-weight: 600; }
+.ff-herr.ff-ahora { background: var(--fc, var(--burdeos)); color: var(--hoja); }
+.ff-herr.ff-ahora svg { fill: var(--hoja); }
+@media (hover: hover) and (pointer: fine) { .ff-herr.ff-prin:hover { background: color-mix(in srgb, var(--fc, var(--burdeos)) 20%, var(--hoja)); } .ff-herr.ff-ahora:hover { background: color-mix(in srgb, var(--fc, var(--burdeos)) 88%, #000); } }
+.ff-herr:focus-visible { outline: 2px solid var(--fc, var(--burdeos)); outline-offset: 2px; }
+.fin-fase .ev { margin: 6px 0 0; }

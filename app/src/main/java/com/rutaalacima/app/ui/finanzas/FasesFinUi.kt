@@ -1,5 +1,20 @@
 package com.rutaalacima.app.ui.finanzas
 
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.MonitorHeart
+import androidx.compose.material.icons.filled.Balance
+import androidx.compose.material.icons.filled.Savings
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.Repeat
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.CreditCard
+import androidx.compose.material.icons.filled.Route
+import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.material.icons.filled.ShowChart
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -117,27 +132,29 @@ fun FasesFinPantalla(libro: Libro, plata: (Double) -> String, vm: CuentasViewMod
                         Text(queFase(i), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(Modifier.height(4.dp))
                         Text(evidencia(i, e, plata, f.ciclo > 1), style = MaterialTheme.typography.bodyMedium)
-                        val accion: (() -> Unit)? = when (i) {
-                            0 -> { { ir(NivelCuentas.SaludN(null)) } }
-                            1, 4 -> { { ir(NivelCuentas.MetasN) } }
-                            2 -> { { ir(NivelCuentas.Dia(LocalDate.now())) } }
-                            3 -> { { ir(NivelCuentas.DeudasN) } }
-                            5 -> { { contemplar = true } }
-                            else -> if (ahora) { { cerrar = true } } else null
+                        // Una sola fila por fase (igual que la web): la acción principal resaltada (en la fase de ahora, llena con
+                        // el color de la fase) y sus herramientas como chips con ícono, sin repetir
+                        val c = colorFase(i)
+                        val accion: Pair<Pair<ImageVector, String>, () -> Unit>? = when {
+                            i == 5 -> (Icons.Filled.Edit to stringResource(if (e.ok) R.string.ff_b_cont_editar else R.string.ff_b_cont)) to { contemplar = true }
+                            i == 6 && ahora -> (Icons.Filled.Flag to stringResource(R.string.ff_b_desc, f.ciclo)) to { cerrar = true }
+                            else -> null
                         }
-                        val texto = when (i) {
-                            0 -> stringResource(R.string.ff_b_diag); 1, 4 -> stringResource(R.string.ff_b_metas); 2 -> stringResource(R.string.ff_b_hoy)
-                            3 -> stringResource(R.string.ff_b_deudas); 5 -> stringResource(if (e.ok) R.string.ff_b_cont_editar else R.string.ff_b_cont)
-                            else -> stringResource(R.string.ff_b_desc, f.ciclo)
-                        }
-                        if (accion != null) {
-                            Spacer(Modifier.height(6.dp))
-                            if (ahora) Button(onClick = accion) { Text(texto) } else OutlinedButton(onClick = accion) { Text(texto) }
-                        }
-                        // Las herramientas de Ascenso financiero que trabajan esta fase (igual que la web)
-                        val hs = herramientas(i)
-                        if (hs.isNotEmpty()) androidx.compose.foundation.layout.FlowRow(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            hs.forEach { (n, destino) -> androidx.compose.material3.AssistChip(onClick = { ir(destino) }, label = { Text(stringResource(n)) }) }
+                        val hs = herramientas(i).map { (n, ico, destino) -> (ico to stringResource(n)) to { ir(destino) } }
+                        val todos = listOfNotNull(accion) + hs
+                        androidx.compose.foundation.layout.FlowRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            todos.forEachIndexed { k, (dato, alTocar) ->
+                                val (ico, nombre) = dato
+                                if (k == 0) {
+                                    if (ahora) Button(onClick = alTocar, colors = ButtonDefaults.buttonColors(containerColor = c, contentColor = MaterialTheme.colorScheme.surface)) {
+                                        Icon(ico, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(nombre)
+                                    } else androidx.compose.material3.FilledTonalButton(onClick = alTocar,
+                                        colors = ButtonDefaults.filledTonalButtonColors(containerColor = c.copy(alpha = 0.14f), contentColor = MaterialTheme.colorScheme.onSurface)) {
+                                        Icon(ico, null, Modifier.size(18.dp), tint = c); Spacer(Modifier.width(6.dp)); Text(nombre)
+                                    }
+                                } else androidx.compose.material3.AssistChip(onClick = alTocar, label = { Text(nombre) },
+                                    leadingIcon = { Icon(ico, null, Modifier.size(18.dp), tint = c) })
+                            }
                         }
                     }
                 }
@@ -169,15 +186,18 @@ fun FasesFinPantalla(libro: Libro, plata: (Double) -> String, vm: CuentasViewMod
         dismissButton = { TextButton(onClick = { cerrar = false }) { Text(stringResource(R.string.cancelar)) } })
 }
 
-/** Las herramientas de cada fase (igual que la web, 68-fases-fin.js). */
-private fun herramientas(i: Int): List<Pair<Int, NivelCuentas>> = when (i) {
-    0 -> listOf(R.string.cu_salud to NivelCuentas.SaludN(null))
-    1 -> listOf(R.string.tpl_titulo to NivelCuentas.TopesN, R.string.ff_h_presupuesto to NivelCuentas.Mes(java.time.YearMonth.now()), R.string.fb_fijos to NivelCuentas.FijosN, R.string.fuga_titulo to NivelCuentas.FugasN, R.string.mf_titulo to NivelCuentas.MetasN)
-    2 -> listOf(R.string.cu_hoy to NivelCuentas.Dia(LocalDate.now()), R.string.es_titulo to NivelCuentas.EsperaN)
-    3 -> listOf(R.string.cu_deudas to NivelCuentas.DeudasN, R.string.p9_titulo to NivelCuentas.Plan90N, R.string.cu_patrimonio_titulo to NivelCuentas.PatrimonioN)
-    4 -> listOf(R.string.ff_h_logradas to NivelCuentas.MetasN, R.string.hi_mis to NivelCuentas.HitosN)
-    5 -> listOf(R.string.gr_titulo to NivelCuentas.GraficaN, R.string.ff_h_diag to NivelCuentas.SaludN(null))
-    else -> listOf(R.string.ff_h_proximo to NivelCuentas.Plan90N)
+/** Las herramientas de cada fase (igual que la web, 68-fases-fin.js): la primera es la principal de la fase. */
+private fun herramientas(i: Int): List<Triple<Int, ImageVector, NivelCuentas>> = when (i) {
+    0 -> listOf(Triple(R.string.ff_b_diag, Icons.Filled.MonitorHeart, NivelCuentas.SaludN(null)))
+    1 -> listOf(Triple(R.string.tpl_titulo, Icons.Filled.Balance, NivelCuentas.TopesN), Triple(R.string.mf_titulo, Icons.Filled.Savings, NivelCuentas.MetasN),
+        Triple(R.string.ff_h_presupuesto, Icons.Filled.CalendarMonth, NivelCuentas.Mes(java.time.YearMonth.now())), Triple(R.string.fb_fijos, Icons.Filled.Repeat, NivelCuentas.FijosN),
+        Triple(R.string.fuga_titulo, Icons.Filled.Search, NivelCuentas.FugasN))
+    2 -> listOf(Triple(R.string.ff_b_hoy, Icons.Filled.Add, NivelCuentas.Dia(LocalDate.now())), Triple(R.string.es_titulo, Icons.Filled.Schedule, NivelCuentas.EsperaN))
+    3 -> listOf(Triple(R.string.ff_b_deudas, Icons.Filled.CreditCard, NivelCuentas.DeudasN), Triple(R.string.p9_titulo, Icons.Filled.Route, NivelCuentas.Plan90N),
+        Triple(R.string.cu_patrimonio_titulo, Icons.Filled.SwapVert, NivelCuentas.PatrimonioN))
+    4 -> listOf(Triple(R.string.ff_h_logradas, Icons.Filled.Savings, NivelCuentas.MetasN), Triple(R.string.hi_mis, Icons.Filled.Flag, NivelCuentas.HitosN))
+    5 -> listOf(Triple(R.string.gr_titulo, Icons.Filled.ShowChart, NivelCuentas.GraficaN), Triple(R.string.ff_h_diag, Icons.Filled.MonitorHeart, NivelCuentas.SaludN(null)))
+    else -> listOf(Triple(R.string.ff_h_proximo, Icons.Filled.Route, NivelCuentas.Plan90N))
 }
 
 @Composable

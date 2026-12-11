@@ -21,15 +21,16 @@
     ["CONTEMPLACION", "Contemplación", "Evaluación de resultados y aprendizajes.", "contemplar"],
     ["DESCENSO", "Descenso", "Consolidas lo logrado y preparas el siguiente ciclo.", "descender"],
   ];
-  /** Las herramientas de Ascenso financiero que trabajan cada fase (igual que en las apps). */
+  /** Las herramientas de Ascenso financiero que trabajan cada fase (igual que en las apps): [destino, nombre, ícono].
+   *  La primera de cada fase es la principal (la que mueve su evidencia): va resaltada y no se repite. */
   const HERRAMIENTAS = [
-    [["salud", "Salud financiera"]],
-    [["topes", "Topes del mes"], ["mes", "Presupuesto del mes"], ["fijos", "Cuentas fijas"], ["fugas", "Detector de fugas"], ["metasfin", "Metas financieras"]],
-    [["hoy", "Anotar hoy"], ["espera", "Lista de espera"]],
-    [["deudas", "Salir de deudas"], ["plan90", "Plan de 90 días"], ["patrimonio", "Patrimonio"]],
-    [["metasfin", "Metas logradas"], ["hitos", "Mis hitos"]],
-    [["grafica", "Gráfica del ascenso"], ["salud", "Diagnóstico de hoy"]],
-    [["plan90", "Plan del próximo ciclo"]],
+    [["salud", "Ver mi diagnóstico", "salud"]],
+    [["topes", "Topes del mes", "balanza"], ["metasfin", "Metas financieras", "alcancia"], ["mes", "Presupuesto del mes", "calendario"], ["fijos", "Cuentas fijas", "repetir"], ["fugas", "Detector de fugas", "buscar"]],
+    [["hoy", "Anotar hoy", "mas"], ["espera", "Lista de espera", "reloj"]],
+    [["deudas", "Mi plan de deudas", "deuda"], ["plan90", "Plan de 90 días", "ruta"], ["patrimonio", "Patrimonio", "flechasVert"]],
+    [["metasfin", "Metas logradas", "alcancia"], ["hitos", "Mis hitos", "bandera"]],
+    [["grafica", "Gráfica del ascenso", "grafica"], ["salud", "Diagnóstico de hoy", "salud"]],
+    [["plan90", "Plan del próximo ciclo", "ruta"]],
   ];
   const datos = () => { try { return JSON.parse(respuesta(CLAVE) || "{}") || {}; } catch { return {}; } };
   const guardar = d => responder(ASC.WB, CLAVE, JSON.stringify(d));
@@ -76,13 +77,14 @@
     return cab(av(ic("bandera"), "var(--ok)"), "Tu expedición financiera", `Ciclo ${f.ciclo} · fase ${f.actual + 1} de 7: ${F[1]}`) + cuerpo(
       hoja(`<p class="suave" style="margin:0 0 14px">Tus finanzas recorren las siete fases del Método Ruta a la Cima. Cada fase se cumple con lo que ya anotas; no hay que llenar nada aparte.</p>
         <ol class="fin-fases">${FASES.map(([k, n, que, ir], i) => { const e = f.ev[i], est = e.ok ? "hecha" : i === f.actual ? "ahora" : "luego";
-          const boton = ir === "contemplar" ? `<button class="btn mini${i === f.actual ? " lleno" : ""}" data-acc="finContemplar">${e.ok ? "Editar lo que aprendí" : "Escribir lo que aprendí"}</button>`
-            : ir === "descender" ? (i === f.actual ? `<button class="btn mini lleno" data-acc="finDescender">Cerrar el ciclo ${f.ciclo} y empezar otro</button>` : "")
-            : ir === "hoy" ? `<button class="btn mini${i === f.actual ? " lleno" : ""}" data-sel="d:${iso(hoyFecha())}">Anotar hoy</button>`
-            : `<button class="btn mini${i === f.actual ? " lleno" : ""}" data-sel="${ir}">${{ salud: "Ver mi diagnóstico", metasfin: i === 1 ? "Mis metas financieras" : "Ver mis metas", deudas: "Mi plan de deudas" }[ir]}</button>`;
-          const hs = HERRAMIENTAS[i].map(([sel, nom]) => `<button type="button" class="ff-herr" data-sel="${sel === "hoy" ? "d:" + iso(hoyFecha()) : sel === "mes" ? "m:" + iso(hoyFecha()).slice(0, 7) : sel}">${nom}</button>`).join("");
-          return `<li class="fin-fase ${est}" aria-current="${i === f.actual ? "step" : "false"}"><span class="num" aria-hidden="true">${e.ok ? ic("check") : i + 1}</span>
-            <div><b>${n}</b><span class="que">${que}</span><p class="ev">${esc(e.t)}</p>${boton}${hs ? `<div class="ff-herrs" aria-label="Herramientas de ${n}">${hs}</div>` : ""}</div></li>`; }).join("")}</ol>`) +
+          // Una sola fila por fase: la acción principal resaltada (en la fase de ahora, llena con su color) y sus herramientas, sin repetir
+          const ahora = i === f.actual, destino = sel => sel === "hoy" ? "d:" + iso(hoyFecha()) : sel === "mes" ? "m:" + iso(hoyFecha()).slice(0, 7) : sel;
+          const chip = (attr, icono, nom, principal) => `<button type="button" class="ff-herr${principal ? " ff-prin" : ""}${principal && ahora ? " ff-ahora" : ""}" ${attr}>${ic(icono) || ""}<span>${nom}</span></button>`;
+          const accion = ir === "contemplar" ? chip('data-acc="finContemplar"', "editar", e.ok ? "Editar lo que aprendí" : "Escribir lo que aprendí", true)
+            : ir === "descender" && ahora ? chip('data-acc="finDescender"', "bandera", `Cerrar el ciclo ${f.ciclo} y empezar otro`, true) : "";
+          const hs = HERRAMIENTAS[i].map(([sel, nom, icono], k) => chip(`data-sel="${destino(sel)}"`, icono, nom, !accion && k === 0)).join("");
+          return `<li class="fin-fase ${est}" aria-current="${ahora ? "step" : "false"}"><span class="num" aria-hidden="true">${e.ok ? ic("check") : i + 1}</span>
+            <div><b>${n}</b><span class="que">${que}</span><p class="ev">${esc(e.t)}</p><div class="ff-herrs" role="group" aria-label="Herramientas de ${n}">${accion}${hs}</div></div></li>`; }).join("")}</ol>`) +
       (f.historia.length ? hoja(`<h3 style="margin-top:0">Ciclos anteriores</h3>${f.historia.slice().reverse().map(h => `<div class="fin-ciclo"><b>Ciclo ${h.ciclo}</b> · cerrado el ${esc(deIso(h.desc.f).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" }))}${h.cont?.t ? `<p>«${esc(h.cont.t)}»</p>` : ""}</div>`).join("")}`) : ""),
       "max-width:760px");
   };
