@@ -26,7 +26,10 @@ enum SaludFin {
         // elegidos: los meses que la persona eligió al descargar el informe ("aaaa-mm")
         let sel = anio == nil ? elegidos.flatMap { $0.isEmpty ? nil : $0 } : nil
         let rango: [String] = sel.map { s in todas.filter { s.contains(String($0.prefix(7))) } } ?? anio.map { y in todas.filter { $0.hasPrefix("\(y)-") } } ?? {
-            let ms = Array(Set(todas.map { String($0.prefix(7)) })).sorted().suffix(12)
+            // Los últimos 12 meses cerrados (igual que la web y Android): el mes en curso aún no termina y bajaría los promedios; si solo hay ese, se usa
+            let todos = Array(Set(todas.map { String($0.prefix(7)) })).sorted(), ymHoy = String(Fecha.iso().prefix(7))
+            let cerrados = todos.filter { $0 < ymHoy }
+            let ms = (cerrados.isEmpty ? todos.filter { $0 <= ymHoy } : cerrados).suffix(12)
             return todas.filter { ms.contains(String($0.prefix(7))) }
         }()
         var ing = 0.0, gas = 0.0, aho = 0.0, inv = 0.0, gen = 0.0, fijos = 0.0, pasivoIng = 0.0, deudasPag = 0.0

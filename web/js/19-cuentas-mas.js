@@ -182,7 +182,12 @@ function saludDe(pref, { sinDeudas = false } = {}) {
   const sel = !pref && window.mesesInforme?.length ? window.mesesInforme : null;   // meses elegidos al descargar el informe
   if (pref) rango = dias.filter(f => f.startsWith(pref));
   else if (sel) rango = dias.filter(f => sel.includes(f.slice(0, 7)));
-  else { const meses = [...new Set(dias.map(f => f.slice(0, 7)))].sort().slice(-12); rango = dias.filter(f => meses.includes(f.slice(0, 7))); }
+  else {
+    // Los últimos 12 meses cerrados: el mes en curso aún no termina y, a mitad de mes, bajaría los promedios mensuales.
+    // Si solo hay el mes en curso (persona nueva), se usa ese.
+    const todos = [...new Set(dias.map(f => f.slice(0, 7)))].sort(), ymHoy = iso(hoyFecha()).slice(0, 7), cerrados = todos.filter(m => m < ymHoy);
+    const meses = (cerrados.length ? cerrados : todos.filter(m => m <= ymHoy)).slice(-12); rango = dias.filter(f => meses.includes(f.slice(0, 7)));
+  }
   const s = sumar(rango.flatMap(movsDe)), nMeses = Math.max(1, new Set(rango.map(f => f.slice(0, 7))).size), mes = v => v / nMeses;
   const corte = pref ? pref.slice(0, 4) + "-12-31" : sel ? sel.at(-1) + "-31" : "9999-12-31", hasta = sumar(dias.filter(f => f <= corte).flatMap(movsDe));
   const actual = sel ? sel.some(y => y.startsWith(String(new Date().getFullYear()))) : !pref || pref.startsWith(String(new Date().getFullYear()));

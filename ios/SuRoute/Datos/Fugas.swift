@@ -71,9 +71,9 @@ enum Fugas {
             out.append(Hallazgo(tipo: .comision, mensual: com.reduce(0) { $0 + $1.x.m } / Double(Set(com.map(\.ym)).count), confianza: "alta"))
         }
 
-        // 2. Hormiga: 6 o más gastos pequeños en un mes, fuera de lo esencial
+        // 2. Hormiga: lo anotado como «hormiga» siempre cuenta; si no, 4 o más gastos pequeños en un mes (un hábito semanal), fuera de lo esencial
         let hormiga = gastos.filter { !usados.contains($0.llave) && !$0.fx && ($0.x.c == "hormiga" || $0.x.m <= umbral) && recortable($0) }
-        let conHormiga = meses.map { m in hormiga.filter { $0.ym == m } }.filter { $0.count >= 6 }
+        let conHormiga = meses.map { m in hormiga.filter { $0.ym == m } }.filter { xs in xs.count >= 4 || xs.contains { $0.x.c == "hormiga" } }
         if !conHormiga.isEmpty {
             conHormiga.joined().forEach { usados.insert($0.llave) }
             out.append(Hallazgo(tipo: .hormiga, cat: "hormiga", mensual: prom(conHormiga.map { $0.reduce(0) { $0 + $1.x.m } }), confianza: conHormiga.count >= 2 ? "alta" : "media",

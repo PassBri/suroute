@@ -197,7 +197,10 @@ object Salud {
         // soloMeses: los meses que la persona eligió al descargar el informe ("aaaa-mm")
         val sel = soloMeses?.takeIf { anio == null && it.isNotEmpty() }
         val rango = if (sel != null) fechas.filter { it.take(7) in sel } else if (anio != null) fechas.filter { it.startsWith("$anio-") }
-            else { val ms = fechas.map { it.take(7) }.distinct().takeLast(12).toSet(); fechas.filter { it.take(7) in ms } }
+            else {
+                // Los últimos 12 meses cerrados (igual que la web): el mes en curso aún no termina y bajaría los promedios; si solo hay ese, se usa
+                val todos = fechas.map { it.take(7) }.distinct().sorted(); val ymHoy = java.time.YearMonth.now().toString(); val cerrados = todos.filter { it < ymHoy }
+                val ms = (cerrados.ifEmpty { todos.filter { it <= ymHoy } }).takeLast(12).toSet(); fechas.filter { it.take(7) in ms } }
         val s = Cuentas.sumar(rango.flatMap { dias[it].orEmpty() }, propias)
         val meses = rango.map { it.take(7) }.distinct().size.coerceAtLeast(1)
         val corte = if (sel != null) sel.max() + "-31" else if (anio != null) "$anio-12-31" else "9999-12-31"

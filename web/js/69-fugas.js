@@ -43,9 +43,10 @@
     const com = gastos.filter(x => COMISION.test(x.n || ""));
     if (com.length) { marcar(com); nuevo("comision", "Comisiones y cuotas de manejo", "Cuota de manejo, 4×1000 y comisiones bancarias.", com.reduce((a, x) => a + x.m, 0) / new Set(com.map(x => x.ym)).size, "alta", { k: "c" }); }
 
-    // 2. Hormiga: muchos gastos pequeños (6 o más en un mes) de la mochila amarilla
+    // 2. Hormiga: lo que la persona anotó como «hormiga» siempre cuenta; si no, 4 o más gastos pequeños en un mes
+    //    (un hábito semanal) de la mochila amarilla
     const hormiga = gastos.filter(x => !usados.has(x.id + x.f) && !x.fx && (x.c === "hormiga" || x.m <= umbral) && recortable(x));
-    const conHormiga = meses.map(m => hormiga.filter(x => x.ym === m)).filter(xs => xs.length >= 6);
+    const conHormiga = meses.map(m => hormiga.filter(x => x.ym === m)).filter(xs => xs.length >= 4 || xs.some(x => x.c === "hormiga"));
     if (conHormiga.length) {
       conHormiga.forEach(marcar);
       const prom = conHormiga.reduce((a, xs) => a + xs.reduce((b, x) => b + x.m, 0), 0) / conHormiga.length;

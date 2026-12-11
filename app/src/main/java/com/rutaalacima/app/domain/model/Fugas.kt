@@ -80,9 +80,9 @@ object Fugas {
         val com = gastos.filter { COMISION.containsMatchIn(it.x.n) }
         if (com.isNotEmpty()) { com.forEach { usados += it.llave }; out += Hallazgo(Tipo.COMISION, "", "", com.sumOf { it.x.m } / com.map { it.ym }.toSet().size, "alta") }
 
-        // 2. Hormiga: 6 o más gastos pequeños en un mes, fuera de lo esencial
+        // 2. Hormiga: lo anotado como «hormiga» siempre cuenta; si no, 4 o más gastos pequeños en un mes (un hábito semanal), fuera de lo esencial
         val hormiga = gastos.filter { it.llave !in usados && it.x.fx == null && (it.x.c == "hormiga" || it.x.m <= umbral) && recortable(it) }
-        val conHormiga = meses.map { m -> hormiga.filter { it.ym == m } }.filter { it.size >= 6 }
+        val conHormiga = meses.map { m -> hormiga.filter { it.ym == m } }.filter { xs -> xs.size >= 4 || xs.any { it.x.c == "hormiga" } }
         if (conHormiga.isNotEmpty()) {
             conHormiga.flatten().forEach { usados += it.llave }
             out += Hallazgo(Tipo.HORMIGA, "", "hormiga", conHormiga.map { xs -> xs.sumOf { it.x.m } }.average(), if (conHormiga.size >= 2) "alta" else "media",
