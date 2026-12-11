@@ -38,6 +38,7 @@ struct TopesPlanVista: View {
                 } else if r.posibleExtra > 0 {
                     Hoja { aviso(L("tpl_extra_hint", Plata.texto(r.posibleExtra))) }
                 }
+                SistemaRepartoHoja(r: r)
                 let ing = r.ingresos.filter { $0.meta > 0 || $0.prom > 0 || $0.va > 0 }
                 if !ing.isEmpty {
                     Hoja {
@@ -113,5 +114,95 @@ private struct CampoTopePlan: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .onAppear { texto = valor > 0 ? Bolsos.numero(valor) : "" }
         .onChange(of: valor) { _, v in if !editando { texto = v > 0 ? Bolsos.numero(v) : "" } }
+    }
+}
+
+
+/// Tu sistema de reparto: los cinco sistemas, el sugerido según tu situación, lo que va a cada mochila y tus dos números (colchón y libertad)
+struct SistemaRepartoHoja: View {
+    @Environment(Almacen.self) private var a
+    let r: TopesPlan.Resultado
+    @State private var aviso: String?
+    var body: some View {
+        let _ = a.version
+        let verdes = r.filas.filter { Mochilas.de($0.c) == "verde" }, amarillas = r.filas.filter { Mochilas.de($0.c) != "verde" }
+        let verde = verdes.reduce(0.0) { $0 + $1.proy }, amarilla = amarillas.reduce(0.0) { $0 + $1.proy }
+        let salud = SaludFin.de(a, anio: nil)
+        let fondo = salud.indicadores.first { $0.clave == "fondo" }?.valor ?? 0
+        let malas = Deudas.hoy(Libro.todos()).filter { $0.actual > 0 && !$0.deuda.buena }
+        let sug = SistemaReparto.sugerido(recibes: r.recibes, proyGastos: r.proyGastos, verde: verde, fondoMeses: fondo.isFinite ? fondo : 0, deudasMalas: malas.count, deudaCara: malas.contains { $0.deuda.tasa >= 20 })
+        let elegido = SistemaReparto.de(Fin.shared.valor(SistemaReparto.clave)) ?? SistemaReparto.de(sug.0)!
+        let ym = String(Fecha.iso().prefix(7))
+        let futuro = max(r.metas, Libro.todos().filter { $0.0.hasPrefix(ym) && ["aho", "inv", "gen"].contains($0.1.t) && !$0.1.virtual }.reduce(0.0) { $0 + $1.1.m })
+        let porque: String = {
+            switch sug.1 { case "deficit": return L("sr_porque_deficit"); case "cara": return L("sr_porque_cara"); case "fondo": return L("sr_porque_fondo", String(format: "%.1f", sug.2))
+            case "fijos": return L("sr_porque_fijos"); case "deudas": return L("sr_porque_deudas"); case "libre": return L("sr_porque_libre"); default: return L("sr_porque_acel") }
+        }()
+        Hoja {
+            HStack { Text(L("sr_t")).font(.headline); Spacer(); if r.recibes > 0 { Text(L("sr_de", Plata.texto(r.recibes.rounded()))).font(.caption).foregroundStyle(Tema.tintaSuave) } }
+            Text(L("sr_sugiero", L("sr_" + sug.0) + " " + SistemaReparto.de(sug.0)!.reparto, porque)).font(.footnote).foregroundStyle(Tema.tintaSuave)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(SistemaReparto.todos) { x in
+                        let sel = x.k == elegido.k
+                        Button { Fin.shared.guardar(SistemaReparto.clave, x.k) } label: {
+                            VStack(alignment: .leading, spacing: 4) {
+                                GeometryReader { g in HStack(spacing: 2) {
+                                    Tema.ok.frame(width: max(0, g.size.width - 4) * x.verde); Tema.oro.frame(width: max(0, g.size.width - 4) * x.amarilla); Tema.burdeos.frame(width: max(0, g.size.width - 4) * x.roja) } }
+                                    .frame(height: 8).clipShape(RoundedRectangle(cornerRadius: 4))
+                                Text(L("sr_" + x.k)).font(.subheadline.weight(.semibold))
+                                Text(x.reparto).font(.caption2.monospacedDigit()).foregroundStyle(Tema.tintaSuave)
+                                if x.k == sug.0 { Text(L("sr_sugerido")).font(.caption2.weight(.semibold)).padding(.horizontal, 6).padding(.vertical, 1).background(Tema.oroSuave, in: Capsule()) }
+                            }
+                            .padding(10).frame(width: 110, alignment: .leading)
+                            .background(sel ? Tema.burdeosSuave : Tema.hoja, in: RoundedRectangle(cornerRadius: 14))
+                            .overlay(RoundedRectangle(cornerRadius: 14).stroke(sel ? Tema.burdeos : Tema.linea, lineWidth: sel ? 2 : 1))
+                        }
+                        .buttonStyle(.plain).accessibilityAddTraits(sel ? .isSelected : [])
+                    }
+                }
+            }
+            Text(L("sr_" + elegido.k + "_d")).font(.subheadline)
+            if r.recibes > 0 {
+                fila(L("sr_verde"), Tema.ok, elegido.verde, verde, roja: false)
+                fila(L("sr_amarilla"), Tema.oro, elegido.amarilla, amarilla, roja: false)
+                fila(L("sr_roja"), Tema.burdeos, elegido.roja, futuro, roja: true)
+            }
+            let gastoMes = max(r.proyGastos, verde + amarilla)
+            if gastoMes > 0 {
+                HStack(spacing: 8) {
+                    numero(L("sr_colchon"), verde * 6, L("sr_colchon_d")); numero(L("sr_numero"), gastoMes * 300, L("sr_numero_d"))
+                }
+            }
+            if r.recibes > 0 {
+                Button {
+                    var t = SistemaReparto.repartir(r.recibes * elegido.verde, verdes.map { ($0.c, max($0.proy, $0.prom)) })
+                    t.merge(SistemaReparto.repartir(r.recibes * elegido.amarilla, amarillas.map { ($0.c, max($0.proy, $0.prom)) })) { a, _ in a }
+                    Bolsos.ponerTopes(t); aviso = L("sr_repartidos", L("sr_" + elegido.k) + " " + elegido.reparto)
+                } label: { Label(L("sr_repartir"), systemImage: "scalemass") }.buttonStyle(.borderedProminent).tint(Tema.burdeos).foregroundStyle(Tema.sobreColor)
+                if let aviso { Text(aviso).font(.caption).foregroundStyle(Tema.ok) }
+            }
+        }
+    }
+    private func fila(_ t: String, _ c: Color, _ ideal: Double, _ va: Double, roja: Bool) -> some View {
+        let mal = roja ? va < ideal * r.recibes - 1000 : va > ideal * r.recibes + 1000
+        return HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(t).font(.caption)
+                ProgressView(value: min(1, max(0, va / r.recibes))).tint(c)
+            }
+            VStack(alignment: .trailing, spacing: 1) {
+                Text(Plata.texto((ideal * r.recibes).rounded())).font(.subheadline.weight(.semibold).monospacedDigit())
+                Text(L(roja ? "sr_llevas" : "sr_proyectas", Plata.texto(va.rounded()))).font(.caption2).foregroundStyle(mal ? Tema.burdeos : Tema.ok)
+            }
+        }
+    }
+    private func numero(_ t: String, _ v: Double, _ d: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(t).font(.caption2).foregroundStyle(Tema.tintaSuave)
+            Text(Plata.texto(v.rounded())).font(.subheadline.weight(.semibold).monospacedDigit())
+            Text(d).font(.caption2).foregroundStyle(Tema.tintaSuave)
+        }
+        .padding(10).frame(maxWidth: .infinity, alignment: .leading).background(Tema.linea.opacity(0.3), in: RoundedRectangle(cornerRadius: 12))
     }
 }

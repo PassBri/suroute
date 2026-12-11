@@ -46,6 +46,59 @@
   }
   window.topesPlan = topesPlan;
 
+  /* ---------- Tu sistema de reparto: cinco formas de repartir lo que recibes, según tu situación (igual en Android e iPhone) ----------
+   * [clave, nombre, verde (necesidades), amarilla (gustos), roja (ahorro, inversión y abonos extra), para quién]. Se guarda en fin#sistema. */
+  const SISTEMAS = [
+    ["rescate", "Rescate 80/5/15", 0.8, 0.05, 0.15, "Para salir del hueco: si sale más de lo que entra o tienes deudas caras. Los gustos van al mínimo y el 15 % ataca tu deuda más cara."],
+    ["arranque", "Arranque 70/20/10", 0.7, 0.2, 0.1, "Para empezar: tus gastos fijos pesan mucho y aún no tienes fondo. Lo primero es que el 10 % se aparte sin falta."],
+    ["equilibrio", "Equilibrio 50/30/20", 0.5, 0.3, 0.2, "El clásico de las tres mochilas: la mitad para lo necesario, 30 % para disfrutar y 20 % para tu futuro."],
+    ["acelerador", "Acelerador 50/20/30", 0.5, 0.2, 0.3, "Sin deudas de consumo y con fondo de 3 meses: le quitas a los gustos para que tu dinero trabaje más."],
+    ["libertad", "Libertad 40/10/50", 0.4, 0.1, 0.5, "Vas por tu libertad financiera: vives con poco de lo que ganas e inviertes la mitad."],
+  ];
+  /** El sistema que conviene hoy y por qué */
+  function sistemaSugerido(r) {
+    const s = window.saludDe ? saludDe("") : {}, malas = window.deudasHoy ? deudasHoy().filter(x => x.actual > 0 && x.tipo !== "buena") : [];
+    const cara = malas.some(x => Number(x.tasa) >= 20), fondo = s.fondo ?? 0, verde = r.filas.filter(x => x.mo === "verde").reduce((a, x) => a + x.proy, 0);
+    if (r.recibes > 0 && (r.proyGastos > r.recibes || cara)) return ["rescate", r.proyGastos > r.recibes ? "este mes sale más de lo que entra" : "tienes deudas con interés alto"];
+    if (fondo < 3 || (r.recibes && verde / r.recibes > 0.6)) return ["arranque", fondo < 3 ? `tu fondo de emergencia cubre ${String(Math.round(fondo * 10) / 10).replace(".", ",")} meses` : "tus gastos necesarios pasan del 60 % de lo que recibes"];
+    if (malas.length) return ["equilibrio", "aún tienes deudas de consumo"];
+    if (fondo >= 6 && r.recibes && verde / r.recibes < 0.4) return ["libertad", "tienes fondo de 6 meses y vives con menos del 40 %"];
+    return ["acelerador", "no tienes deudas de consumo y tu fondo cubre 3 meses o más"];
+  }
+  const sistemaElegido = () => respuesta("fin#sistema") || "";
+  window.sistemaReparto = () => { const r = topesPlan(), [sug] = sistemaSugerido(r); return SISTEMAS.find(x => x[0] === (sistemaElegido() || sug)); };
+  function sistemaHtml(r) {
+    const [sug, porque] = sistemaSugerido(r), k = sistemaElegido() || sug, x = SISTEMAS.find(y => y[0] === k), R = r.recibes;
+    const verde = r.filas.filter(f => f.mo === "verde").reduce((a, f) => a + f.proy, 0), amarilla = r.filas.filter(f => f.mo !== "verde").reduce((a, f) => a + f.proy, 0);
+    const gastoMes = Math.max(r.proyGastos, verde + amarilla);
+    // La mochila roja: lo que ya separaste este mes (ahorro, inversión y dar) o, si es más, lo que tus metas piden
+    const futuro = Math.max(r.metas || 0, diasConMovs().filter(f => f.startsWith(r.ym)).reduce((a, f) => a + movsDe(f).filter(m => /^(aho|inv|gen)$/.test(m.t) && !m.prog).reduce((b, m) => b + (Number(m.m) || 0), 0), 0));
+    const fila = (nom, cls, ideal, va) => { const pct = R ? va / R : 0, pasa = cls === "roja" ? va < ideal * R - 1000 : va > ideal * R + 1000;
+      return `<div class="sr-fila"><span class="sr-nom"><i class="m-${cls}"></i>${nom}</span><span class="sr-riel"><i class="m-${cls}" style="width:${Math.min(100, pct * 100)}%"></i><em style="left:${ideal * 100}%"></em></span>
+        <span class="sr-cifra"><b>${plata(Math.round(ideal * R))}</b><small class="${pasa ? "neg" : "ok"}">${cls === "roja" ? "llevas" : "proyectas"} ${plata(Math.round(va))}</small></span></div>`; };
+    return hoja(`<div class="cab-lista-btn"><h3 style="margin:0">Tu sistema de reparto</h3><span class="suave" style="font-size:13px">${R ? `de ${plata(Math.round(R))} al mes` : ""}</span></div>
+      <p class="suave" style="margin:4px 0 12px;font-size:13.5px">Te sugiero <b>${esc(SISTEMAS.find(y => y[0] === sug)[1])}</b> porque ${porque}. Puedes elegir otro: tus mochilas te dirán cuánto va a cada una.</p>
+      <div class="sr-opciones" role="radiogroup" aria-label="Sistema de reparto">${SISTEMAS.map(([c, n, v, a, ro]) => `<button type="button" role="radio" aria-checked="${c === k}" class="sr-op" data-acc="sistemaElegir" data-arg="${c}">
+        <span class="sr-barra" aria-hidden="true"><i class="m-verde" style="flex:${v}"></i><i class="m-amarilla" style="flex:${a}"></i><i class="m-roja" style="flex:${ro}"></i></span>
+        <b>${n.split(" ")[0]}</b><small>${n.split(" ")[1]}</small>${c === sug ? `<em>Sugerido</em>` : ""}</button>`).join("")}</div>
+      <p class="sr-para">${esc(x[5])}</p>
+      ${R ? `<div class="sr-filas">${fila("Necesidades · mochila verde", "verde", x[2], verde)}${fila("Gustos · mochila amarilla", "amarilla", x[3], amarilla)}${fila("Tu futuro · mochila roja", "roja", x[4], futuro)}</div>` : `<p class="vacio-mini">Escribe lo que esperas recibir y verás cuánto va a cada mochila.</p>`}
+      ${gastoMes ? `<div class="sr-numeros"><div><small>Tu colchón (gastos necesarios × 6)</small><b>${plata(Math.round(verde * 6))}</b><span>el fondo de emergencia que te cubre medio año</span></div>
+        <div><small>Tu número de libertad (gasto del mes × 300)</small><b>${plata(Math.round(gastoMes * 300))}</b><span>invertido al 4 % anual, paga tu vida sin trabajar</span></div></div>` : ""}
+      <div class="botones"><button type="button" class="btn mini lleno" data-acc="sistemaTopes" ${R ? "" : "disabled"}>${ic("grafica")} Repartir mis topes con este sistema</button></div>`);
+  }
+  ACC.sistemaElegir = (_, k) => { responder(ASC.WB, "fin#sistema", k); pintarDetalle(); };
+  /** Reparte el tope de cada bolsillo: la mochila verde y la amarilla según el sistema, en proporción a la proyección de cada bolsillo */
+  ACC.sistemaTopes = () => {
+    const r = topesPlan(), x = window.sistemaReparto(); if (!r.recibes || !x) return;
+    const grupos = { verde: r.filas.filter(f => f.mo === "verde"), amarilla: r.filas.filter(f => f.mo !== "verde") };
+    const antes = JSON.stringify(topesFin());
+    [["verde", x[2]], ["amarilla", x[3]]].forEach(([g, p]) => { const fs = grupos[g], base = fs.reduce((a, f) => a + Math.max(f.proy, f.prom, 1), 0), total = r.recibes * p;
+      fs.forEach(f => ponerTope("gas:" + f.c, Math.round(total * Math.max(f.proy, f.prom, 1) / base / 1000) * 1000)); });
+    toast(`Topes repartidos con ${x[1]}`, { accion: "Deshacer", alHacer: () => { responder(ASC.WB, "fin#topes", antes); pintarDetalle(); } });
+    pintarDetalle();
+  };
+
   DET["finanzas.topes"] = () => {
     const r = topesPlan(), sinTope = r.filas.filter(x => !x.tope).length, pasan = r.filas.filter(x => x.pasa);
     const num = v => v ? numAsc(v) : "";
@@ -71,6 +124,7 @@
         <p class="suave" style="margin:8px 0 0">Una idea: <b>${plata(Math.round(r.extraMes * 0.5))}</b> a tu deuda más cara, <b>${plata(Math.round(r.extraMes * 0.3))}</b> a tu fondo de emergencia y <b>${plata(Math.round(r.extraMes * 0.2))}</b> a tus metas.</p>
         <div class="botones"><button type="button" class="btn mini" data-sel="deudas">${ic("deuda")} Salir de deudas</button><button type="button" class="btn mini" data-sel="metasfin">${ic("alcancia")} Metas financieras</button></div>`)
         : r.posibleExtra ? hoja(`<p class="tp-aviso" style="margin:0">${ic("info")}<span>Este mes entraron <b>${plata(r.posibleExtra)}</b> más que tu promedio. ¿Es una prima? Cámbiala al bolsillo «Prima o extraordinario» para que no cuente como sueldo.</span></p>`) : "") +
+      sistemaHtml(r) +
       (ing ? hoja(`<h3 style="margin-top:0">Lo que recibes</h3><ul class="tp-lista">${ing}</ul>`) : "") +
       hoja(`<h3 style="margin-top:0">Tus bolsillos de gastos</h3>
         <p class="suave" style="margin:0 0 8px;font-size:13px">Proyección = lo que llevas más lo programado o, si es mayor, tu promedio de los 3 meses anteriores. Escribe el tope de cada bolsillo: se guarda solo.</p>

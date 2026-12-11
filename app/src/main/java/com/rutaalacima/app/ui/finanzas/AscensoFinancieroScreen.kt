@@ -486,6 +486,8 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
     /** Detector de fugas: la persona marca en la lista qué es fuga y qué no (manda sobre la regla). */
     /** El plan de acción interactivo (fin#planpasos, igual que la web): pasos hechos y compromisos aceptados. */
     fun planPasos(v: String) = poner("fin#planpasos", v)
+    /** Tu sistema de reparto (fin#sistema): rescate, arranque, equilibrio, acelerador o libertad. */
+    fun sistema(k: String) = poner(com.rutaalacima.app.domain.model.SistemaReparto.CLAVE, k)
     fun marcarFuga(clave: String, esFuga: Boolean) {
         val m = com.rutaalacima.app.domain.model.Fugas.leerMarcas(libro.value.respuestas["fin#fugasmarca"]).toMutableMap(); m[clave] = esFuga
         poner("fin#fugasmarca", com.rutaalacima.app.domain.model.Fugas.escribirMarcas(m))

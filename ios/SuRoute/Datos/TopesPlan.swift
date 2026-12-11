@@ -62,3 +62,28 @@ enum TopesPlan {
                          topes: topes, metas: metas, proyGastos: proyGastos, meses: ant.count, extraMes: extraMes.rounded(), posibleExtra: posibleExtra)
     }
 }
+
+/// Tu sistema de reparto (igual que la web, 71b-topes.js, y Android, SistemaReparto.kt): cinco formas de repartir lo que
+/// recibes entre las tres mochilas, la sugerida según tu situación con reglas fijas (sin IA). Se guarda en fin#sistema.
+enum SistemaReparto {
+    static let clave = "fin#sistema"
+    struct Sistema: Identifiable { let k: String; let verde, amarilla, roja: Double; var id: String { k }
+        var reparto: String { "\(Int((verde * 100).rounded()))/\(Int((amarilla * 100).rounded()))/\(Int((roja * 100).rounded()))" } }
+    static let todos = [Sistema(k: "rescate", verde: 0.8, amarilla: 0.05, roja: 0.15), Sistema(k: "arranque", verde: 0.7, amarilla: 0.2, roja: 0.1),
+                        Sistema(k: "equilibrio", verde: 0.5, amarilla: 0.3, roja: 0.2), Sistema(k: "acelerador", verde: 0.5, amarilla: 0.2, roja: 0.3),
+                        Sistema(k: "libertad", verde: 0.4, amarilla: 0.1, roja: 0.5)]
+    static func de(_ k: String) -> Sistema? { todos.first { $0.k == k } }
+    /// [clave sugerida, motivo, meses de fondo]
+    static func sugerido(recibes: Double, proyGastos: Double, verde: Double, fondoMeses: Double, deudasMalas: Int, deudaCara: Bool) -> (String, String, Double) {
+        if recibes > 0 && (proyGastos > recibes || deudaCara) { return ("rescate", proyGastos > recibes ? "deficit" : "cara", 0) }
+        if fondoMeses < 3 || (recibes > 0 && verde / recibes > 0.6) { return ("arranque", fondoMeses < 3 ? "fondo" : "fijos", fondoMeses) }
+        if deudasMalas > 0 { return ("equilibrio", "deudas", 0) }
+        if fondoMeses >= 6 && recibes > 0 && verde / recibes < 0.4 { return ("libertad", "libre", 0) }
+        return ("acelerador", "acel", 0)
+    }
+    /// El tope de cada bolsillo: el total de su mochila repartido según su peso, en miles.
+    static func repartir(_ total: Double, _ pesos: [(String, Double)]) -> [String: Double] {
+        let base = pesos.reduce(0.0) { $0 + max($1.1, 1) }
+        var r: [String: Double] = [:]; for (c, p) in pesos { r[c] = (total * max(p, 1) / base / 1000).rounded() * 1000 }; return r
+    }
+}
