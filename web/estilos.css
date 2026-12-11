@@ -7502,3 +7502,24 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .tmm-tip svg { width: 18px; height: 18px; flex: none; fill: var(--burdeos); margin-top: 1px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tmm-dif.ok { color: #8CC7A2; } :root:not([data-theme="light"]) .tmm-dif.pasa { color: #E8A493; } }
 :root[data-theme="dark"] .tmm-dif.ok { color: #8CC7A2; } :root[data-theme="dark"] .tmm-dif.pasa { color: #E8A493; }
+
+/* Metas financieras: las cuatro clases (ahorrar, pagar una deuda, invertir, dar) */
+.mf-clases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.mf-clase { --mc: var(--ok); display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--tinta) 14%, transparent); background: var(--hoja); color: var(--tinta); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; text-align: left; transition: background .2s, border-color .2s; }
+.mf-clase svg { width: 22px; height: 22px; fill: var(--mc); flex: none; }
+.mf-clase .msr { font-size: 22px; color: var(--mc); flex: none; }
+.mf-clase[aria-checked="true"] { border-color: var(--mc); background: color-mix(in srgb, var(--mc) 12%, var(--hoja)); box-shadow: inset 0 0 0 1px var(--mc); }
+@media (hover: hover) and (pointer: fine) { .mf-clase[aria-checked="false"]:hover { background: color-mix(in srgb, var(--mc) 5%, var(--hoja)); } }
+.mf-clase.mf-deu, .mf-ic.mf-deu { --mc: var(--burdeos); }
+.mf-clase.mf-inv, .mf-ic.mf-inv { --mc: #6A4A7E; }
+.mf-clase.mf-gen, .mf-ic.mf-gen { --mc: #A0522D; }
+.mf-clase.mf-aho, .mf-ic.mf-aho { --mc: var(--ok); }
+.mf-ic { background: color-mix(in srgb, var(--mc, var(--ok)) 14%, transparent); }
+.mf-ic svg { fill: var(--mc, var(--ok)); }
+.mf-ic .msr { font-size: 22px; color: var(--mc, var(--ok)); }
+.mf-tipo .msr { font-size: 24px; color: var(--tinta-suave); }
+.mf-tipo[aria-checked="true"] .msr { color: var(--burdeos); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mf-clase.mf-inv, :root:not([data-theme="light"]) .mf-ic.mf-inv { --mc: #C9AEDB; } :root:not([data-theme="light"]) .mf-clase.mf-gen, :root:not([data-theme="light"]) .mf-ic.mf-gen { --mc: #E2A27A; } }
+:root[data-theme="dark"] .mf-clase.mf-inv, :root[data-theme="dark"] .mf-ic.mf-inv { --mc: #C9AEDB; }
+:root[data-theme="dark"] .mf-clase.mf-gen, :root[data-theme="dark"] .mf-ic.mf-gen { --mc: #E2A27A; }
+@media (max-width: 640px) { .mf-clases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -177,6 +177,11 @@ struct FijosVista: View {
 
 // MARK: Metas financieras
 
+/// El color de cada clase de meta: ahorrar (verde), pagar una deuda (burdeos), invertir (morado) y dar (terracota).
+func colorClaseMeta(_ c: String) -> Color {
+    switch c { case "deu": return Tema.burdeos; case "inv": return Color.dinamico(0x6A4A7E, 0xC9AEDB); case "gen": return Color.dinamico(0xA0522D, 0xE8B08A); default: return Tema.ok }
+}
+
 struct MetasFinVista: View {
     @Environment(Almacen.self) private var a
     @State private var nueva = false
@@ -184,7 +189,8 @@ struct MetasFinVista: View {
     @State private var aportando: (MetaFin, Bool)?
     var body: some View {
         let _ = a.version
-        let l = MetasFin.hoy(Libro.todos())
+        let todos = Libro.todos()
+        let l = MetasFin.hoy(todos), deudas = Deudas.hoy(todos)
         List {
             Section { CintaFasesVista(fase: 1) }
             if l.isEmpty {
@@ -199,13 +205,21 @@ struct MetasFinVista: View {
             ForEach(l, id: \.meta.id) { h in
                 Section {
                     VStack(alignment: .leading, spacing: 8) {
-                        HStack {
-                            Text(h.meta.nombre).font(.headline)
+                        HStack(spacing: 10) {
+                            let cc = colorClaseMeta(h.meta.clase)
+                            Image(systemName: MetasFin.icono(h.meta.tipo)).font(.body).foregroundStyle(cc)
+                                .frame(width: 38, height: 38).background(cc.opacity(0.14), in: RoundedRectangle(cornerRadius: 11))
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(h.meta.nombre).font(.headline)
+                                let dd = deudas.first { $0.deuda.id == h.meta.deuda && !h.meta.deuda.isEmpty }
+                                Text(L("mf_t_" + h.meta.tipo) + (dd.map { " · " + $0.deuda.nombre + " · " + L("mf_saldo_hoy", Plata.texto($0.actual)) } ?? ""))
+                                    .font(.caption).foregroundStyle(Tema.tintaSuave).lineLimit(2)
+                            }
                             Spacer()
                             Text(h.estado.texto).font(.caption.weight(.semibold))
                                 .foregroundStyle(h.estado == .lograda || h.estado == .aTiempo ? Tema.ok : h.estado == .sinFecha ? Tema.tintaSuave : Tema.burdeos)
                         }
-                        Avance(valor: h.pct, color: h.pct >= 1 ? Tema.ok : Tema.oro)
+                        Avance(valor: h.pct, color: h.pct >= 1 ? Tema.ok : colorClaseMeta(h.meta.clase))
                         Text(L("mf_de", Plata.texto(h.ahorrado), Plata.texto(h.meta.objetivo))).font(.subheadline.monospacedDigit())
                         if h.pct < 1 {
                             if let ms = h.meses, ms > 0 { Text(L("mf_meses_para", ms, h.meta.fecha) + " · " + L("mf_aporta_mes") + " " + Plata.texto(h.aporteMes)).font(.caption).foregroundStyle(Tema.tintaSuave) }
@@ -213,8 +227,8 @@ struct MetasFinVista: View {
                             if let n = h.llegaEn { Text(L("mf_llegas", "\(n) " + L("ios_meses"))).font(.caption).foregroundStyle(Tema.tintaSuave) }
                         } else { Text(L("mf_completa")).font(.caption.weight(.semibold)).foregroundStyle(Tema.ok) }
                         HStack {
-                            Button(L("mf_aportar")) { aportando = (h.meta, true) }.buttonStyle(.borderedProminent).foregroundStyle(Tema.sobreColor)
-                            Button(L("mf_retirar")) { aportando = (h.meta, false) }.buttonStyle(.bordered).disabled(h.ahorrado <= 0)
+                            Button(L(MetasFinVista.verbo(h.meta.clase))) { aportando = (h.meta, true) }.buttonStyle(.borderedProminent).foregroundStyle(Tema.sobreColor)
+                            if MetasFin.retirable(h.meta.tipo) { Button(L("mf_retirar")) { aportando = (h.meta, false) }.buttonStyle(.bordered).disabled(h.ahorrado <= 0) }
                             Spacer()
                             Button { editando = h.meta } label: { Image(systemName: "pencil") }.buttonStyle(.borderless).accessibilityLabel(L("mf_editar"))
                         }
@@ -230,9 +244,12 @@ struct MetasFinVista: View {
         .sheet(isPresented: $nueva) { EditarMetaFin(m: nil) }
         .sheet(item: $editando) { m in EditarMetaFin(m: m) }
         .sheet(isPresented: Binding(get: { aportando != nil }, set: { if !$0 { aportando = nil } })) {
-            if case let (m, si)? = aportando { MontoHoja(titulo: L(si ? "mf_aportar_a" : "mf_retirar_de", m.nombre), ayuda: L(si ? "mf_aporte_d" : "mf_retiro_d")) { v in MetasFin.aportar(m, si ? v : -v) } }
+            if case let (m, si)? = aportando { MontoHoja(titulo: L(si ? MetasFinVista.titulo(m.clase) : "mf_retirar_de", m.nombre), ayuda: L(si ? MetasFinVista.ayuda(m.clase) : "mf_retiro_d")) { v in MetasFin.aportar(m, si ? v : -v) } }
         }
     }
+    static func verbo(_ c: String) -> String { switch c { case "deu": return "mf_abonar"; case "inv": return "mf_invertir"; case "gen": return "mf_dar"; default: return "mf_aportar" } }
+    static func titulo(_ c: String) -> String { switch c { case "deu": return "mf_abonar_a"; case "inv": return "mf_invertir_en"; case "gen": return "mf_dar_para"; default: return "mf_aportar_a" } }
+    static func ayuda(_ c: String) -> String { switch c { case "deu": return "mf_abono_d"; case "inv": return "mf_inv_d"; case "gen": return "mf_gen_d"; default: return "mf_aporte_d" } }
 }
 
 /// Pide un monto y lo entrega (aportar, retirar, pagar).
@@ -261,7 +278,9 @@ struct MontoHoja: View {
 private struct EditarMetaFin: View {
     let m: MetaFin?
     @Environment(\.dismiss) private var cerrar
+    @State private var clase = "aho"
     @State private var tipo = "otra"
+    @State private var deuda = ""
     @State private var nombre = ""
     @State private var objetivo = ""
     @State private var conFecha = false
@@ -272,8 +291,27 @@ private struct EditarMetaFin: View {
         NavigationStack {
             Form {
                 Section {
-                    Picker(L("cu_tipo"), selection: $tipo) { ForEach(MetasFin.tipos, id: \.self) { Text(L("mf_t_" + $0)).tag($0) } }
-                        .onChange(of: tipo) { o, n in if nombre.isEmpty || nombre == L("mf_t_" + o) { nombre = L("mf_t_" + n) } }
+                    Picker(L("mf_que_lograr"), selection: $clase) {
+                        ForEach(MetasFin.clases, id: \.self) { c in Label(L("mf_clase_" + c), systemImage: MetasFin.iconoClase(c)).tag(c) }
+                    }
+                    .onChange(of: tipo) { o, n in if nombre.isEmpty || nombre == L("mf_t_" + o) { nombre = L("mf_t_" + n) } }
+                    .onChange(of: clase) { _, n in if MetasFin.clase(tipo) != n { tipo = MetasFin.tiposDe(n).first ?? "otra" }; if n != "deu" { deuda = "" } }
+                    if MetasFin.tiposDe(clase).count > 1 {
+                        Picker(L("cu_tipo"), selection: $tipo) { ForEach(MetasFin.tiposDe(clase), id: \.self) { Label(L("mf_t_" + $0), systemImage: MetasFin.icono($0)).tag($0) } }
+                    }
+                    if clase == "deu", !Deudas.lista().isEmpty {
+                        let ds = Deudas.hoy(Libro.todos()).filter { $0.actual > 0.5 }
+                        Picker(L("mf_cual_deuda"), selection: $deuda) {
+                            Text(L("mf_ninguna")).tag("")
+                            ForEach(ds, id: \.deuda.id) { x in Text(x.deuda.nombre + " · " + Plata.texto(x.actual)).tag(x.deuda.id) }
+                        }
+                        .onChange(of: deuda) { _, n in
+                            if let x = ds.first(where: { $0.deuda.id == n }) {
+                                objetivo = Plata.texto(x.actual.rounded()).filter { $0.isNumber || $0 == "," || $0 == "." }
+                                if nombre.isEmpty || nombre == L("mf_t_deuda") { nombre = x.deuda.nombre }
+                            }
+                        }
+                    }
                     TextField(L("mf_nombre"), text: $nombre)
                     CampoPlata(titulo: L("mf_cuanto"), texto: $objetivo)
                     if m == nil { CampoPlata(titulo: L("mf_ya_tengo"), texto: $inicial) }
@@ -294,7 +332,7 @@ private struct EditarMetaFin: View {
             }
             .onAppear {
                 guard let m else { nombre = L("mf_t_otra"); return }
-                tipo = m.tipo; nombre = m.nombre; objetivo = Plata.texto(m.objetivo).filter { $0.isNumber || $0 == "," || $0 == "." }
+                tipo = m.tipo; clase = m.clase; deuda = m.deuda; nombre = m.nombre; objetivo = Plata.texto(m.objetivo).filter { $0.isNumber || $0 == "," || $0 == "." }
                 if let f = Fecha.de(m.fecha + "-01") { conFecha = true; fecha = f }
             }
         }
@@ -303,9 +341,9 @@ private struct EditarMetaFin: View {
         let ym = conFecha ? String(Fecha.iso(fecha).prefix(7)) : ""
         var l = MetasFin.lista()
         if let m, let i = l.firstIndex(where: { $0.id == m.id }) {
-            l[i].d["tipo"] = .texto(tipo); l[i].d["nombre"] = .texto(nombre); l[i].d["objetivo"] = .numero(Plata.leer(objetivo)); l[i].d["fecha"] = .texto(ym)
+            l[i].d["tipo"] = .texto(tipo); l[i].d["deuda"] = .texto(clase == "deu" ? deuda : ""); l[i].d["nombre"] = .texto(nombre); l[i].d["objetivo"] = .numero(Plata.leer(objetivo)); l[i].d["fecha"] = .texto(ym)
         } else {
-            l.append(MetaFin(d: ["id": .texto("m" + String(Int(Date().timeIntervalSince1970 * 1000), radix: 36)), "tipo": .texto(tipo), "nombre": .texto(nombre),
+            l.append(MetaFin(d: ["id": .texto("m" + String(Int(Date().timeIntervalSince1970 * 1000), radix: 36)), "tipo": .texto(tipo), "deuda": .texto(clase == "deu" ? deuda : ""), "nombre": .texto(nombre),
                                  "objetivo": .numero(Plata.leer(objetivo)), "fecha": .texto(ym), "inicial": .numero(Plata.leer(inicial)),
                                  "creada": .texto(String(Fecha.iso().prefix(7)))]))
         }

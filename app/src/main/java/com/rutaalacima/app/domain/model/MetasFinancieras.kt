@@ -13,15 +13,26 @@ import java.time.YearMonth
  */
 object MetasFin {
     const val CLAVE = "fin#metas"
-    /** Tipo y la categoría de ahorro con que se anotan sus aportes. */
+    /** Tipo y la categoría con que se anotan sus aportes (igual que TIPOS_META en la web). */
     val TIPOS = listOf("emergencia" to "emergencia", "viaje" to "meta", "vivienda" to "meta", "educacion" to "meta",
-        "vehiculo" to "meta", "retiro" to "retiro", "compra" to "meta", "otra" to "meta")
+        "vehiculo" to "meta", "retiro" to "retiro", "compra" to "meta", "otra" to "meta",
+        "deuda" to "deudas", "invertir" to "fondos", "negocio" to "negocio", "formacion" to "educacion", "dar" to "causa", "ayudar" to "familia")
     fun categoria(tipo: String) = TIPOS.firstOrNull { it.first == tipo }?.second ?: "meta"
+    /** Las cuatro clases: ahorrar, pagar una deuda, invertir y dar. */
+    val CLASES = listOf("aho", "deu", "inv", "gen")
+    fun clase(tipo: String) = when (tipo) { "deuda" -> "deu"; "invertir", "negocio", "formacion" -> "inv"; "dar", "ayudar" -> "gen"; else -> "aho" }
+    fun tiposDe(clase: String) = TIPOS.map { it.first }.filter { clase(it) == clase }
+    /** El tipo de movimiento del libro con que se anota un aporte: ahorro, gasto en Deudas (abono), inversión o Dar. */
+    fun tipoMov(tipo: String) = when (clase(tipo)) { "deu" -> "gas"; "inv" -> "inv"; "gen" -> "gen"; else -> "aho" }
+    /** Se puede retirar lo que se ahorró o invirtió; un abono o lo que se dio no se devuelve. */
+    fun retirable(tipo: String) = clase(tipo) == "aho" || clase(tipo) == "inv"
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
     @Serializable
     data class Meta(val id: String, val tipo: String = "otra", val nombre: String, val objetivo: Double, val fecha: String = "",
-                    val inicial: Double = 0.0, val creada: String = "")
+                    val inicial: Double = 0.0, val creada: String = "",
+                    /** De una meta de pagar una deuda: la deuda (Deudas) a la que van los abonos. */
+                    val deuda: String? = null)
 
     private val ser = ListSerializer(Meta.serializer())
     fun leer(v: String?): List<Meta> = if (v.isNullOrBlank()) emptyList() else runCatching { json.decodeFromString(ser, v) }.getOrDefault(emptyList())

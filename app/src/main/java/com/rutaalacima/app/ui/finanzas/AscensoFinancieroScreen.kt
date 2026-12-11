@@ -581,8 +581,8 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
     // ---------------------------------------------------------------- Metas financieras
     private fun metas(cambio: (List<com.rutaalacima.app.domain.model.MetasFin.Meta>) -> List<com.rutaalacima.app.domain.model.MetasFin.Meta>) =
         poner(com.rutaalacima.app.domain.model.MetasFin.CLAVE, com.rutaalacima.app.domain.model.MetasFin.escribir(cambio(libro.value.metasDatos)))
-    fun metaAgregar(tipo: String, nombre: String, objetivo: Double, fecha: String, inicial: Double) = metas {
-        it + com.rutaalacima.app.domain.model.MetasFin.Meta("g" + System.currentTimeMillis(), tipo, nombre.trim().take(60), objetivo, fecha, inicial, YearMonth.from(hoy()).toString())
+    fun metaAgregar(tipo: String, nombre: String, objetivo: Double, fecha: String, inicial: Double, deuda: String? = null) = metas {
+        it + com.rutaalacima.app.domain.model.MetasFin.Meta("g" + System.currentTimeMillis(), tipo, nombre.trim().take(60), objetivo, fecha, inicial, YearMonth.from(hoy()).toString(), deuda)
     }
     fun metaCambiar(id: String, cambio: (com.rutaalacima.app.domain.model.MetasFin.Meta) -> com.rutaalacima.app.domain.model.MetasFin.Meta) = metas { l -> l.map { if (it.id == id) cambio(it) else it } }
     fun metaQuitar(id: String) = metas { l -> l.filter { it.id != id } }
@@ -590,7 +590,10 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
     /** Aportar (ahorro de hoy para la meta) o retirar (ahorro negativo: vuelve al disponible). */
     fun metaMover(x: com.rutaalacima.app.domain.model.MetasFin.Meta, monto: Double, retirar: Boolean, nota: String) = viewModelScope.launch {
         val f = hoy().toString()
-        guardar(f, guardados(f) + Mov("m" + System.currentTimeMillis(), "aho", if (retirar) -monto else monto, com.rutaalacima.app.domain.model.MetasFin.categoria(x.tipo), nota, meta = x.id))
+        val mf = com.rutaalacima.app.domain.model.MetasFin
+        val deuda = mf.clase(x.tipo) == "deu"
+        guardar(f, guardados(f) + Mov("m" + System.currentTimeMillis(), mf.tipoMov(x.tipo), if (retirar) -monto else monto, mf.categoria(x.tipo), nota,
+            d = if (deuda) x.deuda else null, ab = if (deuda) "plazo" else null, meta = x.id))
     }
 
     // ---------------------------------------------------------------- Privacidad

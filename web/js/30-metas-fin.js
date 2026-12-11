@@ -17,8 +17,28 @@ const TIPOS_META = [
   ["retiro", "Retiro", "playa", "retiro", "Tu pensión voluntaria o tu libertad financiera."],
   ["compra", "Una compra", "bolsa", "meta", "Algo que quieres comprar de contado."],
   ["otra", "Otra meta", "bandera", "meta", "Lo que tú quieras lograr."],
+  // Pagar una deuda: cada abono se anota como gasto en Deudas, abono a capital (baja el saldo de la deuda elegida)
+  ["deuda", "Pagar una deuda", "credit_card", "deudas", "Salir de una deuda antes de tiempo.", "deu"],
+  // Invertir: cada aporte se anota como inversión
+  ["invertir", "Fondos o acciones", "trending_up", "fondos", "Poner a crecer tu dinero.", "inv"],
+  ["negocio", "Tu negocio", "store", "negocio", "Montar o hacer crecer tu negocio.", "inv"],
+  ["formacion", "Tu formación", "school", "educacion", "Invertir en lo que sabes hacer.", "inv"],
+  // Dar: cada aporte se anota en Dar
+  ["dar", "Una causa o donación", "volunteer_activism", "causa", "Lo que quieres dar a una causa o a otras personas.", "gen"],
+  ["ayudar", "Ayudar a tu familia", "family_restroom", "familia", "Lo que quieres darle a tu familia.", "gen"],
 ];
-const tipoMeta = t => TIPOS_META.find(x => x[0] === t) || TIPOS_META.at(-1);
+/** Las cuatro clases de meta y el tipo de movimiento con que se anotan sus aportes. */
+const CLASES_META = [["aho", "Ahorrar", "alcancia", "aho"], ["deu", "Pagar una deuda", "deuda", "gas"], ["inv", "Invertir", "crecer", "inv"], ["gen", "Dar", "volunteer_activism", "gen"]];
+const claseMeta = t => tipoMeta(t)[5] || "aho";
+const icMeta = n => P[n] || P960[n] ? ic(n) : `<span class="msr" aria-hidden="true">${n}</span>`;
+/** Lo que dice el botón, el título de la ventana, la nota del movimiento y la ayuda, por clase. */
+const VERBO_META = {
+  aho: ["Aportar", "Aportar a", "Aporte a", "Se anota hoy en tu libro como ahorro para esta meta."],
+  deu: ["Abonar", "Abonar a", "Abono a", "Se anota hoy en tu libro como abono a capital de la deuda: baja su saldo."],
+  inv: ["Invertir", "Invertir en", "Inversión en", "Se anota hoy en tu libro como inversión para esta meta."],
+  gen: ["Dar", "Dar para", "Para", "Se anota hoy en tu libro en Dar, para esta meta."],
+};
+const tipoMeta = t => TIPOS_META.find(x => x[0] === t) || TIPOS_META.find(x => x[0] === "otra");
 function metasFinDatos() { try { const l = JSON.parse(respuesta("fin#metas") || "[]"); return Array.isArray(l) ? l : []; } catch { return []; } }
 const guardarMetasFin = l => responder(ASC.WB, "fin#metas", l.length ? JSON.stringify(l) : "");
 const ymHoy = () => iso(hoyFecha()).slice(0, 7);
@@ -56,6 +76,7 @@ window.metasFinResumen = () => { const l = metasFinHoy(), obj = l.reduce((a, x) 
   return { n: l.length, pct: obj ? aho / obj : 0, lista: l }; };
 const EST_META = { lograda: ["¡Lograda!", "ok"], atiempo: ["Vas a tiempo", "ok"], atrasada: ["Atrasada", "medio"], vencida: ["Se pasó la fecha", "bajo"], sinfecha: ["Sin fecha", "na"] };
 
+const deudaDeMeta = m => m.deuda && window.deudasHoy ? deudasHoy().find(y => y.id === m.deuda) : null;
 /** El fondo de emergencia sugerido: 6 meses de gastos fijos (mínimo 3). */
 function fondoSugerido() { const r = saludDe(""); const fijos = (r.filas?.[3]?.[1] || 0) / (r.nMeses || 1); return { fijos, tres: Math.round(fijos * 3), seis: Math.round(fijos * 6) }; }
 
@@ -64,9 +85,12 @@ DET["finanzas.metasfin"] = () => {
   const l = metasFinHoy(), obj = l.reduce((a, x) => a + x.objetivo, 0), aho = l.reduce((a, x) => a + Math.min(x.ahorrado, x.objetivo), 0);
   const mes = l.filter(x => x.estado !== "lograda").reduce((a, x) => a + x.aporteMes, 0), fs = fondoSugerido();
   const sinFondo = !l.some(x => x.tipo === "emergencia") && fs.fijos > 0;
+  const claseNueva = estado.metaClase || "aho", tiposClase = TIPOS_META.filter(x => (x[5] || "aho") === claseNueva);
+  const tipoNuevo = tiposClase.some(x => x[0] === estado.metaTipo) ? estado.metaTipo : tiposClase[0][0];
+  const deudasAbiertas = window.deudasHoy ? deudasHoy().filter(y => y.actual > 0.5) : [], deudaSel = claseNueva === "deu" ? deudasAbiertas.find(y => y.id === estado.metaDeuda) : null;
   const tarjeta = x => { const t = tipoMeta(x.tipo), [et, ec] = EST_META[x.estado], L = 2 * Math.PI * 26;
     return `<article class="meta-fin e-${ec}">
-      <header><span class="mf-ic">${ic(t[2])}</span><div class="mf-nombre"><input value="${esc(x.nombre)}" maxlength="60" data-acc-change="metaFinCampo" data-arg="${x.id}|nombre" aria-label="Nombre de la meta"><small>${t[1]}</small></div>
+      <header><span class="mf-ic mf-${claseMeta(x.tipo)}">${icMeta(t[2])}</span><div class="mf-nombre"><input value="${esc(x.nombre)}" maxlength="60" data-acc-change="metaFinCampo" data-arg="${x.id}|nombre" aria-label="Nombre de la meta"><small>${t[1]}${x.deuda && deudaDeMeta(x) ? ` · ${esc(deudaDeMeta(x).nombre)} · saldo de hoy ${plata(deudaDeMeta(x).actual)}` : ""}</small></div>
         <span class="mf-estado">${et}</span></header>
       <div class="mf-avance"><svg viewBox="0 0 64 64" class="mf-anillo" aria-hidden="true"><circle cx="32" cy="32" r="26"/>${x.pct > 0 ? `<circle cx="32" cy="32" r="26" class="v" style="stroke-dasharray:${L * x.pct} ${L}"/>` : ""}</svg>
         <div><b>${Math.round(x.pct * 100)} %</b><span>${plata(x.ahorrado)} de ${plata(x.objetivo)}</span><small>${x.falta ? `Faltan ${plata(x.falta)}` : "¡Completaste tu meta!"}</small></div></div>
@@ -75,27 +99,31 @@ DET["finanzas.metasfin"] = () => {
       <div class="mf-campos"><label><span>Meta</span><input class="num" inputmode="decimal" value="${esc(numAsc(x.objetivo))}" data-acc-change="metaFinCampo" data-arg="${x.id}|objetivo" aria-label="Cuánto quieres reunir"></label>
         <label><span>Para cuándo</span><input type="month" value="${esc(x.fecha || "")}" min="${ymHoy()}" data-acc-change="metaFinCampo" data-arg="${x.id}|fecha" aria-label="Para cuándo"></label>
         <div class="mf-acciones"><button class="rb" data-acc="metaFinQuitar" data-arg="${x.id}" aria-label="Quitar la meta ${esc(x.nombre)}" title="Quitar">${ic("borrar")}</button>
-          ${x.ahorrado > 0 ? `<button class="btn mini" data-acc="metaFinMover" data-arg="${x.id}|retirar">Retirar</button>` : ""}<button class="btn mini lleno" data-acc="metaFinMover" data-arg="${x.id}|aportar">${ic("mas")} Aportar</button></div></div>
+          ${x.ahorrado > 0 && /aho|inv/.test(claseMeta(x.tipo)) ? `<button class="btn mini" data-acc="metaFinMover" data-arg="${x.id}|retirar">Retirar</button>` : ""}<button class="btn mini lleno" data-acc="metaFinMover" data-arg="${x.id}|aportar">${ic("mas")} ${VERBO_META[claseMeta(x.tipo)][0]}</button></div></div>
     </article>`; };
   return cab(av(ic("alcancia"), "var(--ok)"), "Metas financieras", "Ascenso financiero · lo que quieres lograr con tu dinero", ojoAsc()) + cuerpo(
     migasAsc([["Balance general", "b"], ["Metas financieras", ""]]) +
-    (l.length ? `<div class="asc-cifras"><div class="asc-cifra c-aho"><span>Ahorrado para tus metas</span><b>${plata(aho)}</b></div><div class="asc-cifra c-ing"><span>Lo que quieres reunir</span><b>${plata(obj)}</b></div>
+    (l.length ? `<div class="asc-cifras"><div class="asc-cifra c-aho"><span>Llevas en tus metas</span><b>${plata(aho)}</b></div><div class="asc-cifra c-ing"><span>Lo que quieres reunir</span><b>${plata(obj)}</b></div>
       <div class="asc-cifra c-gas"><span>Te falta</span><b>${plata(Math.max(0, obj - aho))}</b></div><div class="asc-cifra c-disp"><span>Aporta al mes</span><b>${plata(Math.ceil(mes))}</b></div></div>` : "") +
     (sinFondo ? hoja(`<div class="mf-sugerencia">${ic("escudo")}<div><b>Empieza por tu fondo de emergencia</b><p class="suave">Tus gastos fijos son cerca de ${plata(Math.round(fs.fijos))} al mes. Lo ideal es tener de 3 a 6 meses guardados: entre ${plata(fs.tres)} y ${plata(fs.seis)}. Con él, un imprevisto no se vuelve deuda.</p></div>
       <button class="btn lleno" data-acc="metaFinFondo">${ic("mas")} Crear mi fondo</button></div>`) : "") +
     (l.length ? `<div class="metas-fin">${l.map(tarjeta).join("")}</div>` : hoja(`<div class="mf-vacio">${ic("alcancia", "i grande")}<h3>¿Qué quieres lograr con tu dinero?</h3><p class="suave">Una meta clara es la mitad del camino. Escoge una, di cuánto y para cuándo: te diré cuánto aportar cada mes y si vas a tiempo.</p></div>`)) +
-    hoja(`<h3 style="margin:0 0 4px">Nueva meta</h3><p class="suave" style="margin:0 0 12px">Escoge el tipo y escribe cuánto quieres reunir. La fecha es opcional, pero con ella sabrás cuánto aportar al mes.</p>
-      <div class="mf-tipos" role="radiogroup" aria-label="Tipo de meta">${TIPOS_META.map(([k, n, i, , d], j) => `<button type="button" role="radio" aria-checked="${(estado.metaTipo || "viaje") === k}" class="mf-tipo" data-acc="metaFinTipo" data-arg="${k}" aria-label="${n}">${ic(i)}</button>`).join("")}</div>
-      <form class="asc-nuevo" data-form="metaFinNueva" style="margin-top:12px"><div class="asc-fila-nueva">
-        <label class="campo"><span>Nombre</span><input name="texto" maxlength="60" autocomplete="off" placeholder="${esc(tipoMeta(estado.metaTipo || "viaje")[1])}"></label>
-        <label class="campo"><span>Cuánto quieres reunir</span><input name="objetivo" inputmode="decimal" autocomplete="off" placeholder="${plata(0)}" required></label>
+    hoja(`<h3 style="margin:0 0 4px">Nueva meta</h3><p class="suave" style="margin:0 0 12px">¿Qué quieres lograr? Ahorrar, salir de una deuda, invertir o dar. Escoge, escribe cuánto y, si quieres, para cuándo: te digo cuánto poner al mes.</p>
+      <div class="mf-clases" role="radiogroup" aria-label="Qué quieres lograr">${CLASES_META.map(([k, n, i]) => `<button type="button" role="radio" aria-checked="${claseNueva === k}" class="mf-clase mf-${k}" data-acc="metaFinClase" data-arg="${k}">${icMeta(i)}<span>${n}</span></button>`).join("")}</div>
+      ${tiposClase.length > 1 ? `<div class="mf-tipos" role="radiogroup" aria-label="Tipo de meta" style="margin-top:12px">${tiposClase.map(([k, n, i]) => `<button type="button" role="radio" aria-checked="${tipoNuevo === k}" class="mf-tipo" data-acc="metaFinTipo" data-arg="${k}" aria-label="${n}" title="${n}">${icMeta(i)}</button>`).join("")}</div>` : ""}
+      ${claseNueva === "deu" && deudasAbiertas.length ? `<label class="campo" style="margin-top:12px;max-width:420px"><span>¿Cuál deuda?</span><select name="deuda" form="metaFinNuevaF" data-acc-change="metaFinDeuda"><option value="">Ninguna en particular</option>${deudasAbiertas.map(y => `<option value="${y.id}" ${estado.metaDeuda === y.id ? "selected" : ""}>${esc(y.nombre)} · ${plata(y.actual)}</option>`).join("")}</select></label>` : ""}
+      <form class="asc-nuevo" id="metaFinNuevaF" data-form="metaFinNueva" style="margin-top:12px"><div class="asc-fila-nueva">
+        <label class="campo"><span>Nombre</span><input name="texto" maxlength="60" autocomplete="off" placeholder="${esc(deudaSel ? deudaSel.nombre : tipoMeta(tipoNuevo)[1])}"></label>
+        <label class="campo"><span>${claseNueva === "deu" ? "Cuánto quieres pagar" : claseNueva === "gen" ? "Cuánto quieres dar" : claseNueva === "inv" ? "Cuánto quieres invertir" : "Cuánto quieres reunir"}</span><input name="objetivo" inputmode="decimal" autocomplete="off" placeholder="${plata(0)}" value="${deudaSel ? esc(numAsc(Math.round(deudaSel.actual))) : ""}" required></label>
         <label class="campo"><span>Para cuándo</span><input name="fecha" type="month" min="${ymHoy()}"></label>
-        <label class="campo"><span>Ya tengo ahorrado</span><input name="inicial" inputmode="decimal" autocomplete="off" placeholder="${plata(0)}"></label>
+        <label class="campo"><span>${claseNueva === "aho" ? "Ya tengo ahorrado" : "Ya llevo"}</span><input name="inicial" inputmode="decimal" autocomplete="off" placeholder="${plata(0)}"></label>
         <button class="btn lleno" type="submit">Crear meta</button></div></form>`) +
-    `<p class="suave" style="font-size:13px">Cada aporte se anota hoy en tu libro como ahorro (e indica la meta); un retiro lo devuelve a tu disponible. En el día también puedes decir a qué meta va un ahorro que ya anotaste.</p>`, "max-width:980px");
+    `<p class="suave" style="font-size:13px">Cada aporte se anota hoy en tu libro según la meta: ahorro, abono a la deuda, inversión o Dar (e indica la meta). Un retiro de un ahorro o una inversión lo devuelve a tu disponible. En el día también puedes decir a qué meta va un movimiento que ya anotaste.</p>`, "max-width:980px");
 };
 
 Object.assign(ACC, {
+  metaFinClase(_, k) { estado.metaClase = k; estado.metaTipo = TIPOS_META.find(x => (x[5] || "aho") === k)[0]; estado.metaDeuda = ""; pintarDetalle(); },
+  metaFinDeuda(el) { estado.metaDeuda = el.value; pintarDetalle(); },
   metaFinTipo(_, k) { estado.metaTipo = k; pintarDetalle(); document.querySelector('[data-form="metaFinNueva"] [name="objetivo"]')?.focus(); },
   metaFinFondo() { const fs = fondoSugerido(), l = metasFinDatos();
     l.push({ id: "g" + nuevoId(), tipo: "emergencia", nombre: "Fondo de emergencia", objetivo: fs.seis || fs.tres, fecha: ymMas(ymHoy(), 11), inicial: 0, creada: ymHoy() });
@@ -111,21 +139,23 @@ Object.assign(ACC, {
     guardarMetasFin(l.filter(y => y.id !== id)); toast(`Meta «${x.nombre}» quitada; sus aportes siguen en tu libro`, { accion: "Deshacer", alHacer: () => guardarMetasFin([...metasFinDatos(), x]) }); pintarDetalle(); },
   metaFinMover(_, arg) {
     const [id, que] = arg.split("|"), x = metasFinHoy().find(y => y.id === id); if (!x) return;
-    const retirar = que === "retirar", sug = retirar ? x.ahorrado : (x.aporteMes ? Math.ceil(x.aporteMes) : 0);
-    const v = ventanaCuenta(`<h3 style="margin-top:0">${retirar ? "Retirar de" : "Aportar a"} ${esc(x.nombre)}</h3>
+    const retirar = que === "retirar", sug = retirar ? x.ahorrado : (x.aporteMes ? Math.ceil(x.aporteMes) : 0), cl = claseMeta(x.tipo), vb = VERBO_META[cl];
+    const v = ventanaCuenta(`<h3 style="margin-top:0">${retirar ? "Retirar de" : vb[1]} ${esc(x.nombre)}</h3>
       <p class="suave" style="margin-top:0">Llevas ${plata(x.ahorrado)} de ${plata(x.objetivo)}.${!retirar && x.aporteMes ? ` Para llegar a tiempo aporta ${plata(Math.ceil(x.aporteMes))} al mes.` : ""}</p>
-      <form class="form" id="metaMov">${campo(retirar ? "Cuánto retiras" : "Cuánto aportas", `<input name="monto" inputmode="decimal" value="${sug ? esc(numAsc(sug)) : ""}" required>`)}
-      <p class="suave" style="font-size:12.5px">${retirar ? "Se anota hoy en tu libro y vuelve a tu disponible." : "Se anota hoy en tu libro como ahorro para esta meta."}</p>
-      <div class="botones"><button class="btn" type="button" data-cerrar>Cancelar</button><button class="btn lleno" type="submit">${retirar ? "Retirar" : "Aportar"}</button></div></form>`, w => {
+      <form class="form" id="metaMov">${campo(retirar ? "Cuánto retiras" : "Cuánto", `<input name="monto" inputmode="decimal" value="${sug ? esc(numAsc(sug)) : ""}" required>`)}
+      <p class="suave" style="font-size:12.5px">${retirar ? "Se anota hoy en tu libro y vuelve a tu disponible." : vb[3]}</p>
+      <div class="botones"><button class="btn" type="button" data-cerrar>Cancelar</button><button class="btn lleno" type="submit">${retirar ? "Retirar" : vb[0]}</button></div></form>`, w => {
       w.querySelector("[data-cerrar]").onclick = () => w.remove();
       w.querySelector("#metaMov").onsubmit = e => {
         e.preventDefault(); let m = Math.abs(montoFin(new FormData(e.target).get("monto"))); if (!m) return;
         if (retirar) m = Math.min(m, x.ahorrado);
         const t = tipoMeta(x.tipo), f = iso(hoyFecha());
-        guardarMovs(f, [...movsGuardados(f), { id: "m" + nuevoId(), t: "aho", m: retirar ? -m : m, c: t[3], n: `${retirar ? "Retiro de" : "Aporte a"} ${x.nombre}`, meta: x.id }]);
+        const mov = { id: "m" + nuevoId(), t: CLASES_META.find(c => c[0] === cl)[3], m: retirar ? -m : m, c: t[3], n: `${retirar ? "Retiro de" : vb[2]} ${x.nombre}`, meta: x.id };
+        if (cl === "deu") { mov.ab = "plazo"; if (deudaDeMeta(x)) mov.d = x.deuda; }
+        guardarMovs(f, [...movsGuardados(f), mov]);
         w.remove();
         const ya = x.ahorrado + (retirar ? -m : m);
-        toast(retirar ? `Retiraste ${plata(m)} de ${x.nombre}` : ya >= x.objetivo ? `¡Lograste tu meta ${x.nombre}!` : `Aportaste ${plata(m)}: llevas ${Math.round(Math.min(1, ya / x.objetivo) * 100)} %`);
+        toast(retirar ? `Retiraste ${plata(m)} de ${x.nombre}` : ya >= x.objetivo ? `¡Lograste tu meta ${x.nombre}!` : `Anotado ${plata(m)}: llevas ${Math.round(Math.min(1, ya / x.objetivo) * 100)} %`);
         pintarDetalle(); pintarLista();
       };
     });
@@ -136,8 +166,10 @@ Object.assign(ACC, {
 window.FORMULARIOS = Object.assign(window.FORMULARIOS || {}, {
   metaFinNueva(form, datos, texto) {
     const objetivo = Math.abs(montoFin(datos.get("objetivo"))); if (!objetivo) { toast("Escribe cuánto quieres reunir"); form.querySelector('[name="objetivo"]').focus(); return; }
-    const tipo = estado.metaTipo || "viaje", fecha = String(datos.get("fecha") || "");
-    const l = metasFinDatos(); l.push({ id: "g" + nuevoId(), tipo, nombre: (texto || tipoMeta(tipo)[1]).slice(0, 60), objetivo, fecha: /^\d{4}-\d{2}$/.test(fecha) ? fecha : "", inicial: Math.abs(montoFin(datos.get("inicial"))) || 0, creada: ymHoy() });
-    guardarMetasFin(l); form.reset(); toast("Meta creada"); pintarDetalle(); pintarLista();
+    const clase = estado.metaClase || "aho", deTipos = TIPOS_META.filter(x => (x[5] || "aho") === clase);
+    const tipo = deTipos.some(x => x[0] === estado.metaTipo) ? estado.metaTipo : deTipos[0][0], fecha = String(datos.get("fecha") || "");
+    const deuda = clase === "deu" && window.deudasHoy ? deudasHoy().find(y => y.id === estado.metaDeuda) : null;
+    const l = metasFinDatos(); l.push({ id: "g" + nuevoId(), tipo, ...(deuda ? { deuda: deuda.id } : {}), nombre: (texto || (deuda ? deuda.nombre : tipoMeta(tipo)[1])).slice(0, 60), objetivo, fecha: /^\d{4}-\d{2}$/.test(fecha) ? fecha : "", inicial: Math.abs(montoFin(datos.get("inicial"))) || 0, creada: ymHoy() });
+    guardarMetasFin(l); form.reset(); estado.metaDeuda = ""; toast("Meta creada"); pintarDetalle(); pintarLista();
   },
 });

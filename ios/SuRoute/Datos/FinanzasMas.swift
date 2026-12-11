@@ -117,13 +117,40 @@ struct MetaFin: Identifiable, Hashable {
     var fecha: String { d.t("fecha") }
     var inicial: Double { d["inicial"]?.numero ?? 0 }
     var creada: String { d.t("creada") }
+    /// De una meta de pagar una deuda: la deuda a la que van los abonos.
+    var deuda: String { d.t("deuda") }
+    var clase: String { MetasFin.clase(tipo) }
 }
 
 @MainActor
 enum MetasFin {
     static let clave = "fin#metas"
-    static let tipos = ["emergencia", "viaje", "vivienda", "educacion", "vehiculo", "retiro", "compra", "otra"]
-    static func categoria(_ tipo: String) -> String { tipo == "emergencia" ? "emergencia" : tipo == "retiro" ? "retiro" : "meta" }
+    static let tipos = ["emergencia", "viaje", "vivienda", "educacion", "vehiculo", "retiro", "compra", "otra",
+                        "deuda", "invertir", "negocio", "formacion", "dar", "ayudar"]
+    /// Las cuatro clases (igual que la web y Android): ahorrar, pagar una deuda, invertir y dar.
+    static let clases = ["aho", "deu", "inv", "gen"]
+    nonisolated static func clase(_ tipo: String) -> String {
+        switch tipo { case "deuda": return "deu"; case "invertir", "negocio", "formacion": return "inv"; case "dar", "ayudar": return "gen"; default: return "aho" }
+    }
+    static func tiposDe(_ c: String) -> [String] { tipos.filter { clase($0) == c } }
+    static func categoria(_ tipo: String) -> String {
+        switch tipo {
+        case "emergencia": return "emergencia"; case "retiro": return "retiro"; case "deuda": return "deudas"; case "invertir": return "fondos"
+        case "negocio": return "negocio"; case "formacion": return "educacion"; case "dar": return "causa"; case "ayudar": return "familia"; default: return "meta"
+        }
+    }
+    /// El movimiento del libro con que se anota un aporte: ahorro, gasto en Deudas (abono), inversión o Dar.
+    static func tipoMov(_ tipo: String) -> String { switch clase(tipo) { case "deu": return "gas"; case "inv": return "inv"; case "gen": return "gen"; default: return "aho" } }
+    static func retirable(_ tipo: String) -> Bool { clase(tipo) == "aho" || clase(tipo) == "inv" }
+    static func icono(_ tipo: String) -> String {
+        switch tipo {
+        case "emergencia": return "shield.fill"; case "viaje": return "airplane"; case "vivienda": return "house.fill"; case "educacion", "formacion": return "graduationcap.fill"
+        case "vehiculo": return "car.fill"; case "retiro": return "beach.umbrella.fill"; case "compra": return "bag.fill"; case "deuda": return "creditcard.fill"
+        case "invertir": return "chart.line.uptrend.xyaxis"; case "negocio": return "storefront.fill"; case "dar": return "heart.fill"; case "ayudar": return "figure.2.and.child.holdinghands"
+        default: return "flag.fill"
+        }
+    }
+    static func iconoClase(_ c: String) -> String { switch c { case "deu": return "creditcard.fill"; case "inv": return "chart.line.uptrend.xyaxis"; case "gen": return "heart.fill"; default: return "banknote.fill" } }
     static func lista() -> [MetaFin] { (Fin.shared.json(clave, [Doc].self) ?? []).map { MetaFin(d: $0) }.filter { !$0.id.isEmpty } }
     static func guardar(_ l: [MetaFin]) { Fin.shared.guardarJSON(clave, l.isEmpty ? nil : l.map(\.d)) }
 
@@ -158,9 +185,12 @@ enum MetasFin {
     /// Aporte (o retiro, en negativo) que se anota hoy en el libro como ahorro de la meta.
     static func aportar(_ m: MetaFin, _ v: Double) {
         let f = Fecha.iso()
-        var d: Doc = ["id": .texto("i" + String(Int(Date().timeIntervalSince1970 * 1000), radix: 36)), "t": .texto("aho"), "m": .numero((v * 100).rounded() / 100),
+        var d: Doc = ["id": .texto("i" + String(Int(Date().timeIntervalSince1970 * 1000), radix: 36)), "t": .texto(tipoMov(m.tipo)), "m": .numero((v * 100).rounded() / 100),
                       "c": .texto(categoria(m.tipo)), "meta": .texto(m.id)]
-        d["n"] = .texto(L(v < 0 ? "mf_retiro_de" : "mf_aporte_a", m.nombre))
+        let nota: String
+        switch m.clase { case "deu": nota = "mf_abono_n"; case "inv": nota = "mf_inversion_n"; case "gen": nota = "mf_dar_n"; default: nota = "mf_aporte_a" }
+        d["n"] = .texto(L(v < 0 ? "mf_retiro_de" : nota, m.nombre))
+        if m.clase == "deu" { d["ab"] = .texto("plazo"); if !m.deuda.isEmpty { d["d"] = .texto(m.deuda) } }
         Movs.guardar(f, Movs.guardados(f) + [Mov(d: d)])
     }
 }

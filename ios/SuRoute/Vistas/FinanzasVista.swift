@@ -223,10 +223,13 @@ struct DiaFin: View {
                             .accessibilityLabel(L("sug_usados"))
                     }
                 }
-                if tipo == .aho, !MetasFin.lista().isEmpty {
+                // Las metas a las que puede ir este movimiento: ahorro → ahorrar, inversión → invertir, Dar → dar, gasto en Deudas → pagar una deuda
+                let claseMov = tipo == .aho ? "aho" : tipo == .inv ? "inv" : tipo == .gen ? "gen" : (tipo == .gas && cat == "deudas" ? "deu" : "")
+                let metasMov = MetasFin.lista().filter { $0.clase == claseMov }
+                if !metasMov.isEmpty {
                     Picker(L("mf_titulo"), selection: $meta) {
                         Text("—").tag("")
-                        ForEach(MetasFin.lista()) { m in Text(m.nombre).tag(m.id) }
+                        ForEach(metasMov) { m in Text(m.nombre).tag(m.id) }
                     }
                 }
                 if tipo == .gas, cat == "deudas", !Deudas.lista().isEmpty {
@@ -243,7 +246,7 @@ struct DiaFin: View {
                         Fijos.nuevo(t: tipo.rawValue, m: m, c: cat, n: n, fecha: fecha)
                     } else {
                         var extra: Doc = [:]
-                        if tipo == .aho && !meta.isEmpty { extra["meta"] = .texto(meta) }
+                        if !meta.isEmpty, let mm = MetasFin.lista().first(where: { $0.id == meta }), mm.clase == claseMov { extra["meta"] = .texto(meta); if mm.clase == "deu" && deuda.isEmpty && !mm.deuda.isEmpty { extra["d"] = .texto(mm.deuda) } }
                         if tipo == .gas && cat == "deudas" && !deuda.isEmpty { extra["d"] = .texto(deuda) }
                         Movs.agregar(fecha, t: tipo, m: m, c: cat, n: n, extra: extra)
                         alcance = tipo == .gas ? Bolsos.meAlcanza(String(fecha.prefix(7)), cat) : nil   // «¿Me alcanza?»
