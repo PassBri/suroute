@@ -35,3 +35,10 @@ Coach financiero que solo interpreta las cifras calculadas por el motor, panel o
 ## Entregables pendientes
 
 Con cada etapa se irán sumando: `FORMULAS_E_INDICADORES.md`, `MODELO_DE_DATOS.md`, `PLAN_DE_PRUEBAS.md`, `SEGURIDAD_Y_PRIVACIDAD.md`, `CHANGELOG.md` y `ESTADO_IMPLEMENTACION.md`.
+
+## Agregado el 10 de diciembre de 2026 (a partir de los videos que compartió Brian)
+
+- **Las siete fases a la vista en cada herramienta.** ✅ Una cinta arriba de Salud (Orientación), Fugas y Metas (Preparación), Lista de espera (Travesía), Deudas y Plan de 90 días (Ascenso). Muestra la fase de la persona y la de la herramienta, y abre «Tu expedición financiera». Archivos: `72-cinta-fases.js`, `CintaFases` en `FasesFinUi.kt` y `CintaFasesVista` en `FasesFinVista.swift`.
+- **Presupuesto base cero (método de los sobres).** ✅ En la montaña del mes se ve lo que queda por asignar, que debe llegar a $0. Lo que entra es la meta de ingresos o lo que ya entró; lo asignado son los topes y las metas. Los bolsillos con tope ya funcionaban como sobres.
+- **Lista de espera (regla de oro contra las compras emocionales).** ✅ Se elige una espera de 24 h, 48 h o 7 días. Si después la persona dice «Lo compro», se anota como gasto de hoy; si dice «Ya no lo quiero», cuenta como dinero que no se fue. Se guarda en `fin#espera` (`73-espera.js`, `Espera.kt` y `Espera.swift`).
+- **Alerta de estilo de vida.** ✅ Es un hallazgo del detector de fugas: aparece cuando el gasto del último mes completo creció un 15 % o más y al menos 10 puntos más que el ingreso.
