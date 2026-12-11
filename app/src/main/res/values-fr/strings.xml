@@ -4324,4 +4324,9 @@
     <string name="bc_ok">Chaque euro de ce mois sait déjà où il va. Quand une enveloppe est vide, cette dépense s\'arrête jusqu\'au mois prochain.</string>
     <string name="bc_falta">Il te reste %1$s sans destination : donne-leur un plafond ou un objectif dans une poche (épargne, dettes ou objectif).</string>
     <string name="bc_pasa">Tu as attribué %1$s de plus que ce qui entre : baisse un plafond ou un objectif jusqu\'à zéro.</string>
+    <string name="fuga_k_estilo">Train de vie</string>
+    <string name="fuga_t_estilo">Ton train de vie augmente</string>
+    <string name="fuga_d_estilo">Le mois dernier tu as dépensé %1$s, %2$d %% de plus que le précédent, et tes revenus n\'ont pas suivi. Quand les dépenses montent plus vite que le salaire, ça ne suffit jamais.</string>
+    <string name="fuga_a_estilo">Reviens aux dépenses du mois précédent : décide ce qui, parmi le nouveau, en vaut la peine</string>
+    <string name="p9_i_estilo">Dépenses du mois égales ou inférieures au mois précédent</string>
 </resources>

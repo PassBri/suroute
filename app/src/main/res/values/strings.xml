@@ -4333,4 +4333,9 @@
     <string name="bc_ok">Cada peso de este mes ya sabe a dónde va. Cuando un sobre se vacía, ese gasto se acabó hasta el próximo mes.</string>
     <string name="bc_falta">Te quedan %1$s sin destino: ponles tope o meta en un bolsillo (ahorro, deudas o una meta) para que no se escapen.</string>
     <string name="bc_pasa">Asignaste %1$s más de lo que entra: baja un tope o una meta hasta llegar a cero.</string>
+    <string name="fuga_k_estilo">Estilo de vida</string>
+    <string name="fuga_t_estilo">Tu estilo de vida está subiendo</string>
+    <string name="fuga_d_estilo">El mes pasado gastaste %1$s, %2$d %% más que el anterior, y tu ingreso no creció igual. Cuando el gasto sube más rápido que el sueldo, nunca alcanza.</string>
+    <string name="fuga_a_estilo">Vuelve al gasto del mes anterior: decide qué de lo nuevo sí vale la pena</string>
+    <string name="p9_i_estilo">Gasto del mes igual o menor que el del mes anterior</string>
 </resources>

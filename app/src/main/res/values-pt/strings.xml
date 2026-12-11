@@ -4324,4 +4324,9 @@
     <string name="bc_ok">Cada real deste mês já sabe para onde vai. Quando um envelope esvazia, esse gasto acabou até o próximo mês.</string>
     <string name="bc_falta">Restam %1$s sem destino: defina limite ou meta num bolso (poupança, dívidas ou uma meta) para não escaparem.</string>
     <string name="bc_pasa">Você destinou %1$s a mais do que entra: baixe um limite ou meta até chegar a zero.</string>
+    <string name="fuga_k_estilo">Estilo de vida</string>
+    <string name="fuga_t_estilo">Seu estilo de vida está subindo</string>
+    <string name="fuga_d_estilo">No mês passado você gastou %1$s, %2$d %% a mais que no anterior, e sua renda não cresceu igual. Quando o gasto sobe mais rápido que o salário, nunca chega.</string>
+    <string name="fuga_a_estilo">Volte ao gasto do mês anterior: decida o que de novo vale a pena</string>
+    <string name="p9_i_estilo">Gasto do mês igual ou menor que o do anterior</string>
 </resources>

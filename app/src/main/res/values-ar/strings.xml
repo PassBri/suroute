@@ -4328,4 +4328,9 @@
     <string name="bc_ok">كل قرش هذا الشهر يعرف وجهته. حين يفرغ الظرف، ينتهي ذلك المصروف حتى الشهر القادم.</string>
     <string name="bc_falta">بقي %1$s بلا وجهة: ضع لها حدًا أو هدفًا في جيب (ادخار أو ديون أو هدف).</string>
     <string name="bc_pasa">خصّصت %1$s أكثر مما يدخل: خفّض حدًا أو هدفًا حتى تصل إلى الصفر.</string>
+    <string name="fuga_k_estilo">نمط الحياة</string>
+    <string name="fuga_t_estilo">نمط حياتك يرتفع</string>
+    <string name="fuga_d_estilo">أنفقت الشهر الماضي %1$s، أي أكثر بـ%2$d%% من الشهر السابق، ولم يزد دخلك بالقدر نفسه. حين يرتفع الإنفاق أسرع من الراتب، لا يكفي أبدًا.</string>
+    <string name="fuga_a_estilo">عُد إلى إنفاق الشهر السابق: قرّر أي جديد يستحق</string>
+    <string name="p9_i_estilo">إنفاق الشهر مساوٍ أو أقل من السابق</string>
 </resources>

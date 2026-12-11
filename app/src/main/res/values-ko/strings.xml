@@ -4324,4 +4324,9 @@
     <string name="bc_ok">이번 달 돈은 모두 갈 곳이 정해졌어요. 봉투가 비면 그 지출은 다음 달까지 끝이에요.</string>
     <string name="bc_falta">%1$s가 갈 곳이 없어요: 주머니(저축, 부채, 목표)에 한도나 목표를 주세요.</string>
     <string name="bc_pasa">들어오는 돈보다 %1$s 더 배정했어요: 한도나 목표를 낮춰 0으로 맞추세요.</string>
+    <string name="fuga_k_estilo">생활 수준</string>
+    <string name="fuga_t_estilo">생활 수준이 오르고 있어요</string>
+    <string name="fuga_d_estilo">지난달 %1$s를 써서 전달보다 %2$d%% 늘었지만 수입은 그만큼 늘지 않았어요. 지출이 월급보다 빨리 오르면 늘 부족해요.</string>
+    <string name="fuga_a_estilo">전달 지출로 돌아가기: 새 지출 중 가치 있는 것만 남기기</string>
+    <string name="p9_i_estilo">이번 달 지출이 전달 이하</string>
 </resources>

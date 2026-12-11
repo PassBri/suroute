@@ -9,7 +9,7 @@ import java.time.LocalDate
  * la educación, el ahorro ni la inversión; las deudas solo por sus intereses. Los textos los pone la pantalla.
  */
 object Fugas {
-    enum class Tipo { COMISION, HORMIGA, SUSCRIPCION, RECURRENTE, DUPLICADO, TOPE, ALZA, INTERES }
+    enum class Tipo { COMISION, HORMIGA, SUSCRIPCION, RECURRENTE, DUPLICADO, TOPE, ALZA, INTERES, ESTILO }
 
     /**
      * Un hallazgo. [nombre]: el concepto anotado (vacío si no hay); [cat]: el bolsillo; [veces]: cuántas veces
@@ -99,6 +99,15 @@ object Fugas {
             if (antes.isEmpty()) return@forEach
             val prom = antes.average(); val dif = ahora - prom
             if (ahora > prom * 1.3 && dif >= maxOf(umbral * 2, 30000.0)) out += Hallazgo(Tipo.ALZA, "", c, dif, if (antes.size == 2) "media" else "baja", ref = prom, ahora = ahora)
+        }
+
+        // 7. Estilo de vida: el gasto del último mes completo creció mucho más que el ingreso frente al mes anterior
+        run {
+            fun gMes(m: String) = gastos.filter { it.ym == m }.sumOf { it.x.m }
+            fun iMes(m: String) = movs.filter { it.x.t == "ing" && it.ym == m }.sumOf { it.x.m }
+            val g0 = gMes(meses[0]); val g1 = gMes(meses[1]); val i0 = iMes(meses[0]); val i1 = iMes(meses[1])
+            if (g0 > 0 && g1 > g0 * 1.15 && i0 > 0 && (g1 / g0 - 1) > (i1 / i0 - 1) + 0.1 && g1 - g0 >= maxOf(umbral * 3, 50000.0))
+                out += Hallazgo(Tipo.ESTILO, "", "", g1 - g0, "baja", veces = Math.round((g1 / g0 - 1) * 100).toInt(), ahora = g1)
         }
 
         // Intereses de las deudas (la tasa E.A. convertida a mensual)

@@ -21,6 +21,7 @@ struct Plan90Vista: View {
         case "f_alza": return (L("fuga_a_alza", nc), rec, L("p9_i_alza", nc))
         case "f_tope": return (L("fuga_a_tope", nc), rec, L("p9_i_tope", nc, P(x.xx)))
         case "f_comision": return (L("fuga_a_comision"), rec, L("p9_i_comision"))
+        case "f_estilo": return (L("fuga_a_estilo"), rec, L("p9_i_estilo"))
         case "f_interes": return (L("fuga_a_interes", x.nn), L("p9_o_int", P(x.mm)), L("p9_i_interes", x.nn))
         case "dup": return (L("p9_t_dup"), L("p9_o_una", P(x.mm)), L("p9_i_dup", Int(x.xx)))
         case "topes": return (L("p9_t_topes"), L("p9_o_topes"), L("p9_i_topes"))

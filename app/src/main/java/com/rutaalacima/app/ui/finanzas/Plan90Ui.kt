@@ -92,6 +92,7 @@ private fun textos(a: Plan90.Accion, plata: (Double) -> String): Triple<String, 
         "f_alza" -> Triple(stringResource(R.string.fuga_a_alza, nc), rec, stringResource(R.string.p9_i_alza, nc))
         "f_tope" -> Triple(stringResource(R.string.fuga_a_tope, nc), rec, stringResource(R.string.p9_i_tope, nc, p(a.x)))
         "f_comision" -> Triple(stringResource(R.string.fuga_a_comision), rec, stringResource(R.string.p9_i_comision))
+        "f_estilo" -> Triple(stringResource(R.string.fuga_a_estilo), rec, stringResource(R.string.p9_i_estilo))
         "f_interes" -> Triple(stringResource(R.string.fuga_a_interes, a.n), stringResource(R.string.p9_o_int, p(a.m)), stringResource(R.string.p9_i_interes, a.n))
         "dup" -> Triple(stringResource(R.string.p9_t_dup), stringResource(R.string.p9_o_una, p(a.m)), stringResource(R.string.p9_i_dup, a.x.toInt()))
         "topes" -> Triple(stringResource(R.string.p9_t_topes), stringResource(R.string.p9_o_topes), stringResource(R.string.p9_i_topes))

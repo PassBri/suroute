@@ -58,6 +58,7 @@
       f_alza: [`Vuelve a tu promedio en ${nc}`, `Recuperar ${plata(a.m)} al mes`, `${nc} del mes en tu promedio`],
       f_tope: [`No gastes más en ${nc} hasta fin de mes`, `Recuperar ${plata(a.m)} al mes`, `${nc} del mes por debajo de ${plata(a.x)}`],
       f_comision: ["Pide a tu banco una cuenta sin cuota de manejo", `Recuperar ${plata(a.m)} al mes`, "Comisiones del mes en cero"],
+      f_estilo: ["Vuelve al gasto del mes anterior: decide qué de lo nuevo sí vale la pena", `Recuperar ${plata(a.m)} al mes`, "Gasto del mes igual o menor que el del mes anterior"],
       f_interes: [`Abona a capital en ${a.n} o pide una compra de cartera`, `Pagar ${plata(a.m)} menos de intereses al mes`, `Saldo de ${a.n} más bajo cada mes`],
       dup: ["Revisa y borra los posibles duplicados", `Recuperar ${plata(a.m)} una vez`, `${a.x} ${a.x === 1 ? "gasto revisado" : "gastos revisados"}`],
       topes: ["Ponle tope a tus gastos variables (mochila amarilla)", "Decidir antes de gastar", "Topes puestos en tus bolsillos amarillos"],

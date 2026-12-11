@@ -72,13 +72,14 @@ private fun icono(t: Fugas.Tipo): ImageVector = when (t) {
     Fugas.Tipo.TOPE -> Icons.Filled.Speed
     Fugas.Tipo.COMISION -> Icons.Filled.Receipt
     Fugas.Tipo.INTERES -> Icons.Filled.CreditCard
+    Fugas.Tipo.ESTILO -> Icons.Filled.TrendingUp
 }
 
 @Composable
 private fun etiqueta(t: Fugas.Tipo): String = stringResource(when (t) {
     Fugas.Tipo.SUSCRIPCION -> R.string.fuga_k_suscripcion; Fugas.Tipo.RECURRENTE -> R.string.fuga_k_recurrente; Fugas.Tipo.HORMIGA -> R.string.fuga_k_hormiga
     Fugas.Tipo.DUPLICADO -> R.string.fuga_k_duplicado; Fugas.Tipo.ALZA -> R.string.fuga_k_alza; Fugas.Tipo.TOPE -> R.string.fuga_k_tope
-    Fugas.Tipo.COMISION -> R.string.fuga_k_comision; Fugas.Tipo.INTERES -> R.string.fuga_k_interes })
+    Fugas.Tipo.COMISION -> R.string.fuga_k_comision; Fugas.Tipo.INTERES -> R.string.fuga_k_interes; Fugas.Tipo.ESTILO -> R.string.fuga_k_estilo })
 
 /** El nombre de lo que se repite: el concepto anotado o, si no hay, el bolsillo. */
 @Composable
@@ -93,6 +94,7 @@ private fun titulo(h: Fugas.Hallazgo): String = when (h.tipo) {
     Fugas.Tipo.TOPE -> stringResource(R.string.fuga_t_tope, nombreCategoria(Cuentas.Tipo.GAS, h.cat))
     Fugas.Tipo.ALZA -> stringResource(R.string.fuga_t_alza, nombreCategoria(Cuentas.Tipo.GAS, h.cat))
     Fugas.Tipo.INTERES -> stringResource(R.string.fuga_t_interes, h.nombre)
+    Fugas.Tipo.ESTILO -> stringResource(R.string.fuga_t_estilo)
 }
 
 @Composable
@@ -106,6 +108,7 @@ private fun detalle(h: Fugas.Hallazgo, plata: (Double) -> String): String = when
     Fugas.Tipo.TOPE -> stringResource(R.string.fuga_d_tope, plata(h.ref), plata(Math.round(h.ahora).toDouble()))
     Fugas.Tipo.ALZA -> stringResource(R.string.fuga_d_alza, plata(Math.round(h.ahora).toDouble()), plata(Math.round(h.ref).toDouble()))
     Fugas.Tipo.INTERES -> stringResource(R.string.fuga_d_interes, Cuentas.numero(h.tasa), plata(Math.round(h.mensual).toDouble()))
+    Fugas.Tipo.ESTILO -> stringResource(R.string.fuga_d_estilo, plata(Math.round(h.ahora).toDouble()), h.veces)
 }
 
 @Composable
@@ -118,6 +121,7 @@ private fun accion(h: Fugas.Hallazgo): String = when (h.tipo) {
     Fugas.Tipo.COMISION -> stringResource(R.string.fuga_a_comision)
     Fugas.Tipo.INTERES -> stringResource(R.string.fuga_a_interes, h.nombre)
     Fugas.Tipo.DUPLICADO -> stringResource(R.string.fuga_t_duplicado, nombre(h))
+    Fugas.Tipo.ESTILO -> stringResource(R.string.fuga_a_estilo)
 }
 
 /** La pantalla completa: el total, lo que encontró y el plan de 30 días. */

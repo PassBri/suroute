@@ -189000,6 +189000,83 @@
     }
    }
   },
+  "fuga_a_estilo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عُد إلى إنفاق الشهر السابق: قرّر أي جديد يستحق"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zurück zu den Ausgaben des Vormonats: Entscheide, was Neues sich lohnt"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Get back to last month's spending: decide which new costs are worth it"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vuelve al gasto del mes anterior: decide qué de lo nuevo sí vale la pena"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Reviens aux dépenses du mois précédent : décide ce qui, parmi le nouveau, en vaut la peine"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "पिछले महीने के खर्च पर लौटें: तय करें कौन-सा नया खर्च सही है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Torna alla spesa del mese precedente: decidi cosa di nuovo vale la pena"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "前月の支出に戻す：新しい出費のどれが価値あるか決める"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "전달 지출로 돌아가기: 새 지출 중 가치 있는 것만 남기기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Volte ao gasto do mês anterior: decida o que de novo vale a pena"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Вернитесь к тратам прошлого месяца: решите, что из нового того стоит"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "回到上个月的开销：决定哪些新支出值得"
+     }
+    }
+   }
+  },
   "fuga_a_hormiga": {
    "extractionState": "manual",
    "localizations": {
@@ -190001,6 +190078,83 @@
     }
    }
   },
+  "fuga_d_estilo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أنفقت الشهر الماضي %1$@، أي أكثر بـ%2$ld%% من الشهر السابق، ولم يزد دخلك بالقدر نفسه. حين يرتفع الإنفاق أسرع من الراتب، لا يكفي أبدًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Letzten Monat hast du %1$@ ausgegeben, %2$ld %% mehr als im Vormonat, und dein Einkommen ist nicht so gestiegen. Steigen die Ausgaben schneller als das Gehalt, reicht es nie."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Last month you spent %1$@, %2$ld%% more than the month before, and your income didn't grow as much. When spending rises faster than pay, it's never enough."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El mes pasado gastaste %1$@, %2$ld %% más que el anterior, y tu ingreso no creció igual. Cuando el gasto sube más rápido que el sueldo, nunca alcanza."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le mois dernier tu as dépensé %1$@, %2$ld %% de plus que le précédent, et tes revenus n'ont pas suivi. Quand les dépenses montent plus vite que le salaire, ça ne suffit jamais."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "पिछले महीने आपने %1$@ खर्च किए, पिछले से %2$ld%% ज़्यादा, और आमदनी उतनी नहीं बढ़ी। खर्च तनख़्वाह से तेज़ बढ़े तो कभी पूरा नहीं पड़ता।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il mese scorso hai speso %1$@, il %2$ld %% in più del precedente, e le entrate non sono cresciute allo stesso modo. Se la spesa sale più dello stipendio, non basta mai."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "先月は %1$@ 使い、前月より %2$ld%% 増えましたが、収入は同じほど増えていません。支出が給料より速く増えると、いつまでも足りません。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "지난달 %1$@를 써서 전달보다 %2$ld%% 늘었지만 수입은 그만큼 늘지 않았어요. 지출이 월급보다 빨리 오르면 늘 부족해요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No mês passado você gastou %1$@, %2$ld %% a mais que no anterior, e sua renda não cresceu igual. Quando o gasto sobe mais rápido que o salário, nunca chega."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В прошлом месяце вы потратили %1$@, на %2$ld %% больше, чем месяцем ранее, а доход так не вырос. Если траты растут быстрее зарплаты, денег не хватает никогда."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上个月你花了 %1$@，比前一个月多 %2$ld%%，收入却没同样增长。开销涨得比工资快，就永远不够用。"
+     }
+    }
+   }
+  },
   "fuga_d_hormiga": {
    "extractionState": "manual",
    "localizations": {
@@ -190690,6 +190844,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "重复记录"
+     }
+    }
+   }
+  },
+  "fuga_k_estilo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نمط الحياة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lebensstil"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lifestyle"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estilo de vida"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Train de vie"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "जीवनशैली"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stile di vita"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "生活水準"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "생활 수준"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estilo de vida"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Образ жизни"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "生活方式"
      }
     }
    }
@@ -192153,6 +192384,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "可能重复：%1$@"
+     }
+    }
+   }
+  },
+  "fuga_t_estilo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "نمط حياتك يرتفع"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Lebensstil steigt"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your lifestyle is creeping up"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu estilo de vida está subiendo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ton train de vie augmente"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपकी जीवनशैली महँगी हो रही है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il tuo stile di vita sta salendo"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "生活水準が上がっています"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "생활 수준이 오르고 있어요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seu estilo de vida está subindo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ваш образ жизни дорожает"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的生活开销在上涨"
      }
     }
    }
@@ -270745,6 +271053,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "已检查支出：%1$ld"
+     }
+    }
+   }
+  },
+  "p9_i_estilo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إنفاق الشهر مساوٍ أو أقل من السابق"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ausgaben des Monats höchstens wie im Vormonat"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "This month's spending equal to or below last month's"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gasto del mes igual o menor que el del mes anterior"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dépenses du mois égales ou inférieures au mois précédent"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "महीने का खर्च पिछले महीने जितना या कम"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spesa del mese uguale o inferiore al mese precedente"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今月の支出が前月以下"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이번 달 지출이 전달 이하"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gasto do mês igual ou menor que o do anterior"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Траты месяца не больше прошлого"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "本月开销不高于上月"
      }
     }
    }

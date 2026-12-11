@@ -5,7 +5,7 @@ import Foundation
 /// educación, el ahorro ni la inversión; las deudas solo por sus intereses. Los textos los pone la vista.
 @MainActor
 enum Fugas {
-    enum Tipo: String { case comision, hormiga, suscripcion, recurrente, duplicado, tope, alza, interes }
+    enum Tipo: String { case comision, hormiga, suscripcion, recurrente, duplicado, tope, alza, interes, estilo }
 
     /// nombre: el concepto anotado (vacío si no hay); cat: el bolsillo; veces: hormiga al mes, meses de un recurrente o
     /// repeticiones de un duplicado; ref y ahora: el tope o el promedio y lo que va del mes; tasa: la E.A. de una deuda.
@@ -103,6 +103,14 @@ enum Fugas {
             if antes.isEmpty { continue }
             let p = prom(antes), dif = ahora - p
             if ahora > p * 1.3 && dif >= max(umbral * 2, 30000) { out.append(Hallazgo(tipo: .alza, cat: c, mensual: dif, confianza: antes.count == 2 ? "media" : "baja", ref: p, ahora: ahora)) }
+        }
+
+        // 7. Estilo de vida: el gasto del último mes completo creció mucho más que el ingreso frente al mes anterior
+        let gMes = { (m: String) in gastos.filter { $0.ym == m }.reduce(0) { $0 + $1.x.m } }
+        let iMes = { (m: String) in movs.filter { $0.x.t == "ing" && $0.ym == m }.reduce(0) { $0 + $1.x.m } }
+        let g0 = gMes(meses[0]), g1 = gMes(meses[1]), i0 = iMes(meses[0]), i1 = iMes(meses[1])
+        if g0 > 0 && g1 > g0 * 1.15 && i0 > 0 && (g1 / g0 - 1) > (i1 / i0 - 1) + 0.1 && g1 - g0 >= max(umbral * 3, 50000) {
+            out.append(Hallazgo(tipo: .estilo, mensual: g1 - g0, confianza: "baja", veces: Int(((g1 / g0 - 1) * 100).rounded()), ahora: g1))
         }
 
         // Intereses de las deudas (la tasa E.A. convertida a mensual)

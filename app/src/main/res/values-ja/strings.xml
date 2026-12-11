@@ -4324,4 +4324,9 @@
     <string name="bc_ok">今月のお金はすべて行き先が決まっています。封筒が空になったら、その出費は来月まで終わりです。</string>
     <string name="bc_falta">%1$s の行き先が未定です：ポケット（貯蓄・借金・目標）に上限か目標を。</string>
     <string name="bc_pasa">収入より %1$s 多く割り当てています：上限か目標を下げてゼロに。</string>
+    <string name="fuga_k_estilo">生活水準</string>
+    <string name="fuga_t_estilo">生活水準が上がっています</string>
+    <string name="fuga_d_estilo">先月は %1$s 使い、前月より %2$d%% 増えましたが、収入は同じほど増えていません。支出が給料より速く増えると、いつまでも足りません。</string>
+    <string name="fuga_a_estilo">前月の支出に戻す：新しい出費のどれが価値あるか決める</string>
+    <string name="p9_i_estilo">今月の支出が前月以下</string>
 </resources>

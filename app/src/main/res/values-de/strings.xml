@@ -4324,4 +4324,9 @@
     <string name="bc_ok">Jeder Euro dieses Monats weiß schon, wohin er geht. Ist ein Umschlag leer, ist diese Ausgabe bis nächsten Monat vorbei.</string>
     <string name="bc_falta">%1$s haben noch kein Ziel: Gib ihnen eine Grenze oder ein Ziel in einer Tasche (Sparen, Schulden oder ein Ziel).</string>
     <string name="bc_pasa">Du hast %1$s mehr zugewiesen als hereinkommt: Senke eine Grenze oder ein Ziel bis auf null.</string>
+    <string name="fuga_k_estilo">Lebensstil</string>
+    <string name="fuga_t_estilo">Dein Lebensstil steigt</string>
+    <string name="fuga_d_estilo">Letzten Monat hast du %1$s ausgegeben, %2$d %% mehr als im Vormonat, und dein Einkommen ist nicht so gestiegen. Steigen die Ausgaben schneller als das Gehalt, reicht es nie.</string>
+    <string name="fuga_a_estilo">Zurück zu den Ausgaben des Vormonats: Entscheide, was Neues sich lohnt</string>
+    <string name="p9_i_estilo">Ausgaben des Monats höchstens wie im Vormonat</string>
 </resources>

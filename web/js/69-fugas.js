@@ -77,6 +77,12 @@
       if (ahora > prom * 1.3 && dif >= Math.max(umbral * 2, 30000)) nuevo("alza", `${nombreCat(c)} subió este mes`, `Llevas ${plata(Math.round(ahora))} y tu promedio es ${plata(Math.round(prom))}.`, dif, antes.length === 2 ? "media" : "baja", { cat: c });
     });
 
+    // 7. Estilo de vida: el gasto del último mes completo creció mucho más que el ingreso frente al mes anterior
+    const gMes = m => gastos.filter(x => x.ym === m).reduce((a, x) => a + x.m, 0), iMes = m => movs.filter(x => x.t === "ing" && x.ym === m).reduce((a, x) => a + x.m, 0);
+    { const g0 = gMes(meses[0]), g1 = gMes(meses[1]), i0 = iMes(meses[0]), i1 = iMes(meses[1]);
+      if (g0 > 0 && g1 > g0 * 1.15 && i0 > 0 && (g1 / g0 - 1) > (i1 / i0 - 1) + 0.1 && g1 - g0 >= Math.max(umbral * 3, 50000))
+        nuevo("estilo", "Tu estilo de vida está subiendo", `El mes pasado gastaste ${plata(Math.round(g1))}, ${Math.round((g1 / g0 - 1) * 100)} % más que el anterior, y tu ingreso no creció igual. Cuando el gasto sube más rápido que el sueldo, nunca alcanza.`, g1 - g0, "baja", { x: Math.round((g1 / g0 - 1) * 100), g: Math.round(g1) }); }
+
     // Intereses de las deudas
     const deudas = window.deudasHoy ? deudasHoy().filter(x => x.actual > 0 && Number(x.tasa) > 0) : [];
     deudas.forEach(x => { const i = x.actual * tasaMes(x.tasa); if (i >= 1000) nuevo("interes", `Intereses de ${x.nombre}`, `Al ${Number(x.tasa)} % E.A. pagas unos ${plata(Math.round(i))} al mes solo de intereses. Abonar a capital o una compra de cartera a menor tasa los reduce.`, i, "alta", { deuda: x.id }); });
@@ -91,14 +97,14 @@
   }
   window.fugasFin = fugasFin;
 
-  const TIPO = { suscripcion: ["Suscripción", "repetir"], recurrente: ["Recurrente", "repetir"], hormiga: ["Hormiga", "bolsa"], duplicado: ["Duplicado", "copiar"], alza: ["Alza", "crecer"], tope: ["Tope", "balanza"], comision: ["Comisión", "recibo"], interes: ["Intereses", "deuda"] };
+  const TIPO = { suscripcion: ["Suscripción", "repetir"], recurrente: ["Recurrente", "repetir"], hormiga: ["Hormiga", "bolsa"], duplicado: ["Duplicado", "copiar"], alza: ["Alza", "crecer"], tope: ["Tope", "balanza"], comision: ["Comisión", "recibo"], interes: ["Intereses", "deuda"], estilo: ["Estilo de vida", "crecer"] };
   const PRIO = { alta: "Prioridad alta", media: "Prioridad media", baja: "Prioridad baja" };
   const CONF = { alta: "análisis confiable", media: "análisis probable", baja: "revísalo tú" };
 
   /** Plan de 30 días: las tres fugas que más pesan, una por semana, y la cuarta semana para medir. */
   function plan30(h) {
     const top = h.filter(x => !x.unaVez).slice(0, 3);
-    const accion = x => ({ suscripcion: `Cancela o cambia «${x.titulo}» por un plan más barato`, recurrente: `Decide si «${x.titulo}» sigue valiendo lo que cuesta`, hormiga: "Ponle a los gastos hormiga un tope semanal y anótalos el mismo día", alza: `Vuelve a tu promedio en ${x.titulo.replace(/ subió este mes$/, "")}`, tope: `No gastes más en ${x.titulo.replace(/^Pasaste el tope de /, "")} hasta fin de mes`, comision: "Pide a tu banco una cuenta sin cuota de manejo o marca una exenta del 4×1000", interes: `Abona a capital en ${x.titulo.replace(/^Intereses de /, "")} o pide una compra de cartera` }[x.tipo]);
+    const accion = x => ({ suscripcion: `Cancela o cambia «${x.titulo}» por un plan más barato`, recurrente: `Decide si «${x.titulo}» sigue valiendo lo que cuesta`, hormiga: "Ponle a los gastos hormiga un tope semanal y anótalos el mismo día", alza: `Vuelve a tu promedio en ${x.titulo.replace(/ subió este mes$/, "")}`, tope: `No gastes más en ${x.titulo.replace(/^Pasaste el tope de /, "")} hasta fin de mes`, comision: "Pide a tu banco una cuenta sin cuota de manejo o marca una exenta del 4×1000", interes: `Abona a capital en ${x.titulo.replace(/^Intereses de /, "")} o pide una compra de cartera`, estilo: "Vuelve al gasto del mes anterior: decide qué de lo nuevo sí vale la pena" }[x.tipo]);
     return [...top.map((x, i) => ({ semana: i + 1, que: accion(x), ahorro: x.mensual })), { semana: top.length + 1, que: "Compara este mes con el anterior: cuánto recuperaste de verdad", ahorro: 0 }];
   }
 

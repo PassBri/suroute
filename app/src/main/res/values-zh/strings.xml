@@ -4324,4 +4324,9 @@
     <string name="bc_ok">本月每一分钱都已有去处。信封空了，这项支出就到下个月再说。</string>
     <string name="bc_falta">还有 %1$s 没有去处：在某个口袋（储蓄、还债或目标）设上限或目标，别让它溜走。</string>
     <string name="bc_pasa">你分配的比收入多 %1$s：调低上限或目标直到为零。</string>
+    <string name="fuga_k_estilo">生活方式</string>
+    <string name="fuga_t_estilo">你的生活开销在上涨</string>
+    <string name="fuga_d_estilo">上个月你花了 %1$s，比前一个月多 %2$d%%，收入却没同样增长。开销涨得比工资快，就永远不够用。</string>
+    <string name="fuga_a_estilo">回到上个月的开销：决定哪些新支出值得</string>
+    <string name="p9_i_estilo">本月开销不高于上月</string>
 </resources>

@@ -4324,4 +4324,9 @@
     <string name="bc_ok">Ogni euro di questo mese sa già dove va. Quando una busta si svuota, quella spesa finisce fino al mese prossimo.</string>
     <string name="bc_falta">Ti restano %1$s senza destinazione: dai loro un tetto o un obiettivo in una tasca (risparmio, debiti o un obiettivo).</string>
     <string name="bc_pasa">Hai assegnato %1$s più di quanto entra: abbassa un tetto o un obiettivo fino a zero.</string>
+    <string name="fuga_k_estilo">Stile di vita</string>
+    <string name="fuga_t_estilo">Il tuo stile di vita sta salendo</string>
+    <string name="fuga_d_estilo">Il mese scorso hai speso %1$s, il %2$d %% in più del precedente, e le entrate non sono cresciute allo stesso modo. Se la spesa sale più dello stipendio, non basta mai.</string>
+    <string name="fuga_a_estilo">Torna alla spesa del mese precedente: decidi cosa di nuovo vale la pena</string>
+    <string name="p9_i_estilo">Spesa del mese uguale o inferiore al mese precedente</string>
 </resources>

@@ -84,6 +84,7 @@ struct FugasVista: View {
         case .tope: return "gauge.with.needle"
         case .comision: return "doc.text"
         case .interes: return "creditcard"
+        case .estilo: return "chart.line.uptrend.xyaxis"
         }
     }
     private func cat(_ c: String) -> String { TipoMov.gas.nombreCat(c) }
@@ -97,6 +98,7 @@ struct FugasVista: View {
         case .tope: return L("fuga_t_tope", cat(h.cat))
         case .alza: return L("fuga_t_alza", cat(h.cat))
         case .interes: return L("fuga_t_interes", h.nombre)
+        case .estilo: return L("fuga_t_estilo")
         }
     }
     private func detalle(_ h: Fugas.Hallazgo) -> String {
@@ -109,6 +111,7 @@ struct FugasVista: View {
         case .tope: return L("fuga_d_tope", Plata.texto(h.ref), Plata.texto(h.ahora.rounded()))
         case .alza: return L("fuga_d_alza", Plata.texto(h.ahora.rounded()), Plata.texto(h.ref.rounded()))
         case .interes: return L("fuga_d_interes", h.tasa.formatted(.number.precision(.fractionLength(0...2))), Plata.texto(h.mensual.rounded()))
+        case .estilo: return L("fuga_d_estilo", Plata.texto(h.ahora.rounded()), h.veces)
         }
     }
     private func accion(_ h: Fugas.Hallazgo) -> String {
@@ -121,6 +124,7 @@ struct FugasVista: View {
         case .comision: return L("fuga_a_comision")
         case .interes: return L("fuga_a_interes", h.nombre)
         case .duplicado: return L("fuga_t_duplicado", nombre(h))
+        case .estilo: return L("fuga_a_estilo")
         }
     }
 }

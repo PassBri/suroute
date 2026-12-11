@@ -4324,4 +4324,9 @@
     <string name="bc_ok">Every peso this month already knows where it\'s going. When an envelope runs out, that spending is done until next month.</string>
     <string name="bc_falta">%1$s has no destination yet: give it a limit or goal in a pocket (savings, debts or a goal) so it doesn\'t slip away.</string>
     <string name="bc_pasa">You assigned %1$s more than comes in: lower a limit or goal until you reach zero.</string>
+    <string name="fuga_k_estilo">Lifestyle</string>
+    <string name="fuga_t_estilo">Your lifestyle is creeping up</string>
+    <string name="fuga_d_estilo">Last month you spent %1$s, %2$d%% more than the month before, and your income didn\'t grow as much. When spending rises faster than pay, it\'s never enough.</string>
+    <string name="fuga_a_estilo">Get back to last month\'s spending: decide which new costs are worth it</string>
+    <string name="p9_i_estilo">This month\'s spending equal to or below last month\'s</string>
 </resources>
