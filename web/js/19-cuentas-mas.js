@@ -1420,11 +1420,14 @@ function informeFinanciero(opc = {}) {
         <p>${x.ayuda}</p>${x.metaTxt ? `<small><b>Meta:</b> ${x.metaTxt}</small>` : ""}${x.calc ? `<p><small>${x.calc} = ${x.valor}</small></p>` : ""}</div>`; };
     const grupos = GRUPOS_SALUD.map(([t, , nombres]) => { const xs = nombres.map(n => porNombre[n]).filter(Boolean); return !xs.length ? "" :
       `<div class="grupo">${t}</div><div class="tarjetas">${xs.map(tarjeta).join("")}</div>`; }).join("");
+    // Las siete fases del Viaje Transformativo en tus finanzas: en qué fase vas y la evidencia de cada una
+    const faseFinInf = () => { if (!window.TVT || !window.fasesFin) return ""; const f = fasesFin();
+      return TVT.informe({ ev: f.ev, actual: f.actual, historia: [] }, window.FASES_FIN_QUE || "ruta", `Tu expedición financiera · ciclo ${f.ciclo}`); };
     const bloque = {};  // cada capítulo se arma cuando le toca, para que la numeración siga el orden lógico
     bloque.resumen = () => `${si("resumen") ? `<div class="resumen">${anillo}<div>${r.nivel ? `<span class="nivel" style="background:${nivelColor}">${r.nivel[0]}</span><p style="margin:8px 0 0">${r.nivel[1]}</p>` : `<p class="sub">Anota tus ingresos para calcular el índice.</p>`}
           <div class="kpis"><div class="kpi"><span>Ingresos</span><b>${plata(r.s.ing)}</b></div><div class="kpi"><span>Egresos</span><b>${plata(egresos)}</b></div>
             <div class="kpi"><span>Flujo neto</span><b class="${flujo < 0 ? "neg" : ""}">${plata(flujo)}</b></div><div class="kpi"><span>Patrimonio neto</span><b class="${r.neto < 0 ? "neg" : ""}">${plata(r.neto)}</b></div></div></div></div>
-        <div class="claves">${claves.map(c => `<p>${c}</p>`).join("")}</div>` : ""}`;
+        <div class="claves">${claves.map(c => `<p>${c}</p>`).join("")}</div>${faseFinInf()}` : ""}`;
     bloque.balance = () => `${si("balance") ? `${h2("Balance general" + (pref ? " de " + pref.slice(0, 4) : ""))}` + `${tabla(["Concepto", `Promedio mensual`, `Total (${r.nMeses} ${r.nMeses === 1 ? "mes" : "meses"})`], [...r.filas.map(([n, v, f]) => tr([n, plata(Math.round(v / (r.nMeses || 1))), plata(v)], f ? "total" : "")), tr(["Cuotas de deuda al mes", plata(Math.round(r.deudaMes)), ""])])}` + `${cats.length ? h2("En qué se va tu dinero") + tabla(["Categoría", "Total", "% del gasto", ""], cats.slice(0, 12).map(([k, v]) => { const [t, c] = k.split(":"), p = v / totGas * 100;
           return tr([esc(catDe(t, c)?.[1] || c), plata(v), Math.round(p) + " %", `<div class="barra"><i style="width:${Math.max(2, p)}%"></i></div>`]); })) : ""}` : ""}`;
     bloque.meses = () => `${si("meses") && mm.length && !(window.mesesInforme && meses.length === 1 && si("dias")) ? h2("Mes a mes") + tabla(["Mes", "Ingresos", "Gastos", "Ahorro", "Inversión", "Dar", "Libre", "Saldo acumulado"], [...mm.map(x => tr([mayus(nomMes(x.ym)), plata(x.ing), plata(x.gas), plata(x.aho), plata(x.inv), plata(x.gen), `<span class="${x.disp < 0 ? "neg" : ""}">${plata(x.disp)}</span>`, `<span class="${x.saldo < 0 ? "neg" : ""}">${plata(x.saldo)}</span>`])),
@@ -1469,6 +1472,7 @@ function informeFinanciero(opc = {}) {
       const pa = window.preciosActivos ? preciosActivos().slice(0, 4) : [];
       return `<section class="ej"><h2 class="ej-tit">Resumen ejecutivo <small>Dónde estás y qué hacer primero, en un minuto</small></h2><div class="ej-cab"><div>${anillo}</div><div><span class="nivel" style="background:${nivelColor}">${r.nivel[0]}</span><p>${r.nivel[1]}</p>
           <div class="kpis ej-neto"><div class="kpi"><span>Patrimonio neto</span><b class="${r.neto < 0 ? "neg" : ""}">${plata(r.neto)}</b></div><div class="kpi"><span>Periodo</span><b>${r.nMeses} ${r.nMeses === 1 ? "mes" : "meses"}</b></div></div></div></div>
+        ${faseFinInf()}
         <h3 class="ej-h">Tus indicadores <small>valor · meta · estado</small></h3>
         <div class="ej-inds">${r.ind.filter(x => !x.negocio).map(x => `<div class="ej-ind ej-${x.estado}"><span>${x.nombre}</span><b>${x.valor}</b><small>${x.metaTxt ? "Meta: " + x.metaTxt : "&nbsp;"}</small>${x.estado !== "na" ? pill(x.estado) : ""}</div>`).join("")}</div>
         ${caja}

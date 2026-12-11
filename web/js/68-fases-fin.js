@@ -69,6 +69,7 @@
     return { ciclo, ev, actual: actual < 0 ? 6 : actual, historia: d.historia || [], foto: { deuda: debe, logradas: todas.filter(x => x.estado === "lograda").map(x => x.id), pagadas: deudas.filter(x => x.actual <= 0.5).map(x => x.id), metas: todas.map(x => x.id) } };
   }
   window.fasesFin = fasesFin;
+  window.FASES_FIN_QUE = FASES.map(x => x[2]);   // qué es cada fase en tus finanzas (para los informes)
 
   DET["finanzas.fases"] = () => {
     const f = fasesFin(), F = FASES[f.actual];

@@ -213,7 +213,7 @@ async function informeBrujula({ resumen = false } = {}) {
     const cod = d.cod(i), col = d.color(i), pc = c ? Math.round(mdPct(d, i)) : 0;
     const mano = c && window.mdManoCamp ? mdManoCamp(c) : null, sub = c && window.mdPctPasos ? Math.round(mdPctPasos(c, r.dificultad)) : pc;
     const ganadas = c ? [0, 1, 2, 3, 4, 5, 6, 7].filter(p => d.pasoCima(i, p).cumplido).length : 0;
-    const cab = `<header><span class="rumbo" style="background:${col}">${Mandala.RUMBOS[i]}</span><div><b>${c ? esc(mdNombre(c)) : "Campamento libre"}</b><small>${esc(Mandala.nombre(cod))}${c ? ` · ${ganadas} de 8 sub-metas ganadas` : ""}</small></div><span class="pct">${pc} %</span></header>
+    const cab = `<header><span class="rumbo" style="background:${col}">${Mandala.RUMBOS[i]}</span><div><b>${c ? esc(mdNombre(c)) : "Campamento libre"}</b><small>${esc(Mandala.nombre(cod))}${c ? ` · ${ganadas} de 8 sub-metas ganadas` : ""}</small>${c && window.TVT ? `<span style="display:block;margin-top:4px">${TVT.chipInforme(TVT.estadoCamp(anio, i, c))}</span>` : ""}</div><span class="pct">${pc} %</span></header>
       ${c ? `<div class="camp-bar">${barra(pc, col)}${mano != null ? `<small>Puesto a mano · las sub-metas dan ${sub} %</small>` : ""}</div>` : ""}`;
     if (!c) return `<section class="camp">${cab}<p class="vacio">Aún no creas este campamento.</p></section>`;
     const filas = [0, 1, 2, 3, 4, 5, 6, 7].map(p => {
@@ -251,6 +251,7 @@ async function informeBrujula({ resumen = false } = {}) {
       <p class="cumbre">${esc(d.titulo)}</p>
       <div class="kpis"><div class="kpi"><span>Avance de la cumbre</span><b>${pctC} %</b></div><div class="kpi"><span>Pasos escritos</span><b>${d.escritos} de 64</b></div>
         <div class="kpi"><span>Pasos ganados</span><b>${d.hechos} de 64</b></div><div class="kpi"><span>Tareas del plan</span><b>${paHechas} de ${paTot}</b></div></div>
+      ${window.TVT ? TVT.informeAnio(anio) : ""}
       ${cs.length ? `<h3 class="ej-h">Tus 8 campamentos</h3><div class="ej-camps">${cs.map(fila).join("")}</div>
       <h3 class="ej-h">Tus tres próximos pasos</h3><ol class="ej-prio">${prox.map(x => `<li><div><small>${esc(Mandala.nombre(d.cod(x.i)))} · ${x.pc} % · ${x.ganadas} de 8 sub-metas ganadas</small><b>${esc(mdNombre(x.c))}</b>
         <span>${x.sigSub ? `<b class="ej-l">Siguiente sub-meta:</b> ${esc(x.sigSub)}` : x.vacias ? "Escribe su primera sub-meta." : ""}</span>${x.sigTarea ? `<em><b class="ej-l">Siguiente tarea:</b> ${esc(x.sigTarea)}</em>` : ""}</div></li>`).join("")}</ol>
@@ -397,6 +398,7 @@ async function informeBrujula({ resumen = false } = {}) {
         <p>Tramo ${r.tramo + 1} de 52 · un paso nuevo pide ${r.dificultad} ${r.dificultad === 1 ? "jornada" : "jornadas"} · ${r.adelanto >= 0 ? `vas ${r.adelanto.toLocaleString("es", { maximumFractionDigits: 1 })} pasos adelante del ritmo` : `te faltan ${(-r.adelanto).toLocaleString("es", { maximumFractionDigits: 1 })} pasos para ir al ritmo`}</p>
         ${d.confluencias ? `<p>${d.confluencias} ${d.confluencias === 1 ? "paso de confluencia" : "pasos de confluencia"}: acciones que movieron varios ejes.</p>` : ""}
         ${d.enNiebla ? `<p>${d.enNiebla} ${d.enNiebla === 1 ? "paso" : "pasos"} en la niebla (más de ${Travesia.NIEBLA_DIAS} días sin avanzar).</p>` : ""}</div>
+      ${window.TVT ? TVT.informeAnio(anio) : ""}
       <section class="mis9">${h2("Mis 9: la cumbre y sus campamentos")}${vista9}</section>
       <div class="salto"></div>${h2("Mi Brújula 9×9")}${grilla}
       <div class="salto"></div>${h2("Campamentos y sub-metas")}${camps}

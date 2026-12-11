@@ -149,10 +149,47 @@ const TVT = (() => {
         <small>${fs.map(i => FASES[i]).join(" · ")}</small></button>`).join("")}
       <p class="tvt-jor-txt"><b>${FASES[e.actual]}:</b> ${esc(QUE.dia[e.actual])}</p></div>`;
   }
+  /* ---------- En los informes PDF (estilos en línea: sirven en cualquier informe y al imprimir) ---------- */
+  const COLORES = ["#2F6F7A", "#4A5E7A", "#3E7A5A", "#8F6214", "#8E3B26", "#6A4A7E", "#5A666B"];
+  const fechaCorta = d => { try { return deIso(d).toLocaleDateString("es", { day: "numeric", month: "short", year: "numeric" }); } catch { return d; } };
+  /** El chip de fase para una tabla o una cabecera: número y nombre con su color. */
+  const chipInforme = e => `<span style="display:inline-block;white-space:nowrap;font:700 11px/1.6 Roboto,sans-serif;color:${COLORES[e.actual]};border:1px solid ${COLORES[e.actual]};border-radius:999px;padding:0 8px;background:#fff">${e.actual + 1} · ${FASES[e.actual]}</span>`;
+  /** Las 7 fases en una fila: hechas llenas, la de ahora resaltada y con su nombre. */
+  const filaInforme = (e, chico) => `<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0 4px">${FASES.map((n, i) => {
+    const c = COLORES[i], ahora = i === e.actual, ok = e.ev[i]?.ok;
+    return `<div style="text-align:center;min-width:0"><i style="display:block;height:${ahora ? 10 : 7}px;border-radius:5px;border:1.5px solid ${c};background:${ok || ahora ? c : "#fff"};${ahora ? `box-shadow:0 0 0 2px #fff,0 0 0 3.5px ${c}` : ""}"></i>
+      <small style="display:block;margin-top:4px;font:${ahora ? 700 : 400} ${chico ? 8.5 : 9.5}px/1.2 Roboto,sans-serif;color:${ahora ? c : "#5A666B"};overflow-wrap:anywhere">${i + 1}. ${n}</small></div>`; }).join("")}</div>`;
+  /**
+   * El bloque de fase de un informe: la fase de ahora, qué significa, las 7 fases, su evidencia y lo que la persona escribió.
+   * que: los significados por fase (o el nivel "brujula" | "ruta" | "dia").
+   */
+  function informe(e, que, titulo, { evidencia = true } = {}) {
+    const Q = Array.isArray(que) ? que : QUE[que], c = COLORES[e.actual], d = e.d || {};
+    const txt = (t, v) => (v || "").trim() ? `<p style="margin:6px 0 0;font-size:12px"><b style="color:#5A666B">${t}:</b> ${esc(v)}</p>` : "";
+    return `<section style="break-inside:avoid;margin:14px 0;padding:14px 16px;border:1px solid ${c}55;border-left:4px solid ${c};border-radius:12px;background:${c}0D;-webkit-print-color-adjust:exact;print-color-adjust:exact">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><b style="font:600 15px/1.3 'Roboto Serif',Georgia,serif;color:#1D2427">${esc(titulo)}</b>
+        <span style="font:700 13px Roboto,sans-serif;color:${c}">Fase ${e.actual + 1} de 7 · ${FASES[e.actual]}${e.confirmada === false ? " (sugerida)" : ""}</span></div>
+      <p style="margin:3px 0 0;font-size:12.5px;color:#3A4448">${esc(Q?.[e.actual] || "")}</p>
+      ${filaInforme(e)}
+      ${evidencia ? `<ul style="list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:18px;font-size:11.5px">${e.ev.map((x, i) => `<li style="break-inside:avoid;margin:0 0 3px;color:${x.ok ? "#1D2427" : "#5A666B"}"><b style="color:${COLORES[i]}">${x.ok ? "✓" : "○"} ${FASES[i]}:</b> ${esc(x.t)}</li>`).join("")}</ul>` : ""}
+      ${txt("Obstáculos", d.o)}${txt("Próxima acción", d.x)}${txt("Aprendizajes", d.a)}${txt("Mantenimiento", d.mt)}
+      ${(e.historia || []).length ? `<p style="margin:6px 0 0;font-size:11px;color:#5A666B">Recorrido: ${e.historia.map(h => `${FASES[h.f]} (${fechaCorta(h.d)})`).join(" → ")}</p>` : ""}</section>`;
+  }
+  /** La jornada del senderista en el informe del día: una fila compacta con los tres momentos. */
+  function jornadaInforme(fecha) {
+    const e = estadoDe(null, evDia(fecha)), M = [["Apertura", [0, 1]], ["Ejecución", [2, 3, 4]], ["Cierre", [5, 6]]];
+    return `<div style="display:flex;align-items:center;gap:10px;margin:6px 0 2px;font:11px Roboto,sans-serif;color:#5A666B;-webkit-print-color-adjust:exact;print-color-adjust:exact">
+      <b style="color:${COLORES[e.actual]};white-space:nowrap">Jornada · ${e.actual + 1}. ${FASES[e.actual]}</b>
+      ${M.map(([n, fs]) => `<span style="display:inline-flex;align-items:center;gap:3px;white-space:nowrap">${n} ${fs.map(i => `<i style="display:inline-block;width:${i === e.actual ? 14 : 8}px;height:8px;border-radius:4px;border:1px solid ${COLORES[i]};background:${e.ev[i].ok || i === e.actual ? COLORES[i] : "#fff"}"></i>`).join("")}</span>`).join("")}
+      <span style="flex:1;text-align:right">${esc(QUE.dia[e.actual])}</span></div>`;
+  }
+  /** La expedición del año en un informe (vacío si no hay Brújula). */
+  const informeAnio = a => casillasDe(a).length ? informe(estadoDe("anio:" + clave(a), evAnio(a)), "brujula", a ? `Tu expedición ${a}` : "Tu expedición") : "";
+
   /** La expedición del año (o de la Brújula general, a = null). */
   const panelAnio = a => casillasDe(a).length ? panel(estadoDe("anio:" + clave(a), evAnio(a)), "brujula", a ? `Tu expedición ${a}` : "Tu expedición", { extra: true }) : "";
   const estadoCamp = (a, i, c) => estadoDe(`camp:${clave(a)}:${Mandala.CAMPAMENTOS_FIJOS[i]}`, evCamp(a, i, c));
-  return { FASES, QUE, leer, guardar, estado: estadoDe, poner, evMeta, evCamp, evAnio, evDia, linea, chip, panel, jornada, panelAnio, estadoCamp, clave };
+  return { FASES, QUE, COLORES, leer, guardar, estado: estadoDe, poner, evMeta, evCamp, evAnio, evDia, linea, chip, panel, jornada, panelAnio, estadoCamp, clave, informe, chipInforme, filaInforme, jornadaInforme, informeAnio };
 })();
 window.TVT = TVT;
 

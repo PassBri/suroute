@@ -322,7 +322,7 @@
       return (a?.titulo || mm.texto) + (p != null && p !== "" ? ` · sub-meta ${Number(p) + 1}` : ""); };
     const acts = Object.entries(hor).filter(([, t]) => t).sort((x, y) => ((Number(x[0]) + 20) % 24) - ((Number(y[0]) + 20) % 24));
     const cl = b.clima && typeof CLIMAS !== "undefined" ? CLIMAS[b.clima]?.n : "";
-    return `<section class="dia"><h2 style="border:0;margin-top:0">${mayus(d.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long", year: "numeric" }))}</h2>
+    return `<section class="dia"><h2 style="border:0;margin-top:0">${mayus(d.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long", year: "numeric" }))}</h2>${window.TVT ? TVT.jornadaInforme(f) : ""}
       ${ag.intencion ? `<p><b>Intención:</b> ${esc(ag.intencion)}</p>` : ""}
       <h3>Las 3 cumbres</h3>${top.length ? `<table>${top.map((x, i) => `<tr><td>${i + 1}. ${esc(x.t)}</td><td class="n ${x.hecho ? "hecho" : ""}">${x.hecho ? "Hecha" : "Pendiente"}</td></tr>`).join("")}</table>` : `<p class="vacio">Sin cumbres anotadas.</p>`}
       <h3>Actividades</h3>${acts.length ? `<table><tr><th>Hora</th><th>Actividad</th><th>Aporta a</th><th>Estado</th></tr>${acts.map(([h, t]) => `<tr><td>${dos(h)}:00</td><td>${esc(t)}</td><td>${esc(nombreMeta(respuesta(`dia#${f}#${h}#meta`)))}</td><td class="n ${respuesta(`dia#${f}#${h}#hecho`) === "1" ? "hecho" : ""}">${respuesta(`dia#${f}#${h}#hecho`) === "1" ? "Hecha" : "—"}</td></tr>`).join("")}</table>` : `<p class="vacio">Sin actividades anotadas.</p>`}
@@ -383,7 +383,7 @@
         <div class="lin"><span class="et">Agua</span><span class="tx">${[...Array(8).keys()].map(n => oc(agua > n, "#2F5D7C")).join("")}</span><span class="md">8 cantimploras</span></div></div>
       <div class="lin"><span class="et">Energía</span><span class="tx">${(nE.length ? nE : [["1"], ["2"], ["3"], ["4"], ["5"]]).map(([n, c], i) => `<span style="display:inline-flex;align-items:center;gap:3px;margin-right:10px">${oc(en === i + 1, c)}${esc(n)}</span>`).join("")}</span></div>`;
     return `<section class="fd${primero ? " prim" : ""}">
-      <div class="fd-cab"><h2>${mayus(d.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long", year: "numeric" }))}</h2><span>Mi día · Ruta a la Cima</span></div>
+      <div class="fd-cab"><h2>${mayus(d.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long", year: "numeric" }))}</h2><span>Mi día · Ruta a la Cima</span></div>${window.TVT ? TVT.jornadaInforme(f) : ""}
       <h3>Plan del día</h3>${lin("Intención", ag.intencion || "")}
       <p class="fd-p" style="margin:6px 0 0">Las 3 cumbres de hoy · empieza por la 1 y no pases a la siguiente hasta terminarla</p>${tops(top, true)}
       <h3>Actividades del día</h3>${acts}
@@ -399,16 +399,26 @@
     const e = evalMes(a, m), b = Store.get("mes", ymDe(a, m)) || {};
     const t = !finOculto() && typeof totalesDe === "function" ? totalesDe(ymDe(a, m) + "-") : null;
     return `<div class="kpis"><div><span>Puntaje</span><b>${pctN(e.puntaje)}</b></div><div><span>Metas</span><b>${pctN(e.pMetas)}</b></div><div><span>Hábitos</span><b>${pctN(e.pHab)}</b></div><div><span>Bienestar</span><b>${pctN(e.pBien)}</b></div></div>
-      <h2>Cumplimiento de metas</h2>${e.metas.length ? `<table><tr><th>Meta</th><th></th><th class="n">Avance</th><th class="n">Días</th><th class="n">Sub-metas ganadas</th></tr>${e.metas.map(x => `<tr><td>${esc(x.anual?.titulo || x.mm.texto)}</td><td>${barraInf(x.p)}</td><td class="n">${pctN(x.p)}</td><td class="n">${x.dias}</td><td class="n">${x.pasos.total ? `${x.pasos.ganadas} de ${x.pasos.total}` : "—"}</td></tr>`).join("")}</table>` : `<p class="vacio">Sin metas elegidas este mes.</p>`}
+      <h2>Cumplimiento de metas</h2>${e.metas.length ? `<table><tr><th>Meta</th><th>Fase</th><th></th><th class="n">Avance</th><th class="n">Días</th><th class="n">Sub-metas ganadas</th></tr>${e.metas.map(x => `<tr><td>${esc(x.anual?.titulo || x.mm.texto)}</td><td>${x.anual && window.TVT ? TVT.chipInforme(TVT.estado("meta:" + x.anual.id, TVT.evMeta(x.anual))) : ""}</td><td>${barraInf(x.p)}</td><td class="n">${pctN(x.p)}</td><td class="n">${x.dias}</td><td class="n">${x.pasos.total ? `${x.pasos.ganadas} de ${x.pasos.total}` : "—"}</td></tr>`).join("")}</table>` : `<p class="vacio">Sin metas elegidas este mes.</p>`}
       <h2>Hábitos por eje</h2><table>${EJES.map(([c, n]) => { const x = e.hab.porEje[c]; return x?.de ? `<tr><td>${n}</td><td>${barraInf(x.si / x.de)}</td><td class="n">${pctN(x.si / x.de)}</td></tr>` : ""; }).join("")}</table>
       ${e.bien?.registrados ? `<h2>Bienestar</h2><p>${e.bien.registrados} días registrados · índice de vida saludable ${e.bien.indice ?? "—"} %${e.bien.suenoProm != null ? ` · sueño promedio ${e.bien.suenoProm.toFixed(1)} h` : ""}${e.bien.emoTop?.length ? ` · emociones: ${e.bien.emoTop.map(([x]) => x).join(", ")}` : ""}.</p>` : ""}
       <h2>Balance del mes</h2>${["comoEstuvo:¿Cómo estuvo el mes?", "logros:Logros", "desafios:Desafíos", "agradecido:Agradecido por", "mejorar:Puedo mejorar", "objetivosProximo:Objetivos del próximo mes", "notas:Notas"].map(x => { const [k, n] = x.split(":"); return txtInf(n, b[k]); }).join("") || `<p class="vacio">Sin balance escrito.</p>`}
       ${t && t.n ? `<h2>Finanzas</h2><div class="kpis"><div><span>Entró</span><b>${plata(t.ing)}</b></div><div><span>Salió</span><b>${plata(t.gas + t.aho + t.inv + (t.gen || 0))}</b></div><div><span>Disponible</span><b>${plata(t.disp)}</b></div><div><span>Ahorro e inversión</span><b>${t.tasa != null ? Math.round(t.tasa * 100) + " %" : "—"}</b></div></div>` : ""}`;
   }
+  /** Las fases del Viaje Transformativo en el informe del año: la expedición y cada proyecto (meta del año). */
+  function fasesAnioInf(a) {
+    if (!window.TVT) return "";
+    const ms = Store.lista("meta_anio").filter(m => Number(m.anio) === Number(a));
+    const filas = ms.map(m => { const e = TVT.estado("meta:" + m.id, TVT.evMeta(m)), sig = e.ev.find(x => !x.ok);
+      return `<tr><td>${esc(m.titulo)}</td><td>${TVT.chipInforme(e)}${e.confirmada ? "" : ` <small style="color:#5A666B">sugerida</small>`}</td><td style="font-size:12px;color:#5A666B">${sig ? esc(sig.t) : "Ciclo completo."}</td></tr>`; }).join("");
+    return `<h2>Fases del viaje</h2><p style="margin:0 0 6px;font-size:12.5px;color:#5A666B">La fase dice en qué momento del viaje está cada cosa; el avance (%) dice cuánto lleva. Son indicadores distintos.</p>
+      ${TVT.informeAnio(a)}${ms.length ? `<table><tr><th>Proyecto (meta del año)</th><th>Fase</th><th>Lo que sigue</th></tr>${filas}</table>` : ""}`;
+  }
   function anioInf(a) {
     const e = evalAnio(a), b = Store.get("balance", String(a)) || {}, t = !finOculto() && typeof totalesDe === "function" ? totalesDe(`${a}-`) : null;
     return `<div class="kpis"><div><span>Puntaje</span><b>${pctN(e.puntaje)}</b></div><div><span>Metas del año</span><b>${pctN(e.pMetas)}</b></div><div><span>Hábitos</span><b>${pctN(e.pHab)}</b></div><div><span>Bienestar</span><b>${pctN(e.pBien)}</b></div></div>
       <h2>Mes a mes</h2><table><tr><th>Mes</th><th></th><th class="n">Puntaje</th><th class="n">Metas</th><th class="n">Hábitos</th><th class="n">Bienestar</th></tr>${e.meses.map((x, i) => x ? `<tr><td>${mayus(MESES[i])}</td><td>${barraInf(x.puntaje)}</td><td class="n">${pctN(x.puntaje)}</td><td class="n">${pctN(x.pMetas)}</td><td class="n">${pctN(x.pHab)}</td><td class="n">${pctN(x.pBien)}</td></tr>` : "").join("")}</table>
+      ${fasesAnioInf(a)}
       <h2>Brújula de ${a}</h2>${e.camps.some(x => x.meta) ? `<table><tr><th>Campamento</th><th>Meta</th><th></th><th class="n">Avance</th><th class="n">Sub-metas</th></tr>${e.camps.filter(x => x.meta).map(x => `<tr><td>${esc(NOMBRE_EJE[x.cod] || "Confluencia")}</td><td>${esc(x.meta.titulo)}</td><td>${barraInf(x.p)}</td><td class="n">${pctN(x.p)}</td><td class="n">${x.total ? `${x.ganadas} de ${x.total}` : "—"}</td></tr>`).join("")}</table>` : `<p class="vacio">Sin Brújula de este año.</p>`}
       ${e.bien?.registrados ? `<h2>Bienestar del año</h2><p>${e.bien.registrados} días registrados · índice de vida saludable ${e.bien.indice ?? "—"} %.</p>` : ""}
       <h2>Balance del año</h2>${["comoMeSenti:¿Cómo me sentí?", "positivo:Lo positivo", "negativo:Lo que no salió bien", "loMejor:Lo mejor del año", "objetivosProximo:Objetivos del próximo año"].map(x => { const [k, n] = x.split(":"); return txtInf(n, b[k]); }).join("") || `<p class="vacio">Sin balance escrito.</p>`}
