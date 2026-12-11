@@ -7224,3 +7224,24 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .fin-fase.luego b { color: var(--tinta-suave); }
 .fin-ciclo { padding: 10px 0; border-top: 1px solid var(--linea); font-size: 14px; }
 .fin-ciclo p { margin: 4px 0 0; font-style: italic; color: var(--tinta-suave); }
+
+/* Ascenso financiero: detector de fugas */
+.fuga-resumen { display: flex; gap: 28px; }
+.fuga-resumen b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; color: var(--burdeos); }
+.fuga-resumen span { font-size: 13px; color: var(--tinta-suave); }
+.fugas { list-style: none; margin: 0; padding: 0; }
+.fuga { display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; padding: 12px 0; border-top: 1px solid var(--linea); align-items: start; }
+.fuga:first-child { border-top: 0; }
+.fuga-ic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--hoja-2); color: var(--tinta-suave); }
+.fuga.alta .fuga-ic { background: color-mix(in srgb, var(--burdeos) 14%, var(--hoja)); color: var(--burdeos); }
+.fuga-ic svg { width: 20px; height: 20px; fill: currentColor; }
+.fuga b { font-size: 15px; }
+.fuga p { margin: 2px 0 4px; font-size: 13.5px; }
+.fuga small { font-size: 12px; color: var(--tinta-suave); }
+.fuga-v { text-align: right; font-variant-numeric: tabular-nums; }
+.fuga-v b, .fuga-v small { display: block; }
+.fuga-plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.fuga-plan li { display: grid; grid-template-columns: 82px 1fr; gap: 10px; font-size: 14px; }
+.fuga-plan li span { font-weight: 600; color: var(--burdeos); }
+.fuga-plan small { display: block; color: var(--tinta-suave); font-size: 12.5px; margin-top: 2px; }
+@media (max-width: 520px) { .fuga { grid-template-columns: 30px 1fr; } .fuga-v { grid-column: 2; text-align: left; } }

@@ -1,0 +1,119 @@
+/* ==========================================================================
+ * Detector de fugas: dónde se escapa el dinero, con lo que la persona ya anotó (los últimos 3 meses).
+ * Las mismas reglas en Android (Fugas.kt) e iPhone (Fugas.swift). No marca como fuga la salud, la
+ * educación, el ahorro ni la inversión; las deudas solo por sus intereses.
+ *
+ *  · Recurrentes: el mismo gasto (por nombre) una o dos veces al mes, en 2 o más meses, con un monto parecido (±20 %).
+ *  · Hormiga: muchos gastos pequeños (6 o más al mes de menos del 1 % del ingreso, o los de la categoría «Gastos hormiga»).
+ *  · Posibles duplicados: mismo día, mismo monto y misma categoría o nombre.
+ *  · Alzas: una categoría variable que este mes va 30 % por encima de su promedio de los 2 meses anteriores.
+ *  · Topes superados: el gasto del mes pasó el tope que la persona se puso.
+ *  · Comisiones: cuota de manejo, 4×1000 (GMF), comisiones bancarias.
+ *  · Intereses: lo que se paga cada mes por las deudas (con la tasa E.A. convertida a mensual).
+ * Cada hallazgo: cuánto al mes y al año, prioridad y qué tan seguro es el análisis.
+ * ========================================================================== */
+(() => {
+  const NO_FUGA = new Set(["salud", "educacion"]);
+  const COMISION = /comisi|cuota de manejo|4 ?x ?1000|gmf|gravamen|manejo de tarjeta/i;
+  const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+  const mesesAtras = (k, hoy = hoyFecha()) => iso(new Date(hoy.getFullYear(), hoy.getMonth() - k, 1)).slice(0, 7);
+
+  function fugasFin(hoy = hoyFecha()) {
+    const meses = [2, 1, 0].map(k => mesesAtras(k, hoy)), mesHoy = meses[2];
+    const dias = diasConMovs().filter(f => meses.includes(f.slice(0, 7)) && f <= iso(hoy));
+    const movs = dias.flatMap(f => movsDe(f).filter(x => !x.prog).map(x => ({ ...x, f, ym: f.slice(0, 7) })));
+    const gastos = movs.filter(x => x.t === "gas" && x.m > 0 && !NO_FUGA.has(x.c) && x.c !== "deudas");
+    const ingMes = (() => { const xs = meses.map(m => movs.filter(x => x.t === "ing" && x.ym === m).reduce((a, x) => a + x.m, 0)).filter(Boolean); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0; })();
+    const nombreCat = c => catDe("gas", c)?.[1] || c;
+    const out = [];
+    const nuevo = (tipo, titulo, detalle, mensual, confianza, extra = {}) => out.push({ tipo, titulo, detalle, mensual: Math.round(mensual), anual: Math.round(mensual * 12), confianza, ...extra });
+
+    const usados = new Set(), marcar = xs => xs.forEach(x => usados.add(x.id + x.f));
+    const umbral = ingMes ? ingMes * 0.01 : 20000;
+
+    // 1. Comisiones bancarias (cuota de manejo, 4×1000)
+    const com = gastos.filter(x => COMISION.test(x.n || ""));
+    if (com.length) { marcar(com); nuevo("comision", "Comisiones y cuotas de manejo", "Pregunta en tu banco por una cuenta sin cuota de manejo o marca una exenta del 4×1000.", com.reduce((a, x) => a + x.m, 0) / new Set(com.map(x => x.ym)).size, "alta"); }
+
+    // 2. Hormiga: muchos gastos pequeños (6 o más en un mes) de la mochila amarilla
+    const hormiga = gastos.filter(x => !usados.has(x.id + x.f) && !x.fx && (x.c === "hormiga" || x.m <= umbral) && mochilaDe({ t: "gas", c: x.c }) !== "verde");
+    const conHormiga = meses.map(m => hormiga.filter(x => x.ym === m)).filter(xs => xs.length >= 6);
+    if (conHormiga.length) {
+      conHormiga.forEach(marcar);
+      const prom = conHormiga.reduce((a, xs) => a + xs.reduce((b, x) => b + x.m, 0), 0) / conHormiga.length;
+      const veces = Math.round(conHormiga.reduce((a, xs) => a + xs.length, 0) / conHormiga.length);
+      nuevo("hormiga", "Gastos hormiga", `Unos ${veces} gastos pequeños al mes (de hasta ${plata(Math.round(umbral))}). Juntos pesan: ponles un tope semanal.`, prom, conHormiga.length >= 2 ? "alta" : "media");
+    }
+
+    // 3. Recurrentes y suscripciones: el mismo gasto (por nombre, o «Suscripciones» sin nombre) una o dos veces al mes, en 2 o más meses, con monto parecido
+    const grupos = new Map();
+    gastos.filter(x => !usados.has(x.id + x.f)).forEach(x => { const k = norm(x.n) ? "n:" + norm(x.n) : x.c === "suscripciones" ? "cat:suscripciones" : null; if (k) grupos.set(k, [...(grupos.get(k) || []), x]); });
+    grupos.forEach(xs => {
+      const conMes = meses.map(m => xs.filter(x => x.ym === m)).filter(v => v.length);
+      if (conMes.length < 2 || conMes.some(v => v.length > 2)) return;
+      // Un posible duplicado del mismo día no cambia el monto del mes
+      const porMes = conMes.map(v => { const u = new Map(); v.forEach(x => u.set(`${x.f}|${x.m}`, x.m)); return [...u.values()].reduce((a, b) => a + b, 0); });
+      const prom = porMes.reduce((a, b) => a + b, 0) / porMes.length;
+      if (!porMes.every(v => Math.abs(v - prom) <= prom * 0.2)) return;
+      marcar(xs);
+      const sus = xs.some(x => x.c === "suscripciones" || x.fx);
+      nuevo(sus ? "suscripcion" : "recurrente", xs[0].n || nombreCat(xs[0].c), `${sus ? "Suscripción o pago fijo" : "Se repite"} en ${porMes.length} de los últimos 3 meses. Revisa si todavía lo usas y si hay un plan más barato.`, prom, porMes.length === 3 ? "alta" : "media", { cat: xs[0].c });
+    });
+
+    // 4. Posibles duplicados: mismo día, mismo monto y mismo nombre o categoría (se recupera una sola vez)
+    const vistos = new Map();
+    movs.filter(x => x.t === "gas" && !x.fx).forEach(x => { const k = `${x.f}|${x.m}|${norm(x.n) || x.c}`; vistos.set(k, [...(vistos.get(k) || []), x]); });
+    vistos.forEach(xs => { if (xs.length > 1) nuevo("duplicado", `Posible duplicado: ${xs[0].n || nombreCat(xs[0].c)}`, `El ${deIso(xs[0].f).toLocaleDateString("es", { day: "numeric", month: "long" })} aparece ${xs.length} veces el mismo gasto de ${plata(xs[0].m)}. Si fue un error, bórralo.`, xs[0].m * (xs.length - 1), "baja", { unaVez: true, fecha: xs[0].f }); });
+
+    // 5. Topes superados este mes y 6. alzas frente a los 2 meses anteriores (sin lo ya contado arriba)
+    const libres = gastos.filter(x => !usados.has(x.id + x.f));
+    const porCat = (c, m, xs = gastos) => xs.filter(x => x.c === c && x.ym === m).reduce((a, x) => a + x.m, 0);
+    const topes = window.topesFin ? topesFin() : {}, conTope = new Set();
+    Object.entries(topes).forEach(([c, t]) => { const ahora = porCat(c, mesHoy), tope = Number(t) || 0; if (tope > 0 && ahora > tope) { conTope.add(c); nuevo("tope", `Pasaste el tope de ${nombreCat(c)}`, `Tope ${plata(tope)}, llevas ${plata(Math.round(ahora))}.`, ahora - tope, "alta", { cat: c }); } });
+    [...new Set(libres.map(x => x.c))].filter(c => !conTope.has(c) && mochilaDe({ t: "gas", c }) !== "verde").forEach(c => {
+      const ahora = porCat(c, mesHoy, libres), antes = [porCat(c, meses[0], libres), porCat(c, meses[1], libres)].filter(Boolean);
+      if (!antes.length) return;
+      const prom = antes.reduce((a, b) => a + b, 0) / antes.length, dif = ahora - prom;
+      if (ahora > prom * 1.3 && dif >= Math.max(umbral * 2, 30000)) nuevo("alza", `${nombreCat(c)} subió este mes`, `Llevas ${plata(Math.round(ahora))} y tu promedio es ${plata(Math.round(prom))}.`, dif, antes.length === 2 ? "media" : "baja", { cat: c });
+    });
+
+    // Intereses de las deudas
+    const deudas = window.deudasHoy ? deudasHoy().filter(x => x.actual > 0 && Number(x.tasa) > 0) : [];
+    deudas.forEach(x => { const i = x.actual * tasaMes(x.tasa); if (i >= 1000) nuevo("interes", `Intereses de ${x.nombre}`, `Al ${Number(x.tasa)} % E.A. pagas unos ${plata(Math.round(i))} al mes solo de intereses. Abonar a capital o una compra de cartera a menor tasa los reduce.`, i, "alta", { deuda: x.id }); });
+
+    // Prioridad: por el peso al año frente al ingreso del año
+    const base = ingMes * 12 || 1;
+    out.forEach(x => { if (x.unaVez) x.anual = x.mensual; const p = x.anual / base; x.prioridad = x.tipo === "duplicado" ? "media" : p >= 0.03 ? "alta" : p >= 0.01 ? "media" : "baja"; });
+    const orden = { alta: 0, media: 1, baja: 2 };
+    out.sort((a, b) => orden[a.prioridad] - orden[b.prioridad] || b.anual - a.anual);
+    const recuperable = out.filter(x => !x.unaVez).reduce((a, x) => a + x.mensual, 0);
+    return { hallazgos: out, mensual: recuperable, anual: recuperable * 12, ingMes, meses: new Set(movs.map(x => x.ym)).size };
+  }
+  window.fugasFin = fugasFin;
+
+  const TIPO = { suscripcion: ["Suscripción", "repetir"], recurrente: ["Recurrente", "repetir"], hormiga: ["Hormiga", "bolsa"], duplicado: ["Duplicado", "copiar"], alza: ["Alza", "crecer"], tope: ["Tope", "balanza"], comision: ["Comisión", "recibo"], interes: ["Intereses", "deuda"] };
+  const PRIO = { alta: "Prioridad alta", media: "Prioridad media", baja: "Prioridad baja" };
+  const CONF = { alta: "análisis confiable", media: "análisis probable", baja: "revísalo tú" };
+
+  /** Plan de 30 días: las tres fugas que más pesan, una por semana, y la cuarta semana para medir. */
+  function plan30(h) {
+    const top = h.filter(x => !x.unaVez).slice(0, 3);
+    const accion = x => ({ suscripcion: `Cancela o cambia «${x.titulo}» por un plan más barato`, recurrente: `Decide si «${x.titulo}» sigue valiendo lo que cuesta`, hormiga: "Ponle a los gastos hormiga un tope semanal y anótalos el mismo día", alza: `Vuelve a tu promedio en ${x.titulo.replace(/ subió este mes$/, "")}`, tope: `No gastes más en ${x.titulo.replace(/^Pasaste el tope de /, "")} hasta fin de mes`, comision: "Pide a tu banco una cuenta sin cuota de manejo o marca una exenta del 4×1000", interes: `Abona a capital en ${x.titulo.replace(/^Intereses de /, "")} o pide una compra de cartera` }[x.tipo]);
+    return [...top.map((x, i) => ({ semana: i + 1, que: accion(x), ahorro: x.mensual })), { semana: top.length + 1, que: "Compara este mes con el anterior: cuánto recuperaste de verdad", ahorro: 0 }];
+  }
+
+  DET["finanzas.fugas"] = () => {
+    const r = fugasFin(), h = r.hallazgos;
+    const vacio = r.meses === 0 ? "Anota tus gastos de este mes y el detector empieza a buscar dónde se escapa tu dinero."
+      : !h.length ? `Revisé ${r.meses} ${r.meses === 1 ? "mes" : "meses"} y no encontré fugas. Sigue anotando con el nombre de cada gasto: así el detector ve mejor lo que se repite.` : "";
+    return cab(av(ic("buscar"), "var(--oro)"), "Detector de fugas", h.length ? `Podrías recuperar ${plata(Math.round(r.mensual))} al mes` : "Dónde se escapa tu dinero") + cuerpo(
+      (vacio ? hoja(`<p class="vacio-mini" style="margin:0">${vacio}</p>`) :
+      hoja(`<div class="fuga-resumen"><div><b>${plata(Math.round(r.mensual))}</b><span>al mes</span></div><div><b>${plata(Math.round(r.anual))}</b><span>al año</span></div></div>
+        <p class="suave" style="margin:10px 0 0;font-size:13px">Con lo que anotaste en los últimos ${r.meses} ${r.meses === 1 ? "mes" : "meses"}. No cuento como fuga la salud, la educación, el ahorro ni la inversión. Tú decides qué recortar: no todo gasto que se repite es malo.</p>`) +
+      hoja(`<h3 style="margin-top:0">Lo que encontré</h3><ul class="fugas">${h.map(x => `<li class="fuga ${x.prioridad}"><span class="fuga-ic" aria-hidden="true">${ic(TIPO[x.tipo][1]) || ""}</span>
+          <div><b>${esc(x.titulo)}</b><p>${esc(x.detalle)}</p><small>${TIPO[x.tipo][0]} · ${PRIO[x.prioridad]} · ${CONF[x.confianza]}</small></div>
+          <div class="fuga-v"><b>${plata(x.mensual)}</b><small>${x.unaVez ? "una vez" : `${plata(x.anual)} al año`}</small></div></li>`).join("")}</ul>`) +
+      hoja(`<h3 style="margin-top:0">Tu plan de 30 días</h3><ol class="fuga-plan">${plan30(h).map(p => `<li><span>Semana ${p.semana}</span><div>${esc(p.que)}${p.ahorro ? `<small>Recuperas unos ${plata(Math.round(p.ahorro))} al mes</small>` : ""}</div></li>`).join("")}</ol>`)),
+      "max-width:760px");
+  };
+})();
