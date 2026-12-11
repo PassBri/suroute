@@ -4349,4 +4349,8 @@
     <string name="es_decidiste">결정한 것</string>
     <string name="es_compraste">샀어요</string>
     <string name="es_no_compraste">안 샀어요</string>
+    <string name="ff_h_presupuesto">이번 달 예산</string>
+    <string name="ff_h_logradas">이룬 목표</string>
+    <string name="ff_h_diag">오늘의 진단</string>
+    <string name="ff_h_proximo">다음 주기 계획</string>
 </resources>

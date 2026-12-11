@@ -4349,4 +4349,8 @@
     <string name="es_decidiste">你的决定</string>
     <string name="es_compraste">买了</string>
     <string name="es_no_compraste">没买</string>
+    <string name="ff_h_presupuesto">本月预算</string>
+    <string name="ff_h_logradas">已达成目标</string>
+    <string name="ff_h_diag">今天的诊断</string>
+    <string name="ff_h_proximo">下一周期计划</string>
 </resources>

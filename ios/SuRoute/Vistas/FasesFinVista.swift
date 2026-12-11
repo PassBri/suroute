@@ -120,10 +120,34 @@ struct FasesFinVista: View {
                 Text(L("ff_d_" + FasesFin.codigos[i])).font(.footnote).foregroundStyle(Tema.tintaSuave)
                 Text(e.texto).font(.subheadline).padding(.top, 2)
                 boton(i, ahora, e.ok, f.ciclo).padding(.top, 4)
+                herramientas(i).padding(.top, 2)
             }
         }
         .padding(.bottom, 10)
         .accessibilityElement(children: .combine)
+    }
+
+    /// Las herramientas de Ascenso financiero que trabajan cada fase (igual que la web y Android).
+    @ViewBuilder private func herramientas(_ i: Int) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 6) {
+                switch i {
+                case 0: enlace("cu_salud") { SaludFinVista() }
+                case 1: enlaceRuta("ff_h_presupuesto", .mes(String(Fecha.iso().prefix(7)))); enlace("fb_fijos") { FijosVista() }; enlace("fuga_titulo") { FugasVista() }; enlace("mf_titulo") { MetasFinVista() }
+                case 2: enlaceRuta("cu_hoy", .dia(Fecha.iso())); enlace("es_titulo") { EsperaVista() }
+                case 3: enlace("cu_deudas") { DeudasVista() }; enlace("p9_titulo") { Plan90Vista() }; enlace("cu_patrimonio_titulo") { PatrimonioVista() }
+                case 4: enlace("ff_h_logradas") { MetasFinVista() }
+                case 5: enlace("gr_titulo") { GraficaVista() }; enlace("ff_h_diag") { SaludFinVista() }
+                default: enlace("ff_h_proximo") { Plan90Vista() }
+                }
+            }
+        }
+    }
+    private func enlace<V: View>(_ k: String, @ViewBuilder _ destino: @escaping () -> V) -> some View {
+        NavigationLink { destino() } label: { Text(L(k)).font(.caption) }.buttonStyle(.bordered).controlSize(.small).tint(Tema.tinta)
+    }
+    private func enlaceRuta(_ k: String, _ r: RutaFin) -> some View {
+        NavigationLink(value: r) { Text(L(k)).font(.caption) }.buttonStyle(.bordered).controlSize(.small).tint(Tema.tinta)
     }
 
     @ViewBuilder private func boton(_ i: Int, _ ahora: Bool, _ ok: Bool, _ ciclo: Int) -> some View {

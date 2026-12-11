@@ -4351,4 +4351,8 @@
     <string name="es_decidiste">Что вы решили</string>
     <string name="es_compraste">купили</string>
     <string name="es_no_compraste">не купили</string>
+    <string name="ff_h_presupuesto">Бюджет месяца</string>
+    <string name="ff_h_logradas">Достигнутые цели</string>
+    <string name="ff_h_diag">Диагностика сегодня</string>
+    <string name="ff_h_proximo">План следующего цикла</string>
 </resources>

@@ -91,6 +91,7 @@ fun FasesFinResumen(libro: Libro, onAbrir: () -> Unit) {
 
 /** La pantalla completa: las siete fases con su evidencia y el botón a su herramienta. */
 @Composable
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 fun FasesFinPantalla(libro: Libro, plata: (Double) -> String, vm: CuentasViewModel, ir: (NivelCuentas) -> Unit) {
     val f = libro.fases()
     val datos = FasesFin.leer(libro.respuestas[FasesFin.CLAVE])
@@ -133,6 +134,11 @@ fun FasesFinPantalla(libro: Libro, plata: (Double) -> String, vm: CuentasViewMod
                             Spacer(Modifier.height(6.dp))
                             if (ahora) Button(onClick = accion) { Text(texto) } else OutlinedButton(onClick = accion) { Text(texto) }
                         }
+                        // Las herramientas de Ascenso financiero que trabajan esta fase (igual que la web)
+                        val hs = herramientas(i)
+                        if (hs.isNotEmpty()) androidx.compose.foundation.layout.FlowRow(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            hs.forEach { (n, destino) -> androidx.compose.material3.AssistChip(onClick = { ir(destino) }, label = { Text(stringResource(n)) }) }
+                        }
                     }
                 }
             }
@@ -163,6 +169,17 @@ fun FasesFinPantalla(libro: Libro, plata: (Double) -> String, vm: CuentasViewMod
         dismissButton = { TextButton(onClick = { cerrar = false }) { Text(stringResource(R.string.cancelar)) } })
 }
 
+/** Las herramientas de cada fase (igual que la web, 68-fases-fin.js). */
+private fun herramientas(i: Int): List<Pair<Int, NivelCuentas>> = when (i) {
+    0 -> listOf(R.string.cu_salud to NivelCuentas.SaludN(null))
+    1 -> listOf(R.string.ff_h_presupuesto to NivelCuentas.Mes(java.time.YearMonth.now()), R.string.fb_fijos to NivelCuentas.FijosN, R.string.fuga_titulo to NivelCuentas.FugasN, R.string.mf_titulo to NivelCuentas.MetasN)
+    2 -> listOf(R.string.cu_hoy to NivelCuentas.Dia(LocalDate.now()), R.string.es_titulo to NivelCuentas.EsperaN)
+    3 -> listOf(R.string.cu_deudas to NivelCuentas.DeudasN, R.string.p9_titulo to NivelCuentas.Plan90N, R.string.cu_patrimonio_titulo to NivelCuentas.PatrimonioN)
+    4 -> listOf(R.string.ff_h_logradas to NivelCuentas.MetasN, R.string.hi_mis to NivelCuentas.HitosN)
+    5 -> listOf(R.string.gr_titulo to NivelCuentas.GraficaN, R.string.ff_h_diag to NivelCuentas.SaludN(null))
+    else -> listOf(R.string.ff_h_proximo to NivelCuentas.Plan90N)
+}
+
 @Composable
 private fun evidencia(i: Int, e: FasesFin.Evidencia, plata: (Double) -> String, cicloNuevo: Boolean): String = when (i) {
     0 -> if (e.isf != null && e.nivel != null) stringResource(R.string.ff_e_isf, e.isf, stringResource(when (e.nivel) {
@@ -182,9 +199,11 @@ private fun evidencia(i: Int, e: FasesFin.Evidencia, plata: (Double) -> String, 
 /** La fase de cada herramienta (igual que la web, 72-cinta-fases.js). */
 fun faseDe(n: NivelCuentas): Int? = when (n) {
     is NivelCuentas.SaludN -> 0
-    NivelCuentas.FugasN, NivelCuentas.MetasN -> 1
-    NivelCuentas.EsperaN -> 2
-    NivelCuentas.DeudasN, NivelCuentas.Plan90N -> 3
+    NivelCuentas.FugasN, NivelCuentas.MetasN, NivelCuentas.FijosN, is NivelCuentas.Mes -> 1
+    NivelCuentas.EsperaN, is NivelCuentas.Dia -> 2
+    NivelCuentas.DeudasN, NivelCuentas.Plan90N, NivelCuentas.PatrimonioN -> 3
+    NivelCuentas.HitosN -> 4
+    NivelCuentas.GraficaN -> 5
     else -> null
 }
 

@@ -4349,4 +4349,8 @@
     <string name="es_decidiste">Cosa hai deciso</string>
     <string name="es_compraste">comprato</string>
     <string name="es_no_compraste">non comprato</string>
+    <string name="ff_h_presupuesto">Budget del mese</string>
+    <string name="ff_h_logradas">Obiettivi raggiunti</string>
+    <string name="ff_h_diag">Diagnosi di oggi</string>
+    <string name="ff_h_proximo">Piano del prossimo ciclo</string>
 </resources>

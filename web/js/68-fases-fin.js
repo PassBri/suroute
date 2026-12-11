@@ -21,6 +21,16 @@
     ["CONTEMPLACION", "Contemplación", "Evaluación de resultados y aprendizajes.", "contemplar"],
     ["DESCENSO", "Descenso", "Consolidas lo logrado y preparas el siguiente ciclo.", "descender"],
   ];
+  /** Las herramientas de Ascenso financiero que trabajan cada fase (igual que en las apps). */
+  const HERRAMIENTAS = [
+    [["salud", "Salud financiera"]],
+    [["mes", "Presupuesto del mes"], ["fijos", "Cuentas fijas"], ["fugas", "Detector de fugas"], ["metasfin", "Metas financieras"]],
+    [["hoy", "Anotar hoy"], ["espera", "Lista de espera"]],
+    [["deudas", "Salir de deudas"], ["plan90", "Plan de 90 días"], ["patrimonio", "Patrimonio"]],
+    [["metasfin", "Metas logradas"], ["hitos", "Mis hitos"]],
+    [["grafica", "Gráfica del ascenso"], ["salud", "Diagnóstico de hoy"]],
+    [["plan90", "Plan del próximo ciclo"]],
+  ];
   const datos = () => { try { return JSON.parse(respuesta(CLAVE) || "{}") || {}; } catch { return {}; } };
   const guardar = d => responder(ASC.WB, CLAVE, JSON.stringify(d));
 
@@ -69,8 +79,9 @@
             : ir === "descender" ? (i === f.actual ? `<button class="btn mini lleno" data-acc="finDescender">Cerrar el ciclo ${f.ciclo} y empezar otro</button>` : "")
             : ir === "hoy" ? `<button class="btn mini${i === f.actual ? " lleno" : ""}" data-sel="d:${iso(hoyFecha())}">Anotar hoy</button>`
             : `<button class="btn mini${i === f.actual ? " lleno" : ""}" data-sel="${ir}">${{ salud: "Ver mi diagnóstico", metasfin: i === 1 ? "Mis metas financieras" : "Ver mis metas", deudas: "Mi plan de deudas" }[ir]}</button>`;
+          const hs = HERRAMIENTAS[i].map(([sel, nom]) => `<button type="button" class="ff-herr" data-sel="${sel === "hoy" ? "d:" + iso(hoyFecha()) : sel === "mes" ? "m:" + iso(hoyFecha()).slice(0, 7) : sel}">${nom}</button>`).join("");
           return `<li class="fin-fase ${est}" aria-current="${i === f.actual ? "step" : "false"}"><span class="num" aria-hidden="true">${e.ok ? ic("check") : i + 1}</span>
-            <div><b>${n}</b><span class="que">${que}</span><p class="ev">${esc(e.t)}</p>${boton}</div></li>`; }).join("")}</ol>`) +
+            <div><b>${n}</b><span class="que">${que}</span><p class="ev">${esc(e.t)}</p>${boton}${hs ? `<div class="ff-herrs" aria-label="Herramientas de ${n}">${hs}</div>` : ""}</div></li>`; }).join("")}</ol>`) +
       (f.historia.length ? hoja(`<h3 style="margin-top:0">Ciclos anteriores</h3>${f.historia.slice().reverse().map(h => `<div class="fin-ciclo"><b>Ciclo ${h.ciclo}</b> · cerrado el ${esc(deIso(h.desc.f).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" }))}${h.cont?.t ? `<p>«${esc(h.cont.t)}»</p>` : ""}</div>`).join("")}`) : ""),
       "max-width:760px");
   };

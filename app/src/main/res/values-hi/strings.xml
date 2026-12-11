@@ -4349,4 +4349,8 @@
     <string name="es_decidiste">आपने क्या तय किया</string>
     <string name="es_compraste">ख़रीदा</string>
     <string name="es_no_compraste">नहीं ख़रीदा</string>
+    <string name="ff_h_presupuesto">महीने का बजट</string>
+    <string name="ff_h_logradas">पूरे हुए लक्ष्य</string>
+    <string name="ff_h_diag">आज का निदान</string>
+    <string name="ff_h_proximo">अगले चक्र की योजना</string>
 </resources>

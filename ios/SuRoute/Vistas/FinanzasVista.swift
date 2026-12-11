@@ -145,6 +145,7 @@ private struct MesFin: View {
         let hoy = Fecha.iso()
         let dias = Array(Set(Movs.dias(ym) + (hoy.hasPrefix(ym) ? [hoy] : []))).sorted(by: >)
         List {
+            Section { CintaFasesVista(fase: 1) }
             Section {
                 Fila(L("cu_ing"), t.ing); Fila(L("cu_gas"), t.gas); Fila(L("cu_aho"), t.aho); Fila(L("cu_inv"), t.inv); Fila(L("cu_gen"), t.gen)
                 Fila(L("cu_disp"), t.disp, fuerte: true)
@@ -197,6 +198,7 @@ struct DiaFin: View {
         let _ = a.version
         let movs = Movs.del(fecha), t = Movs.totales(fecha)
         List {
+            Section { CintaFasesVista(fase: 2) }
             Section {
                 Picker("", selection: $tipo) { ForEach(TipoMov.allCases) { Text($0.nombre).tag($0) } }
                     .pickerStyle(.segmented)

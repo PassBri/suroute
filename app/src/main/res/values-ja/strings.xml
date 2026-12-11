@@ -4349,4 +4349,8 @@
     <string name="es_decidiste">決めたこと</string>
     <string name="es_compraste">買った</string>
     <string name="es_no_compraste">買わなかった</string>
+    <string name="ff_h_presupuesto">今月の予算</string>
+    <string name="ff_h_logradas">達成した目標</string>
+    <string name="ff_h_diag">今日の診断</string>
+    <string name="ff_h_proximo">次のサイクルのプラン</string>
 </resources>

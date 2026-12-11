@@ -98,6 +98,7 @@ struct FijosVista: View {
         let _ = a.version
         let l = Fijos.activosHoy
         List {
+            Section { CintaFasesVista(fase: 1) }
             if l.isEmpty {
                 Text(L("cu_fijos_vacio")).font(.subheadline).foregroundStyle(Tema.tintaSuave)
             }
@@ -417,6 +418,7 @@ struct PatrimonioVista: View {
         let deudas = Deudas.hoy(Libro.todos()).filter { $0.actual > 0.005 }
         let activos = l.reduce(0) { $0 + $1.valor } + (Patrimonio.libroSuma(l) ? libro : 0), pasivos = deudas.reduce(0) { $0 + $1.actual }
         List {
+            Section { CintaFasesVista(fase: 3) }
             Section {
                 HStack { Text(L("cu_activos_c")); Spacer(); Text(Plata.texto(activos)).monospacedDigit() }
                 HStack { Text(L("cu_pasivos_c")); Spacer(); Text(Plata.texto(pasivos)).monospacedDigit() }

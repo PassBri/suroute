@@ -4353,4 +4353,8 @@
     <string name="es_decidiste">ما قررته</string>
     <string name="es_compraste">اشتريته</string>
     <string name="es_no_compraste">لم تشترِه</string>
+    <string name="ff_h_presupuesto">ميزانية الشهر</string>
+    <string name="ff_h_logradas">الأهداف المحققة</string>
+    <string name="ff_h_diag">تشخيص اليوم</string>
+    <string name="ff_h_proximo">خطة الدورة القادمة</string>
 </resources>

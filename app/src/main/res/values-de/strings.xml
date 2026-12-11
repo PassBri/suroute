@@ -4349,4 +4349,8 @@
     <string name="es_decidiste">Was du entschieden hast</string>
     <string name="es_compraste">gekauft</string>
     <string name="es_no_compraste">nicht gekauft</string>
+    <string name="ff_h_presupuesto">Monatsbudget</string>
+    <string name="ff_h_logradas">Erreichte Ziele</string>
+    <string name="ff_h_diag">Heutige Diagnose</string>
+    <string name="ff_h_proximo">Plan für den nächsten Zyklus</string>
 </resources>

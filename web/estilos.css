@@ -7338,3 +7338,6 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .esp-lista small { color: var(--tinta-suave); font-size: 13px; }
 .esp-lista li.lista b::after { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--oro); margin-left: 8px; vertical-align: middle; }
 .esp-acc { display: flex; gap: 8px; }
+.ff-herrs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ff-herr { font: inherit; font-size: 13px; border: 1px solid var(--linea); background: var(--hoja); color: var(--tinta); border-radius: 999px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .ff-herr:hover { border-color: var(--burdeos); } }

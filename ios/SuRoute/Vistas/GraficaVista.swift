@@ -32,6 +32,7 @@ struct GraficaVista: View {
         let _ = a.version
         let ps = puntos()
         List {
+            Section { CintaFasesVista(fase: 5) }
             Section {
                 Picker(L("gr_periodo"), selection: $periodo) {
                     Text(L("gr_dias")).tag(Periodo.dias); Text(L("gr_semanas")).tag(Periodo.semanas)
