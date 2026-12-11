@@ -45,7 +45,7 @@ object Plan90 {
         val vivas = deudas.filter { it.actual > 0 }
         val plan = Deudas.plan(deudas, metodo, extra)
         // Etapa 1: estabilizar
-        f.hallazgos.filter { !it.unaVez }.take(3).forEach { h ->
+        f.hallazgos.filter { !it.unaVez && !it.aparte }.take(3).forEach { h ->
             val t = h.tipo.name.lowercase()
             add(1, "f_$t", n = if (h.tipo in setOf(Fugas.Tipo.INTERES, Fugas.Tipo.SUSCRIPCION, Fugas.Tipo.RECURRENTE)) h.nombre else "", c = h.cat, m = r(h.mensual),
                 x = if (h.tipo == Fugas.Tipo.TOPE) r(h.ref) else 0.0)

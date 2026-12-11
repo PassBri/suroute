@@ -24,7 +24,7 @@
   /** Las herramientas de Ascenso financiero que trabajan cada fase (igual que en las apps). */
   const HERRAMIENTAS = [
     [["salud", "Salud financiera"]],
-    [["mes", "Presupuesto del mes"], ["fijos", "Cuentas fijas"], ["fugas", "Detector de fugas"], ["metasfin", "Metas financieras"]],
+    [["topes", "Topes del mes"], ["mes", "Presupuesto del mes"], ["fijos", "Cuentas fijas"], ["fugas", "Detector de fugas"], ["metasfin", "Metas financieras"]],
     [["hoy", "Anotar hoy"], ["espera", "Lista de espera"]],
     [["deudas", "Salir de deudas"], ["plan90", "Plan de 90 días"], ["patrimonio", "Patrimonio"]],
     [["metasfin", "Metas logradas"], ["hitos", "Mis hitos"]],

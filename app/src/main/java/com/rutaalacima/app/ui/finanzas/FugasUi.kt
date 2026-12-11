@@ -57,7 +57,7 @@ fun FugasResumen(libro: Libro, plata: (Double) -> String, onAbrir: () -> Unit) {
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.fuga_titulo), style = MaterialTheme.typography.titleSmall)
-                Text(if (r.hallazgos.isNotEmpty()) stringResource(R.string.fuga_recuperar, plata(Math.round(r.mensual).toDouble())) else stringResource(R.string.fuga_sub),
+                Text(if (r.mensual > 0) stringResource(R.string.fuga_recuperar, plata(Math.round(r.mensual).toDouble())) else stringResource(R.string.fuga_sub),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
@@ -126,7 +126,7 @@ private fun accion(h: Fugas.Hallazgo): String = when (h.tipo) {
 
 /** La pantalla completa: el total, lo que encontró y el plan de 30 días. */
 @Composable
-fun FugasPantalla(libro: Libro, plata: (Double) -> String) {
+fun FugasPantalla(libro: Libro, plata: (Double) -> String, onTopes: (() -> Unit)? = null) {
     val r = remember(libro) { libro.fugas() }
     val cs = MaterialTheme.colorScheme
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -134,45 +134,25 @@ fun FugasPantalla(libro: Libro, plata: (Double) -> String) {
             RutaCard { Text(if (r.meses == 0) stringResource(R.string.fuga_vacio) else stringResource(R.string.fuga_nada, r.meses), style = MaterialTheme.typography.bodyMedium) }
             return@Column
         }
+        val fugas = r.hallazgos.filter { !it.aparte }; val aparte = r.hallazgos.filter { it.aparte }
         RutaCard {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (r.mensual > 0) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 listOf(r.mensual to R.string.fuga_al_mes, r.anual to R.string.fuga_al_anio).forEach { (v, et) ->
                     Column(Modifier.weight(1f)) {
                         Text(plata(Math.round(v).toDouble()), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, color = cs.primary)
                         Text(stringResource(et), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
                     }
                 }
-            }
+            } else Text(stringResource(R.string.fuga_sin), style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(10.dp))
             Text(stringResource(R.string.fuga_nota, r.meses), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
         }
-        RutaCard {
-            Text(stringResource(R.string.fuga_encontre), style = MaterialTheme.typography.titleMedium)
-            r.hallazgos.forEachIndexed { i, h ->
-                if (i > 0) HorizontalDivider(Modifier.padding(vertical = 10.dp), color = cs.outlineVariant) else Spacer(Modifier.height(10.dp))
-                Row {
-                    Icon(icono(h.tipo), null, tint = if (h.prioridad == "alta") cs.primary else cs.onSurfaceVariant, modifier = Modifier.size(22.dp).padding(top = 2.dp))
-                    Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(titulo(h), style = MaterialTheme.typography.titleSmall)
-                        Text(detalle(h, plata), style = MaterialTheme.typography.bodySmall)
-                        Text(listOf(etiqueta(h.tipo),
-                            stringResource(when (h.prioridad) { "alta" -> R.string.fuga_p_alta; "media" -> R.string.fuga_p_media; else -> R.string.fuga_p_baja }),
-                            stringResource(when (h.confianza) { "alta" -> R.string.fuga_c_alta; "media" -> R.string.fuga_c_media; else -> R.string.fuga_c_baja })).joinToString(" · "),
-                            style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
-                    }
-                    Spacer(Modifier.width(8.dp))
-                    Column(horizontalAlignment = Alignment.End) {
-                        Text(plata(Math.round(h.mensual).toDouble()), style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.End)
-                        Text(if (h.unaVez) stringResource(R.string.fuga_una_vez) else stringResource(R.string.fuga_x_anio, plata(Math.round(h.anual).toDouble())),
-                            style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant, textAlign = TextAlign.End)
-                    }
-                }
-            }
-        }
-        RutaCard {
+        if (fugas.isNotEmpty()) ListaFugas(stringResource(R.string.fuga_encontre), null, fugas, plata)
+        if (aparte.isNotEmpty()) ListaFugas(stringResource(R.string.fuga_aparte), stringResource(R.string.fuga_aparte_ayuda), aparte, plata,
+            if (onTopes != null && aparte.any { it.tipo == Fugas.Tipo.TOPE }) onTopes else null)
+        val top = Fugas.plan30(r.hallazgos)
+        if (top.isNotEmpty()) RutaCard {
             Text(stringResource(R.string.fuga_plan), style = MaterialTheme.typography.titleMedium)
-            val top = Fugas.plan30(r.hallazgos)
             (top.map { it as Fugas.Hallazgo? } + null).forEachIndexed { i, h ->
                 Spacer(Modifier.height(10.dp))
                 Row {
@@ -185,4 +165,36 @@ fun FugasPantalla(libro: Libro, plata: (Double) -> String) {
             }
         }
     }
+}
+
+/** Una lista de hallazgos con su cifra al mes y al año (las fugas, o lo que va aparte). */
+@Composable
+private fun ListaFugas(tituloLista: String, ayuda: String?, lista: List<Fugas.Hallazgo>, plata: (Double) -> String, onTopes: (() -> Unit)? = null) {
+    val cs = MaterialTheme.colorScheme
+        RutaCard {
+            Text(tituloLista, style = MaterialTheme.typography.titleMedium)
+            if (ayuda != null) Text(ayuda, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+            lista.forEachIndexed { i, h ->
+                if (i > 0) HorizontalDivider(Modifier.padding(vertical = 10.dp), color = cs.outlineVariant) else Spacer(Modifier.height(10.dp))
+                Row {
+                    Icon(icono(h.tipo), null, tint = if (h.prioridad == "alta") cs.primary else cs.onSurfaceVariant, modifier = Modifier.size(22.dp).padding(top = 2.dp))
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(titulo(h), style = MaterialTheme.typography.titleSmall)
+                        Text(detalle(h, plata), style = MaterialTheme.typography.bodySmall)
+                        if (!h.aparte) Text(listOf(etiqueta(h.tipo),
+                            stringResource(when (h.prioridad) { "alta" -> R.string.fuga_p_alta; "media" -> R.string.fuga_p_media; else -> R.string.fuga_p_baja }),
+                            stringResource(when (h.confianza) { "alta" -> R.string.fuga_c_alta; "media" -> R.string.fuga_c_media; else -> R.string.fuga_c_baja })).joinToString(" · "),
+                            style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
+                    }
+                    Spacer(Modifier.width(8.dp))
+                    Column(horizontalAlignment = Alignment.End) {
+                        Text(plata(Math.round(h.mensual).toDouble()), style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.End)
+                        Text(if (h.unaVez) stringResource(R.string.fuga_una_vez) else stringResource(R.string.fuga_x_anio, plata(Math.round(h.anual).toDouble())),
+                            style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant, textAlign = TextAlign.End)
+                    }
+                }
+            }
+            if (onTopes != null) androidx.compose.material3.OutlinedButton(onClick = onTopes, modifier = Modifier.padding(top = 10.dp)) { Text(stringResource(R.string.tpl_programar)) }
+        }
 }

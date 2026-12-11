@@ -172,7 +172,7 @@ fun FasesFinPantalla(libro: Libro, plata: (Double) -> String, vm: CuentasViewMod
 /** Las herramientas de cada fase (igual que la web, 68-fases-fin.js). */
 private fun herramientas(i: Int): List<Pair<Int, NivelCuentas>> = when (i) {
     0 -> listOf(R.string.cu_salud to NivelCuentas.SaludN(null))
-    1 -> listOf(R.string.ff_h_presupuesto to NivelCuentas.Mes(java.time.YearMonth.now()), R.string.fb_fijos to NivelCuentas.FijosN, R.string.fuga_titulo to NivelCuentas.FugasN, R.string.mf_titulo to NivelCuentas.MetasN)
+    1 -> listOf(R.string.tpl_titulo to NivelCuentas.TopesN, R.string.ff_h_presupuesto to NivelCuentas.Mes(java.time.YearMonth.now()), R.string.fb_fijos to NivelCuentas.FijosN, R.string.fuga_titulo to NivelCuentas.FugasN, R.string.mf_titulo to NivelCuentas.MetasN)
     2 -> listOf(R.string.cu_hoy to NivelCuentas.Dia(LocalDate.now()), R.string.es_titulo to NivelCuentas.EsperaN)
     3 -> listOf(R.string.cu_deudas to NivelCuentas.DeudasN, R.string.p9_titulo to NivelCuentas.Plan90N, R.string.cu_patrimonio_titulo to NivelCuentas.PatrimonioN)
     4 -> listOf(R.string.ff_h_logradas to NivelCuentas.MetasN, R.string.hi_mis to NivelCuentas.HitosN)
@@ -199,7 +199,7 @@ private fun evidencia(i: Int, e: FasesFin.Evidencia, plata: (Double) -> String, 
 /** La fase de cada herramienta (igual que la web, 72-cinta-fases.js). */
 fun faseDe(n: NivelCuentas): Int? = when (n) {
     is NivelCuentas.SaludN -> 0
-    NivelCuentas.FugasN, NivelCuentas.MetasN, NivelCuentas.FijosN, is NivelCuentas.Mes -> 1
+    NivelCuentas.FugasN, NivelCuentas.TopesN, NivelCuentas.MetasN, NivelCuentas.FijosN, is NivelCuentas.Mes -> 1
     NivelCuentas.EsperaN, is NivelCuentas.Dia -> 2
     NivelCuentas.DeudasN, NivelCuentas.Plan90N, NivelCuentas.PatrimonioN -> 3
     NivelCuentas.HitosN -> 4

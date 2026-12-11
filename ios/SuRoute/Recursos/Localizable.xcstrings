@@ -191464,6 +191464,160 @@
     }
    }
   },
+  "fuga_aparte": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "للعلم"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gut zu wissen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Worth knowing"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Para tener en cuenta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "À savoir"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ध्यान रखें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Da tenere presente"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "知っておきたいこと"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "참고할 것"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Para ter em conta"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Стоит знать"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "值得留意"
+     }
+    }
+   }
+  },
+  "fuga_aparte_ayuda": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ليست تسربات: إنها أرقام حدودك وفوائدك وإنفاقك الكلي."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Das sind keine Lecks, sondern die Zahlen zu deinen Grenzen, Zinsen und Gesamtausgaben."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "These aren't leaks: they're the figures for your limits, your interest and your total spending."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No son fugas: son las cifras de tus topes, tus intereses y tu gasto total."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce ne sont pas des fuites : ce sont les chiffres de tes plafonds, de tes intérêts et de tes dépenses totales."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ये रिसाव नहीं हैं: ये आपकी सीमाओं, ब्याज और कुल ख़र्च के आँकड़े हैं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Non sono perdite: sono le cifre dei tuoi tetti, degli interessi e della spesa totale."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "これは漏れではなく、上限・利息・支出総額の数字です。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "누수가 아니라 한도, 이자, 총지출 숫자예요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não são vazamentos: são os números dos seus limites, dos seus juros e do seu gasto total."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Это не утечки, а цифры по вашим лимитам, процентам и общим расходам."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "这些不是漏财，而是你的上限、利息和总支出的数字。"
+     }
+    }
+   }
+  },
   "fuga_c_alta": {
    "extractionState": "manual",
    "localizations": {
@@ -191778,73 +191932,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "اسأل بنكك عن حساب بلا رسوم شهرية أو ضريبة على الحركات."
+      "value": "رسوم الحساب وضريبة المعاملات والعمولات البنكية."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Frag deine Bank nach einem Konto ohne Kontoführungsgebühr oder Transaktionssteuer."
+      "value": "Kontoführung, Transaktionssteuer und Bankgebühren."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ask your bank for an account with no monthly fee or transaction tax."
+      "value": "Account fees, transaction tax and bank charges."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pregunta en tu banco por una cuenta sin cuota de manejo o exenta de impuestos por movimiento."
+      "value": "Cuota de manejo, 4×1000 y comisiones bancarias."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Demande à ta banque un compte sans frais de tenue ni taxe sur les opérations."
+      "value": "Frais de tenue de compte, taxes sur opérations et commissions bancaires."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "अपने बैंक से बिना मासिक शुल्क या लेन-देन कर वाला खाता पूछें।"
+      "value": "खाता शुल्क, लेन-देन कर और बैंक शुल्क।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Chiedi alla tua banca un conto senza canone né imposta sui movimenti."
+      "value": "Canone del conto, imposte sui movimenti e commissioni bancarie."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "管理手数料や取引税のかからない口座を銀行に相談しましょう。"
+      "value": "口座管理料、取引税、銀行手数料。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "관리비나 거래세가 없는 계좌를 은행에 물어보세요."
+      "value": "계좌 관리비, 거래세, 은행 수수료."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Pergunte ao seu banco por uma conta sem tarifa de manutenção ou isenta de imposto por movimentação."
+      "value": "Tarifa de manutenção, impostos por movimentação e tarifas bancárias."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Спросите в банке счёт без платы за обслуживание и налога на операции."
+      "value": "Плата за обслуживание, налог на операции и банковские комиссии."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "向银行询问免管理费或免交易税的账户。"
+      "value": "账户管理费、交易税和银行手续费。"
      }
     }
    }
@@ -191932,73 +192086,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "أنفقت الشهر الماضي %1$@، أي أكثر بـ%2$ld%% من الشهر السابق، ولم يزد دخلك بالقدر نفسه. حين يرتفع الإنفاق أسرع من الراتب، لا يكفي أبدًا."
+      "value": "أنفقت الشهر الماضي %1$@، أي %2$ld%% أكثر من الذي قبله."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Letzten Monat hast du %1$@ ausgegeben, %2$ld %% mehr als im Vormonat, und dein Einkommen ist nicht so gestiegen. Steigen die Ausgaben schneller als das Gehalt, reicht es nie."
+      "value": "Letzten Monat hast du %1$@ ausgegeben, %2$ld %% mehr als im Vormonat."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Last month you spent %1$@, %2$ld%% more than the month before, and your income didn't grow as much. When spending rises faster than pay, it's never enough."
+      "value": "Last month you spent %1$@, %2$ld%% more than the month before."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "El mes pasado gastaste %1$@, %2$ld %% más que el anterior, y tu ingreso no creció igual. Cuando el gasto sube más rápido que el sueldo, nunca alcanza."
+      "value": "El mes pasado gastaste %1$@, %2$ld %% más que el anterior."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Le mois dernier tu as dépensé %1$@, %2$ld %% de plus que le précédent, et tes revenus n'ont pas suivi. Quand les dépenses montent plus vite que le salaire, ça ne suffit jamais."
+      "value": "Le mois dernier tu as dépensé %1$@, %2$ld %% de plus que le précédent."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "पिछले महीने आपने %1$@ खर्च किए, पिछले से %2$ld%% ज़्यादा, और आमदनी उतनी नहीं बढ़ी। खर्च तनख़्वाह से तेज़ बढ़े तो कभी पूरा नहीं पड़ता।"
+      "value": "पिछले महीने %1$@ ख़र्च हुए, उससे पहले से %2$ld%% ज़्यादा।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Il mese scorso hai speso %1$@, il %2$ld %% in più del precedente, e le entrate non sono cresciute allo stesso modo. Se la spesa sale più dello stipendio, non basta mai."
+      "value": "Il mese scorso hai speso %1$@, il %2$ld%% in più del precedente."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "先月は %1$@ 使い、前月より %2$ld%% 増えましたが、収入は同じほど増えていません。支出が給料より速く増えると、いつまでも足りません。"
+      "value": "先月の支出は %1$@、前月より %2$ld%% 増。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "지난달 %1$@를 써서 전달보다 %2$ld%% 늘었지만 수입은 그만큼 늘지 않았어요. 지출이 월급보다 빨리 오르면 늘 부족해요."
+      "value": "지난달 지출 %1$@, 전월보다 %2$ld%% 많아요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "No mês passado você gastou %1$@, %2$ld %% a mais que no anterior, e sua renda não cresceu igual. Quando o gasto sobe mais rápido que o salário, nunca chega."
+      "value": "No mês passado você gastou %1$@, %2$ld%% a mais que no anterior."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "В прошлом месяце вы потратили %1$@, на %2$ld %% больше, чем месяцем ранее, а доход так не вырос. Если траты растут быстрее зарплаты, денег не хватает никогда."
+      "value": "В прошлом месяце вы потратили %1$@, на %2$ld%% больше, чем месяцем ранее."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "上个月你花了 %1$@，比前一个月多 %2$ld%%，收入却没同样增长。开销涨得比工资快，就永远不够用。"
+      "value": "上个月你花了 %1$@，比前一个月多 %2$ld%%。"
      }
     }
    }
@@ -192009,73 +192163,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "نحو %1$ld مصروفات صغيرة شهريًا (حتى %2$@). معًا تثقل: ضع لها حدًا أسبوعيًا."
+      "value": "%1$ld نفقة شهريًا حتى %2$@ لكل منها."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Etwa %1$ld kleine Ausgaben im Monat (bis %2$@). Zusammen läppert es sich: Gib ihnen eine Wochengrenze."
+      "value": "%1$ld Ausgaben im Monat bis je %2$@."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "About %1$ld small expenses a month (up to %2$@ each). Together they add up: give them a weekly limit."
+      "value": "%1$ld expenses a month of up to %2$@ each."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Unos %1$ld gastos pequeños al mes (de hasta %2$@). Juntos pesan: ponles un tope semanal."
+      "value": "%1$ld gastos al mes de hasta %2$@ cada uno."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Environ %1$ld petites dépenses par mois (jusqu'à %2$@). Ensemble, elles pèsent : fixe-leur un plafond hebdomadaire."
+      "value": "%1$ld dépenses par mois jusqu'à %2$@ chacune."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "महीने में लगभग %1$ld छोटे खर्च (%2$@ तक)। मिलकर भारी पड़ते हैं: हफ़्ते की सीमा तय करें।"
+      "value": "महीने में %1$ld ख़र्च, हर एक %2$@ तक।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Circa %1$ld piccole spese al mese (fino a %2$@). Insieme pesano: dai loro un tetto settimanale."
+      "value": "%1$ld spese al mese fino a %2$@ ciascuna."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "月に約 %1$ld 回の小さな出費（%2$@ まで）。合わせると大きいので、週の上限を決めましょう。"
+      "value": "月 %1$ld 件、1 件 %2$@ 以下。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "한 달에 약 %1$ld건의 작은 지출(%2$@ 이하). 모이면 커요: 주간 한도를 정하세요."
+      "value": "한 달 %1$ld건, 건당 %2$@ 이하."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Cerca de %1$ld gastos pequenos por mês (de até %2$@). Juntos pesam: defina um limite semanal."
+      "value": "%1$ld gastos por mês de até %2$@ cada."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Около %1$ld мелких трат в месяц (до %2$@). Вместе они весомы: задайте им недельный лимит."
+      "value": "%1$ld трат в месяц, до %2$@ каждая."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "每月约 %1$ld 笔小额支出（每笔不超过 %2$@）。积少成多：给它们设个每周上限。"
+      "value": "每月 %1$ld 笔，每笔不超过 %2$@。"
      }
     }
    }
@@ -192086,73 +192240,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "بفائدة سنوية فعلية %1$@%% تدفع نحو %2$@ شهريًا فوائد فقط. السداد المبكر من الأصل أو إعادة التمويل بفائدة أقل يخفّضها."
+      "value": "بفائدة سنوية %1$@%%: نحو %2$@ شهريًا فوائد."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Bei %1$@ %% effektiv p. a. zahlst du etwa %2$@ im Monat nur an Zinsen. Sondertilgungen oder eine Umschuldung zu niedrigerem Zins senken sie."
+      "value": "Bei %1$@ %% p. a.: etwa %2$@ Zinsen im Monat."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "At %1$@%% effective annual you pay about %2$@ a month in interest alone. Extra principal payments or refinancing at a lower rate cut it."
+      "value": "At %1$@%% effective annual: about %2$@ a month in interest."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Al %1$@ %% E.A. pagas unos %2$@ al mes solo de intereses. Abonar a capital o una compra de cartera a menor tasa los reduce."
+      "value": "Al %1$@ %% E.A.: unos %2$@ al mes en intereses."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "À %1$@ %% annuel effectif, tu paies environ %2$@ par mois rien qu'en intérêts. Rembourser du capital ou faire racheter le crédit à un taux plus bas les réduit."
+      "value": "À %1$@ %% annuel : environ %2$@ par mois d'intérêts."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@%% प्रभावी वार्षिक दर पर आप हर महीने सिर्फ़ ब्याज में लगभग %2$@ देते हैं। मूलधन चुकाने या कम दर पर कर्ज़ बदलने से यह घटता है।"
+      "value": "%1$@%% सालाना: महीने में करीब %2$@ ब्याज।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Al %1$@ %% annuo effettivo paghi circa %2$@ al mese solo di interessi. Rimborsare capitale o una surroga a tasso minore li riduce."
+      "value": "Al %1$@%% annuo: circa %2$@ al mese di interessi."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "実質年率 %1$@%% で、利息だけで月に約 %2$@ 払っています。繰上返済や低金利への借り換えで減らせます。"
+      "value": "実質年率 %1$@%%：利息は月約 %2$@。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "실질 연 %1$@%%로 이자만 매달 약 %2$@를 내요. 원금 상환이나 더 낮은 금리로 대환하면 줄어요."
+      "value": "연 %1$@%%: 월 이자 약 %2$@."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "A %1$@ %% a.a. você paga cerca de %2$@ por mês só de juros. Amortizar ou fazer portabilidade a uma taxa menor reduz isso."
+      "value": "A %1$@%% a.a.: cerca de %2$@ por mês em juros."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "При %1$@ %% годовых вы платите около %2$@ в месяц только процентов. Досрочное погашение или рефинансирование под меньший процент их снижает."
+      "value": "При %1$@%% годовых: около %2$@ в месяц процентов."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "按 %1$@%% 年实际利率，你每月仅利息就约 %2$@。提前还本金或以更低利率转贷可以减少。"
+      "value": "年利率 %1$@%%：每月利息约 %2$@。"
      }
     }
    }
@@ -192163,73 +192317,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "يتكرر في %1$ld من آخر 3 أشهر. تحقّق إن كنت لا تزال تحتاجه وإن كان هناك خيار أرخص."
+      "value": "في %1$ld من آخر 3 أشهر."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Wiederholt sich in %1$ld der letzten 3 Monate. Prüfe, ob du es noch brauchst und ob es günstiger geht."
+      "value": "In %1$ld der letzten 3 Monate."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "It repeats in %1$ld of the last 3 months. Check whether you still use it and if there's a cheaper option."
+      "value": "In %1$ld of the last 3 months."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Se repite en %1$ld de los últimos 3 meses. Revisa si todavía lo usas y si hay una opción más barata."
+      "value": "En %1$ld de los últimos 3 meses."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Revient sur %1$ld des 3 derniers mois. Vérifie si tu l'utilises encore et s'il existe moins cher."
+      "value": "Sur %1$ld des 3 derniers mois."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "पिछले 3 में से %1$ld महीनों में दोहराया गया। देखें कि अब भी ज़रूरत है या कोई सस्ता विकल्प है।"
+      "value": "पिछले 3 में से %1$ld महीनों में।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Si ripete in %1$ld degli ultimi 3 mesi. Verifica se lo usi ancora e se c'è un'opzione più economica."
+      "value": "In %1$ld degli ultimi 3 mesi."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "直近 3 か月のうち %1$ld か月に繰り返しています。まだ必要か、安い選択肢がないか確認を。"
+      "value": "直近 3 か月のうち %1$ld か月。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "최근 3개월 중 %1$ld개월에 반복돼요. 아직 필요한지, 더 싼 방법이 있는지 보세요."
+      "value": "최근 3개월 중 %1$ld개월."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Repete-se em %1$ld dos últimos 3 meses. Veja se ainda usa e se há uma opção mais barata."
+      "value": "Em %1$ld dos últimos 3 meses."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Повторяется в %1$ld из последних 3 месяцев. Проверьте, нужно ли ещё и нет ли варианта дешевле."
+      "value": "В %1$ld из последних 3 месяцев."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "过去 3 个月中有 %1$ld 个月重复出现。看看你是否还需要，有没有更便宜的选择。"
+      "value": "最近 3 个月中有 %1$ld 个月。"
      }
     }
    }
@@ -192240,73 +192394,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "اشتراك أو دفعة ثابتة في %1$ld من آخر 3 أشهر. تحقّق إن كنت لا تزال تستخدمه وإن كانت هناك خطة أرخص."
+      "value": "في %1$ld من آخر 3 أشهر."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Abo oder fester Betrag in %1$ld der letzten 3 Monate. Prüfe, ob du es noch nutzt und ob es günstiger geht."
+      "value": "In %1$ld der letzten 3 Monate."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Subscription or fixed payment in %1$ld of the last 3 months. Check whether you still use it and if there's a cheaper plan."
+      "value": "In %1$ld of the last 3 months."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Suscripción o pago fijo en %1$ld de los últimos 3 meses. Revisa si todavía lo usas y si hay un plan más barato."
+      "value": "En %1$ld de los últimos 3 meses."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Abonnement ou paiement fixe sur %1$ld des 3 derniers mois. Vérifie si tu l'utilises encore et s'il existe une formule moins chère."
+      "value": "Sur %1$ld des 3 derniers mois."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "पिछले 3 में से %1$ld महीनों में सदस्यता या तय भुगतान। देखें कि अब भी इस्तेमाल करते हैं या कोई सस्ता प्लान है।"
+      "value": "पिछले 3 में से %1$ld महीनों में।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Abbonamento o pagamento fisso in %1$ld degli ultimi 3 mesi. Verifica se lo usi ancora e se c'è un piano più economico."
+      "value": "In %1$ld degli ultimi 3 mesi."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "直近 3 か月のうち %1$ld か月にあるサブスクや定額払い。まだ使っているか、安いプランがないか確認を。"
+      "value": "直近 3 か月のうち %1$ld か月。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "최근 3개월 중 %1$ld개월에 있던 구독이나 고정 결제예요. 아직 쓰는지, 더 싼 요금제가 있는지 보세요."
+      "value": "최근 3개월 중 %1$ld개월."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Assinatura ou pagamento fixo em %1$ld dos últimos 3 meses. Veja se ainda usa e se há um plano mais barato."
+      "value": "Em %1$ld dos últimos 3 meses."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Подписка или фиксированный платёж в %1$ld из последних 3 месяцев. Проверьте, пользуетесь ли ещё и нет ли тарифа дешевле."
+      "value": "В %1$ld из последних 3 месяцев."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "过去 3 个月中有 %1$ld 个月出现的订阅或固定付款。看看你是否还在用，有没有更便宜的方案。"
+      "value": "最近 3 个月中有 %1$ld 个月。"
      }
     }
    }
@@ -193318,73 +193472,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "بناءً على ما سجّلته في %1$ld من آخر 3 أشهر. لا تُحسب الصحة والتعليم والادخار والاستثمار تسرّبًا. أنت من يقرر ما تقلّصه: ليس كل مصروف متكرر سيئًا."
+      "value": "بناءً على ما سجلته في %1$ld من آخر 3 أشهر. أحسب فقط ما يمكن خفضه: لا السكن ولا البقالة ولا الخدمات ولا الصحة ولا التعليم ولا الأسرة ولا الضرائب ولا الاشتراكات الإلزامية ولا التأمين ولا أقساط الديون."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Nach deinen Einträgen aus %1$ld der letzten 3 Monate. Gesundheit, Bildung, Sparen und Investieren zählen nie als Leck. Du entscheidest, was du kürzt: Nicht jede wiederkehrende Ausgabe ist schlecht."
+      "value": "Aus dem, was du in %1$ld der letzten 3 Monate notiert hast. Ich zähle nur Ausgaben, die man kürzen kann: nicht Wohnen, Lebensmittel, Nebenkosten, Gesundheit, Bildung, Familie, Steuern, Beiträge, Versicherungen oder Kreditraten."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Based on what you recorded in %1$ld of the last 3 months. Health, education, savings and investment never count as leaks. You decide what to cut: not every repeated expense is bad."
+      "value": "Based on what you recorded in %1$ld of the last 3 months. I only count expenses you can cut: not housing, groceries, utilities, health, education, family, taxes, contributions, insurance or loan payments."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Con lo que anotaste en %1$ld de los últimos 3 meses. No cuento como fuga la salud, la educación, el ahorro ni la inversión. Tú decides qué recortar: no todo gasto que se repite es malo."
+      "value": "Con lo que anotaste en %1$ld de los últimos 3 meses. Solo cuento gastos que se pueden recortar: no cuento vivienda, mercado, servicios, salud, educación, familia, impuestos, aportes, seguros ni cuotas de deudas."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "D'après ce que tu as noté sur %1$ld des 3 derniers mois. La santé, l'éducation, l'épargne et l'investissement ne comptent jamais comme fuites. C'est toi qui décides quoi réduire : toute dépense répétée n'est pas mauvaise."
+      "value": "D'après ce que tu as noté sur %1$ld des 3 derniers mois. Je ne compte que les dépenses que l'on peut réduire : pas le logement, les courses, les charges, la santé, l'éducation, la famille, les impôts, les cotisations, les assurances ni les mensualités de crédit."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "पिछले 3 में से %1$ld महीनों में आपने जो लिखा उसके आधार पर। स्वास्थ्य, शिक्षा, बचत और निवेश को रिसाव नहीं गिना जाता। क्या घटाना है, आप तय करते हैं: हर दोहराया खर्च बुरा नहीं होता।"
+      "value": "पिछले 3 में से %1$ld महीनों के रिकॉर्ड से। सिर्फ़ वे ख़र्च गिनता हूँ जो घटाए जा सकते हैं: घर, राशन, बिल, स्वास्थ्य, शिक्षा, परिवार, कर, अंशदान, बीमा और कर्ज़ की किस्तें नहीं।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "In base a ciò che hai annotato in %1$ld degli ultimi 3 mesi. Salute, istruzione, risparmio e investimento non contano come perdite. Decidi tu cosa tagliare: non ogni spesa ripetuta è negativa."
+      "value": "Con ciò che hai annotato in %1$ld degli ultimi 3 mesi. Conto solo le spese che si possono tagliare: non casa, spesa, utenze, salute, istruzione, famiglia, tasse, contributi, assicurazioni né rate dei debiti."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "直近 3 か月のうち %1$ld か月の記録から。健康・教育・貯蓄・投資はもれに数えません。何を減らすかはあなたが決めます。繰り返す出費がすべて悪いわけではありません。"
+      "value": "直近 3 か月のうち %1$ld か月の記録から。削れる支出だけを数えます：住居、食料品、光熱通信、医療、教育、家族、税金、拠出金、保険、ローン返済は含みません。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "최근 3개월 중 %1$ld개월의 기록으로 봤어요. 건강, 교육, 저축, 투자는 누수로 보지 않아요. 무엇을 줄일지는 당신이 정해요: 반복되는 지출이 다 나쁜 건 아니에요."
+      "value": "최근 3개월 중 %1$ld개월의 기록 기준. 줄일 수 있는 지출만 셉니다: 주거, 장보기, 공과금, 건강, 교육, 가족, 세금, 기여금, 보험, 대출 상환은 빼요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Com o que você anotou em %1$ld dos últimos 3 meses. Saúde, educação, poupança e investimento não contam como vazamento. Você decide o que cortar: nem todo gasto que se repete é ruim."
+      "value": "Com o que você anotou em %1$ld dos últimos 3 meses. Só conto gastos que dá para cortar: não conto moradia, mercado, contas da casa, saúde, educação, família, impostos, contribuições, seguros nem parcelas de dívidas."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "По вашим записям за %1$ld из последних 3 месяцев. Здоровье, образование, сбережения и инвестиции утечками не считаются. Что сокращать — решаете вы: не каждый повторяющийся расход плох."
+      "value": "По записям за %1$ld из последних 3 месяцев. Считаю только то, что можно сократить: не жильё, продукты, коммунальные услуги, здоровье, образование, семью, налоги, взносы, страховки и платежи по долгам."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "依据你在过去 3 个月中 %1$ld 个月的记录。健康、教育、储蓄和投资从不算作漏财。由你决定削减什么：并非每笔重复支出都不好。"
+      "value": "根据你最近 3 个月中 %1$ld 个月的记录。只计算可以削减的支出：不含住房、买菜、水电网、医疗、教育、家庭、税费、缴款、保险和还款。"
      }
     }
    }
@@ -193703,73 +193857,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "يمكنك استعادة %1$@ شهريًا"
+      "value": "التسربات: %1$@ شهريًا"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Du könntest %1$@ im Monat zurückholen"
+      "value": "Lecks: %1$@ im Monat"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "You could recover %1$@ a month"
+      "value": "Leaks: %1$@ a month"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Podrías recuperar %1$@ al mes"
+      "value": "Fugas: %1$@ al mes"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu pourrais récupérer %1$@ par mois"
+      "value": "Fuites : %1$@ par mois"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "आप हर महीने %1$@ बचा सकते हैं"
+      "value": "रिसाव: %1$@ महीना"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Potresti recuperare %1$@ al mese"
+      "value": "Perdite: %1$@ al mese"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "毎月 %1$@ 取り戻せるかもしれません"
+      "value": "漏れ：月 %1$@"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "매달 %1$@를 되찾을 수 있어요"
+      "value": "누수: 월 %1$@"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Você poderia recuperar %1$@ por mês"
+      "value": "Vazamentos: %1$@ por mês"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Вы могли бы возвращать %1$@ в месяц"
+      "value": "Утечки: %1$@ в месяц"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "你每月可省回 %1$@"
+      "value": "漏财：每月 %1$@"
      }
     }
    }
@@ -193924,6 +194078,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "第 %1$ld 周"
+     }
+    }
+   }
+  },
+  "fuga_sin": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لم أجد تسربات فيما يمكن خفضه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Keine Lecks bei dem, was man kürzen kann."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I found no leaks in what can be cut."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No encontré fugas en lo que se puede recortar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Je n'ai pas trouvé de fuites dans ce qui peut être réduit."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "घटाए जा सकने वाले ख़र्च में रिसाव नहीं मिला।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nessuna perdita in ciò che si può tagliare."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "削れる支出に漏れは見つかりません。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "줄일 수 있는 지출에서 누수를 찾지 못했어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não encontrei vazamentos no que dá para cortar."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В том, что можно сократить, утечек нет."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "在可削减的支出中没有发现漏财。"
      }
     }
    }
@@ -321340,6 +321571,2239 @@
      "stringUnit": {
       "state": "translated",
       "value": "评估你的 6 个维度，看看自己的起点。"
+     }
+    }
+   }
+  },
+  "tpl_ayuda": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التوقع = ما أنفقته مع المبرمج، أو متوسط الأشهر الثلاثة السابقة إن كان أكبر. اكتب حد كل جيب: يُحفظ تلقائيًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prognose = bisher Ausgegebenes plus Geplantes oder, wenn höher, dein Schnitt der 3 Vormonate. Trag die Grenze jeder Tasche ein: sie speichert sich selbst."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Projection = what you've spent plus what's scheduled or, if higher, your average of the previous 3 months. Type each pocket's limit: it saves itself."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Proyección = lo que llevas más lo programado o, si es mayor, tu promedio de los 3 meses anteriores. Escribe el tope de cada bolsillo: se guarda solo."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Projection = ce que tu as dépensé plus le programmé ou, si c'est plus, ta moyenne des 3 mois précédents. Écris le plafond de chaque poche : il s'enregistre seul."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अनुमान = अब तक का ख़र्च और तय भुगतान, या अगर ज़्यादा हो तो पिछले 3 महीनों का औसत। हर जेब की सीमा लिखें: अपने आप सहेजी जाती है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Proiezione = ciò che hai speso più il programmato o, se maggiore, la tua media dei 3 mesi precedenti. Scrivi il tetto di ogni tasca: si salva da solo."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "見込み = 使った額＋予定分、または前 3 か月の平均の大きい方。各ポケットの上限を入力すると自動で保存されます。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "예상 = 쓴 돈 + 예정된 돈, 또는 더 크면 이전 3개월 평균. 주머니마다 한도를 적으면 자동 저장돼요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Projeção = o que já gastou mais o programado ou, se for maior, sua média dos 3 meses anteriores. Escreva o limite de cada bolso: salva sozinho."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Прогноз = потраченное плюс запланированное или, если больше, ваше среднее за 3 прошлых месяца. Введите лимит каждого кармана: он сохранится сам."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "预测 = 已花费加已安排的，或（若更高）前 3 个月的平均。填写每个口袋的上限：会自动保存。"
+     }
+    }
+   }
+  },
+  "tpl_bolsillos": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جيوب إنفاقك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Deine Ausgabentaschen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your spending pockets"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tus bolsillos de gastos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tes poches de dépenses"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपकी ख़र्च की जेबें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le tue tasche di spesa"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "支出のポケット"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "지출 주머니"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seus bolsos de gastos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ваши карманы расходов"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的支出口袋"
+     }
+    }
+   }
+  },
+  "tpl_cuadra": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لكل قرش وجهة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "jeder Euro hat ein Ziel"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "every peso has a job"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "cada peso tiene destino"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "chaque euro a sa place"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हर पैसे की जगह तय"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ogni euro ha una destinazione"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "すべてのお金に行き先あり"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "모든 돈에 용도가 있음"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "cada real tem destino"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "у каждого рубля есть цель"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每一分钱都有去处"
+     }
+    }
+   }
+  },
+  "tpl_destino": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حدد وجهته"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "gib ihm ein Ziel"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "give it a job"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ponle destino"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "donne-lui une place"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "इसकी जगह तय करें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dagli una destinazione"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "行き先を決めよう"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "용도를 정하세요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dê um destino"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "определите назначение"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "给它安排去处"
+     }
+    }
+   }
+  },
+  "tpl_esperas": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تتوقع أن تتلقى"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du erwartest"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You expect"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esperas recibir"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu attends"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अपेक्षित आय"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ti aspetti"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "受け取る見込み"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "받을 예정"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Espera receber"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ожидаете"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "预计收入"
+     }
+    }
+   }
+  },
+  "tpl_este_mes": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هذا الشهر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diesen Monat"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "This month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "इस महीने"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Questo mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今月"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이번 달"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В этом месяце"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "本月"
+     }
+    }
+   }
+  },
+  "tpl_llevas": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أنفقت"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bisher"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spent"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Llevas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dépensé"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अब तक"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Speso"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "使った額"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "쓴 돈"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Já gastou"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Потрачено"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已花"
+     }
+    }
+   }
+  },
+  "tpl_lo_recibes": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ما تتلقاه"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Was du bekommst"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "What you receive"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lo que recibes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce que tu reçois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपको क्या मिलता है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ciò che ricevi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "受け取る額"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "받는 돈"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O que você recebe"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Что вы получаете"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的收入"
+     }
+    }
+   }
+  },
+  "tpl_metas": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الادخار والاستثمار والعطاء"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sparen, Investieren und Geben"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Saving, investing and giving"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ahorro, inversión y dar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Épargne, investissement et dons"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बचत, निवेश और दान"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Risparmio, investimento e dono"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "貯蓄・投資・寄付"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "저축, 투자, 나눔"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Poupança, investimento e doação"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Сбережения, инвестиции и помощь"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "储蓄、投资与捐赠"
+     }
+    }
+   }
+  },
+  "tpl_metas_sub": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أهدافك للشهر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "deine Monatsziele"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "your goals for the month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "tus metas del mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "tes objectifs du mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "महीने के लक्ष्य"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "i tuoi obiettivi del mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今月の目標"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이달 목표"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "suas metas do mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ваши цели на месяц"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的本月目标"
+     }
+    }
+   }
+  },
+  "tpl_pasado": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "خصصت أكثر مما تتلقى"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mehr zugewiesen als du bekommst"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "you assigned more than you receive"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "asignaste más de lo que recibes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "tu as attribué plus que tu reçois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मिलने से ज़्यादा बाँटा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "hai assegnato più di quanto ricevi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "受け取る額より多く割り当てた"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "받는 돈보다 많이 배정함"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "você destinou mais do que recebe"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "распределено больше, чем вы получаете"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "分配的超过了收入"
+     }
+    }
+   }
+  },
+  "tpl_pasan": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جيوب ستتجاوز حدها (▲): %1$ld."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Taschen über der Grenze (▲): %1$ld."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pockets that would go over their limit (▲): %1$ld."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bolsillos que se pasarían de su tope (▲): %1$ld."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Poches qui dépasseraient leur plafond (▲) : %1$ld."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सीमा पार करने वाली जेबें (▲): %1$ld।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tasche che supererebbero il tetto (▲): %1$ld."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限を超えそうなポケット（▲）：%1$ld。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한도를 넘을 주머니(▲): %1$ld."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bolsos que passariam do limite (▲): %1$ld."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Карманы сверх лимита (▲): %1$ld."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "将超出上限的口袋（▲）：%1$ld。"
+     }
+    }
+   }
+  },
+  "tpl_programar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "برمج حدودي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meine Grenzen planen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Set my limits"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Programar mis topes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Programmer mes plafonds"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मेरी सीमाएँ तय करें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Programma i miei tetti"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限を設定する"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한도 설정하기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Programar meus limites"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Задать лимиты"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "设定我的上限"
+     }
+    }
+   }
+  },
+  "tpl_promedio": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المتوسط"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Schnitt"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Average"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Promedio"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Moyenne"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "औसत"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Media"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "平均"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "평균"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Média"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Среднее"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "平均"
+     }
+    }
+   }
+  },
+  "tpl_proy": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إذا انتهى الشهر كما يسير (اليوم %1$ld من %2$ld): إنفاق %3$@ ويتبقى لك %4$@ بعد أهدافك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wenn der Monat so endet (Tag %1$ld von %2$ld): Ausgaben von %3$@, nach deinen Zielen bleiben %4$@."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "If the month ends as it's going (day %1$ld of %2$ld): spending of %3$@, leaving you %4$@ after your goals."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si el mes cierra como va (día %1$ld de %2$ld): gastos de %3$@ y te quedarían %4$@ después de tus metas."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si le mois finit comme il va (jour %1$ld sur %2$ld) : dépenses de %3$@ et il te resterait %4$@ après tes objectifs."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अगर महीना ऐसे ही ख़त्म हो (दिन %1$ld/%2$ld): ख़र्च %3$@ और लक्ष्यों के बाद %4$@ बचेंगे।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se il mese finisce così (giorno %1$ld di %2$ld): spese di %3$@ e ti resterebbero %4$@ dopo i tuoi obiettivi."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このまま月末を迎えると（%2$ld 日中 %1$ld 日目）：支出 %3$@、目標の後に %4$@ 残ります。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이대로 달이 끝나면(%2$ld일 중 %1$ld일째): 지출 %3$@, 목표 후 %4$@ 남아요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se o mês fechar como vai (dia %1$ld de %2$ld): gastos de %3$@ e sobrariam %4$@ depois das suas metas."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Если месяц закончится так же (день %1$ld из %2$ld): расходы %3$@, после целей останется %4$@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "如果本月照此结束（第 %1$ld/%2$ld 天）：支出 %3$@，完成目标后剩 %4$@。"
+     }
+    }
+   }
+  },
+  "tpl_proyeccion": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "التوقع"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prognose"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Projection"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Proyección"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Projection"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अनुमान"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Proiezione"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "見込み"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "예상"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Projeção"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Прогноз"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "预测"
+     }
+    }
+   }
+  },
+  "tpl_queda": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "المتبقي للتخصيص"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Noch zuzuweisen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Left to assign"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Queda por asignar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Reste à attribuer"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बाँटना बाक़ी"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Da assegnare"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "割り当て残り"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "배정할 남은 돈"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Falta destinar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Осталось распределить"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "待分配"
+     }
+    }
+   }
+  },
+  "tpl_recibes": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تتلقى"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du bekommst"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You receive"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recibes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu reçois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपको मिलता है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ricevi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "受け取る額"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "받는 돈"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Você recebe"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Получаете"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "收入"
+     }
+    }
+   }
+  },
+  "tpl_recibes_meta": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "هدفك للشهر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dein Monatsziel"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "your goal for the month"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "tu meta del mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ton objectif du mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "महीने का लक्ष्य"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "il tuo obiettivo del mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今月の目標"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이달 목표"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "sua meta do mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ваша цель на месяц"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的本月目标"
+     }
+    }
+   }
+  },
+  "tpl_recibes_prom": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "متوسط %1$ld أشهر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Schnitt aus %1$ld Monaten"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "average of %1$ld months"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "promedio de %1$ld meses"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "moyenne de %1$ld mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld महीनों का औसत"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "media di %1$ld mesi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld か月の平均"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld개월 평균"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "média de %1$ld meses"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "среднее за %1$ld мес."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld 个月平均"
+     }
+    }
+   }
+  },
+  "tpl_recibes_va": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ما دخل"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "was eingegangen ist"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "what has come in"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "lo que ha entrado"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ce qui est entré"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "जो आया है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ciò che è entrato"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "入ってきた額"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "들어온 돈"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "o que já entrou"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "что поступило"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "已收到的"
+     }
+    }
+   }
+  },
+  "tpl_sin_tope": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "جيوب بلا حد: %1$ld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Taschen ohne Grenze: %1$ld"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pockets without a limit: %1$ld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bolsillos sin tope: %1$ld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Poches sans plafond : %1$ld"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "बिना सीमा की जेबें: %1$ld"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tasche senza tetto: %1$ld"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限なしのポケット：%1$ld"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한도 없는 주머니: %1$ld"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bolsos sem limite: %1$ld"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Карманы без лимита: %1$ld"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "无上限的口袋：%1$ld"
+     }
+    }
+   }
+  },
+  "tpl_sub": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ما تتلقاه وما ستنفقه"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Was du bekommst und was du ausgibst"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "What you receive and what you'll spend"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lo que recibes y lo que vas a gastar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce que tu reçois et ce que tu vas dépenser"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपको क्या मिलता है और क्या ख़र्च होगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ciò che ricevi e ciò che spenderai"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "受け取る額と使う予定の額"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "받는 돈과 쓸 돈"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O que você recebe e o que vai gastar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Что вы получаете и что потратите"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的收入与将要的支出"
+     }
+    }
+   }
+  },
+  "tpl_sugerir": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اقترح حدودًا من سجلي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grenzen aus meinem Verlauf vorschlagen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Suggest limits from my history"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sugerir topes con mi historial"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Suggérer des plafonds avec mon historique"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मेरे रिकॉर्ड से सीमाएँ सुझाएँ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Suggerisci tetti dal mio storico"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "履歴から上限を提案"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "내 기록으로 한도 제안"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sugerir limites com meu histórico"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Предложить лимиты по истории"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "根据我的记录建议上限"
+     }
+    }
+   }
+  },
+  "tpl_titulo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حدود الشهر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Monatsgrenzen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Monthly limits"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Topes del mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plafonds du mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "महीने की सीमाएँ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tetti del mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今月の上限"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이달 한도"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Limites do mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Лимиты месяца"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "本月上限"
+     }
+    }
+   }
+  },
+  "tpl_todos": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "كلها بحد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "alle mit Grenze"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "all with a limit"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "todos con tope"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "tous avec plafond"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सबकी सीमा तय"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "tutte con tetto"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "すべて上限あり"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "모두 한도 있음"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "todos com limite"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "у всех есть лимит"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "全部已设上限"
+     }
+    }
+   }
+  },
+  "tpl_tope": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "الحد"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grenze"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Limit"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tope"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plafond"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सीमा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tetto"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한도"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Limite"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Лимит"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上限"
+     }
+    }
+   }
+  },
+  "tpl_topes": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "حدود الإنفاق"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ausgabengrenzen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spending limits"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Topes de gastos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plafonds de dépenses"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ख़र्च की सीमाएँ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tetti di spesa"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "支出の上限"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "지출 한도"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Limites de gastos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Лимиты расходов"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "支出上限"
+     }
+    }
+   }
+  },
+  "tpl_vacio": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سجّل نفقاتك وسترى هنا كل جيب مع توقعه."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Notiere deine Ausgaben und du siehst hier jede Tasche mit Prognose."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Record your expenses and you'll see each pocket with its projection here."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anota tus gastos y aquí verás cada bolsillo con su proyección."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Note tes dépenses et tu verras ici chaque poche avec sa projection."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ख़र्च लिखें, यहाँ हर जेब का अनुमान दिखेगा।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Annota le spese e qui vedrai ogni tasca con la sua proiezione."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "支出を記録すると、ここに各ポケットの見込みが表示されます。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "지출을 기록하면 여기서 주머니별 예상을 볼 수 있어요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anote seus gastos e aqui verá cada bolso com sua projeção."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Записывайте расходы, и здесь появится прогноз по каждому карману."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "记下支出，这里会显示每个口袋的预测。"
      }
     }
    }

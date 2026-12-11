@@ -133,7 +133,7 @@ struct FasesFinVista: View {
             HStack(spacing: 6) {
                 switch i {
                 case 0: enlace("cu_salud") { SaludFinVista() }
-                case 1: enlaceRuta("ff_h_presupuesto", .mes(String(Fecha.iso().prefix(7)))); enlace("fb_fijos") { FijosVista() }; enlace("fuga_titulo") { FugasVista() }; enlace("mf_titulo") { MetasFinVista() }
+                case 1: enlace("tpl_titulo") { TopesPlanVista() }; enlaceRuta("ff_h_presupuesto", .mes(String(Fecha.iso().prefix(7)))); enlace("fb_fijos") { FijosVista() }; enlace("fuga_titulo") { FugasVista() }; enlace("mf_titulo") { MetasFinVista() }
                 case 2: enlaceRuta("cu_hoy", .dia(Fecha.iso())); enlace("es_titulo") { EsperaVista() }
                 case 3: enlace("cu_deudas") { DeudasVista() }; enlace("p9_titulo") { Plan90Vista() }; enlace("cu_patrimonio_titulo") { PatrimonioVista() }
                 case 4: enlace("ff_h_logradas") { MetasFinVista() }

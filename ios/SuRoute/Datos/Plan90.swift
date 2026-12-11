@@ -34,7 +34,7 @@ enum Plan90 {
             out.append(Accion(id: "\(e):\(k):\(n.isEmpty ? c : n)", e: e, k: k, n: n.isEmpty ? nil : n, c: c.isEmpty ? nil : c, m: m == 0 ? nil : m, x: x == 0 ? nil : x, y: y == 0 ? nil : y))
         }
         // Etapa 1: estabilizar
-        for h in f.hallazgos.filter({ !$0.unaVez }).prefix(3) {
+        for h in f.hallazgos.filter({ !$0.unaVez && !$0.aparte }).prefix(3) {
             add(1, "f_" + h.tipo.rawValue, n: [.interes, .suscripcion, .recurrente].contains(h.tipo) ? h.nombre : "", c: h.cat, m: h.mensual.rounded(), x: h.tipo == .tope ? h.ref.rounded() : 0)
         }
         let dup = f.hallazgos.filter(\.unaVez)

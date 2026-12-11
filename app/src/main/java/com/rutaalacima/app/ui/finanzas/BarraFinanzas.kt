@@ -38,6 +38,7 @@ import androidx.compose.material.icons.filled.MonitorHeart
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Hiking
+import androidx.compose.material.icons.filled.Balance
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.HourglassTop
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
@@ -167,29 +168,31 @@ fun BarraFinanzas(nivel: NivelCuentas, libro: Libro, plata: (Double) -> String, 
                 atajo(NivelCuentas.Balance, Icons.Filled.AttachMoney, R.string.cu_balance)
                 atajo(NivelCuentas.NegocioN, Icons.Filled.ShoppingBag, R.string.ng_titulo)
                 separador()
-                // Las herramientas agrupadas por las 7 fases del Viaje Transformativo, cada una con su número y su color
+                // Las herramientas agrupadas por las 7 fases del Viaje Transformativo, con el nombre y el color de cada fase
                 // (igual que la web); la fase en la que va la persona, resaltada
                 val actual = remember(libro) { libro.fases().actual }
                 val grupos = listOf(
                     listOf(Triple(NivelCuentas.SaludN(null), Icons.Filled.MonitorHeart, R.string.cu_salud)),
-                    listOf(Triple(NivelCuentas.FijosN, Icons.Filled.Repeat, R.string.fb_fijos), Triple(NivelCuentas.MetasN, Icons.Filled.Savings, R.string.mf_titulo), Triple(NivelCuentas.FugasN, Icons.Filled.Search, R.string.fuga_titulo)),
+                    listOf(Triple(NivelCuentas.TopesN, Icons.Filled.Balance, R.string.tpl_titulo), Triple(NivelCuentas.FijosN, Icons.Filled.Repeat, R.string.fb_fijos), Triple(NivelCuentas.MetasN, Icons.Filled.Savings, R.string.mf_titulo), Triple(NivelCuentas.FugasN, Icons.Filled.Search, R.string.fuga_titulo)),
                     listOf(Triple(NivelCuentas.Dia(java.time.LocalDate.now()), Icons.Filled.Add, R.string.cu_hoy), Triple(NivelCuentas.EsperaN, Icons.Filled.HourglassTop, R.string.es_titulo)),
                     listOf(Triple(NivelCuentas.DeudasN, Icons.Filled.CreditCard, R.string.cu_deudas), Triple(NivelCuentas.Plan90N, Icons.AutoMirrored.Filled.TrendingUp, R.string.p9_titulo), Triple(NivelCuentas.PatrimonioN, Icons.Filled.SwapVert, R.string.cu_patrimonio_titulo)),
                     listOf(Triple(NivelCuentas.HitosN, Icons.Filled.Flag, R.string.hi_mis)),
                     listOf(Triple(NivelCuentas.GraficaN, Icons.Filled.CandlestickChart, R.string.gr_titulo)),
                     listOf(Triple(NivelCuentas.FasesN, Icons.Filled.Hiking, R.string.ff_titulo)),
                 )
+                // Cada grupo: el nombre de la fase como etiqueta (Material: riel con etiquetas) y sus herramientas en su color.
+                // La fase de ahora lleva la etiqueta en una píldora tonal de su color; tocar la etiqueta abre la expedición.
                 grupos.forEachIndexed { i, xs ->
-                    val c = colorFase(i); val nombre = nombreFase(i)
-                    Row(Modifier.padding(horizontal = 2.dp).clip(RoundedCornerShape(24.dp)).background(c.copy(alpha = 0.08f)).padding(start = 4.dp, end = 2.dp),
-                        verticalAlignment = Alignment.CenterVertically) {
-                        val ahora = i == actual
-                        Box(Modifier.size(24.dp).clip(CircleShape).background(if (ahora) c else Color.Transparent).border(2.dp, c, CircleShape)
-                            .clickable(onClickLabel = nombre) { ir(NivelCuentas.FasesN) }
-                            .semantics { contentDescription = "${i + 1} · $nombre" }, contentAlignment = Alignment.Center) {
-                            Text("${i + 1}", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = if (ahora) MaterialTheme.colorScheme.surface else c)
+                    val c = colorFase(i); val nombre = nombreFase(i); val ahora = i == actual
+                    if (i > 0) Box(Modifier.width(1.dp).height(40.dp).background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)))
+                    Column(Modifier.padding(horizontal = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(nombre, style = MaterialTheme.typography.labelSmall, fontWeight = if (ahora) FontWeight.Bold else FontWeight.SemiBold, color = c, maxLines = 1,
+                            modifier = Modifier.clip(RoundedCornerShape(50)).background(if (ahora) c.copy(alpha = 0.18f) else Color.Transparent)
+                                .clickable(onClickLabel = nombre) { ir(NivelCuentas.FasesN) }.padding(horizontal = 6.dp, vertical = 1.dp)
+                                .semantics { contentDescription = "${i + 1} · $nombre" })
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            xs.forEach { (n, ic, t) -> BotonRiel(ic, stringResource(t) + " · " + nombre, n == nivel, c) { ir(n) } }
                         }
-                        xs.forEach { (n, ic, t) -> BotonRiel(ic, stringResource(t) + " · " + nombre, n == nivel, c) { ir(n) } }
                     }
                 }
                 separador()

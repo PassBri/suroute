@@ -21,7 +21,7 @@
     const ingMes = f.ingMes || 0, fijos = s.fijosMes || 0, fondo = s.fondo;
     const out = [], add = (e, k, extra = {}) => out.push({ id: `${e}:${k}:${extra.n || extra.c || ""}`, e, k, ...extra });
     // Etapa 1: estabilizar
-    f.hallazgos.filter(x => !x.unaVez).slice(0, 3).forEach(x => add(1, "f_" + x.tipo, { n: x.tipo === "interes" ? x.titulo.replace(/^Intereses de /, "") : x.tipo === "suscripcion" || x.tipo === "recurrente" ? x.titulo : "", c: x.cat || "", m: R(x.mensual), x: R(x.tipo === "tope" ? Number(topesFin()["gas:" + x.cat]) || 0 : 0) }));
+    f.hallazgos.filter(x => !x.unaVez && !x.aparte).slice(0, 3).forEach(x => add(1, "f_" + x.tipo, { n: x.tipo === "interes" ? x.titulo.replace(/^Intereses de /, "") : x.tipo === "suscripcion" || x.tipo === "recurrente" ? x.titulo : "", c: x.cat || "", m: R(x.mensual), x: R(x.tipo === "tope" ? Number(topesFin()["gas:" + x.cat]) || 0 : 0) }));
     const dup = f.hallazgos.filter(x => x.unaVez); if (dup.length) add(1, "dup", { m: R(dup.reduce((a, x) => a + x.mensual, 0)), x: dup.length });
     if (!Object.keys(topesFin()).some(k => k.startsWith("gas:"))) add(1, "topes");
     // Etapa 2: fortalecer, con lo que se recupera

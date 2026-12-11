@@ -181,12 +181,12 @@ ACC.fbResMes = (_, d) => { const s = fbResMes(fbDatos()), [a, m] = s.ym.split("-
  * Las herramientas del riel agrupadas por las 7 fases del Viaje Transformativo (igual que en las apps): cada fase con su
  * número y su color, y la fase en la que va la persona resaltada. Así se sigue el método en todo el módulo.
  */
-const FB_FASES = [["Orientación", ["salud"]], ["Preparación", ["fijos", "metasfin", "fugas"]], ["Travesía", ["HOY", "espera"]],
+const FB_FASES = [["Orientación", ["salud"]], ["Preparación", ["topes", "fijos", "metasfin", "fugas"]], ["Travesía", ["HOY", "espera"]],
   ["Ascenso", ["deudas", "plan90", "patrimonio"]], ["Culminación", ["hitos"]], ["Contemplación", ["grafica"]], ["Descenso", ["fases"]]];
 function fbFases(v, ATJ, btn) {
   const actual = window.fasesFin ? fasesFin().actual : -1, hoyS = `d:${iso(hoyFecha())}`;
   return FB_FASES.map(([nombre, ks], i) => `<div class="fb-fase${i === actual ? " ahora" : ""}" style="--fc:var(--fase-${i + 1})" role="group" aria-label="Fase ${i + 1} de 7: ${nombre}">
-      <button type="button" class="fb-fase-n" data-sel="fases" aria-label="Fase ${i + 1} de 7: ${nombre}${i === actual ? " · tu fase de ahora" : ""}">${i + 1}</button>
+      <button type="button" class="fb-fase-n" data-sel="fases" aria-label="Fase ${i + 1} de 7: ${nombre}${i === actual ? " · tu fase de ahora" : ""}"${i === actual ? ' aria-current="step"' : ""}>${nombre}</button>
       ${ks.map(k => { const [sel, ic2, t] = ATJ[k === "HOY" ? hoyS : k]; return btn(`data-sel="${sel}"`, ic2, `${t} · ${nombre}`, v === sel); }).join("")}</div>`).join("");
 }
 
@@ -195,7 +195,7 @@ function fbBarra() {
   const v = String(estado.sel || ""), arriba = fbArriba(), datos = fbDatos();
   const ATAJOS = [["b", "plata", "Balance general"], ["fijos", "repetir", "Mis cuentas fijas"], ["deudas", "deuda", "Deudas"], ["metasfin", "alcancia", "Metas financieras"], ["hitos", "bandera", "Mis hitos"], ["negocio", "bolsa", "Mi negocio"],
     ["salud", "salud", "Salud financiera"], ["grafica", "grafica", "Gráfica del ascenso"], ["patrimonio", "flechasVert", "Activos y pasivos"],
-    ["fugas", "buscar", "Detector de fugas"], [`d:${iso(hoyFecha())}`, "mas", "Anotar hoy"], ["espera", "reloj", "Lista de espera"], ["plan90", "ruta", "Plan de 90 días"], ["fases", "cumbre", "Tu expedición financiera"]];
+    ["fugas", "buscar", "Detector de fugas"], ["topes", "balanza", "Topes del mes"], [`d:${iso(hoyFecha())}`, "mas", "Anotar hoy"], ["espera", "reloj", "Lista de espera"], ["plan90", "ruta", "Plan de 90 días"], ["fases", "cumbre", "Tu expedición financiera"]];
   const donde = l.d ? `${l.d} ${MES_CORTO[l.m - 1]} ${l.a}` : l.m ? `${mayus(MESES[l.m - 1])} ${l.a}` : l.a ? String(l.a) : ATAJOS.find(x => x[0] === v)?.[2] || "Ascenso financiero";
   let meses = "";
   for (let k = 1; k <= 12; k++) {

@@ -1231,3 +1231,39 @@ document.addEventListener("toggle", e => { const d = e.target; if (!d.classList?
   pop.innerHTML = pie ? pie.innerHTML : `<p class="suave" style="margin:0">Sin avance todavía.</p>`; }, true);
 document.addEventListener("pointerdown", e => { document.querySelectorAll(".md-riel-avance[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".md-riel-avance[open]").forEach(d => { d.open = false; }); });
+
+/* El riel de la derecha de la Brújula se desplaza cuando no cabe en la pantalla. Su alto es el del panel visible, y los
+ * menús que abre (capas, avance, información) salen en posición fija junto a su botón para que el desplazamiento no los corte. */
+(() => {
+  // El alto que de verdad se ve: desde donde está el riel hasta el borde del primer contenedor que recorta (el panel, la
+  // tarjeta de la app o la ventana), para que el último botón nunca quede escondido y todo se alcance desplazando el riel.
+  const alto = () => document.querySelectorAll(".md-escena > .md-secciones").forEach(r => {
+    let arriba = 0, abajo = window.innerHeight;
+    for (let el = r.parentElement; el && el !== document.documentElement; el = el.parentElement) {
+      const cs = getComputedStyle(el);
+      if (/(auto|scroll|hidden|clip)/.test(cs.overflowY) || /(auto|scroll|hidden|clip)/.test(cs.overflow)) {
+        const b = el.getBoundingClientRect(); abajo = Math.min(abajo, b.bottom - (parseFloat(cs.paddingBottom) || 0)); arriba = Math.max(arriba, b.top);
+      }
+    }
+    const top = Math.max(arriba, r.getBoundingClientRect().top);
+    r.style.setProperty("--md-riel-alto", Math.max(160, abajo - top - 12) + "px");
+  });
+  window.addEventListener("resize", alto);
+  let enScroll = false;   // al desplazar la página el riel se pega arriba y gana alto
+  document.addEventListener("scroll", () => { if (enScroll) return; enScroll = true; requestAnimationFrame(() => { enScroll = false; alto(); }); }, { capture: true, passive: true });
+  document.addEventListener("pointerover", e => { if (e.target.closest?.(".md-escena > .md-secciones")) alto(); }, { passive: true });
+  let pend = false;   // una sola medición por cuadro aunque cambien muchas cosas
+  new MutationObserver(() => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; alto(); }); }).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener("toggle", e => {
+    const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.closest(".md-escena > .md-secciones")) return;
+    const pop = [...d.children].find(x => x.tagName !== "SUMMARY"); if (!pop) return;
+    if (!d.open) { pop.style.position = pop.style.top = pop.style.right = pop.style.left = ""; return; }
+    const s = d.querySelector("summary").getBoundingClientRect();
+    // Fijo junto al botón; si un contenedor transformado mueve el origen, se corrige con lo que de verdad quedó
+    const top = Math.max(8, Math.min(s.top - 8, window.innerHeight - pop.offsetHeight - 8)), der = s.left - 10;
+    pop.style.position = "fixed"; pop.style.left = "auto"; pop.style.top = top + "px"; pop.style.right = (window.innerWidth - der) + "px";
+    const r = pop.getBoundingClientRect();
+    pop.style.top = (top + (top - r.top)) + "px"; pop.style.right = (window.innerWidth - der - (der - r.right)) + "px";
+  }, true);
+  alto();
+})();

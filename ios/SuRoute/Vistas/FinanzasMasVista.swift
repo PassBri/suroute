@@ -23,6 +23,10 @@ struct EntradasFinanzas: View {
                 }
             }
             fase(1, f.actual) {
+                NavigationLink { TopesPlanVista() } label: {
+                    let tp = TopesPlan.de()
+                    Entrada(icono: "scalemass", titulo: L("tpl_titulo"), sub: L("tpl_queda") + ": " + Plata.texto(tp.queda.rounded()), color: Tema.fase(1))
+                }
                 NavigationLink { FijosVista() } label: {
                     Entrada(icono: "repeat", titulo: L("cu_fijos_titulo"), sub: fijos.isEmpty ? L("cu_fijos_sub") : fijos.prefix(3).map { $0.n.isEmpty ? (TipoMov(rawValue: $0.t) ?? .gas).nombreCat($0.c) : $0.n }.joined(separator: " · "), color: Tema.fase(1))
                 }
@@ -34,7 +38,7 @@ struct EntradasFinanzas: View {
                 Divider()
                 NavigationLink { FugasVista() } label: {
                     let fu = Fugas.de()
-                    Entrada(icono: "magnifyingglass", titulo: L("fuga_titulo"), sub: fu.hallazgos.isEmpty ? L("fuga_sub") : L("fuga_recuperar", Plata.texto(fu.mensual.rounded())), color: Tema.fase(1))
+                    Entrada(icono: "magnifyingglass", titulo: L("fuga_titulo"), sub: fu.mensual <= 0 ? L("fuga_sub") : L("fuga_recuperar", Plata.texto(fu.mensual.rounded())), color: Tema.fase(1))
                 }
             }
             fase(2, f.actual) {
@@ -82,17 +86,17 @@ struct EntradasFinanzas: View {
     private func fase<C: View>(_ i: Int, _ actual: Int, @ViewBuilder _ contenido: () -> C) -> some View {
         let c = Tema.fase(i), ahora = i == actual
         return Hoja {
+            // El nombre de la fase como etiqueta (Material): la de ahora, en una píldora tonal de su color
             HStack(spacing: 8) {
-                Text("\(i + 1)").font(.caption.bold()).monospacedDigit().foregroundStyle(ahora ? Tema.hoja : c)
-                    .frame(width: 24, height: 24).background(Circle().fill(ahora ? c : .clear)).overlay(Circle().strokeBorder(c, lineWidth: 2))
-                Text(L("ff_n_" + FasesFin.codigos[i])).font(.subheadline.bold()).foregroundStyle(c)
+                Text(L("ff_n_" + FasesFin.codigos[i])).font(.footnote.weight(ahora ? .bold : .semibold)).foregroundStyle(c)
+                    .padding(.horizontal, 10).padding(.vertical, 3)
+                    .background(Capsule().fill(ahora ? c.opacity(0.18) : .clear))
                 if ahora { Text(L("ff_cinta_aqui")).font(.caption2).foregroundStyle(Tema.tintaSuave).lineLimit(1) }
                 Spacer()
             }
             .accessibilityElement(children: .combine)
             contenido()
         }
-        .overlay(alignment: .leading) { RoundedRectangle(cornerRadius: 2).fill(c).frame(width: 4).padding(.vertical, 14) }
     }
 }
 

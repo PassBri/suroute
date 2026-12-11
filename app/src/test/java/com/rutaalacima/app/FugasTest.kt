@@ -48,9 +48,22 @@ class FugasTest {
         // El duplicado se recupera una sola vez y no entra en el total del mes
         val dup = r.hallazgos.first { it.tipo == Fugas.Tipo.DUPLICADO }
         assertTrue(dup.unaVez)
-        assertEquals(r.hallazgos.filter { !it.unaVez }.sumOf { it.mensual }, r.mensual, 0.01)
+        // Topes, intereses y estilo de vida van aparte: no suman al total de fugas
+        assertEquals(r.hallazgos.filter { !it.unaVez && !it.aparte }.sumOf { it.mensual }, r.mensual, 0.01)
         // El tope ya superado no se cuenta otra vez como alza
         assertFalse(r.hallazgos.any { it.tipo == Fugas.Tipo.ALZA && it.cat == "diversion" })
+    }
+
+    @Test
+    fun loEsencialYObligatorioNoEsFuga() {
+        fun tres(id: String, m: Double, c: String, n: String) = listOf("2026-10", "2026-11", "2026-12").associate { ym -> "$ym-05" to listOf(Mov("$id$ym", "gas", m, c, n)) }
+        val esenciales = listOf(tres("a", 1_457_000.0, "otro", "Apto girasol"), tres("m", 1_400_000.0, "otro", "Mercado"), tres("ma", 750_000.0, "otro", "Mensualidad mamá"),
+            tres("r", 900_000.0, "otro", "Retefuente"), tres("f", 145_000.0, "otro", "Aporte Empleado Fondo Solidaridad"), tres("s", 69_568.0, "otro", "081 SEGUROS BOLIVAR"),
+            tres("fu", 29_000.0, "otro", "037 FUNERALES LOS OLIVOS"), tres("i", 72_000.0, "otro", "Internet"), tres("fi", 50_000.0, "otro", "007 FINANCIERA COMULTRASAN"))
+        val dias = esenciales.fold(tres("n", 44_900.0, "otro", "Netflix")) { acc, m -> (acc.keys + m.keys).associateWith { (acc[it].orEmpty() + m[it].orEmpty()) } }
+        val r = Fugas.de(dias, emptyMap(), emptyMap(), emptyList(), hoy)
+        assertEquals(listOf("Netflix"), r.hallazgos.filter { !it.aparte }.map { it.nombre })
+        assertEquals(44_900.0, r.mensual, 0.01)
     }
 
     @Test

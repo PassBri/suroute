@@ -5,8 +5,10 @@ import java.time.LocalDate
 
 /**
  * Detector de fugas: dónde se escapa el dinero con lo que la persona ya anotó en los últimos 3 meses.
- * Las mismas reglas que la web (web/js/69-fugas.js) y el iPhone (Fugas.swift). No marca como fuga la salud,
- * la educación, el ahorro ni la inversión; las deudas solo por sus intereses. Los textos los pone la pantalla.
+ * Las mismas reglas que la web (web/js/69-fugas.js) y el iPhone (Fugas.swift). Solo es fuga lo que se puede recortar:
+ * nada de la mochila verde (hogar, mercado, transporte, salud, educación, familia, deudas) ni lo que por su nombre es
+ * esencial u obligatorio (arriendo, mercado, servicios, impuestos y retenciones, aportes, seguros, cuotas de créditos…).
+ * Topes, intereses y estilo de vida van aparte: son cifras para decidir, no fugas, y no suman al total.
  */
 object Fugas {
     enum class Tipo { COMISION, HORMIGA, SUSCRIPCION, RECURRENTE, DUPLICADO, TOPE, ALZA, INTERES, ESTILO }
@@ -23,6 +25,8 @@ object Fugas {
     ) {
         var prioridad: String = "baja"; internal set
         val anual get() = if (unaVez) mensual else mensual * 12
+        /** Topes, intereses y estilo de vida no son fugas: van aparte y no suman al total. */
+        val aparte get() = tipo == Tipo.TOPE || tipo == Tipo.INTERES || tipo == Tipo.ESTILO
     }
 
     data class Resultado(val hallazgos: List<Hallazgo>, val mensual: Double, val ingMes: Double, val meses: Int, val umbral: Double) {
@@ -30,6 +34,11 @@ object Fugas {
     }
 
     private val NO_FUGA = setOf("salud", "educacion", "deudas")
+    /** Lo que por su nombre es esencial u obligatorio: nunca es fuga (aunque esté en un bolsillo variable). */
+    val ESENCIAL = Regex("arriendo|alquiler|\\bapto\\b|apartamento|vivienda|hipoteca|administraci|mercado|supermercado|\\bmama\\b|\\bpapa\\b|mensualidad|aporte|fondo|pension|\\beps\\b|" +
+        "salud|medic|seguro|poliza|funera|exequi|previsi|impuesto|retefuente|retencion|predial|\\bdian\\b|colegio|universidad|matricula|pension|" +
+        "credito|prestamo|libranza|financiera|cuota|\\bagua\\b|\\bluz\\b|energia|\\bgas\\b|internet|telefon|acueducto|servicio")
+    fun esencial(vararg textos: String) = textos.any { ESENCIAL.containsMatchIn(norm(it)) }
     private val COMISION = Regex("comisi|cuota de manejo|4 ?x ?1000|gmf|gravamen|manejo de tarjeta", RegexOption.IGNORE_CASE)
     fun norm(s: String): String = Normalizer.normalize(s, Normalizer.Form.NFD).replace(Regex("\\p{M}"), "").lowercase().replace(Regex("\\s+"), " ").trim()
 
@@ -43,6 +52,9 @@ object Fugas {
         val gastos = movs.filter { it.x.t == "gas" && it.x.m > 0 && it.x.c !in NO_FUGA }
         val ingMes = meses.map { m -> movs.filter { it.x.t == "ing" && it.ym == m }.sumOf { it.x.m } }.filter { it > 0 }.let { if (it.isEmpty()) 0.0 else it.average() }
         val verde = { c: String -> Cuentas.mochila(Cuentas.Mov("", "gas", 0.0, c), propias) == Cuentas.Mochila.VERDE }
+        val nomCat = { c: String -> propias["gas"]?.firstOrNull { it.c == c }?.n ?: c }
+        // Lo que se puede recortar: fuera de la mochila verde y sin nombre de algo esencial u obligatorio
+        val recortable = { g: G -> !verde(g.x.c) && !esencial(g.x.n, nomCat(g.x.c)) }
         val out = mutableListOf<Hallazgo>()
         val usados = mutableSetOf<String>()
         val umbral = if (ingMes > 0) ingMes * 0.01 else 20000.0
@@ -52,7 +64,7 @@ object Fugas {
         if (com.isNotEmpty()) { com.forEach { usados += it.llave }; out += Hallazgo(Tipo.COMISION, "", "", com.sumOf { it.x.m } / com.map { it.ym }.toSet().size, "alta") }
 
         // 2. Hormiga: 6 o más gastos pequeños en un mes, fuera de lo esencial
-        val hormiga = gastos.filter { it.llave !in usados && it.x.fx == null && (it.x.c == "hormiga" || it.x.m <= umbral) && !verde(it.x.c) }
+        val hormiga = gastos.filter { it.llave !in usados && it.x.fx == null && (it.x.c == "hormiga" || it.x.m <= umbral) && recortable(it) }
         val conHormiga = meses.map { m -> hormiga.filter { it.ym == m } }.filter { it.size >= 6 }
         if (conHormiga.isNotEmpty()) {
             conHormiga.flatten().forEach { usados += it.llave }
@@ -62,7 +74,7 @@ object Fugas {
 
         // 3. Recurrentes y suscripciones: el mismo gasto 1 o 2 veces al mes, en 2 o más meses, con monto parecido (±20 %)
         val grupos = linkedMapOf<String, MutableList<G>>()
-        gastos.filter { it.llave !in usados }.forEach { g ->
+        gastos.filter { it.llave !in usados && recortable(it) }.forEach { g ->
             val k = norm(g.x.n).takeIf { it.isNotEmpty() }?.let { "n:$it" } ?: if (g.x.c == "suscripciones") "cat:suscripciones" else null
             if (k != null) grupos.getOrPut(k) { mutableListOf() } += g
         }
@@ -93,7 +105,7 @@ object Fugas {
             val c = k.removePrefix("gas:"); val ahora = porCat(c, mesHoy)
             if (tope > 0 && ahora > tope) { conTope += c; out += Hallazgo(Tipo.TOPE, "", c, ahora - tope, "alta", ref = tope, ahora = ahora) }
         }
-        libres.map { it.x.c }.distinct().filter { it !in conTope && !verde(it) }.forEach { c ->
+        libres.map { it.x.c }.distinct().filter { it !in conTope && !verde(it) && !esencial(nomCat(it)) }.forEach { c ->
             val ahora = porCat(c, mesHoy, libres)
             val antes = listOf(porCat(c, meses[0], libres), porCat(c, meses[1], libres)).filter { it > 0 }
             if (antes.isEmpty()) return@forEach
@@ -122,9 +134,9 @@ object Fugas {
         val orden = mapOf("alta" to 0, "media" to 1, "baja" to 2)
         val lista = out.sortedWith(compareBy<Hallazgo> { orden[it.prioridad] }.thenByDescending { it.anual })
         val nMeses = movs.map { it.ym }.toSet().size
-        return Resultado(lista, lista.filter { !it.unaVez }.sumOf { it.mensual }, ingMes, nMeses, umbral)
+        return Resultado(lista, lista.filter { !it.unaVez && !it.aparte }.sumOf { it.mensual }, ingMes, nMeses, umbral)
     }
 
     /** Plan de 30 días: las tres fugas que más pesan, una por semana; la semana siguiente, medir. */
-    fun plan30(h: List<Hallazgo>): List<Hallazgo> = h.filter { !it.unaVez }.take(3)
+    fun plan30(h: List<Hallazgo>): List<Hallazgo> = h.filter { !it.unaVez && !it.aparte }.take(3)
 }

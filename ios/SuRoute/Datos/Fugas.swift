@@ -1,8 +1,9 @@
 import Foundation
 
 /// Detector de fugas: dónde se escapa el dinero con lo que la persona ya anotó en los últimos 3 meses.
-/// Las mismas reglas que la web (web/js/69-fugas.js) y Android (Fugas.kt). No marca como fuga la salud, la
-/// educación, el ahorro ni la inversión; las deudas solo por sus intereses. Los textos los pone la vista.
+/// Las mismas reglas que la web (web/js/69-fugas.js) y Android (Fugas.kt). Solo es fuga lo que se puede recortar: nada de
+/// la mochila verde ni lo que por su nombre es esencial u obligatorio (arriendo, mercado, servicios, impuestos y retenciones,
+/// aportes, seguros, cuotas de créditos…). Topes, intereses y estilo de vida van aparte y no suman al total.
 @MainActor
 enum Fugas {
     enum Tipo: String { case comision, hormiga, suscripcion, recurrente, duplicado, tope, alza, interes, estilo }
@@ -15,11 +16,16 @@ enum Fugas {
         var unaVez = false, fecha = "", veces = 0, ref = 0.0, ahora = 0.0, tasa = 0.0
         var prioridad = "baja"
         var anual: Double { unaVez ? mensual : mensual * 12 }
+        /// Topes, intereses y estilo de vida no son fugas: van aparte y no suman al total.
+        var aparte: Bool { tipo == .tope || tipo == .interes || tipo == .estilo }
     }
     struct Resultado { let hallazgos: [Hallazgo]; let mensual: Double; let ingMes: Double; let meses: Int; var anual: Double { mensual * 12 } }
 
     private struct G { let x: Mov; let f: String; var ym: String { String(f.prefix(7)) }; var llave: String { x.id + f }; var fx: Bool { x.virtual || !x.d.t("fx").isEmpty } }
     private static let noFuga: Set<String> = ["salud", "educacion", "deudas"]
+    /// Lo que por su nombre es esencial u obligatorio: nunca es fuga (aunque esté en un bolsillo variable).
+    private static let esencialRx = try! NSRegularExpression(pattern: "arriendo|alquiler|\\bapto\\b|apartamento|vivienda|hipoteca|administraci|mercado|supermercado|\\bmama\\b|\\bpapa\\b|mensualidad|aporte|fondo|pension|\\beps\\b|salud|medic|seguro|poliza|funera|exequi|previsi|impuesto|retefuente|retencion|predial|\\bdian\\b|colegio|universidad|matricula|credito|prestamo|libranza|financiera|cuota|\\bagua\\b|\\bluz\\b|energia|\\bgas\\b|internet|telefon|acueducto|servicio")
+    static func esencial(_ ts: String...) -> Bool { ts.contains { let n = norm($0); return esencialRx.firstMatch(in: n, range: NSRange(n.startIndex..., in: n)) != nil } }
     private static let comision = try! NSRegularExpression(pattern: "comisi|cuota de manejo|4 ?x ?1000|gmf|gravamen|manejo de tarjeta", options: .caseInsensitive)
     static func norm(_ s: String) -> String {
         s.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "es")).lowercased()
@@ -35,6 +41,8 @@ enum Fugas {
         let gastos = movs.filter { $0.x.t == "gas" && $0.x.m > 0 && !noFuga.contains($0.x.c) }
         let ingMes = prom(meses.map { m in movs.filter { $0.x.t == "ing" && $0.ym == m }.reduce(0) { $0 + $1.x.m } }.filter { $0 > 0 })
         let verde = { (c: String) in Mochilas.de(c) == "verde" }
+        // Lo que se puede recortar: fuera de la mochila verde y sin nombre de algo esencial u obligatorio
+        let recortable = { (g: G) in !verde(g.x.c) && !esencial(g.x.n, TipoMov.gas.nombreCat(g.x.c)) }
         var out: [Hallazgo] = []
         var usados = Set<String>()
         let umbral = ingMes > 0 ? ingMes * 0.01 : 20000
@@ -47,7 +55,7 @@ enum Fugas {
         }
 
         // 2. Hormiga: 6 o más gastos pequeños en un mes, fuera de lo esencial
-        let hormiga = gastos.filter { !usados.contains($0.llave) && !$0.fx && ($0.x.c == "hormiga" || $0.x.m <= umbral) && !verde($0.x.c) }
+        let hormiga = gastos.filter { !usados.contains($0.llave) && !$0.fx && ($0.x.c == "hormiga" || $0.x.m <= umbral) && recortable($0) }
         let conHormiga = meses.map { m in hormiga.filter { $0.ym == m } }.filter { $0.count >= 6 }
         if !conHormiga.isEmpty {
             conHormiga.joined().forEach { usados.insert($0.llave) }
@@ -57,7 +65,7 @@ enum Fugas {
 
         // 3. Recurrentes y suscripciones: el mismo gasto 1 o 2 veces al mes, en 2 o más meses, con monto parecido (±20 %)
         var orden: [String] = [], grupos: [String: [G]] = [:]
-        for g in gastos where !usados.contains(g.llave) {
+        for g in gastos where !usados.contains(g.llave) && recortable(g) {
             let n = norm(g.x.n)
             guard let k = !n.isEmpty ? "n:" + n : g.x.c == "suscripciones" ? "cat:suscripciones" : nil else { continue }
             if grupos[k] == nil { orden.append(k) }
@@ -98,7 +106,7 @@ enum Fugas {
             if tope > 0 && ahora > tope { conTope.insert(c); out.append(Hallazgo(tipo: .tope, cat: c, mensual: ahora - tope, confianza: "alta", ref: tope, ahora: ahora)) }
         }
         var cats: [String] = []; for g in libres where !cats.contains(g.x.c) { cats.append(g.x.c) }
-        for c in cats where !conTope.contains(c) && !verde(c) {
+        for c in cats where !conTope.contains(c) && !verde(c) && !esencial(TipoMov.gas.nombreCat(c)) {
             let ahora = porCat(c, mesHoy, libres), antes = [porCat(c, meses[0], libres), porCat(c, meses[1], libres)].filter { $0 > 0 }
             if antes.isEmpty { continue }
             let p = prom(antes), dif = ahora - p
@@ -127,9 +135,9 @@ enum Fugas {
             let ra = rango[a.element.prioridad] ?? 2, rb = rango[b.element.prioridad] ?? 2
             return ra != rb ? ra < rb : a.element.anual != b.element.anual ? a.element.anual > b.element.anual : a.offset < b.offset
         }.map(\.element)
-        return Resultado(hallazgos: lista, mensual: lista.filter { !$0.unaVez }.reduce(0) { $0 + $1.mensual }, ingMes: ingMes, meses: Set(movs.map(\.ym)).count)
+        return Resultado(hallazgos: lista, mensual: lista.filter { !$0.unaVez && !$0.aparte }.reduce(0) { $0 + $1.mensual }, ingMes: ingMes, meses: Set(movs.map(\.ym)).count)
     }
 
     /// Plan de 30 días: las tres fugas que más pesan, una por semana; la semana siguiente, medir.
-    static func plan30(_ h: [Hallazgo]) -> [Hallazgo] { Array(h.filter { !$0.unaVez }.prefix(3)) }
+    static func plan30(_ h: [Hallazgo]) -> [Hallazgo] { Array(h.filter { !$0.unaVez && !$0.aparte }.prefix(3)) }
 }

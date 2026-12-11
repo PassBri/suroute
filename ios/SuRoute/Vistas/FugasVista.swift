@@ -13,33 +13,52 @@ struct FugasVista: View {
                 if r.meses == 0 || r.hallazgos.isEmpty {
                     Hoja { Text(r.meses == 0 ? L("fuga_vacio") : L("fuga_nada", r.meses)).font(.subheadline) }
                 } else {
+                    let fugas = r.hallazgos.filter { !$0.aparte }, aparte = r.hallazgos.filter(\.aparte), top = Fugas.plan30(r.hallazgos)
                     Hoja {
-                        HStack(alignment: .top, spacing: 12) {
-                            cifra(r.mensual, L("fuga_al_mes"))
-                            cifra(r.anual, L("fuga_al_anio"))
-                        }
+                        if r.mensual > 0 {
+                            HStack(alignment: .top, spacing: 12) {
+                                cifra(r.mensual, L("fuga_al_mes"))
+                                cifra(r.anual, L("fuga_al_anio"))
+                            }
+                        } else { Text(L("fuga_sin")).font(.subheadline.weight(.semibold)) }
                         Text(L("fuga_nota", r.meses)).font(.footnote).foregroundStyle(Tema.tintaSuave).padding(.top, 4)
                     }
-                    Hoja {
-                        Text(L("fuga_encontre")).font(.headline)
-                        ForEach(Array(r.hallazgos.enumerated()), id: \.element.id) { i, h in
-                            if i > 0 { Divider() }
-                            fila(h)
+                    if !fugas.isEmpty {
+                        Hoja {
+                            Text(L("fuga_encontre")).font(.headline)
+                            ForEach(Array(fugas.enumerated()), id: \.element.id) { i, h in
+                                if i > 0 { Divider() }
+                                fila(h)
+                            }
                         }
                     }
-                    Hoja {
-                        Text(L("fuga_plan")).font(.headline)
-                        let top = Fugas.plan30(r.hallazgos)
-                        ForEach(0...top.count, id: \.self) { i in
-                            HStack(alignment: .top, spacing: 12) {
-                                Text(L("fuga_semana", i + 1)).font(.subheadline.bold()).foregroundStyle(Tema.burdeos).frame(width: 84, alignment: .leading)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    if i < top.count {
-                                        Text(accion(top[i])).font(.subheadline)
-                                        Text(L("fuga_recuperas", Plata.texto(top[i].mensual.rounded()))).font(.footnote).foregroundStyle(Tema.tintaSuave)
-                                    } else { Text(L("fuga_medir")).font(.subheadline) }
-                                }
-                            }.padding(.top, 6)
+                    if !aparte.isEmpty {
+                        Hoja {
+                            Text(L("fuga_aparte")).font(.headline)
+                            Text(L("fuga_aparte_ayuda")).font(.footnote).foregroundStyle(Tema.tintaSuave)
+                            ForEach(Array(aparte.enumerated()), id: \.element.id) { i, h in
+                                if i > 0 { Divider() }
+                                fila(h)
+                            }
+                            if aparte.contains(where: { $0.tipo == .tope }) {
+                                NavigationLink { TopesPlanVista() } label: { Label(L("tpl_programar"), systemImage: "scalemass") }.buttonStyle(.bordered).tint(Tema.burdeos)
+                            }
+                        }
+                    }
+                    if !top.isEmpty {
+                        Hoja {
+                            Text(L("fuga_plan")).font(.headline)
+                            ForEach(0...top.count, id: \.self) { i in
+                                HStack(alignment: .top, spacing: 12) {
+                                    Text(L("fuga_semana", i + 1)).font(.subheadline.bold()).foregroundStyle(Tema.burdeos).frame(width: 84, alignment: .leading)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        if i < top.count {
+                                            Text(accion(top[i])).font(.subheadline)
+                                            Text(L("fuga_recuperas", Plata.texto(top[i].mensual.rounded()))).font(.footnote).foregroundStyle(Tema.tintaSuave)
+                                        } else { Text(L("fuga_medir")).font(.subheadline) }
+                                    }
+                                }.padding(.top, 6)
+                            }
                         }
                     }
                 }
@@ -63,7 +82,7 @@ struct FugasVista: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(titulo(h)).font(.subheadline.bold())
                 Text(detalle(h)).font(.footnote)
-                Text([L("fuga_k_" + h.tipo.rawValue), L("fuga_p_" + h.prioridad), L("fuga_c_" + h.confianza)].joined(separator: " · ")).font(.caption).foregroundStyle(Tema.tintaSuave)
+                if !h.aparte { Text([L("fuga_k_" + h.tipo.rawValue), L("fuga_p_" + h.prioridad), L("fuga_c_" + h.confianza)].joined(separator: " · ")).font(.caption).foregroundStyle(Tema.tintaSuave) }
             }
             Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 2) {
