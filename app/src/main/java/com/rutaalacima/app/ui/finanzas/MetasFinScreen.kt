@@ -37,6 +37,8 @@ import androidx.compose.material.icons.filled.BeachAccess
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.FamilyRestroom
 import androidx.compose.material.icons.filled.Store
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Work
 import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material3.FilterChip
@@ -79,21 +81,22 @@ import java.time.YearMonth
 private fun iconoMeta(t: String): ImageVector = when (t) {
     "emergencia" -> Icons.Filled.Shield; "viaje" -> Icons.Filled.Flight; "vivienda" -> Icons.Filled.Home; "educacion" -> Icons.Filled.School
     "vehiculo" -> Icons.Filled.DirectionsCar; "retiro" -> Icons.Filled.BeachAccess; "compra" -> Icons.Filled.ShoppingBag
-    "deuda" -> Icons.Filled.CreditCard; "invertir" -> Icons.AutoMirrored.Filled.TrendingUp; "negocio" -> Icons.Filled.Store; "formacion" -> Icons.Filled.School
+    "deuda" -> Icons.Filled.CreditCard; "invertir" -> Icons.AutoMirrored.Filled.TrendingUp; "negocio" -> Icons.Filled.Build; "formacion" -> Icons.Filled.School
+    "ingreso" -> Icons.Filled.Work; "emprender" -> Icons.Filled.Store
     "dar" -> Icons.Filled.VolunteerActivism; "ayudar" -> Icons.Filled.FamilyRestroom; else -> Icons.Filled.Flag
 }
-private fun iconoClase(c: String): ImageVector = when (c) { "deu" -> Icons.Filled.CreditCard; "inv" -> Icons.AutoMirrored.Filled.TrendingUp; "gen" -> Icons.Filled.VolunteerActivism; else -> Icons.Filled.Savings }
+private fun iconoClase(c: String): ImageVector = when (c) { "deu" -> Icons.Filled.CreditCard; "inv" -> Icons.AutoMirrored.Filled.TrendingUp; "gen" -> Icons.Filled.VolunteerActivism; "gan" -> Icons.Filled.Work; else -> Icons.Filled.Savings }
 /** El color de cada clase: el de su tipo de movimiento (ahorro, gasto, inversión, dar). */
 @Composable
-private fun colorClase(c: String): Color = when (c) { "deu" -> colorTipo(Tipo.GAS); "inv" -> colorTipo(Tipo.INV); "gen" -> colorTipo(Tipo.GEN); else -> colorTipo(Tipo.ING) }
+private fun colorClase(c: String): Color = when (c) { "deu" -> colorTipo(Tipo.GAS); "inv" -> colorTipo(Tipo.INV); "gen" -> colorTipo(Tipo.GEN); "gan" -> colorFase(0); else -> colorTipo(Tipo.ING) }
 @Composable
-private fun nombreClase(c: String) = stringResource(when (c) { "deu" -> R.string.mf_clase_deu; "inv" -> R.string.mf_clase_inv; "gen" -> R.string.mf_clase_gen; else -> R.string.mf_clase_aho })
+private fun nombreClase(c: String) = stringResource(when (c) { "deu" -> R.string.mf_clase_deu; "inv" -> R.string.mf_clase_inv; "gen" -> R.string.mf_clase_gen; "gan" -> R.string.mf_clase_gan; else -> R.string.mf_clase_aho })
 @Composable
 private fun nombreTipoMeta(t: String) = stringResource(when (t) {
     "emergencia" -> R.string.mf_t_emergencia; "viaje" -> R.string.mf_t_viaje; "vivienda" -> R.string.mf_t_vivienda; "educacion" -> R.string.mf_t_educacion
     "vehiculo" -> R.string.mf_t_vehiculo; "retiro" -> R.string.mf_t_retiro; "compra" -> R.string.mf_t_compra
     "deuda" -> R.string.mf_t_deuda; "invertir" -> R.string.mf_t_invertir; "negocio" -> R.string.mf_t_negocio; "formacion" -> R.string.mf_t_formacion
-    "dar" -> R.string.mf_t_dar; "ayudar" -> R.string.mf_t_ayudar; else -> R.string.mf_t_otra
+    "dar" -> R.string.mf_t_dar; "ayudar" -> R.string.mf_t_ayudar; "ingreso" -> R.string.mf_t_ingreso; "emprender" -> R.string.mf_t_emprender; else -> R.string.mf_t_otra
 })
 private fun mesAnio(ym: String) = runCatching { YearMonth.parse(ym).let { com.rutaalacima.app.ui.ruta.mesEnFrase(it.monthValue) + " " + it.year } }.getOrDefault(ym)
 
@@ -227,21 +230,21 @@ private fun TarjetaMeta(h: MetasFin.Hoy, deuda: com.rutaalacima.app.domain.model
             if (h.ahorrado > 0 && MetasFin.retirable(x.tipo)) OutlinedButton(onClick = { mover = true }) { Text(stringResource(R.string.mf_retirar)) }
             Spacer(Modifier.width(8.dp))
             FilledTonalButton(onClick = { mover = false }) { Icon(Icons.Filled.Add, null); Spacer(Modifier.width(4.dp))
-                Text(stringResource(when (clase) { "deu" -> R.string.mf_abonar; "inv" -> R.string.mf_invertir; "gen" -> R.string.mf_dar; else -> R.string.mf_aportar })) }
+                Text(stringResource(when (clase) { "deu" -> R.string.mf_abonar; "inv" -> R.string.mf_invertir; "gen" -> R.string.mf_dar; "gan" -> R.string.mf_ganar; else -> R.string.mf_aportar })) }
         }
     }
     mover?.let { retirar ->
         val ctx = LocalContext.current
         var monto by remember { mutableStateOf(Cuentas.numero(if (retirar) h.ahorrado else Math.ceil(h.aporteMes)).takeIf { it != "0" } ?: "") }
         val v = kotlin.math.abs(Finanzas.monto(monto)).let { if (retirar) minOf(it, h.ahorrado) else it }
-        AlertDialog(onDismissRequest = { mover = null }, title = { Text(stringResource(if (retirar) R.string.mf_retirar_de else when (clase) { "deu" -> R.string.mf_abonar_a; "inv" -> R.string.mf_invertir_en; "gen" -> R.string.mf_dar_para; else -> R.string.mf_aportar_a }, x.nombre)) },
+        AlertDialog(onDismissRequest = { mover = null }, title = { Text(stringResource(if (retirar) R.string.mf_retirar_de else when (clase) { "deu" -> R.string.mf_abonar_a; "inv" -> R.string.mf_invertir_en; "gen" -> R.string.mf_dar_para; "gan" -> R.string.mf_ganar_para; else -> R.string.mf_aportar_a }, x.nombre)) },
             text = { Column {
                 Text(stringResource(R.string.mf_llevas, plata(h.ahorrado), plata(x.objetivo)), style = MaterialTheme.typography.bodySmall)
                 OutlinedTextField(monto, { monto = it }, label = { Text(stringResource(R.string.cu_monto)) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    supportingText = { Text(stringResource(if (retirar) R.string.mf_retiro_d else when (clase) { "deu" -> R.string.mf_abono_d; "inv" -> R.string.mf_inv_d; "gen" -> R.string.mf_gen_d; else -> R.string.mf_aporte_d })) }, modifier = Modifier.padding(top = 8.dp))
+                    supportingText = { Text(stringResource(if (retirar) R.string.mf_retiro_d else when (clase) { "deu" -> R.string.mf_abono_d; "inv" -> R.string.mf_inv_d; "gen" -> R.string.mf_gen_d; "gan" -> R.string.mf_gan_d; else -> R.string.mf_aporte_d })) }, modifier = Modifier.padding(top = 8.dp))
             } },
             confirmButton = { TextButton(enabled = v > 0, onClick = {
-                vm.metaMover(x, v, retirar, ctx.getString(if (retirar) R.string.mf_retiro_de else when (clase) { "deu" -> R.string.mf_abono_n; "inv" -> R.string.mf_inversion_n; "gen" -> R.string.mf_dar_n; else -> R.string.mf_aporte_a }, x.nombre)); mover = null
+                vm.metaMover(x, v, retirar, ctx.getString(if (retirar) R.string.mf_retiro_de else when (clase) { "deu" -> R.string.mf_abono_n; "inv" -> R.string.mf_inversion_n; "gen" -> R.string.mf_dar_n; "gan" -> R.string.mf_ganar_n; else -> R.string.mf_aporte_a }, x.nombre)); mover = null
                 com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(ctx.getString(if (retirar) R.string.mf_retiraste else R.string.mf_aportaste, plata(v)))
             }) { Text(stringResource(if (retirar) R.string.mf_retirar else R.string.mf_aportar)) } },
             dismissButton = { TextButton(onClick = { mover = null }) { Text(stringResource(R.string.cancelar)) } })

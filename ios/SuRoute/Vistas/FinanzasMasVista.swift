@@ -179,7 +179,7 @@ struct FijosVista: View {
 
 /// El color de cada clase de meta: ahorrar (verde), pagar una deuda (burdeos), invertir (morado) y dar (terracota).
 func colorClaseMeta(_ c: String) -> Color {
-    switch c { case "deu": return Tema.burdeos; case "inv": return Color.dinamico(0x6A4A7E, 0xC9AEDB); case "gen": return Color.dinamico(0xA0522D, 0xE8B08A); default: return Tema.ok }
+    switch c { case "deu": return Tema.burdeos; case "inv": return Color.dinamico(0x6A4A7E, 0xC9AEDB); case "gen": return Color.dinamico(0xA0522D, 0xE8B08A); case "gan": return Tema.fase(0); default: return Tema.ok }
 }
 
 struct MetasFinVista: View {
@@ -247,9 +247,9 @@ struct MetasFinVista: View {
             if case let (m, si)? = aportando { MontoHoja(titulo: L(si ? MetasFinVista.titulo(m.clase) : "mf_retirar_de", m.nombre), ayuda: L(si ? MetasFinVista.ayuda(m.clase) : "mf_retiro_d")) { v in MetasFin.aportar(m, si ? v : -v) } }
         }
     }
-    static func verbo(_ c: String) -> String { switch c { case "deu": return "mf_abonar"; case "inv": return "mf_invertir"; case "gen": return "mf_dar"; default: return "mf_aportar" } }
-    static func titulo(_ c: String) -> String { switch c { case "deu": return "mf_abonar_a"; case "inv": return "mf_invertir_en"; case "gen": return "mf_dar_para"; default: return "mf_aportar_a" } }
-    static func ayuda(_ c: String) -> String { switch c { case "deu": return "mf_abono_d"; case "inv": return "mf_inv_d"; case "gen": return "mf_gen_d"; default: return "mf_aporte_d" } }
+    static func verbo(_ c: String) -> String { switch c { case "deu": return "mf_abonar"; case "inv": return "mf_invertir"; case "gen": return "mf_dar"; case "gan": return "mf_ganar"; default: return "mf_aportar" } }
+    static func titulo(_ c: String) -> String { switch c { case "deu": return "mf_abonar_a"; case "inv": return "mf_invertir_en"; case "gen": return "mf_dar_para"; case "gan": return "mf_ganar_para"; default: return "mf_aportar_a" } }
+    static func ayuda(_ c: String) -> String { switch c { case "deu": return "mf_abono_d"; case "inv": return "mf_inv_d"; case "gen": return "mf_gen_d"; case "gan": return "mf_gan_d"; default: return "mf_aporte_d" } }
 }
 
 /// Pide un monto y lo entrega (aportar, retirar, pagar).
@@ -365,14 +365,16 @@ struct DeudasVista: View {
         let l = Deudas.hoy(Libro.todos()), metodo = Deudas.metodo
         let total = l.reduce(0) { $0 + $1.actual }, pagado = l.reduce(0) { $0 + $1.pagado }
         let p = Deudas.plan(l, metodo: metodo, extra: Deudas.extra)
+        let ps = Deudas.planSerie(l, metodo: metodo, extra: Deudas.extra), base = Deudas.planSerie(l, metodo: "minimos", extra: 0)
         List {
             Section { CintaFasesVista(fase: 3) }
+            if total > 0.005 { Section { HeroDeudasVista(l: l, plan: ps, base: base) } }
             Section {
-                HStack {
+                if total <= 0.005 { HStack {
                     VStack(alignment: .leading) { Text(L("cu_debes_hoy")).font(.caption).foregroundStyle(Tema.tintaSuave); Text(Plata.texto(total)).font(.title3.weight(.semibold).monospacedDigit()) }
                     Spacer()
                     VStack(alignment: .trailing) { Text(L("cu_ya_pagaste")).font(.caption).foregroundStyle(Tema.tintaSuave); Text(Plata.texto(pagado)).font(.title3.monospacedDigit()).foregroundStyle(Tema.ok) }
-                }
+                } }
                 if total > 0.005 {
                     if let ms = p.meses, let fin = Fecha.cal.date(byAdding: .month, value: ms, to: Date()) {
                         Text(L("cu_plan_libre", fin.formatted(.dateTime.month(.wide).year()), ms, Plata.texto(p.interes))).font(.subheadline)
@@ -390,6 +392,7 @@ struct DeudasVista: View {
                         .onChange(of: extra) { _, v in Deudas.guardar(extra: Plata.leer(v)) }
                 }
             } footer: { Text(L(metodo == "bola" ? "cu_bola_d" : metodo == "avalancha" ? "cu_avalancha_d" : "cu_\(metodo)_d")) }
+            if total > 0.005, ps.meses != nil { Section { GraficaDeudasApiladaVista(l: l, plan: ps, base: base) } }
             SimDeudasSecciones(l: l, metodo: metodo, extra: Deudas.extra)
             Section {
                 if l.isEmpty { Text(L("cu_deudas_ayuda")).foregroundStyle(Tema.tintaSuave) }

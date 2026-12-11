@@ -224,7 +224,7 @@ struct DiaFin: View {
                     }
                 }
                 // Las metas a las que puede ir este movimiento: ahorro → ahorrar, inversión → invertir, Dar → dar, gasto en Deudas → pagar una deuda
-                let claseMov = tipo == .aho ? "aho" : tipo == .inv ? "inv" : tipo == .gen ? "gen" : (tipo == .gas && cat == "deudas" ? "deu" : "")
+                let claseMov = tipo == .aho ? "aho" : tipo == .inv ? "inv" : tipo == .gen ? "gen" : tipo == .ing ? "gan" : (tipo == .gas && cat == "deudas" ? "deu" : "")
                 let metasMov = MetasFin.lista().filter { $0.clase == claseMov }
                 if !metasMov.isEmpty {
                     Picker(L("mf_titulo"), selection: $meta) {

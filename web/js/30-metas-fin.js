@@ -21,14 +21,17 @@ const TIPOS_META = [
   ["deuda", "Pagar una deuda", "credit_card", "deudas", "Salir de una deuda antes de tiempo.", "deu"],
   // Invertir: cada aporte se anota como inversión
   ["invertir", "Fondos o acciones", "trending_up", "fondos", "Poner a crecer tu dinero.", "inv"],
-  ["negocio", "Tu negocio", "store", "negocio", "Montar o hacer crecer tu negocio.", "inv"],
+  ["negocio", "Tu negocio", "build", "negocio", "Invertir en las herramientas y el capital de tu negocio.", "inv"],
   ["formacion", "Tu formación", "school", "educacion", "Invertir en lo que sabes hacer.", "inv"],
   // Dar: cada aporte se anota en Dar
   ["dar", "Una causa o donación", "volunteer_activism", "causa", "Lo que quieres dar a una causa o a otras personas.", "gen"],
   ["ayudar", "Ayudar a tu familia", "family_restroom", "familia", "Lo que quieres darle a tu familia.", "gen"],
+  // Ganar más: cada avance se anota como ingreso (un ingreso extra, un aumento o lo que deja tu negocio nuevo)
+  ["ingreso", "Un ingreso extra o un aumento", "work", "otro", "Subir lo que entra cada mes.", "gan"],
+  ["emprender", "Montar un negocio", "store", "negocio", "Lo que quieres que te deje tu propio negocio.", "gan"],
 ];
 /** Las cuatro clases de meta y el tipo de movimiento con que se anotan sus aportes. */
-const CLASES_META = [["aho", "Ahorrar", "alcancia", "aho"], ["deu", "Pagar una deuda", "deuda", "gas"], ["inv", "Invertir", "crecer", "inv"], ["gen", "Dar", "volunteer_activism", "gen"]];
+const CLASES_META = [["aho", "Ahorrar", "alcancia", "aho"], ["deu", "Pagar una deuda", "deuda", "gas"], ["inv", "Invertir", "crecer", "inv"], ["gen", "Dar", "volunteer_activism", "gen"], ["gan", "Ganar más", "work", "ing"]];
 const claseMeta = t => tipoMeta(t)[5] || "aho";
 const icMeta = n => P[n] || P960[n] ? ic(n) : `<span class="msr" aria-hidden="true">${n}</span>`;
 /** Lo que dice el botón, el título de la ventana, la nota del movimiento y la ayuda, por clase. */
@@ -37,6 +40,7 @@ const VERBO_META = {
   deu: ["Abonar", "Abonar a", "Abono a", "Se anota hoy en tu libro como abono a capital de la deuda: baja su saldo."],
   inv: ["Invertir", "Invertir en", "Inversión en", "Se anota hoy en tu libro como inversión para esta meta."],
   gen: ["Dar", "Dar para", "Para", "Se anota hoy en tu libro en Dar, para esta meta."],
+  gan: ["Anotar ingreso", "Anotar ingreso para", "Ingreso para", "Se anota hoy en tu libro como ingreso para esta meta."],
 };
 const tipoMeta = t => TIPOS_META.find(x => x[0] === t) || TIPOS_META.find(x => x[0] === "otra");
 function metasFinDatos() { try { const l = JSON.parse(respuesta("fin#metas") || "[]"); return Array.isArray(l) ? l : []; } catch { return []; } }
@@ -108,13 +112,13 @@ DET["finanzas.metasfin"] = () => {
     (sinFondo ? hoja(`<div class="mf-sugerencia">${ic("escudo")}<div><b>Empieza por tu fondo de emergencia</b><p class="suave">Tus gastos fijos son cerca de ${plata(Math.round(fs.fijos))} al mes. Lo ideal es tener de 3 a 6 meses guardados: entre ${plata(fs.tres)} y ${plata(fs.seis)}. Con él, un imprevisto no se vuelve deuda.</p></div>
       <button class="btn lleno" data-acc="metaFinFondo">${ic("mas")} Crear mi fondo</button></div>`) : "") +
     (l.length ? `<div class="metas-fin">${l.map(tarjeta).join("")}</div>` : hoja(`<div class="mf-vacio">${ic("alcancia", "i grande")}<h3>¿Qué quieres lograr con tu dinero?</h3><p class="suave">Una meta clara es la mitad del camino. Escoge una, di cuánto y para cuándo: te diré cuánto aportar cada mes y si vas a tiempo.</p></div>`)) +
-    hoja(`<h3 style="margin:0 0 4px">Nueva meta</h3><p class="suave" style="margin:0 0 12px">¿Qué quieres lograr? Ahorrar, salir de una deuda, invertir o dar. Escoge, escribe cuánto y, si quieres, para cuándo: te digo cuánto poner al mes.</p>
+    hoja(`<h3 style="margin:0 0 4px">Nueva meta</h3><p class="suave" style="margin:0 0 12px">¿Qué quieres lograr? Ahorrar, salir de una deuda, invertir, dar o ganar más. Escoge, escribe cuánto y, si quieres, para cuándo: te digo cuánto poner al mes.</p>
       <div class="mf-clases" role="radiogroup" aria-label="Qué quieres lograr">${CLASES_META.map(([k, n, i]) => `<button type="button" role="radio" aria-checked="${claseNueva === k}" class="mf-clase mf-${k}" data-acc="metaFinClase" data-arg="${k}">${icMeta(i)}<span>${n}</span></button>`).join("")}</div>
       ${tiposClase.length > 1 ? `<div class="mf-tipos" role="radiogroup" aria-label="Tipo de meta" style="margin-top:12px">${tiposClase.map(([k, n, i]) => `<button type="button" role="radio" aria-checked="${tipoNuevo === k}" class="mf-tipo" data-acc="metaFinTipo" data-arg="${k}" aria-label="${n}" title="${n}">${icMeta(i)}</button>`).join("")}</div>` : ""}
       ${claseNueva === "deu" && deudasAbiertas.length ? `<label class="campo" style="margin-top:12px;max-width:420px"><span>¿Cuál deuda?</span><select name="deuda" form="metaFinNuevaF" data-acc-change="metaFinDeuda"><option value="">Ninguna en particular</option>${deudasAbiertas.map(y => `<option value="${y.id}" ${estado.metaDeuda === y.id ? "selected" : ""}>${esc(y.nombre)} · ${plata(y.actual)}</option>`).join("")}</select></label>` : ""}
       <form class="asc-nuevo" id="metaFinNuevaF" data-form="metaFinNueva" style="margin-top:12px"><div class="asc-fila-nueva">
         <label class="campo"><span>Nombre</span><input name="texto" maxlength="60" autocomplete="off" placeholder="${esc(deudaSel ? deudaSel.nombre : tipoMeta(tipoNuevo)[1])}"></label>
-        <label class="campo"><span>${claseNueva === "deu" ? "Cuánto quieres pagar" : claseNueva === "gen" ? "Cuánto quieres dar" : claseNueva === "inv" ? "Cuánto quieres invertir" : "Cuánto quieres reunir"}</span><input name="objetivo" inputmode="decimal" autocomplete="off" placeholder="${plata(0)}" value="${deudaSel ? esc(numAsc(Math.round(deudaSel.actual))) : ""}" required></label>
+        <label class="campo"><span>${claseNueva === "deu" ? "Cuánto quieres pagar" : claseNueva === "gen" ? "Cuánto quieres dar" : claseNueva === "gan" ? "Cuánto más quieres ganar" : claseNueva === "inv" ? "Cuánto quieres invertir" : "Cuánto quieres reunir"}</span><input name="objetivo" inputmode="decimal" autocomplete="off" placeholder="${plata(0)}" value="${deudaSel ? esc(numAsc(Math.round(deudaSel.actual))) : ""}" required></label>
         <label class="campo"><span>Para cuándo</span><input name="fecha" type="month" min="${ymHoy()}"></label>
         <label class="campo"><span>${claseNueva === "aho" ? "Ya tengo ahorrado" : "Ya llevo"}</span><input name="inicial" inputmode="decimal" autocomplete="off" placeholder="${plata(0)}"></label>
         <button class="btn lleno" type="submit">Crear meta</button></div></form>`) +

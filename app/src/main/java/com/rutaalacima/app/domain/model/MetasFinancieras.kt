@@ -16,14 +16,15 @@ object MetasFin {
     /** Tipo y la categoría con que se anotan sus aportes (igual que TIPOS_META en la web). */
     val TIPOS = listOf("emergencia" to "emergencia", "viaje" to "meta", "vivienda" to "meta", "educacion" to "meta",
         "vehiculo" to "meta", "retiro" to "retiro", "compra" to "meta", "otra" to "meta",
-        "deuda" to "deudas", "invertir" to "fondos", "negocio" to "negocio", "formacion" to "educacion", "dar" to "causa", "ayudar" to "familia")
+        "deuda" to "deudas", "invertir" to "fondos", "negocio" to "negocio", "formacion" to "educacion", "dar" to "causa", "ayudar" to "familia",
+        "ingreso" to "otro", "emprender" to "negocio")
     fun categoria(tipo: String) = TIPOS.firstOrNull { it.first == tipo }?.second ?: "meta"
     /** Las cuatro clases: ahorrar, pagar una deuda, invertir y dar. */
-    val CLASES = listOf("aho", "deu", "inv", "gen")
-    fun clase(tipo: String) = when (tipo) { "deuda" -> "deu"; "invertir", "negocio", "formacion" -> "inv"; "dar", "ayudar" -> "gen"; else -> "aho" }
+    val CLASES = listOf("aho", "deu", "inv", "gen", "gan")
+    fun clase(tipo: String) = when (tipo) { "deuda" -> "deu"; "invertir", "negocio", "formacion" -> "inv"; "dar", "ayudar" -> "gen"; "ingreso", "emprender" -> "gan"; else -> "aho" }
     fun tiposDe(clase: String) = TIPOS.map { it.first }.filter { clase(it) == clase }
     /** El tipo de movimiento del libro con que se anota un aporte: ahorro, gasto en Deudas (abono), inversión o Dar. */
-    fun tipoMov(tipo: String) = when (clase(tipo)) { "deu" -> "gas"; "inv" -> "inv"; "gen" -> "gen"; else -> "aho" }
+    fun tipoMov(tipo: String) = when (clase(tipo)) { "deu" -> "gas"; "inv" -> "inv"; "gen" -> "gen"; "gan" -> "ing"; else -> "aho" }
     /** Se puede retirar lo que se ahorró o invirtió; un abono o lo que se dio no se devuelve. */
     fun retirable(tipo: String) = clase(tipo) == "aho" || clase(tipo) == "inv"
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }

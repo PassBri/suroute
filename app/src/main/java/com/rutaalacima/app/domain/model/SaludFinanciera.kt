@@ -93,7 +93,9 @@ object Deudas {
                     /** Lo que recibe cada deuda mes a mes (hasta 120 meses) y lo que se debe al final de cada mes. */
                     val pagos: List<Pair<Map<String, Double>, Double>> = emptyList(),
                     /** El interés que suma cada deuda cada mes (para separar capital e intereses en el mes a mes). */
-                    val interesMes: List<Map<String, Double>> = emptyList())
+                    val interesMes: List<Map<String, Double>> = emptyList(),
+                    /** Lo que se debe de cada deuda al empezar y al final de cada mes (para la gráfica apilada). */
+                    val serieDe: Map<String, List<Double>> = emptyMap())
 
     /**
      * Mes a mes: cada deuda suma su interés, se pagan los mínimos y lo que sobra (el extra y los mínimos de las ya
@@ -117,6 +119,7 @@ object Deudas {
         }
         var mes = 0; var interes = 0.0
         val serie = mutableListOf(ds.sumOf { it.b })
+        val serieDe = ds.associate { it.id to mutableListOf(it.b) }
         val pago1 = mutableMapOf<String, Double>(); val intDe = mutableMapOf<String, Double>()
         val pagos = mutableListOf<Pair<Map<String, Double>, Double>>(); val interesMes = mutableListOf<Map<String, Double>>()
         while (ds.any { it.b > 0.005 } && mes < 600) {
@@ -132,8 +135,9 @@ object Deudas {
             if (mes <= 120) { pagos += ds.associate { it.id to ((previo[it.id] ?: 0.0) - it.b).coerceAtLeast(0.0) } to ds.sumOf { it.b.coerceAtLeast(0.0) }; interesMes += intMes }
             ds.forEach { if (it.b <= 0.005 && it.fin == null) it.fin = mes }
             serie += ds.sumOf { it.b.coerceAtLeast(0.0) }
+            ds.forEach { serieDe.getValue(it.id) += it.b.coerceAtLeast(0.0) }
         }
-        return Plan(if (ds.none { it.b > 0.005 }) mes else null, interes, ds.associate { it.id to it.fin }, serie, pago1, intDe, pagos, interesMes)
+        return Plan(if (ds.none { it.b > 0.005 }) mes else null, interes, ds.associate { it.id to it.fin }, serie, pago1, intDe, pagos, interesMes, serieDe)
     }
 }
 

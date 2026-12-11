@@ -2716,7 +2716,7 @@ a.carta-releer { text-decoration: none; }
 .modo-tarj.oscuro button[aria-checked="true"] { background: #fff; color: #111; }
 
 /* ===== Salir de deudas (Material 3): métodos como tarjetas de opción, gráfica del descenso y efecto en la salud ===== */
-.metodos-deuda { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 10px; margin: 6px 0 12px; }
+.metodos-deuda { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin: 6px 0 12px; }
 .metodo-deuda { display: grid; align-content: start; gap: 6px; text-align: left; padding: 14px 14px 12px; border-radius: var(--md-shape-md); border: 1px solid var(--linea);
   background: var(--hoja); color: var(--tinta); cursor: pointer; transition: border-color .2s, background .2s, box-shadow .2s; min-height: 132px; }
 @media (hover: hover) and (pointer: fine) { .metodo-deuda:hover { box-shadow: 0 1px 3px rgb(var(--sombra) / .14); } }
@@ -7504,7 +7504,7 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 :root[data-theme="dark"] .tmm-dif.ok { color: #8CC7A2; } :root[data-theme="dark"] .tmm-dif.pasa { color: #E8A493; }
 
 /* Metas financieras: las cuatro clases (ahorrar, pagar una deuda, invertir, dar) */
-.mf-clases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.mf-clases { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .mf-clase { --mc: var(--ok); display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--tinta) 14%, transparent); background: var(--hoja); color: var(--tinta); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; text-align: left; transition: background .2s, border-color .2s; }
 .mf-clase svg { width: 22px; height: 22px; fill: var(--mc); flex: none; }
 .mf-clase .msr { font-size: 22px; color: var(--mc); flex: none; }
@@ -7522,4 +7522,84 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mf-clase.mf-inv, :root:not([data-theme="light"]) .mf-ic.mf-inv { --mc: #C9AEDB; } :root:not([data-theme="light"]) .mf-clase.mf-gen, :root:not([data-theme="light"]) .mf-ic.mf-gen { --mc: #E2A27A; } }
 :root[data-theme="dark"] .mf-clase.mf-inv, :root[data-theme="dark"] .mf-ic.mf-inv { --mc: #C9AEDB; }
 :root[data-theme="dark"] .mf-clase.mf-gen, :root[data-theme="dark"] .mf-ic.mf-gen { --mc: #E2A27A; }
+@media (max-width: 640px) { .mf-clases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Salir de deudas: tu salida, la gráfica apilada y la salud en barras ---------- */
+:root { --dd-0: #8E3B26; --dd-1: #2F6F7A; --dd-2: #8F6214; --dd-3: #6A4A7E; --dd-4: #3E7A5A; --dd-5: #4A5E7A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --dd-0: #E8A493; --dd-1: #7FC1CB; --dd-2: #E2B66A; --dd-3: #C9AEDB; --dd-4: #8CC7A2; --dd-5: #9EB2CF; } }
+:root[data-theme="dark"] { --dd-0: #E8A493; --dd-1: #7FC1CB; --dd-2: #E2B66A; --dd-3: #C9AEDB; --dd-4: #8CC7A2; --dd-5: #9EB2CF; }
+.dh { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.dh-izq { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; align-items: center; }
+.dh-dona { position: relative; width: 150px; height: 150px; }
+.dh-anillo { width: 100%; height: 100%; }
+.dh-anillo circle { fill: none; stroke-width: 14; stroke-linecap: butt; }
+.dh-anillo .pista { stroke: var(--hoja-2); }
+.dh-centro { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 1px; }
+.dh-centro span, .dh-centro small { font-size: 12px; color: var(--tinta-suave); }
+.dh-centro b { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.dh-ley { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.dh-ley li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; column-gap: 8px; align-items: baseline; font-size: 13.5px; }
+.dh-ley i { width: 10px; height: 10px; border-radius: 3px; align-self: center; }
+.dh-ley span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dh-ley b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.dh-ley small { grid-column: 2 / -1; color: var(--tinta-suave); font-size: 12px; margin-top: -3px; }
+.dh-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.dh-kpi { display: grid; gap: 4px; padding: 14px; border-radius: 16px; background: var(--hoja-2); align-content: start; }
+.dh-kpi-t { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--tinta-suave); }
+.dh-kpi-t svg { width: 16px; height: 16px; fill: var(--burdeos); }
+.dh-kpi b { font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dh-kpi small { font-size: 12px; color: var(--tinta-suave); line-height: 1.35; }
+.dh-barra { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--tinta) 10%, transparent); overflow: hidden; margin: 2px 0; }
+.dh-barra i { display: block; height: 100%; border-radius: 3px; background: var(--ok); }
+.dh-libre { display: flex; gap: 14px; align-items: center; } .dh-libre svg { width: 40px; height: 40px; fill: var(--ok); } .dh-libre h3 { margin: 0 0 4px; }
+@media (max-width: 900px) { .dh { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .dh-izq { grid-template-columns: 1fr; justify-items: center; } .dh-ley { width: 100%; } .dh-kpi b { font-size: 17px; } }
+
+.sb { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin-top: 14px; }
+.sb-ind { display: grid; gap: 6px; padding: 12px 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--tinta) 10%, transparent); }
+.sb-t { font-size: 13.5px; font-weight: 600; display: grid; } .sb-t small { font-weight: 400; color: var(--tinta-suave); font-size: 12px; }
+.sb-fila { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 12.5px; }
+.sb-fila > span:first-child { color: var(--tinta-suave); }
+.sb-pista { height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--tinta) 7%, transparent); overflow: hidden; }
+.sb-pista i { display: block; height: 100%; border-radius: 5px; }
+.sb-fila.hoy i { background: var(--burdeos); } .sb-fila.libre i { background: var(--ok); } .sb-fila.neg i { background: repeating-linear-gradient(135deg, var(--burdeos) 0 4px, color-mix(in srgb, var(--burdeos) 55%, transparent) 4px 7px); }
+.sb-fila b { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 64px; text-align: right; }
+.sb-fila.libre b { color: var(--ok); }
+@media (max-width: 640px) { .sb { grid-template-columns: 1fr; } }
+
+.dg2 { margin: 16px 0 0; }
+.dg2-cab { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; align-items: baseline; margin-bottom: 6px; }
+.dg2-cab b { font-size: 15px; } .dg2-cab span { font-size: 13px; color: var(--tinta-suave); }
+.dg2-lienzo { position: relative; }
+.dg2 svg { width: 100%; height: auto; display: block; overflow: visible; touch-action: pan-y; }
+.dg2 .rej { stroke: color-mix(in srgb, var(--tinta) 8%, transparent); }
+.dg2 .eje { stroke: var(--linea); }
+.dg2 text { font-size: 11px; fill: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.dg2 .banda { stroke: var(--hoja); stroke-width: 1.5; stroke-linejoin: round; opacity: .88; }
+.dg2 .dg-base { fill: none; stroke: var(--tinta-suave); stroke-width: 1.5; stroke-dasharray: 5 5; opacity: .7; }
+.dg2 .dg-hito line { stroke: color-mix(in srgb, var(--tinta) 18%, transparent); stroke-dasharray: 2 3; }
+.dg2 .dg-hito circle { stroke: var(--hoja); stroke-width: 2.5; }
+.dg2 .dg-cursor { stroke: var(--tinta); stroke-width: 1; transition: opacity .15s; pointer-events: none; }
+.dg2 .dg-toque { fill: transparent; cursor: crosshair; }
+.dg2-tip { position: absolute; top: 8px; min-width: 190px; max-width: 260px; padding: 10px 12px; border-radius: 12px; background: var(--hoja); box-shadow: 0 6px 20px -6px rgba(30, 20, 10, .28), 0 1px 2px rgba(30, 20, 10, .12); border: 1px solid var(--linea); font-size: 12.5px; display: grid; gap: 4px; pointer-events: none; z-index: 2; }
+.dg2-tip b { font-size: 13px; margin-bottom: 2px; }
+.dg2-tip span { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+.dg2-tip span i { width: 8px; height: 8px; border-radius: 2px; }
+.dg2-tip em { font-style: normal; font-variant-numeric: tabular-nums; font-weight: 600; }
+.dg2-tip .t { grid-template-columns: minmax(0, 1fr) auto; border-top: 1px solid var(--linea); padding-top: 4px; margin-top: 2px; font-weight: 600; }
+.dg2-tip .b { grid-template-columns: minmax(0, 1fr) auto; color: var(--tinta-suave); }
+.dg2-ley { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--tinta); }
+.dg2-ley li { display: flex; align-items: center; gap: 6px; }
+.dg2-ley i { width: 10px; height: 10px; border-radius: 3px; }
+.dg2-ley small { color: var(--tinta-suave); }
+.dg2-ley .b i { height: 0; border-top: 2px dashed var(--tinta-suave); border-radius: 0; width: 16px; }
+.orden.dc { background: var(--dc); color: #fff; font-weight: 600; }
+:root[data-theme="dark"] .orden.dc { color: #1B1410; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .orden.dc { color: #1B1410; } }
+.barra-deuda[style*="--dc"] i { background: var(--dc); }
+.barra-deuda { height: 6px; border-radius: 3px; }
+.mf-clase.mf-gan, .mf-ic.mf-gan { --mc: #2F6F7A; }
+:root[data-theme="dark"] .mf-clase.mf-gan, :root[data-theme="dark"] .mf-ic.mf-gan { --mc: #7FC1CB; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mf-clase.mf-gan, :root:not([data-theme="light"]) .mf-ic.mf-gan { --mc: #7FC1CB; } }
+@media (max-width: 900px) { .mf-clases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .mf-clases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

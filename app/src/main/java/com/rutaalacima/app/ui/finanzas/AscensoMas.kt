@@ -426,10 +426,10 @@ fun LazyListScope.deudasNivel(libro: Libro, plata: (Double) -> String, vm: Cuent
     val plan = Deudas.plan(l, d.metodo, d.extra); val otro = Deudas.plan(l, if (d.metodo == "bola") "avalancha" else "bola", d.extra)
     val orden = l.filter { it.actual > 0 }.sortedBy { plan.fin[it.deuda.id] ?: Int.MAX_VALUE }
     if (l.isNotEmpty()) item(key = "d-cifras") {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Cifra(stringResource(R.string.cu_debes_hoy), plata(l.sumOf { it.actual }), Modifier.weight(1f))
+        if (l.any { it.actual > 0 }) HeroDeudas(l, plan, remember(l) { Deudas.plan(l, "minimos", 0.0) }, plata)
+        else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Cifra(stringResource(R.string.cu_ya_pagaste), plata(l.sumOf { it.pagado }), Modifier.weight(1f))
-            Cifra(stringResource(R.string.cu_libre_en), when { l.all { it.actual <= 0 } -> "✓"; plan.meses != null -> stringResource(R.string.cu_meses_x, "${plan.meses}"); else -> "—" }, Modifier.weight(1f), destacada = true)
+            Cifra(stringResource(R.string.cu_libre_en), "✓", Modifier.weight(1f), destacada = true)
         }
     }
     // Lo que las deudas le hacen a la salud financiera: el ISF hoy y el mismo cálculo sin deudas
@@ -486,7 +486,7 @@ fun LazyListScope.deudasNivel(libro: Libro, plata: (Double) -> String, vm: Cuent
                     }
                 } else Text(stringResource(R.string.cu_no_baja), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
             }
-            if (vivas && plan.meses != null) GraficaDeudas(plan, base, l.filter { it.actual > 0 }, plata)
+            if (vivas && plan.meses != null) GraficaDeudasApilada(l, plan, base, plata)
         }
     }
     if (l.any { it.actual > 0 }) item(key = "d-comparar") { ComparadorDeudas(l, d, plata) }
@@ -1186,23 +1186,7 @@ private fun EfectoDeudasSalud(libro: Libro, plan: Deudas.Plan, plata: (Double) -
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             MedidorIsf(sinS.isf, stringResource(R.string.cu_libre_de_deudas) + (plan.meses?.let { " · " + mesesDespues(it) } ?: ""), verde, Modifier.weight(1f))
         }
-        fun pct(v: Double?) = if (v == null || v.isInfinite()) "—" else "${Math.round(v * 100)} %"
-        fun ind(clave: String, r: Salud.Resultado) = r.indicadores.firstOrNull { it.clave == clave }?.valor
-        Column(Modifier.padding(top = 10.dp)) {
-            listOf(
-                Triple(R.string.cu_ind_dti, pct(ind("dti", hoyS)), pct(ind("dti", sinS) ?: 0.0)),
-                Triple(R.string.cu_ind_endeuda, pct(ind("endeuda", hoyS)), pct(ind("endeuda", sinS) ?: 0.0)),
-                Triple(R.string.cu_c_cuotas, plata(hoyS.deudaMes), plata(0.0)),
-                Triple(R.string.cu_c_neto, plata(hoyS.neto), plata(sinS.neto)),
-            ).forEach { (t, a, b) ->
-                androidx.compose.material3.HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(t), style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
-                    Text(a, style = MaterialTheme.typography.bodySmall, modifier = Modifier.width(96.dp), textAlign = androidx.compose.ui.text.style.TextAlign.End)
-                    Text(b, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = verde, modifier = Modifier.width(96.dp), textAlign = androidx.compose.ui.text.style.TextAlign.End)
-                }
-            }
-        }
+        SaludBarrasDeudas(hoyS, sinS, plata)
     }
 }
 

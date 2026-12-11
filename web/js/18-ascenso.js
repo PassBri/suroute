@@ -450,7 +450,7 @@ DET["finanzas.d"] = f => {
   const d = deIso(f), a = d.getFullYear(), m = d.getMonth() + 1, ym = ymDe(a, m), movs = movsDe(f), s = sumar(movs), mes = totalesDe(ym + "-");
   const tipo = estado.ascTipo || "gas", deudasLista = window.deudasDatos ? deudasDatos().lista : [], metasLista = window.metasFinDatos ? metasFinDatos() : [];
   // Las metas a las que puede ir un movimiento: ahorro → ahorrar, inversión → invertir, Dar → dar, un gasto en Deudas → pagar una deuda
-  const claseMov = x => x.t === "aho" ? "aho" : x.t === "inv" ? "inv" : x.t === "gen" ? "gen" : x.t === "gas" && (x.c === "deudas" || x.d) ? "deu" : "";
+  const claseMov = x => x.t === "aho" ? "aho" : x.t === "inv" ? "inv" : x.t === "gen" ? "gen" : x.t === "ing" ? "gan" : x.t === "gas" && (x.c === "deudas" || x.d) ? "deu" : "";
   const metasDe = x => { const c = claseMov(x); return c ? metasLista.filter(m => (typeof claseMeta === "function" ? claseMeta(m.tipo) : "aho") === c || m.id === x.meta) : []; };
   const opc = t => window.opcionesBolsillo ? opcionesBolsillo(t, estado.ascCatNueva) : categorias(t).map(([c, n]) => `<option value="${c}" ${c === estado.ascCatNueva ? "selected" : ""}>${esc(n)}</option>`).join("");
   const sugeridos = window.conceptosDe ? conceptosDe(tipo, estado.ascCatNueva && categorias(tipo).some(x => x[0] === estado.ascCatNueva) ? estado.ascCatNueva : categorias(tipo)[0]?.[0]) : [];

@@ -131,6 +131,7 @@ function planDeudas(lista, metodo, extra) {
     propio: (a, b) => a.k - b.k,
   }[metodo] || ((a, b) => b.r - a.r);
   let mes = 0, interes = 0; const serie = [total()], pago1 = {}, intDe = {}, pagos = [];
+  const serieDe = Object.fromEntries(ds.map(d => [d.id, [d.b]]));   // lo que se debe de cada deuda al final de cada mes (para la gráfica apilada)
   while (ds.some(d => d.b > 0.005) && mes < 600) {
     mes++;
     const intMes = {};
@@ -146,9 +147,10 @@ function planDeudas(lista, metodo, extra) {
     if (mes <= 120) pagos.push({ por: Object.fromEntries(ds.map(d => [d.id, Math.max(0, (prev[d.id] ?? 0) - d.b)])), int: intMes, saldo: total() });
     ds.forEach(d => { if (d.b <= 0.005 && !d.fin) d.fin = mes; });
     serie.push(total());
+    ds.forEach(d => serieDe[d.id].push(Math.max(0, d.b)));
   }
   const libre = !ds.some(d => d.b > 0.005);
-  return { meses: libre ? mes : null, interes, serie, pago1, intDe, pagos, fin: Object.fromEntries(ds.map(d => [d.id, d.fin || null])) };
+  return { meses: libre ? mes : null, interes, serie, serieDe, pago1, intDe, pagos, fin: Object.fromEntries(ds.map(d => [d.id, d.fin || null])) };
 }
 const mesesDespues = n => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + n); return `${MESES[d.getMonth()]} de ${d.getFullYear()}`; };
 
@@ -842,7 +844,7 @@ function aplicarMetodo(d, plan, vivas, fechaFin) {
   return hoja(`<h3 style="margin:0 0 4px">Así se aplica ${esc(nombre)}</h3>
     <p class="suave" style="margin:0 0 12px">Pagas el mínimo de todas y lo extra va a una sola. Cuando esa termina, todo lo que le pagabas pasa a la siguiente: la bola crece.</p>
     <h4 class="sub-h">El orden de ataque</h4>
-    <ol class="ataque">${orden.map((x, i) => `<li><span class="orden">${i + 1}</span><div><b>${esc(x.nombre)}</b><small>${porque(x)} · la eliminas en ${fechaFin(plan.fin[x.id])}</small></div></li>`).join("")}</ol>
+    <ol class="ataque">${orden.map((x, i) => `<li><span class="orden dc" style="--dc:${colorDeuda(x.id)}">${i + 1}</span><div><b>${esc(x.nombre)}</b><small>${porque(x)} · la eliminas en ${fechaFin(plan.fin[x.id])}</small></div></li>`).join("")}</ol>
     <h4 class="sub-h">Este mes pagas así</h4>
     <div class="este-mes">${orden.map(x => { const v = mes1[x.id] || 0, extra = v - (Number(x.minimo) || 0) > 0.5;
       return `<div class="${extra ? "foco" : ""}"><span>${esc(x.nombre)}${extra ? ` <i>Recibe el extra</i>` : ""}</span><b>${plata(Math.round(v))}</b></div>`; }).join("")}
@@ -878,15 +880,10 @@ DET["finanzas.deudas"] = () => {
     ${hoyS.isf == null ? `<p class="suave" style="margin:0">Anota tus ingresos del mes en Hoy y aquí verás cuántos puntos te quitan tus deudas.</p>` : `
     <p class="suave" style="margin:0 0 12px">${pts > 0 ? `Hoy te quitan <b>${pts} ${pts === 1 ? "punto" : "puntos"}</b> del Índice de Salud Financiera. Cada deuda que cierras te los va devolviendo.` : "Tus deudas casi no pesan en tu salud financiera. Sigue así."}</p>
     <div class="isf-par">${medidorIsf(hoyS.isf, "Hoy, con tus deudas", hoyS.nivel?.[2] || "medio")}<span class="isf-flecha" aria-hidden="true">${ic("derecha")}</span>${medidorIsf(sinS.isf, `Libre de deudas${plan.meses ? ` · ${fechaFin(plan.meses)}` : ""}`, "ok")}</div>
-    <div class="asc-tabla" style="margin-top:12px"><table><thead><tr><th>Indicador</th><th class="num">Hoy</th><th class="num">Libre de deudas</th></tr></thead><tbody>
-      <tr><th scope="row">Deuda ÷ ingreso (cuotas)</th><td class="num">${pctF(hoyS.dti)}</td><td class="num">${pctF(sinS.dti)}</td></tr>
-      <tr><th scope="row">Índice de endeudamiento</th><td class="num">${Number.isFinite(hoyS.endeuda) ? pctF(hoyS.endeuda) : "Sin activos"}</td><td class="num">${pctF(sinS.endeuda)}</td></tr>
-      <tr><th scope="row">Cuotas de deuda al mes</th><td class="num">${plata(Math.round(hoyS.deudaMes))}</td><td class="num">${plata(0)}</td></tr>
-      <tr><th scope="row">Patrimonio neto</th><td class="num">${plata(Math.round(hoyS.neto))}</td><td class="num">${plata(Math.round(sinS.neto))}</td></tr></tbody></table></div>`}`);
+    ${saludBarrasDeudas(hoyS, sinS)}`}`);
   return cab(av(ic("deuda"), "var(--ok)"), "Salir de deudas", "Ascenso financiero · tu plan para quedar libre", ojoAsc()) + cuerpo(
     migasAsc([["Balance general", "b"], ["Salir de deudas", ""]]) +
-    (lista.length ? `<div class="asc-cifras"><div class="asc-cifra c-gas"><span>Debes hoy</span><b>${plata(total)}</b></div><div class="asc-cifra c-ing"><span>Ya pagaste</span><b>${plata(pagado)}</b></div>
-      <div class="asc-cifra c-disp"><span>Libre de deudas</span><b>${total === 0 ? "¡Ya!" : plan.meses ? fechaFin(plan.meses) : "Sin fecha"}</b></div></div>` : "") +
+    (lista.length ? heroDeudas(lista, plan, base, fechaFin, duracion) : "") +
     efecto +
     hoja(`<h3 style="margin:0 0 4px">Elige tu método</h3><p class="suave" style="margin:0 0 12px">Del libro Cargas financieras: paga el mínimo en todas y pon todo lo extra en una sola. Cuando la terminas, su cuota pasa a la siguiente.</p>
       ${campo("¿Cuánto más puedes pagar cada mes, además de los mínimos?", `<input type="text" inputmode="decimal" value="${d.extra ? esc(numAsc(d.extra)) : ""}" placeholder="${plata(0)}" data-acc-change="deudaExtra">`)}
@@ -899,7 +896,7 @@ DET["finanzas.deudas"] = () => {
       ${vivas.length ? `<div class="plan-deudas">${plan.meses ? `<p><b>Quedas libre en ${mesesDespues(plan.meses)}</b> y pagas cerca de ${plata(Math.round(plan.interes))} en intereses.</p>
           ${base.meses == null || base.meses > plan.meses ? `<p class="suave">Pagando solo los mínimos ${base.meses ? `tardarías ${duracion(base.meses)} y pagarías ${plata(Math.round(base.interes))}` : "la deuda no se acabaría"}: con tu método ${base.meses ? `ahorras <b>${plata(Math.round(base.interes - plan.interes))}</b> y <b>${duracion(base.meses - plan.meses)}</b>` : "sí sales"}.</p>` : ""}`
         : `<p class="neg"><b>Con estos pagos la deuda no baja:</b> los intereses son mayores que los mínimos. Sube el pago extra o renegocia la tasa.</p>`}</div>
-        ${plan.meses ? graficaDeudas(plan, base, vivas) : ""}` : ""}`) +
+        ${plan.meses ? graficaDeudasApilada(plan, base, vivas) : ""}` : ""}`) +
     (window.deudaSimHtml?.(lista, d, planes, base, fechaFin, duracion) || "") +
     (vivas.length && plan.meses ? aplicarMetodo(d, plan, vivas, fechaFin) : "") +
     hoja(`<div class="cab-lista-btn"><h3 style="margin:0">Tus deudas</h3>${d.metodo === "propio" ? `<span class="suave" style="font-size:13px">Ordénalas con las flechas</span>` : ""}</div>
@@ -910,10 +907,10 @@ DET["finanzas.deudas"] = () => {
           const impacto = !sola || !fin ? "" : sola.meses == null ? `Con solo su mínimo nunca la terminarías: con tu plan sí.`
             : mesesAntes > 0 ? `<b>${duracion(mesesAntes)} antes</b> y <b>${plata(Math.round(ahorroInt))}</b> menos en intereses que pagando solo su mínimo.` : `Pagando su mínimo termina en ${duracion(sola.meses)}.`;
           return `<article class="deuda-t${x.actual <= 0 ? " pagada" : ""}">
-            <header>${i >= 0 ? `<span class="orden">${i + 1}</span>` : `<span class="orden ok">${ic("check")}</span>`}<div class="dt-nombre"><input class="dt-nombre-in" value="${esc(x.nombre)}" maxlength="60" data-acc-change="pasivoCampo" data-arg="${x.id}|nombre" aria-label="Nombre de la deuda" title="Toca para cambiar el nombre">
+            <header>${i >= 0 ? `<span class="orden dc" style="--dc:${colorDeuda(x.id)}">${i + 1}</span>` : `<span class="orden ok">${ic("check")}</span>`}<div class="dt-nombre"><input class="dt-nombre-in" value="${esc(x.nombre)}" maxlength="60" data-acc-change="pasivoCampo" data-arg="${x.id}|nombre" aria-label="Nombre de la deuda" title="Toca para cambiar el nombre">
                 <span class="dt-sub"><select data-acc-change="pasivoCampo" data-arg="${x.id}|tipo" aria-label="Tipo de deuda"><option value="mala" ${x.tipo !== "buena" ? "selected" : ""}>Mala · solo cuesta</option><option value="buena" ${x.tipo === "buena" ? "selected" : ""}>Buena · produce</option></select>${x.nPagos ? `<small>${x.nPagos} ${x.nPagos === 1 ? "pago anotado" : "pagos anotados"}</small>` : ""}${window.chipDeuda ? chipDeuda(x) : ""}</span></div>
               <div class="dt-saldo"><span>Debes hoy</span><b>${plata(x.actual)}</b></div></header>
-            <div class="barra-deuda" title="Pagado ${plata(x.pagado)}"><i style="width:${x.saldo ? Math.min(100, x.pagado / x.saldo * 100) : 100}%"></i></div>
+            <div class="barra-deuda" title="Pagado ${plata(x.pagado)}" style="--dc:${colorDeuda(x.id)}"><i style="width:${x.saldo ? Math.min(100, x.pagado / x.saldo * 100) : 100}%"></i></div>
             ${x.actual > 0 ? `<div class="dt-plan"><div><span>Pagas al mes</span><b>${plata(Math.round(pagoMes))}</b>${extraMes > 0.5 ? `<small>mínimo ${plata(Number(x.minimo) || 0)} + ${plata(Math.round(extraMes))} extra</small>` : `<small>${x.cuotaAuto ? "su cuota (de tus pagos anotados)" : "su mínimo"}</small>`}</div>
               <div><span>La eliminas en</span><b>${fin ? fechaFin(fin) : "Sin fecha"}</b>${fin ? `<span class="linea-tiempo"><i style="width:${Math.max(4, ancho)}%"></i></span>` : ""}</div></div>
               ${impacto ? `<p class="dt-impacto">${ic("grafica")}<span>${impacto}</span></p>` : ""}` : `<p class="dt-impacto">${ic("check")}<span>Pagada. Su cuota ya trabaja para las demás.</span></p>`}

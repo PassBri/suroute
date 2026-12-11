@@ -126,31 +126,31 @@ struct MetaFin: Identifiable, Hashable {
 enum MetasFin {
     static let clave = "fin#metas"
     static let tipos = ["emergencia", "viaje", "vivienda", "educacion", "vehiculo", "retiro", "compra", "otra",
-                        "deuda", "invertir", "negocio", "formacion", "dar", "ayudar"]
+                        "deuda", "invertir", "negocio", "formacion", "dar", "ayudar", "ingreso", "emprender"]
     /// Las cuatro clases (igual que la web y Android): ahorrar, pagar una deuda, invertir y dar.
-    static let clases = ["aho", "deu", "inv", "gen"]
+    static let clases = ["aho", "deu", "inv", "gen", "gan"]
     nonisolated static func clase(_ tipo: String) -> String {
-        switch tipo { case "deuda": return "deu"; case "invertir", "negocio", "formacion": return "inv"; case "dar", "ayudar": return "gen"; default: return "aho" }
+        switch tipo { case "deuda": return "deu"; case "invertir", "negocio", "formacion": return "inv"; case "dar", "ayudar": return "gen"; case "ingreso", "emprender": return "gan"; default: return "aho" }
     }
     static func tiposDe(_ c: String) -> [String] { tipos.filter { clase($0) == c } }
     static func categoria(_ tipo: String) -> String {
         switch tipo {
         case "emergencia": return "emergencia"; case "retiro": return "retiro"; case "deuda": return "deudas"; case "invertir": return "fondos"
-        case "negocio": return "negocio"; case "formacion": return "educacion"; case "dar": return "causa"; case "ayudar": return "familia"; default: return "meta"
+        case "negocio": return "negocio"; case "formacion": return "educacion"; case "dar": return "causa"; case "ayudar": return "familia"; case "ingreso": return "otro"; case "emprender": return "negocio"; default: return "meta"
         }
     }
     /// El movimiento del libro con que se anota un aporte: ahorro, gasto en Deudas (abono), inversión o Dar.
-    static func tipoMov(_ tipo: String) -> String { switch clase(tipo) { case "deu": return "gas"; case "inv": return "inv"; case "gen": return "gen"; default: return "aho" } }
+    static func tipoMov(_ tipo: String) -> String { switch clase(tipo) { case "deu": return "gas"; case "inv": return "inv"; case "gen": return "gen"; case "gan": return "ing"; default: return "aho" } }
     static func retirable(_ tipo: String) -> Bool { clase(tipo) == "aho" || clase(tipo) == "inv" }
     static func icono(_ tipo: String) -> String {
         switch tipo {
         case "emergencia": return "shield.fill"; case "viaje": return "airplane"; case "vivienda": return "house.fill"; case "educacion", "formacion": return "graduationcap.fill"
         case "vehiculo": return "car.fill"; case "retiro": return "beach.umbrella.fill"; case "compra": return "bag.fill"; case "deuda": return "creditcard.fill"
-        case "invertir": return "chart.line.uptrend.xyaxis"; case "negocio": return "storefront.fill"; case "dar": return "heart.fill"; case "ayudar": return "figure.2.and.child.holdinghands"
+        case "invertir": return "chart.line.uptrend.xyaxis"; case "negocio": return "hammer.fill"; case "ingreso": return "briefcase.fill"; case "emprender": return "storefront.fill"; case "dar": return "heart.fill"; case "ayudar": return "figure.2.and.child.holdinghands"
         default: return "flag.fill"
         }
     }
-    static func iconoClase(_ c: String) -> String { switch c { case "deu": return "creditcard.fill"; case "inv": return "chart.line.uptrend.xyaxis"; case "gen": return "heart.fill"; default: return "banknote.fill" } }
+    static func iconoClase(_ c: String) -> String { switch c { case "deu": return "creditcard.fill"; case "inv": return "chart.line.uptrend.xyaxis"; case "gen": return "heart.fill"; case "gan": return "briefcase.fill"; default: return "banknote.fill" } }
     static func lista() -> [MetaFin] { (Fin.shared.json(clave, [Doc].self) ?? []).map { MetaFin(d: $0) }.filter { !$0.id.isEmpty } }
     static func guardar(_ l: [MetaFin]) { Fin.shared.guardarJSON(clave, l.isEmpty ? nil : l.map(\.d)) }
 
@@ -188,7 +188,7 @@ enum MetasFin {
         var d: Doc = ["id": .texto("i" + String(Int(Date().timeIntervalSince1970 * 1000), radix: 36)), "t": .texto(tipoMov(m.tipo)), "m": .numero((v * 100).rounded() / 100),
                       "c": .texto(categoria(m.tipo)), "meta": .texto(m.id)]
         let nota: String
-        switch m.clase { case "deu": nota = "mf_abono_n"; case "inv": nota = "mf_inversion_n"; case "gen": nota = "mf_dar_n"; default: nota = "mf_aporte_a" }
+        switch m.clase { case "deu": nota = "mf_abono_n"; case "inv": nota = "mf_inversion_n"; case "gen": nota = "mf_dar_n"; case "gan": nota = "mf_ganar_n"; default: nota = "mf_aporte_a" }
         d["n"] = .texto(L(v < 0 ? "mf_retiro_de" : nota, m.nombre))
         if m.clase == "deu" { d["ab"] = .texto("plazo"); if !m.deuda.isEmpty { d["d"] = .texto(m.deuda) } }
         Movs.guardar(f, Movs.guardados(f) + [Mov(d: d)])
@@ -239,10 +239,15 @@ enum Deudas {
     static func plan(_ l: [Hoy], metodo: String, extra: Double) -> (meses: Int?, interes: Double) { let p = planFin(l, metodo: metodo, extra: extra); return (p.meses, p.interes) }
     /// El plan con el mes en que termina cada deuda (para la ruta en el tiempo del diagnóstico).
     static func planFin(_ l: [Hoy], metodo: String, extra: Double) -> (meses: Int?, interes: Double, fin: [String: Int]) {
+        let p = planSerie(l, metodo: metodo, extra: extra); return (p.meses, p.interes, p.fin)
+    }
+    /// El plan completo (igual que la web y Android): lo que se debe en total y de cada deuda mes a mes, y lo que recibe cada una el primer mes.
+    struct PlanSerie { var meses: Int?; var interes: Double; var fin: [String: Int]; var serie: [Double]; var serieDe: [String: [Double]]; var pago1: [String: Double] }
+    static func planSerie(_ l: [Hoy], metodo: String, extra: Double) -> PlanSerie {
         final class D { let id: String; var b: Double; let r, min: Double; let k: Int
             init(_ id: String, _ b: Double, _ r: Double, _ min: Double, _ k: Int) { self.id = id; self.b = b; self.r = r; self.min = min; self.k = k } }
         let ds = l.filter { $0.actual > 0.005 }.enumerated().map { D($1.deuda.id, $1.actual, tasaMes($1.deuda.tasa), $1.deuda.minimo, $0) }
-        guard !ds.isEmpty else { return (0, 0, [:]) }
+        guard !ds.isEmpty else { return PlanSerie(meses: 0, interes: 0, fin: [:], serie: [0], serieDe: [:], pago1: [:]) }
         let ex = max(0, extra)
         func rapida(_ d: D) -> Bool { d.b <= 3 * (d.min + ex) }
         func antes(_ a: D, _ b: D) -> Bool {
@@ -255,15 +260,23 @@ enum Deudas {
             }
         }
         var mes = 0, interes = 0.0, fin: [String: Int] = [:]
+        var serie: [Double] = [ds.reduce(0) { $0 + $1.b }], serieDe: [String: [Double]] = [:], pago1: [String: Double] = [:]
+        for d in ds { serieDe[d.id] = [d.b] }
         while ds.contains(where: { $0.b > 0.005 }) && mes < 600 {
             mes += 1
             for d in ds where d.b > 0.005 { let i = d.b * d.r; d.b += i; interes += i }
-            var bolsa = ex
-            for d in ds { if d.b > 0.005 { let p = min(d.min, d.b); d.b -= p; bolsa += d.min - p } else { bolsa += d.min } }
+            let previo = Dictionary(uniqueKeysWithValues: ds.map { ($0.id, $0.b) })
+            // «minimos»: cada deuda paga solo su cuota (para comparar); con un método, lo que sobra rueda a la siguiente
+            let soloMin = metodo == "minimos"
+            var bolsa = soloMin ? 0 : ex
+            for d in ds { if d.b > 0.005 { let p = min(d.min, d.b); d.b -= p; if !soloMin { bolsa += d.min - p } } else if !soloMin { bolsa += d.min } }
             for d in ds.filter({ $0.b > 0.005 }).sorted(by: antes) { if bolsa <= 0.005 { break }; let p = min(bolsa, d.b); d.b -= p; bolsa -= p }
             for d in ds where d.b <= 0.005 && fin[d.id] == nil { fin[d.id] = mes }
+            if mes == 1 { for d in ds { pago1[d.id] = (previo[d.id] ?? 0) - d.b } }
+            serie.append(ds.reduce(0) { $0 + max(0, $1.b) })
+            for d in ds { serieDe[d.id, default: []].append(max(0, d.b)) }
         }
-        return (ds.allSatisfy { $0.b <= 0.005 } ? mes : nil, interes, fin)
+        return PlanSerie(meses: ds.allSatisfy { $0.b <= 0.005 } ? mes : nil, interes: interes, fin: fin, serie: serie, serieDe: serieDe, pago1: pago1)
     }
     /// Un pago: se anota hoy como gasto en «Pago de deudas» con la deuda que baja.
     static func pagar(_ x: Deuda, _ v: Double) {
