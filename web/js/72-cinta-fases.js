@@ -6,7 +6,7 @@
 (() => {
   const NOMBRES = ["Orientación", "Preparación", "Travesía", "Ascenso", "Culminación", "Contemplación", "Descenso"];
   /** La fase de cada herramienta. */
-  const DE = { "finanzas.salud": 0, "finanzas.fugas": 1, "finanzas.metasfin": 1, "finanzas.deudas": 3, "finanzas.plan90": 3 };
+  const DE = { "finanzas.salud": 0, "finanzas.fugas": 1, "finanzas.metasfin": 1, "finanzas.deudas": 3, "finanzas.plan90": 3, "finanzas.espera": 2 };
 
   function cintaFases(fase) {
     if (!window.fasesFin) return "";

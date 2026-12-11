@@ -494,6 +494,8 @@ LISTAS.finanzas = () => {
   h += item("b", av(ic("plata"), "var(--ok)"), "Balance general", "", `Todos tus años · ${plata(sumar(diasConMovs().flatMap(movsDe)).construido)} construidos`);
   if (window.plan90Fin) { const p9 = plan90Fin(); const n = p9 ? p9.acciones.filter(a => p9.h?.[a.id]).length : 0;
     h += item("plan90", av(ic("ruta"), "var(--burdeos)"), "Plan de 90 días", "", p9 ? `${n} de ${p9.acciones.length} acciones hechas` : "Estabilizar, fortalecer y crecer"); }
+  if (window.esperaFin) { const es = esperaFin();
+    h += item("espera", av(ic("bolsa"), "var(--oro)"), "Lista de espera", "", es.listas ? `${es.listas} ${es.listas === 1 ? "lista" : "listas"} para decidir` : es.vivas.length ? `${es.vivas.length} en espera` : "Antes de comprar por impulso, espera"); }
   if (window.fugasFin) { const fg = fugasFin(); if (fg.meses) h += item("fugas", av(ic("buscar"), "var(--oro)"), "Detector de fugas", "", fg.hallazgos.length ? `Podrías recuperar ${plata(Math.round(fg.mensual))} al mes` : "Sin fugas a la vista"); }
   if (window.fasesFin) { const ff = fasesFin(); h += item("fases", av(ic("bandera"), "var(--ok)"), "Tu expedición financiera", "", `Ciclo ${ff.ciclo} · fase ${ff.actual + 1} de 7: ${["Orientación", "Preparación", "Travesía", "Ascenso", "Culminación", "Contemplación", "Descenso"][ff.actual]}`); }
   const sf = window.saludDe ? saludDe("") : null;

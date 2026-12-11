@@ -7328,3 +7328,13 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .cinta-fases .cf-txt b { font-size: 14px; }
 .cinta-fases .cf-txt small { font-size: 12.5px; color: var(--tinta-suave); }
 .cinta-fases > svg { width: 20px; height: 20px; color: var(--tinta-suave); flex: 0 0 auto; }
+
+/* Lista de espera (73-espera.js) */
+.esp-evitado { margin: 0 0 12px; color: var(--tinta-suave); } .esp-evitado b { color: var(--ok); font-variant-numeric: tabular-nums; }
+.esp-lista { list-style: none; margin: 0; padding: 0; }
+.esp-lista li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid var(--linea); align-items: center; }
+.esp-lista li:first-child { border-top: 0; }
+.esp-lista li > div:first-child { display: grid; gap: 2px; }
+.esp-lista small { color: var(--tinta-suave); font-size: 13px; }
+.esp-lista li.lista b::after { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--oro); margin-left: 8px; vertical-align: middle; }
+.esp-acc { display: flex; gap: 8px; }
