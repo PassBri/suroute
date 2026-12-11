@@ -20,21 +20,36 @@ enum TopesPlan {
         let inicio = cal.date(from: cal.dateComponents([.year, .month], from: hoy)) ?? hoy
         let previos = [3, 2, 1].compactMap { cal.date(byAdding: .month, value: -$0, to: inicio) }.map { String(Fecha.iso($0).prefix(7)) }
         func del(_ pref: String, _ filtro: (String) -> Bool = { _ in true }) -> [Mov] { Movs.dias(pref).filter(filtro).flatMap { Movs.del($0) } }
-        func suma(_ xs: [Mov], _ t: String, _ c: String? = nil) -> Double { xs.filter { $0.t == t && (c == nil || $0.c == c) }.reduce(0) { $0 + $1.m } }
+        func suma(_ xs: [Mov], _ t: String, _ c: String? = nil) -> Double {
+            var x = 0.0; for m in xs where m.t == t && (c == nil || m.c == c) { x += m.m }; return x
+        }
         let llevas = del(ym) { $0 <= hoyS }, vienen = del(ym) { $0 > hoyS }
         let ant = previos.map { del($0) }.filter { !$0.isEmpty }
-        func prom(_ t: String, _ c: String) -> Double { ant.isEmpty ? 0 : ant.reduce(0) { $0 + suma($1, t, c) } / Double(ant.count) }
+        func prom(_ t: String, _ c: String) -> Double {
+            if ant.isEmpty { return 0 }
+            var x = 0.0; for xs in ant { x += suma(xs, t, c) }; return x / Double(ant.count)
+        }
         let tp = Bolsos.topes()
-        let ingresos = TipoMov.ing.todasCategorias.map { c in Ing(c: c, meta: tp["ing:" + c] ?? 0, prom: prom("ing", c).rounded(), va: suma(llevas, "ing", c)) }
-        let metaIng = ingresos.reduce(0) { $0 + $1.meta }, promIng = ingresos.reduce(0) { $0 + $1.prom }
-        let recibes = metaIng > 0 ? metaIng : promIng > 0 ? promIng : suma(llevas, "ing")
-        let filas = TipoMov.gas.todasCategorias.map { c -> Fila in
-            let va = suma(llevas, "gas", c), prog = suma(vienen, "gas", c), p = prom("gas", c)
-            return Fila(c: c, va: va.rounded(), programado: prog.rounded(), prom: p.rounded(), proy: max(va + prog, p).rounded(), tope: tp["gas:" + c] ?? 0)
-        }.filter { $0.va > 0 || $0.prom > 0 || $0.tope > 0 || $0.programado > 0 }
-        let metas = tp.filter { k, _ in ["aho:", "inv:", "gen:"].contains { k.hasPrefix($0) } }.values.reduce(0, +)
+        var ingresos: [Ing] = []
+        var metaIng = 0.0, promIng = 0.0
+        for c in TipoMov.ing.todasCategorias {
+            let meta: Double = tp["ing:" + c] ?? 0, pr: Double = prom("ing", c).rounded()
+            ingresos.append(Ing(c: c, meta: meta, prom: pr, va: suma(llevas, "ing", c))); metaIng += meta; promIng += pr
+        }
+        let recibes: Double = metaIng > 0 ? metaIng : (promIng > 0 ? promIng : suma(llevas, "ing"))
+        var filas: [Fila] = []
+        for c in TipoMov.gas.todasCategorias {
+            let va: Double = suma(llevas, "gas", c), prog: Double = suma(vienen, "gas", c), p: Double = prom("gas", c)
+            let proy: Double = max(va + prog, p).rounded(), tope: Double = tp["gas:" + c] ?? 0
+            let f = Fila(c: c, va: va.rounded(), programado: prog.rounded(), prom: p.rounded(), proy: proy, tope: tope)
+            if f.va > 0 || f.prom > 0 || f.tope > 0 || f.programado > 0 { filas.append(f) }
+        }
+        var metas = 0.0
+        for (k, v) in tp where k.hasPrefix("aho:") || k.hasPrefix("inv:") || k.hasPrefix("gen:") { metas += v }
         let diasMes = cal.range(of: .day, in: .month, for: hoy)?.count ?? 30
+        var topes = 0.0, proyGastos = 0.0
+        for f in filas { topes += f.tope; proyGastos += f.proy }
         return Resultado(dia: cal.component(.day, from: hoy), diasMes: diasMes, ingresos: ingresos, metaIng: metaIng, promIng: promIng, recibes: recibes, filas: filas,
-                         topes: filas.reduce(0) { $0 + $1.tope }, metas: metas, proyGastos: filas.reduce(0) { $0 + $1.proy }, meses: ant.count)
+                         topes: topes, metas: metas, proyGastos: proyGastos, meses: ant.count)
     }
 }
