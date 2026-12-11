@@ -4434,7 +4434,7 @@
     <string name="tvt_inf_completo">循环已完成。</string>
     <string name="tvt_inf_fin">你的财务远征 · 第 %1$d 轮</string>
     <string name="fuga_aparte">值得留意</string>
-    <string name="fuga_aparte_ayuda">这些不是漏财，而是你的上限、利息和总支出的数字。</string>
+    <string name="fuga_aparte_ayuda">这些不算漏财。若其中有漏财，请勾选：由你决定。</string>
     <string name="fuga_sin">在可削减的支出中没有发现漏财。</string>
     <string name="tpl_titulo">本月上限</string>
     <string name="tpl_sub">你的收入与将要的支出</string>
@@ -4465,4 +4465,6 @@
     <string name="tpl_tope">上限</string>
     <string name="tpl_vacio">记下支出，这里会显示每个口袋的预测。</string>
     <string name="tpl_programar">设定我的上限</string>
+    <string name="fuga_encontre_ayuda">若对你不是漏财，取消勾选。</string>
+    <string name="fuga_es">是漏财</string>
 </resources>

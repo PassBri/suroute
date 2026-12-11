@@ -13,11 +13,28 @@ enum Fugas {
     struct Hallazgo: Identifiable {
         let id = UUID()
         var tipo: Tipo, nombre = "", cat = "", mensual: Double, confianza: String
-        var unaVez = false, fecha = "", veces = 0, ref = 0.0, ahora = 0.0, tasa = 0.0
+        var unaVez = false, fecha = "", veces = 0, ref = 0.0, ahora = 0.0, tasa = 0.0, deuda = ""
         var prioridad = "baja"
+        /// Un pago que se repite pero que por su nombre o su bolsillo es esencial u obligatorio (arriendo, mercado…).
+        var excluido = false
+        /// Si cuenta como fuga: lo que la persona marcó o, si no marcó nada, la regla. Lo que no es fuga va aparte.
+        var esFuga = true
         var anual: Double { unaVez ? mensual : mensual * 12 }
-        /// Topes, intereses y estilo de vida no son fugas: van aparte y no suman al total.
-        var aparte: Bool { tipo == .tope || tipo == .interes || tipo == .estilo }
+        var aparte: Bool { !esFuga }
+        /// La llave con que se guarda lo que la persona marcó (igual en la web y Android).
+        var clave: String {
+            let n = Fugas.norm(nombre), nc = n.isEmpty ? cat : n
+            switch tipo {
+            case .suscripcion, .recurrente: return "r:" + nc
+            case .tope: return "t:" + cat
+            case .alza: return "a:" + cat
+            case .interes: return "i:" + (deuda.isEmpty ? n : deuda)
+            case .hormiga: return "h"
+            case .comision: return "c"
+            case .estilo: return "e"
+            case .duplicado: return "d:\(fecha):" + nc
+            }
+        }
     }
     struct Resultado { let hallazgos: [Hallazgo]; let mensual: Double; let ingMes: Double; let meses: Int; var anual: Double { mensual * 12 } }
 
@@ -65,7 +82,8 @@ enum Fugas {
 
         // 3. Recurrentes y suscripciones: el mismo gasto 1 o 2 veces al mes, en 2 o más meses, con monto parecido (±20 %)
         var orden: [String] = [], grupos: [String: [G]] = [:]
-        for g in gastos where !usados.contains(g.llave) && recortable(g) {
+        // (también lo esencial, como excluido: la persona decide en la lista si es fuga)
+        for g in gastos where !usados.contains(g.llave) {
             let n = norm(g.x.n)
             guard let k = !n.isEmpty ? "n:" + n : g.x.c == "suscripciones" ? "cat:suscripciones" : nil else { continue }
             if grupos[k] == nil { orden.append(k) }
@@ -82,7 +100,7 @@ enum Fugas {
             xs.forEach { usados.insert($0.llave) }
             let sus = xs.contains { $0.x.c == "suscripciones" || $0.fx }
             out.append(Hallazgo(tipo: sus ? .suscripcion : .recurrente, nombre: xs[0].x.n.trimmingCharacters(in: .whitespaces), cat: xs[0].x.c, mensual: p,
-                                confianza: porMes.count == 3 ? "alta" : "media", veces: porMes.count))
+                                confianza: porMes.count == 3 ? "alta" : "media", veces: porMes.count, excluido: !xs.contains(where: recortable)))
         }
 
         // 4. Posibles duplicados: mismo día, mismo monto y mismo nombre o bolsillo (se recupera una sola vez)
@@ -124,8 +142,12 @@ enum Fugas {
         // Intereses de las deudas (la tasa E.A. convertida a mensual)
         for d in Deudas.hoy(Libro.todos()) where d.actual > 0 && d.deuda.tasa > 0 {
             let i = d.actual * tasaMes(d.deuda.tasa)
-            if i >= 1000 { out.append(Hallazgo(tipo: .interes, nombre: d.deuda.nombre, mensual: i, confianza: "alta", tasa: d.deuda.tasa)) }
+            if i >= 1000 { out.append(Hallazgo(tipo: .interes, nombre: d.deuda.nombre, mensual: i, confianza: "alta", tasa: d.deuda.tasa, deuda: d.deuda.id)) }
         }
+
+        // Qué cuenta como fuga: lo que la persona marcó en la lista manda sobre la regla
+        let marcas = Fin.shared.json("fin#fugasmarca", [String: Bool].self) ?? [:]
+        for k in out.indices { out[k].esFuga = marcas[out[k].clave] ?? (!out[k].excluido && out[k].tipo != .tope && out[k].tipo != .interes && out[k].tipo != .estilo) }
 
         // Prioridad: el peso al año frente al ingreso del año
         let base = ingMes * 12 > 0 ? ingMes * 12 : 1
@@ -140,4 +162,9 @@ enum Fugas {
 
     /// Plan de 30 días: las tres fugas que más pesan, una por semana; la semana siguiente, medir.
     static func plan30(_ h: [Hallazgo]) -> [Hallazgo] { Array(h.filter { !$0.unaVez && !$0.aparte }.prefix(3)) }
+    /// La lista de chequeo: la persona marca qué es fuga y qué no (fin#fugasmarca), y eso manda sobre la regla.
+    static func marcar(_ clave: String, _ esFuga: Bool) {
+        var m = Fin.shared.json("fin#fugasmarca", [String: Bool].self) ?? [:]; m[clave] = esFuga
+        Fin.shared.guardarJSON("fin#fugasmarca", m)
+    }
 }

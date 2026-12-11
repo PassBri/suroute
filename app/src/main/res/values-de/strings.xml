@@ -4434,7 +4434,7 @@
     <string name="tvt_inf_completo">Zyklus abgeschlossen.</string>
     <string name="tvt_inf_fin">Deine Finanzexpedition · Zyklus %1$d</string>
     <string name="fuga_aparte">Gut zu wissen</string>
-    <string name="fuga_aparte_ayuda">Das sind keine Lecks, sondern die Zahlen zu deinen Grenzen, Zinsen und Gesamtausgaben.</string>
+    <string name="fuga_aparte_ayuda">Zählen nicht als Leck. Hak an, wenn doch: du entscheidest.</string>
     <string name="fuga_sin">Keine Lecks bei dem, was man kürzen kann.</string>
     <string name="tpl_titulo">Monatsgrenzen</string>
     <string name="tpl_sub">Was du bekommst und was du ausgibst</string>
@@ -4465,4 +4465,6 @@
     <string name="tpl_tope">Grenze</string>
     <string name="tpl_vacio">Notiere deine Ausgaben und du siehst hier jede Tasche mit Prognose.</string>
     <string name="tpl_programar">Meine Grenzen planen</string>
+    <string name="fuga_encontre_ayuda">Entferne den Haken, wenn es für dich kein Leck ist.</string>
+    <string name="fuga_es">Ist ein Leck</string>
 </resources>

@@ -31,6 +31,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import com.rutaalacima.app.R
 import com.rutaalacima.app.domain.model.Cuentas
 import com.rutaalacima.app.domain.model.Fugas
@@ -45,7 +47,7 @@ import java.time.format.FormatStyle
  * la persona ya anotó, cuánto pesa al mes y al año, y un plan de 30 días con las tres fugas que más pesan.
  */
 
-fun Libro.fugas(): Fugas.Resultado = Fugas.de(dias, propias, topes, deudas, hoy())
+fun Libro.fugas(): Fugas.Resultado = Fugas.de(dias, propias, topes, deudas, hoy(), Fugas.leerMarcas(respuestas["fin#fugasmarca"]))
 
 /** En el balance: cuánto podría recuperar. Lleva a la pantalla completa. */
 @Composable
@@ -126,7 +128,7 @@ private fun accion(h: Fugas.Hallazgo): String = when (h.tipo) {
 
 /** La pantalla completa: el total, lo que encontró y el plan de 30 días. */
 @Composable
-fun FugasPantalla(libro: Libro, plata: (Double) -> String, onTopes: (() -> Unit)? = null) {
+fun FugasPantalla(libro: Libro, plata: (Double) -> String, onMarcar: (String, Boolean) -> Unit = { _, _ -> }, onTopes: (() -> Unit)? = null) {
     val r = remember(libro) { libro.fugas() }
     val cs = MaterialTheme.colorScheme
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -147,8 +149,8 @@ fun FugasPantalla(libro: Libro, plata: (Double) -> String, onTopes: (() -> Unit)
             Spacer(Modifier.height(10.dp))
             Text(stringResource(R.string.fuga_nota, r.meses), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
         }
-        if (fugas.isNotEmpty()) ListaFugas(stringResource(R.string.fuga_encontre), null, fugas, plata)
-        if (aparte.isNotEmpty()) ListaFugas(stringResource(R.string.fuga_aparte), stringResource(R.string.fuga_aparte_ayuda), aparte, plata,
+        if (fugas.isNotEmpty()) ListaFugas(stringResource(R.string.fuga_encontre), stringResource(R.string.fuga_encontre_ayuda), fugas, plata, onMarcar)
+        if (aparte.isNotEmpty()) ListaFugas(stringResource(R.string.fuga_aparte), stringResource(R.string.fuga_aparte_ayuda), aparte, plata, onMarcar,
             if (onTopes != null && aparte.any { it.tipo == Fugas.Tipo.TOPE }) onTopes else null)
         val top = Fugas.plan30(r.hallazgos)
         if (top.isNotEmpty()) RutaCard {
@@ -169,7 +171,7 @@ fun FugasPantalla(libro: Libro, plata: (Double) -> String, onTopes: (() -> Unit)
 
 /** Una lista de hallazgos con su cifra al mes y al año (las fugas, o lo que va aparte). */
 @Composable
-private fun ListaFugas(tituloLista: String, ayuda: String?, lista: List<Fugas.Hallazgo>, plata: (Double) -> String, onTopes: (() -> Unit)? = null) {
+private fun ListaFugas(tituloLista: String, ayuda: String?, lista: List<Fugas.Hallazgo>, plata: (Double) -> String, onMarcar: (String, Boolean) -> Unit, onTopes: (() -> Unit)? = null) {
     val cs = MaterialTheme.colorScheme
         RutaCard {
             Text(tituloLista, style = MaterialTheme.typography.titleMedium)
@@ -177,8 +179,11 @@ private fun ListaFugas(tituloLista: String, ayuda: String?, lista: List<Fugas.Ha
             lista.forEachIndexed { i, h ->
                 if (i > 0) HorizontalDivider(Modifier.padding(vertical = 10.dp), color = cs.outlineVariant) else Spacer(Modifier.height(10.dp))
                 Row {
-                    Icon(icono(h.tipo), null, tint = if (h.prioridad == "alta") cs.primary else cs.onSurfaceVariant, modifier = Modifier.size(22.dp).padding(top = 2.dp))
-                    Spacer(Modifier.width(12.dp))
+                    // La lista de chequeo: la persona decide qué es fuga (manda sobre la regla)
+                    val es = stringResource(R.string.fuga_es)
+                    androidx.compose.material3.Checkbox(checked = h.esFuga, onCheckedChange = { onMarcar(h.clave, it) },
+                        modifier = Modifier.semantics { contentDescription = es })
+                    Spacer(Modifier.width(4.dp))
                     Column(Modifier.weight(1f)) {
                         Text(titulo(h), style = MaterialTheme.typography.titleSmall)
                         Text(detalle(h, plata), style = MaterialTheme.typography.bodySmall)

@@ -4434,7 +4434,7 @@
     <string name="tvt_inf_completo">चक्र पूरा।</string>
     <string name="tvt_inf_fin">आपका वित्तीय अभियान · चक्र %1$d</string>
     <string name="fuga_aparte">ध्यान रखें</string>
-    <string name="fuga_aparte_ayuda">ये रिसाव नहीं हैं: ये आपकी सीमाओं, ब्याज और कुल ख़र्च के आँकड़े हैं।</string>
+    <string name="fuga_aparte_ayuda">ये रिसाव नहीं गिने जाते। अगर कोई है तो निशान लगाएँ: फ़ैसला आपका।</string>
     <string name="fuga_sin">घटाए जा सकने वाले ख़र्च में रिसाव नहीं मिला।</string>
     <string name="tpl_titulo">महीने की सीमाएँ</string>
     <string name="tpl_sub">आपको क्या मिलता है और क्या ख़र्च होगा</string>
@@ -4465,4 +4465,6 @@
     <string name="tpl_tope">सीमा</string>
     <string name="tpl_vacio">ख़र्च लिखें, यहाँ हर जेब का अनुमान दिखेगा।</string>
     <string name="tpl_programar">मेरी सीमाएँ तय करें</string>
+    <string name="fuga_encontre_ayuda">जो आपके लिए रिसाव नहीं, उसका निशान हटाएँ।</string>
+    <string name="fuga_es">रिसाव है</string>
 </resources>

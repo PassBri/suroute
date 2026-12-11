@@ -4434,7 +4434,7 @@
     <string name="tvt_inf_completo">Cycle terminé.</string>
     <string name="tvt_inf_fin">Ton expédition financière · cycle %1$d</string>
     <string name="fuga_aparte">À savoir</string>
-    <string name="fuga_aparte_ayuda">Ce ne sont pas des fuites : ce sont les chiffres de tes plafonds, de tes intérêts et de tes dépenses totales.</string>
+    <string name="fuga_aparte_ayuda">Ils ne comptent pas comme fuites. Coche la case si l\'un l\'est : c\'est toi qui décides.</string>
     <string name="fuga_sin">Je n\'ai pas trouvé de fuites dans ce qui peut être réduit.</string>
     <string name="tpl_titulo">Plafonds du mois</string>
     <string name="tpl_sub">Ce que tu reçois et ce que tu vas dépenser</string>
@@ -4465,4 +4465,6 @@
     <string name="tpl_tope">Plafond</string>
     <string name="tpl_vacio">Note tes dépenses et tu verras ici chaque poche avec sa projection.</string>
     <string name="tpl_programar">Programmer mes plafonds</string>
+    <string name="fuga_encontre_ayuda">Décoche ce qui n\'est pas une fuite pour toi.</string>
+    <string name="fuga_es">C\'est une fuite</string>
 </resources>

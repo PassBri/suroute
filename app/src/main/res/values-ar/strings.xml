@@ -4438,7 +4438,7 @@
     <string name="tvt_inf_completo">اكتملت الدورة.</string>
     <string name="tvt_inf_fin">رحلتك المالية · الدورة %1$d</string>
     <string name="fuga_aparte">للعلم</string>
-    <string name="fuga_aparte_ayuda">ليست تسربات: إنها أرقام حدودك وفوائدك وإنفاقك الكلي.</string>
+    <string name="fuga_aparte_ayuda">لا تُحسب تسربات. ضع علامة إن كان أحدها كذلك: القرار لك.</string>
     <string name="fuga_sin">لم أجد تسربات فيما يمكن خفضه.</string>
     <string name="tpl_titulo">حدود الشهر</string>
     <string name="tpl_sub">ما تتلقاه وما ستنفقه</string>
@@ -4469,4 +4469,6 @@
     <string name="tpl_tope">الحد</string>
     <string name="tpl_vacio">سجّل نفقاتك وسترى هنا كل جيب مع توقعه.</string>
     <string name="tpl_programar">برمج حدودي</string>
+    <string name="fuga_encontre_ayuda">أزل العلامة عمّا ليس تسربًا بالنسبة لك.</string>
+    <string name="fuga_es">تسرّب</string>
 </resources>

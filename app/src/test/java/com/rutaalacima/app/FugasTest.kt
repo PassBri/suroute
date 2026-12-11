@@ -67,6 +67,20 @@ class FugasTest {
     }
 
     @Test
+    fun laPersonaDecideQueEsFuga() {
+        fun tres(id: String, m: Double, c: String, n: String) = listOf("2026-10", "2026-11", "2026-12").associate { ym -> "$ym-05" to listOf(Mov("$id$ym", "gas", m, c, n)) }
+        val dias = (tres("n", 44_900.0, "otro", "Netflix").keys).associateWith { k -> tres("n", 44_900.0, "otro", "Netflix")[k]!! + tres("i", 72_000.0, "otro", "Internet")[k]!! }
+        // Sin marcas: Internet es esencial y va aparte, pero aparece para que la persona decida
+        val r0 = Fugas.de(dias, emptyMap(), emptyMap(), emptyList(), hoy)
+        assertEquals(listOf("Internet"), r0.hallazgos.filter { it.aparte }.map { it.nombre })
+        // La persona marca Internet como fuga y Netflix como no fuga
+        val r = Fugas.de(dias, emptyMap(), emptyMap(), emptyList(), hoy, mapOf("r:internet" to true, "r:netflix" to false))
+        assertEquals(listOf("Internet"), r.hallazgos.filter { it.esFuga }.map { it.nombre })
+        assertEquals(72_000.0, r.mensual, 0.01)
+        assertEquals(mapOf("r:netflix" to false), Fugas.leerMarcas(Fugas.escribirMarcas(mapOf("r:netflix" to false))))
+    }
+
+    @Test
     fun sinMovimientosNoHayFugas() {
         val r = Fugas.de(emptyMap(), emptyMap(), emptyMap(), emptyList(), hoy)
         assertEquals(0, r.meses)

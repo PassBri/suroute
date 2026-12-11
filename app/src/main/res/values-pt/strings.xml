@@ -4434,7 +4434,7 @@
     <string name="tvt_inf_completo">Ciclo completo.</string>
     <string name="tvt_inf_fin">Sua expedição financeira · ciclo %1$d</string>
     <string name="fuga_aparte">Para ter em conta</string>
-    <string name="fuga_aparte_ayuda">Não são vazamentos: são os números dos seus limites, dos seus juros e do seu gasto total.</string>
+    <string name="fuga_aparte_ayuda">Não contam como vazamento. Marque a caixa se algum for: você decide.</string>
     <string name="fuga_sin">Não encontrei vazamentos no que dá para cortar.</string>
     <string name="tpl_titulo">Limites do mês</string>
     <string name="tpl_sub">O que você recebe e o que vai gastar</string>
@@ -4465,4 +4465,6 @@
     <string name="tpl_tope">Limite</string>
     <string name="tpl_vacio">Anote seus gastos e aqui verá cada bolso com sua projeção.</string>
     <string name="tpl_programar">Programar meus limites</string>
+    <string name="fuga_encontre_ayuda">Desmarque o que não for vazamento para você.</string>
+    <string name="fuga_es">É vazamento</string>
 </resources>

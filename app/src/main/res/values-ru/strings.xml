@@ -4436,7 +4436,7 @@
     <string name="tvt_inf_completo">Цикл завершён.</string>
     <string name="tvt_inf_fin">Ваша финансовая экспедиция · цикл %1$d</string>
     <string name="fuga_aparte">Стоит знать</string>
-    <string name="fuga_aparte_ayuda">Это не утечки, а цифры по вашим лимитам, процентам и общим расходам.</string>
+    <string name="fuga_aparte_ayuda">Не считаются утечками. Отметьте, если это утечка: решаете вы.</string>
     <string name="fuga_sin">В том, что можно сократить, утечек нет.</string>
     <string name="tpl_titulo">Лимиты месяца</string>
     <string name="tpl_sub">Что вы получаете и что потратите</string>
@@ -4467,4 +4467,6 @@
     <string name="tpl_tope">Лимит</string>
     <string name="tpl_vacio">Записывайте расходы, и здесь появится прогноз по каждому карману.</string>
     <string name="tpl_programar">Задать лимиты</string>
+    <string name="fuga_encontre_ayuda">Снимите отметку, если для вас это не утечка.</string>
+    <string name="fuga_es">Это утечка</string>
 </resources>

@@ -26,6 +26,7 @@ struct FugasVista: View {
                     if !fugas.isEmpty {
                         Hoja {
                             Text(L("fuga_encontre")).font(.headline)
+                            Text(L("fuga_encontre_ayuda")).font(.footnote).foregroundStyle(Tema.tintaSuave)
                             ForEach(Array(fugas.enumerated()), id: \.element.id) { i, h in
                                 if i > 0 { Divider() }
                                 fila(h)
@@ -78,7 +79,12 @@ struct FugasVista: View {
 
     private func fila(_ h: Fugas.Hallazgo) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: icono(h.tipo)).foregroundStyle(h.prioridad == "alta" ? Tema.burdeos : Tema.tintaSuave).frame(width: 22).padding(.top, 2).accessibilityHidden(true)
+            // La lista de chequeo: la persona decide qué es fuga (manda sobre la regla)
+            Button { Fugas.marcar(h.clave, !h.esFuga) } label: {
+                Image(systemName: h.esFuga ? "checkmark.square.fill" : "square").font(.title3).foregroundStyle(h.esFuga ? Tema.burdeos : Tema.tintaSuave).frame(width: 44, height: 44)
+            }
+            .buttonStyle(.plain).padding(.top, -10).padding(.leading, -10)
+            .accessibilityLabel(L("fuga_es")).accessibilityAddTraits(h.esFuga ? .isSelected : [])
             VStack(alignment: .leading, spacing: 2) {
                 Text(titulo(h)).font(.subheadline.bold())
                 Text(detalle(h)).font(.footnote)

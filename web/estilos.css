@@ -7447,3 +7447,6 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
   .tp-nom { grid-column: 1 / -1; }
   .tp-in { grid-column: 1 / -1; }
 }
+/* Detector de fugas: la casilla «Es fuga» de cada hallazgo (la persona decide) */
+.fuga-check { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px 0 0 -10px; cursor: pointer; flex: none; }
+.fuga-check input { width: 20px; height: 20px; accent-color: var(--burdeos); cursor: pointer; }

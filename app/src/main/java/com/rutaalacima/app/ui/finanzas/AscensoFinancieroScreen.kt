@@ -483,6 +483,11 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
         if (v > 0) m[k] = Math.round(v * 100) / 100.0 else m.remove(k)
         poner("fin#topes", Cuentas.escribirTopes(m))
     }
+    /** Detector de fugas: la persona marca en la lista qué es fuga y qué no (manda sobre la regla). */
+    fun marcarFuga(clave: String, esFuga: Boolean) {
+        val m = com.rutaalacima.app.domain.model.Fugas.leerMarcas(libro.value.respuestas["fin#fugasmarca"]).toMutableMap(); m[clave] = esFuga
+        poner("fin#fugasmarca", com.rutaalacima.app.domain.model.Fugas.escribirMarcas(m))
+    }
     /** Varios topes de gasto de una vez («Ajustar mis gastos»): bolsillo → tope del mes. */
     fun ponerTopes(nuevos: Map<String, Double>) {
         val m = libro.value.topes.toMutableMap(); nuevos.forEach { (c, v) -> if (v > 0) m["gas:$c"] = Math.round(v).toDouble() }
@@ -895,7 +900,7 @@ fun AscensoFinancieroScreen(inicial: String?, onBack: () -> Unit, onAprende: () 
                         NivelCuentas.HitosN -> item(key = "hitos-solo") { HitosBalance(libro, plata, vm) }
                         NivelCuentas.NegocioN -> item(key = "negocio-solo") { NegocioPantalla(libro, plata, vm) }
                         NivelCuentas.FasesN -> item(key = "fases-solo") { FasesFinPantalla(libro, plata, vm, ir) }
-                        NivelCuentas.FugasN -> item(key = "fugas-solo") { FugasPantalla(libro, plata) { ir(NivelCuentas.TopesN) } }
+                        NivelCuentas.FugasN -> item(key = "fugas-solo") { FugasPantalla(libro, plata, vm::marcarFuga) { ir(NivelCuentas.TopesN) } }
                         NivelCuentas.TopesN -> item(key = "topes-solo") { TopesPlanPantalla(libro, plata, vm) }
                         NivelCuentas.Plan90N -> item(key = "plan90-solo") { Plan90Pantalla(libro, plata, vm) }
                         NivelCuentas.EsperaN -> item(key = "espera-solo") { EsperaPantalla(libro, plata, vm) }

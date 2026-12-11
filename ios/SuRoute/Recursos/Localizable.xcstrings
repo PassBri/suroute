@@ -191547,73 +191547,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "ليست تسربات: إنها أرقام حدودك وفوائدك وإنفاقك الكلي."
+      "value": "لا تُحسب تسربات. ضع علامة إن كان أحدها كذلك: القرار لك."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Das sind keine Lecks, sondern die Zahlen zu deinen Grenzen, Zinsen und Gesamtausgaben."
+      "value": "Zählen nicht als Leck. Hak an, wenn doch: du entscheidest."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "These aren't leaks: they're the figures for your limits, your interest and your total spending."
+      "value": "These don't count as leaks. Tick the box if one of them is: you decide."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "No son fugas: son las cifras de tus topes, tus intereses y tu gasto total."
+      "value": "No cuentan como fuga. Marca la casilla si alguno sí lo es: tú decides."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ce ne sont pas des fuites : ce sont les chiffres de tes plafonds, de tes intérêts et de tes dépenses totales."
+      "value": "Ils ne comptent pas comme fuites. Coche la case si l'un l'est : c'est toi qui décides."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "ये रिसाव नहीं हैं: ये आपकी सीमाओं, ब्याज और कुल ख़र्च के आँकड़े हैं।"
+      "value": "ये रिसाव नहीं गिने जाते। अगर कोई है तो निशान लगाएँ: फ़ैसला आपका।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Non sono perdite: sono le cifre dei tuoi tetti, degli interessi e della spesa totale."
+      "value": "Non contano come perdite. Spunta la casella se una lo è: decidi tu."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "これは漏れではなく、上限・利息・支出総額の数字です。"
+      "value": "これは漏れに数えません。漏れならチェックを：決めるのはあなたです。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "누수가 아니라 한도, 이자, 총지출 숫자예요."
+      "value": "누수로 세지 않아요. 누수라면 체크하세요: 결정은 당신이 해요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Não são vazamentos: são os números dos seus limites, dos seus juros e do seu gasto total."
+      "value": "Não contam como vazamento. Marque a caixa se algum for: você decide."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Это не утечки, а цифры по вашим лимитам, процентам и общим расходам."
+      "value": "Не считаются утечками. Отметьте, если это утечка: решаете вы."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "这些不是漏财，而是你的上限、利息和总支出的数字。"
+      "value": "这些不算漏财。若其中有漏财，请勾选：由你决定。"
      }
     }
    }
@@ -192615,6 +192615,160 @@
      "stringUnit": {
       "state": "translated",
       "value": "发现的问题"
+     }
+    }
+   }
+  },
+  "fuga_encontre_ayuda": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أزل العلامة عمّا ليس تسربًا بالنسبة لك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Entferne den Haken, wenn es für dich kein Leck ist."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Untick any that isn't a leak for you."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quita la marca si alguno no es una fuga para ti."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Décoche ce qui n'est pas une fuite pour toi."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "जो आपके लिए रिसाव नहीं, उसका निशान हटाएँ।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Togli la spunta se per te non è una perdita."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "あなたにとって漏れでなければチェックを外して。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "누수가 아니면 체크를 해제하세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Desmarque o que não for vazamento para você."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Снимите отметку, если для вас это не утечка."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "若对你不是漏财，取消勾选。"
+     }
+    }
+   }
+  },
+  "fuga_es": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تسرّب"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ist ein Leck"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "It's a leak"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Es fuga"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "C'est une fuite"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "रिसाव है"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "È una perdita"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "漏れ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "누수"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "É vazamento"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Это утечка"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "是漏财"
      }
     }
    }

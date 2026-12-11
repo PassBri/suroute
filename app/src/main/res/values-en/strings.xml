@@ -4434,7 +4434,7 @@
     <string name="tvt_inf_completo">Cycle complete.</string>
     <string name="tvt_inf_fin">Your financial expedition · cycle %1$d</string>
     <string name="fuga_aparte">Worth knowing</string>
-    <string name="fuga_aparte_ayuda">These aren\'t leaks: they\'re the figures for your limits, your interest and your total spending.</string>
+    <string name="fuga_aparte_ayuda">These don\'t count as leaks. Tick the box if one of them is: you decide.</string>
     <string name="fuga_sin">I found no leaks in what can be cut.</string>
     <string name="tpl_titulo">Monthly limits</string>
     <string name="tpl_sub">What you receive and what you\'ll spend</string>
@@ -4465,4 +4465,6 @@
     <string name="tpl_tope">Limit</string>
     <string name="tpl_vacio">Record your expenses and you\'ll see each pocket with its projection here.</string>
     <string name="tpl_programar">Set my limits</string>
+    <string name="fuga_encontre_ayuda">Untick any that isn\'t a leak for you.</string>
+    <string name="fuga_es">It\'s a leak</string>
 </resources>

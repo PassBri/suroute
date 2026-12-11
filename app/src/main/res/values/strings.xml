@@ -4443,7 +4443,7 @@
     <string name="tvt_inf_completo">Ciclo completo.</string>
     <string name="tvt_inf_fin">Tu expedición financiera · ciclo %1$d</string>
     <string name="fuga_aparte">Para tener en cuenta</string>
-    <string name="fuga_aparte_ayuda">No son fugas: son las cifras de tus topes, tus intereses y tu gasto total.</string>
+    <string name="fuga_aparte_ayuda">No cuentan como fuga. Marca la casilla si alguno sí lo es: tú decides.</string>
     <string name="fuga_sin">No encontré fugas en lo que se puede recortar.</string>
     <string name="tpl_titulo">Topes del mes</string>
     <string name="tpl_sub">Lo que recibes y lo que vas a gastar</string>
@@ -4474,4 +4474,6 @@
     <string name="tpl_tope">Tope</string>
     <string name="tpl_vacio">Anota tus gastos y aquí verás cada bolsillo con su proyección.</string>
     <string name="tpl_programar">Programar mis topes</string>
+    <string name="fuga_encontre_ayuda">Quita la marca si alguno no es una fuga para ti.</string>
+    <string name="fuga_es">Es fuga</string>
 </resources>

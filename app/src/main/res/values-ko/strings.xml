@@ -4434,7 +4434,7 @@
     <string name="tvt_inf_completo">주기 완료.</string>
     <string name="tvt_inf_fin">나의 재정 원정 · %1$d주기</string>
     <string name="fuga_aparte">참고할 것</string>
-    <string name="fuga_aparte_ayuda">누수가 아니라 한도, 이자, 총지출 숫자예요.</string>
+    <string name="fuga_aparte_ayuda">누수로 세지 않아요. 누수라면 체크하세요: 결정은 당신이 해요.</string>
     <string name="fuga_sin">줄일 수 있는 지출에서 누수를 찾지 못했어요.</string>
     <string name="tpl_titulo">이달 한도</string>
     <string name="tpl_sub">받는 돈과 쓸 돈</string>
@@ -4465,4 +4465,6 @@
     <string name="tpl_tope">한도</string>
     <string name="tpl_vacio">지출을 기록하면 여기서 주머니별 예상을 볼 수 있어요.</string>
     <string name="tpl_programar">한도 설정하기</string>
+    <string name="fuga_encontre_ayuda">누수가 아니면 체크를 해제하세요.</string>
+    <string name="fuga_es">누수</string>
 </resources>

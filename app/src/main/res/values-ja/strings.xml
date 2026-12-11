@@ -4434,7 +4434,7 @@
     <string name="tvt_inf_completo">サイクル完了。</string>
     <string name="tvt_inf_fin">あなたのお金の遠征 · サイクル %1$d</string>
     <string name="fuga_aparte">知っておきたいこと</string>
-    <string name="fuga_aparte_ayuda">これは漏れではなく、上限・利息・支出総額の数字です。</string>
+    <string name="fuga_aparte_ayuda">これは漏れに数えません。漏れならチェックを：決めるのはあなたです。</string>
     <string name="fuga_sin">削れる支出に漏れは見つかりません。</string>
     <string name="tpl_titulo">今月の上限</string>
     <string name="tpl_sub">受け取る額と使う予定の額</string>
@@ -4465,4 +4465,6 @@
     <string name="tpl_tope">上限</string>
     <string name="tpl_vacio">支出を記録すると、ここに各ポケットの見込みが表示されます。</string>
     <string name="tpl_programar">上限を設定する</string>
+    <string name="fuga_encontre_ayuda">あなたにとって漏れでなければチェックを外して。</string>
+    <string name="fuga_es">漏れ</string>
 </resources>

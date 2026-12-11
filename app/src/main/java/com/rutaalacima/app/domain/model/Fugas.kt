@@ -25,9 +25,26 @@ object Fugas {
     ) {
         var prioridad: String = "baja"; internal set
         val anual get() = if (unaVez) mensual else mensual * 12
-        /** Topes, intereses y estilo de vida no son fugas: van aparte y no suman al total. */
-        val aparte get() = tipo == Tipo.TOPE || tipo == Tipo.INTERES || tipo == Tipo.ESTILO
+        /** Un pago que se repite pero que por su nombre o su bolsillo es esencial u obligatorio (arriendo, mercado…). */
+        var excluido: Boolean = false; internal set
+        /** Si cuenta como fuga: lo que la persona marcó en la lista o, si no marcó nada, la regla (topes, intereses,
+         *  estilo de vida y lo esencial no cuentan). Lo que no es fuga va aparte y no suma al total. */
+        var esFuga: Boolean = true; internal set
+        val aparte get() = !esFuga
+        /** La llave con que se guarda lo que la persona marcó (igual en la web y el iPhone). */
+        val clave get() = when (tipo) {
+            Tipo.SUSCRIPCION, Tipo.RECURRENTE -> "r:" + norm(nombre).ifEmpty { cat }
+            Tipo.TOPE -> "t:$cat"; Tipo.ALZA -> "a:$cat"; Tipo.INTERES -> "i:" + (deuda ?: norm(nombre))
+            Tipo.HORMIGA -> "h"; Tipo.COMISION -> "c"; Tipo.ESTILO -> "e"
+            Tipo.DUPLICADO -> "d:$fecha:" + norm(nombre).ifEmpty { cat }
+        }
     }
+
+    /** Lo que la persona marcó como fuga (true) o como no fuga (false), por la llave de cada hallazgo (fin#fugasmarca). */
+    fun leerMarcas(v: String?): Map<String, Boolean> = if (v.isNullOrBlank()) emptyMap() else runCatching {
+        kotlinx.serialization.json.Json.decodeFromString(kotlinx.serialization.serializer<Map<String, Boolean>>(), v)
+    }.getOrDefault(emptyMap())
+    fun escribirMarcas(m: Map<String, Boolean>): String = if (m.isEmpty()) "" else kotlinx.serialization.json.Json.encodeToString(kotlinx.serialization.serializer<Map<String, Boolean>>(), m)
 
     data class Resultado(val hallazgos: List<Hallazgo>, val mensual: Double, val ingMes: Double, val meses: Int, val umbral: Double) {
         val anual get() = mensual * 12
@@ -45,7 +62,7 @@ object Fugas {
     private data class G(val x: Cuentas.Mov, val f: String) { val ym = f.take(7); val llave = x.id + f }
 
     fun de(dias: Map<String, List<Cuentas.Mov>>, propias: Map<String, List<Cuentas.Propia>>, topes: Map<String, Double>,
-           deudas: List<Deudas.Hoy>, hoy: LocalDate = LocalDate.now()): Resultado {
+           deudas: List<Deudas.Hoy>, hoy: LocalDate = LocalDate.now(), marcas: Map<String, Boolean> = emptyMap()): Resultado {
         val meses = listOf(2L, 1L, 0L).map { hoy.withDayOfMonth(1).minusMonths(it).toString().take(7) }
         val mesHoy = meses[2]; val hoyS = hoy.toString()
         val movs = dias.filterKeys { it.take(7) in meses && it <= hoyS }.flatMap { (f, xs) -> xs.filter { !it.prog }.map { G(it, f) } }
@@ -74,7 +91,8 @@ object Fugas {
 
         // 3. Recurrentes y suscripciones: el mismo gasto 1 o 2 veces al mes, en 2 o más meses, con monto parecido (±20 %)
         val grupos = linkedMapOf<String, MutableList<G>>()
-        gastos.filter { it.llave !in usados && recortable(it) }.forEach { g ->
+        // (también lo esencial, marcado como excluido: la persona puede decidir en la lista que sí es fuga)
+        gastos.filter { it.llave !in usados }.forEach { g ->
             val k = norm(g.x.n).takeIf { it.isNotEmpty() }?.let { "n:$it" } ?: if (g.x.c == "suscripciones") "cat:suscripciones" else null
             if (k != null) grupos.getOrPut(k) { mutableListOf() } += g
         }
@@ -88,6 +106,7 @@ object Fugas {
             xs.forEach { usados += it.llave }
             val sus = xs.any { it.x.c == "suscripciones" || it.x.fx != null }
             out += Hallazgo(if (sus) Tipo.SUSCRIPCION else Tipo.RECURRENTE, xs[0].x.n.trim(), xs[0].x.c, prom, if (porMes.size == 3) "alta" else "media", veces = porMes.size)
+                .also { h -> h.excluido = xs.none { recortable(it) } }
         }
 
         // 4. Posibles duplicados: mismo día, mismo monto y mismo nombre o bolsillo (se recupera una sola vez)
@@ -127,6 +146,9 @@ object Fugas {
             val i = d.actual * Deudas.tasaMes(d.deuda.tasa)
             if (i >= 1000) out += Hallazgo(Tipo.INTERES, d.deuda.nombre, "", i, "alta", tasa = d.deuda.tasa, deuda = d.deuda.id)
         }
+
+        // Qué cuenta como fuga: lo que la persona marcó manda sobre la regla
+        out.forEach { x -> x.esFuga = marcas[x.clave] ?: (!x.excluido && x.tipo != Tipo.TOPE && x.tipo != Tipo.INTERES && x.tipo != Tipo.ESTILO) }
 
         // Prioridad: el peso al año frente al ingreso del año
         val base = (ingMes * 12).takeIf { it > 0 } ?: 1.0

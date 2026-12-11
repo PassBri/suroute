@@ -4434,7 +4434,7 @@
     <string name="tvt_inf_completo">Ciclo completo.</string>
     <string name="tvt_inf_fin">La tua spedizione finanziaria · ciclo %1$d</string>
     <string name="fuga_aparte">Da tenere presente</string>
-    <string name="fuga_aparte_ayuda">Non sono perdite: sono le cifre dei tuoi tetti, degli interessi e della spesa totale.</string>
+    <string name="fuga_aparte_ayuda">Non contano come perdite. Spunta la casella se una lo è: decidi tu.</string>
     <string name="fuga_sin">Nessuna perdita in ciò che si può tagliare.</string>
     <string name="tpl_titulo">Tetti del mese</string>
     <string name="tpl_sub">Ciò che ricevi e ciò che spenderai</string>
@@ -4465,4 +4465,6 @@
     <string name="tpl_tope">Tetto</string>
     <string name="tpl_vacio">Annota le spese e qui vedrai ogni tasca con la sua proiezione.</string>
     <string name="tpl_programar">Programma i miei tetti</string>
+    <string name="fuga_encontre_ayuda">Togli la spunta se per te non è una perdita.</string>
+    <string name="fuga_es">È una perdita</string>
 </resources>
