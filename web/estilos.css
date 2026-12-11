@@ -7341,3 +7341,82 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .ff-herrs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .ff-herr { font: inherit; font-size: 13px; border: 1px solid var(--linea); background: var(--hoja); color: var(--tinta); border-radius: 999px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
 @media (hover: hover) and (pointer: fine) { .ff-herr:hover { border-color: var(--burdeos); } }
+
+/* Motor transversal de fases (74-tvt.js): Brújula, Mi ruta y Mi día */
+.tvt-linea { display: inline-flex; gap: 3px; flex: 0 0 auto; }
+.tvt-linea i { width: 10px; height: 5px; border-radius: 3px; background: var(--linea); }
+.tvt-linea i.ok { background: var(--ok); }
+.tvt-linea i.ahora { background: var(--burdeos); }
+.tvt-linea i.sug { outline: 1.5px solid var(--oro); outline-offset: 1px; }
+.tvt-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--tinta-suave); }
+.tvt-chip b { font-weight: 600; color: var(--tinta); }
+.tvt-camp { border: 0; background: none; padding: 4px 0; margin: 2px 0 4px; cursor: pointer; font: inherit; text-align: left; min-height: 32px; }
+.tvt-camp-panel { margin: 4px 0 8px; }
+.tvt-panel { border: 1px solid var(--linea); border-radius: var(--md-shape-md); background: var(--hoja); }
+.tvt-panel > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; min-height: 48px; }
+.tvt-panel > summary::-webkit-details-marker { display: none; }
+.tvt-sum { flex: 1; display: grid; gap: 1px; }
+.tvt-sum small { font-size: 12px; color: var(--tinta-suave); }
+.tvt-sum b { font-size: 15px; }
+.tvt-sum span { font-size: 13px; color: var(--tinta-suave); }
+.tvt-panel[open] > summary { border-bottom: 1px solid var(--linea); }
+.tvt-fases { list-style: none; margin: 0; padding: 12px 14px 4px; display: grid; gap: 10px; }
+.tvt-fases li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; }
+.tvt-fases .n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; border: 2px solid var(--linea); color: var(--tinta-suave); }
+.tvt-fases .n svg { width: 14px; height: 14px; }
+.tvt-fases li.ok .n { background: var(--ok); border-color: var(--ok); color: #fff; }
+.tvt-fases li.ahora .n { border-color: var(--burdeos); color: var(--burdeos); }
+.tvt-fases li div { display: grid; gap: 1px; }
+.tvt-fases small { font-size: 12.5px; color: var(--tinta-suave); }
+.tvt-fases small.ev { color: var(--tinta); }
+.tvt-elegir, .tvt-textos { padding: 8px 14px; }
+.tvt-elegir p { margin: 0 0 8px; font-size: 13px; }
+.tvt-hist { padding: 0 14px 12px; margin: 0; color: var(--tinta-suave); }
+.tvt-jornada { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 12px; }
+.tvt-mom { display: grid; gap: 4px; justify-items: start; text-align: left; font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--linea); background: var(--hoja); border-radius: var(--md-shape-md); padding: 10px 12px; min-height: 48px; }
+.tvt-mom.ahora { border-color: var(--burdeos); box-shadow: inset 0 0 0 1px var(--burdeos); }
+.tvt-mom b { font-size: 14px; }
+.tvt-mom span { display: flex; gap: 3px; }
+.tvt-mom span i { width: 14px; height: 5px; border-radius: 3px; background: var(--linea); }
+.tvt-mom span i.ok { background: var(--ok); } .tvt-mom span i.ahora { background: var(--burdeos); }
+.tvt-mom small { font-size: 11.5px; color: var(--tinta-suave); line-height: 1.3; }
+.tvt-jor-txt { grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--tinta-suave); }
+@media (max-width: 420px) { .tvt-mom small { display: none; } }
+.md-tvt { margin: 12px 0 4px; }
+.md-tvt { margin: 12px 0 4px; }
+
+/* Las 7 fases del Viaje Transformativo con su color (riel de Ascenso financiero, cintas y expedición) */
+:root { --fase-1: #2F6F7A; --fase-2: #4A5E7A; --fase-3: #3E7A5A; --fase-4: #8F6214; --fase-5: #8E3B26; --fase-6: #6A4A7E; --fase-7: #5A666B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fase-1: #7FC1CB; --fase-2: #9EB2CF; --fase-3: #8CC7A2; --fase-4: #E2B66A; --fase-5: #E8A493; --fase-6: #C9AEDB; --fase-7: #A9B4B9; } }
+:root[data-theme="dark"] { --fase-1: #7FC1CB; --fase-2: #9EB2CF; --fase-3: #8CC7A2; --fase-4: #E2B66A; --fase-5: #E8A493; --fase-6: #C9AEDB; --fase-7: #A9B4B9; }
+.fb-fase { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0 6px; position: relative; }
+.fb-fase::before { content: ""; position: absolute; left: 50%; top: 26px; bottom: 6px; width: 46px; transform: translateX(-50%); border-radius: 24px;
+  background: color-mix(in srgb, var(--fc) 7%, transparent); z-index: 0; }
+.fb-fase > * { position: relative; z-index: 1; }
+.fb-fase .fb-r { color: var(--fc); }
+.fb-fase .fb-r[aria-pressed="true"] { background: color-mix(in srgb, var(--fc) 18%, var(--hoja)); }
+.fb-fase-n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; padding: 0; font: 600 12px/1 var(--font, inherit);
+  border: 2px solid var(--fc); color: var(--fc); background: var(--hoja); cursor: pointer; margin-bottom: 2px; font-variant-numeric: tabular-nums; }
+.fb-fase.ahora .fb-fase-n { background: var(--fc); color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--fc) 25%, transparent); }
+:root[data-theme="dark"] .fb-fase.ahora .fb-fase-n { color: #10151a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fb-fase.ahora .fb-fase-n { color: #10151a; } }
+/* Las fases con su color en la expedición, las cintas y las herramientas */
+.fin-fase:nth-child(1) { --fc: var(--fase-1); } .fin-fase:nth-child(2) { --fc: var(--fase-2); } .fin-fase:nth-child(3) { --fc: var(--fase-3); }
+.fin-fase:nth-child(4) { --fc: var(--fase-4); } .fin-fase:nth-child(5) { --fc: var(--fase-5); } .fin-fase:nth-child(6) { --fc: var(--fase-6); } .fin-fase:nth-child(7) { --fc: var(--fase-7); }
+.fin-fase .num { border-color: var(--fc); color: var(--fc); }
+.fin-fase.hecha .num, .fin-fase.ahora .num { background: var(--fc); color: #fff; border-color: var(--fc); }
+.fin-fase b { color: var(--fc); }
+.ff-herr { border-color: color-mix(in srgb, var(--fc, var(--linea)) 45%, var(--linea)); }
+.cinta-fases .cf-puntos i:nth-child(1) { --fc: var(--fase-1); } .cinta-fases .cf-puntos i:nth-child(2) { --fc: var(--fase-2); } .cinta-fases .cf-puntos i:nth-child(3) { --fc: var(--fase-3); }
+.cinta-fases .cf-puntos i:nth-child(4) { --fc: var(--fase-4); } .cinta-fases .cf-puntos i:nth-child(5) { --fc: var(--fase-5); } .cinta-fases .cf-puntos i:nth-child(6) { --fc: var(--fase-6); } .cinta-fases .cf-puntos i:nth-child(7) { --fc: var(--fase-7); }
+.cinta-fases .cf-puntos i.ok { background: color-mix(in srgb, var(--fc) 55%, var(--hoja)); }
+.cinta-fases .cf-puntos i.ahora { background: var(--fc); height: 8px; }
+.tvt-linea i:nth-child(1) { --fc: var(--fase-1); } .tvt-linea i:nth-child(2) { --fc: var(--fase-2); } .tvt-linea i:nth-child(3) { --fc: var(--fase-3); }
+.tvt-linea i:nth-child(4) { --fc: var(--fase-4); } .tvt-linea i:nth-child(5) { --fc: var(--fase-5); } .tvt-linea i:nth-child(6) { --fc: var(--fase-6); } .tvt-linea i:nth-child(7) { --fc: var(--fase-7); }
+.tvt-linea i.ok { background: color-mix(in srgb, var(--fc) 55%, var(--hoja)); }
+.tvt-linea i.ahora { background: var(--fc); }
+@media (max-width: 900px) {
+  #detalle.con-fin .fb-fase { flex-direction: row; padding: 0 4px 0 0; gap: 2px; }
+  #detalle.con-fin .fb-fase::before { left: 26px; right: 0; top: 50%; bottom: auto; width: auto; height: 46px; transform: translateY(-50%); }
+  #detalle.con-fin .fb-fase-n { margin: 0 2px 0 0; }
+}

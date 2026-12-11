@@ -177,11 +177,25 @@ function fbResPanel(datos, aVer) {
 ACC.fbResMes = (_, d) => { const s = fbResMes(fbDatos()), [a, m] = s.ym.split("-").map(Number), f = new Date(a, m - 1 + Number(d), 1);
   const ym = `${f.getFullYear()}-${pad2(f.getMonth() + 1)}`; if (ym > iso(hoyFecha()).slice(0, 7)) return; estado.fbResMes = ym; fbRepintar(); };
 
+/**
+ * Las herramientas del riel agrupadas por las 7 fases del Viaje Transformativo (igual que en las apps): cada fase con su
+ * número y su color, y la fase en la que va la persona resaltada. Así se sigue el método en todo el módulo.
+ */
+const FB_FASES = [["Orientación", ["salud"]], ["Preparación", ["fijos", "metasfin", "fugas"]], ["Travesía", ["HOY", "espera"]],
+  ["Ascenso", ["deudas", "plan90", "patrimonio"]], ["Culminación", ["hitos"]], ["Contemplación", ["grafica"]], ["Descenso", ["fases"]]];
+function fbFases(v, ATJ, btn) {
+  const actual = window.fasesFin ? fasesFin().actual : -1, hoyS = `d:${iso(hoyFecha())}`;
+  return FB_FASES.map(([nombre, ks], i) => `<div class="fb-fase${i === actual ? " ahora" : ""}" style="--fc:var(--fase-${i + 1})" role="group" aria-label="Fase ${i + 1} de 7: ${nombre}">
+      <button type="button" class="fb-fase-n" data-sel="fases" aria-label="Fase ${i + 1} de 7: ${nombre}${i === actual ? " · tu fase de ahora" : ""}">${i + 1}</button>
+      ${ks.map(k => { const [sel, ic2, t] = ATJ[k === "HOY" ? hoyS : k]; return btn(`data-sel="${sel}"`, ic2, `${t} · ${nombre}`, v === sel); }).join("")}</div>`).join("");
+}
+
 function fbBarra() {
   const hoy = hoyFecha(), aHoy = hoy.getFullYear(), mHoy = hoy.getMonth() + 1, l = fbLugar(), ver = fbVer(), a = ver.a, m = ver.m;
   const v = String(estado.sel || ""), arriba = fbArriba(), datos = fbDatos();
   const ATAJOS = [["b", "plata", "Balance general"], ["fijos", "repetir", "Mis cuentas fijas"], ["deudas", "deuda", "Deudas"], ["metasfin", "alcancia", "Metas financieras"], ["hitos", "bandera", "Mis hitos"], ["negocio", "bolsa", "Mi negocio"],
-    ["salud", "salud", "Salud financiera"], ["grafica", "grafica", "Gráfica del ascenso"], ["patrimonio", "flechasVert", "Activos y pasivos"]];
+    ["salud", "salud", "Salud financiera"], ["grafica", "grafica", "Gráfica del ascenso"], ["patrimonio", "flechasVert", "Activos y pasivos"],
+    ["fugas", "buscar", "Detector de fugas"], [`d:${iso(hoyFecha())}`, "mas", "Anotar hoy"], ["espera", "reloj", "Lista de espera"], ["plan90", "ruta", "Plan de 90 días"], ["fases", "cumbre", "Tu expedición financiera"]];
   const donde = l.d ? `${l.d} ${MES_CORTO[l.m - 1]} ${l.a}` : l.m ? `${mayus(MESES[l.m - 1])} ${l.a}` : l.a ? String(l.a) : ATAJOS.find(x => x[0] === v)?.[2] || "Ascenso financiero";
   let meses = "";
   for (let k = 1; k <= 12; k++) {
@@ -212,9 +226,9 @@ function fbBarra() {
       ${btn('data-acc="fbPestana" data-arg="cal"', "calendario", "Calendario", panel === "cal")}
       ${btn('data-acc="fbPestana" data-arg="resumen"', "lista", "Resumen del mes", panel === "resumen")}
       ${sep}
-      ${atj("b")}${atj("grafica")}${atj("salud")}
+      ${atj("b")}${atj("negocio")}
       ${sep}
-      ${atj("fijos")}${atj("metasfin")}${atj("hitos")}${atj("deudas")}${atj("patrimonio")}${atj("negocio")}
+      ${fbFases(v, ATJ, btn)}
       ${sep}
       ${btn(`data-acc="ascDeshacer" ${HIST.atras.length ? "" : "disabled"}`, "deshacer", "Deshacer (Ctrl+Z)")}
       ${btn(`data-acc="ascRehacer" ${HIST.adelante.length ? "" : "disabled"}`, "rehacer", "Rehacer (Ctrl+Shift+Z)")}
