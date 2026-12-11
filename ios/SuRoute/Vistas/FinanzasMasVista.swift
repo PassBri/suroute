@@ -1,74 +1,107 @@
 import SwiftUI
 
-/// Las entradas a lo demás del Ascenso financiero (debajo del mes a mes).
+/// Las entradas a lo demás del Ascenso financiero (debajo del mes a mes), agrupadas por las 7 fases del Viaje
+/// Transformativo, cada una con su número y su color (igual que el riel de la web y de Android). La fase en la que va
+/// la persona se resalta: así sigue el método en todo el módulo.
 struct EntradasFinanzas: View {
     @Environment(Almacen.self) private var a
     var body: some View {
         let _ = a.version
         let todos = Libro.todos()
         let metas = MetasFin.hoy(todos), deudas = Deudas.hoy(todos), fijos = Fijos.activosHoy, activos = Patrimonio.lista()
-        Hoja {
-            // Las siete fases del Viaje Transformativo
-            NavigationLink { FasesFinVista() } label: {
-                let f = FasesFin.estado(a)
-                Entrada(icono: "flag", titulo: L("ff_titulo"), sub: L("ff_resumen", f.ciclo, f.actual + 1, L("ff_n_" + FasesFin.codigos[f.actual])))
+        let f = FasesFin.estado(a)
+        VStack(spacing: 12) {
+            Hoja {
+                NavigationLink { FasesFinVista() } label: {
+                    Entrada(icono: "flag", titulo: L("ff_titulo"), sub: L("ff_resumen", f.ciclo, f.actual + 1, L("ff_n_" + FasesFin.codigos[f.actual])), color: Tema.fase(f.actual))
+                }
             }
-            Divider()
-            // Lista de espera: la regla de oro contra las compras por impulso
-            NavigationLink { EsperaVista() } label: {
-                let n = Espera.listas, v = Espera.vivas.count
-                Entrada(icono: "hourglass", titulo: L("es_titulo"), sub: n > 0 ? L("es_listas", n) : v > 0 ? L("es_en_espera_n", v) : L("es_sub"))
+            fase(0, f.actual) {
+                NavigationLink { SaludFinVista() } label: {
+                    let s = SaludFin.de(a, anio: nil)
+                    Entrada(icono: "heart.text.square", titulo: L("cu_salud"), sub: s.isf.map { "ISF \($0) · " + L("cu_salud_sub", s.indicadores.filter { $0.estado == .ok }.count, s.indicadores.count) } ?? L("cu_isf_escala"), color: Tema.fase(0))
+                }
             }
-            Divider()
-            // Plan de recuperación de 90 días
-            NavigationLink { Plan90Vista() } label: {
-                let p9 = Plan90.datos()
-                Entrada(icono: "chart.line.uptrend.xyaxis", titulo: L("p9_titulo"), sub: p9.map { L("p9_hechas", Plan90.hechas($0), $0.acciones.count) } ?? L("p9_sub"))
+            fase(1, f.actual) {
+                NavigationLink { FijosVista() } label: {
+                    Entrada(icono: "repeat", titulo: L("cu_fijos_titulo"), sub: fijos.isEmpty ? L("cu_fijos_sub") : fijos.prefix(3).map { $0.n.isEmpty ? (TipoMov(rawValue: $0.t) ?? .gas).nombreCat($0.c) : $0.n }.joined(separator: " · "), color: Tema.fase(1))
+                }
+                Divider()
+                NavigationLink { MetasFinVista() } label: {
+                    Entrada(icono: "target", titulo: L("mf_titulo"), sub: metas.isEmpty ? L("mf_vacio_corto")
+                            : L("mf_resumen", metas.count, Plata.texto(metas.reduce(0) { $0 + $1.ahorrado }), Plata.texto(metas.reduce(0) { $0 + $1.meta.objetivo })), color: Tema.fase(1))
+                }
+                Divider()
+                NavigationLink { FugasVista() } label: {
+                    let fu = Fugas.de()
+                    Entrada(icono: "magnifyingglass", titulo: L("fuga_titulo"), sub: fu.hallazgos.isEmpty ? L("fuga_sub") : L("fuga_recuperar", Plata.texto(fu.mensual.rounded())), color: Tema.fase(1))
+                }
             }
-            Divider()
-            // Detector de fugas: dónde se escapa el dinero
-            NavigationLink { FugasVista() } label: {
-                let fu = Fugas.de()
-                Entrada(icono: "magnifyingglass", titulo: L("fuga_titulo"), sub: fu.hallazgos.isEmpty ? L("fuga_sub") : L("fuga_recuperar", Plata.texto(fu.mensual.rounded())))
+            fase(2, f.actual) {
+                NavigationLink(value: RutaFin.dia(Fecha.iso())) { Entrada(icono: "plus.circle", titulo: L("cu_hoy"), sub: L("ff_d_TRAVESIA"), color: Tema.fase(2)) }
+                Divider()
+                NavigationLink { EsperaVista() } label: {
+                    let n = Espera.listas, v = Espera.vivas.count
+                    Entrada(icono: "hourglass", titulo: L("es_titulo"), sub: n > 0 ? L("es_listas", n) : v > 0 ? L("es_en_espera_n", v) : L("es_sub"), color: Tema.fase(2))
+                }
             }
-            Divider()
-            NavigationLink { GraficaVista() } label: { Entrada(icono: "chart.xyaxis.line", titulo: L("gr_titulo"), sub: L("gr_acceso_sub")) }
-            Divider()
-            NavigationLink { InformeVista() } label: { Entrada(icono: "arrow.down.circle", titulo: L("cu_informe_titulo"), sub: InformeFin.t("dlgAyuda")) }
-            Divider()
-            NavigationLink { SaludFinVista() } label: {
-                let s = SaludFin.de(a, anio: nil)
-                Entrada(icono: "heart.text.square", titulo: L("cu_salud"), sub: s.isf.map { "ISF \($0) · " + L("cu_salud_sub", s.indicadores.filter { $0.estado == .ok }.count, s.indicadores.count) } ?? L("cu_isf_escala"))
+            fase(3, f.actual) {
+                NavigationLink { DeudasVista() } label: {
+                    let total = deudas.reduce(0) { $0 + $1.actual }
+                    Entrada(icono: "link", titulo: L("cu_deudas"), sub: deudas.isEmpty ? L("cu_deudas_vacio") : (total <= 0.005 ? L("cu_sin_deudas_ya") : L("cu_debes_hoy") + " " + Plata.texto(total)), color: Tema.fase(3))
+                }
+                Divider()
+                NavigationLink { Plan90Vista() } label: {
+                    let p9 = Plan90.datos()
+                    Entrada(icono: "chart.line.uptrend.xyaxis", titulo: L("p9_titulo"), sub: p9.map { L("p9_hechas", Plan90.hechas($0), $0.acciones.count) } ?? L("p9_sub"), color: Tema.fase(3))
+                }
+                Divider()
+                NavigationLink { PatrimonioVista() } label: {
+                    let neto = activos.reduce(0) { $0 + $1.valor } + (Patrimonio.libroSuma(activos) ? Movs.construido() : 0) - deudas.reduce(0) { $0 + $1.actual }
+                    Entrada(icono: "building.columns", titulo: L("cu_patrimonio_titulo"), sub: L("cu_c_neto") + " " + Plata.texto(neto), color: Tema.fase(3))
+                }
             }
-            Divider()
-            NavigationLink { FijosVista() } label: {
-                Entrada(icono: "repeat", titulo: L("cu_fijos_titulo"), sub: fijos.isEmpty ? L("cu_fijos_sub") : fijos.prefix(3).map { $0.n.isEmpty ? (TipoMov(rawValue: $0.t) ?? .gas).nombreCat($0.c) : $0.n }.joined(separator: " · "))
+            fase(4, f.actual) {
+                NavigationLink { MetasFinVista() } label: {
+                    Entrada(icono: "flag.checkered", titulo: L("ff_h_logradas"), sub: L("ff_d_CULMINACION"), color: Tema.fase(4))
+                }
             }
-            Divider()
-            NavigationLink { MetasFinVista() } label: {
-                Entrada(icono: "target", titulo: L("mf_titulo"), sub: metas.isEmpty ? L("mf_vacio_corto")
-                        : L("mf_resumen", metas.count, Plata.texto(metas.reduce(0) { $0 + $1.ahorrado }), Plata.texto(metas.reduce(0) { $0 + $1.meta.objetivo })))
+            fase(5, f.actual) {
+                NavigationLink { GraficaVista() } label: { Entrada(icono: "chart.xyaxis.line", titulo: L("gr_titulo"), sub: L("gr_acceso_sub"), color: Tema.fase(5)) }
+                Divider()
+                NavigationLink { InformeVista() } label: { Entrada(icono: "arrow.down.circle", titulo: L("cu_informe_titulo"), sub: InformeFin.t("dlgAyuda"), color: Tema.fase(5)) }
             }
-            Divider()
-            NavigationLink { DeudasVista() } label: {
-                let total = deudas.reduce(0) { $0 + $1.actual }
-                Entrada(icono: "link", titulo: L("cu_deudas"), sub: deudas.isEmpty ? L("cu_deudas_vacio") : (total <= 0.005 ? L("cu_sin_deudas_ya") : L("cu_debes_hoy") + " " + Plata.texto(total)))
-            }
-            Divider()
-            NavigationLink { PatrimonioVista() } label: {
-                let neto = activos.reduce(0) { $0 + $1.valor } + (Patrimonio.libroSuma(activos) ? Movs.construido() : 0) - deudas.reduce(0) { $0 + $1.actual }
-                Entrada(icono: "building.columns", titulo: L("cu_patrimonio_titulo"), sub: L("cu_c_neto") + " " + Plata.texto(neto))
+            fase(6, f.actual) {
+                NavigationLink { FasesFinVista() } label: { Entrada(icono: "figure.hiking", titulo: L("ff_n_DESCENSO"), sub: L("ff_d_DESCENSO"), color: Tema.fase(6)) }
             }
         }
         .buttonStyle(.plain)
+    }
+
+    /// Un grupo de herramientas de una fase: su número y nombre con el color de la fase.
+    private func fase<C: View>(_ i: Int, _ actual: Int, @ViewBuilder _ contenido: () -> C) -> some View {
+        let c = Tema.fase(i), ahora = i == actual
+        return Hoja {
+            HStack(spacing: 8) {
+                Text("\(i + 1)").font(.caption.bold()).monospacedDigit().foregroundStyle(ahora ? Tema.hoja : c)
+                    .frame(width: 24, height: 24).background(Circle().fill(ahora ? c : .clear)).overlay(Circle().strokeBorder(c, lineWidth: 2))
+                Text(L("ff_n_" + FasesFin.codigos[i])).font(.subheadline.bold()).foregroundStyle(c)
+                if ahora { Text(L("ff_cinta_aqui")).font(.caption2).foregroundStyle(Tema.tintaSuave).lineLimit(1) }
+                Spacer()
+            }
+            .accessibilityElement(children: .combine)
+            contenido()
+        }
+        .overlay(alignment: .leading) { RoundedRectangle(cornerRadius: 2).fill(c).frame(width: 4).padding(.vertical, 14) }
     }
 }
 
 private struct Entrada: View {
     let icono: String, titulo: String, sub: String
+    var color: Color = Tema.burdeos
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: icono).font(.title3).foregroundStyle(Tema.burdeos).frame(width: 28)
+            Image(systemName: icono).font(.title3).foregroundStyle(color).frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
                 Text(titulo).font(.subheadline.weight(.semibold)).foregroundStyle(Tema.tinta)
                 Text(sub).font(.caption).foregroundStyle(Tema.tintaSuave).lineLimit(1)

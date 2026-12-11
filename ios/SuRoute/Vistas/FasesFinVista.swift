@@ -107,7 +107,7 @@ struct FasesFinVista: View {
 
     @ViewBuilder private func fila(_ i: Int, _ f: FasesFin.Estado) -> some View {
         let e = f.ev[i], ahora = i == f.actual
-        let color: Color = e.ok ? Tema.ok : ahora ? Tema.burdeos : Tema.tintaSuave.opacity(0.5)
+        let color: Color = e.ok || ahora ? Tema.fase(i) : Tema.fase(i).opacity(0.45)
         HStack(alignment: .top, spacing: 14) {
             ZStack {
                 Circle().strokeBorder(color, lineWidth: 2).background(Circle().fill(e.ok ? color : .clear))
@@ -177,7 +177,7 @@ struct CintaFasesVista: View {
             HStack(spacing: 12) {
                 HStack(spacing: 4) {
                     ForEach(0..<7, id: \.self) { i in
-                        Capsule().fill(i == f.actual ? Tema.burdeos : f.ev[i].ok ? Tema.ok : Tema.linea).frame(width: 12, height: 6)
+                        Capsule().fill(i == f.actual ? Tema.fase(i) : f.ev[i].ok ? Tema.fase(i).opacity(0.5) : Tema.linea).frame(width: 12, height: 6)
                             .overlay(Capsule().strokeBorder(i == fase ? Tema.oro : .clear, lineWidth: 1.5))
                     }
                 }.accessibilityHidden(true)
@@ -188,5 +188,15 @@ struct CintaFasesVista: View {
                 Spacer(minLength: 0)
             }
         }
+    }
+}
+
+extension Tema {
+    /// El color de cada fase (igual que la web, --fase-1…7, y Android): con él se reconocen en todo el módulo.
+    static func fase(_ i: Int) -> Color {
+        let claros: [UInt32] = [0x2F6F7A, 0x4A5E7A, 0x3E7A5A, 0x8F6214, 0x8E3B26, 0x6A4A7E, 0x5A666B]
+        let oscuros: [UInt32] = [0x7FC1CB, 0x9EB2CF, 0x8CC7A2, 0xE2B66A, 0xE8A493, 0xC9AEDB, 0xA9B4B9]
+        let k = min(6, max(0, i))
+        return Color.dinamico(claros[k], oscuros[k])
     }
 }

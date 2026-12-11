@@ -52,11 +52,11 @@ import java.time.format.FormatStyle
  * (web/js/68-fases-fin.js) e iPhone. Cada fase lleva a la herramienta que ya existe.
  */
 
-private fun Libro.fases(): FasesFin.Estado = FasesFin.de(FasesFin.leer(respuestas[FasesFin.CLAVE]), salud(null), metas, topes, deudas,
+internal fun Libro.fases(): FasesFin.Estado = FasesFin.de(FasesFin.leer(respuestas[FasesFin.CLAVE]), salud(null), metas, topes, deudas,
     dias.filter { it.value.isNotEmpty() }.keys.map { it.take(7) }.toSet())
 
 @Composable
-private fun nombreFase(i: Int): String = stringResource(when (i) {
+internal fun nombreFase(i: Int): String = stringResource(when (i) {
     0 -> R.string.ff_n_ORIENTACION; 1 -> R.string.ff_n_PREPARACION; 2 -> R.string.ff_n_TRAVESIA; 3 -> R.string.ff_n_ASCENSO
     4 -> R.string.ff_n_CULMINACION; 5 -> R.string.ff_n_CONTEMPLACION; else -> R.string.ff_n_DESCENSO })
 
@@ -82,7 +82,7 @@ fun FasesFinResumen(libro: Libro, onAbrir: () -> Unit) {
         // Las siete fases como una ruta: hechas, la de ahora y las que vienen
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth()) {
             repeat(7) { i ->
-                val c = when { f.ev[i].ok -> MaterialTheme.colorScheme.tertiary; i == f.actual -> MaterialTheme.colorScheme.primary; else -> MaterialTheme.colorScheme.outlineVariant }
+                val c = when { i == f.actual -> colorFase(i); f.ev[i].ok -> colorFase(i).copy(alpha = 0.5f); else -> MaterialTheme.colorScheme.outlineVariant }
                 Box(Modifier.weight(1f).height(6.dp).clip(CircleShape).background(c))
             }
         }
@@ -105,10 +105,10 @@ fun FasesFinPantalla(libro: Libro, plata: (Double) -> String, vm: CuentasViewMod
             Spacer(Modifier.height(14.dp))
             repeat(7) { i ->
                 val e = f.ev[i]; val ahora = i == f.actual
-                val anillo = when { e.ok -> MaterialTheme.colorScheme.tertiary; ahora -> MaterialTheme.colorScheme.primary; else -> MaterialTheme.colorScheme.outlineVariant }
+                val anillo = if (e.ok || ahora) colorFase(i) else colorFase(i).copy(alpha = 0.45f)
                 Row(Modifier.fillMaxWidth().padding(bottom = 16.dp).semantics { stateDescription = if (e.ok) "✓" else if (ahora) "→" else "" }) {
                     Box(Modifier.size(34.dp).clip(CircleShape).background(if (e.ok) anillo else Color.Transparent).border(2.dp, anillo, CircleShape), contentAlignment = Alignment.Center) {
-                        if (e.ok) Icon(Icons.Filled.Check, null, tint = MaterialTheme.colorScheme.onTertiary, modifier = Modifier.size(18.dp))
+                        if (e.ok) Icon(Icons.Filled.Check, null, tint = MaterialTheme.colorScheme.surface, modifier = Modifier.size(18.dp))
                         else Text("${i + 1}", fontWeight = FontWeight.SemiBold, color = anillo)
                     }
                     Spacer(Modifier.width(14.dp))
@@ -215,7 +215,7 @@ fun CintaFases(libro: Libro, fase: Int, onAbrir: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 repeat(7) { i ->
-                    val c = when { i == f.actual -> cs.primary; f.ev[i].ok -> cs.tertiary; else -> cs.outlineVariant }
+                    val c = when { i == f.actual -> colorFase(i); f.ev[i].ok -> colorFase(i).copy(alpha = 0.5f); else -> cs.outlineVariant }
                     Box(Modifier.width(12.dp).height(6.dp).clip(CircleShape).background(c).then(if (i == fase) Modifier.border(1.5.dp, cs.secondary, CircleShape) else Modifier))
                 }
             }
@@ -227,4 +227,13 @@ fun CintaFases(libro: Libro, fase: Int, onAbrir: () -> Unit) {
             }
         }
     }
+}
+
+/** El color de cada fase (igual que la web, --fase-1…7): con él se reconocen en el riel, la expedición y las cintas. */
+@Composable
+fun colorFase(i: Int): Color {
+    val oscuro = MaterialTheme.colorScheme.background.let { 0.299f * it.red + 0.587f * it.green + 0.114f * it.blue } < 0.5f
+    val claros = listOf(0xFF2F6F7A, 0xFF4A5E7A, 0xFF3E7A5A, 0xFF8F6214, 0xFF8E3B26, 0xFF6A4A7E, 0xFF5A666B)
+    val oscuros = listOf(0xFF7FC1CB, 0xFF9EB2CF, 0xFF8CC7A2, 0xFFE2B66A, 0xFFE8A493, 0xFFC9AEDB, 0xFFA9B4B9)
+    return Color((if (oscuro) oscuros else claros)[i.coerceIn(0, 6)])
 }
