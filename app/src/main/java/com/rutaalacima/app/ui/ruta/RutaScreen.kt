@@ -236,6 +236,10 @@ class RutaViewModel(private val c: AppContainer) : ViewModel() {
     /** Los planes de acción de las metas del año ("plan:a:<id>"), para la línea del plan en cada campamento. */
     val planes: StateFlow<Map<String, String>> = e(c.respuestas.observar(com.rutaalacima.app.ui.planner.PlanMeta.WB), emptyMap())
     /** El % del campamento puesto a mano (null lo quita: vuelve a mandar el de las sub-metas). Igual que la web. */
+    /** La fase de la expedición del año (Teoría del Viaje Transformativo), en el libro "metas" igual que la web. */
+    fun guardarTvt(amb: String, d: com.rutaalacima.app.domain.model.Tvt.Datos) = viewModelScope.launch {
+        c.respuestas.guardar(com.rutaalacima.app.domain.model.Tvt.WB, com.rutaalacima.app.domain.model.Tvt.clave(amb), com.rutaalacima.app.domain.model.Tvt.escribir(d))
+    }
     fun ponerMano(casillaId: Long, n: Int?) = viewModelScope.launch { c.respuestas.guardar("vision", "vision:mano:$casillaId", n?.coerceIn(0, 100)?.toString() ?: "") }
     fun abrirBrujulaAnio(anio: Int) = c.vision.elegirAnio(anio)
     fun copiarGeneral(anio: Int, de: Int? = null, alTerminar: (Int) -> Unit) = viewModelScope.launch { alTerminar(c.sincro.copiarGeneral(anio, de)) }
@@ -365,7 +369,7 @@ fun RutaScreen(
                             BrujulaAnioCard(n.anio, todas, anuales, mandala, onGanado = vm::alternarGanado, onPct = vm::ponerPct, vision = visionR, onMano = vm::ponerMano,
                                 onCopiar = { de -> vm.copiarGeneral(n.anio, de) { k -> android.widget.Toast.makeText(ctxB, if (de == null) ctxB.getString(R.string.bja_copiada, n.anio, k) else ctxB.getString(R.string.bja_copiada_de, n.anio, k, de), android.widget.Toast.LENGTH_LONG).show() } },
                                 onAbrirBrujula = { vm.abrirBrujulaAnio(n.anio); onVision() },
-                                onMeta = { onPlanificador(3, LocalDate.of(n.anio, 1, 1)) }, planes = planesR)
+                                onMeta = { onPlanificador(3, LocalDate.of(n.anio, 1, 1)) }, planes = planesR, onTvt = vm::guardarTvt)
                         }
                         nivelAnio(n.anio, perfil, anuales, mensuales, posts, ir, onNuevaMeta, onPlanificador, onAlbum, vm)
                         // "Cumplidos" ya se ve en la Brújula del año (los ganados se marcan ahí), igual que la web

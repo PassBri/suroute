@@ -33,6 +33,16 @@ struct MiRutaVista: View {
                         Nivel(nombre: L("nivel_anio") + " \(Fecha.anio)", valor: avAnio, color: Tema.oro)
                         Nivel(nombre: L("nivel_mes") + " · " + Fecha.nombreMes(Fecha.mes), valor: avMes, color: Tema.ok)
                     }
+                    // La fase de la expedición del año (Teoría del Viaje Transformativo), igual que la web y Android
+                    let bj = Brujula(a, anio: Fecha.anio)
+                    if !bj.vacia {
+                        PanelTvt(amb: Tvt.ambAnio(Fecha.anio), ev: { d in
+                            let n = bj.cuenta(a), camps = bj.campamentos.compactMap { $0 }
+                            let conquistados = camps.filter { c in (0..<8).allSatisfy { bj.hecho(a, c, $0) } }.count
+                            let cumbre = !((bj.cumbre?.afirmacion ?? "") + (bj.cumbre?.titulo ?? "")).trimmingCharacters(in: .whitespaces).isEmpty
+                            return Tvt.evAnio(cumbre: cumbre, nombrados: camps.count, escritos: n.escritos, hechos: n.hechos, conquistados: conquistados, d)
+                        }, nivel: "brujula", titulo: L("tvt_expedicion", Fecha.anio), extra: true)
+                    }
                     ForEach(c.propositos) { pr in
                         NavigationLink(value: pr.clave) { TarjetaProposito(p: pr, c: c) }.buttonStyle(.plain)
                     }

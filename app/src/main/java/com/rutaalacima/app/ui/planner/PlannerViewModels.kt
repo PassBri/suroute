@@ -48,6 +48,10 @@ class PlannerViewModel(private val c: AppContainer) : ViewModel() {
     internal fun guardarPlan(metaId: Long, pasos: List<PasoPlan>) = viewModelScope.launch {
         c.respuestas.guardar(PlanMeta.WB, PlanMeta.clave(metaId), PlanMeta.escribir(pasos.filter { it.t.isNotBlank() }))
     }
+    /** La fase de un ámbito (Teoría del Viaje Transformativo): se guarda en el mismo libro "metas" que la web. */
+    fun guardarTvt(amb: String, d: com.rutaalacima.app.domain.model.Tvt.Datos) = viewModelScope.launch {
+        c.respuestas.guardar(com.rutaalacima.app.domain.model.Tvt.WB, com.rutaalacima.app.domain.model.Tvt.clave(amb), com.rutaalacima.app.domain.model.Tvt.escribir(d))
+    }
     val mandala: StateFlow<Map<String, String>> =
         c.respuestas.observar(com.rutaalacima.app.domain.model.Mandala.WORKBOOK).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
     fun alternarGanado(casillaId: Long, paso: Int) = viewModelScope.launch { alternarGanadoPaso(c, casillaId, paso) }

@@ -238,9 +238,21 @@ internal fun MetasTab(vm: PlannerViewModel, bottom: androidx.compose.ui.unit.Dp,
             androidx.compose.runtime.LaunchedEffect(meta.id) { vm.cargarVinculo(meta) }
             val mandala by vm.mandala.collectAsState()
             val planes by vm.planes.collectAsState()
+            // La fase del proyecto (Teoría del Viaje Transformativo), arriba de todo, igual que la web
+            val fase: @Composable () -> Unit = { if (meta.id != 0L) {
+                val amb = com.rutaalacima.app.domain.model.Tvt.ambMeta(meta.id)
+                val dt = com.rutaalacima.app.domain.model.Tvt.leer(planes[com.rutaalacima.app.domain.model.Tvt.clave(amb)])
+                val plan = PlanMeta.leer(planes[PlanMeta.clave(meta.id)])
+                val ev = com.rutaalacima.app.domain.model.Tvt.evMeta(meta.titulo,
+                    listOf(meta.indicador, meta.observable, meta.obstaculo, meta.subMetas).any { it.isNotBlank() }, meta.estado,
+                    maxOf(meta.avance, EstadoMeta.from(meta.estado).porcentaje ?: 0), plan.size, plan.count { it.h }, meta.proximaAccion, 0, dt)
+                com.rutaalacima.app.ui.ruta.PanelTvt(com.rutaalacima.app.domain.model.Tvt.estado(ev, dt), "ruta", stringResource(R.string.tvt_proyecto),
+                    onPoner = { f -> vm.guardarTvt(amb, com.rutaalacima.app.domain.model.Tvt.poner(dt, f, java.time.LocalDate.now().toString())) },
+                    onTexto = { k, v -> vm.guardarTvt(amb, if (k == "a") dt.copy(a = v) else dt.copy(mt = v)) })
+            } }
             MetaEditor(
                 plan = PlanMeta.leer(planes[PlanMeta.clave(meta.id)]), onPlan = { vm.guardarPlan(meta.id, it) },
-                inicial = meta,
+                inicial = meta, fase = fase,
                 propositos = propositos,
                 vinculo = vm.vinculo, mandala = mandala, onGanado = { cid, i -> vm.alternarGanado(cid, i) },
                 onGuardar = { vm.guardarMeta(it); editando = null },
@@ -311,6 +323,7 @@ private fun MetaEditor(
     onEliminar: (() -> Unit)?,
     vinculo: com.rutaalacima.app.data.local.VisionCasillaEntity? = null,
     mandala: Map<String, String> = emptyMap(),
+    fase: @Composable () -> Unit = {},
     onGanado: (Long, Int) -> Unit = { _, _ -> },
     plan: List<PasoPlan> = emptyList(),
     onPlan: (List<PasoPlan>) -> Unit = {},
@@ -322,6 +335,7 @@ private fun MetaEditor(
     ) {
         Text(stringResource(if (inicial.id == 0L) R.string.nueva_meta else R.string.editar_meta) + " · ${inicial.anio}", style = MaterialTheme.typography.titleLarge)
         if (m.id != 0L) com.rutaalacima.app.ui.components.ApodoField("a", m.id)
+        fase()
         OutlinedTextField(m.titulo, { m = m.copy(titulo = it) }, label = { Text(stringResource(R.string.actividad_meta)) }, modifier = Modifier.fillMaxWidth())
         // Lo esencial arriba (nombre y avance); el resto en pestañas para verlo todo sin bajar tanto (igual que la web)
         Text(stringResource(R.string.avance_pct, m.avance), style = MaterialTheme.typography.labelLarge)

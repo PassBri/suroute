@@ -381,6 +381,14 @@ fun DayPlannerTab(vm: AgendaViewModel, bottom: Dp) {
             item { Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { com.rutaalacima.app.ui.components.CargandoMarca() } }
             return@LazyColumn
         }
+        // La jornada del senderista: las 7 fases del día en tres momentos (sale de lo que ya se escribe; igual que la web)
+        item(key = "jornada") {
+            val tops = vm.tops(f, r); val topsM = vm.tops(f.plusDays(1), r)
+            val hor = d.horarioMapa().filterValues { it.isNotBlank() }.keys
+            val ev = com.rutaalacima.app.domain.model.Tvt.evDia(d.intencion, tops.any { it.t.isNotBlank() }, hor.size, hor.count { r["dia#$f#$it#hecho"] == "1" }, 0,
+                tops.count { it.hecho && it.t.isNotBlank() }, d.victorias, d.aprendizaje.ifBlank { d.gratitud }, topsM.any { it.t.isNotBlank() })
+            com.rutaalacima.app.ui.ruta.JornadaTvt(com.rutaalacima.app.domain.model.Tvt.estado(ev, com.rutaalacima.app.domain.model.Tvt.Datos()))
+        }
         // 1. El plan de la mañana
         item(key = "plan") {
             RutaCard {

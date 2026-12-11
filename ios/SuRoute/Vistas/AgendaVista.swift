@@ -44,6 +44,15 @@ struct AgendaVista: View {
             }
             .listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
 
+            // La jornada del senderista: las 7 fases del día en tres momentos (sale de lo que ya se escribe; igual que la web y Android)
+            Section {
+                let tops = Plan.tops(a, f), escritas = hor.filter { !$0.value.trimmingCharacters(in: .whitespaces).isEmpty }.keys
+                JornadaTvt(e: Tvt.estado(Tvt.evDia(intencion: ag.t("intencion"), topEscrita: tops.contains { !$0.t.trimmingCharacters(in: .whitespaces).isEmpty },
+                    actividades: escritas.count, actHechas: escritas.filter { Plan.hecha(a, f, $0) }.count, habitos: 0,
+                    topHechas: tops.filter { $0.hecho && !$0.t.isEmpty }.count, victorias: ag.t("victorias"),
+                    reflexion: ag.t("aprendizaje") + ag.t("gratitud"), mananaEscrita: Plan.tops(a, fm).contains { !$0.t.trimmingCharacters(in: .whitespaces).isEmpty }), Tvt.Datos()))
+            }
+
             Section {
                 CampoGuardado(titulo: L("intencion_dia"), valor: ag.t("intencion")) { Plan.campo(a, f, "intencion", .texto($0)) }
                 ForEach(0..<3, id: \.self) { i in

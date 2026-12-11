@@ -203,6 +203,17 @@ struct EditarMetaAnio: View {
         let props = Cascada(a).propositos
         NavigationStack {
             Form {
+                // La fase del proyecto (Teoría del Viaje Transformativo), arriba de todo, igual que la web y Android
+                if let m, let id = m.d.i("id") {
+                    Section {
+                        PanelTvt(amb: Tvt.ambMeta(id), ev: { d in
+                            let ps = PlanAccion.ref(meta: m).map { PlanAccion.pasos(a, $0) } ?? []
+                            return Tvt.evMeta(titulo: titulo, preparado: ![indicador, obstaculo, m.d.t("observable"), m.d.t("subMetas")].allSatisfy { $0.trimmingCharacters(in: .whitespaces).isEmpty },
+                                              estado: estado, pct: Int(avance), planTotal: ps.count, planHechos: ps.filter(\.h).count, proximaAccion: proxima, hijos: 0, d)
+                        }, nivel: "ruta", titulo: L("tvt_proyecto"))
+                        .listRowInsets(EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4)).listRowBackground(Color.clear)
+                    }
+                }
                 Section {
                     TextField(L("nueva_meta"), text: $titulo, axis: .vertical).lineLimit(1...3)
                     Stepper(L("nivel_anio") + " \(String(anio))", value: $anio, in: (Fecha.anio - 5)...(Fecha.anio + 30))

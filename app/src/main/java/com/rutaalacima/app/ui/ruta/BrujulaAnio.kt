@@ -77,6 +77,7 @@ internal fun BrujulaAnioCard(
     onGanado: (Long, Int) -> Unit, onPct: (Long, Int, Int) -> Unit = { _, _, _ -> },
     vision: Map<String, String> = emptyMap(), onMano: (Long, Int?) -> Unit = { _, _ -> }, onAbrirBrujula: () -> Unit, onMeta: (MetaAnualEntity) -> Unit, onCopiar: (Int?) -> Unit = {},
     planes: Map<String, String> = emptyMap(),
+    onTvt: (String, com.rutaalacima.app.domain.model.Tvt.Datos) -> Unit = { _, _ -> },
 ) {
     val delAnio = casillas.filter { Mandala.anioDeOrigen(it.origen) == anio }
     val hayGeneral = casillas.any { Mandala.anioDeOrigen(it.origen) == null }
@@ -116,6 +117,22 @@ internal fun BrujulaAnioCard(
                         LinearProgressIndicator(progress = { totalAnio }, modifier = Modifier.fillMaxWidth().height(4.dp), color = MaterialTheme.colorScheme.primary, trackColor = MaterialTheme.colorScheme.primary.copy(alpha = .14f))
                         Text(stringResource(R.string.bja_ganadas_anio, ganadasAnio), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
+                }
+                // La fase de la expedición del año (Teoría del Viaje Transformativo), igual que la web
+                val amb = com.rutaalacima.app.domain.model.Tvt.ambAnio(anio)
+                val dt = com.rutaalacima.app.domain.model.Tvt.leer(planes[com.rutaalacima.app.domain.model.Tvt.clave(amb)])
+                var escritos = 0; var conquistados = 0
+                campsCab.forEach { c -> if (c != null) {
+                    var h = 0
+                    for (p in 0 until Mandala.PASOS) { if (mandala[Mandala.clave(c.id, p)].orEmpty().isNotBlank()) escritos++; if (MetodoCima.leer(c.id, p, mandala).cumplido) h++ }
+                    if (h >= Mandala.PASOS) conquistados++
+                } }
+                val ev = com.rutaalacima.app.domain.model.Tvt.evAnio(!cumbre?.afirmacion.isNullOrBlank() || !cumbre?.titulo.isNullOrBlank(),
+                    campsCab.count { it != null }, escritos, ganadasAnio, conquistados, dt)
+                androidx.compose.foundation.layout.Box(Modifier.widthIn(max = 420.dp).fillMaxWidth()) {
+                    PanelTvt(com.rutaalacima.app.domain.model.Tvt.estado(ev, dt), "brujula", stringResource(R.string.tvt_expedicion, anio), extra = true,
+                        onPoner = { f -> onTvt(amb, com.rutaalacima.app.domain.model.Tvt.poner(dt, f, java.time.LocalDate.now().toString())) },
+                        onTexto = { k, v -> onTvt(amb, when (k) { "a" -> dt.copy(a = v); "mt" -> dt.copy(mt = v); "o" -> dt.copy(o = v); else -> dt.copy(x = v) }) })
                 }
             }
             androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(4.dp)) {
