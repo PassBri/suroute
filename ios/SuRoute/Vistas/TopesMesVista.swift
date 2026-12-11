@@ -74,71 +74,119 @@ enum TopesMes {
     }
 }
 
-/// En la vista del año: la tabla con desplazamiento lateral y el nombre del bolsillo fijo a la izquierda.
+/// En la vista del año: un mapa de calor (igual que la web, topesMesMapa). Cada bolsillo es una fila de casillas por mes,
+/// coloreadas según su tope (dentro, hasta 20 % encima, más del 20 % encima, sin tope); al final, su promedio al mes y cuánto se aleja del tope.
 struct TopesMesHoja: View {
     let meses: [String]
     @State private var ajustar = false
-    private let alto: CGFloat = 40
+    private let wNom: CGFloat = 112, wMes: CGFloat = 54, wFin: CGFloat = 120, alto: CGFloat = 44
+
+    private enum Nivel { case vacio, sin, ok, cerca, pasa }
+    private func nivel(_ v: Double, _ tope: Double) -> Nivel { v <= 0 ? .vacio : tope <= 0 ? .sin : v <= tope ? .ok : v <= tope * 1.2 ? .cerca : .pasa }
+    private func fondo(_ k: Nivel) -> Color {
+        switch k { case .ok: return Tema.ok.opacity(0.22); case .cerca: return Tema.oro.opacity(0.32); case .pasa: return Tema.burdeos.opacity(0.26); case .sin: return Tema.linea.opacity(0.7); case .vacio: return .clear }
+    }
+    private func promDe(_ f: TopesMes.Fila, _ n: Int) -> Double { let m = f.v.filter { $0 > 0 }.count; return m > 0 ? f.tot / Double(m) : 0 }
+
     var body: some View {
         if let d = TopesMes.datos(meses) {
             let todos = d.conTope.count == d.filas.count
+            let exceso: (TopesMes.Fila) -> Double = { $0.tope > 0 ? promDe($0, d.n) - $0.tope : -Double.infinity }
+            let filas = d.filas.sorted { a, b in
+                let ta = a.tope > 0, tb = b.tope > 0
+                if ta != tb { return ta }
+                let ea = exceso(a), eb = exceso(b)
+                return ea != eb ? ea > eb : a.tot > b.tot
+            }
+            let seVan = d.filas.filter { $0.tope > 0 && promDe($0, d.n) > $0.tope }.count
+            let siempre = d.filas.filter { f in let c = f.v.filter { $0 > 0 }; return f.tope > 0 && c.count >= 2 && c.allSatisfy { $0 > f.tope } }.map { "«\($0.nom)»" }
+            let promTot = d.tot / Double(max(d.n, 1))
             Hoja {
                 HStack {
                     Text(L("tm_t")).font(.headline)
                     Spacer()
                     Button { ajustar = true } label: { Label(L("aj_btn"), systemImage: "slider.horizontal.3").font(.subheadline) }.buttonStyle(.bordered).tint(Tema.burdeos)
                 }
-                Text(L("tm_que")).font(.footnote).padding(10).frame(maxWidth: .infinity, alignment: .leading).background(Tema.linea.opacity(0.35), in: RoundedRectangle(cornerRadius: 12))
-                HStack(alignment: .top, spacing: 0) {
-                    VStack(alignment: .leading, spacing: 0) {
-                        celda(L("hb_c_bolsillo"), 112, color: Tema.tintaSuave, fin: false)
-                        ForEach(d.filas) { x in Divider(); celda(x.nom, 112, fin: false) }
-                        Divider(); celda(L("cu_total"), 112, negrita: true, fin: false)
+                Fluir(espacio: 8) {
+                    if d.conTope.isEmpty { chip(L("tm_sin_topes")) } else {
+                        chip(L("tmm_con", d.conTope.count, d.filas.count))
+                        chip(L("tmm_sevan", seVan))
+                        chip(L("tmm_meses", d.pasados))
                     }
-                    ScrollView(.horizontal, showsIndicators: true) {
-                        VStack(alignment: .leading, spacing: 0) {
-                            HStack(spacing: 0) {
-                                celda(L("tm_c_tope"), 100, color: Tema.tintaSuave)
-                                ForEach(d.ms, id: \.self) { celda(TopesMes.mes($0, d.varios), 70, color: Tema.tintaSuave) }
-                                celda(L("cu_total"), 100, color: Tema.tintaSuave); celda(L("tm_c_tope_t"), 116, color: Tema.tintaSuave); celda(L("tm_c_dif"), 150, color: Tema.tintaSuave)
+                    chip(L("tmm_gastas", Plata.texto(promTot.rounded())) + (d.topeMes > 0 ? " · " + L("tmm_topes", Plata.texto(d.topeMes)) : ""))
+                }
+                Fluir(espacio: 12) {
+                    ley(.ok, L("tmm_ok")); ley(.cerca, L("tmm_cerca")); ley(.pasa, L("tmm_pasa")); ley(.sin, L("tmm_sin"))
+                }.accessibilityHidden(true)
+                HStack(alignment: .top, spacing: 0) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(L("hb_c_bolsillo")).font(.caption2).foregroundStyle(Tema.tintaSuave).frame(width: wNom, height: 22, alignment: .leading)
+                        ForEach(filas) { x in nombre(x.nom, x.tope > 0 ? L("tmm_tope", TopesMes.corta(x.tope)) : L("tmm_sin"), total: false) }
+                        nombre(L("cu_total"), d.topeMes > 0 ? L("tmm_topes", TopesMes.corta(d.topeMes)) : L("tmm_sin"), total: true)
+                    }
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack(spacing: 4) {
+                                ForEach(d.ms, id: \.self) { Text(TopesMes.mes($0, d.varios)).font(.caption2).foregroundStyle(Tema.tintaSuave).frame(width: wMes, height: 22) }
+                                Text(L("tmm_al_mes")).font(.caption2).foregroundStyle(Tema.tintaSuave).frame(width: wFin, height: 22, alignment: .trailing)
                             }
-                            ForEach(d.filas) { x in
-                                Divider()
-                                HStack(spacing: 0) {
-                                    celda(x.tope > 0 ? Plata.texto(x.tope) : "—", 100, color: x.tope > 0 ? Tema.tinta : Tema.tintaSuave)
-                                    ForEach(Array(x.v.enumerated()), id: \.offset) { mes($0.element, x.tope) }
-                                    celda(Plata.texto(x.tot), 100, negrita: true)
-                                    celda(x.tope > 0 ? Plata.texto(x.tope * Double(d.n)) : "—", 116, color: x.tope > 0 ? Tema.tinta : Tema.tintaSuave)
-                                    dif(x.tope, x.tot)
+                            ForEach(filas) { x in
+                                HStack(spacing: 4) {
+                                    ForEach(Array(x.v.enumerated()), id: \.offset) { casilla($0.element, x.tope, x.nom, d.ms[$0.offset], d.varios) }
+                                    fin(promDe(x, d.n), x.tope)
                                 }
                             }
-                            Divider()
-                            HStack(spacing: 0) {
-                                celda(d.topeMes > 0 ? Plata.texto(d.topeMes) : "—", 100, negrita: true)
-                                ForEach(Array(d.porMes.enumerated()), id: \.offset) { mes($0.element, todos ? d.topeMes : 0) }
-                                celda(Plata.texto(d.tot), 100, negrita: true)
-                                celda(d.topeT > 0 ? Plata.texto(d.topeT) : "—", 116, negrita: true)
-                                if d.conTope.isEmpty { Spacer().frame(width: 150) } else { dif(d.topeT, d.totConTope) }
+                            HStack(spacing: 4) {
+                                ForEach(Array(d.porMes.enumerated()), id: \.offset) { casilla($0.element, todos ? d.topeMes : 0, L("cu_total"), d.ms[$0.offset], d.varios) }
+                                fin(promTot, todos ? d.topeMes : 0, total: true)
                             }
+                            .padding(.top, 4)
                         }
                     }
                 }
-                Text(TopesMes.nota(d)).font(.footnote).foregroundStyle(Tema.tintaSuave)
+                if !siempre.isEmpty {
+                    Label { Text(L("tmm_siempre", siempre.joined(separator: ", "))).font(.footnote) } icon: { Image(systemName: "info.circle") }
+                        .padding(10).frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Tema.oroSuave, in: RoundedRectangle(cornerRadius: 12))
+                }
             }
             .sheet(isPresented: $ajustar) { AjustarGastosHoja() }
         }
     }
-    private func celda(_ t: String, _ w: CGFloat, color: Color = Tema.tinta, negrita: Bool = false, fin: Bool = true) -> some View {
-        Text(t).font(.caption.monospacedDigit().weight(negrita ? .semibold : .regular)).foregroundStyle(color).lineLimit(1).truncationMode(.tail)
-            .frame(width: w, height: alto, alignment: fin ? .trailing : .leading).padding(.horizontal, 4)
+    private func chip(_ t: String) -> some View {
+        Text(t).font(.caption).padding(.horizontal, 10).padding(.vertical, 5).background(Tema.linea.opacity(0.45), in: Capsule())
     }
-    private func mes(_ v: Double, _ tope: Double) -> some View {
-        let pasa = tope > 0 && v > tope
-        return celda(v > 0 ? TopesMes.corta(v) + (pasa ? " ▲" : "") : "—", 70, color: pasa ? .red : v > 0 ? Tema.tinta : Tema.tintaSuave, negrita: pasa)
-            .accessibilityLabel(pasa ? L("tm_pasa", Plata.texto(v - tope)) : (v > 0 ? Plata.texto(v) : "—"))
+    private func ley(_ k: Nivel, _ t: String) -> some View {
+        HStack(spacing: 5) { RoundedRectangle(cornerRadius: 3).fill(fondo(k)).frame(width: 12, height: 12); Text(t).font(.caption2).foregroundStyle(Tema.tintaSuave) }
     }
-    private func dif(_ tope: Double, _ tot: Double) -> some View {
-        let (t, k) = TopesMes.dif(tope, tot, Plata.texto)
-        return celda(t, 150, color: k == -1 ? .red : k == 1 ? Tema.ok : Tema.tintaSuave, negrita: k == -1)
+    private func nombre(_ n: String, _ sub: String, total: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(n).font(.caption.weight(total ? .bold : .semibold)).lineLimit(1)
+            Text(sub).font(.caption2.monospacedDigit()).foregroundStyle(Tema.tintaSuave).lineLimit(1)
+        }
+        .frame(width: wNom, height: alto, alignment: .leading)
+        .padding(.top, total ? 4 : 0)
+    }
+    private func casilla(_ v: Double, _ tope: Double, _ nom: String, _ ym: String, _ varios: Bool) -> some View {
+        let k = nivel(v, tope)
+        let et = v <= 0 ? "\(nom), \(TopesMes.mes(ym, varios)): —" : "\(nom), \(TopesMes.mes(ym, varios)): \(Plata.texto(v))" + (k == .cerca || k == .pasa ? " · " + L("tm_pasa", Plata.texto(v - tope)) : "")
+        return Text(v > 0 ? TopesMes.corta(v) : "")
+            .font(.caption2.monospacedDigit().weight(k == .pasa ? .semibold : .regular))
+            .foregroundStyle(Tema.tinta)
+            .frame(width: wMes, height: alto)
+            .background(fondo(k), in: RoundedRectangle(cornerRadius: 8))
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(k == .vacio ? Tema.linea : .clear, style: StrokeStyle(lineWidth: 1, dash: [3, 3])))
+            .accessibilityElement().accessibilityLabel(et)
+    }
+    private func fin(_ prom: Double, _ tope: Double, total: Bool = false) -> some View {
+        let r = prom - tope
+        let (t, c): (String, Color) = tope <= 0 ? (L("tmm_sin"), Tema.tintaSuave) : abs(r) < 1000 ? (L("tm_justo"), Tema.ok) : r > 0 ? ("+" + TopesMes.corta(r.rounded()), Tema.burdeos) : ("−" + TopesMes.corta((-r).rounded()), Tema.ok)
+        return HStack(spacing: 6) {
+            Spacer(minLength: 0)
+            Text(TopesMes.corta(prom.rounded())).font(.caption.monospacedDigit().weight(total ? .bold : .semibold))
+            Text(t).font(.caption2.monospacedDigit().weight(.semibold)).foregroundStyle(c)
+                .padding(.horizontal, 7).padding(.vertical, 3).background(c.opacity(0.14), in: Capsule())
+        }
+        .frame(width: wFin, height: alto)
     }
 }

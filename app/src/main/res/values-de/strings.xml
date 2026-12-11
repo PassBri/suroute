@@ -4474,4 +4474,16 @@
     <string name="tpl_extra_hint">Diesen Monat kamen %1$s mehr als üblich. Eine Prämie? Verschieb sie in die Tasche «Prämie oder Sondereinkommen», damit sie nicht als Gehalt zählt.</string>
     <string name="tpl_aviso">Deine Grenzen liegen %1$s über deinem normalen Monatseinkommen. Am schwersten: %2$s.</string>
     <string name="tpl_con_tope">Taschen mit Grenze: %1$d</string>
+    <string name="tmm_ok">Innerhalb der Grenze</string>
+    <string name="tmm_cerca">Bis 20 % darüber</string>
+    <string name="tmm_pasa">Mehr als 20 % darüber</string>
+    <string name="tmm_sin">Ohne Grenze</string>
+    <string name="tmm_con">%1$d von %2$d Taschen mit Grenze</string>
+    <string name="tmm_sevan">Im Schnitt darüber: %1$d</string>
+    <string name="tmm_meses">Monate über der Grenze: %1$d</string>
+    <string name="tmm_gastas">Du gibst %1$s im Monat aus</string>
+    <string name="tmm_tope">Grenze %1$s</string>
+    <string name="tmm_topes">Grenzen %1$s</string>
+    <string name="tmm_al_mes">Pro Monat · vs Grenze</string>
+    <string name="tmm_siempre">%1$s lag jeden Monat über der Grenze. Ist es eine feste Rate (Schuld, Miete), heb die Grenze auf die Rate an oder markiere sie mit der Nadel in deinem Monatsberg als fest.</string>
 </resources>

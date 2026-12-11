@@ -4474,4 +4474,16 @@
     <string name="tpl_extra_hint">Ce mois-ci, %1$s de plus que ta moyenne sont entrés. C\'est une prime ? Passe-la dans la poche « Prime ou exceptionnel » pour qu\'elle ne compte pas comme salaire.</string>
     <string name="tpl_aviso">Tes plafonds dépassent ce que tu reçois un mois normal de %1$s. Les plus lourds : %2$s.</string>
     <string name="tpl_con_tope">Poches avec plafond : %1$d</string>
+    <string name="tmm_ok">Dans le plafond</string>
+    <string name="tmm_cerca">Jusqu\'à 20 % au-dessus</string>
+    <string name="tmm_pasa">Plus de 20 % au-dessus</string>
+    <string name="tmm_sin">Sans plafond</string>
+    <string name="tmm_con">%1$d poches sur %2$d avec plafond</string>
+    <string name="tmm_sevan">Au-dessus en moyenne : %1$d</string>
+    <string name="tmm_meses">Mois au-dessus du plafond : %1$d</string>
+    <string name="tmm_gastas">Tu dépenses %1$s par mois</string>
+    <string name="tmm_tope">Plafond %1$s</string>
+    <string name="tmm_topes">Plafonds %1$s</string>
+    <string name="tmm_al_mes">Par mois · vs plafond</string>
+    <string name="tmm_siempre">%1$s a dépassé son plafond chaque mois. Si c\'est une mensualité fixe (une dette, le loyer), monte son plafond au montant ou marque-la comme fixe avec l\'épingle sur ta montagne du mois.</string>
 </resources>

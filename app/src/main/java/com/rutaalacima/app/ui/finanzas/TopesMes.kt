@@ -1,5 +1,9 @@
 package com.rutaalacima.app.ui.finanzas
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.border
+import androidx.compose.material.icons.filled.Info
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -120,53 +124,95 @@ fun topesMesHtml(ctx: Context, libro: Libro, meses: List<String>): String {
     return sb.toString()
 }
 
-/** En la vista del año: la tabla con desplazamiento lateral y el nombre del bolsillo fijo a la izquierda. */
+/**
+ * En la vista del año: un mapa de calor (igual que la web, topesMesMapa en 64-habitos.js). Cada bolsillo es una fila con
+ * su tope; cada mes, una casilla cuyo color dice cómo le fue frente al tope; a la derecha, el promedio al mes y la
+ * diferencia con el tope. Los que más se pasan van primero. El nombre queda fijo y los meses se desplazan.
+ */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun TopesMesCard(libro: Libro, meses: List<String>, plata: (Double) -> String, vm: CuentasViewModel) {
     val ctx = LocalContext.current
     val d = remember(libro, meses) { topesMes(ctx, libro, meses) } ?: return
     var ajustar by remember { mutableStateOf(false) }
+    val cs = MaterialTheme.colorScheme
     val varios = d.ms.map { it.year }.distinct().size > 1
-    val mal = MaterialTheme.colorScheme.error; val suave = MaterialTheme.colorScheme.onSurfaceVariant; val bien = Color(0xFF3F7A4A)
-    val alto = 40.dp
-    val todosConTope = d.conTope.size == d.filas.size
+    val verde = Color(0xFF3E7A5A); val oro = Color(0xFFC9973B); val burdeos = cs.primary
+    fun promDe(f: TopeMesFila) = f.v.count { it > 0 }.let { m -> if (m == 0) 0.0 else f.tot / m }
+    fun colorDe(v: Double, tope: Double): Color = when {
+        v <= 0 -> Color.Transparent; tope <= 0 -> cs.surfaceContainerHigh
+        v <= tope -> verde.copy(alpha = 0.20f); v <= tope * 1.2 -> oro.copy(alpha = 0.32f); else -> burdeos.copy(alpha = 0.24f)
+    }
+    val filas = d.filas.sortedWith(compareByDescending<TopeMesFila> { it.tope > 0 }.thenByDescending { if (it.tope > 0) promDe(it) - it.tope else Double.NEGATIVE_INFINITY }.thenByDescending { it.tot })
+    val seVan = d.conTope.count { promDe(it) > it.tope }
+    val siempre = d.filas.filter { f -> f.tope > 0 && f.v.count { it > 0 } >= 2 && f.v.filter { it > 0 }.all { it > f.tope } }.map { "«${it.nom}»" }
+    val promTot = d.tot / d.n
     RutaCard {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.tm_t), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
             FilledTonalButton({ ajustar = true }) { Icon(Icons.Filled.Tune, null, Modifier.padding(end = 6.dp)); Text(stringResource(R.string.aj_btn)) }
         }
-        Text(stringResource(R.string.tm_que), Modifier.padding(top = 8.dp).fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(12.dp)).padding(10.dp),
-            style = MaterialTheme.typography.bodySmall)
-        Spacer(Modifier.height(8.dp))
-        @Composable fun Celda(t: String, w: Dp, color: Color = Color.Unspecified, negrita: Boolean = false, fin: Boolean = true, desc: String? = null) =
-            Text(t, (if (desc != null) Modifier.semantics { contentDescription = desc } else Modifier).width(w).height(alto).padding(horizontal = 6.dp, vertical = 10.dp),
-                style = MaterialTheme.typography.bodySmall, color = color, fontWeight = if (negrita) FontWeight.SemiBold else null, textAlign = if (fin) TextAlign.End else TextAlign.Start,
-                maxLines = 1, overflow = TextOverflow.Ellipsis)
-        @Composable fun Mes(v: Double, tope: Double) { val pasa = tope > 0 && v > tope
-            Celda(if (v > 0) plataCorta(v) + if (pasa) " ▲" else "" else "—", 72.dp, if (pasa) mal else if (v > 0) Color.Unspecified else suave, pasa,
-                desc = if (pasa) stringResource(R.string.tm_pasa, plata(v - tope)) else null) }
-        @Composable fun Dif(tope: Double, tot: Double) { val (t, k) = difTexto(ctx, tope, tot, plata); Celda(t, 150.dp, when (k) { -1 -> mal; 1 -> bien; else -> suave }, k == -1) }
-        Row {
-            // Columna fija: el nombre de cada bolsillo
-            Column(Modifier.width(118.dp)) {
-                Celda(stringResource(R.string.hb_c_bolsillo), 118.dp, suave, fin = false)
-                d.filas.forEach { HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant); Celda(it.nom, 118.dp, fin = false) }
-                HorizontalDivider(thickness = 2.dp, color = MaterialTheme.colorScheme.outlineVariant); Celda(stringResource(R.string.cu_total), 118.dp, negrita = true, fin = false)
-            }
-            Column(Modifier.horizontalScroll(rememberScrollState())) {
-                Row { Celda(stringResource(R.string.tm_c_tope), 104.dp, suave); d.ms.forEach { Celda(mesCorto(it, varios), 72.dp, suave) }
-                    Celda(stringResource(R.string.cu_total), 104.dp, suave); Celda(stringResource(R.string.tm_c_tope_t), 120.dp, suave); Celda(stringResource(R.string.tm_c_dif), 150.dp, suave) }
-                d.filas.forEach { x -> HorizontalDivider(Modifier.width(104.dp + 72.dp * d.n + 374.dp), color = MaterialTheme.colorScheme.outlineVariant)
-                    Row { Celda(if (x.tope > 0) plata(x.tope) else "—", 104.dp, if (x.tope > 0) Color.Unspecified else suave); x.v.forEach { Mes(it, x.tope) }
-                        Celda(plata(x.tot), 104.dp, negrita = true); Celda(if (x.tope > 0) plata(x.topeT(d.n)) else "—", 120.dp, if (x.tope > 0) Color.Unspecified else suave); Dif(x.tope, x.tot) } }
-                HorizontalDivider(Modifier.width(104.dp + 72.dp * d.n + 374.dp), thickness = 2.dp, color = MaterialTheme.colorScheme.outlineVariant)
-                Row { Celda(if (d.topeMes > 0) plata(d.topeMes) else "—", 104.dp, negrita = true); d.porMes.forEach { Mes(it, if (todosConTope) d.topeMes else 0.0) }
-                    Celda(plata(d.tot), 104.dp, negrita = true); Celda(if (d.topeT > 0) plata(d.topeT) else "—", 120.dp, negrita = true)
-                    if (d.conTope.isNotEmpty()) Dif(d.topeT, d.totConTope) else Spacer(Modifier.width(150.dp)) }
+        // Lo esencial en una línea y la leyenda
+        androidx.compose.foundation.layout.FlowRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            val st = MaterialTheme.typography.bodySmall
+            if (d.conTope.isNotEmpty()) {
+                Text(stringResource(R.string.tmm_con, d.conTope.size, d.filas.size), style = st, color = cs.onSurfaceVariant)
+                Text(stringResource(R.string.tmm_sevan, seVan), style = st, color = cs.onSurfaceVariant)
+                Text(stringResource(R.string.tmm_meses, d.pasados), style = st, color = cs.onSurfaceVariant)
+            } else Text(stringResource(R.string.tm_sin_topes), style = st, color = cs.onSurfaceVariant)
+            Text(stringResource(R.string.tmm_gastas, plata(Math.round(promTot).toDouble())), style = st, fontWeight = FontWeight.SemiBold)
+        }
+        androidx.compose.foundation.layout.FlowRow(Modifier.padding(top = 8.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            listOf(R.string.tmm_ok to verde.copy(alpha = 0.20f), R.string.tmm_cerca to oro.copy(alpha = 0.32f), R.string.tmm_pasa to burdeos.copy(alpha = 0.24f), R.string.tmm_sin to cs.surfaceContainerHigh).forEach { (t, c) ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.foundation.layout.Box(Modifier.size(12.dp).background(c, RoundedCornerShape(3.dp))); Spacer(Modifier.width(5.dp))
+                    Text(stringResource(t), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
+                }
             }
         }
-        Spacer(Modifier.height(8.dp))
-        Text(notaTopes(ctx, d), style = MaterialTheme.typography.bodySmall, color = suave)
+        val alto = 40.dp; val anchoNom = 112.dp; val anchoMes = 54.dp
+        @Composable fun Nombre(nom: String, sub: String, negrita: Boolean = false) = Column(Modifier.width(anchoNom).height(alto), verticalArrangement = Arrangement.Center) {
+            Text(nom, style = MaterialTheme.typography.bodyMedium, fontWeight = if (negrita) FontWeight.Bold else FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(sub, style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant, maxLines = 1)
+        }
+        @Composable fun Casilla(v: Double, tope: Double, desc: String) {
+            val vacia = v <= 0
+            androidx.compose.foundation.layout.Box(Modifier.padding(2.dp).width(anchoMes - 4.dp).height(alto - 4.dp).clip(RoundedCornerShape(8.dp)).background(colorDe(v, tope))
+                .then(if (vacia) Modifier.border(1.dp, cs.outlineVariant, RoundedCornerShape(8.dp)) else Modifier).semantics { contentDescription = desc }, contentAlignment = Alignment.Center) {
+                if (!vacia) Text(plataCorta(v), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, maxLines = 1)
+            }
+        }
+        @Composable fun Fin(prom: Double, tope: Double) = Row(Modifier.width(130.dp).height(alto).padding(start = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(plataCorta(prom), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            if (tope > 0) { val r = prom - tope
+                val (t, c) = when { abs(r) < 1000 -> stringResource(R.string.tm_justo) to verde; r > 0 -> "+" + plataCorta(r) to burdeos; else -> "−" + plataCorta(-r) to verde }
+                Text(t, Modifier.background(c.copy(alpha = 0.14f), RoundedCornerShape(50)).padding(horizontal = 8.dp, vertical = 2.dp), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = c)
+            } else Text(stringResource(R.string.tm_sin), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
+        }
+        Row {
+            // Columna fija: el nombre y el tope de cada bolsillo
+            Column(Modifier.width(anchoNom)) {
+                Text(stringResource(R.string.hb_c_bolsillo), Modifier.height(24.dp), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
+                filas.forEach { Nombre(it.nom, if (it.tope > 0) stringResource(R.string.tmm_tope, plataCorta(it.tope)) else stringResource(R.string.tmm_sin)) }
+                HorizontalDivider(Modifier.padding(vertical = 4.dp), color = cs.outlineVariant)
+                Nombre(stringResource(R.string.cu_total), if (d.topeMes > 0) stringResource(R.string.tmm_topes, plataCorta(d.topeMes)) else stringResource(R.string.tmm_sin), negrita = true)
+            }
+            Column(Modifier.horizontalScroll(rememberScrollState())) {
+                Row(Modifier.height(24.dp)) { d.ms.forEach { Text(mesCorto(it, varios), Modifier.width(anchoMes), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant, textAlign = TextAlign.Center) }
+                    Text(stringResource(R.string.tmm_al_mes), Modifier.width(130.dp).padding(start = 8.dp), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant) }
+                filas.forEach { x -> Row { x.v.forEachIndexed { i, v -> Casilla(v, x.tope, "${x.nom}, ${mesCorto(d.ms[i], varios)}: ${plata(v)}" + if (x.tope > 0 && v > x.tope) " · " + stringResource(R.string.tm_pasa, plata(v - x.tope)) else "") }
+                    Fin(promDe(x), x.tope) } }
+                HorizontalDivider(Modifier.width(anchoMes * d.n + 130.dp).padding(vertical = 4.dp), color = cs.outlineVariant)
+                val todos = d.conTope.size == d.filas.size
+                Row { d.porMes.forEachIndexed { i, v -> Casilla(v, if (todos) d.topeMes else 0.0, "${stringResource(R.string.cu_total)}, ${mesCorto(d.ms[i], varios)}: ${plata(v)}") }
+                    Fin(promTot, if (todos) d.topeMes else 0.0) }
+            }
+        }
+        if (siempre.isNotEmpty()) Row(Modifier.padding(top = 10.dp).fillMaxWidth().background(cs.tertiaryContainer.copy(alpha = 0.5f), RoundedCornerShape(12.dp)).padding(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Icon(Icons.Filled.Info, null, Modifier.size(18.dp), tint = cs.primary)
+            Text(stringResource(R.string.tmm_siempre, siempre.joinToString(", ")), style = MaterialTheme.typography.bodySmall)
+        }
     }
     if (ajustar) AjustarGastosDialogo(libro, plata, vm) { ajustar = false }
 }

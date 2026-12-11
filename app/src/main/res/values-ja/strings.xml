@@ -4474,4 +4474,16 @@
     <string name="tpl_extra_hint">今月は平均より %1$s 多く入りました。賞与ですか？「賞与・臨時収入」に移すと給料として数えません。</string>
     <string name="tpl_aviso">上限の合計が通常月の収入を %1$s 上回っています。大きいもの：%2$s。</string>
     <string name="tpl_con_tope">上限ありのポケット：%1$d</string>
+    <string name="tmm_ok">上限内</string>
+    <string name="tmm_cerca">20% 以内の超過</string>
+    <string name="tmm_pasa">20% を超える超過</string>
+    <string name="tmm_sin">上限なし</string>
+    <string name="tmm_con">%2$d 個中 %1$d 個に上限</string>
+    <string name="tmm_sevan">平均で超過：%1$d</string>
+    <string name="tmm_meses">上限を超えた月：%1$d</string>
+    <string name="tmm_gastas">月に %1$s 使っています</string>
+    <string name="tmm_tope">上限 %1$s</string>
+    <string name="tmm_topes">上限 %1$s</string>
+    <string name="tmm_al_mes">月平均 · 上限比</string>
+    <string name="tmm_siempre">%1$s は毎月上限を超えました。固定の支払い（借金、家賃）なら、上限を支払額に上げるか、今月の山でピンを使って固定にしてください。</string>
 </resources>

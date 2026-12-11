@@ -4478,4 +4478,16 @@
     <string name="tpl_extra_hint">دخل هذا الشهر %1$s أكثر من متوسطك. هل هي مكافأة؟ انقلها إلى جيب «مكافأة أو دخل استثنائي» حتى لا تُحسب راتبًا.</string>
     <string name="tpl_aviso">حدودك تتجاوز ما تتلقاه في شهر عادي بمقدار %1$s. الأثقل: %2$s.</string>
     <string name="tpl_con_tope">جيوب بحد: %1$d</string>
+    <string name="tmm_ok">ضمن الحد</string>
+    <string name="tmm_cerca">حتى 20 % فوق الحد</string>
+    <string name="tmm_pasa">أكثر من 20 % فوق الحد</string>
+    <string name="tmm_sin">بلا حد</string>
+    <string name="tmm_con">%1$d من %2$d جيوب بحد</string>
+    <string name="tmm_sevan">تتجاوز في المتوسط: %1$d</string>
+    <string name="tmm_meses">أشهر تجاوز الحد: %1$d</string>
+    <string name="tmm_gastas">تنفق %1$s شهريًا</string>
+    <string name="tmm_tope">الحد %1$s</string>
+    <string name="tmm_topes">الحدود %1$s</string>
+    <string name="tmm_al_mes">شهريًا · مقابل الحد</string>
+    <string name="tmm_siempre">تجاوز %1$s حده كل شهر. إن كان قسطًا ثابتًا (دين، إيجار) فارفع حده إلى القسط أو علّمه كثابت بالدبوس في جبل الشهر.</string>
 </resources>

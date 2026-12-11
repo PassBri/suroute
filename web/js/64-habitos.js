@@ -129,7 +129,49 @@ function topesMesTabla(meses, pdf = false) {
     <tfoot><tr><th scope="row">Total</th><td class="n">${d.topeMes ? $(d.topeMes) : "—"}</td>${d.porMes.map(v => celda(v, d.conTope === d.filas.length ? d.topeMes : 0)).join("")}<td class="n"><b>${$(d.tot)}</b></td>${d.conTope ? dif(d.topeMes, d.totConTope, d.n) : `<td class="n"></td>`}</tr></tfoot></table></div>
     <p class="${pdf ? "hb-nota" : "suave tm-nota"}">${nota}${d.conTope && d.conTope < d.filas.length ? " La diferencia total cuenta solo los bolsillos con tope." : ""}</p>`;
 }
-window.topesMesHoja = (meses, titulo) => { const t = topesMesTabla(meses); return t ? hoja(`<div class="cab-lista-btn"><h3 style="margin:0">${titulo}</h3><button type="button" class="btn mini" data-acc="bolAjustar">${ic("grafica")} Ajustar mis gastos</button></div>${t}`) : ""; };
+/**
+ * En la pantalla: un mapa de calor. Cada bolsillo es una fila con su tope; cada mes, una casilla cuyo color dice cómo le fue
+ * frente al tope (dentro, hasta 20 % encima o más del 20 % encima; gris si no tiene tope) y su cifra corta adentro. A la
+ * derecha, el promedio al mes y la diferencia con el tope. Arriba, lo esencial en una línea y la leyenda. Los que más se
+ * pasan van primero. El PDF sigue usando la tabla (topesMesTabla con pdf = true).
+ */
+function topesMesMapa(meses) {
+  const d = topesMesDatos(meses), $ = plataCorta;
+  if (!d.n || !d.filas.length) return "";
+  const MC = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+  const varios = d.ms.some(x => x.slice(0, 4) !== d.ms[0].slice(0, 4));
+  const cab = m => `${MC[Number(m.slice(5)) - 1]}${varios ? " " + m.slice(2, 4) : ""}`;
+  const nivel = (v, tope) => !v ? "vacio" : !tope ? "sin" : v <= tope ? "ok" : v <= tope * 1.2 ? "cerca" : "pasa";
+  const NOM = { ok: "dentro del tope", cerca: "hasta 20 % encima del tope", pasa: "más del 20 % encima del tope", sin: "sin tope" };
+  const casilla = (v, tope, m, nom) => { const k = nivel(v, tope);
+    const t = k === "vacio" ? `${nom}, ${cab(m)}: sin gastos` : `${nom}, ${cab(m)}: ${plata(v)}${tope ? ` · ${NOM[k]}${v > tope ? ` por ${plata(v - tope)}` : ""}` : ""}`;
+    return `<span class="tmm-c tmm-${k}" title="${esc(t)}" aria-label="${esc(t)}">${v ? $(v) : ""}</span>`; };
+  const dif = x => { if (!x.tope) return `<span class="tmm-dif sin">sin tope</span>`;
+    const prom = promDe(x), r = prom - x.tope;
+    return Math.abs(r) < 1000 ? `<span class="tmm-dif ok">justo</span>` : r > 0 ? `<span class="tmm-dif pasa" title="En promedio gastas ${plata(Math.round(r))} más que tu tope cada mes">+${$(Math.round(r))}</span>` : `<span class="tmm-dif ok" title="En promedio gastas ${plata(Math.round(-r))} menos que tu tope cada mes">−${$(Math.round(-r))}</span>`; };
+  // El promedio al mes de cada bolsillo cuenta solo los meses en que tuvo gastos (un bolsillo nuevo no se diluye)
+  const promDe = x => { const m = x.v ? x.v.filter(Boolean).length : d.n; return m ? x.tot / m : 0; };
+  // Los que más se pasan primero; después los que cumplen; al final los que no tienen tope
+  const exceso = x => x.tope ? promDe(x) - x.tope : -Infinity;
+  const filas = d.filas.slice().sort((a, b) => (b.tope ? 1 : 0) - (a.tope ? 1 : 0) || exceso(b) - exceso(a) || b.tot - a.tot);
+  const pasados = d.filas.reduce((a, x) => a + (x.tope ? x.v.filter(v => v > x.tope).length : 0), 0);
+  const seVan = d.filas.filter(x => x.tope && promDe(x) > x.tope).length;
+  const siempre = d.filas.filter(x => x.tope && x.v.filter(Boolean).length >= 2 && x.v.filter(Boolean).every(v => v > x.tope)).map(x => "«" + esc(x.nom) + "»");
+  const promTot = d.tot / d.n;
+  const fila = (nom, tope, v, prom, difHtml, total, sub) => `<div class="tmm-fila${total ? " tmm-total" : ""}" role="row">
+      <div class="tmm-nom" role="rowheader"><b title="${esc(nom)}">${esc(nom)}</b><small>${sub || (tope ? `Tope ${$(tope)}` : "Sin tope")}</small></div>
+      ${v.map((x, i) => casilla(x, tope, d.ms[i], nom)).join("")}
+      <div class="tmm-fin" role="cell"><b>${$(Math.round(prom))}</b>${difHtml}</div></div>`;
+  return `<p class="tmm-resumen">${d.conTope ? `<span><b>${d.conTope}</b> de ${d.filas.length} bolsillos con tope</span><span><b>${seVan}</b> ${seVan === 1 ? "se pasa" : "se pasan"} en promedio</span><span><b>${pasados}</b> ${pasados === 1 ? "mes pasado" : "meses pasados"} de tope</span>` : `<span>Aún no tienes topes: con «Ajustar mis gastos» los pones de una vez.</span>`}<span>Gastas <b>${plata(Math.round(promTot))}</b> al mes${d.topeMes ? ` · topes ${plata(d.topeMes)}` : ""}</span></p>
+    <div class="tmm-leyenda" aria-hidden="true"><span><i class="tmm-ok"></i>Dentro del tope</span><span><i class="tmm-cerca"></i>Hasta 20 % encima</span><span><i class="tmm-pasa"></i>Más del 20 % encima</span><span><i class="tmm-sin"></i>Sin tope</span></div>
+    <div class="tmm-scroll"><div class="tmm" role="table" aria-label="Tus topes mes a mes" style="--n:${d.n}">
+      <div class="tmm-fila tmm-cab" role="row"><span class="tmm-nom" role="columnheader">Bolsillo</span>${d.ms.map(m => `<span role="columnheader">${cab(m)}</span>`).join("")}<span class="tmm-fin" role="columnheader">Al mes · vs tope</span></div>
+      ${filas.map(x => fila(x.nom, x.tope, x.v, promDe(x), dif(x))).join("")}
+      ${fila("Total", d.conTope === d.filas.length ? d.topeMes : 0, d.porMes, promTot, d.conTope === d.filas.length ? dif({ tope: d.topeMes, tot: d.tot }) : "", true, d.topeMes ? `Topes ${$(d.topeMes)}` : "Sin topes")}
+    </div></div>
+    ${siempre.length ? `<p class="tmm-tip">${ic("info")}<span>${siempre.join(", ")} ${siempre.length === 1 ? "pasó su tope todos los meses" : "pasaron su tope todos los meses"}. Si es una cuota fija (una deuda, el arriendo), sube su tope a la cuota o márcalo como fijo con el pin en tu montaña del mes.</span></p>` : ""}`;
+}
+window.topesMesHoja = (meses, titulo) => { const t = topesMesMapa(meses); return t ? hoja(`<div class="cab-lista-btn"><h3 style="margin:0">${titulo}</h3><button type="button" class="btn mini" data-acc="bolAjustar">${ic("grafica")} Ajustar mis gastos</button></div>${t}`) : ""; };
 window.cssTopesMes = `.tm-t{width:100%;border-collapse:collapse;font-size:9px;font-variant-numeric:tabular-nums}.tm-t th,.tm-t td{padding:4px 2px;border-bottom:1px solid #EEF1F2;white-space:nowrap}
   .tm-t thead th{color:#5A666B;font-weight:600;border-bottom:1px solid #DCE2E4}.tm-t th{text-align:left}.tm-t tbody th{font-weight:500}.tm-t .n{text-align:right}.tm-t td.mal{color:#B3261E;font-weight:600}.tm-t td.bien{color:#2E7D52}.tm-t td.suave{color:#8A9498}
   .tm-t tfoot th,.tm-t tfoot td{border-top:1px solid #CFC6B4;border-bottom:0;font-weight:600;padding-top:6px}.tm-pdf{break-inside:avoid}`;

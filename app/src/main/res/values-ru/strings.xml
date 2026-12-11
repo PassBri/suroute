@@ -4476,4 +4476,16 @@
     <string name="tpl_extra_hint">В этом месяце пришло на %1$s больше среднего. Это премия? Перенесите в карман «Премия или разовый доход», чтобы не считать её зарплатой.</string>
     <string name="tpl_aviso">Ваши лимиты превышают обычный месячный доход на %1$s. Самые крупные: %2$s.</string>
     <string name="tpl_con_tope">Карманы с лимитом: %1$d</string>
+    <string name="tmm_ok">В пределах лимита</string>
+    <string name="tmm_cerca">До 20 % сверху</string>
+    <string name="tmm_pasa">Более 20 % сверху</string>
+    <string name="tmm_sin">Без лимита</string>
+    <string name="tmm_con">%1$d из %2$d карманов с лимитом</string>
+    <string name="tmm_sevan">В среднем сверх: %1$d</string>
+    <string name="tmm_meses">Месяцев сверх лимита: %1$d</string>
+    <string name="tmm_gastas">Вы тратите %1$s в месяц</string>
+    <string name="tmm_tope">Лимит %1$s</string>
+    <string name="tmm_topes">Лимиты %1$s</string>
+    <string name="tmm_al_mes">В месяц · к лимиту</string>
+    <string name="tmm_siempre">%1$s превышал лимит каждый месяц. Если это фиксированный платёж (долг, аренда), поднимите лимит до платежа или отметьте его булавкой как фиксированный в горе месяца.</string>
 </resources>

@@ -7469,3 +7469,36 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .fin-fase .ev { margin: 6px 0 0; }
 .tp-aviso { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--oro) 14%, var(--hoja)); font-size: 14px; }
 .tp-aviso svg { width: 18px; height: 18px; flex: none; fill: var(--burdeos); margin-top: 1px; }
+
+/* Tus topes mes a mes: mapa de calor (64-habitos.js, topesMesMapa) */
+.tmm-resumen { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 8px; font-size: 14px; color: var(--tinta-suave); }
+.tmm-resumen b { color: var(--tinta); font-variant-numeric: tabular-nums; }
+.tmm-leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 12px; font-size: 12.5px; color: var(--tinta-suave); }
+.tmm-leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.tmm-leyenda i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.tmm-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; margin: 0 -4px; padding: 0 4px 4px; }
+.tmm { display: grid; gap: 4px; min-width: calc(150px + var(--n) * 50px + 120px); font-variant-numeric: tabular-nums; }
+.tmm-fila { display: grid; grid-template-columns: minmax(130px, 1.3fr) repeat(var(--n), minmax(46px, 1fr)) minmax(110px, .9fr); gap: 4px; align-items: stretch; }
+.tmm-cab > span { font-size: 11.5px; font-weight: 600; color: var(--tinta-suave); text-align: center; padding: 0 0 2px; }
+.tmm-cab .tmm-nom, .tmm-cab .tmm-fin { text-align: left; }
+.tmm-nom { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding-right: 6px; position: sticky; left: 0; z-index: 1; background: var(--hoja); }
+.tmm-nom b { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tmm-nom small { font-size: 11.5px; color: var(--tinta-suave); }
+.tmm-c { display: grid; place-items: center; min-height: 38px; border-radius: 8px; font-size: 11.5px; font-weight: 600; color: var(--tinta); cursor: default; }
+.tmm-ok, .tmm-leyenda .tmm-ok { background: color-mix(in srgb, #3E7A5A 18%, var(--hoja)); }
+.tmm-cerca, .tmm-leyenda .tmm-cerca { background: color-mix(in srgb, #C9973B 32%, var(--hoja)); }
+.tmm-pasa, .tmm-leyenda .tmm-pasa { background: color-mix(in srgb, var(--burdeos) 26%, var(--hoja)); }
+.tmm-sin, .tmm-leyenda .tmm-sin { background: var(--hoja-2); color: var(--tinta-suave); }
+.tmm-vacio { background: transparent; border: 1px dashed var(--linea); }
+.tmm-fin { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-left: 8px; }
+.tmm-fin b { font-size: 13px; }
+.tmm-dif { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.tmm-dif.pasa { background: color-mix(in srgb, var(--burdeos) 14%, var(--hoja)); color: var(--burdeos); }
+.tmm-dif.ok { background: color-mix(in srgb, #3E7A5A 14%, var(--hoja)); color: #2E6B4C; }
+.tmm-dif.sin { color: var(--tinta-suave); font-weight: 500; padding: 0; }
+.tmm-total { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--linea); }
+.tmm-total .tmm-nom b { font-size: 14px; }
+.tmm-tip { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--oro) 12%, var(--hoja)); font-size: 13.5px; }
+.tmm-tip svg { width: 18px; height: 18px; flex: none; fill: var(--burdeos); margin-top: 1px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tmm-dif.ok { color: #8CC7A2; } :root:not([data-theme="light"]) .tmm-dif.pasa { color: #E8A493; } }
+:root[data-theme="dark"] .tmm-dif.ok { color: #8CC7A2; } :root[data-theme="dark"] .tmm-dif.pasa { color: #E8A493; }

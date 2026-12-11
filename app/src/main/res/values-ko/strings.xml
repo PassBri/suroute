@@ -4474,4 +4474,16 @@
     <string name="tpl_extra_hint">이번 달 평균보다 %1$s 더 들어왔어요. 상여인가요? «상여 또는 특별 수입» 주머니로 옮기면 월급으로 세지 않아요.</string>
     <string name="tpl_aviso">한도가 평소 수입보다 %1$s 많아요. 가장 큰 것: %2$s.</string>
     <string name="tpl_con_tope">한도 있는 주머니: %1$d</string>
+    <string name="tmm_ok">한도 안</string>
+    <string name="tmm_cerca">20% 이내 초과</string>
+    <string name="tmm_pasa">20% 넘게 초과</string>
+    <string name="tmm_sin">한도 없음</string>
+    <string name="tmm_con">주머니 %2$d개 중 %1$d개 한도 있음</string>
+    <string name="tmm_sevan">평균 초과: %1$d</string>
+    <string name="tmm_meses">한도 초과 달: %1$d</string>
+    <string name="tmm_gastas">월 %1$s 지출</string>
+    <string name="tmm_tope">한도 %1$s</string>
+    <string name="tmm_topes">한도 %1$s</string>
+    <string name="tmm_al_mes">월평균 · 한도 대비</string>
+    <string name="tmm_siempre">%1$s은(는) 매달 한도를 넘었어요. 고정 납부(빚, 월세)라면 한도를 그 금액으로 올리거나 이달의 산에서 핀으로 고정 표시하세요.</string>
 </resources>

@@ -4483,4 +4483,16 @@
     <string name="tpl_extra_hint">Este mes entraron %1$s más que tu promedio. ¿Es una prima? Cámbiala al bolsillo «Prima o extraordinario» para que no cuente como sueldo.</string>
     <string name="tpl_aviso">Tus topes superan lo que recibes en un mes normal en %1$s. Los que más pesan: %2$s.</string>
     <string name="tpl_con_tope">Bolsillos con tope: %1$d</string>
+    <string name="tmm_ok">Dentro del tope</string>
+    <string name="tmm_cerca">Hasta 20 % encima</string>
+    <string name="tmm_pasa">Más del 20 % encima</string>
+    <string name="tmm_sin">Sin tope</string>
+    <string name="tmm_con">%1$d de %2$d bolsillos con tope</string>
+    <string name="tmm_sevan">Se pasan en promedio: %1$d</string>
+    <string name="tmm_meses">Meses pasados de tope: %1$d</string>
+    <string name="tmm_gastas">Gastas %1$s al mes</string>
+    <string name="tmm_tope">Tope %1$s</string>
+    <string name="tmm_topes">Topes %1$s</string>
+    <string name="tmm_al_mes">Al mes · vs tope</string>
+    <string name="tmm_siempre">%1$s pasó su tope todos los meses. Si es una cuota fija (una deuda, el arriendo), sube su tope a la cuota o márcalo como fijo con el pin en tu montaña del mes.</string>
 </resources>

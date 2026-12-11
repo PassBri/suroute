@@ -4474,4 +4474,16 @@
     <string name="tpl_extra_hint">%1$s more than your average came in this month. Is it a bonus? Move it to the «Bonus or one-off income» pocket so it doesn\'t count as salary.</string>
     <string name="tpl_aviso">Your limits exceed what you receive in a normal month by %1$s. The heaviest: %2$s.</string>
     <string name="tpl_con_tope">Pockets with a limit: %1$d</string>
+    <string name="tmm_ok">Within the limit</string>
+    <string name="tmm_cerca">Up to 20% over</string>
+    <string name="tmm_pasa">More than 20% over</string>
+    <string name="tmm_sin">No limit</string>
+    <string name="tmm_con">%1$d of %2$d pockets with a limit</string>
+    <string name="tmm_sevan">Over on average: %1$d</string>
+    <string name="tmm_meses">Months over the limit: %1$d</string>
+    <string name="tmm_gastas">You spend %1$s a month</string>
+    <string name="tmm_tope">Limit %1$s</string>
+    <string name="tmm_topes">Limits %1$s</string>
+    <string name="tmm_al_mes">Monthly · vs limit</string>
+    <string name="tmm_siempre">%1$s went over its limit every month. If it\'s a fixed payment (a debt, the rent), raise its limit to the payment or mark it as fixed with the pin on your month\'s mountain.</string>
 </resources>

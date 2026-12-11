@@ -4474,4 +4474,16 @@
     <string name="tpl_extra_hint">Questo mese sono entrati %1$s più della media. È un premio? Spostalo nella tasca «Premio o straordinario» perché non conti come stipendio.</string>
     <string name="tpl_aviso">I tuoi tetti superano di %1$s ciò che ricevi in un mese normale. I più pesanti: %2$s.</string>
     <string name="tpl_con_tope">Tasche con tetto: %1$d</string>
+    <string name="tmm_ok">Entro il tetto</string>
+    <string name="tmm_cerca">Fino al 20 % sopra</string>
+    <string name="tmm_pasa">Oltre il 20 % sopra</string>
+    <string name="tmm_sin">Senza tetto</string>
+    <string name="tmm_con">%1$d tasche su %2$d con tetto</string>
+    <string name="tmm_sevan">Sopra in media: %1$d</string>
+    <string name="tmm_meses">Mesi sopra il tetto: %1$d</string>
+    <string name="tmm_gastas">Spendi %1$s al mese</string>
+    <string name="tmm_tope">Tetto %1$s</string>
+    <string name="tmm_topes">Tetti %1$s</string>
+    <string name="tmm_al_mes">Al mese · vs tetto</string>
+    <string name="tmm_siempre">%1$s ha superato il tetto ogni mese. Se è una rata fissa (un debito, l\'affitto), alza il tetto alla rata o segnala come fissa con la puntina nella tua montagna del mese.</string>
 </resources>

@@ -4474,4 +4474,16 @@
     <string name="tpl_extra_hint">本月收入比平均多 %1$s。是奖金吗？把它移到「奖金或额外收入」口袋，就不会算作工资。</string>
     <string name="tpl_aviso">你的上限比平常月收入高 %1$s。占比最大的：%2$s。</string>
     <string name="tpl_con_tope">已设上限的口袋：%1$d</string>
+    <string name="tmm_ok">未超上限</string>
+    <string name="tmm_cerca">超出不到 20%</string>
+    <string name="tmm_pasa">超出 20% 以上</string>
+    <string name="tmm_sin">无上限</string>
+    <string name="tmm_con">%2$d 个口袋中 %1$d 个有上限</string>
+    <string name="tmm_sevan">平均超出：%1$d</string>
+    <string name="tmm_meses">超出上限的月数：%1$d</string>
+    <string name="tmm_gastas">每月花费 %1$s</string>
+    <string name="tmm_tope">上限 %1$s</string>
+    <string name="tmm_topes">上限 %1$s</string>
+    <string name="tmm_al_mes">每月 · 对比上限</string>
+    <string name="tmm_siempre">%1$s 每个月都超出上限。如果是固定还款（债务、房租），把上限调到该金额，或在本月的山上用图钉标为固定。</string>
 </resources>

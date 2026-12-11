@@ -4474,4 +4474,16 @@
     <string name="tpl_extra_hint">Este mês entraram %1$s a mais que sua média. É um bônus? Mude para o bolso «Bônus ou extraordinário» para não contar como salário.</string>
     <string name="tpl_aviso">Seus limites passam o que você recebe num mês normal em %1$s. Os que mais pesam: %2$s.</string>
     <string name="tpl_con_tope">Bolsos com limite: %1$d</string>
+    <string name="tmm_ok">Dentro do limite</string>
+    <string name="tmm_cerca">Até 20 % acima</string>
+    <string name="tmm_pasa">Mais de 20 % acima</string>
+    <string name="tmm_sin">Sem limite</string>
+    <string name="tmm_con">%1$d de %2$d bolsos com limite</string>
+    <string name="tmm_sevan">Passam na média: %1$d</string>
+    <string name="tmm_meses">Meses acima do limite: %1$d</string>
+    <string name="tmm_gastas">Você gasta %1$s por mês</string>
+    <string name="tmm_tope">Limite %1$s</string>
+    <string name="tmm_topes">Limites %1$s</string>
+    <string name="tmm_al_mes">Por mês · vs limite</string>
+    <string name="tmm_siempre">%1$s passou do limite todos os meses. Se for uma parcela fixa (uma dívida, o aluguel), suba o limite para a parcela ou marque como fixo com o alfinete na sua montanha do mês.</string>
 </resources>

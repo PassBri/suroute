@@ -4474,4 +4474,16 @@
     <string name="tpl_extra_hint">इस महीने औसत से %1$s ज़्यादा आए। क्या यह बोनस है? इसे «बोनस या असाधारण आय» जेब में डालें ताकि वेतन न गिना जाए।</string>
     <string name="tpl_aviso">आपकी सीमाएँ सामान्य महीने की आय से %1$s ज़्यादा हैं। सबसे भारी: %2$s।</string>
     <string name="tpl_con_tope">सीमा वाली जेबें: %1$d</string>
+    <string name="tmm_ok">सीमा के भीतर</string>
+    <string name="tmm_cerca">20% तक ऊपर</string>
+    <string name="tmm_pasa">20% से ज़्यादा ऊपर</string>
+    <string name="tmm_sin">सीमा नहीं</string>
+    <string name="tmm_con">%2$d में से %1$d जेबों की सीमा</string>
+    <string name="tmm_sevan">औसतन ऊपर: %1$d</string>
+    <string name="tmm_meses">सीमा पार महीने: %1$d</string>
+    <string name="tmm_gastas">महीने में %1$s ख़र्च</string>
+    <string name="tmm_tope">सीमा %1$s</string>
+    <string name="tmm_topes">सीमाएँ %1$s</string>
+    <string name="tmm_al_mes">महीना · सीमा से</string>
+    <string name="tmm_siempre">%1$s ने हर महीने अपनी सीमा पार की। अगर यह तय भुगतान है (कर्ज़, किराया), तो सीमा उतनी करें या महीने के पहाड़ में पिन से तय चिह्नित करें।</string>
 </resources>
