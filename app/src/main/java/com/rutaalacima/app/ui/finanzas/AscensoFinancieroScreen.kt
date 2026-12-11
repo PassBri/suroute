@@ -393,6 +393,32 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
     private fun poner(clave: String, v: String) = viewModelScope.launch { escribir(clave, v) }
     /** Las siete fases: guardar lo aprendido o cerrar el ciclo. */
     fun ponerFases(d: com.rutaalacima.app.domain.model.FasesFin.Datos) = poner(com.rutaalacima.app.domain.model.FasesFin.CLAVE, com.rutaalacima.app.domain.model.FasesFin.escribir(d))
+    /** Plan de 90 días: guardar la foto del plan (o empezarlo de nuevo). */
+    fun ponerPlan90(d: com.rutaalacima.app.domain.model.Plan90.Datos?) = poner(com.rutaalacima.app.domain.model.Plan90.CLAVE, com.rutaalacima.app.domain.model.Plan90.escribir(d))
+    /** Marca una acción y, si el plan ya está en Mi ruta, su paso del plan de la meta (igual que la web). */
+    fun plan90Hecho(d: com.rutaalacima.app.domain.model.Plan90.Datos, id: String, titulos: List<String>) = viewModelScope.launch {
+        val n = com.rutaalacima.app.domain.model.Plan90.alternar(d, id)
+        escribir(com.rutaalacima.app.domain.model.Plan90.CLAVE, com.rutaalacima.app.domain.model.Plan90.escribir(n))
+        n.ruta?.meta?.let { m -> c.respuestas.guardar("metas", "plan:a:$m", planMeta(n, titulos)) }
+    }
+    private fun planMeta(d: com.rutaalacima.app.domain.model.Plan90.Datos, titulos: List<String>) = org.json.JSONArray().apply {
+        titulos.forEachIndexed { i, t -> put(org.json.JSONObject().put("t", t).put("h", d.h[d.acciones.getOrNull(i)?.id] == true)) }
+    }.toString()
+    /**
+     * Mi ruta y Brújula (solo cuando la persona lo confirma): una meta del año en el eje Valor con las acciones como
+     * sub-metas (las 8 primeras llenan los pasos del campamento Valor si está libre) y como plan, y una meta por mes.
+     */
+    fun plan90Ruta(d: com.rutaalacima.app.domain.model.Plan90.Datos, titulo: String, indicador: String, titulos: List<String>, meses: List<String>) = viewModelScope.launch {
+        val hoyF = LocalDate.now(); val id = System.currentTimeMillis()
+        c.planificador.guardarMeta(com.rutaalacima.app.data.local.MetaAnualEntity(id = id, anio = hoyF.year, titulo = titulo, subMetas = titulos.take(8).joinToString("\n"),
+            prioridad = "A", estado = "INICIADA", proximaAccion = titulos.firstOrNull().orEmpty(), eje = "VAL", indicador = indicador))
+        c.respuestas.guardar("metas", "plan:a:$id", planMeta(d, titulos))
+        meses.forEachIndexed { i, t ->
+            val f = hoyF.withDayOfMonth(1).plusMonths(i.toLong())
+            c.planAnual.guardarMetaMes(com.rutaalacima.app.data.local.MetaMensualEntity(id = id + 1 + i, anio = f.year, mes = f.monthValue, orden = 99, texto = t, metaAnualId = id, eje = "VAL", objetivoDias = 20))
+        }
+        escribir(com.rutaalacima.app.domain.model.Plan90.CLAVE, com.rutaalacima.app.domain.model.Plan90.escribir(d.copy(ruta = com.rutaalacima.app.domain.model.Plan90.Ruta(id))))
+    }
     /** Hitos: crear o editar, borrar y marcar como logrado (hoy). */
     fun hitoGuardar(h: com.rutaalacima.app.domain.model.Hitos.Hito) = poner(com.rutaalacima.app.domain.model.Hitos.CLAVE,
         com.rutaalacima.app.domain.model.Hitos.escribir(com.rutaalacima.app.domain.model.Hitos.guardar(libro.value.hitos, h)))
@@ -667,16 +693,18 @@ sealed interface NivelCuentas {
     data object FasesN : NivelCuentas
     /** Detector de fugas: dónde se escapa el dinero. */
     data object FugasN : NivelCuentas
+    /** Plan de recuperación de 90 días. */
+    data object Plan90N : NivelCuentas
     /** Registro: todo lo anotado, por año, mes, semana o día (escala: anio|mes|semana|dia). */
     data class RegistroN(val escala: String, val f: LocalDate, val cat: String? = null) : NivelCuentas
 
-    fun codigo(): String = when (this) { Balance -> "b"; is Anio -> "a:$a"; is Mes -> "m:$ym"; is Dia -> "d:$f"; DeudasN -> "deudas"; PatrimonioN -> "patrimonio"; is SaludN -> if (a == null) "salud" else "salud:$a"; GraficaN -> "grafica"; MetasN -> "metasfin"; FijosN -> "fijos"; HitosN -> "hitos"; NegocioN -> "negocio"; FasesN -> "fases"; FugasN -> "fugas"; is RegistroN -> "r:$escala,$f" + (cat?.let { ",$it" } ?: "") }
-    fun arriba(): NivelCuentas? = when (this) { Balance -> null; is Anio -> Balance; is Mes -> Anio(ym.year); is Dia -> Mes(YearMonth.from(f)); DeudasN, PatrimonioN, is SaludN, GraficaN, MetasN, FijosN, HitosN, NegocioN, FasesN, FugasN, is RegistroN -> Balance }
+    fun codigo(): String = when (this) { Balance -> "b"; is Anio -> "a:$a"; is Mes -> "m:$ym"; is Dia -> "d:$f"; DeudasN -> "deudas"; PatrimonioN -> "patrimonio"; is SaludN -> if (a == null) "salud" else "salud:$a"; GraficaN -> "grafica"; MetasN -> "metasfin"; FijosN -> "fijos"; HitosN -> "hitos"; NegocioN -> "negocio"; FasesN -> "fases"; FugasN -> "fugas"; Plan90N -> "plan90"; is RegistroN -> "r:$escala,$f" + (cat?.let { ",$it" } ?: "") }
+    fun arriba(): NivelCuentas? = when (this) { Balance -> null; is Anio -> Balance; is Mes -> Anio(ym.year); is Dia -> Mes(YearMonth.from(f)); DeudasN, PatrimonioN, is SaludN, GraficaN, MetasN, FijosN, HitosN, NegocioN, FasesN, FugasN, Plan90N, is RegistroN -> Balance }
 
     companion object {
         fun de(c: String?): NivelCuentas = runCatching {
             val (t, v) = (c ?: "b").split(":", limit = 2).let { it[0] to it.getOrElse(1) { "" } }
-            when (t) { "a" -> Anio(v.toInt()); "m" -> Mes(YearMonth.parse(v)); "d" -> Dia(LocalDate.parse(v)); "deudas" -> DeudasN; "patrimonio" -> PatrimonioN; "salud" -> SaludN(v.toIntOrNull()); "grafica" -> GraficaN; "fases" -> FasesN; "fugas" -> FugasN; "metasfin" -> MetasN; "fijos" -> FijosN; "hitos" -> HitosN; "negocio" -> NegocioN; "r" -> v.split(",").let { RegistroN(EscalaReg.de(it[0]).codigo, LocalDate.parse(it[1]), it.getOrNull(2)) }; else -> Balance }
+            when (t) { "a" -> Anio(v.toInt()); "m" -> Mes(YearMonth.parse(v)); "d" -> Dia(LocalDate.parse(v)); "deudas" -> DeudasN; "patrimonio" -> PatrimonioN; "salud" -> SaludN(v.toIntOrNull()); "grafica" -> GraficaN; "fases" -> FasesN; "fugas" -> FugasN; "plan90" -> Plan90N; "metasfin" -> MetasN; "fijos" -> FijosN; "hitos" -> HitosN; "negocio" -> NegocioN; "r" -> v.split(",").let { RegistroN(EscalaReg.de(it[0]).codigo, LocalDate.parse(it[1]), it.getOrNull(2)) }; else -> Balance }
         }.getOrDefault(Balance)
     }
 }
@@ -854,6 +882,7 @@ fun AscensoFinancieroScreen(inicial: String?, onBack: () -> Unit, onAprende: () 
                         NivelCuentas.NegocioN -> item(key = "negocio-solo") { NegocioPantalla(libro, plata, vm) }
                         NivelCuentas.FasesN -> item(key = "fases-solo") { FasesFinPantalla(libro, plata, vm, ir) }
                         NivelCuentas.FugasN -> item(key = "fugas-solo") { FugasPantalla(libro, plata) }
+                        NivelCuentas.Plan90N -> item(key = "plan90-solo") { Plan90Pantalla(libro, plata, vm) }
                         is NivelCuentas.SaludN -> saludNivel(n.a, libro, plata, ir)
                         is NivelCuentas.RegistroN -> registro(n, libro, plata, ir)
                         NivelCuentas.GraficaN -> item(key = "grafica-sola") { if (libro.dias.isEmpty()) RutaCard { Text(stringResource(R.string.gr_vacia), style = MaterialTheme.typography.bodyMedium) } else GraficaAscensoCard(libro, plata) }
@@ -882,6 +911,7 @@ private fun Migas(n: NivelCuentas, ir: (NivelCuentas) -> Unit) {
             NivelCuentas.NegocioN -> add(stringResource(R.string.ng_titulo) to n)
             NivelCuentas.FasesN -> add(stringResource(R.string.ff_titulo) to n)
             NivelCuentas.FugasN -> add(stringResource(R.string.fuga_titulo) to n)
+            NivelCuentas.Plan90N -> add(stringResource(R.string.p9_titulo) to n)
             is NivelCuentas.SaludN -> add(stringResource(R.string.cu_salud) to n)
             NivelCuentas.GraficaN -> add(stringResource(R.string.gr_titulo) to n)
             is NivelCuentas.RegistroN -> add(stringResource(R.string.reg_titulo) to n)
@@ -1267,6 +1297,7 @@ private fun LazyListScope.balance(libro: Libro, plata: (Double) -> String, ir: (
     val secciones = mutableListOf<Pair<String, @Composable () -> Unit>>()
     fun sec(k: String, c: @Composable () -> Unit) { secciones += k to c }
     sec("fases") { FasesFinResumen(libro) { ir(NivelCuentas.FasesN) } }
+    if (t.n > 0) sec("plan90") { Plan90Resumen(libro) { ir(NivelCuentas.Plan90N) } }
     if (t.n > 0) sec("fugas") { FugasResumen(libro, plata) { ir(NivelCuentas.FugasN) } }
     sec("salud") { SaludAcceso(libro.salud(null), null) { ir(NivelCuentas.SaludN(null)) } }
     sec("cifras") { CifrasCuentas(t, plata) }

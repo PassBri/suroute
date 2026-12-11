@@ -14,6 +14,12 @@ struct EntradasFinanzas: View {
                 Entrada(icono: "flag", titulo: L("ff_titulo"), sub: L("ff_resumen", f.ciclo, f.actual + 1, L("ff_n_" + FasesFin.codigos[f.actual])))
             }
             Divider()
+            // Plan de recuperación de 90 días
+            NavigationLink { Plan90Vista() } label: {
+                let p9 = Plan90.datos()
+                Entrada(icono: "chart.line.uptrend.xyaxis", titulo: L("p9_titulo"), sub: p9.map { L("p9_hechas", Plan90.hechas($0), $0.acciones.count) } ?? L("p9_sub"))
+            }
+            Divider()
             // Detector de fugas: dónde se escapa el dinero
             NavigationLink { FugasVista() } label: {
                 let fu = Fugas.de()

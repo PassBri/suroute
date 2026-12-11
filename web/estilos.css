@@ -7264,3 +7264,18 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .sim-res b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
 .sim-res small { color: var(--tinta-suave); font-size: 13px; }
 .sim-res small.ok { color: var(--ok); } .sim-res small.neg { color: var(--burdeos); }
+
+/* Plan de recuperación de 90 días (71-plan90.js) */
+.p90-cab { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-bottom: 10px; }
+.p90-cab b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+.p90-cab span { font-size: 13px; color: var(--tinta-suave); }
+.p90-botones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.p90 { list-style: none; margin: 0; padding: 0; }
+.p90 li { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--linea); }
+.p90 li:first-child { border-top: 0; }
+.p90 li > div b { display: block; font-weight: 600; }
+.p90 li > div small { display: grid; gap: 2px; margin-top: 3px; font-size: 13px; color: var(--tinta-suave); }
+.p90 li.hecha > div b { text-decoration: line-through; text-decoration-color: var(--tinta-suave); color: var(--tinta-suave); }
+.p90-punto { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--oro); margin: 6px 0 0 10px; }
+.p90-m { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.p90-m small { display: block; font-weight: 400; font-size: 12px; color: var(--tinta-suave); }

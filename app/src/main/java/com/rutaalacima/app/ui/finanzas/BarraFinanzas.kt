@@ -37,6 +37,7 @@ import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.MonitorHeart
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.Flag
+import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Savings
 import androidx.compose.material.icons.filled.Terrain
@@ -165,6 +166,7 @@ fun BarraFinanzas(nivel: NivelCuentas, libro: Libro, plata: (Double) -> String, 
                 atajo(NivelCuentas.SaludN(null), Icons.Filled.MonitorHeart, R.string.cu_salud)
                 atajo(NivelCuentas.FasesN, Icons.Filled.Flag, R.string.ff_titulo)
                 atajo(NivelCuentas.FugasN, Icons.Filled.Search, R.string.fuga_titulo)
+                atajo(NivelCuentas.Plan90N, Icons.AutoMirrored.Filled.TrendingUp, R.string.p9_titulo)
                 separador()
                 atajo(NivelCuentas.FijosN, Icons.Filled.Repeat, R.string.fb_fijos)
                 atajo(NivelCuentas.MetasN, Icons.Filled.Savings, R.string.mf_titulo)

@@ -492,6 +492,8 @@ LISTAS.finanzas = () => {
   h += item("d:" + hoyI, av(hoyFecha().getDate(), "var(--ok)"), "Hoy", "", hoyS.n ? `${hoyS.n} ${hoyS.n === 1 ? "movimiento" : "movimientos"} · ${plata(dispHasta(hoyI).disp)} del mes` : "Anota lo que entró y salió");
   h += item("m:" + ym, av(MES_C[hoyFecha().getMonth()], "var(--ok)"), mayus(MESES[hoyFecha().getMonth()]), "", `${plata(mesS.disp)} disponible`);
   h += item("b", av(ic("plata"), "var(--ok)"), "Balance general", "", `Todos tus años · ${plata(sumar(diasConMovs().flatMap(movsDe)).construido)} construidos`);
+  if (window.plan90Fin) { const p9 = plan90Fin(); const n = p9 ? p9.acciones.filter(a => p9.h?.[a.id]).length : 0;
+    h += item("plan90", av(ic("ruta"), "var(--burdeos)"), "Plan de 90 días", "", p9 ? `${n} de ${p9.acciones.length} acciones hechas` : "Estabilizar, fortalecer y crecer"); }
   if (window.fugasFin) { const fg = fugasFin(); if (fg.meses) h += item("fugas", av(ic("buscar"), "var(--oro)"), "Detector de fugas", "", fg.hallazgos.length ? `Podrías recuperar ${plata(Math.round(fg.mensual))} al mes` : "Sin fugas a la vista"); }
   if (window.fasesFin) { const ff = fasesFin(); h += item("fases", av(ic("bandera"), "var(--ok)"), "Tu expedición financiera", "", `Ciclo ${ff.ciclo} · fase ${ff.actual + 1} de 7: ${["Orientación", "Preparación", "Travesía", "Ascenso", "Culminación", "Contemplación", "Descenso"][ff.actual]}`); }
   const sf = window.saludDe ? saludDe("") : null;
