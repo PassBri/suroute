@@ -7245,3 +7245,22 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .fuga-plan li span { font-weight: 600; color: var(--burdeos); }
 .fuga-plan small { display: block; color: var(--tinta-suave); font-size: 12.5px; margin-top: 2px; }
 @media (max-width: 520px) { .fuga { grid-template-columns: 30px 1fr; } .fuga-v { grid-column: 2; text-align: left; } }
+
+/* Salir de deudas: comparador de métodos y simulador «¿Y si…?» (70-deudas-sim.js) */
+.comp-deudas td small { display: block; font-size: 12px; color: var(--tinta-suave); }
+.comp-deudas tr.sel th, .comp-deudas tr.sel td { background: var(--burdeos-suave); }
+.comp-deudas tr.sel th svg { width: 16px; height: 16px; vertical-align: -3px; color: var(--burdeos); }
+.sim-pest { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--hoja-2); margin: 0 0 14px; }
+.sim-pest button { border: 0; background: none; font: inherit; font-size: 14px; padding: 8px 16px; min-height: 40px; border-radius: 999px; color: var(--tinta-suave); cursor: pointer; }
+.sim-pest button.sel { background: var(--hoja); color: var(--tinta); font-weight: 600; box-shadow: 0 1px 2px rgb(var(--sombra) / .14); }
+.sim-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.sim-unir { border: 1px solid var(--linea); border-radius: var(--md-shape-md); padding: 8px 12px 10px; margin: 0 0 12px; }
+.sim-unir legend { font-size: 13px; color: var(--tinta-suave); padding: 0 4px; }
+.sim-unir label { display: flex; align-items: center; gap: 8px; padding: 6px 0; min-height: 40px; }
+.sim-unir small { color: var(--tinta-suave); margin-left: auto; font-variant-numeric: tabular-nums; }
+.sim-salida { border-top: 1px solid var(--linea); padding-top: 12px; }
+.sim-res { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sim-res span { display: block; font-size: 13px; color: var(--tinta-suave); }
+.sim-res b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.sim-res small { color: var(--tinta-suave); font-size: 13px; }
+.sim-res small.ok { color: var(--ok); } .sim-res small.neg { color: var(--burdeos); }

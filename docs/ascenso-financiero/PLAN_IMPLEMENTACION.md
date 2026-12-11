@@ -20,8 +20,8 @@ Reglas para todo el plan:
 
 ## Etapa 2. Las tres herramientas prioritarias
 
-1. **Detector de fugas.** Encuentra recurrentes y suscripciones, gastos hormiga, compras repetidas, posibles duplicados, alzas anormales frente al promedio, comisiones e intereses. Para cada uno da el ahorro al mes y al año, la prioridad y la confianza del análisis. No marca como fuga la salud, la educación, la inversión ni el ahorro. Incluye un plan de 30 días.
-2. **Comparador de deudas.** Muestra lado a lado avalancha, bola de nieve, híbrido, flujo y solo mínimos, con el costo total, la fecha de liberación, el ahorro y el flujo que se libera. Incluye simuladores de abono extra, compra de cartera y refinanciación.
+1. **Detector de fugas.** ✅ Hecho en web, Android e iPhone (`69-fugas.js`, `Fugas.kt`, `Fugas.swift`). Encuentra recurrentes y suscripciones, gastos hormiga, compras repetidas, posibles duplicados, alzas anormales frente al promedio, comisiones e intereses. Para cada uno da el ahorro al mes y al año, la prioridad y la confianza del análisis. No marca como fuga la salud, la educación, la inversión ni el ahorro. Incluye un plan de 30 días.
+2. **Comparador de deudas.** ✅ Hecho en web, Android e iPhone (`70-deudas-sim.js`, `SimDeudas.kt`, `SimDeudas.swift`). La compra de cartera y la refinanciación son el mismo simulador (unir una o varias deudas con otra tasa, plazo y costo). En las simulaciones el pago mensual no baja: lo que se libera pasa a las demás deudas. Muestra lado a lado avalancha, bola de nieve, híbrido, flujo y solo mínimos, con el costo total, la fecha de liberación, el ahorro y el flujo que se libera. Incluye simuladores de abono extra, compra de cartera y refinanciación.
 3. **Plan de recuperación de 90 días.** Tres etapas (estabilizar, fortalecer y crecer) armadas con los hallazgos anteriores. Cada acción lleva objetivo, indicador, fecha e impacto en pesos. Se pasa a la Brújula y a Mi ruta solo cuando la persona lo confirma.
 
 ## Etapa 3. Crecer

@@ -300,6 +300,7 @@ struct DeudasVista: View {
                         .onChange(of: extra) { _, v in Deudas.guardar(extra: Plata.leer(v)) }
                 }
             } footer: { Text(L(metodo == "bola" ? "cu_bola_d" : metodo == "avalancha" ? "cu_avalancha_d" : "cu_\(metodo)_d")) }
+            SimDeudasSecciones(l: l, metodo: metodo, extra: Deudas.extra)
             Section {
                 if l.isEmpty { Text(L("cu_deudas_ayuda")).foregroundStyle(Tema.tintaSuave) }
                 ForEach(l, id: \.deuda.id) { h in

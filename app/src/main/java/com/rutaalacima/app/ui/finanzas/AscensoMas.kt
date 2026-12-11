@@ -489,6 +489,8 @@ fun LazyListScope.deudasNivel(libro: Libro, plata: (Double) -> String, vm: Cuent
             if (vivas && plan.meses != null) GraficaDeudas(plan, base, l.filter { it.actual > 0 }, plata)
         }
     }
+    if (l.any { it.actual > 0 }) item(key = "d-comparar") { ComparadorDeudas(l, d, plata) }
+    if (l.any { it.actual > 0 }) item(key = "d-simular") { SimuladorDeudas(l, d, plata) }
     if (l.any { it.actual > 0 } && plan.meses != null) item(key = "d-aplica") { AplicarMetodo(d, plan, l.filter { it.actual > 0 }, plata) }
     item(key = "d-tit") { SectionTitle(stringResource(R.string.cu_tus_deudas)) }
     if (l.isEmpty()) item(key = "d-vacio") { Text(stringResource(R.string.cu_deudas_ayuda), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
