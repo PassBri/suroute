@@ -227,6 +227,7 @@ fun HoyScreen(
         }
 
         // Bienestar del día: clima interior y vida saludable, se controlan todos los días
+        bloque("sie-hoy") { com.rutaalacima.app.ui.sie.SiEntoncesDia(java.time.LocalDate.now()) }
         bloque("bienestar-hoy") { com.rutaalacima.app.ui.bienestar.BienestarDiaCard(java.time.LocalDate.now()) }
         // Tus cordadas activas: marcar el día sin salir de Hoy (cuenta también en la meta unida)
         bloque("cordadas-hoy") { com.rutaalacima.app.ui.cordadas.CordadasHoy(onVerTodas = { onIrA(Rutas.CORDADAS) }) }

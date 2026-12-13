@@ -300,6 +300,10 @@ private struct EditorPaso: View {
                 Section(Campamento.nombre(Campamento.fijos[b.campamentos.firstIndex(of: e.casilla) ?? 0])) {
                     TextField(L("ios_paso_vacio"), text: $texto, axis: .vertical).lineLimit(2...5)
                 }
+                // Cuándo y dónde (Gollwitzer, 1999): la cita para dar este paso, con el ejemplo de su campamento
+                if !hecho {
+                    Section { SiEntoncesVista.paso(e.casilla.clave, e.paso, Campamento.fijos[b.campamentos.firstIndex(of: e.casilla) ?? 0]) }
+                }
                 Section { Toggle(L("mandala_paso_hecho"), isOn: $hecho).disabled(vacio).onChange(of: hecho) { _, si in if si { pct = 100 } else if pct >= 100 { pct = 95 } } }
                 // El porcentaje de avance (igual que Android y la web): 100 lo deja cumplido
                 Section(L("ios_avance_paso")) {

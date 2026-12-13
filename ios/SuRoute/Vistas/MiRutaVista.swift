@@ -43,6 +43,7 @@ struct MiRutaVista: View {
                             return Tvt.evAnio(cumbre: cumbre, nombrados: camps.count, escritos: n.escritos, hechos: n.hechos, conquistados: conquistados, d)
                         }, nivel: "brujula", titulo: L("tvt_expedicion", Fecha.anio), extra: true)
                     }
+                    SiEntoncesVista.anio(Fecha.anio)
                     ForEach(c.propositos) { pr in
                         NavigationLink(value: pr.clave) { TarjetaProposito(p: pr, c: c) }.buttonStyle(.plain)
                     }

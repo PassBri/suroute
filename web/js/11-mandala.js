@@ -331,6 +331,7 @@ function mdPanelPaso(d) {
   const chips = Mandala.CAMPAMENTOS_FIJOS.filter(x => x !== cod).map(x => `<button class="chip" data-acc="mdEnlace" data-arg="${c.id}|${n}|${x}" aria-pressed="${en.includes(x)}">${Mandala.nombre(x)}</button>`).join("");
   return `<div class="md-panel"><b>Paso ${n + 1}</b><p style="margin:4px 0 8px">${esc(respuesta(Mandala.clave(c.id, n)))}</p>
     ${niebla}
+    ${paso.cumplido || !window.siePaso ? "" : siePaso(c, n, cod)}
     <h4>Este paso también activa:</h4><div class="chips">${chips}</div>
     ${evid ? `<img class="md-evid" src="${esc(evid)}" alt="${paso.cumplido ? "Foto de evidencia" : "Foto del paso"}">` : ""}
     <label class="btn">${ic("foto")} ${paso.cumplido ? (evid ? "Cambiar foto de evidencia" : "Agregar foto de evidencia") : (evid ? "Cambiar la foto de este paso" : "Agregar una foto a este paso")}<input type="file" accept="image/*" hidden data-acc-change="mdEvidencia" data-arg="${c.id}|${n}"></label>

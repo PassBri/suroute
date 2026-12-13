@@ -302,6 +302,7 @@ fun MandalaSeccion(
             paso = datos.pasoCima(i, p), dificultad = datos.ritmo.dificultad,
             foto = datos.fotoPaso(i, p), soltar = datos.soltar(i, p), llevar = datos.llevar(i, p),
             codigo = datos.codigo(i), enlaces = datos.enlaces(i, p), diasQuieto = datos.diasQuieto(i, p),
+            casillaId = cv.casilla.id,
             niebla = datos.niebla(i, p), caida = datos.caida(i, p)?.first,
             onEvidencia = { onEvidencia(cv.casilla, p) },
             onCaida = { tipo -> onCaida(cv.casilla, p, tipo) },
@@ -674,6 +675,7 @@ private fun EditarPaso(
     numero: Int, campamento: String, texto: String, paso: MetodoCima.Paso, dificultad: Int,
     foto: String?, soltar: String, llevar: String,
     codigo: String, enlaces: List<String>, diasQuieto: Int?, niebla: Boolean, caida: String?,
+    casillaId: Long? = null,
     onEvidencia: () -> Unit, onCaida: (String) -> Unit, onGuia: (String) -> Unit,
     onGuardar: (String, String, String, List<String>) -> Unit, onAvanzar: (String) -> Unit, onCancelar: () -> Unit,
     mostrarFoto: Boolean = true,
@@ -693,6 +695,8 @@ private fun EditarPaso(
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(campamento, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 OutlinedTextField(t, { t = it }, minLines = 2, modifier = Modifier.fillMaxWidth(), enabled = !paso.cumplido)
+                // Cuándo y dónde (Gollwitzer, 1999): la cita para dar este paso, con el ejemplo de su campamento
+                if (!paso.cumplido && casillaId != null) com.rutaalacima.app.ui.sie.SiEntoncesPaso(casillaId, numero - 1, codigo)
                 // Confluencia: los otros campamentos que también mueve este paso
                 Text(stringResource(R.string.brujula_tambien_activa), style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

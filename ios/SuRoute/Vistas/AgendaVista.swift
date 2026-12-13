@@ -94,6 +94,7 @@ struct AgendaVista: View {
             TramitesDia(f: f)
 
             // Un recuerdo de este día para el álbum (cámara o galería), igual que la web y Android
+            Section { SiEntoncesVista.dia(f, enHoja: false) }
             Section { BotonRecuerdoDia(fecha: f) }
 
             Section(L("cierre_dia")) {

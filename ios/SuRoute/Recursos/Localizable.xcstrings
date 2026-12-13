@@ -323115,6 +323115,3009 @@
     }
    }
   },
+  "sie_anio_d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "امنح عامك وقتًا ومكانًا: متى ستراجع مسارك وتتقدم مهما حدث."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gib deinem Jahr einen Zeitpunkt und einen Ort: wann du deine Route prüfst und vorankommst, egal was passiert."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Give your year a moment and a place: when you'll review your route and move forward, no matter what."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ponle un momento y un lugar a tu año: cuándo vas a revisar tu ruta y avanzar, pase lo que pase."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Donne à ton année un moment et un lieu : quand tu revois ta route et avances, quoi qu'il arrive."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अपने साल को एक समय और जगह दीजिए: कब आप अपनी राह देखेंगे और आगे बढ़ेंगे, चाहे जो हो।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dai al tuo anno un momento e un luogo: quando rivedrai il tuo percorso e andrai avanti, qualunque cosa accada."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "一年に時間と場所を決めましょう：何があっても、いつルートを見直して進むのか。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한 해에 시간과 장소를 정하세요: 무슨 일이 있어도 언제 경로를 돌아보고 나아갈지."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dê ao seu ano um momento e um lugar: quando você vai revisar sua rota e avançar, aconteça o que acontecer."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Дайте своему году время и место: когда вы будете пересматривать маршрут и двигаться дальше, что бы ни случилось."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "给你的一年定下时间和地点：无论如何，何时回顾路线、继续前进。"
+     }
+    }
+   }
+  },
+  "sie_anio_t": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "موعدك الثابت في %1$ld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein fester Termin für %1$ld"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your standing appointment for %1$ld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu cita fija de %1$ld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ton rendez-vous fixe de %1$ld"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld की आपकी तय मुलाक़ात"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il tuo appuntamento fisso del %1$ld"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld 年の決まった約束"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld년의 고정 약속"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seu compromisso fixo de %1$ld"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ваша постоянная встреча на %1$ld год"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld 年的固定约定"
+     }
+    }
+   }
+  },
+  "sie_cuando": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عندما"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wenn"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "When"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuando"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quand"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "जब"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "〜したら"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "~할 때"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Когда"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "当"
+     }
+    }
+   }
+  },
+  "sie_dia_d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اختر وقت ومكان أهم ما في يومك. النية المبهمة تُنسى، والنية التي لها موعد تُنجز."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wähle Zeitpunkt und Ort für das Wichtigste heute. Eine lose Absicht wird vergessen, eine mit Termin wird erledigt."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choose the moment and the place for what matters most today. A loose intention is forgotten; one with an appointment gets done."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elige el momento y el lugar de lo más importante de hoy. Una intención suelta se olvida; una con cita se cumple."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choisis le moment et le lieu de ce qui compte le plus aujourd'hui. Une intention vague s'oublie ; une intention avec rendez-vous se tient."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आज के सबसे ज़रूरी काम का समय और जगह चुनिए। ढीला इरादा भूल जाता है; तय समय वाला इरादा पूरा होता है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scegli il momento e il luogo per la cosa più importante di oggi. Un'intenzione vaga si dimentica; una con un appuntamento si realizza."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今日いちばん大事なことの時間と場所を決めましょう。あいまいな決意は忘れても、約束にした決意は守れます。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "오늘 가장 중요한 일의 시간과 장소를 정하세요. 막연한 다짐은 잊히지만, 약속이 된 다짐은 지켜져요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escolha o momento e o lugar do mais importante de hoje. Uma intenção solta se esquece; uma com hora marcada se cumpre."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Выберите момент и место для самого важного сегодня. Размытое намерение забывается, а намерение с «встречей» выполняется."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "为今天最重要的事选好时间和地点。笼统的打算会被忘记，有约定的计划才会完成。"
+     }
+    }
+   }
+  },
+  "sie_dia_t": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "متى وأين، اليوم"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wann und wo, heute"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "When and where, today"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuándo y dónde, hoy"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quand et où, aujourd'hui"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आज, कब और कहाँ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando e dove, oggi"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今日の「いつ・どこで」"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "오늘, 언제 어디서"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando e onde, hoje"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Когда и где — сегодня"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今天：何时、何地"
+     }
+    }
+   }
+  },
+  "sie_donde": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أين"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wo"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Where"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Où"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "कहाँ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dove"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "どこで"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "어디서"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Onde"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Где"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "在哪里"
+     }
+    }
+   }
+  },
+  "sie_ej_anio_0": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يأتي أول أحد من كل شهر~مكتبي~سأراجع بوصلتي وأختار أهداف الشهر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "der erste Sonntag im Monat da ist~am Schreibtisch~prüfe ich meinen Kompass und wähle die Monatsziele"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "the first Sunday of each month comes~my desk~I'll review my Compass and choose the month's goals"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "llegue el primer domingo de cada mes~mi escritorio~revisaré mi Brújula y elegiré las metas del mes"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "arrive le premier dimanche du mois~mon bureau~je revois ma Boussole et choisis les objectifs du mois"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हर महीने का पहला रविवार आए~अपनी मेज़~मैं अपना कम्पास देखूँगा और महीने के लक्ष्य चुनूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "arriva la prima domenica del mese~scrivania~rivedrò la mia Bussola e sceglierò gli obiettivi del mese"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "毎月最初の日曜日が来た~机~コンパスを見直して今月の目標を選ぶ"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "매달 첫 일요일이 됐을~내 책상~나침반을 돌아보고 이달의 목표를 고를게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "chegar o primeiro domingo de cada mês~minha mesa~vou revisar minha Bússola e escolher as metas do mês"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "наступит первое воскресенье месяца~за своим столом~я пересмотрю Компас и выберу цели месяца"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每月第一个星期天到来~书桌前~我会回顾我的指南针，选出本月目标"
+     }
+    }
+   }
+  },
+  "sie_ej_anio_1": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أتسلّم راتبي~تطبيق البنك~سأحوّل جزءًا إلى الادخار قبل الإنفاق"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mein Gehalt eingeht~in der Banking-App~lege ich einen Teil zurück, bevor ich ausgebe"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I get paid~my bank app~I'll move a part to savings before spending"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "reciba mi sueldo~la app de mi banco~pasaré a mi ahorro una parte antes de gastar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "je reçois mon salaire~l'appli de ma banque~je mettrai une part de côté avant de dépenser"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मुझे तनख्वाह मिले~बैंक के ऐप~मैं खर्च से पहले एक हिस्सा बचत में डालूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ricevo lo stipendio~app della banca~metterò da parte una quota prima di spendere"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "給料が入った~銀行アプリ~使う前に一部を貯金に回す"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "월급을 받았을~은행 앱~쓰기 전에 일부를 저축으로 옮길게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "eu receber o salário~o app do meu banco~vou passar uma parte para a poupança antes de gastar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "я получу зарплату~приложении банка~я отложу часть до трат"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "发工资~银行 App 里~我会先把一部分存起来再花"
+     }
+    }
+   }
+  },
+  "sie_ej_anio_2": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ينتهي كل ربع سنة~مقهى هادئ~سأقيّم تقدمي وأعدّل المسار"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ein Quartal endet~in einem ruhigen Café~bewerte ich, wie es läuft, und passe die Route an"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "each quarter ends~a quiet café~I'll assess how I'm doing and adjust the route"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "termine cada trimestre~un café tranquilo~evaluaré cómo voy y ajustaré la ruta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "chaque trimestre se termine~un café tranquille~je ferai le point et ajusterai la route"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हर तिमाही खत्म हो~किसी शांत कैफ़े~मैं देखूँगा कि कैसा चल रहा है और राह ठीक करूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "finisce ogni trimestre~un caffè tranquillo~valuterò come va e aggiusterò il percorso"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "四半期が終わった~静かなカフェ~進み具合を振り返ってルートを調整する"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "분기가 끝났을~조용한 카페~어떻게 가고 있는지 돌아보고 경로를 조정할게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "terminar cada trimestre~um café tranquilo~vou avaliar como estou e ajustar a rota"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "закончится квартал~тихом кафе~я оценю, как иду, и поправлю маршрут"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每个季度结束~安静的咖啡馆~我会评估进展并调整路线"
+     }
+    }
+   }
+  },
+  "sie_ej_anio_3": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يأتي عيد ميلادي~مكان يلهمني~سأكتب رسالة لنفسي في العام القادم"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ich Geburtstag habe~an einem Ort, der mich inspiriert~schreibe ich den Brief an mein Ich im nächsten Jahr"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "my birthday comes~a place that inspires me~I'll write the letter to next year's me"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "cumpla años~un lugar que me inspire~escribiré la carta a mi yo del próximo año"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "c'est mon anniversaire~un lieu qui m'inspire~j'écrirai la lettre à mon moi de l'an prochain"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मेरा जन्मदिन आए~किसी प्रेरक जगह~मैं अगले साल के अपने लिए चिट्ठी लिखूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "compio gli anni~un luogo che mi ispira~scriverò la lettera al me dell'anno prossimo"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "誕生日が来た~気持ちが高まる場所~来年の自分への手紙を書く"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "생일이 됐을~영감을 주는 곳~내년의 나에게 편지를 쓸게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "eu fizer aniversário~um lugar que me inspire~vou escrever a carta para o meu eu do próximo ano"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "наступит мой день рождения~месте, которое вдохновляет~я напишу письмо себе в следующем году"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "过生日~让我有灵感的地方~我会给明年的自己写一封信"
+     }
+    }
+   }
+  },
+  "sie_ej_cam": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أصل إلى البيت~المدخل~سأضع المفاتيح والمحفظة والهاتف في مكانها"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ich nach Hause komme~im Eingang~lege ich Schlüssel, Geldbörse und Handy an ihren Platz"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I get home~the entrance~I'll leave keys, wallet and phone in their place"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "llegue a casa~la entrada~dejaré llaves, billetera y celular en su lugar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "je rentre à la maison~l'entrée~je poserai clés, portefeuille et téléphone à leur place"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मैं घर पहुँचूँ~दरवाज़े~मैं चाबी, बटुआ और फ़ोन उनकी जगह रखूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "arrivo a casa~ingresso~metterò chiavi, portafoglio e telefono al loro posto"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "家に帰った~玄関~鍵と財布とスマホを決まった場所に置く"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "집에 도착했을~현관~열쇠, 지갑, 휴대폰을 제자리에 둘게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "eu chegar em casa~a entrada~vou deixar chaves, carteira e celular no lugar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "я приду домой~прихожей~я положу ключи, кошелёк и телефон на место"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "回到家~门口~我会把钥匙、钱包和手机放回原位"
+     }
+    }
+   }
+  },
+  "sie_ej_con": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يكون عصر الأحد~غرفة الجلوس مع عائلتي~سأسأل كل واحد كيف كان أسبوعه"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sonntagnachmittag ist~im Wohnzimmer mit der Familie~frage ich alle, wie ihre Woche war"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "it's Sunday afternoon~the living room, with my family~I'll ask each one how their week went"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "sea domingo por la tarde~la sala, con mi familia~le preguntaré a cada uno cómo le fue en la semana"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "c'est dimanche après-midi~le salon, avec ma famille~je demanderai à chacun comment s'est passée sa semaine"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "रविवार की दोपहर हो~परिवार के साथ बैठक~मैं हर किसी से पूछूँगा कि उसका हफ़्ता कैसा रहा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "è domenica pomeriggio~soggiorno, con la mia famiglia~chiederò a ciascuno com'è andata la settimana"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "日曜の午後になった~家族といるリビング~一人ひとりに今週どうだったか聞く"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "일요일 오후가 됐을~가족과 함께 거실~한 사람씩 이번 주가 어땠는지 물어볼게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "for domingo à tarde~a sala, com minha família~vou perguntar a cada um como foi a semana"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "наступит воскресный вечер~гостиной, с семьёй~я спрошу каждого, как прошла неделя"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "星期天下午~客厅里，和家人一起~我会问每个人这周过得怎样"
+     }
+    }
+   }
+  },
+  "sie_ej_dia_0": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أنتهي من الفطور~طاولة المطبخ~سأكتب أولوياتي الثلاث لليوم"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ich mit dem Frühstück fertig bin~am Küchentisch~schreibe ich meine drei Prioritäten des Tages auf"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I finish breakfast~the kitchen table~I'll write my three priorities for the day"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "termine de desayunar~la mesa de la cocina~escribiré mis tres prioridades del día"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "je finis mon petit-déjeuner~la table de la cuisine~j'écrirai mes trois priorités du jour"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मैं नाश्ता खत्म करूँ~रसोई की मेज़~मैं दिन की तीन प्राथमिकताएँ लिखूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "finisco la colazione~cucina, al tavolo~scriverò le mie tre priorità del giorno"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "朝食を食べ終わった~台所のテーブル~今日の優先事項を 3 つ書く"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "아침을 다 먹었을~부엌 식탁~오늘의 우선순위 세 가지를 적을게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "eu terminar o café da manhã~a mesa da cozinha~vou escrever minhas três prioridades do dia"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "я закончу завтракать~кухне за столом~я запишу три главных дела дня"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "吃完早餐~厨房餐桌旁~我会写下今天的三个重点"
+     }
+    }
+   }
+  },
+  "sie_ej_dia_1": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أصل إلى العمل~مكتبي قبل فتح البريد~سأبدأ بأصعب مهمة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ich bei der Arbeit ankomme~am Schreibtisch, vor dem E-Mail-Postfach~erledige ich zuerst die schwerste Aufgabe"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I get to work~my desk, before opening email~I'll do the hardest task first"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "llegue al trabajo~mi escritorio, antes de abrir el correo~haré primero la tarea más difícil"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "j'arrive au travail~mon bureau, avant d'ouvrir mes mails~je ferai d'abord la tâche la plus difficile"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मैं काम पर पहुँचूँ~ईमेल खोलने से पहले अपनी मेज़~मैं सबसे कठिन काम पहले करूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "arrivo al lavoro~scrivania, prima di aprire la posta~farò per prima la cosa più difficile"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "職場に着いた~机で、メールを開く前~いちばん難しい仕事から始める"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "출근했을~메일을 열기 전 내 책상~가장 어려운 일부터 할게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "eu chegar ao trabalho~minha mesa, antes de abrir o e-mail~vou fazer primeiro a tarefa mais difícil"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "я приду на работу~своём рабочем месте, до почты~я первым сделаю самое трудное дело"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "到了公司~办公桌前，打开邮箱之前~我会先做最难的任务"
+     }
+    }
+   }
+  },
+  "sie_ej_dia_2": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أنتهي من الغداء~الشارع القريب~سأمشي 15 دقيقة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ich mit dem Mittagessen fertig bin~draußen in der Nähe~gehe ich 15 Minuten spazieren"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I finish lunch~the street near wherever I am~I'll walk for 15 minutes"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "termine de almorzar~la calle, cerca de donde esté~caminaré 15 minutos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "je finis de déjeuner~la rue, près d'où je suis~je marcherai 15 minutes"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मैं दोपहर का खाना खत्म करूँ~पास की सड़क~मैं 15 मिनट टहलूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "finisco di pranzare~strada, vicino a dove sono~camminerò 15 minuti"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "昼食を食べ終わった~近くの道~15 分歩く"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "점심을 다 먹었을~근처 거리~15분 걸을게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "eu terminar o almoço~a rua, perto de onde estiver~vou caminhar 15 minutos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "я пообедаю~ближайшей улице~я пройдусь 15 минут"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "吃完午饭~附近的街上~我会走 15 分钟"
+     }
+    }
+   }
+  },
+  "sie_ej_dia_3": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تصبح الساعة 9 مساءً~غرفتي~سأترك الهاتف يشحن خارجها وأقرأ 10 صفحات"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "es 21 Uhr ist~im Schlafzimmer~lasse ich das Handy draußen laden und lese 10 Seiten"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "it's 9 p.m.~my bedroom~I'll leave my phone charging outside and read 10 pages"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "sean las 9 de la noche~mi habitación~dejaré el celular cargando afuera y leeré 10 páginas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "il est 21 h~ma chambre~je laisserai mon téléphone charger dehors et lirai 10 pages"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "रात के 9 बजें~अपने कमरे~मैं फ़ोन बाहर चार्ज पर रखकर 10 पन्ने पढ़ूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "sono le 21~camera mia~lascerò il telefono in carica fuori e leggerò 10 pagine"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "夜 9 時になった~寝室~スマホを外で充電して 10 ページ読む"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "밤 9시가 됐을~내 방~휴대폰은 밖에서 충전하고 10쪽을 읽을게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "forem 9 da noite~meu quarto~vou deixar o celular carregando fora e ler 10 páginas"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "наступит 9 вечера~спальне~я оставлю телефон заряжаться снаружи и прочитаю 10 страниц"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "到了晚上 9 点~卧室里~我会把手机放在外面充电，读 10 页书"
+     }
+    }
+   }
+  },
+  "sie_ej_evo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "يرن المنبّه~بجانب السرير~سأرتدي ملابس الرياضة وأخرج للمشي"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "der Wecker klingelt~neben dem Bett~ziehe ich Sportsachen an und gehe raus"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "my alarm goes off~the side of my bed~I'll put on my workout clothes and go for a walk"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "suene la alarma~al lado de la cama~me pondré la ropa de ejercicio y saldré a caminar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "le réveil sonne~à côté du lit~je mettrai ma tenue de sport et sortirai marcher"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अलार्म बजे~बिस्तर के पास~मैं कसरत के कपड़े पहनकर टहलने निकलूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "suona la sveglia~accanto al letto~mi metterò la tuta e uscirò a camminare"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "目覚ましが鳴った~ベッドの横~運動着に着替えて歩きに出る"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "알람이 울렸을~침대 옆~운동복을 입고 걸으러 나갈게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "o alarme tocar~ao lado da cama~vou vestir a roupa de exercício e sair para caminhar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "зазвонит будильник~у кровати~я надену спортивную одежду и выйду пройтись"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "闹钟响起~床边~我会换上运动服出门走路"
+     }
+    }
+   }
+  },
+  "sie_ej_mae": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أنتهي من العشاء~طاولة الطعام~سأدرس 25 دقيقة والهاتف في غرفة أخرى"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ich mit dem Abendessen fertig bin~am Esstisch~lerne ich 25 Minuten, das Handy in einem anderen Zimmer"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I finish dinner~the dining table~I'll study 25 minutes with my phone in another room"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "termine de cenar~la mesa del comedor~estudiaré 25 minutos con el celular en otra habitación"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "je finis de dîner~la table de la salle à manger~j'étudierai 25 minutes, téléphone dans une autre pièce"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मैं रात का खाना खत्म करूँ~खाने की मेज़~मैं फ़ोन दूसरे कमरे में रखकर 25 मिनट पढ़ूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "finisco di cenare~tavolo da pranzo~studierò 25 minuti con il telefono in un'altra stanza"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "夕食を食べ終わった~ダイニングテーブル~スマホを別の部屋に置いて 25 分勉強する"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "저녁을 다 먹었을~식탁~휴대폰은 다른 방에 두고 25분 공부할게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "eu terminar o jantar~a mesa da sala de jantar~vou estudar 25 minutos com o celular em outro cômodo"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "я поужинаю~обеденном столе~я позанимаюсь 25 минут, оставив телефон в другой комнате"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "吃完晚饭~餐桌前~我会把手机放在别的房间，学习 25 分钟"
+     }
+    }
+   }
+  },
+  "sie_ej_tra": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أنهي يوم الجمعة~مكتبي~سأكتب صفحة عمّا أريد أن أتركه للآخرين"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mein Freitag endet~am Schreibtisch~schreibe ich eine Seite darüber, was ich anderen hinterlassen will"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I finish my Friday workday~my desk~I'll write a page about what I want to leave to others"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "termine mi jornada del viernes~mi escritorio~escribiré una página de lo que quiero dejarles a otros"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "je termine ma journée du vendredi~mon bureau~j'écrirai une page sur ce que je veux laisser aux autres"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "शुक्रवार का काम खत्म हो~अपनी मेज़~मैं एक पन्ना लिखूँगा कि दूसरों के लिए क्या छोड़ना चाहता हूँ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "finisco la giornata del venerdì~scrivania~scriverò una pagina su ciò che voglio lasciare agli altri"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "金曜の仕事が終わった~机~人に残したいことを 1 ページ書く"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "금요일 일과를 마쳤을~내 책상~다른 사람에게 남기고 싶은 것을 한 쪽 쓸게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "eu terminar o expediente de sexta~minha mesa~vou escrever uma página sobre o que quero deixar para os outros"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "закончу пятничный рабочий день~за своим столом~я напишу страницу о том, что хочу оставить другим"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "周五下班~书桌前~我会写一页想留给别人的东西"
+     }
+    }
+   }
+  },
+  "sie_ej_val": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تكون الساعة 7 صباح الاثنين~مكتبي~سأعمل 45 دقيقة على مشروعي قبل أي شيء آخر"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "es Montag 7 Uhr ist~am Schreibtisch~arbeite ich 45 Minuten an meinem Projekt, bevor ich etwas anderes tue"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "it's Monday at 7 a.m.~my desk~I'll work 45 minutes on my project before anything else"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "sea lunes a las 7 de la mañana~mi escritorio~trabajaré 45 minutos en mi proyecto antes de cualquier otra cosa"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "c'est lundi 7 h~mon bureau~je travaillerai 45 minutes sur mon projet avant toute chose"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सोमवार सुबह 7 बजें~अपनी मेज़~मैं किसी भी चीज़ से पहले 45 मिनट अपने प्रोजेक्ट पर काम करूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "è lunedì alle 7~scrivania~lavorerò 45 minuti al mio progetto prima di ogni altra cosa"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "月曜の朝 7 時になった~机~ほかのことより先に 45 分プロジェクトに取り組む"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "월요일 아침 7시가 됐을~내 책상~다른 일보다 먼저 45분간 내 프로젝트를 할게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "for segunda às 7 da manhã~minha mesa~vou trabalhar 45 minutos no meu projeto antes de qualquer coisa"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "наступит понедельник, 7 утра~за своим столом~я 45 минут поработаю над проектом прежде всего остального"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "周一早上 7 点~书桌前~我会先花 45 分钟做我的项目"
+     }
+    }
+   }
+  },
+  "sie_ej_vol": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أشعر برغبة في الاستسلام~أينما كنت~سأستمر خمس دقائق فقط"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ich aufgeben will~wo ich gerade bin~mache ich nur noch fünf Minuten"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I feel like quitting~wherever I am~I'll do just five more minutes"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "sienta ganas de dejarlo~donde esté~haré solo cinco minutos más"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "j'ai envie d'abandonner~là où je suis~je ferai juste cinq minutes de plus"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मन छोड़ने का करे~जहाँ भी हूँ~मैं बस पाँच मिनट और करूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ho voglia di mollare~dove sono~farò solo altri cinque minuti"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "やめたくなった~その場~あと 5 分だけ続ける"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "그만두고 싶어질~어디서든~딱 5분만 더 할게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "sentir vontade de largar~onde estiver~vou fazer só mais cinco minutos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "захочется бросить~том месте, где я~я сделаю ещё только пять минут"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "想放弃~无论在哪里~我只再坚持五分钟"
+     }
+    }
+   }
+  },
+  "sie_ej_voz": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ينتهي اجتماع~كرسيّي قبل أن أقوم~سأدوّن الفكرة التي سكتّ عنها ومتى سأقولها"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ein Meeting endet~auf meinem Stuhl, bevor ich aufstehe~notiere ich die Idee, die ich verschwiegen habe, und wann ich sie sage"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "a meeting ends~my chair, before I stand up~I'll write down the idea I held back and when I'll say it"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "termine una reunión~mi silla, antes de levantarme~anotaré la idea que me callé y cuándo la diré"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "une réunion se termine~ma chaise, avant de me lever~je noterai l'idée que j'ai tue et quand je la dirai"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "कोई बैठक खत्म हो~उठने से पहले अपनी कुर्सी~मैं वह बात लिखूँगा जो नहीं कही और कब कहूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "finisce una riunione~sedia, prima di alzarmi~annoterò l'idea che ho taciuto e quando la dirò"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "会議が終わった~立ち上がる前の自分の席~言えなかった考えと、いつ言うかを書く"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "회의가 끝났을~일어나기 전 내 자리~말하지 못한 생각과 언제 말할지 적을게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "terminar uma reunião~minha cadeira, antes de levantar~vou anotar a ideia que calei e quando vou dizê-la"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "закончится встреча~на своём месте, пока не встал~я запишу идею, которую не сказал, и когда её скажу"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "会议结束~座位上，起身之前~我会记下没说出口的想法和打算何时说"
+     }
+    }
+   }
+  },
+  "sie_entonces": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عندها"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dann"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Then"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Entonces"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alors"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "तब"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Allora"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "そのとき"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "그러면"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Então"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Тогда"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "就"
+     }
+    }
+   }
+  },
+  "sie_frase": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عندما %1$@، في %2$@، %3$@."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wenn %1$@, %2$@: %3$@."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "When %1$@, at %2$@, %3$@."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuando %1$@, en %2$@, %3$@."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quand %1$@, à %2$@, %3$@."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "जब %1$@, %2$@ में, %3$@।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando %1$@, in %2$@, %3$@."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ら、%2$@で、%3$@。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 때, %2$@에서, %3$@."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando %1$@, em %2$@, %3$@."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Когда %1$@, в %2$@, %3$@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "当%1$@时，在%2$@，%3$@。"
+     }
+    }
+   }
+  },
+  "sie_frase2": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عندما %1$@، %2$@."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wenn %1$@: %2$@."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "When %1$@, %2$@."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuando %1$@, %2$@."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quand %1$@, %2$@."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "जब %1$@, %2$@।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando %1$@, %2$@."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ら、%2$@。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 때, %2$@."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando %1$@, %2$@."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Когда %1$@, %2$@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "当%1$@时，%2$@。"
+     }
+    }
+   }
+  },
+  "sie_frase_si": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إذا %1$@، %2$@."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Falls %1$@, dann %2$@."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "If %1$@, then %2$@."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si %1$@, entonces %2$@."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si %1$@, alors %2$@."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अगर %1$@, तो %2$@।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se %1$@, allora %2$@."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "もし%1$@ら、%2$@。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "만약 %1$@, 그러면 %2$@."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se %1$@, então %2$@."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Если %1$@, то %2$@."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "如果%1$@，就%2$@。"
+     }
+    }
+   }
+  },
+  "sie_listo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تم: عدّله بكلماتك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fertig: Pass es mit deinen Worten an"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Done: adjust it in your own words"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Listo: ajústalo con tus palabras"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "C'est fait : adapte-le avec tes mots"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हो गया: इसे अपने शब्दों में ढालिए"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fatto: adattalo con parole tue"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "できました：自分の言葉で直しましょう"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "완료: 내 말로 고쳐 보세요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pronto: ajuste com suas palavras"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Готово: переформулируйте своими словами"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "好了：用你自己的话改一改"
+     }
+    }
+   }
+  },
+  "sie_obs_0": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "شعرت بالكسل~سأعمل خمس دقائق فقط"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ich keine Lust habe~mache ich nur fünf Minuten"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I don't feel like it~I'll do just five minutes"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "me dé pereza~haré solo cinco minutos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "j'ai la flemme~je ferai juste cinq minutes"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मन न करे~मैं बस पाँच मिनट करूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "non ne ho voglia~farò solo cinque minuti"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "やる気が出ない~5 分だけやる"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "하기 싫다면~딱 5분만 할게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "me der preguiça~vou fazer só cinco minutos"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "мне лень~я сделаю всего пять минут"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "我犯懒~我就只做五分钟"
+     }
+    }
+   }
+  },
+  "sie_obs_1": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "تأخرت~سأفعل النسخة القصيرة"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ich spät dran bin~mache ich die kurze Version"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I'm running late~I'll do the short version"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "se me haga tarde~haré la versión corta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "je suis en retard~je ferai la version courte"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "देर हो जाए~मैं छोटा रूप करूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "faccio tardi~farò la versione breve"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "遅くなった~短いバージョンでやる"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "늦어진다면~짧은 버전으로 할게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "eu me atrasar~vou fazer a versão curta"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "я опаздываю~я сделаю короткую версию"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "时间来不及~我就做简短版"
+     }
+    }
+   }
+  },
+  "sie_obs_2": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "قاطعني أحد~سأدوّن أين توقفت وأعود فور انتهائه"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mich jemand unterbricht~notiere ich, wo ich war, und mache danach weiter"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "someone interrupts me~I'll note where I was and come back as soon as it's over"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "alguien me interrumpa~anotaré dónde iba y volveré apenas termine"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "quelqu'un m'interrompt~je noterai où j'en étais et reviendrai dès que possible"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "कोई टोके~मैं लिख लूँगा कि कहाँ था और खत्म होते ही लौटूँगा"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "qualcuno mi interrompe~annoterò dov'ero e tornerò appena finisce"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "誰かに邪魔された~どこまでやったかメモして、終わったらすぐ戻る"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "누가 방해한다면~어디까지 했는지 적고 끝나면 바로 돌아올게요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "alguém me interromper~vou anotar onde parei e voltar assim que terminar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "меня прервут~я отмечу, где остановился, и вернусь сразу после"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "有人打断我~我会记下进度，结束后马上回来"
+     }
+    }
+   }
+  },
+  "sie_obst": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إذا اعترضك شيء"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Falls etwas dazwischenkommt"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "If something gets in the way"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si algo se cruza"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si quelque chose se met en travers"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अगर कुछ बीच में आ जाए"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se qualcosa si mette in mezzo"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "もし邪魔が入ったら"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "뭔가 끼어들면"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se algo atrapalhar"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Если что-то помешает"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "如果遇到阻碍"
+     }
+    }
+   }
+  },
+  "sie_paso_d": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اكتبها كموعد مع نفسك: الوقت والمكان وما ستفعله."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Schreib es als Termin mit dir selbst: Zeitpunkt, Ort und was du tust."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Write it as an appointment with yourself: the moment, the place and what you'll do."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escríbelo como una cita contigo: el momento, el lugar y lo que harás."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Écris-le comme un rendez-vous avec toi-même : le moment, le lieu et ce que tu feras."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "इसे अपने साथ एक मुलाक़ात की तरह लिखिए: समय, जगह और आप क्या करेंगे।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scrivilo come un appuntamento con te stesso: il momento, il luogo e cosa farai."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自分との約束として書きましょう：時間、場所、すること。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "자신과의 약속처럼 적어 보세요: 시간, 장소, 할 일."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escreva como um compromisso com você: o momento, o lugar e o que vai fazer."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Запишите это как встречу с собой: момент, место и что вы сделаете."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "把它写成和自己的约定：时间、地点和要做的事。"
+     }
+    }
+   }
+  },
+  "sie_paso_t": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "متى وأين ستخطو هذه الخطوة؟"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wann und wo gehst du diesen Schritt?"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "When and where will you take this step?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Cuándo y dónde darás este paso?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quand et où feras-tu ce pas ?"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "यह कदम आप कब और कहाँ उठाएँगे?"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando e dove farai questo passo?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "この一歩をいつ、どこで踏み出しますか？"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이 걸음을 언제 어디서 내디딜까요?"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando e onde você vai dar este passo?"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Когда и где вы сделаете этот шаг?"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你会在何时何地迈出这一步？"
+     }
+    }
+   }
+  },
+  "sie_porque": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لماذا ينجح؟"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Warum funktioniert das?"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Why does it work?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Por qué funciona?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pourquoi ça marche ?"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "यह क्यों काम करता है?"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Perché funziona?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "なぜ効くのか？"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "왜 효과가 있을까요?"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Por que funciona?"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Почему это работает?"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "为什么有效？"
+     }
+    }
+   }
+  },
+  "sie_ref": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503."
+     }
+    }
+   }
+  },
+  "sie_si": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إذا"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Falls"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "If"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अगर"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "もし"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "만약"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Если"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "如果"
+     }
+    }
+   }
+  },
+  "sie_toca": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اضغط على مثال وعدّله ليناسب حياتك"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tippe auf ein Beispiel und pass es an dein Leben an"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tap an example and adjust it to your life"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toca un ejemplo y ajústalo a tu vida"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Touche un exemple et adapte-le à ta vie"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "एक उदाहरण छुएँ और उसे अपनी ज़िंदगी के हिसाب से बदलें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tocca un esempio e adattalo alla tua vita"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "例をタップして、自分の生活に合わせましょう"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "예시를 눌러 내 삶에 맞게 고쳐 보세요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toque um exemplo e ajuste à sua vida"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Нажмите на пример и подстройте его под свою жизнь"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "点一个例子，再改成适合你的"
+     }
+    }
+   }
+  },
+  "sie_txt": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سمّى عالم النفس بيتر غولفيتسر (جامعة كونستانس) هذا «نوايا التنفيذ»: أن تقرر مسبقًا متى وأين وماذا ستفعل. في إحدى دراساته، نفّذ واحد من كل ثلاثة ممن كانت لديهم النية فقط؛ ومع خطة «عندما يحدث س، سأفعل ص» نفّذ ثلاثة من كل أربعة. وفي دراسة أخرى، أجرت 100% من النساء اللواتي حددن متى وأين سيجرين الفحص الذاتي للثدي الفحص، مقابل 53% ممن لم يحددن. يصبح الموقف هو الإشارة ويأتي الفعل شبه تلقائي."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Der Psychologe Peter Gollwitzer (Universität Konstanz) nannte das Durchführungsintentionen: vorher festlegen, wann, wo und was du tust. In einer seiner Studien setzte nur 1 von 3 Menschen mit bloßer Absicht sie um; mit dem Plan „Wenn X passiert, tue ich Y“ waren es 3 von 4. In einer anderen machten 100 % der Frauen, die Zeit und Ort für die Brustselbstuntersuchung festlegten, sie auch, gegenüber 53 % ohne Festlegung. Die Situation wird zum Signal, und die Handlung folgt fast von selbst."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Psychologist Peter Gollwitzer (University of Konstanz) called this implementation intentions: deciding in advance when, where and what you'll do. In one of his studies, only 1 in 3 people who merely intended to act followed through; with the plan \"when X happens, I'll do Y\", 3 in 4 did. In another, 100% of the women who specified when and where they'd do a breast self-exam did it, versus 53% of those who didn't. The situation becomes the cue and the action almost happens on its own."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El psicólogo Peter Gollwitzer (Universidad de Konstanz) llamó a esto intenciones de implementación: decidir de antemano cuándo, dónde y qué vas a hacer. En uno de sus estudios, de quienes solo tenían la intención cumplió 1 de cada 3; con el plan «cuando pase X, haré Y», 3 de cada 4. En otro, el 100 % de las mujeres que precisaron cuándo y dónde se harían el autoexamen de mamas lo hizo, frente al 53 % de las que no lo precisaron. La situación se vuelve la señal y la acción sale casi sola."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le psychologue Peter Gollwitzer (Université de Constance) a appelé cela les intentions de mise en œuvre : décider à l'avance quand, où et quoi faire. Dans l'une de ses études, seule 1 personne sur 3 qui avait juste l'intention est passée à l'acte ; avec le plan « quand X arrive, je ferai Y », 3 sur 4. Dans une autre, 100 % des femmes qui avaient précisé quand et où elles feraient l'autoexamen des seins l'ont fait, contre 53 % de celles qui ne l'avaient pas précisé. La situation devient le signal et l'action vient presque toute seule."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मनोवैज्ञानिक पीटर गोलविट्ज़र (कॉन्स्टांज़ विश्वविद्यालय) ने इसे \"कार्यान्वयन इरादे\" कहा: पहले से तय करना कि कब, कहाँ और क्या करेंगे। उनके एक अध्ययन में, सिर्फ़ इरादा रखने वालों में 3 में से 1 ने काम किया; \"जब X होगा, मैं Y करूँगा\" वाली योजना से 4 में से 3 ने। एक और अध्ययन में, जिन महिलाओं ने तय किया कि स्तन की स्व-जाँच कब और कहाँ करेंगी, उनमें से 100% ने की, जबकि तय न करने वालों में 53% ने। स्थिति संकेत बन जाती है और काम लगभग अपने-आप होता है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lo psicologo Peter Gollwitzer (Università di Costanza) le ha chiamate intenzioni di implementazione: decidere in anticipo quando, dove e cosa farai. In uno dei suoi studi, tra chi aveva solo l'intenzione agì 1 su 3; con il piano «quando succede X, farò Y», 3 su 4. In un altro, il 100% delle donne che avevano stabilito quando e dove fare l'autoesame del seno lo fece, contro il 53% di chi non l'aveva stabilito. La situazione diventa il segnale e l'azione viene quasi da sola."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "心理学者ピーター・ゴルヴィツァー（コンスタンツ大学）は、これを「実行意図」と呼びました。いつ、どこで、何をするかを前もって決めることです。ある研究では、意図だけの人で実行したのは 3 人に 1 人でしたが、「X が起きたら Y をする」と決めた人は 4 人に 3 人でした。別の研究では、乳房の自己検診をいつどこでするか決めた女性は 100% が実施し、決めなかった女性は 53% でした。状況が合図になり、行動がほぼ自然に起こります。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "심리학자 피터 골위처(콘스탄츠 대학교)는 이를 '실행 의도'라고 불렀어요. 언제, 어디서, 무엇을 할지 미리 정하는 것이죠. 한 연구에서 의도만 가진 사람은 3명 중 1명만 실천했지만, \"X가 일어나면 Y를 하겠다\"는 계획을 세운 사람은 4명 중 3명이 실천했어요. 다른 연구에서는 유방 자가검진을 언제 어디서 할지 정한 여성은 100%가 했고, 정하지 않은 여성은 53%였어요. 상황이 신호가 되고 행동은 거의 저절로 나와요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O psicólogo Peter Gollwitzer (Universidade de Konstanz) chamou isso de intenções de implementação: decidir de antemão quando, onde e o que você vai fazer. Em um de seus estudos, de quem só tinha a intenção, cumpriu 1 em cada 3; com o plano «quando X acontecer, farei Y», 3 em cada 4. Em outro, 100% das mulheres que definiram quando e onde fariam o autoexame das mamas o fizeram, contra 53% das que não definiram. A situação vira o sinal e a ação sai quase sozinha."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Психолог Петер Голльвитцер (Констанцский университет) назвал это намерениями реализации: заранее решить, когда, где и что вы сделаете. В одном из его исследований из тех, у кого было лишь намерение, его выполнил 1 из 3; с планом «когда случится X, я сделаю Y» — 3 из 4. В другом 100 % женщин, заранее определивших, когда и где проведут самообследование груди, провели его, против 53 % тех, кто этого не определил. Ситуация становится сигналом, и действие происходит почти само."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "心理学家 Peter Gollwitzer（康斯坦茨大学）把这叫作\"执行意图\"：事先决定何时、何地、做什么。在他的一项研究中，只有打算的人只有三分之一做到；用\"当 X 发生时，我就做 Y\"的计划，四分之三做到了。在另一项研究中，事先定好何时何地做乳房自检的女性 100% 做了，而没有定的只有 53%。情境成为信号，行动几乎自然发生。"
+     }
+    }
+   }
+  },
+  "sie_vacia": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عندما يحدث أمر محدد، في مكان محدد، سأفعل شيئًا محددًا."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wenn etwas Bestimmtes passiert, an einem bestimmten Ort, tue ich etwas Bestimmtes."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "When something specific happens, in a specific place, I'll do something specific."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuando pase algo concreto, en un lugar concreto, haré algo concreto."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quand une chose précise arrive, dans un lieu précis, je ferai une chose précise."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "जब कुछ तय होगा, किसी तय जगह पर, मैं कुछ तय करूँगा।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando succede qualcosa di preciso, in un luogo preciso, farò qualcosa di preciso."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "具体的なことが起きたら、具体的な場所で、具体的なことをする。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "구체적인 일이 생기면, 구체적인 장소에서, 구체적인 일을 할게요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando acontecer algo concreto, num lugar concreto, farei algo concreto."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Когда случится что-то конкретное, в конкретном месте, я сделаю что-то конкретное."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "当某件具体的事发生时，在具体的地点，我会做具体的事。"
+     }
+    }
+   }
+  },
   "siempre_en_tu_diario": {
    "extractionState": "manual",
    "localizations": {

@@ -7720,3 +7720,21 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .fr-ok { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-weight: 600; } .fr-ok svg { width: 18px; height: 18px; fill: var(--ok); }
 .fr-mas summary { cursor: pointer; font-size: 13px; color: var(--tinta-suave); padding: 6px 0; } .fr-mas .chips { margin-top: 6px; }
 @media (max-width: 560px) { .fr { grid-template-columns: 1fr; justify-items: center; } .fr-txt { width: 100%; } }
+
+/* ---------- Cuándo y dónde (intenciones de implementación, Gollwitzer 1999) ---------- */
+.sie { display: grid; gap: 12px; }
+.md-panel .sie { margin: 10px 0 14px; padding: 14px; border-radius: 14px; background: var(--hoja-2); }
+.sie-cab { display: flex; gap: 10px; align-items: flex-start; }
+.sie-cab > svg { width: 22px; height: 22px; flex: none; color: var(--oro); margin-top: 2px; }
+.sie-cab h3 { margin: 0; font-size: 16px; } .sie-cab p { margin: 2px 0 0; font-size: 13px; }
+.sie-frase { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--oro-suave); font-family: var(--font-titulo); font-size: 15.5px; line-height: 1.45; color: var(--tinta); }
+.sie-frase.vacia { background: transparent; border: 1px dashed var(--linea); color: var(--tinta-suave); font-style: italic; font-size: 14px; }
+.sie-campos { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; }
+.sie-campos.dos { grid-template-columns: 1fr 1.4fr; margin: 8px 0; }
+.sie-c { display: grid; gap: 4px; font-size: 12.5px; color: var(--tinta-suave); }
+.sie-c input { font-size: 16px; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--linea); background: var(--hoja); color: var(--tinta); min-width: 0; }
+.sie-c input:focus-visible { outline: 2px solid var(--oro); outline-offset: 1px; }
+.sie-ej small { display: block; color: var(--tinta-suave); margin-bottom: 6px; }
+.sie-mas summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--burdeos); padding: 4px 0; }
+.sie-ref { margin: 6px 0 0; font-size: 13px; line-height: 1.5; } .sie-ref span { display: block; margin-top: 6px; color: var(--tinta-suave); font-size: 12px; }
+@media (max-width: 640px) { .sie-campos, .sie-campos.dos { grid-template-columns: 1fr; } }

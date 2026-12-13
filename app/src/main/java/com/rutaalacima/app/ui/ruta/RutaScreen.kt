@@ -357,6 +357,7 @@ fun RutaScreen(
                             }
                         }
                         item(key = "corazon-${n.anio}") { CorazonAnio(n.anio, vida, vm::guardarVida) }
+                        item(key = "sie-anio-${n.anio}") { com.rutaalacima.app.ui.sie.SiEntoncesAnio(n.anio) }
                         item(key = "hitos-${n.anio}") { com.rutaalacima.app.ui.finanzas.HitosAnioRuta(n.anio) }
                         // Las cumbres personales del año ya se ven en su Brújula (abajo): no se repiten (igual que la web)
                         // El año es su Brújula: la cumbre del año y sus 8 campamentos con sus sub-metas
@@ -385,6 +386,7 @@ fun RutaScreen(
                     is Nivel.Semana -> nivelSemana(n.lunes, mensuales, checks, ir, onPlanificador, onKit)
                     is Nivel.Dia -> {
                         nivelDia(n.fecha, perfil, mensuales, anuales, propositos, dias, checks, vm, onPlanificador, onKit, onPublicar)
+                        item(key = "sie-dia-${n.fecha}") { com.rutaalacima.app.ui.sie.SiEntoncesDia(n.fecha) }
                         item(key = "bien-dia-${n.fecha}") { com.rutaalacima.app.ui.bienestar.BienestarDiaCard(n.fecha) }
                     }
                 }

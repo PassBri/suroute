@@ -23,6 +23,7 @@ struct HoyVista: View {
                     ClimaRapido()
                     if Fecha.cal.component(.hour, from: Date()) >= 18 { PreguntaNoche() }
                     MetasDelMes()
+                    SiEntoncesVista.dia(Fecha.iso())
                     AltoInvitacion()
                     RecordatorioDia(perfil: perfil)
                     CumbreHoy(perfil: perfil)
