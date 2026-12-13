@@ -121,6 +121,7 @@ DET["bienestar.habitos"] = () => {
       <div class="bh"><span>Aire libre y sol</span>${paso("aire", b.aire, 0, 600, 10, "min")}<small>Meta: 20 minutos</small></div>
       <div class="bh"><span>Sin pantallas antes de dormir</span><label class="bien-si"><input type="checkbox" ${b.pant ? "checked" : ""} data-acc-change="bienPant"> La última hora sin celular ni TV</label><small>Ayuda a dormir mejor</small></div>
       <div class="bh bh-agua"><span>Agua</span>${vasosDeAgua(f, agua)}</div></div>`) +
+    (window.camino66Bien ? camino66Bien() : "") +
     `<p class="suave" style="font-size:12.5px">Las metas siguen las recomendaciones de la Organización Mundial de la Salud para adultos. Si tienes una condición de salud, sigue lo que te indique tu médico.</p>`, "max-width:860px");
 };
 

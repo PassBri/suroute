@@ -7687,3 +7687,36 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .sr-numeros > div { display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; background: var(--hoja-2); }
 .sr-numeros small { font-size: 12.5px; color: var(--tinta-suave); } .sr-numeros b { font-size: 18px; font-variant-numeric: tabular-nums; } .sr-numeros span { font-size: 12px; color: var(--tinta-suave); }
 @media (max-width: 720px) { .sr-opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sr-fila { grid-template-columns: 1fr auto; } .sr-riel { grid-column: 1 / -1; grid-row: 2; } .sr-numeros { grid-template-columns: 1fr; } }
+
+/* ---------- El camino de 66 días (Lally y colegas, 2010) ---------- */
+.c66-lista { display: grid; gap: 10px; }
+.c66-fila { display: grid; grid-template-columns: 170px minmax(80px, 1fr) 110px; gap: 12px; align-items: center; font-size: 13.5px; }
+.c66-barra { position: relative; display: block; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--tinta) 8%, transparent); }
+.c66-barra i { display: block; height: 100%; border-radius: 5px; background: var(--c66, var(--ok)); transition: width .4s cubic-bezier(.2, 0, 0, 1); }
+.c66-barra em { position: absolute; top: -3px; bottom: -3px; width: 2px; border-radius: 1px; background: color-mix(in srgb, var(--tinta) 25%, transparent); transform: translateX(-1px); }
+.c66-barra em.ok { background: var(--tinta); }
+.c66-dato { display: grid; text-align: right; } .c66-dato b { font-variant-numeric: tabular-nums; }
+.c66-et { font-size: 12px; font-weight: 600; color: var(--tinta-suave); }
+.c66-et.e1 { color: #8F6214; } .c66-et.e2 { color: var(--burdeos); } .c66-et.e3 { color: var(--ok); }
+:root[data-theme="dark"] .c66-et.e1 { color: #E2B66A; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .c66-et.e1 { color: #E2B66A; } }
+.c66-etapas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.c66-etapas > div { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--hoja-2); font-size: 12.5px; }
+.c66-etapas small { color: var(--tinta-suave); } .c66-etapas span { line-height: 1.35; }
+.c66-ref { margin: 14px 0 0; font-size: 12.5px; color: var(--tinta-suave); line-height: 1.45; } .c66-ref span { font-style: italic; }
+@media (max-width: 640px) { .c66-fila { grid-template-columns: 1fr auto; } .c66-barra { grid-column: 1 / -1; grid-row: 2; } .c66-etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.fr { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; align-items: start; }
+.fr-dib { position: relative; display: grid; justify-items: center; }
+.fr-dib > b { font-size: 22px; font-variant-numeric: tabular-nums; display: grid; justify-items: center; line-height: 1; margin-top: 4px; } .fr-dib > b small { font-size: 12px; font-weight: 400; color: var(--tinta-suave); }
+.fr-svg { width: 100px; height: 124px; }
+.fr-vidrio { fill: color-mix(in srgb, var(--hoja-2) 60%, transparent); stroke: color-mix(in srgb, var(--tinta) 35%, transparent); stroke-width: 2.5; }
+.fr-tapa { fill: color-mix(in srgb, var(--tinta) 55%, var(--hoja)); }
+.fr-oro { fill: color-mix(in srgb, var(--oro) 55%, transparent); }
+.fr-moneda { fill: var(--oro); stroke: color-mix(in srgb, var(--oro) 60%, #000); stroke-width: .8; }
+.fr-brillo { stroke: rgba(255, 255, 255, .55); stroke-width: 3; stroke-linecap: round; }
+.fr-cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 8px; }
+.fr-cifras span { display: grid; padding: 8px 10px; border-radius: 12px; background: var(--hoja-2); } .fr-cifras b { font-variant-numeric: tabular-nums; } .fr-cifras small { font-size: 12px; color: var(--tinta-suave); }
+.fr-dias { display: flex; gap: 4px; margin: 4px 0 10px; } .fr-dias i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--tinta) 22%, transparent); } .fr-dias i.si { background: var(--oro); border-color: var(--oro); }
+.fr-ok { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-weight: 600; } .fr-ok svg { width: 18px; height: 18px; fill: var(--ok); }
+.fr-mas summary { cursor: pointer; font-size: 13px; color: var(--tinta-suave); padding: 6px 0; } .fr-mas .chips { margin-top: 6px; }
+@media (max-width: 560px) { .fr { grid-template-columns: 1fr; justify-items: center; } .fr-txt { width: 100%; } }

@@ -488,6 +488,14 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
     fun planPasos(v: String) = poner("fin#planpasos", v)
     /** Tu sistema de reparto (fin#sistema): rescate, arranque, equilibrio, acelerador o libertad. */
     fun sistema(k: String) = poner(com.rutaalacima.app.domain.model.SistemaReparto.CLAVE, k)
+    /** El frasco de 66 días (fin#frasco, igual que la web): la moneda diaria y echarla hoy como ahorro con la marca del frasco. */
+    fun frascoMonto(m: Double) = poner(com.rutaalacima.app.domain.model.Habito66.FRASCO_CLAVE,
+        com.rutaalacima.app.domain.model.Habito66.frascoEscribir(m, libro.value.respuestas[com.rutaalacima.app.domain.model.Habito66.FRASCO_CLAVE]))
+    fun frascoEchar(m: Double, nota: String) = viewModelScope.launch {
+        if (m <= 0) return@launch
+        val f = hoy().toString()
+        guardar(f, guardados(f) + Mov("m" + System.currentTimeMillis(), "aho", m, "otro", nota, meta = com.rutaalacima.app.domain.model.Habito66.FRASCO_META))
+    }
     fun marcarFuga(clave: String, esFuga: Boolean) {
         val m = com.rutaalacima.app.domain.model.Fugas.leerMarcas(libro.value.respuestas["fin#fugasmarca"]).toMutableMap(); m[clave] = esFuga
         poner("fin#fugasmarca", com.rutaalacima.app.domain.model.Fugas.escribirMarcas(m))

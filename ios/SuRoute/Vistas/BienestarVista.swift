@@ -256,6 +256,7 @@ private struct VidaSaludable: View {
                 }
                 .tint(Tema.ok).padding(.top, 6)
             }
+            Camino66Vista()
             Text(L("bi_oms")).font(.footnote).foregroundStyle(Tema.tintaSuave)
         }
     }

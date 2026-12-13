@@ -266,6 +266,7 @@ private fun VidaSaludable(datos: DatosBienestar, vm: BienestarViewModel) {
                 Column { Text(stringResource(R.string.bi_pil_pant), style = MaterialTheme.typography.bodyMedium); Text(stringResource(R.string.bi_meta_pant), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
         }
+        com.rutaalacima.app.ui.habito66.Camino66Card(remember(datos) { com.rutaalacima.app.domain.model.Habito66.cumplidosBien(datos.dias, datos.agua, hoy) }, Bienestar.PILARES)
         Text(stringResource(R.string.bi_oms), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

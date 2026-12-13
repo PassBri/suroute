@@ -109,6 +109,7 @@ DET["finanzas.metasfin"] = () => {
     migasAsc([["Balance general", "b"], ["Metas financieras", ""]]) +
     (l.length ? `<div class="asc-cifras"><div class="asc-cifra c-aho"><span>Llevas en tus metas</span><b>${plata(aho)}</b></div><div class="asc-cifra c-ing"><span>Lo que quieres reunir</span><b>${plata(obj)}</b></div>
       <div class="asc-cifra c-gas"><span>Te falta</span><b>${plata(Math.max(0, obj - aho))}</b></div><div class="asc-cifra c-disp"><span>Aporta al mes</span><b>${plata(Math.ceil(mes))}</b></div></div>` : "") +
+    (window.frascoHtml ? frascoHtml() : "") +
     (sinFondo ? hoja(`<div class="mf-sugerencia">${ic("escudo")}<div><b>Empieza por tu fondo de emergencia</b><p class="suave">Tus gastos fijos son cerca de ${plata(Math.round(fs.fijos))} al mes. Lo ideal es tener de 3 a 6 meses guardados: entre ${plata(fs.tres)} y ${plata(fs.seis)}. Con él, un imprevisto no se vuelve deuda.</p></div>
       <button class="btn lleno" data-acc="metaFinFondo">${ic("mas")} Crear mi fondo</button></div>`) : "") +
     (l.length ? `<div class="metas-fin">${l.map(tarjeta).join("")}</div>` : hoja(`<div class="mf-vacio">${ic("alcancia", "i grande")}<h3>¿Qué quieres lograr con tu dinero?</h3><p class="suave">Una meta clara es la mitad del camino. Escoge una, di cuánto y para cuándo: te diré cuánto aportar cada mes y si vas a tiempo.</p></div>`)) +

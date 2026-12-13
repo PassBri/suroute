@@ -136,6 +136,7 @@ struct FijosVista: View {
         let l = Fijos.activosHoy
         List {
             Section { CintaFasesVista(fase: 1) }
+            Section { FrascoVista() }
             if l.isEmpty {
                 Text(L("cu_fijos_vacio")).font(.subheadline).foregroundStyle(Tema.tintaSuave)
             }

@@ -134,6 +134,16 @@ fun LazyListScope.metasFinNivel(libro: Libro, plata: (Double) -> String, vm: Cue
             }
         }
     }
+    item(key = "mf-frasco") {
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        val hoy = java.time.LocalDate.now()
+        val fr = androidx.compose.runtime.remember(libro) { com.rutaalacima.app.domain.model.Habito66.frasco(libro.dias, hoy) }
+        val monto = com.rutaalacima.app.domain.model.Habito66.frascoMonto(libro.respuestas[com.rutaalacima.app.domain.model.Habito66.FRASCO_CLAVE])
+        val nota = stringResource(R.string.fr_nota)
+        com.rutaalacima.app.ui.habito66.FrascoCard(fr, monto, plata,
+            onMonto = { v -> vm.frascoMonto(v); android.widget.Toast.makeText(ctx, ctx.getString(R.string.fr_moneda, plata(v)), android.widget.Toast.LENGTH_SHORT).show() },
+            onEchar = { vm.frascoEchar(monto, nota); android.widget.Toast.makeText(ctx, ctx.getString(R.string.fr_toast, minOf(fr.camino.n + 1, 66)), android.widget.Toast.LENGTH_SHORT).show() })
+    }
     // Sugerencia: el fondo de emergencia primero (de 3 a 6 meses de gastos fijos)
     val r = libro.salud(null); val fijosMes = r.fijos / r.meses.coerceAtLeast(1)
     if (l.none { it.meta.tipo == "emergencia" } && fijosMes > 0) item(key = "mf-fondo") {
