@@ -4662,4 +4662,10 @@
     <string name="sie_obs_0">мне лень~я сделаю всего пять минут</string>
     <string name="sie_obs_1">я опаздываю~я сделаю короткую версию</string>
     <string name="sie_obs_2">меня прервут~я отмечу, где остановился, и вернусь сразу после</string>
+    <string name="sie_inf_dia">Когда и где</string>
+    <string name="sie_inf_anio">Моя постоянная встреча на %1$d · когда и где</string>
+    <string name="inf_tu_anio">Ваш %1$d</string>
+    <string name="inf_palabra">Моё слово года</string>
+    <string name="inf_anhelos">Мои стремления</string>
+    <string name="inf_carta">Моё письмо на %1$d</string>
 </resources>

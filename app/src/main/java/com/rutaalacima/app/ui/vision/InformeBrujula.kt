@@ -37,9 +37,11 @@ object InformeBrujula {
             val vida = runCatching { (ctx.applicationContext as RutaApp).container.respuestas.cargar("vida") }.getOrDefault(emptyMap())
             val planes = runCatching { planes(ctx, anio, datos) }.getOrDefault(emptyList())
             val tvt = runCatching { (ctx.applicationContext as RutaApp).container.respuestas.cargar(com.rutaalacima.app.domain.model.Tvt.WB) }.getOrDefault(emptyMap())
+            val mandalaR = runCatching { (ctx.applicationContext as RutaApp).container.respuestas.cargar(Mandala.WORKBOOK) }.getOrDefault(emptyMap())
+            val sieR = runCatching { (ctx.applicationContext as RutaApp).container.respuestas.cargar(com.rutaalacima.app.ui.sie.SiEntonces.WB) }.getOrDefault(emptyMap())
             html(ctx, datos, anio, p.nombre.ifBlank { nombre }, porcentajeCumbre, nombres, ejes, porcentajes, metas, mano,
                 vida["vida#$a#carta"].orEmpty(), vida["vida#$a#palabra"].orEmpty(), vida["vida#$a#anhelos"].orEmpty(), planes, resumen,
-                tvt[com.rutaalacima.app.domain.model.Tvt.clave(com.rutaalacima.app.domain.model.Tvt.ambAnio(anio))].orEmpty())
+                tvt[com.rutaalacima.app.domain.model.Tvt.clave(com.rutaalacima.app.domain.model.Tvt.ambAnio(anio))].orEmpty(), mandalaR, sieR)
         }
     }
 
@@ -82,6 +84,7 @@ object InformeBrujula {
         ctx: Context, d: DatosMandala, anio: Int?, nombre: String, pctC: Int, nombres: List<String>, ejes: List<String>,
         pcts: List<Int>, metas: Map<String, List<String>>, mano: List<Int?>, carta: String, palabra: String, anhelos: String,
         planes: List<Pair<String, List<PasoPlan>>?> = emptyList(), resumen: Boolean = false, tvt: String = "",
+        mandalaR: Map<String, String> = emptyMap(), sieR: Map<String, String> = emptyMap(),
     ): String {
         val tx = InformeFinanciero.textos(ctx)
         fun b(k: String, vararg v: Pair<String, Any>) = esc(tx.bru(k, *v))
@@ -123,7 +126,8 @@ object InformeBrujula {
                     x.jornadas.isNotEmpty() -> "<small class=\"cuando\">${b("jornadas", "n" to x.jornadas.size, "m" to (x.requeridas ?: r.dificultad))}</small>"
                     else -> ""
                 }
-                "<tr><td class=\"num\">${p + 1}</td><td>${if (t.isNotEmpty()) esc(t) else "<span class=\"suave\">—</span>"}$nota</td>" +
+                val sieL = if (t.isNotEmpty() && !x.cumplido) com.rutaalacima.app.ui.sie.SiEntonces.linea(ctx, mandalaR, com.rutaalacima.app.ui.sie.SiEntonces.paso(cv.casilla.id, p)) else ""
+                "<tr><td class=\"num\">${p + 1}</td><td>${if (t.isNotEmpty()) esc(t) else "<span class=\"suave\">—</span>"}$nota$sieL</td>" +
                     "<td class=\"n\"><span class=\"pill\" style=\"color:$fg;background:$bg\">$et</span></td><td class=\"av\">${if (t.isNotEmpty()) "${barra(v, c)}<b>$v %</b>" else ""}</td></tr>"
             }
             val ms = if (d.codigo(i) == "CAM") emptyList() else metas[d.codigo(i)].orEmpty()
@@ -179,6 +183,7 @@ object InformeBrujula {
         val listaAnhelos = anhelos.lines().map { it.trim() }.filter { it.isNotEmpty() }
         val cartaHtml = "<section class=\"carta\">" + (if (palabra.isNotBlank()) "<p class=\"palabra\"><small>${b("palabra", "a" to anioMetas)}</small>${esc(palabra.trim())}</p>" else "") +
             (if (listaAnhelos.isNotEmpty()) "<div class=\"anhelos\"><small>${b("anhelos")}</small><ul>${listaAnhelos.joinToString("") { "<li>${esc(it)}</li>" }}</ul></div>" else "") +
+            com.rutaalacima.app.ui.sie.SiEntonces.informe(ctx, sieR, com.rutaalacima.app.ui.sie.SiEntonces.anio(anioMetas), ctx.getString(com.rutaalacima.app.R.string.sie_inf_anio, anioMetas)) +
             "<div class=\"carta-papel\"><small>${b("carta", "a" to anioMetas)}</small>" +
             (if (parrafos.isNotEmpty()) parrafos else "<p class=\"suave\">${b("sinCarta", "a" to anioMetas)}</p><div class=\"renglones\">${"<i></i>".repeat(6)}</div>") + "</div></section>"
         val firma = "<section class=\"firma\"><p class=\"compromiso\">${b("compromiso")} <b>${esc(d.tituloCumbre)}</b></p>" +

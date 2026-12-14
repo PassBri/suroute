@@ -4660,4 +4660,10 @@
     <string name="sie_obs_0">मन न करे~मैं बस पाँच मिनट करूँगा</string>
     <string name="sie_obs_1">देर हो जाए~मैं छोटा रूप करूँगा</string>
     <string name="sie_obs_2">कोई टोके~मैं लिख लूँगा कि कहाँ था और खत्म होते ही लौटूँगा</string>
+    <string name="sie_inf_dia">कब और कहाँ</string>
+    <string name="sie_inf_anio">%1$d की मेरी तय मुलाक़ात · कब और कहाँ</string>
+    <string name="inf_tu_anio">आपका %1$d</string>
+    <string name="inf_palabra">मेरा साल का शब्द</string>
+    <string name="inf_anhelos">मेरी आकांक्षाएँ</string>
+    <string name="inf_carta">%1$d का मेरा पत्र</string>
 </resources>

@@ -4660,4 +4660,10 @@
     <string name="sie_obs_0">我犯懒~我就只做五分钟</string>
     <string name="sie_obs_1">时间来不及~我就做简短版</string>
     <string name="sie_obs_2">有人打断我~我会记下进度，结束后马上回来</string>
+    <string name="sie_inf_dia">何时何地</string>
+    <string name="sie_inf_anio">我 %1$d 年的固定约定 · 何时何地</string>
+    <string name="inf_tu_anio">你的 %1$d</string>
+    <string name="inf_palabra">我的年度词</string>
+    <string name="inf_anhelos">我的愿望</string>
+    <string name="inf_carta">我的 %1$d 年信</string>
 </resources>

@@ -4660,4 +4660,10 @@
     <string name="sie_obs_0">I don\'t feel like it~I\'ll do just five minutes</string>
     <string name="sie_obs_1">I\'m running late~I\'ll do the short version</string>
     <string name="sie_obs_2">someone interrupts me~I\'ll note where I was and come back as soon as it\'s over</string>
+    <string name="sie_inf_dia">When and where</string>
+    <string name="sie_inf_anio">My standing appointment for %1$d · when and where</string>
+    <string name="inf_tu_anio">Your %1$d</string>
+    <string name="inf_palabra">My word of the year</string>
+    <string name="inf_anhelos">My hopes</string>
+    <string name="inf_carta">My letter for %1$d</string>
 </resources>

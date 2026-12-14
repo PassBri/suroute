@@ -219,6 +219,7 @@ fun EvaluacionScreen(inicial: String?, onBack: () -> Unit, onRuta: (String) -> U
 
     // Las fases del Viaje Transformativo (libro "metas"), para los informes del mes y del año
     val metasR by remember { (ctx.applicationContext as com.rutaalacima.app.RutaApp).container.respuestas.observar(com.rutaalacima.app.domain.model.Tvt.WB) }.collectAsState(emptyMap())
+    val sieR by remember { (ctx.applicationContext as com.rutaalacima.app.RutaApp).container.respuestas.observar(com.rutaalacima.app.ui.sie.SiEntonces.WB) }.collectAsState(emptyMap())
     Scaffold(
         modifier = Modifier.fondoPapel(), containerColor = Color.Transparent,
         topBar = {
@@ -231,7 +232,8 @@ fun EvaluacionScreen(inicial: String?, onBack: () -> Unit, onRuta: (String) -> U
                             anuales.associate { m -> m.id to com.rutaalacima.app.ui.ruta.TvtInforme.estadoMeta(m, metasR, mensuales.count { it.metaAnualId == m.id }).actual })
                         else InformeRuta.anio(ctx, anio, campsEval(anio, anuales, mensuales, casillas, mandala),
                             (1..12).map { m -> YearMonth.of(anio, m) }.filter { !it.atDay(1).isAfter(hoy) }.map { y -> y to puntajeMes(y, anuales, mensuales, casillas, mandala, checks, bienDe) },
-                            com.rutaalacima.app.ui.ruta.TvtInforme.fasesAnio(ctx, anio, anuales, mensuales, casillas, mandala, metasR))
+                            com.rutaalacima.app.ui.ruta.TvtInforme.fasesAnio(ctx, anio, anuales, mensuales, casillas, mandala, metasR) +
+                                com.rutaalacima.app.ui.sie.SiEntonces.anioVida(ctx, anio, vidaResp, sieR))
                         val tit = if (tab == 1) "${InformeRuta.nombreMes(ym.monthValue)} ${ym.year}" else "$anio"
                         InformeRuta.imprimir(ctx, html, if (tab == 1) "SuRoute-$ym" else "SuRoute-$anio", tit,
                             ctx.getString(R.string.ev_titulo))
@@ -674,6 +676,8 @@ object InformeRuta {
         val agua: Int, val energia: Int, val cierre: List<Pair<String, String>>, val topsManana: List<Triple<String, String, Boolean>>,
         /** La jornada del senderista (las 7 fases del día); null = no se muestra. */
         val jornada: com.rutaalacima.app.domain.model.Tvt.Estado? = null,
+        /** Cuándo y dónde del día (Gollwitzer), ya en HTML; vacío = no se muestra. */
+        val sie: String = "",
     )
     /** El día con el formato completo del planificador (igual que la web): lo escrito va sobre su línea y lo vacío queda
      *  en blanco para llenarlo a mano. Al frente, el plan, las 24 horas y los hábitos; atrás, el bienestar y el cierre. */
@@ -719,7 +723,7 @@ object InformeRuta {
             ".fd-eje .lin{min-height:18px;font-size:11.5px;align-items:flex-start}.fd-cl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin:2px 0 4px}.fd-cl span{display:inline-flex;align-items:center;gap:4px}.fd-p{font-size:11px;color:#7A6E66}" +
             ".fd-dorso{page-break-before:always;break-before:page}.fd-dorso .lin{min-height:24px}</style>"
         val cuerpo = "<section class=\"fd\"><div class=\"fd-cab\"><h2>${esc(fl)}</h2><span>${esc(tx.dia("miDia"))}</span></div>" + (d.jornada?.let { com.rutaalacima.app.ui.ruta.TvtInforme.jornada(ctx, it) } ?: "") +
-            "<h3>${esc(tx.dia("planDia"))}</h3>${lin(tx.dia("intencion"), d.intencion)}<p class=\"fd-p\" style=\"margin:6px 0 0\">${esc(tx.dia("tresCumbres"))}</p>${tops(d.tops, true)}" +
+            "<h3>${esc(tx.dia("planDia"))}</h3>${lin(tx.dia("intencion"), d.intencion)}${d.sie}<p class=\"fd-p\" style=\"margin:6px 0 0\">${esc(tx.dia("tresCumbres"))}</p>${tops(d.tops, true)}" +
             "<h3>${esc(r("actividades_dia"))}</h3><div class=\"fd-2\">${tabla(horas.take(12))}${tabla(horas.drop(12))}</div>" +
             "<h3>${esc(tx.dia("checklist", "n" to d.habitos.count { it.third }, "m" to d.habitos.size))}</h3><div class=\"fd-ejes\">$ejes</div>" +
             "<div class=\"fd-dorso\"><div class=\"fd-cab\"><h2>${esc(fl)}</h2><span>${esc(tx.dia("bienCierre"))}</span></div>" +

@@ -68,6 +68,57 @@ object SiEntonces {
     val EJ_ANIO = (0..3).map { "sie_ej_anio_$it" }
     /** El ejemplo de cada campamento de la Brújula primero, y dos del día. */
     fun ejPaso(cod: String) = listOf("sie_ej_${cod.lowercase()}".takeIf { cod.isNotBlank() } ?: "sie_ej_vol") + EJ_DIA.take(2)
+
+    /** Quita la palabra que ya pone la plantilla («Cuando», «Entonces», «Si», «en») si la persona la escribió. */
+    private fun sin(t: String, vararg palabras: String): String {
+        var x = t.trim()
+        for (p in palabras.filter { it.isNotBlank() }) if (x.length > p.length && x.startsWith(p, ignoreCase = true) && !x[p.length].isLetter()) { x = x.substring(p.length).trimStart(' ', ',', ':'); break }
+        return x
+    }
+    /** El lugar ya trae su preposición («del SENA», «al lado de la cama»): no se le antepone «en». */
+    private val PREP = Regex("^(del|de|al|a|junto|cerca|frente|dentro|fuera|afuera|sobre|bajo|entre|desde|antes|después|despues|donde|camino)\\b", RegexOption.IGNORE_CASE)
+    /** Las frases del plan con la plantilla del idioma (iguales en la pantalla y en los informes). */
+    fun frasesTexto(ctx: android.content.Context, v: Map<String, String>): List<String> {
+        val es = ctx.resources.configuration.locales[0].language == "es"
+        val c = sin(v["c"].orEmpty(), ctx.getString(R.string.sie_cuando)); var d = sin(v["d"].orEmpty(), if (es) "en" else "")
+        val h = sin(v["h"].orEmpty(), ctx.getString(R.string.sie_entonces)); val si = sin(v["si"].orEmpty(), ctx.getString(R.string.sie_si))
+        val en = sin(v["en"].orEmpty(), ctx.getString(R.string.sie_entonces))
+        val a = if (c.isNotEmpty() && h.isNotEmpty()) when {
+            d.isEmpty() -> ctx.getString(R.string.sie_frase2, c, h)
+            es && PREP.containsMatchIn(d) -> ctx.getString(R.string.sie_frase2, c, "$d, $h")
+            else -> ctx.getString(R.string.sie_frase, c, d, h)
+        } else null
+        val b = if (si.isNotEmpty() && en.isNotEmpty()) ctx.getString(R.string.sie_frase_si, si, en) else null
+        return listOfNotNull(a, b)
+    }
+    fun leer(r: Map<String, String>, base: String) = CAMPOS.associateWith { r["$base#$it"].orEmpty() }
+    private fun esc(s: String) = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    /** El plan en los informes (PDF), con estilos en línea: vacío si no hay plan. */
+    fun informe(ctx: android.content.Context, r: Map<String, String>, base: String, titulo: String): String {
+        val fr = frasesTexto(ctx, leer(r, base)); if (fr.isEmpty()) return ""
+        return "<div style=\"margin:10px 0;padding:10px 12px;border-radius:8px;background:#F6EEDC;border-left:0;break-inside:avoid\">" +
+            "<div style=\"font:700 11px/1.3 sans-serif;color:#86683A;margin-bottom:4px\">${esc(titulo)}</div>" +
+            fr.joinToString("") { "<div style=\"font:14px/1.45 Georgia,serif;color:#2B2522\">${esc(it)}</div>" } + "</div>"
+    }
+    /** Tu año en el informe: la palabra, los anhelos, la cita fija y la carta (igual que la web). */
+    fun anioVida(ctx: android.content.Context, a: Int, vida: Map<String, String>, sie: Map<String, String>): String {
+        val carta = vida["vida#$a#carta"].orEmpty().trim(); val palabra = vida["vida#$a#palabra"].orEmpty().trim()
+        val anhelos = vida["vida#$a#anhelos"].orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }
+        val cita = informe(ctx, sie, anio(a), ctx.getString(R.string.sie_inf_anio, a))
+        if (carta.isEmpty() && palabra.isEmpty() && anhelos.isEmpty() && cita.isEmpty()) return ""
+        fun et(t: String) = "<small style=\"display:block;font:600 11px sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#86683A;margin:12px 0 4px\">${esc(t)}</small>"
+        return "<h2>${esc(ctx.getString(R.string.inf_tu_anio, a))}</h2>" +
+            (if (palabra.isNotEmpty()) et(ctx.getString(R.string.inf_palabra)) + "<p style=\"font:600 20px/1.3 Georgia,serif;color:#6B2A1A;margin:0\">${esc(palabra)}</p>" else "") +
+            (if (anhelos.isNotEmpty()) et(ctx.getString(R.string.inf_anhelos)) + "<ul style=\"margin:0;padding-left:18px\">" + anhelos.joinToString("") { "<li>${esc(it)}</li>" } + "</ul>" else "") +
+            cita +
+            (if (carta.isNotEmpty()) et(ctx.getString(R.string.inf_carta, a)) + "<div style=\"padding:18px 22px;border-radius:10px;background:#FBF8F2;border:1px solid #E8DCC4;font:400 14px/1.7 Georgia,serif\">" +
+                carta.split(Regex("\n+")).map { it.trim() }.filter { it.isNotEmpty() }.joinToString("") { "<p style=\"margin:0 0 9px\">${esc(it)}</p>" } + "</div>" else "")
+    }
+    /** Una línea corta para las tablas (los pasos de la Brújula). */
+    fun linea(ctx: android.content.Context, r: Map<String, String>, base: String): String {
+        val fr = frasesTexto(ctx, leer(r, base)); if (fr.isEmpty()) return ""
+        return "<small style=\"display:block;margin-top:2px;color:#86683A;font-style:italic\">${esc(fr.joinToString(" "))}</small>"
+    }
 }
 
 class SieViewModel(private val c: AppContainer, private val wb: String) : ViewModel() {
@@ -79,13 +130,7 @@ private fun texto(ctx: android.content.Context, n: String) = ctx.resources.getId
 
 /** La frase del plan, armada con la plantilla del idioma. */
 @Composable
-private fun frases(v: Map<String, String>): List<String> {
-    val c = v["c"].orEmpty().trim(); val d = v["d"].orEmpty().trim(); val h = v["h"].orEmpty().trim()
-    val si = v["si"].orEmpty().trim(); val en = v["en"].orEmpty().trim()
-    val a = if (c.isNotEmpty() && h.isNotEmpty()) (if (d.isNotEmpty()) stringResource(R.string.sie_frase, c, d, h) else stringResource(R.string.sie_frase2, c, h)) else null
-    val b = if (si.isNotEmpty() && en.isNotEmpty()) stringResource(R.string.sie_frase_si, si, en) else null
-    return listOfNotNull(a, b)
-}
+private fun frases(v: Map<String, String>): List<String> = SiEntonces.frasesTexto(LocalContext.current, v)
 
 /** El plan «cuando… en… entonces…», con ejemplos ya escritos y el porqué (Gollwitzer). [enTarjeta] = false para meterlo en un diálogo. */
 @OptIn(ExperimentalLayoutApi::class)

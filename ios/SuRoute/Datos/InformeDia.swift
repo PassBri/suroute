@@ -71,7 +71,7 @@ enum InformesPdf {
             ".fd-dorso{page-break-before:always;break-before:page}.fd-dorso .lin{min-height:24px}</style>"
         var s = "<section class=\"fd\"><div class=\"fd-cab\"><h2>\(esc(fl))</h2><span>\(esc(tx("dia", "miDia")))</span></div>"
         s += TvtInforme.jornada(TvtInforme.estadoDia(a, f))
-        s += "<h3>\(esc(tx("dia", "planDia")))</h3>\(lin(tx("dia", "intencion"), ag.t("intencion")))<p class=\"fd-p\" style=\"margin:6px 0 0\">\(esc(tx("dia", "tresCumbres")))</p>\(tops(Plan.tops(a, f), true))"
+        s += "<h3>\(esc(tx("dia", "planDia")))</h3>\(lin(tx("dia", "intencion"), ag.t("intencion")))\(SiEntonces.informe(a, SiEntonces.dia(f), L("sie_inf_dia")))<p class=\"fd-p\" style=\"margin:6px 0 0\">\(esc(tx("dia", "tresCumbres")))</p>\(tops(Plan.tops(a, f), true))"
         s += "<h3>\(esc(L("actividades_dia")))</h3><div class=\"fd-2\">\(tabla(Array(horas.prefix(12))))\(tabla(Array(horas.suffix(12))))</div>"
         s += "<h3>\(esc(tx("dia", "checklist", ["n": hs.filter { marc.contains($0.id) }.count, "m": hs.count])))</h3><div class=\"fd-ejes\">\(ejes)</div>"
         s += "<div class=\"fd-dorso\"><div class=\"fd-cab\"><h2>\(esc(fl))</h2><span>\(esc(tx("dia", "bienCierre")))</span></div><h3>\(esc(tx("dia", "bienestar")))</h3>\(bien)"

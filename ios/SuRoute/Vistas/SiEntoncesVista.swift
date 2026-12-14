@@ -13,12 +13,59 @@ enum SiEntonces {
     static let ejDia = (0...3).map { "sie_ej_dia_\($0)" }
     static let ejAnio = (0...3).map { "sie_ej_anio_\($0)" }
     static func ejPaso(_ cod: String) -> [String] { ["sie_ej_" + (cod.isEmpty ? "vol" : cod.lowercased())] + ejDia.prefix(2) }
-    static func frases(_ v: [String: String]) -> [String] {
-        let t = { (k: String) in (v[k] ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
+    /// Quita la palabra que ya pone la plantilla («Cuando», «Entonces», «Si», «en») si la persona la escribió.
+    private static func sin(_ t: String, _ p: String) -> String {
+        let x = t.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !p.isEmpty, x.count > p.count, x.lowercased().hasPrefix(p.lowercased()) else { return x }
+        let resto = x.dropFirst(p.count)
+        guard let c = resto.first, !c.isLetter else { return x }
+        return String(resto).trimmingCharacters(in: CharacterSet(charactersIn: " ,:"))
+    }
+    /// El lugar que ya trae su preposición («del SENA», «al lado de la cama») va sin «en».
+    private static let prep = ["del", "de", "al", "a", "junto", "cerca", "frente", "dentro", "fuera", "afuera", "sobre", "bajo", "entre", "desde", "antes", "después", "despues", "donde", "camino"]
+    static func frases(_ v0: [String: String]) -> [String] {
+        let es = (Locale.preferredLanguages.first ?? "").hasPrefix("es")
+        let c = sin(v0["c"] ?? "", L("sie_cuando")), d = sin(v0["d"] ?? "", es ? "en" : ""), h = sin(v0["h"] ?? "", L("sie_entonces"))
+        let si = sin(v0["si"] ?? "", L("sie_si")), en = sin(v0["en"] ?? "", L("sie_entonces"))
         var r: [String] = []
-        if !t("c").isEmpty && !t("h").isEmpty { r.append(t("d").isEmpty ? L("sie_frase2", t("c"), t("h")) : L("sie_frase", t("c"), t("d"), t("h"))) }
-        if !t("si").isEmpty && !t("en").isEmpty { r.append(L("sie_frase_si", t("si"), t("en"))) }
+        if !c.isEmpty && !h.isEmpty {
+            let primera = d.split(separator: " ").first.map { String($0).lowercased() } ?? ""
+            r.append(d.isEmpty ? L("sie_frase2", c, h) : es && prep.contains(primera) ? L("sie_frase2", c, d + ", " + h) : L("sie_frase", c, d, h))
+        }
+        if !si.isEmpty && !en.isEmpty { r.append(L("sie_frase_si", si, en)) }
         return r
+    }
+    @MainActor static func leer(_ a: Almacen, _ base: String) -> [String: String] {
+        Dictionary(uniqueKeysWithValues: campos.map { ($0, a.respuesta("\(base)#\($0)")) })
+    }
+    private static func esc(_ s: String) -> String { TapasInforme.esc(s) }
+    /// El plan en los informes (PDF), con estilos en línea; vacío si no hay plan.
+    @MainActor static func informe(_ a: Almacen, _ base: String, _ titulo: String) -> String {
+        let fr = frases(leer(a, base)); if fr.isEmpty { return "" }
+        return "<div style=\"margin:10px 0;padding:10px 12px;border-radius:8px;background:#F6EEDC;break-inside:avoid\"><div style=\"font:700 11px/1.3 sans-serif;color:#86683A;margin-bottom:4px\">\(esc(titulo))</div>" +
+            fr.map { "<div style=\"font:14px/1.45 Georgia,serif;color:#2B2522\">\(esc($0))</div>" }.joined() + "</div>"
+    }
+    /// Una línea corta para las tablas (los pasos de la Brújula).
+    @MainActor static func linea(_ a: Almacen, _ base: String) -> String {
+        let fr = frases(leer(a, base)); if fr.isEmpty { return "" }
+        return "<small style=\"display:block;margin-top:2px;color:#86683A;font-style:italic\">\(esc(fr.joined(separator: " ")))</small>"
+    }
+    /// Tu año en el informe: la palabra, los anhelos, la cita fija y la carta (igual que la web y Android).
+    @MainActor static func anioVida(_ a: Almacen, _ n: Int) -> String {
+        let carta = a.respuesta("vida#\(n)#carta").trimmingCharacters(in: .whitespacesAndNewlines), palabra = a.respuesta("vida#\(n)#palabra").trimmingCharacters(in: .whitespacesAndNewlines)
+        let anhelos = a.respuesta("vida#\(n)#anhelos").split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        let cita = informe(a, anio(n), L("sie_inf_anio", n))
+        if carta.isEmpty && palabra.isEmpty && anhelos.isEmpty && cita.isEmpty { return "" }
+        func et(_ t: String) -> String { "<small style=\"display:block;font:600 11px sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#86683A;margin:12px 0 4px\">\(esc(t))</small>" }
+        var h = "<h2>\(esc(L("inf_tu_anio", n)))</h2>"
+        if !palabra.isEmpty { h += et(L("inf_palabra")) + "<p style=\"font:600 20px/1.3 Georgia,serif;color:#6B2A1A;margin:0\">\(esc(palabra))</p>" }
+        if !anhelos.isEmpty { h += et(L("inf_anhelos")) + "<ul style=\"margin:0;padding-left:18px\">" + anhelos.map { "<li>\(esc($0))</li>" }.joined() + "</ul>" }
+        h += cita
+        if !carta.isEmpty {
+            h += et(L("inf_carta", n)) + "<div style=\"padding:18px 22px;border-radius:10px;background:#FBF8F2;border:1px solid #E8DCC4;font:400 14px/1.7 Georgia,serif\">" +
+                carta.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }.map { "<p style=\"margin:0 0 9px\">\(esc($0))</p>" }.joined() + "</div>"
+        }
+        return h
     }
 }
 

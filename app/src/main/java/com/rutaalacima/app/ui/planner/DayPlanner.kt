@@ -357,6 +357,7 @@ fun DayPlannerTab(vm: AgendaViewModel, bottom: Dp) {
                         val rb = c.respuestas.cargar(com.rutaalacima.app.domain.model.Bienestar.WB)
                         val bien = com.rutaalacima.app.domain.model.Bienestar.leer(rb[com.rutaalacima.app.domain.model.Bienestar.clave(f)])
                         val ag = runCatching { c.agenda.dia(f) }.getOrNull()
+                        val sieR = runCatching { c.respuestas.cargar(com.rutaalacima.app.ui.sie.SiEntonces.WB) }.getOrDefault(emptyMap())
                         fun nombreMeta(v: String): String { val partes = v.split("|"); val m = todas.firstOrNull { it.id.toString() == partes[0] } ?: return ""
                             return m.texto + (partes.getOrNull(1)?.toIntOrNull()?.let { " · " + com.rutaalacima.app.ui.finanzas.InformeFinanciero.textos(ctx).dia("subMeta", "n" to it + 1) } ?: "") }
                         val hor = d?.horarioMapa().orEmpty()
@@ -373,7 +374,8 @@ fun DayPlannerTab(vm: AgendaViewModel, bottom: Dp) {
                                 com.rutaalacima.app.domain.model.Tvt.estado(com.rutaalacima.app.domain.model.Tvt.evDia(d?.intencion.orEmpty(), tp.any { it.t.isNotBlank() }, hs.size,
                                     hs.count { r["dia#$f#$it#hecho"] == "1" }, marc.size, tp.count { it.hecho && it.t.isNotBlank() }, d?.victorias.orEmpty(),
                                     d?.aprendizaje.orEmpty().ifBlank { d?.gratitud.orEmpty() }, vm.tops(f.plusDays(1), r).any { it.t.isNotBlank() }), com.rutaalacima.app.domain.model.Tvt.Datos())
-                            })
+                            },
+                            sie = com.rutaalacima.app.ui.sie.SiEntonces.informe(ctx, sieR, com.rutaalacima.app.ui.sie.SiEntonces.dia(f), ctx.getString(R.string.sie_inf_dia)))
                         com.rutaalacima.app.ui.evaluacion.InformeRuta.imprimir(ctx, com.rutaalacima.app.ui.evaluacion.InformeRuta.diaFormato(ctx, datos, formato24), "SuRoute-$f",
                             com.rutaalacima.app.ui.finanzas.InformeFinanciero.textos(ctx).tapa("miDia"), f.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.FULL)).replaceFirstChar { it.uppercase() })
                     }

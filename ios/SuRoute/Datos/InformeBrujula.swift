@@ -63,7 +63,8 @@ enum InformeBrujula {
                 let nota = h ? (Fecha.de(cuando).map { "<small class=\"cuando\">\(b("ganadoEl", ["f": $0.formatted(date: .abbreviated, time: .omitted)]))</small>" } ?? "") : ""
                 let texto: String = t.isEmpty ? "<span class=\"suave\">—</span>" : esc(t)
                 let av: String = t.isEmpty ? "" : barra(v, col) + "<b>\(v) %</b>"
-                return "<tr><td class=\"num\">\(p + 1)</td><td>\(texto)\(nota)</td><td class=\"n\"><span class=\"pill\" style=\"color:\(x.1);background:\(x.2)\">\(x.0)</span></td><td class=\"av\">\(av)</td></tr>"
+                let sieL = !t.isEmpty && !h ? SiEntonces.linea(a, SiEntonces.paso(c.clave, p)) : ""
+                return "<tr><td class=\"num\">\(p + 1)</td><td>\(texto)\(nota)\(sieL)</td><td class=\"n\"><span class=\"pill\" style=\"color:\(x.1);background:\(x.2)\">\(x.0)</span></td><td class=\"av\">\(av)</td></tr>"
             }.joined()
             let notaMano = mano ? "<small>\(b("mano", ["n": sub]))</small>" : ""
             var h = "<section class=\"camp\"><header><span class=\"rumbo\" style=\"background:\(col)\">\(Campamento.rumbos[i])</span>"
@@ -104,6 +105,7 @@ enum InformeBrujula {
         var cartaH = "<section class=\"carta\">"
         if !palabra.isEmpty { cartaH += "<p class=\"palabra\"><small>\(b("palabra", ["a": anioMetas]))</small>\(esc(palabra))</p>" }
         if !anhelos.isEmpty { cartaH += "<div class=\"anhelos\"><small>\(b("anhelos"))</small><ul>" + anhelos.map { "<li>\(esc($0))</li>" }.joined() + "</ul></div>" }
+        cartaH += SiEntonces.informe(a, SiEntonces.anio(anioMetas), L("sie_inf_anio", anioMetas))
         cartaH += "<div class=\"carta-papel\"><small>\(b("carta", ["a": anioMetas]))</small>"
         if parrafos.isEmpty { cartaH += "<p class=\"suave\">\(b("sinCarta", ["a": anioMetas]))</p><div class=\"renglones\">" + String(repeating: "<i></i>", count: 6) + "</div>" } else { cartaH += parrafos }
         cartaH += "</div></section>"

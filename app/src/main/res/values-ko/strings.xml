@@ -4660,4 +4660,10 @@
     <string name="sie_obs_0">하기 싫다면~딱 5분만 할게요</string>
     <string name="sie_obs_1">늦어진다면~짧은 버전으로 할게요</string>
     <string name="sie_obs_2">누가 방해한다면~어디까지 했는지 적고 끝나면 바로 돌아올게요</string>
+    <string name="sie_inf_dia">언제 어디서</string>
+    <string name="sie_inf_anio">%1$d년의 고정 약속 · 언제 어디서</string>
+    <string name="inf_tu_anio">나의 %1$d</string>
+    <string name="inf_palabra">올해의 단어</string>
+    <string name="inf_anhelos">나의 바람</string>
+    <string name="inf_carta">%1$d년의 편지</string>
 </resources>

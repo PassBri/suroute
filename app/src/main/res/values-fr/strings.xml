@@ -4660,4 +4660,10 @@
     <string name="sie_obs_0">j\'ai la flemme~je ferai juste cinq minutes</string>
     <string name="sie_obs_1">je suis en retard~je ferai la version courte</string>
     <string name="sie_obs_2">quelqu\'un m\'interrompt~je noterai où j\'en étais et reviendrai dès que possible</string>
+    <string name="sie_inf_dia">Quand et où</string>
+    <string name="sie_inf_anio">Mon rendez-vous fixe de %1$d · quand et où</string>
+    <string name="inf_tu_anio">Ton %1$d</string>
+    <string name="inf_palabra">Mon mot de l\'année</string>
+    <string name="inf_anhelos">Mes aspirations</string>
+    <string name="inf_carta">Ma lettre de %1$d</string>
 </resources>

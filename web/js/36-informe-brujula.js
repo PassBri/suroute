@@ -220,7 +220,7 @@ async function informeBrujula({ resumen = false } = {}) {
       const t = respuesta(Mandala.clave(c.id, p)).trim(), x = d.pasoCima(i, p), v = x.cumplido ? 100 : Math.round(MetodoCima.avance(x, r.dificultad) * 100), e = estadoPaso(t, x, v);
       const nota = x.cumplido && x.cumplidoEn ? `<small class="cuando">Ganado el ${new Date(x.cumplidoEn + "T12:00").toLocaleDateString("es", { day: "numeric", month: "short", year: "numeric" })}</small>`
         : x.jornadas.length ? `<small class="cuando">${x.jornadas.length} de ${x.req || r.dificultad} jornadas</small>` : "";
-      return `<tr><td class="num">${p + 1}</td><td>${t ? esc(t) : `<span class="suave">—</span>`}${nota}</td><td class="n">${pill(e)}</td><td class="av">${t ? `${barra(v, col)}<b>${v} %</b>` : ""}</td></tr>`;
+      return `<tr><td class="num">${p + 1}</td><td>${t ? esc(t) : `<span class="suave">—</span>`}${nota}${t && !x.cumplido && window.sieLinea ? sieLinea(`${Mandala.clave(c.id, p)}#sie`) : ""}</td><td class="n">${pill(e)}</td><td class="av">${t ? `${barra(v, col)}<b>${v} %</b>` : ""}</td></tr>`;
     }).join("");
     const metas = cod === "CAM" ? [] : metasDeCampamento(i).filter(m => m.anio === anioMetas);
     return `<section class="camp">${cab}<table><thead><tr><th>#</th><th>Sub-meta</th><th class="n">Estado</th><th class="av">Avance</th></tr></thead><tbody>${filas}</tbody></table>
@@ -265,6 +265,7 @@ async function informeBrujula({ resumen = false } = {}) {
   const parrafos = t => t.split(/\n{2,}|\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join("");
   const cartaHtml = `<section class="carta">${palabra ? `<p class="palabra"><small>Mi palabra de ${aCarta}</small>${esc(palabra)}</p>` : ""}
       ${anhelos.length ? `<div class="anhelos"><small>Mis anhelos</small><ul>${anhelos.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+      ${window.sieInforme ? sieInforme(`sie#anio#${aCarta}`, `Mi cita fija de ${aCarta} · cuándo y dónde`) : ""}
       <div class="carta-papel"><small>Mi carta de ${aCarta}</small>${carta ? parrafos(carta) : `<p class="suave">Aún no escribe su carta de ${aCarta}. Puede escribirla en Mi vida en años, o aquí a mano:</p><div class="renglones">${"<i></i>".repeat(6)}</div>`}</div></section>`;
   // Cuadro de firmas (ISO 9000): con el nombre completo y las firmas subidas en «Firmas y nombre»
   const firma = `<section class="firma"><p class="compromiso">Me comprometo con mi cumbre: <b>${esc(d.titulo)}</b></p>

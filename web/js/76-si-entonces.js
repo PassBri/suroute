@@ -38,11 +38,34 @@ const SIE_OBS = [["me dé pereza", "haré solo cinco minutos"], ["se me haga tar
 const SIE_CAMPOS = ["c", "d", "h", "si", "en"];
 const sieLeer = base => Object.fromEntries(SIE_CAMPOS.map(k => [k, respuesta(`${base}#${k}`).trim()]));
 /** La frase del plan: «Cuando…, en…, …» (y «Si…, entonces…») */
-function sieFrase(v) {
-  const a = v.c && v.h ? `Cuando ${v.c}${v.d ? `, en ${v.d}` : ""}, ${v.h}.` : "";
+/* Si la persona ya escribió la palabra que pone la plantilla («Cuando…», «en…», «Entonces…»), no se repite. */
+const sieSin = (t, ...ps) => { let x = String(t || "").trim(); for (const p of ps) { const m = x.match(new RegExp(`^${p}(?![a-záéíóúñü])[\\s,:]*`, "i")); if (m && m[0].length < x.length) { x = x.slice(m[0].length); break; } } return x; };
+/* El lugar que ya trae su preposición («del SENA», «al lado de la cama») va sin «en». */
+const SIE_PREP = /^(del|de|al|a|junto|cerca|frente|dentro|fuera|afuera|sobre|bajo|entre|desde|antes|después|despues|donde|camino)(?![a-záéíóúñü])/i;
+function sieFrase(v0) {
+  const v = { c: sieSin(v0.c, "cuando"), d: sieSin(v0.d, "en"), h: sieSin(v0.h, "entonces"), si: sieSin(v0.si, "si"), en: sieSin(v0.en, "entonces") };
+  const lugar = !v.d ? "" : SIE_PREP.test(v.d) ? `, ${v.d}` : `, en ${v.d}`;
+  const a = v.c && v.h ? `Cuando ${v.c}${lugar}, ${v.h}.` : "";
   const b = v.si && v.en ? `Si ${v.si}, entonces ${v.en}.` : "";
   return [a, b].filter(Boolean);
 }
+/** El plan en los informes (PDF), con estilos en línea; vacío si no hay plan. */
+window.sieInforme = (base, titulo) => {
+  const fr = sieFrase(sieLeer(base)); if (!fr.length) return "";
+  return `<div style="margin:10px 0;padding:10px 12px;border-radius:8px;background:#F6EEDC;break-inside:avoid"><div style="font:700 11px/1.3 Roboto,sans-serif;color:#86683A;margin-bottom:4px">${esc(titulo)}</div>${fr.map(x => `<div style="font:14px/1.45 Georgia,serif;color:#2B2522">${esc(x)}</div>`).join("")}</div>`;
+};
+/** Una línea corta para las tablas (los pasos de la Brújula). */
+window.sieLinea = base => { const fr = sieFrase(sieLeer(base)); return fr.length ? `<small style="display:block;margin-top:2px;color:#86683A;font-style:italic">${esc(fr.join(" "))}</small>` : ""; };
+/** Tu año en el informe: la palabra, los anhelos, la cita fija y la carta (igual que el informe de la Brújula). */
+window.anioVidaInforme = a => {
+  const carta = respuesta(`vida#${a}#carta`).trim(), palabra = respuesta(`vida#${a}#palabra`).trim();
+  const anhelos = respuesta(`vida#${a}#anhelos`).split("\n").map(x => x.trim()).filter(Boolean), cita = sieInforme(`sie#anio#${a}`, `Mi cita fija de ${a} · cuándo y dónde`);
+  if (!carta && !palabra && !anhelos.length && !cita) return "";
+  const et = t => `<small style="display:block;font:600 11px Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#86683A;margin:12px 0 4px">${t}</small>`;
+  return `<h2>Tu ${a}</h2>${palabra ? et("Mi palabra del año") + `<p style="font:600 20px/1.3 Georgia,serif;color:#6B2A1A;margin:0">${esc(palabra)}</p>` : ""}
+    ${anhelos.length ? et("Mis anhelos") + `<ul style="margin:0;padding-left:18px">${anhelos.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${cita}
+    ${carta ? et(`Mi carta de ${a}`) + `<div style="padding:18px 22px;border-radius:10px;background:#FBF8F2;border:1px solid #E8DCC4;font:400 14px/1.7 Georgia,serif">${carta.split(/\n+/).map(x => x.trim()).filter(Boolean).map(x => `<p style="margin:0 0 9px">${esc(x)}</p>`).join("")}</div>` : ""}`;
+};
 window.sieFrase = sieFrase;
 
 /** El plan con sus campos, la frase, los ejemplos y por qué funciona.

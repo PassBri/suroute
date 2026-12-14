@@ -324,6 +324,7 @@
     const cl = b.clima && typeof CLIMAS !== "undefined" ? CLIMAS[b.clima]?.n : "";
     return `<section class="dia"><h2 style="border:0;margin-top:0">${mayus(d.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long", year: "numeric" }))}</h2>${window.TVT ? TVT.jornadaInforme(f) : ""}
       ${ag.intencion ? `<p><b>Intención:</b> ${esc(ag.intencion)}</p>` : ""}
+      ${window.sieInforme ? sieInforme(`sie#dia#${f}`, "Cuándo y dónde") : ""}
       <h3>Las 3 cumbres</h3>${top.length ? `<table>${top.map((x, i) => `<tr><td>${i + 1}. ${esc(x.t)}</td><td class="n ${x.hecho ? "hecho" : ""}">${x.hecho ? "Hecha" : "Pendiente"}</td></tr>`).join("")}</table>` : `<p class="vacio">Sin cumbres anotadas.</p>`}
       <h3>Actividades</h3>${acts.length ? `<table><tr><th>Hora</th><th>Actividad</th><th>Aporta a</th><th>Estado</th></tr>${acts.map(([h, t]) => `<tr><td>${dos(h)}:00</td><td>${esc(t)}</td><td>${esc(nombreMeta(respuesta(`dia#${f}#${h}#meta`)))}</td><td class="n ${respuesta(`dia#${f}#${h}#hecho`) === "1" ? "hecho" : ""}">${respuesta(`dia#${f}#${h}#hecho`) === "1" ? "Hecha" : "—"}</td></tr>`).join("")}</table>` : `<p class="vacio">Sin actividades anotadas.</p>`}
       <h3>Hábitos · ${marc.size} de ${HS.length}</h3>${marc.size ? `<p>${HS.filter(([id]) => marc.has(id)).map(([, , t]) => esc(t)).join(" · ")}</p>` : `<p class="vacio">Ninguno marcado.</p>`}
@@ -384,7 +385,7 @@
       <div class="lin"><span class="et">Energía</span><span class="tx">${(nE.length ? nE : [["1"], ["2"], ["3"], ["4"], ["5"]]).map(([n, c], i) => `<span style="display:inline-flex;align-items:center;gap:3px;margin-right:10px">${oc(en === i + 1, c)}${esc(n)}</span>`).join("")}</span></div>`;
     return `<section class="fd${primero ? " prim" : ""}">
       <div class="fd-cab"><h2>${mayus(d.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long", year: "numeric" }))}</h2><span>Mi día · Ruta a la Cima</span></div>${window.TVT ? TVT.jornadaInforme(f) : ""}
-      <h3>Plan del día</h3>${lin("Intención", ag.intencion || "")}
+      <h3>Plan del día</h3>${lin("Intención", ag.intencion || "")}${window.sieInforme ? sieInforme(`sie#dia#${f}`, "Cuándo y dónde") : ""}
       <p class="fd-p" style="margin:6px 0 0">Las 3 cumbres de hoy · empieza por la 1 y no pases a la siguiente hasta terminarla</p>${tops(top, true)}
       <h3>Actividades del día</h3>${acts}
       <h3>Checklist de hábitos · ${marc.size} de ${HS.length}</h3><div class="fd-ejes">${ejes}</div>
@@ -419,6 +420,7 @@
     return `<div class="kpis"><div><span>Puntaje</span><b>${pctN(e.puntaje)}</b></div><div><span>Metas del año</span><b>${pctN(e.pMetas)}</b></div><div><span>Hábitos</span><b>${pctN(e.pHab)}</b></div><div><span>Bienestar</span><b>${pctN(e.pBien)}</b></div></div>
       <h2>Mes a mes</h2><table><tr><th>Mes</th><th></th><th class="n">Puntaje</th><th class="n">Metas</th><th class="n">Hábitos</th><th class="n">Bienestar</th></tr>${e.meses.map((x, i) => x ? `<tr><td>${mayus(MESES[i])}</td><td>${barraInf(x.puntaje)}</td><td class="n">${pctN(x.puntaje)}</td><td class="n">${pctN(x.pMetas)}</td><td class="n">${pctN(x.pHab)}</td><td class="n">${pctN(x.pBien)}</td></tr>` : "").join("")}</table>
       ${fasesAnioInf(a)}
+      ${window.anioVidaInforme ? anioVidaInforme(a) : ""}
       <h2>Brújula de ${a}</h2>${e.camps.some(x => x.meta) ? `<table><tr><th>Campamento</th><th>Meta</th><th></th><th class="n">Avance</th><th class="n">Sub-metas</th></tr>${e.camps.filter(x => x.meta).map(x => `<tr><td>${esc(NOMBRE_EJE[x.cod] || "Confluencia")}</td><td>${esc(x.meta.titulo)}</td><td>${barraInf(x.p)}</td><td class="n">${pctN(x.p)}</td><td class="n">${x.total ? `${x.ganadas} de ${x.total}` : "—"}</td></tr>`).join("")}</table>` : `<p class="vacio">Sin Brújula de este año.</p>`}
       ${e.bien?.registrados ? `<h2>Bienestar del año</h2><p>${e.bien.registrados} días registrados · índice de vida saludable ${e.bien.indice ?? "—"} %.</p>` : ""}
       <h2>Balance del año</h2>${["comoMeSenti:¿Cómo me sentí?", "positivo:Lo positivo", "negativo:Lo que no salió bien", "loMejor:Lo mejor del año", "objetivosProximo:Objetivos del próximo año"].map(x => { const [k, n] = x.split(":"); return txtInf(n, b[k]); }).join("") || `<p class="vacio">Sin balance escrito.</p>`}

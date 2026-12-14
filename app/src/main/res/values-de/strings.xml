@@ -4660,4 +4660,10 @@
     <string name="sie_obs_0">ich keine Lust habe~mache ich nur fünf Minuten</string>
     <string name="sie_obs_1">ich spät dran bin~mache ich die kurze Version</string>
     <string name="sie_obs_2">mich jemand unterbricht~notiere ich, wo ich war, und mache danach weiter</string>
+    <string name="sie_inf_dia">Wann und wo</string>
+    <string name="sie_inf_anio">Mein fester Termin für %1$d · wann und wo</string>
+    <string name="inf_tu_anio">Dein %1$d</string>
+    <string name="inf_palabra">Mein Wort des Jahres</string>
+    <string name="inf_anhelos">Meine Wünsche</string>
+    <string name="inf_carta">Mein Brief für %1$d</string>
 </resources>
