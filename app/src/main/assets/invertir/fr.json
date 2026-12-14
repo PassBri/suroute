@@ -1,0 +1,128 @@
+{
+"t": "Investir à sa portée",
+"d": "Investir n'est pas réservé aux millionnaires : avec peu, à votre rythme et selon votre profil.",
+"ref": "Du livre Cima financiera : « Plan de acción para inversiones accesibles: construyendo tu futuro financiero paso a paso ».",
+"aviso": "Ceci est de l'éducation financière, pas un conseil en investissement. Avant de confier votre argent, vérifiez que l'établissement est contrôlé par la Superintendance financière.",
+"listoT": "Êtes-vous prêt à investir ?",
+"listoD": "Avant d'investir, assurez votre base. C'est mesuré avec vos chiffres.",
+"chk": [
+"Fonds d'urgence de 3 mois ou plus",
+"Aucune dette au-dessus de 20 % TEA",
+"Il vous reste quelque chose chaque mois"
+],
+"listoSi": "Votre base est prête : vous pouvez commencer petit.",
+"listoNo": "Complétez d'abord ce qui manque : investir sans base, c'est grimper sans corde.",
+"sinDatos": "Notez vos revenus et dépenses pour le savoir.",
+"presT": "Votre budget d'investissement",
+"presD": "Le livre propose le 50/30/20 : jusqu'à 20 % de vos revenus pour l'épargne et l'investissement.",
+"pct": "Pourcentage de votre revenu prudent",
+"presRes": "Cela ferait {m} par mois.",
+"presHoy": "Aujourd'hui, vous mettez de côté {p} % pour épargner et investir.",
+"tasa": "Rendement d'exemple (% TEA)",
+"proy": "Dans 5 ans, à ce rendement d'exemple, vous auriez environ {f} (vous avez versé {a}). C'est un exemple, pas une promesse.",
+"perfT": "Votre profil de risque",
+"perfD": "Quatre questions pour choisir des options qui vous laissent dormir tranquille.",
+"preg": [
+"Quand aurez-vous besoin de cet argent ?",
+"Si votre placement baissait de 20 % en un mois, que feriez-vous ?",
+"Avez-vous déjà investi ?",
+"Que recherchez-vous ?"
+],
+"ops": [
+[
+"Dans moins d'un an",
+"Entre un et cinq ans",
+"Dans plus de cinq ans"
+],
+[
+"Je retirerais tout",
+"J'attendrais qu'il remonte",
+"J'investirais davantage"
+],
+[
+"Jamais",
+"Un peu (dépôts à terme ou fonds)",
+"Oui, en actions ou fonds variés"
+],
+[
+"Ne pas perdre ce que j'ai",
+"Croître de façon stable",
+"Croître beaucoup, même en prenant des risques"
+]
+],
+"perfiles": [
+"Prudent",
+"Équilibré",
+"Dynamique"
+],
+"perfilD": [
+"Votre priorité est de protéger ce que vous avez. Cherchez des options stables et faciles à retirer.",
+"Vous acceptez des hauts et des bas pour croître avec le temps.",
+"Vous tolérez de fortes baisses pour plus de croissance. Diversifiez et n'investissez pas ce que vous ne pouvez pas perdre."
+],
+"corto": "Si vous avez besoin de l'argent dans moins d'un an, votre profil est prudent même si vous tolérez le risque.",
+"opcT": "Options selon votre profil",
+"riesgo": [
+"Risque faible",
+"Risque moyen",
+"Risque élevé"
+],
+"opciones": [
+[
+"Compte d'épargne à haut rendement ou cagnottes d'épargne",
+0
+],
+[
+"Dépôt à terme (CDT)",
+0
+],
+[
+"Fonds collectifs obligataires ou monétaires",
+0
+],
+[
+"Fonds indiciels ou ETF de nombreuses entreprises",
+1
+],
+[
+"Fonds de pension volontaires",
+1
+],
+[
+"Actions d'entreprises, petit à petit et réparties",
+2
+],
+[
+"Immobilier collectif ou fonds immobiliers",
+2
+],
+[
+"Activités propres ou numériques évolutives",
+2
+]
+],
+"planT": "Votre plan sur six mois",
+"planD": "Trois phases du livre. Cochez chaque étape une fois faite.",
+"hechos": "{n} sur 12 faits",
+"fases": [
+"Mois 1 : préparation",
+"Mois 2 et 3 : démarrage",
+"Mois 4 à 6 : croissance"
+],
+"pasos": [
+"Calculez combien investir sans toucher à l'essentiel",
+"Complétez votre fonds d'urgence avant d'investir",
+"Étudiez les options et leurs risques selon votre profil",
+"Définissez votre objectif : revenus passifs ou patrimoine, et en combien de temps",
+"Faites votre premier petit placement à faible risque",
+"Automatisez un versement mensuel",
+"Suivez les résultats chaque mois, pas chaque jour",
+"Apprenez quelque chose chaque mois : un cours ou une lecture",
+"Diversifiez petit à petit",
+"Augmentez votre versement quand votre situation le permet",
+"Réinvestissez les gains au lieu de les dépenser",
+"Évaluez de nouvelles opportunités avec ce que vous avez appris"
+],
+"resumen": "Profil {p} · {n} sur 12 étapes",
+"resumenSin": "Prêt à investir ? Votre profil et votre plan"
+}

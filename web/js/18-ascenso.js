@@ -502,6 +502,7 @@ LISTAS.finanzas = () => {
   if (window.fugasFin) { const fg = fugasFin(); if (fg.meses) h += item("fugas", av(ic("buscar"), "var(--oro)"), "Detector de fugas", "", fg.mensual > 0 ? `Fugas: ${plata(Math.round(fg.mensual))} al mes` : "Sin fugas a la vista"); }
   if (window.fasesFin) { const ff = fasesFin(); h += item("fases", av(ic("bandera"), "var(--ok)"), "Tu expedición financiera", "", `Ciclo ${ff.ciclo} · fase ${ff.actual + 1} de 7: ${["Orientación", "Preparación", "Travesía", "Ascenso", "Culminación", "Contemplación", "Descenso"][ff.actual]}`); }
   if (window.ingresosResumen) h += item("ingresos", av(ic("crecer"), "var(--oro)"), "Tu camino de ingresos", "", ingresosResumen());
+  if (window.invertirResumen) h += item("invertir", av(ic("grafica"), "var(--oro)"), "Inversiones accesibles", "", invertirResumen());
   if (window.escudoResumen) h += item("escudo", av(ic("escudo"), "var(--oro)"), "Escudo de protección", "", escudoResumen());
   if (window.intelResumen) h += item("intel", av(ic("aprende"), "var(--oro)"), "Inteligencia financiera", "", intelResumen());
   const sf = window.saludDe ? saludDe("") : null;

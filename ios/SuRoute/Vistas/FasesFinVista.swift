@@ -150,6 +150,7 @@ struct FasesFinVista: View {
                 enlace("p9_titulo", "point.topleft.down.curvedto.point.bottomright.up", c, ahora) { Plan90Vista() }
                 enlace("cu_patrimonio_titulo", "arrow.up.arrow.down", c, ahora) { PatrimonioVista() }
                 enlace("ing_titulo", "briefcase", c, ahora) { IngresosVista() }
+                enlace("inv_titulo", "chart.bar.xaxis", c, ahora) { InvertirVista() }
             case 4:
                 enlace("ff_h_logradas", "banknote", c, ahora, principal: true) { MetasFinVista() }
             case 5:

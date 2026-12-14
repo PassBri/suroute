@@ -1,0 +1,128 @@
+{
+"t": "Investieren mit kleinem Budget",
+"d": "Investieren ist nicht nur etwas für Millionäre: mit wenig, in deinem Tempo und passend zu deinem Profil.",
+"ref": "Aus dem Buch Cima financiera: „Plan de acción para inversiones accesibles: construyendo tu futuro financiero paso a paso“.",
+"aviso": "Das ist Finanzbildung, keine Anlageberatung. Prüfe vor jeder Einzahlung, ob das Institut von der Finanzaufsicht (Superintendencia Financiera) überwacht wird.",
+"listoT": "Bist du bereit zu investieren?",
+"listoD": "Sichere vor dem Investieren deine Basis. Gemessen mit deinen Zahlen.",
+"chk": [
+"Notgroschen für 3 Monate oder mehr",
+"Keine Schulden über 20 % eff. p. a.",
+"Jeden Monat bleibt etwas übrig"
+],
+"listoSi": "Deine Basis steht: Du kannst klein anfangen.",
+"listoNo": "Ergänze erst, was fehlt: Ohne Basis investieren heißt ohne Seil klettern.",
+"sinDatos": "Trag Einnahmen und Ausgaben ein, um es zu sehen.",
+"presT": "Dein Anlagebudget",
+"presD": "Das Buch schlägt 50/30/20 vor: bis zu 20 % des Einkommens zum Sparen und Investieren.",
+"pct": "Prozent deines vorsichtigen Einkommens",
+"presRes": "Das wären {m} im Monat.",
+"presHoy": "Heute legst du {p} % zum Sparen und Investieren zurück.",
+"tasa": "Beispielrendite (% eff. p. a.)",
+"proy": "In 5 Jahren hättest du mit dieser Beispielrendite etwa {f} (eingezahlt: {a}). Ein Beispiel, kein Versprechen.",
+"perfT": "Dein Risikoprofil",
+"perfD": "Vier Fragen, um Optionen zu wählen, bei denen du ruhig schläfst.",
+"preg": [
+"Wann brauchst du dieses Geld?",
+"Wenn deine Anlage in einem Monat um 20 % fiele, was würdest du tun?",
+"Hast du schon investiert?",
+"Was suchst du?"
+],
+"ops": [
+[
+"In weniger als einem Jahr",
+"In ein bis fünf Jahren",
+"In mehr als fünf Jahren"
+],
+[
+"Alles abziehen",
+"Warten, bis sie sich erholt",
+"Mehr investieren"
+],
+[
+"Nie",
+"Ein wenig (Festgeld oder Fonds)",
+"Ja, in Aktien oder verschiedene Fonds"
+],
+[
+"Nichts verlieren",
+"Stabil wachsen",
+"Stark wachsen, auch mit Risiko"
+]
+],
+"perfiles": [
+"Konservativ",
+"Ausgewogen",
+"Risikofreudig"
+],
+"perfilD": [
+"Dir ist wichtig, das Vorhandene zu schützen. Such stabile, leicht verfügbare Optionen.",
+"Du akzeptierst Schwankungen, um mit der Zeit zu wachsen.",
+"Du hältst starke Einbrüche für mehr Wachstum aus. Streu breit und setz nichts ein, was du nicht verlieren kannst."
+],
+"corto": "Wenn du das Geld in weniger als einem Jahr brauchst, ist dein Profil konservativ, auch wenn du Risiko aushältst.",
+"opcT": "Optionen für dein Profil",
+"riesgo": [
+"Geringes Risiko",
+"Mittleres Risiko",
+"Hohes Risiko"
+],
+"opciones": [
+[
+"Hochverzinstes Sparkonto oder Spartöpfe",
+0
+],
+[
+"Festgeld (CDT)",
+0
+],
+[
+"Renten- oder Geldmarkt-Investmentfonds",
+0
+],
+[
+"Indexfonds oder ETFs vieler Unternehmen",
+1
+],
+[
+"Freiwillige Pensionsfonds",
+1
+],
+[
+"Aktien von Unternehmen, nach und nach und gestreut",
+2
+],
+[
+"Gemeinschaftliche Immobilien oder Immobilienfonds",
+2
+],
+[
+"Eigene oder skalierbare digitale Geschäfte",
+2
+]
+],
+"planT": "Dein Sechs-Monats-Plan",
+"planD": "Drei Phasen aus dem Buch. Hak jeden Schritt ab, wenn du ihn gemacht hast.",
+"hechos": "{n} von 12 erledigt",
+"fases": [
+"Monat 1: Vorbereitung",
+"Monate 2 und 3: Start",
+"Monate 4 bis 6: Wachstum"
+],
+"pasos": [
+"Rechne aus, wie viel du investieren kannst, ohne das Nötigste anzutasten",
+"Vervollständige vorher deinen Notgroschen",
+"Recherchiere Optionen und ihre Risiken passend zu deinem Profil",
+"Leg dein Ziel fest: passives Einkommen oder Vermögenswachstum, und bis wann",
+"Mach deine erste kleine Anlage mit geringem Risiko",
+"Richte eine monatliche Einzahlung automatisch ein",
+"Prüfe die Ergebnisse monatlich, nicht täglich",
+"Lerne jeden Monat etwas Neues: einen Kurs oder eine Lektüre",
+"Streue nach und nach",
+"Erhöhe die Einzahlung, wenn es deine Lage erlaubt",
+"Investiere Gewinne neu, statt sie auszugeben",
+"Bewerte neue Chancen mit dem, was du gelernt hast"
+],
+"resumen": "Profil {p} · {n} von 12 Schritten",
+"resumenSin": "Bereit zu investieren? Dein Profil und dein Plan"
+}

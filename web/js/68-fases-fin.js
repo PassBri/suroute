@@ -27,7 +27,7 @@
     [["salud", "Ver mi diagnóstico", "salud"], ["intel", "Inteligencia financiera", "aprende"]],
     [["topes", "Topes del mes", "balanza"], ["metasfin", "Metas financieras", "alcancia"], ["mes", "Presupuesto del mes", "calendario"], ["fijos", "Cuentas fijas", "repetir"], ["fugas", "Detector de fugas", "buscar"], ["escudo", "Escudo de protección", "escudo"]],
     [["hoy", "Anotar hoy", "mas"], ["espera", "Lista de espera", "reloj"]],
-    [["deudas", "Mi plan de deudas", "deuda"], ["plan90", "Plan de 90 días", "ruta"], ["patrimonio", "Patrimonio", "flechasVert"], ["ingresos", "Tu camino de ingresos", "crecer"]],
+    [["deudas", "Mi plan de deudas", "deuda"], ["plan90", "Plan de 90 días", "ruta"], ["patrimonio", "Patrimonio", "flechasVert"], ["ingresos", "Tu camino de ingresos", "crecer"], ["invertir", "Inversiones accesibles", "grafica"]],
     [["metasfin", "Metas logradas", "alcancia"], ["hitos", "Mis hitos", "bandera"]],
     [["grafica", "Gráfica del ascenso", "grafica"], ["salud", "Diagnóstico de hoy", "salud"]],
     [["plan90", "Plan del próximo ciclo", "ruta"]],

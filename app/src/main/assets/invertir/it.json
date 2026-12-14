@@ -1,0 +1,128 @@
+{
+"t": "Investimenti accessibili",
+"d": "Investire non è solo per milionari: con poco, al tuo ritmo e secondo il tuo profilo.",
+"ref": "Dal libro Cima financiera: «Plan de acción para inversiones accesibles: construyendo tu futuro financiero paso a paso».",
+"aviso": "Questa è educazione finanziaria, non consulenza d'investimento. Prima di affidare il tuo denaro, verifica che l'ente sia vigilato dalla Soprintendenza finanziaria.",
+"listoT": "Sei pronto a investire?",
+"listoD": "Prima di investire, metti al sicuro la tua base. Si misura con i tuoi numeri.",
+"chk": [
+"Fondo di emergenza di 3 mesi o più",
+"Nessun debito oltre il 20% annuo eff.",
+"Ti avanza qualcosa ogni mese"
+],
+"listoSi": "La tua base è pronta: puoi iniziare con poco.",
+"listoNo": "Prima completa ciò che manca: investire senza base è salire senza corda.",
+"sinDatos": "Registra entrate e uscite per saperlo.",
+"presT": "Il tuo budget d'investimento",
+"presD": "Il libro propone il 50/30/20: fino al 20% delle entrate per risparmio e investimento.",
+"pct": "Percentuale del tuo reddito prudente",
+"presRes": "Sarebbero {m} al mese.",
+"presHoy": "Oggi metti da parte il {p}% per risparmio e investimento.",
+"tasa": "Rendimento d'esempio (% annuo eff.)",
+"proy": "In 5 anni, con quel rendimento d'esempio, avresti circa {f} (hai versato {a}). È un esempio, non una promessa.",
+"perfT": "Il tuo profilo di rischio",
+"perfD": "Quattro domande per scegliere opzioni che ti lascino dormire sereno.",
+"preg": [
+"Quando ti serviranno questi soldi?",
+"Se il tuo investimento scendesse del 20% in un mese, cosa faresti?",
+"Hai già investito?",
+"Cosa cerchi?"
+],
+"ops": [
+[
+"Tra meno di un anno",
+"Tra uno e cinque anni",
+"Tra più di cinque anni"
+],
+[
+"Ritirerei tutto",
+"Aspetterei che si riprenda",
+"Investirei di più"
+],
+[
+"Mai",
+"Un po' (depositi o fondi)",
+"Sì, in azioni o fondi vari"
+],
+[
+"Non perdere ciò che ho",
+"Crescere in modo stabile",
+"Crescere molto, anche rischiando"
+]
+],
+"perfiles": [
+"Prudente",
+"Moderato",
+"Dinamico"
+],
+"perfilD": [
+"La tua priorità è proteggere ciò che hai. Cerca opzioni stabili e facili da ritirare.",
+"Accetti qualche oscillazione per crescere nel tempo.",
+"Tolleri forti cali per crescere di più. Diversifica e non investire ciò che non puoi perdere."
+],
+"corto": "Se ti servono i soldi entro un anno, il tuo profilo è prudente anche se tolleri il rischio.",
+"opcT": "Opzioni per il tuo profilo",
+"riesgo": [
+"Rischio basso",
+"Rischio medio",
+"Rischio alto"
+],
+"opciones": [
+[
+"Conto di risparmio ad alto rendimento o salvadanai",
+0
+],
+[
+"Deposito vincolato (CDT)",
+0
+],
+[
+"Fondi comuni obbligazionari o monetari",
+0
+],
+[
+"Fondi indicizzati o ETF di molte aziende",
+1
+],
+[
+"Fondi pensione volontari",
+1
+],
+[
+"Azioni di aziende, a poco a poco e diversificate",
+2
+],
+[
+"Immobiliare collettivo o fondi immobiliari",
+2
+],
+[
+"Attività proprie o digitali scalabili",
+2
+]
+],
+"planT": "Il tuo piano di sei mesi",
+"planD": "Tre fasi del libro. Segna ogni passo quando lo fai.",
+"hechos": "{n} su 12 fatti",
+"fases": [
+"Mese 1: preparazione",
+"Mesi 2 e 3: avvio",
+"Mesi da 4 a 6: crescita"
+],
+"pasos": [
+"Calcola quanto puoi investire senza toccare l'essenziale",
+"Completa il fondo di emergenza prima di investire",
+"Studia le opzioni e i loro rischi secondo il tuo profilo",
+"Definisci l'obiettivo: reddito passivo o patrimonio, ed entro quando",
+"Fai il primo piccolo investimento a basso rischio",
+"Automatizza un versamento mensile",
+"Controlla i risultati ogni mese, non ogni giorno",
+"Impara qualcosa ogni mese: un corso o una lettura",
+"Diversifica a poco a poco",
+"Aumenta il versamento quando la situazione lo permette",
+"Reinvesti i guadagni invece di spenderli",
+"Valuta nuove opportunità con ciò che hai imparato"
+],
+"resumen": "Profilo {p} · {n} su 12 passi",
+"resumenSin": "Pronto a investire? Il tuo profilo e il tuo piano"
+}

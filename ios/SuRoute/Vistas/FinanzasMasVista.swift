@@ -75,6 +75,11 @@ struct EntradasFinanzas: View {
                     Entrada(icono: "briefcase", titulo: L("ing_titulo"), sub: ie.vh > 0 ? Ingresos.s("resumen", ["v": Plata.texto(ie.vh.rounded())]) : Ingresos.s("resumenSin"), color: Tema.fase(3))
                 }
                 Divider()
+                NavigationLink { InvertirVista() } label: {
+                    let iv = Invertir.leer(), pf = Invertir.perfil(iv.perfil), nombres = Invertir.l("perfiles")
+                    Entrada(icono: "chart.bar.xaxis", titulo: L("inv_titulo"), sub: pf.map { Invertir.s("resumen", ["p": $0 < nombres.count ? nombres[$0] : "", "n": iv.plan.count]) } ?? Invertir.s("resumenSin"), color: Tema.fase(3))
+                }
+                Divider()
                 NavigationLink { PatrimonioVista() } label: {
                     let neto = activos.reduce(0) { $0 + $1.valor } + (Patrimonio.libroSuma(activos) ? Movs.construido() : 0) - deudas.reduce(0) { $0 + $1.actual }
                     Entrada(icono: "building.columns", titulo: L("cu_patrimonio_titulo"), sub: L("cu_c_neto") + " " + Plata.texto(neto), color: Tema.fase(3))

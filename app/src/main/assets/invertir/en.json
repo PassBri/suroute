@@ -1,0 +1,128 @@
+{
+"t": "Accessible investing",
+"d": "Investing isn't only for millionaires: start small, at your own pace and according to your profile.",
+"ref": "From the book Cima financiera: «Plan de acción para inversiones accesibles: construyendo tu futuro financiero paso a paso».",
+"aviso": "This is financial education, not investment advice. Before handing over your money, check that the institution is supervised by the Financial Superintendency.",
+"listoT": "Are you ready to invest?",
+"listoD": "Before investing, secure your base. It's measured with your numbers.",
+"chk": [
+"Emergency fund of 3 months or more",
+"No debt above 20% EAR",
+"You have something left each month"
+],
+"listoSi": "Your base is ready: you can start small.",
+"listoNo": "First complete what's missing: investing without a base is climbing without a rope.",
+"sinDatos": "Record your income and expenses to find out.",
+"presT": "Your investment budget",
+"presD": "The book suggests 50/30/20: up to 20% of your income for saving and investing.",
+"pct": "Percentage of your prudent income",
+"presRes": "That would be {m} a month.",
+"presHoy": "Today you set aside {p}% for saving and investing.",
+"tasa": "Example return (% EAR)",
+"proy": "In 5 years, at that example return, you'd have about {f} (you contributed {a}). It's an example, not a promise.",
+"perfT": "Your risk profile",
+"perfD": "Four questions to choose options that let you sleep at night.",
+"preg": [
+"When will you need this money?",
+"If your investment fell 20% in a month, what would you do?",
+"Have you invested before?",
+"What are you looking for?"
+],
+"ops": [
+[
+"In less than a year",
+"Between one and five years",
+"In more than five years"
+],
+[
+"Take it all out",
+"Wait for it to recover",
+"Invest more"
+],
+[
+"Never",
+"A little (fixed-term deposits or funds)",
+"Yes, in stocks or varied funds"
+],
+[
+"Not to lose what I have",
+"Steady growth",
+"Strong growth, even if I take risks"
+]
+],
+"perfiles": [
+"Conservative",
+"Moderate",
+"Aggressive"
+],
+"perfilD": [
+"Your priority is protecting what you have. Look for stable options that are easy to withdraw.",
+"You accept some ups and downs to grow over time.",
+"You tolerate big drops in search of more growth. Spread it out and don't invest what you can't afford to lose."
+],
+"corto": "If you need the money in less than a year, your profile is conservative even if you tolerate risk.",
+"opcT": "Options for your profile",
+"riesgo": [
+"Low risk",
+"Medium risk",
+"High risk"
+],
+"opciones": [
+[
+"High-yield savings account or savings pockets",
+0
+],
+[
+"Fixed-term deposit (CDT)",
+0
+],
+[
+"Fixed-income or money-market collective investment funds",
+0
+],
+[
+"Index funds or ETFs of many companies",
+1
+],
+[
+"Voluntary pension funds",
+1
+],
+[
+"Company stocks, little by little and spread out",
+2
+],
+[
+"Collective real estate or property funds",
+2
+],
+[
+"Your own or scalable digital businesses",
+2
+]
+],
+"planT": "Your six-month plan",
+"planD": "Three phases from the book. Check each step when you do it.",
+"hechos": "{n} of 12 done",
+"fases": [
+"Month 1: preparation",
+"Months 2 and 3: getting started",
+"Months 4 to 6: growth"
+],
+"pasos": [
+"Work out how much you can invest without touching the essentials",
+"Complete your emergency fund before investing",
+"Research options and their risks for your profile",
+"Define your goal: passive income or growing your wealth, and by when",
+"Make your first small investment in something low-risk",
+"Automate a monthly contribution",
+"Review results monthly, not daily",
+"Learn something new each month: a course or a reading",
+"Diversify little by little",
+"Raise your contribution when your situation allows",
+"Reinvest gains instead of spending them",
+"Evaluate new opportunities with what you've learned"
+],
+"resumen": "{p} profile · {n} of 12 steps",
+"resumenSin": "Ready to invest? Your profile and your plan"
+}

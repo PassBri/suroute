@@ -7850,3 +7850,6 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .ing-v { text-align: right; font-variant-numeric: tabular-nums; } .ing-v small { font-weight: 400; }
 @media (max-width: 560px) { .ing-mapa li { grid-template-columns: 1fr auto; } .ing-barra { grid-column: 1 / -1; grid-row: 2; } }
 .ing-neg { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+.inv-perfil { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--hoja-2); }
+.inv-perfil b { font-family: var(--font-titulo); font-size: 18px; color: var(--burdeos); }
+.inv-perfil p { margin: 4px 0 0; }
