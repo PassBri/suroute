@@ -113,7 +113,7 @@ enum DiagnosticoFin {
         }
     }
 
-    /// Las cuatro dimensiones de la rúbrica como (puntos, nivel 0 Sólida … 3 Vulnerable), en orden gastar, ahorrar, deber y crecer.
+    /// Las cinco dimensiones de la rúbrica como (puntos, nivel 0 Sólida … 3 Vulnerable), en orden gastar, ahorrar, deber, crecer y dar.
     /// El Índice de Salud Financiera es su promedio (SaludFin.de lo usa), así el número, el nivel y cada «Estás aquí» dicen lo mismo.
     @MainActor static func dimsP(_ r: SaludFin.Resultado) -> [(Int, Int)]? {
         guard let det = r.det, r.ing > 0 else { return nil }
@@ -125,6 +125,7 @@ enum DiagnosticoFin {
         let vivas = det.deudas.filter { $0.actual > 0 }, malas = vivas.filter { !$0.deuda.buena }
         let metas = det.actual ? MetasFin.hoy(Libro.todos()) : []
         let metasBien = metas.filter { $0.estado == .lograda || $0.estado == .aTiempo }.count
+        let genR = det.gen / r.ing, metaDar = metas.contains { $0.meta.clase == "gen" }
         let penal = max(0, verde - 0.5) + max(0, amarilla - 0.3) + max(0, 0.2 - roja)
         let pMetas: Double? = metas.isEmpty ? nil : Double(metasBien) / Double(metas.count)
         let pts: [String: Double?] = [
@@ -132,6 +133,8 @@ enum DiagnosticoFin {
             "ahorrar": prom([lin(tasaAhorro, 0, 0.1), lin(cons, 0, 0.2), lin(fondo ?? 0, 0, 3)]),
             "deber": prom([vivas.isEmpty ? 1 : lin(dti, 0.5, 0.2), endeuda.flatMap { lin($0, 1, 0.3) }, liqCorr.flatMap { lin($0, 0.5, 1) }, buenas.flatMap { lin($0, 0, 0.5) }]),
             "crecer": prom([lin(pasivos, 0, 0.2), lin(libertad, 0, 1), netoIng.flatMap { lin($0, 0, 1) }, pMetas]),
+            // Dar: qué parte de lo que entra compartes (meta 10 %) y si tienes una meta de «Dar»
+            "dar": prom([lin(genR, 0, 0.1), metaDar ? 1 : 0]),
         ]
         let fl = flujo ?? 0, gi = gastoIng ?? 1, fo = fondo ?? 0
         let en: Double = endeuda.map { $0.isFinite ? $0 : 2 } ?? 0
@@ -140,9 +143,11 @@ enum DiagnosticoFin {
             "ahorrar": cons >= 0.2 && fo >= 3 ? 0 : cons >= 0.1 && fo >= 1 ? 1 : (cons > 0.005 || fo >= 1) ? 2 : 3,
             "deber": vivas.isEmpty ? 0 : (dti > 0.4 || en > 1) ? 3 : (dti > 0.3 || en > 0.5) ? 2 : (!malas.isEmpty || en > 0.3) ? 1 : 0,
             "crecer": netoIng == nil ? (r.neto > 0 ? 2 : 3) : (netoIng! >= 1 && pasivos >= 0.1) ? 0 : (netoIng! >= 0.5 && (pasivos > 0 || (!metas.isEmpty && metasBien * 2 >= metas.count))) ? 1 : (r.neto > 0 || !metas.isEmpty) ? 2 : 3,
+            // Dar con déficit no es sostenible; no dar no es vulnerabilidad, es que aún no hay espacio
+            "dar": genR > 0.0005 && fl < 0 ? 3 : genR >= 0.05 ? 0 : genR >= 0.01 ? 1 : 2,
         ]
         let banda = [(80, 100), (60, 79), (40, 59), (0, 39)]
-        return ["gastar", "ahorrar", "deber", "crecer"].map { k in
+        return ["gastar", "ahorrar", "deber", "crecer", "dar"].map { k in
             let idx = nivelK[k]!, (lo, hi) = banda[idx], f = min(1, max(0, (pts[k] ?? nil) ?? 0.5))
             return (Int((Double(lo) + f * Double(hi - lo)).rounded()), idx)
         }
@@ -167,7 +172,7 @@ enum DiagnosticoFin {
         // Las cuatro dimensiones: las mismas que dan el Índice de Salud Financiera (su promedio), calculadas en SaludFin.de
         let dp = r.dimsP ?? dimsP(r) ?? []
         let dimsTx = textos["dims"] as? [String: [String: Any]] ?? [:]
-        let dims = ["gastar", "ahorrar", "deber", "crecer"].enumerated().map { n, k -> Dim in
+        let dims = ["gastar", "ahorrar", "deber", "crecer", "dar"].enumerated().map { n, k -> Dim in
             let (p, idx) = n < dp.count ? dp[n] : (0, 3), d = dimsTx[k] ?? [:]
             return Dim(k: k, t: d["t"] as? String ?? k, q: d["q"] as? String ?? "", desc: d["desc"] as? [String] ?? [], p: p, idx: idx)
         }
@@ -208,6 +213,7 @@ enum DiagnosticoFin {
                 "dti": P(dti), "endeuda": (endeuda?.isFinite ?? false) ? P(endeuda) : "100 %"]) + " " + (plan?.meses.map { llenar(ui("deberPlan"), ["metodo": metodoTx, "fecha": mes($0)]) } ?? ui("deberNoPlan")),
             "crecer": llenar(ui("crecer"), ["neto": Plata.texto(r.neto), "anios": N1(netoIng ?? 0), "pasivos": P(pasivos), "libertad": P(min(1, libertad ?? 0))]) + " " +
                 (metas.isEmpty ? ui("crecerSinMetas") : llenar(ui("crecerMetas"), ["n": "\(metas.count)", "ok": "\(metasBien)"])),
+            "dar": det.gen > 0 ? llenar(ui("dar"), ["p": P(det.gen / r.ing), "m": Plata.texto(genM.rounded())]) + " " + ui((flujo ?? 0) < 0 ? "darDeficit" : "darBien") : ui("darNo"),
         ]
         let niveles = lista("niveles"), plural = lista("nivelesPlural")
         let nivelG = isf >= 80 ? 0 : isf >= 60 ? 1 : isf >= 40 ? 2 : 3

@@ -4666,4 +4666,7 @@
     <string name="inf_palabra">我的年度词</string>
     <string name="inf_anhelos">我的愿望</string>
     <string name="inf_carta">我的 %1$d 年信</string>
+    <string name="asc_nom">攀登指数</string>
+    <string name="asc_barra">距理想目标的 %1$d%%</string>
+    <string name="asc_ayuda">你的各项指标距离理想目标有多近。它以理想为标准，而不是你的等级。</string>
 </resources>

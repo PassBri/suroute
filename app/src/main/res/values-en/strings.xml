@@ -4666,4 +4666,7 @@
     <string name="inf_palabra">My word of the year</string>
     <string name="inf_anhelos">My hopes</string>
     <string name="inf_carta">My letter for %1$d</string>
+    <string name="asc_nom">Ascent Index</string>
+    <string name="asc_barra">%1$d%% of the way to the ideal targets</string>
+    <string name="asc_ayuda">How close you are to the ideal targets of your indicators. It measures against the ideal, not against your level.</string>
 </resources>

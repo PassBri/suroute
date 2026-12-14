@@ -476,7 +476,7 @@
 "anio": "por ano",
 "unico": "pagamento único",
 "isfT": "Como seu índice é calculado (ISF {n})",
-"isfF": "ISF = média das suas quatro dimensões. Cada dimensão é colocada no seu nível da rubrica pelos critérios da sua casa (déficit, gastos sobre renda, meses de reserva, parcelas de dívida, patrimônio) e seus indicadores mostram em que ponto desse nível você está. Assim o número, o nível e cada «Você está aqui» dizem o mesmo.",
+"isfF": "ISF = média das suas cinco dimensões. Cada dimensão é colocada no seu nível da rubrica pelos critérios da sua casa (déficit, gastos sobre renda, meses de reserva, parcelas de dívida, patrimônio) e seus indicadores mostram em que ponto desse nível você está. Assim o número, o nível e cada «Você está aqui» dizem o mesmo.",
 "colInd": "Indicador",
 "colRegla": "Como pontua",
 "colPts": "Pontos",
@@ -534,6 +534,11 @@
 "pieFin": "Resumo executivo de {n} · {p} · {f}. A análise completa traz cada indicador, a rubrica, suas dívidas e seu plano de ação. É educação financeira, não assessoria profissional.",
 "pieBru": "Resumo executivo · {p} · {f}. O relatório completo traz cada acampamento, suas submetas, o plano de ação, sua carta e suas assinaturas.",
 "inds": "Seus indicadores",
-"indsSub": "valor · meta · estado"
+"indsSub": "valor · meta · estado",
+"ascNom": "Índice de Ascensão",
+"ascBarra": "{n} % do caminho até as metas ideais",
+"ascAyuda": "Quão perto você está das metas ideais dos seus indicadores. Mede contra o ideal, não contra o seu nível.",
+"ascT": "Seu Índice de Ascensão ({n} %)",
+"ascF": "Índice de Ascensão = Σ (pontos × peso) ÷ Σ pesos. Cada indicador pontua de 0 a 100 conforme a proximidade da meta; os que mais pesam protegem mais o seu mês (fluxo e poupança, peso 2). O índice de saúde diz em que nível você está; o de ascensão, quanto falta para o ideal; por isso os dois números podem ser diferentes."
 }
 }

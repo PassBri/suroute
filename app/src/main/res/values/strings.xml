@@ -4675,4 +4675,7 @@
     <string name="inf_palabra">Mi palabra del año</string>
     <string name="inf_anhelos">Mis anhelos</string>
     <string name="inf_carta">Mi carta de %1$d</string>
+    <string name="asc_nom">Índice de Ascenso</string>
+    <string name="asc_barra">%1$d %% del camino a las metas ideales</string>
+    <string name="asc_ayuda">Qué tan cerca estás de las metas ideales de tus indicadores. Mide contra lo ideal, no contra tu nivel.</string>
 </resources>

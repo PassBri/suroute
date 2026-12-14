@@ -476,7 +476,7 @@
 "anio": "pro Jahr",
 "unico": "einmalig",
 "isfT": "So wird dein Index berechnet (FGI {n})",
-"isfF": "FGI = Durchschnitt deiner vier Dimensionen. Jede Dimension wird nach den Kriterien ihres Feldes (Defizit, Ausgaben zu Einnahmen, Monate Notgroschen, Kreditraten, Vermögen) einer Stufe der Bewertung zugeordnet, und ihre Kennzahlen zeigen, wo du innerhalb dieser Stufe stehst. So sagen Zahl, Stufe und jedes „Du bist hier“ dasselbe.",
+"isfF": "FGI = Durchschnitt deiner fünf Dimensionen. Jede Dimension wird nach den Kriterien ihres Feldes (Defizit, Ausgaben zu Einnahmen, Monate Notgroschen, Kreditraten, Vermögen) einer Stufe der Bewertung zugeordnet, und ihre Kennzahlen zeigen, wo du innerhalb dieser Stufe stehst. So sagen Zahl, Stufe und jedes „Du bist hier“ dasselbe.",
 "colInd": "Indikator",
 "colRegla": "Bewertung",
 "colPts": "Punkte",
@@ -534,6 +534,11 @@
 "pieFin": "Kurzfassung von {n} · {p} · {f}. Die vollständige Analyse enthält jeden Indikator, die Bewertungsmatrix, deine Schulden und deinen Aktionsplan. Es ist Finanzbildung, keine professionelle Beratung.",
 "pieBru": "Kurzfassung · {p} · {f}. Der vollständige Bericht enthält jedes Lager, seine Teilziele, den Aktionsplan, deinen Brief und deine Unterschriften.",
 "inds": "Deine Indikatoren",
-"indsSub": "Wert · Ziel · Status"
+"indsSub": "Wert · Ziel · Status",
+"ascNom": "Aufstiegsindex",
+"ascBarra": "{n} % des Weges zu den Idealzielen",
+"ascAyuda": "Wie nah du den Idealzielen deiner Kennzahlen bist. Er misst am Ideal, nicht an deiner Stufe.",
+"ascT": "Dein Aufstiegsindex ({n} %)",
+"ascF": "Aufstiegsindex = Σ (Punkte × Gewicht) ÷ Σ Gewichte. Jede Kennzahl erhält 0 bis 100 Punkte je nach Nähe zu ihrem Ziel; die schwersten schützen deinen Monat am meisten (Cashflow und Sparen, Gewicht 2). Der Gesundheitsindex sagt, auf welcher Stufe du stehst; der Aufstiegsindex, wie weit du vom Ideal entfernt bist – deshalb können beide Zahlen verschieden sein."
 }
 }

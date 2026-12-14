@@ -51,6 +51,16 @@
     "Has construido poco patrimonio y casi todo depende de tu trabajo.",
     "Aún no hay patrimonio ni un plan para hacerlo crecer."
    ]
+  },
+  "dar": {
+   "t": "Dar con propósito",
+   "q": "¿Compartes parte de lo que recibes sin descuadrar tu mes?",
+   "desc": [
+    "Das el 5 % o más de lo que entra, con un plan, y aun así te queda margen.",
+    "Das con regularidad, entre el 1 % y el 5 %, sin descuadrar tu mes.",
+    "Todavía no das o das muy poco (menos del 1 %): aún no hay un espacio para dar en tu presupuesto.",
+    "Das más de lo que puedes: el mes cierra en déficit y la generosidad se paga con ahorro o con deuda."
+   ]
   }
  },
  "etapas": [
@@ -173,7 +183,7 @@
   "etapaTxt": "Estás en el campamento {n} de 8: {nombre}.",
   "cumbreTxt": "Ya llegaste a la cumbre: tus ingresos pasivos pagan tu vida.",
   "de100": "de 100",
-  "hDims": "Tus cuatro dimensiones",
+  "hDims": "Tus cinco dimensiones",
   "hRubrica": "Rúbrica de evaluación",
   "ayudaRubrica": "Cada fila es una dimensión de tus finanzas y cada columna un nivel. La casilla marcada es donde estás hoy según tus datos.",
   "estasAqui": "Estás aquí",
@@ -407,7 +417,11 @@
   "ePasMetCap": "Meta: un primer ingreso pasivo o la mitad de tus metas al día",
   "rubDe": "{d} · de {a} a {b}",
   "rubMant": "{d} · para mantenerte en Sólida",
-  "ayudaPlan2": "Elegidas según el nivel de cada dimensión en la rúbrica, empezando por la más débil. Cada una trae sus pasos, cómo saber que funciona y su compromiso."
+  "ayudaPlan2": "Elegidas según el nivel de cada dimensión en la rúbrica, empezando por la más débil. Cada una trae sus pasos, cómo saber que funciona y su compromiso.",
+  "dar": "Das el {p} de lo que entra ({m} al mes).",
+  "darDeficit": "Pero tu mes cierra en déficit: primero equilibra; la generosidad que dura empieza cuando te sobra.",
+  "darBien": "Es una forma sana de compartir lo que construyes.",
+  "darNo": "Aún no hay un espacio para dar en tu presupuesto. Cuando tu mes tenga margen, empieza con el 1 % y súbelo poco a poco; puedes crear una meta de «Dar» en Metas financieras."
  },
  "estrategias": [
   {
@@ -1120,7 +1134,8 @@
   "gastar": "Gastar con equilibrio",
   "ahorrar": "Ahorrar y protegerte",
   "deber": "Deber con inteligencia",
-  "crecer": "Planear y crecer"
+  "crecer": "Planear y crecer",
+  "dar": "Dar con propósito"
  },
  "fichas": {
   "flujo": {

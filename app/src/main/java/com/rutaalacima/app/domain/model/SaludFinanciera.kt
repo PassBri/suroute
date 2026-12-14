@@ -294,10 +294,10 @@ object Salud {
         val isf = if (crudas.isNotEmpty() && ing > 0) Math.round(crudas.sumOf { it.second * it.third } / pesoT * 100).toInt() else null
         val base = Resultado(meses, s, ing - pasivoIng, pasivoIng, fijos, variables, egresos, ing - egresos, deudaMes, totalActivos, pasivos, actual, ind, isf,
             fondoReal, efectivo, comprometido, partesIsf)
-        /* El Índice de Salud Financiera es el promedio de las cuatro dimensiones de la rúbrica (igual que la web), como el
+        /* El Índice de Salud Financiera es el promedio de las cinco dimensiones de la rúbrica (igual que la web), como el
          * FinHealth Score: así el número, su nivel y cada casilla «Estás aquí» dicen lo mismo. */
         if (isf == null) return base
-        val dp = DiagnosticoFin.dimsP(base, ds, if (actual) metas else emptyList()).takeIf { it.size == 4 } ?: return base
+        val dp = DiagnosticoFin.dimsP(base, ds, if (actual) metas else emptyList()).takeIf { it.size == 5 } ?: return base
         return base.copy(isf = Math.round(dp.sumOf { it.first }.toDouble() / dp.size).toInt(), dimsP = dp, isfIndicadores = isf)
     }
 }

@@ -29877,6 +29877,237 @@
     }
    }
   },
+  "asc_ayuda": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مدى قربك من الأهداف المثالية لمؤشراتك. يقيس مقابل المثالي لا مقابل مستواك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wie nah du den Idealzielen deiner Kennzahlen bist. Er misst am Ideal, nicht an deiner Stufe."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "How close you are to the ideal targets of your indicators. It measures against the ideal, not against your level."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Qué tan cerca estás de las metas ideales de tus indicadores. Mide contra lo ideal, no contra tu nivel."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "À quel point tu es proche des objectifs idéaux de tes indicateurs. Il mesure par rapport à l'idéal, pas à ton niveau."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपके संकेतक अपने आदर्श लक्ष्यों के कितने करीब हैं। यह स्तर से नहीं, आदर्श से तुलना करता है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quanto sei vicino agli obiettivi ideali dei tuoi indicatori. Misura rispetto all'ideale, non al tuo livello."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "指標が理想の目標にどれだけ近いか。あなたのレベルではなく理想と比べます。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "지표가 이상적인 목표에 얼마나 가까운지. 수준이 아니라 이상과 비교해요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quão perto você está das metas ideais dos seus indicadores. Mede contra o ideal, não contra o seu nível."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Насколько ваши показатели близки к идеальным целям. Сравнивает с идеалом, а не с вашим уровнем."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你的各项指标距离理想目标有多近。它以理想为标准，而不是你的等级。"
+     }
+    }
+   }
+  },
+  "asc_barra": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld%% من الطريق إلى الأهداف المثالية"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld %% des Weges zu den Idealzielen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld%% of the way to the ideal targets"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld %% del camino a las metas ideales"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld %% du chemin vers les objectifs idéaux"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आदर्श लक्ष्यों तक %1$ld%% रास्ता"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld %% del cammino verso gli obiettivi ideali"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "理想の目標までの %1$ld%%"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이상적인 목표까지 %1$ld%%"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld %% do caminho até as metas ideais"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$ld %% пути к идеальным целям"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "距理想目标的 %1$ld%%"
+     }
+    }
+   }
+  },
+  "asc_nom": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "مؤشر الصعود"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aufstiegsindex"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ascent Index"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Índice de Ascenso"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Indice d'ascension"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आरोहण सूचकांक"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Indice di Ascesa"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "登頂指数"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "등정 지수"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Índice de Ascensão"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Индекс восхождения"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "攀登指数"
+     }
+    }
+   }
+  },
   "at_bienestar": {
    "extractionState": "manual",
    "localizations": {

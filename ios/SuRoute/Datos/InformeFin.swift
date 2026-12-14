@@ -294,10 +294,11 @@ enum InformeFin {
             var x = "<h3 class=\"sub-h\">\(esc(ej("isfT", ["n": isf])))</h3><p class=\"isf-f\">\(esc(ej("isfF")))</p>"
             x += tabla([ej("colDim"), ej("colNivel"), ej("colPts")],
                        ds.map { d in tr([esc(d.t), esc(ej("nv\(d.idx)")), "\(d.p)"]) } + [tr([esc(ej("tuIndice")), esc(ej("nv\(nivelIsf)")), "\(isf)"], "total")])
-            if !r.partesIsf.isEmpty {
-                x += "<p class=\"isf-f\">\(esc(ej("isfDet")))</p>"
-                x += tabla([ej("colInd"), ej("colRegla"), ej("colPts"), ej("colPeso")],
-                           r.partesIsf.map { p in tr([esc(p.clave == "netopos" ? ej("netopos") : nomInd(p.clave)), "<small>\(esc(regla(p)))</small>", "\(p.pts)", n2(p.peso)]) })
+            if !r.partesIsf.isEmpty, let asc = r.isfIndicadores {
+                x += "<h3 class=\"sub-h\">\(esc(ej("ascT", ["n": asc])))</h3><p class=\"isf-f\">\(esc(ej("ascF")))</p>"
+                x += tabla([ej("colInd"), ej("colRegla"), ej("colPts"), ej("colPeso"), ej("colAporta")],
+                           r.partesIsf.map { p in tr([esc(p.clave == "netopos" ? ej("netopos") : nomInd(p.clave)), "<small>\(esc(regla(p)))</small>", "\(p.pts)", n2(p.peso), n2(p.aporte)]) }
+                            + [tr([esc(ej("ascNom")), "", "", n2(r.partesIsf.reduce(0) { $0 + $1.peso }), "\(asc) %"], "total")])
             }
             return x
         }

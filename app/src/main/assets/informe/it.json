@@ -476,7 +476,7 @@
 "anio": "all’anno",
 "unico": "pagamento unico",
 "isfT": "Come si calcola il tuo indice (ISF {n})",
-"isfF": "ISF = media delle tue quattro dimensioni. Ogni dimensione viene collocata nel suo livello della rubrica con i criteri della sua casella (deficit, spese sul reddito, mesi di fondo, rate di debito, patrimonio) e i suoi indicatori dicono in che punto di quel livello sei. Così il numero, il livello e ogni «Sei qui» dicono la stessa cosa.",
+"isfF": "ISF = media delle tue cinque dimensioni. Ogni dimensione viene collocata nel suo livello della rubrica con i criteri della sua casella (deficit, spese sul reddito, mesi di fondo, rate di debito, patrimonio) e i suoi indicatori dicono in che punto di quel livello sei. Così il numero, il livello e ogni «Sei qui» dicono la stessa cosa.",
 "colInd": "Indicatore",
 "colRegla": "Come si misura",
 "colPts": "Punti",
@@ -534,6 +534,11 @@
 "pieFin": "Sintesi di {n} · {p} · {f}. L’analisi completa include ogni indicatore, la griglia, i tuoi debiti e il tuo piano d’azione. È educazione finanziaria, non consulenza professionale.",
 "pieBru": "Sintesi · {p} · {f}. Il rapporto completo include ogni campo, i suoi sotto-obiettivi, il piano d’azione, la tua lettera e le tue firme.",
 "inds": "I tuoi indicatori",
-"indsSub": "valore · obiettivo · stato"
+"indsSub": "valore · obiettivo · stato",
+"ascNom": "Indice di Ascesa",
+"ascBarra": "{n} % del cammino verso gli obiettivi ideali",
+"ascAyuda": "Quanto sei vicino agli obiettivi ideali dei tuoi indicatori. Misura rispetto all'ideale, non al tuo livello.",
+"ascT": "Il tuo Indice di Ascesa ({n} %)",
+"ascF": "Indice di Ascesa = Σ (punti × peso) ÷ Σ pesi. Ogni indicatore vale da 0 a 100 secondo quanto è vicino al suo obiettivo; quelli che pesano di più proteggono di più il tuo mese (flusso e risparmio, peso 2). L'indice di salute dice a che livello sei; quello di ascesa quanto ti manca all'ideale; per questo i due numeri possono essere diversi."
 }
 }

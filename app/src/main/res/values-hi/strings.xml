@@ -4666,4 +4666,7 @@
     <string name="inf_palabra">मेरा साल का शब्द</string>
     <string name="inf_anhelos">मेरी आकांक्षाएँ</string>
     <string name="inf_carta">%1$d का मेरा पत्र</string>
+    <string name="asc_nom">आरोहण सूचकांक</string>
+    <string name="asc_barra">आदर्श लक्ष्यों तक %1$d%% रास्ता</string>
+    <string name="asc_ayuda">आपके संकेतक अपने आदर्श लक्ष्यों के कितने करीब हैं। यह स्तर से नहीं, आदर्श से तुलना करता है।</string>
 </resources>

@@ -4670,4 +4670,7 @@
     <string name="inf_palabra">كلمتي لهذا العام</string>
     <string name="inf_anhelos">أمنياتي</string>
     <string name="inf_carta">رسالتي لعام %1$d</string>
+    <string name="asc_nom">مؤشر الصعود</string>
+    <string name="asc_barra">%1$d%% من الطريق إلى الأهداف المثالية</string>
+    <string name="asc_ayuda">مدى قربك من الأهداف المثالية لمؤشراتك. يقيس مقابل المثالي لا مقابل مستواك.</string>
 </resources>

@@ -476,7 +476,7 @@
 "anio": "per year",
 "unico": "one-time",
 "isfT": "How your index is calculated (FHI {n})",
-"isfF": "FHI = average of your four dimensions. Each dimension is placed in its rubric level using the criteria in its cell (deficit, spending vs. income, months of emergency fund, debt payments, net worth), and its indicators show where you are within that level. So the number, the level and every “You are here” say the same thing.",
+"isfF": "FHI = average of your five dimensions. Each dimension is placed in its rubric level using the criteria in its cell (deficit, spending vs. income, months of emergency fund, debt payments, net worth), and its indicators show where you are within that level. So the number, the level and every “You are here” say the same thing.",
 "colInd": "Indicator",
 "colRegla": "How it scores",
 "colPts": "Points",
@@ -534,6 +534,11 @@
 "pieFin": "Executive summary for {n} · {p} · {f}. The full analysis includes every indicator, the rubric, your debts and your action plan. It's financial education, not professional advice.",
 "pieBru": "Executive summary · {p} · {f}. The full report includes every camp, its sub-goals, the action plan, your letter and your signatures.",
 "inds": "Your indicators",
-"indsSub": "value · target · status"
+"indsSub": "value · target · status",
+"ascNom": "Ascent Index",
+"ascBarra": "{n}% of the way to the ideal targets",
+"ascAyuda": "How close you are to the ideal targets of your indicators. It measures against the ideal, not against your level.",
+"ascT": "Your Ascent Index ({n}%)",
+"ascF": "Ascent Index = Σ (points × weight) ÷ Σ weights. Each indicator scores 0 to 100 by how close it is to its target; the ones that weigh most protect your month most (cash flow and saving, weight 2). The health index says what level you're at; the ascent index, how far you are from the ideal; that's why the two numbers can differ."
 }
 }

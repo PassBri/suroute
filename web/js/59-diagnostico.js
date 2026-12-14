@@ -43,6 +43,11 @@
       "Tu patrimonio crece y tienes metas en marcha; los ingresos pasivos apenas empiezan.",
       "Has construido poco patrimonio y casi todo depende de tu trabajo.",
       "Aún no hay patrimonio ni un plan para hacerlo crecer."]],
+    ["dar", "Dar con propósito", "¿Compartes parte de lo que recibes sin descuadrar tu mes?", [
+      "Das el 5 % o más de lo que entra, con un plan, y aun así te queda margen.",
+      "Das con regularidad, entre el 1 % y el 5 %, sin descuadrar tu mes.",
+      "Todavía no das o das muy poco (menos del 1 %): aún no hay un espacio para dar en tu presupuesto.",
+      "Das más de lo que puedes: el mes cierra en déficit y la generosidad se paga con ahorro o con deuda."]],
   ];
   /** Los 8 campamentos del ascenso financiero, en orden. */
   const ETAPAS = [
@@ -56,13 +61,14 @@
     ["Cumbre: libertad financiera", "Tus ingresos pasivos pagan tu vida."],
   ];
 
-  /** Las cuatro dimensiones de la rúbrica. El Índice de Salud Financiera es su promedio, así el número, el nivel
+  /** Las cinco dimensiones de la rúbrica. El Índice de Salud Financiera es su promedio, así el número, el nivel
    *  y la casilla «Estás aquí» siempre dicen lo mismo (saludDe lo llama; el diagnóstico lo reutiliza). */
   window.dimsSalud = (r, s, deudasT, actual) => {
     const n = r.nMeses || 1;
     const verde = s.mochila.verde / s.ing, amarilla = s.mochila.amarilla / s.ing, roja = (s.aho + s.inv) / s.ing;
     const deudas = (deudasT || []).filter(x => x.actual > 0), malas = deudas.filter(x => x.tipo !== "buena");
     const metas = actual && window.metasFinHoy ? metasFinHoy() : [];
+    const genR = (s.gen || 0) / s.ing, metaDar = metas.some(m => typeof claseMeta === "function" && claseMeta(m.tipo) === "gen");
     const penal = Math.max(0, verde - 0.5) + Math.max(0, amarilla - 0.3) + Math.max(0, 0.2 - roja);
     const pMetas = metas.length ? metas.filter(m => m.estado === "lograda" || m.estado === "atiempo").length / metas.length : null;
     // Puntaje de cada dimensión: el promedio de sus indicadores llevados a 0–1 (las mismas metas que el ISF)
@@ -71,6 +77,8 @@
       ahorrar: prom([lin(r.tasaAhorro, 0, 0.1), lin(r.tasaConstruye, 0, 0.2), lin(r.fondo ?? 0, 0, 3)]),
       deber: prom([deudas.length ? lin(r.dti, 0.5, 0.2) : 1, r.endeuda == null ? null : lin(r.endeuda, 1, 0.3), r.liqCorr == null ? null : lin(r.liqCorr, 0.5, 1), r.buenasRatio == null ? null : lin(r.buenasRatio, 0, 0.5)]),
       crecer: prom([lin(r.pasivosRatio, 0, 0.2), lin(r.libertad, 0, 1), r.netoIng == null ? null : lin(r.netoIng, 0, 1), pMetas]),
+      // Dar: qué parte de lo que entra compartes (meta 10 %) y si tienes una meta de «Dar»
+      dar: prom([lin(genR, 0, 0.1), metaDar ? 1 : 0]),
     };
     /* El nivel de cada dimensión sale de los mismos criterios que describe su casilla en la rúbrica (0 Sólida … 3 Vulnerable),
      * así lo que se lee coincide con los datos. El puntaje solo ubica a la persona dentro de la franja de su nivel. */
@@ -81,6 +89,8 @@
       ahorrar: cons >= 0.2 && fo >= 3 ? 0 : cons >= 0.1 && fo >= 1 ? 1 : cons > 0.005 || fo >= 1 ? 2 : 3,
       deber: !deudas.length ? 0 : dti > 0.4 || en > 1 ? 3 : dti > 0.3 || en > 0.5 ? 2 : malas.length || en > 0.3 ? 1 : 0,
       crecer: ni == null ? (r.neto > 0 ? 2 : 3) : ni >= 1 && pa >= 0.1 ? 0 : ni >= 0.5 && (pa > 0 || (metas.length && metasBien * 2 >= metas.length)) ? 1 : r.neto > 0 || metas.length ? 2 : 3,
+      // Dar con déficit no es sostenible; no dar no es vulnerabilidad, es que aún no hay espacio
+      dar: genR > 0.0005 && (r.flujo ?? 0) < 0 ? 3 : genR >= 0.05 ? 0 : genR >= 0.01 ? 1 : 2,
     };
     const BANDA = [[80, 100], [60, 79], [40, 59], [0, 39]];
     return DIMS.map(([k, t, q, desc]) => { const idx = nivelK[k], [lo, hi] = BANDA[idx], f = pts[k] ?? 0.5;
@@ -96,7 +106,7 @@
     const actual = !pref || pref.startsWith(String(new Date().getFullYear()));
     const deudas = actual ? deudasHoy().filter(x => x.actual > 0) : [], malas = deudas.filter(x => x.tipo !== "buena");
     const metas = actual && window.metasFinHoy ? metasFinHoy() : [];
-    // Las cuatro dimensiones: las mismas que dan el Índice de Salud Financiera (su promedio), calculadas una sola vez
+    // Las cinco dimensiones: las mismas que dan el Índice de Salud Financiera (su promedio), calculadas una sola vez
     const dims = r.dims || dimsSalud(r, s, actual ? deudasHoy() : [], actual);
     const fl = r.flujo ?? 0, gi = r.gastoIng ?? 1, cons = r.tasaConstruye ?? 0, fo = r.fondo ?? 0, dti = r.dti ?? 0, en = r.endeuda ?? 0, ni = r.netoIng, pa = r.pasivosRatio ?? 0;
     const metasBien = metas.filter(m => m.estado === "lograda" || m.estado === "atiempo").length, pMetas = metas.length ? metasBien / metas.length : null;
@@ -133,6 +143,8 @@
 
     // Un párrafo por dimensión, con sus cifras
     const txt = {
+      dar: (s.gen || 0) > 0 ? `Das el ${P((s.gen || 0) / s.ing)} de lo que entra (${plata(Math.round(genM))} al mes).${(r.flujo ?? 0) < 0 ? " Pero tu mes cierra en déficit: primero equilibra; la generosidad que dura empieza cuando te sobra." : " Es una forma sana de compartir lo que construyes."}`
+        : "Aún no hay un espacio para dar en tu presupuesto. Cuando tu mes tenga margen, empieza con el 1 % y súbelo poco a poco; puedes crear una meta de «Dar» en Metas financieras.",
       gastar: `${deficitM > 0 ? `Cada mes salen en promedio ${plata(Math.round(deficitM))} más de lo que entra.` : `De cada peso que entra te quedan ${P(Math.max(0, r.flujo))} libres después de todo lo que sale.`} Tus gastos son el ${P(r.gastoIng ?? 0)} de tus ingresos (sano: 70 % o menos). En tus tres mochilas: verde ${P(verde)} (ideal 50 %), amarilla ${P(amarilla)} (ideal 30 %) y roja ${P(roja)} (ideal 20 % o más).${topCat ? ` Tu mayor gasto es ${esc(catDe("gas", topCat[0].slice(4))?.[1] || "otro")}: el ${P(topCat[1] / (s.gas || 1))} de lo que gastas.` : ""}`,
       ahorrar: `Ahorras el ${P(r.tasaAhorro ?? 0)} y, sumando la inversión, el ${P(r.tasaConstruye ?? 0)} de lo que entra (meta: 20 %). ${r.fondo != null ? `Tu fondo de emergencia cubre ${r.fondo.toLocaleString("es", { maximumFractionDigits: 1 })} ${r.fondo === 1 ? "mes" : "meses"} de gastos fijos (meta: de 3 a 6).` : "Aún no se puede medir tu fondo de emergencia: anota tus gastos fijos (mochila verde)."}`,
       deber: deudas.length ? `Debes ${plata(Math.round(r.pasivos))} en ${deudas.length} ${deudas.length === 1 ? "deuda" : "deudas"}${malas.length ? `, ${malas.length} de consumo` : ""}. Tus cuotas son el ${P(r.dti ?? 0)} de tu ingreso${r.endeuda != null && Number.isFinite(r.endeuda) ? ` y debes el ${P(r.endeuda)} de lo que tienes` : ""}.${plan?.meses ? ` Con tu plan (${dd.metodo === "avalancha" ? "avalancha" : dd.metodo === "bola" ? "bola de nieve" : dd.metodo}) quedas libre en ${mesesDespues(plan.meses)}.` : " Con los pagos de hoy la deuda no baja: hay que subir el pago o renegociar."}` : "No tienes deudas activas: es una de las mejores bases para crecer. Si algún día te endeudas, que sea para algo que produzca (negocio, estudio, vivienda).",
@@ -322,8 +334,8 @@
     const lista = (t, xs, cls) => xs.length ? `<div class="dx-lista ${cls}"><h5>${t}</h5><ul>${xs.map(x => `<li>${x}</li>`).join("")}</ul></div>` : "";
     const h = pdf ? "h3" : "h4";
     const full = `⟦salud⟧
-      <div class="dx-resumen"><div class="dx-isf dx-${d.nivelG?.[0] || "na"}"><b>${d.isf}</b><small>de 100</small><span>${d.nivelG?.[1] || ""}</span></div><p>${d.resumen}</p></div>
-      <${h}>Tus cuatro dimensiones</${h}>${barras}
+      <div class="dx-resumen"><div class="dx-isf dx-${d.nivelG?.[0] || "na"}"><b>${d.isf}</b><small>de 100</small><span>${d.nivelG?.[1] || ""}</span></div><p>${d.resumen}${d.r.isfIndicadores != null ? ` Tu Índice de Ascenso es <b>${d.r.isfIndicadores} %</b>: lo que llevas del camino a las metas ideales de tus indicadores.` : ""}</p></div>
+      <${h}>Tus cinco dimensiones</${h}>${barras}
       <${h}>Rúbrica de evaluación</${h}><p class="dx-ayuda">Cada fila es una dimensión de tus finanzas y cada columna un nivel. La casilla marcada es donde estás hoy según tus datos.</p>${rubrica}
       <${h}>Tu etapa del ascenso</${h}><p class="dx-ayuda">Ocho campamentos en orden. Se sube uno a la vez: saltarse uno suele hacer resbalar.</p>${etapas}
       <${h}>Diagnóstico por dimensión</${h}>${d.dims.map(x => `<div class="dx-par"><b>${x.t}${x.idx != null ? " · " + NIVELES[x.idx][1] : ""}.</b> ${d.txt[x.k]}</div>`).join("")}
@@ -356,7 +368,7 @@
         // Cada paso se marca al hacerlo (se guarda en fin#planpasos); el compromiso se acepta con un toque y la estrategia lleva a su herramienta
         const pp = window.planPasos?.() || {}, todasEst = e.estrategias.flatMap(([, xs]) => xs);
         const nPasos = todasEst.reduce((a, x) => a + x.pasos.length, 0), nHechos = todasEst.reduce((a, x) => a + x.pasos.filter((_, i) => (pp[x.id] || []).includes(i)).length, 0);
-        const IR = { gastar: ["topes", "Programar mis topes"], ahorrar: ["metasfin", "Ir a mis metas"], deber: ["deudas", "Ir a Salir de deudas"], crecer: ["metasfin", "Ir a mis metas"] };
+        const IR = { gastar: ["topes", "Programar mis topes"], ahorrar: ["metasfin", "Ir a mis metas"], deber: ["deudas", "Ir a Salir de deudas"], crecer: ["metasfin", "Ir a mis metas"], dar: ["metasfin", "Crear una meta de Dar"] };
         const fechaC = f => deIso(f).toLocaleDateString("es", { day: "numeric", month: "short" });
         const HC = { 1: "Este mes", 3: "En 3 meses", 12: "En 12 meses" };
         const tarjeta = (x, hz) => { const hechos = pp[x.id] || [], n = x.pasos.filter((_, i) => hechos.includes(i)).length, lista = n === x.pasos.length && n > 0, comp = pp["c:" + x.id], ir = IR[x.dim];

@@ -4666,4 +4666,7 @@
     <string name="inf_palabra">今年の言葉</string>
     <string name="inf_anhelos">私の願い</string>
     <string name="inf_carta">%1$d 年の手紙</string>
+    <string name="asc_nom">登頂指数</string>
+    <string name="asc_barra">理想の目標までの %1$d%%</string>
+    <string name="asc_ayuda">指標が理想の目標にどれだけ近いか。あなたのレベルではなく理想と比べます。</string>
 </resources>

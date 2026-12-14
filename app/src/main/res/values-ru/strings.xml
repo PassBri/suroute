@@ -4668,4 +4668,7 @@
     <string name="inf_palabra">Моё слово года</string>
     <string name="inf_anhelos">Мои стремления</string>
     <string name="inf_carta">Моё письмо на %1$d</string>
+    <string name="asc_nom">Индекс восхождения</string>
+    <string name="asc_barra">%1$d %% пути к идеальным целям</string>
+    <string name="asc_ayuda">Насколько ваши показатели близки к идеальным целям. Сравнивает с идеалом, а не с вашим уровнем.</string>
 </resources>

@@ -299,6 +299,19 @@ fun SaludCard(r: Salud.Resultado, anio: Int?, libro: Libro, plata: (Double) -> S
                 }
             }
             Text(stringResource(R.string.cu_isf_periodo, periodo), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+            // El Índice de Ascenso: qué tan cerca están los indicadores de sus metas ideales (sin nivel, para no competir con el de salud)
+            r.isfIndicadores?.let { asc ->
+                Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(R.string.asc_nom), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                        Spacer(Modifier.width(10.dp))
+                        androidx.compose.material3.LinearProgressIndicator(progress = { asc / 100f }, modifier = Modifier.weight(1f).height(6.dp), color = Color(0xFFC9962E), trackColor = MaterialTheme.colorScheme.surfaceVariant)
+                        Spacer(Modifier.width(10.dp))
+                        Text("$asc %", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                    }
+                    Text(stringResource(R.string.asc_barra, asc), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
             androidx.compose.foundation.layout.FlowRow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(Salud.Estado.OK to R.string.cu_cuenta_ok, Salud.Estado.MEDIO to R.string.cu_cuenta_medio, Salud.Estado.BAJO to R.string.cu_cuenta_bajo).forEach { (e, t) ->
                     val n = r.indicadores.count { it.estado == e && it.clave !in Salud.NEGOCIO }

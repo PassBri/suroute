@@ -275,9 +275,10 @@ object InformeFinanciero {
             return "<h3 class=\"sub-h\">${esc(tx.ej("isfT", "n" to isfV))}</h3><p class=\"isf-f\">${esc(tx.ej("isfF"))}</p>" +
                 tabla(listOf(tx.ej("colDim"), tx.ej("colNivel"), tx.ej("colPts")),
                     ds.map { d -> tr(listOf(esc(d.t), esc(tx.ej("nv${d.idx}")), "${d.p}")) } + tr(listOf(esc(tx.ej("tuIndice")), esc(nivelDe(isfV)), "$isfV"), "total")) +
-                (if (r.partesIsf.isNotEmpty()) "<p class=\"isf-f\">${esc(tx.ej("isfDet"))}</p>" +
-                    tabla(listOf(tx.ej("colInd"), tx.ej("colRegla"), tx.ej("colPts"), tx.ej("colPeso")),
-                        r.partesIsf.map { p -> tr(listOf(esc(nom(p.clave)), "<small>${esc(regla(p))}</small>", "${p.pts}", n2(p.peso))) }) else "")
+                (if (r.partesIsf.isNotEmpty() && r.isfIndicadores != null) "<h3 class=\"sub-h\">${esc(tx.ej("ascT", "n" to r.isfIndicadores))}</h3><p class=\"isf-f\">${esc(tx.ej("ascF"))}</p>" +
+                    tabla(listOf(tx.ej("colInd"), tx.ej("colRegla"), tx.ej("colPts"), tx.ej("colPeso"), tx.ej("colAporta")),
+                        r.partesIsf.map { p -> tr(listOf(esc(nom(p.clave)), "<small>${esc(regla(p))}</small>", "${p.pts}", n2(p.peso), n2(p.aporte))) } +
+                            tr(listOf(esc(tx.ej("ascNom")), "", "", n2(r.partesIsf.sumOf { it.peso }), "${r.isfIndicadores} %"), "total")) else "")
         }
 
         var sb = StringBuilder()

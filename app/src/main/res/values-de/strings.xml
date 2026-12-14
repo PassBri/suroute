@@ -4666,4 +4666,7 @@
     <string name="inf_palabra">Mein Wort des Jahres</string>
     <string name="inf_anhelos">Meine Wünsche</string>
     <string name="inf_carta">Mein Brief für %1$d</string>
+    <string name="asc_nom">Aufstiegsindex</string>
+    <string name="asc_barra">%1$d %% des Weges zu den Idealzielen</string>
+    <string name="asc_ayuda">Wie nah du den Idealzielen deiner Kennzahlen bist. Er misst am Ideal, nicht an deiner Stufe.</string>
 </resources>

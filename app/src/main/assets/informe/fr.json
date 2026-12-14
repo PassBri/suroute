@@ -476,7 +476,7 @@
 "anio": "par an",
 "unico": "paiement unique",
 "isfT": "Comment ton indice est calculé (ISF {n})",
-"isfF": "ISF = moyenne de tes quatre dimensions. Chaque dimension est placée à son niveau de la grille selon les critères de sa case (déficit, dépenses sur revenus, mois d'épargne de précaution, mensualités de dette, patrimoine) et ses indicateurs disent où tu te situes dans ce niveau. Ainsi le chiffre, le niveau et chaque « Tu es ici » disent la même chose.",
+"isfF": "ISF = moyenne de tes cinq dimensions. Chaque dimension est placée à son niveau de la grille selon les critères de sa case (déficit, dépenses sur revenus, mois d'épargne de précaution, mensualités de dette, patrimoine) et ses indicateurs disent où tu te situes dans ce niveau. Ainsi le chiffre, le niveau et chaque « Tu es ici » disent la même chose.",
 "colInd": "Indicateur",
 "colRegla": "Barème",
 "colPts": "Points",
@@ -534,6 +534,11 @@
 "pieFin": "Résumé de {n} · {p} · {f}. L’analyse complète contient chaque indicateur, la grille, tes dettes et ton plan d’action. C’est de l’éducation financière, pas un conseil professionnel.",
 "pieBru": "Résumé · {p} · {f}. Le rapport complet contient chaque camp, ses sous-objectifs, le plan d’action, ta lettre et tes signatures.",
 "inds": "Tes indicateurs",
-"indsSub": "valeur · objectif · état"
+"indsSub": "valeur · objectif · état",
+"ascNom": "Indice d'ascension",
+"ascBarra": "{n} % du chemin vers les objectifs idéaux",
+"ascAyuda": "À quel point tu es proche des objectifs idéaux de tes indicateurs. Il mesure par rapport à l'idéal, pas à ton niveau.",
+"ascT": "Ton indice d'ascension ({n} %)",
+"ascF": "Indice d'ascension = Σ (points × poids) ÷ Σ poids. Chaque indicateur note de 0 à 100 selon sa proximité avec son objectif ; ceux qui pèsent le plus protègent le plus ton mois (flux et épargne, poids 2). L'indice de santé dit à quel niveau tu es ; celui d'ascension, ce qui te manque pour l'idéal ; c'est pourquoi les deux chiffres peuvent différer."
 }
 }

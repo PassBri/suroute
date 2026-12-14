@@ -17,7 +17,7 @@ enum SaludFin {
         /// Tres cosas distintas (igual que la web y Android): el fondo de emergencia real, el efectivo de las cuentas y lo comprometido de ese efectivo.
         var fondoReal = 0.0, efectivo = 0.0, comprometido = 0.0
         var partesIsf: [ParteIsf] = []
-        /// Las cuatro dimensiones de la rúbrica (puntos, nivel); el ISF es su promedio. isfIndicadores: el promedio ponderado de los indicadores (detalle).
+        /// Las cinco dimensiones de la rúbrica (puntos, nivel); el ISF es su promedio. isfIndicadores: el promedio ponderado de los indicadores (detalle).
         var dimsP: [(Int, Int)]? = nil, isfIndicadores: Int? = nil
         var neto: Double { activos - pasivos }
         var libreCaja: Double { max(0, efectivo - comprometido) } }
@@ -114,9 +114,9 @@ enum SaludFin {
                          fondoReal: fondoReal, efectivo: efectivo, comprometido: comprometido, partesIsf: partesIsf)
         // El Índice de Salud Financiera es el promedio de las cuatro dimensiones de la rúbrica (igual que la web y Android):
         // así el número, su nivel y cada casilla «Estás aquí» dicen lo mismo.
-        if isf != nil, let dp = DiagnosticoFin.dimsP(res), dp.count == 4 {
+        if isf != nil, let dp = DiagnosticoFin.dimsP(res), dp.count == 5 {
             res.isfIndicadores = isf; res.dimsP = dp
-            res.isf = Int((Double(dp.reduce(0) { $0 + $1.0 }) / 4).rounded())
+            res.isf = Int((Double(dp.reduce(0) { $0 + $1.0 }) / 5).rounded())
         }
         return res
     }
@@ -159,6 +159,19 @@ struct SaludFinVista: View {
                         }
                     }
                     .padding(.vertical, 6)
+                    // El Índice de Ascenso: qué tan cerca están los indicadores de sus metas ideales (sin nivel, para no competir con el de salud)
+                    if let asc = r.isfIndicadores {
+                        VStack(alignment: .leading, spacing: 4) {
+                            HStack(spacing: 10) {
+                                Text(L("asc_nom")).font(.subheadline.weight(.semibold))
+                                ProgressView(value: Double(asc), total: 100).tint(Tema.oro)
+                                Text("\(asc) %").font(.subheadline.weight(.semibold).monospacedDigit())
+                            }
+                            Text(L("asc_barra", asc)).font(.caption).foregroundStyle(Tema.tintaSuave)
+                        }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityHint(L("asc_ayuda"))
+                    }
                 } footer: { Text(L("cu_isf_escala")) }
                 Section {
                     // Cada indicador se abre: qué es, para qué sirve, la fórmula con tus cifras y la rúbrica

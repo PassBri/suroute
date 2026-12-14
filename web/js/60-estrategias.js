@@ -47,7 +47,7 @@
     metas_revisar: ["Sin metas, o metas atrasadas o irreales", c => !c.nMetas || c.metasMal > 0 || c.metasIrreales], sin_pasivos: ["Ingresos pasivos bajo el 5 %", c => c.pasivos < 0.05],
     listo_invertir: ["Fondo de 3 meses y ahorro del 10 % o más", c => c.fondo >= 3 && c.cons >= 0.1], una_fuente: ["Una sola fuente de ingreso o ingresos variables", c => c.nFuentes <= 1 || c.cvIng > 0.25],
   };
-  const DIMS = { gastar: "Gastar con equilibrio", ahorrar: "Ahorrar y protegerte", deber: "Deber con inteligencia", crecer: "Planear y crecer" };
+  const DIMS = { gastar: "Gastar con equilibrio", ahorrar: "Ahorrar y protegerte", deber: "Deber con inteligencia", crecer: "Planear y crecer", dar: "Dar con propósito" };
 
   /* ---------- Lo precargado ---------- */
   const s = (id, dim, h, prio, cuando, titulo, fuente, por, pasos, mide) => ({ id, dim, h, prio, cuando, titulo, fuente, por, pasos, mide, activo: true });

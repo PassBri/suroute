@@ -7738,3 +7738,11 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .sie-mas summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--burdeos); padding: 4px 0; }
 .sie-ref { margin: 6px 0 0; font-size: 13px; line-height: 1.5; } .sie-ref span { display: block; margin-top: 6px; color: var(--tinta-suave); font-size: 12px; }
 @media (max-width: 640px) { .sie-campos, .sie-campos.dos { grid-template-columns: 1fr; } }
+
+/* Índice de Ascenso: avance hacia las metas ideales (sin nivel, para no competir con el de salud) */
+.asc-idx { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 10px; margin: 8px 0 6px; font-size: 13px; }
+.asc-idx > span:first-child { font-weight: 600; color: var(--tinta); }
+.asc-idx .asc-bar { height: 6px; border-radius: 3px; background: var(--linea); overflow: hidden; }
+.asc-idx .asc-bar i { display: block; height: 100%; background: var(--oro); border-radius: 3px; }
+.asc-idx b { font-variant-numeric: tabular-nums; }
+.asc-idx small { grid-column: 1 / -1; color: var(--tinta-suave); font-size: 12px; }

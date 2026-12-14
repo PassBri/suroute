@@ -4666,4 +4666,7 @@
     <string name="inf_palabra">올해의 단어</string>
     <string name="inf_anhelos">나의 바람</string>
     <string name="inf_carta">%1$d년의 편지</string>
+    <string name="asc_nom">등정 지수</string>
+    <string name="asc_barra">이상적인 목표까지 %1$d%%</string>
+    <string name="asc_ayuda">지표가 이상적인 목표에 얼마나 가까운지. 수준이 아니라 이상과 비교해요.</string>
 </resources>

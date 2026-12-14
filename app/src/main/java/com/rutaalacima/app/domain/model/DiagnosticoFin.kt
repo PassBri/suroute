@@ -74,7 +74,7 @@ object DiagnosticoFin {
      * (para saber qué días tienen algo anotado); @param plata da formato a la plata; @param mesTxt "marzo de 2028" dentro de k meses;
      * @param fechaTxt la fecha dentro de n días; @param nombreCat nombre de una categoría (tipo, código).
      */
-    /** Las cuatro dimensiones de la rúbrica como (puntos, nivel 0 Sólida … 3 Vulnerable), en orden gastar, ahorrar, deber y crecer.
+    /** Las cinco dimensiones de la rúbrica como (puntos, nivel 0 Sólida … 3 Vulnerable), en orden gastar, ahorrar, deber, crecer y dar.
      *  El Índice de Salud Financiera es su promedio (Salud.de lo llama), así el número, el nivel y cada «Estás aquí» dicen lo mismo. */
     fun dimsP(r: Salud.Resultado, deudas: List<Deudas.Hoy>, metas: List<MetasFin.Hoy>): List<Pair<Int, Int>> {
         val s = r.suma; if (s.ing <= 0) return emptyList()
@@ -85,6 +85,7 @@ object DiagnosticoFin {
         val libertad = ind("libertad"); val netoIng = ind("netoing")
         val vivas = deudas.filter { it.actual > 0 }; val malas = vivas.filter { it.deuda.tipo != "buena" }
         val estados = metas.map { it.estado }
+        val genR = s.gen / s.ing; val metaDar = metas.any { MetasFin.clase(it.meta.tipo) == "gen" }
         val penal = maxOf(0.0, verde - 0.5) + maxOf(0.0, amarilla - 0.3) + maxOf(0.0, 0.2 - roja)
         val pMetas = if (metas.isNotEmpty()) estados.count { it == MetasFin.Estado.LOGRADA || it == MetasFin.Estado.A_TIEMPO }.toDouble() / metas.size else null
         val pts = mapOf(
@@ -92,6 +93,8 @@ object DiagnosticoFin {
             "ahorrar" to prom(listOf(lin(tasaAhorro, 0.0, 0.1), lin(cons, 0.0, 0.2), lin(fondo ?: 0.0, 0.0, 3.0))),
             "deber" to prom(listOf(if (vivas.isNotEmpty()) lin(dti, 0.5, 0.2) else 1.0, endeuda?.let { lin(it, 1.0, 0.3) }, liqCorr?.let { lin(it, 0.5, 1.0) }, buenas?.let { lin(it, 0.0, 0.5) })),
             "crecer" to prom(listOf(lin(pasivos, 0.0, 0.2), lin(libertad, 0.0, 1.0), netoIng?.let { lin(it, 0.0, 1.0) }, pMetas)),
+            // Dar: qué parte de lo que entra compartes (meta 10 %) y si tienes una meta de «Dar»
+            "dar" to prom(listOf(lin(genR, 0.0, 0.1), if (metaDar) 1.0 else 0.0)),
         )
         // El nivel de cada dimensión: los mismos criterios que describe su casilla de la rúbrica (0 Sólida … 3 Vulnerable)
         val fl = flujo ?: 0.0; val gi = gastoIng ?: 1.0; val fo = fondo ?: 0.0; val en = endeuda?.takeIf { it.isFinite() } ?: if (endeuda?.isInfinite() == true) 2.0 else 0.0
@@ -102,9 +105,11 @@ object DiagnosticoFin {
             "deber" to when { vivas.isEmpty() -> 0; dti > 0.4 || en > 1 -> 3; dti > 0.3 || en > 0.5 -> 2; malas.isNotEmpty() || en > 0.3 -> 1; else -> 0 },
             "crecer" to when { netoIng == null -> if (r.neto > 0) 2 else 3; netoIng >= 1 && pasivos >= 0.1 -> 0
                 netoIng >= 0.5 && (pasivos > 0 || (metas.isNotEmpty() && metasBien * 2 >= metas.size)) -> 1; r.neto > 0 || metas.isNotEmpty() -> 2; else -> 3 },
+            // Dar con déficit no es sostenible; no dar no es vulnerabilidad, es que aún no hay espacio
+            "dar" to when { genR > 0.0005 && fl < 0 -> 3; genR >= 0.05 -> 0; genR >= 0.01 -> 1; else -> 2 },
         )
         val banda = listOf(80 to 100, 60 to 79, 40 to 59, 0 to 39)
-        return listOf("gastar", "ahorrar", "deber", "crecer").map { k ->
+        return listOf("gastar", "ahorrar", "deber", "crecer", "dar").map { k ->
             val idx = nivelK.getValue(k); val (lo, hi) = banda[idx]; val f = (pts[k] ?: 0.5).coerceIn(0.0, 1.0)
             (lo + f * (hi - lo)).roundToInt() to idx
         }
@@ -132,7 +137,7 @@ object DiagnosticoFin {
         val pMetas = if (metas.isNotEmpty()) estados.count { it == MetasFin.Estado.LOGRADA || it == MetasFin.Estado.A_TIEMPO }.toDouble() / metas.size else null
         // Las cuatro dimensiones: las mismas que dan el Índice de Salud Financiera (su promedio), calculadas en Salud.de
         val dp = r.dimsP ?: dimsP(r, deudas, metas)
-        val dims = listOf("gastar", "ahorrar", "deber", "crecer").mapIndexed { n, k ->
+        val dims = listOf("gastar", "ahorrar", "deber", "crecer", "dar").mapIndexed { n, k ->
             val (p, idx) = dp[n]
             val d = tx.obj("dims")!![k]!!.jsonObject
             Dim(k, d["t"]!!.jsonPrimitive.content, d["q"]!!.jsonPrimitive.content, d["desc"]!!.jsonArray.map { it.jsonPrimitive.content }, p, idx)
@@ -185,6 +190,8 @@ object DiagnosticoFin {
                 else tx.ui("deberSin"),
             "crecer" to llenar(tx.ui("crecer"), mapOf("neto" to plata(r.neto), "anios" to N1(netoIng ?: 0.0), "pasivos" to P(pasivos), "libertad" to P(minOf(1.0, libertad ?: 0.0)))) + " " +
                 (if (metas.isNotEmpty()) llenar(tx.ui("crecerMetas"), mapOf("n" to "${metas.size}", "ok" to "$metasBien")) else tx.ui("crecerSinMetas")),
+            "dar" to (if (s.gen > 0) llenar(tx.ui("dar"), mapOf("p" to P(s.gen / s.ing), "m" to plata(Math.round(genM).toDouble()))) + " " + tx.ui(if ((flujo ?: 0.0) < 0) "darDeficit" else "darBien")
+                else tx.ui("darNo")),
         )
         val niveles = tx.lista("niveles"); val plural = tx.lista("nivelesPlural")
         val nivelG = when { isf >= 80 -> 0; isf >= 60 -> 1; isf >= 40 -> 2; else -> 3 }
