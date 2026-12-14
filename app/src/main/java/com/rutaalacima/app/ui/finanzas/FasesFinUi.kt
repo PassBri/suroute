@@ -2,6 +2,7 @@ package com.rutaalacima.app.ui.finanzas
 
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MonitorHeart
+import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Balance
@@ -196,7 +197,7 @@ private fun herramientas(i: Int): List<Triple<Int, ImageVector, NivelCuentas>> =
         Triple(R.string.fuga_titulo, Icons.Filled.Search, NivelCuentas.FugasN), Triple(R.string.escudo_titulo, Icons.Filled.Shield, NivelCuentas.EscudoN))
     2 -> listOf(Triple(R.string.ff_b_hoy, Icons.Filled.Add, NivelCuentas.Dia(LocalDate.now())), Triple(R.string.es_titulo, Icons.Filled.Schedule, NivelCuentas.EsperaN))
     3 -> listOf(Triple(R.string.ff_b_deudas, Icons.Filled.CreditCard, NivelCuentas.DeudasN), Triple(R.string.p9_titulo, Icons.Filled.Route, NivelCuentas.Plan90N),
-        Triple(R.string.cu_patrimonio_titulo, Icons.Filled.SwapVert, NivelCuentas.PatrimonioN))
+        Triple(R.string.cu_patrimonio_titulo, Icons.Filled.SwapVert, NivelCuentas.PatrimonioN), Triple(R.string.ing_titulo, Icons.AutoMirrored.Filled.TrendingUp, NivelCuentas.IngresosN))
     4 -> listOf(Triple(R.string.ff_h_logradas, Icons.Filled.Savings, NivelCuentas.MetasN), Triple(R.string.hi_mis, Icons.Filled.Flag, NivelCuentas.HitosN))
     5 -> listOf(Triple(R.string.gr_titulo, Icons.Filled.ShowChart, NivelCuentas.GraficaN), Triple(R.string.ff_h_diag, Icons.Filled.MonitorHeart, NivelCuentas.SaludN(null)))
     else -> listOf(Triple(R.string.ff_h_proximo, Icons.Filled.Route, NivelCuentas.Plan90N))
@@ -223,7 +224,7 @@ fun faseDe(n: NivelCuentas): Int? = when (n) {
     is NivelCuentas.SaludN, NivelCuentas.IntelN -> 0
     NivelCuentas.FugasN, NivelCuentas.EscudoN, NivelCuentas.TopesN, NivelCuentas.MetasN, NivelCuentas.FijosN, is NivelCuentas.Mes -> 1
     NivelCuentas.EsperaN, is NivelCuentas.Dia -> 2
-    NivelCuentas.DeudasN, NivelCuentas.Plan90N, NivelCuentas.PatrimonioN -> 3
+    NivelCuentas.DeudasN, NivelCuentas.Plan90N, NivelCuentas.PatrimonioN, NivelCuentas.IngresosN -> 3
     NivelCuentas.HitosN -> 4
     NivelCuentas.GraficaN -> 5
     else -> null

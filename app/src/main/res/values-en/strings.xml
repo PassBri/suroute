@@ -4671,4 +4671,5 @@
     <string name="asc_ayuda">The same ten indicators as the SuRoute Index, counted 0 to 100 by how close each is to green: it moves with every small improvement.</string>
     <string name="intel_titulo">Financial intelligence</string>
     <string name="escudo_titulo">Protection shield</string>
+    <string name="ing_titulo">Your income path</string>
 </resources>

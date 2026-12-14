@@ -1,0 +1,92 @@
+{
+"t": "Dein Einkommensweg",
+"d": "Was deine Stunde wert ist, was du kannst und wie du daraus eine neue Einkommensquelle machst.",
+"ref": "Aus dem Buch Camino financiero: „El valor de tu tiempo“, „Descubriendo tus Talentos“, Kleinstunternehmen und „Plan de acción para aumentar tus ingresos“.",
+"vhT": "Was deine Stunde wert ist",
+"vhD": "Monatliches Arbeitseinkommen ÷ Arbeitsstunden im Monat.",
+"vhHoras": "Arbeitsstunden pro Woche",
+"vhIng": "Dein monatliches Arbeitseinkommen (letzte 12 Monate): {x}",
+"vhRes": "Deine Stunde ist {v} wert.",
+"vhSin": "Trag deine Einnahmen ein, um den Wert deiner Stunde zu berechnen.",
+"vhMeta": "Wie viel soll deine Stunde wert sein?",
+"vhMetaRes": "Mit {v} pro Stunde würdest du {m} im Monat verdienen: {d} mehr als heute.",
+"vhPor": "Um das zu rechtfertigen: Lerne gefragte Fähigkeiten, such besser bezahlte Arbeit oder Kunden und gib Aufgaben mit wenig Wert ab oder streich sie.",
+"invT": "Deine Fähigkeiten-Inventur",
+"invD": "Antworte in Ruhe. Hier liegt der Samen deines neuen Einkommens.",
+"grupos": [
+"Technische Fähigkeiten: was du mit deinen Händen machst",
+"Soziale Fähigkeiten: wie du mit anderen umgehst",
+"Besonderes Wissen: was du besser weißt als die meisten"
+],
+"preguntas": [
+[
+"Was kannst du mit deinen Händen?",
+"Welche Maschinen oder Werkzeuge beherrschst du?",
+"Welche Abläufe kennst du gut und könntest du in einem Geschäft oder Job anwenden?"
+],
+[
+"Kannst du anderen Dinge gut erklären?",
+"Fällt es dir leicht, andere zu überzeugen oder zu motivieren?",
+"Kannst du zuhören und beraten?"
+],
+[
+"Was hast du in Jobs oder im Studium gelernt?",
+"Was kannst du besser als die meisten?",
+"Was sollst du oft beibringen oder erklären?"
+]
+],
+"mapaT": "Deine Einkommenskarte",
+"mapaD": "Woher dein Geld heute kommt (letzte 12 Monate).",
+"activo": "Hängt von deiner Zeit ab",
+"pasivo": "Kommt auch, wenn du nicht arbeitest",
+"mapaSin": "Trag deine Einnahmen ein, um zu sehen, woher dein Geld kommt.",
+"mapaUna": "Alles hängt an einer Quelle: Das Buch rät, nicht von einer einzigen Ernte abzuhängen.",
+"negT": "Drei Wege zu einem Kleinstunternehmen",
+"negD": "Du brauchst kein großes Kapital: Fang mit dem an, was du hast, und wachse Schritt für Schritt.",
+"neg": [
+[
+"Verarbeitung",
+"Du schaffst Wert aus Rohstoffen.",
+"Essen, Nähen oder Änderungen, Gerätereparatur, Kunsthandwerk."
+],
+[
+"Dienstleistung",
+"Du verkaufst deine Zeit und dein Können.",
+"Spezialreinigung, Körperpflege, Nachhilfe, technische Dienste."
+],
+[
+"Vermittlung",
+"Du verdienst, indem du die, die haben, mit denen verbindest, die brauchen.",
+"Gebrauchtwarenhandel, lokaler Vertrieb, Veranstaltungen, Produktvertretung."
+]
+],
+"idea": "Meine Idee für ein Zusatzeinkommen",
+"ideaPh": "Samstags Mathe-Nachhilfe für Oberstufenschüler",
+"guardar": "Speichern",
+"guardado": "Gespeichert",
+"planT": "Plan für mehr Einkommen",
+"planD": "Vier Phasen in 90 Tagen. Hak jeden Schritt ab, wenn du ihn gemacht hast.",
+"hechos": "{n} von 12 erledigt",
+"fases": [
+"Wochen 1 und 2: Bestandsaufnahme",
+"Wochen 3 und 4: Vorbereitung",
+"Monat 2: Umsetzung",
+"Monat 3: Wachstum"
+],
+"pasos": [
+"Mach deine Fähigkeiten-Inventur",
+"Beobachte, welche Bedürfnisse es in deinem Umfeld gibt",
+"Prüfe deine Werkzeuge, Kontakte und dein Wissen",
+"Wähle die beste Gelegenheit für dein Talent und deine Mittel",
+"Leg fest, was du machst, was du verlangst und wie du es anbietest",
+"Besorg dir die Werkzeuge für den Start",
+"Starte deine Idee im Kleinen",
+"Miss, was funktioniert und was nicht",
+"Passe Preise, Angebot oder Produkte an",
+"Wachse nach und nach, mit Ordnung",
+"Investiere einen Teil der Gewinne neu",
+"Organisiere oder automatisiere, was sich wiederholt"
+],
+"resumen": "Deine Stunde ist {v} wert",
+"resumenSin": "Der Wert deiner Stunde und dein Einkommensplan"
+}

@@ -1,0 +1,92 @@
+{
+"t": "Votre chemin de revenus",
+"d": "Ce que vaut votre heure, ce que vous savez faire et comment en faire une nouvelle source de revenus.",
+"ref": "Du livre Camino financiero : « El valor de tu tiempo », « Descubriendo tus Talentos », micro-entreprises et « Plan de acción para aumentar tus ingresos ».",
+"vhT": "La valeur de votre heure",
+"vhD": "Revenu du travail par mois ÷ heures travaillées par mois.",
+"vhHoras": "Heures travaillées par semaine",
+"vhIng": "Votre revenu du travail par mois (12 derniers mois) : {x}",
+"vhRes": "Votre heure vaut {v}.",
+"vhSin": "Notez vos revenus pour calculer la valeur de votre heure.",
+"vhMeta": "Combien voulez-vous que vaille votre heure ?",
+"vhMetaRes": "À {v} de l'heure, vous gagneriez {m} par mois : {d} de plus qu'aujourd'hui.",
+"vhPor": "Pour le justifier : apprenez des compétences recherchées, cherchez des emplois ou des clients mieux payés et déléguez ou supprimez les tâches à faible valeur.",
+"invT": "Votre inventaire de compétences",
+"invD": "Répondez tranquillement. Voici la graine de vos nouveaux revenus.",
+"grupos": [
+"Compétences techniques : ce que vous faites de vos mains",
+"Compétences relationnelles : comment vous êtes avec les autres",
+"Connaissances particulières : ce que vous savez mieux que la moyenne"
+],
+"preguntas": [
+[
+"Que savez-vous faire de vos mains ?",
+"Quelles machines ou quels outils maîtrisez-vous ?",
+"Quels procédés connaissez-vous bien et pourriez-vous appliquer dans une activité ou un emploi ?"
+],
+[
+"Savez-vous bien expliquer les choses ?",
+"Vous est-il facile de convaincre ou de motiver ?",
+"Savez-vous écouter et conseiller ?"
+],
+[
+"Qu'avez-vous appris dans vos emplois ou vos études ?",
+"Que faites-vous mieux que la plupart des gens ?",
+"Que vous demande-t-on souvent d'enseigner ou d'expliquer ?"
+]
+],
+"mapaT": "Votre carte des revenus",
+"mapaD": "D'où vient votre argent aujourd'hui (12 derniers mois).",
+"activo": "Dépend de votre temps",
+"pasivo": "Arrive même sans travailler",
+"mapaSin": "Notez vos revenus pour voir d'où vient votre argent.",
+"mapaUna": "Tout dépend d'une seule source : le livre recommande de ne pas dépendre d'une seule récolte.",
+"negT": "Trois chemins vers une micro-entreprise",
+"negD": "Pas besoin d'un gros capital : commencez avec ce que vous avez et grandissez pas à pas.",
+"neg": [
+[
+"Transformation",
+"Vous créez de la valeur à partir de matières premières.",
+"Cuisine, couture ou retouches, réparation d'appareils, artisanat."
+],
+[
+"Service",
+"Vous vendez votre temps et votre savoir-faire.",
+"Nettoyage spécialisé, soins personnels, cours particuliers, services techniques."
+],
+[
+"Intermédiation",
+"Vous gagnez en reliant ceux qui ont à ceux qui ont besoin.",
+"Achat-vente d'occasion, distribution locale, événements, représentation de produits."
+]
+],
+"idea": "Mon idée de revenu complémentaire",
+"ideaPh": "Cours de maths le samedi pour lycéens",
+"guardar": "Enregistrer",
+"guardado": "Enregistré",
+"planT": "Plan pour augmenter vos revenus",
+"planD": "Quatre phases en 90 jours. Cochez chaque étape une fois faite.",
+"hechos": "{n} sur 12 faits",
+"fases": [
+"Semaines 1 et 2 : diagnostic",
+"Semaines 3 et 4 : préparation",
+"Mois 2 : mise en œuvre",
+"Mois 3 : croissance"
+],
+"pasos": [
+"Faites votre inventaire de compétences",
+"Observez les besoins autour de vous",
+"Passez en revue vos outils, contacts et connaissances",
+"Choisissez la meilleure opportunité selon votre talent et vos ressources",
+"Définissez ce que vous ferez, combien vous facturerez et comment vous le proposerez",
+"Procurez-vous les outils pour démarrer",
+"Lancez votre idée à petite échelle",
+"Mesurez ce qui marche et ce qui ne marche pas",
+"Ajustez prix, offre ou produits",
+"Grandissez peu à peu, avec ordre",
+"Réinvestissez une partie des gains",
+"Organisez ou automatisez ce qui se répète"
+],
+"resumen": "Votre heure vaut {v}",
+"resumenSin": "La valeur de votre heure et votre plan de revenus"
+}

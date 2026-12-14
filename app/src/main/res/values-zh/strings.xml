@@ -4671,4 +4671,5 @@
     <string name="asc_ayuda">与 SuRoute 指数相同的十项指标，按接近绿色的程度计 0 到 100 分：每一点改进都会让它变化。</string>
     <string name="intel_titulo">财务智慧</string>
     <string name="escudo_titulo">财务防护盾</string>
+    <string name="ing_titulo">你的收入之路</string>
 </resources>

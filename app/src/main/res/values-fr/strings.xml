@@ -4671,4 +4671,5 @@
     <string name="asc_ayuda">Les mêmes dix indicateurs que l\'indice SuRoute, comptés de 0 à 100 selon leur proximité du vert : il bouge à chaque petite amélioration.</string>
     <string name="intel_titulo">Intelligence financière</string>
     <string name="escudo_titulo">Bouclier de protection</string>
+    <string name="ing_titulo">Votre chemin de revenus</string>
 </resources>

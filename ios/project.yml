@@ -67,6 +67,10 @@ targets:
       - path: ../app/src/main/assets/cargas
         type: folder
         buildPhase: resources
+      # Tu camino de ingresos en 12 idiomas (los mismos de Android)
+      - path: ../app/src/main/assets/ingresos
+        type: folder
+        buildPhase: resources
     configFiles:
       Debug: Config/SuRoute.xcconfig
       Release: Config/SuRoute.xcconfig

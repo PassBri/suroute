@@ -70,6 +70,11 @@ struct EntradasFinanzas: View {
                     Entrada(icono: "chart.line.uptrend.xyaxis", titulo: L("p9_titulo"), sub: p9.map { L("p9_hechas", Plan90.hechas($0), $0.acciones.count) } ?? L("p9_sub"), color: Tema.fase(3))
                 }
                 Divider()
+                NavigationLink { IngresosVista() } label: {
+                    let ie = Ingresos.estado(a)
+                    Entrada(icono: "briefcase", titulo: L("ing_titulo"), sub: ie.vh > 0 ? Ingresos.s("resumen", ["v": Plata.texto(ie.vh.rounded())]) : Ingresos.s("resumenSin"), color: Tema.fase(3))
+                }
+                Divider()
                 NavigationLink { PatrimonioVista() } label: {
                     let neto = activos.reduce(0) { $0 + $1.valor } + (Patrimonio.libroSuma(activos) ? Movs.construido() : 0) - deudas.reduce(0) { $0 + $1.actual }
                     Entrada(icono: "building.columns", titulo: L("cu_patrimonio_titulo"), sub: L("cu_c_neto") + " " + Plata.texto(neto), color: Tema.fase(3))

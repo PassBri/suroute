@@ -1,0 +1,92 @@
+{
+"t": "Your income path",
+"d": "What your hour is worth, what you know how to do and how to turn it into a new source of income.",
+"ref": "From the book Camino financiero: «El valor de tu tiempo», «Descubriendo tus Talentos», micro-businesses and «Plan de acción para aumentar tus ingresos».",
+"vhT": "What your hour is worth",
+"vhD": "Monthly work income ÷ hours worked per month.",
+"vhHoras": "Hours you work per week",
+"vhIng": "Your monthly work income (last 12 months): {x}",
+"vhRes": "Your hour is worth {v}.",
+"vhSin": "Record your income to calculate what your hour is worth.",
+"vhMeta": "How much do you want your hour to be worth?",
+"vhMetaRes": "At {v} an hour you'd earn {m} a month: {d} more than today.",
+"vhPor": "To justify it: learn skills that raise your demand, look for jobs or clients that pay better, and delegate or drop low-value tasks.",
+"invT": "Your skills inventory",
+"invD": "Take your time answering. This is the seed of your new income.",
+"grupos": [
+"Technical skills: what you do with your hands",
+"Social skills: how you relate to others",
+"Special knowledge: what you know better than average"
+],
+"preguntas": [
+[
+"What can you do with your hands?",
+"What machines or tools have you mastered?",
+"What processes do you know well that you could apply in a business or job?"
+],
+[
+"Are you good at explaining things to others?",
+"Do you find it easy to persuade or motivate people?",
+"Do you know how to listen and give advice?"
+],
+[
+"What have you learned in your jobs or studies?",
+"What do you do better than most people?",
+"What are you often asked to teach or explain?"
+]
+],
+"mapaT": "Your income map",
+"mapaD": "Where your money comes from today (last 12 months).",
+"activo": "Depends on your time",
+"pasivo": "Comes in even when you don't work",
+"mapaSin": "Record your income to see where your money comes from.",
+"mapaUna": "Everything depends on a single source: the book recommends not relying on a single harvest.",
+"negT": "Three paths to a micro-business",
+"negD": "You don't need big capital: start with what you have and grow step by step.",
+"neg": [
+[
+"Transformation",
+"You create value from raw materials.",
+"Food, sewing or clothing repair, appliance repair, crafts."
+],
+[
+"Service",
+"You sell your time and your skill.",
+"Specialized cleaning, personal care, private lessons, technical services."
+],
+[
+"Intermediation",
+"You earn by connecting those who have with those who need.",
+"Second-hand buying and selling, local distribution, events, product representation."
+]
+],
+"idea": "My extra income idea",
+"ideaPh": "Math lessons on Saturdays for high school students",
+"guardar": "Save",
+"guardado": "Saved",
+"planT": "Plan to increase your income",
+"planD": "Four phases in 90 days. Check each step when you do it.",
+"hechos": "{n} of 12 done",
+"fases": [
+"Weeks 1 and 2: diagnosis",
+"Weeks 3 and 4: preparation",
+"Month 2: implementation",
+"Month 3: growth"
+],
+"pasos": [
+"Do your skills inventory",
+"Notice what needs exist around you",
+"Review your tools, contacts and knowledge",
+"Choose the best opportunity for your talent and resources",
+"Define what you'll do, how much you'll charge and how you'll offer it",
+"Get the tools to start",
+"Launch your idea on a small scale",
+"Measure what works and what doesn't",
+"Adjust prices, how you offer it or products",
+"Grow little by little, in order",
+"Reinvest part of the profits",
+"Organize or automate what repeats"
+],
+"resumen": "Your hour is worth {v}",
+"resumenSin": "What your hour is worth and your income plan"
+}

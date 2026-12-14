@@ -1,0 +1,92 @@
+{
+"t": "Il tuo cammino di reddito",
+"d": "Quanto vale la tua ora, cosa sai fare e come trasformarlo in una nuova fonte di reddito.",
+"ref": "Dal libro Camino financiero: «El valor de tu tiempo», «Descubriendo tus Talentos», micro-attività e «Plan de acción para aumentar tus ingresos».",
+"vhT": "Il valore della tua ora",
+"vhD": "Reddito da lavoro al mese ÷ ore lavorate al mese.",
+"vhHoras": "Ore che lavori a settimana",
+"vhIng": "Il tuo reddito da lavoro al mese (ultimi 12 mesi): {x}",
+"vhRes": "La tua ora vale {v}.",
+"vhSin": "Registra le entrate per calcolare il valore della tua ora.",
+"vhMeta": "Quanto vuoi che valga la tua ora?",
+"vhMetaRes": "A {v} l'ora guadagneresti {m} al mese: {d} più di oggi.",
+"vhPor": "Per giustificarlo: impara competenze richieste, cerca lavori o clienti che pagano meglio e delega o elimina le attività di poco valore.",
+"invT": "Il tuo inventario di competenze",
+"invD": "Rispondi con calma. Qui c'è il seme del tuo nuovo reddito.",
+"grupos": [
+"Competenze tecniche: ciò che fai con le mani",
+"Competenze sociali: come ti relazioni",
+"Conoscenze speciali: ciò che sai meglio della media"
+],
+"preguntas": [
+[
+"Cosa sai fare con le mani?",
+"Quali macchine o attrezzi padroneggi?",
+"Quali processi conosci bene e potresti applicare in un'attività o un lavoro?"
+],
+[
+"Sei bravo a spiegare le cose agli altri?",
+"Ti viene facile convincere o motivare le persone?",
+"Sai ascoltare e consigliare?"
+],
+[
+"Cosa hai imparato nei tuoi lavori o studi?",
+"Cosa sai fare meglio della maggior parte delle persone?",
+"Cosa ti chiedono spesso di insegnare o spiegare?"
+]
+],
+"mapaT": "La tua mappa del reddito",
+"mapaD": "Da dove arrivano oggi i tuoi soldi (ultimi 12 mesi).",
+"activo": "Dipende dal tuo tempo",
+"pasivo": "Arriva anche se non lavori",
+"mapaSin": "Registra le entrate per vedere da dove arrivano i tuoi soldi.",
+"mapaUna": "Tutto dipende da una sola fonte: il libro consiglia di non dipendere da un solo raccolto.",
+"negT": "Tre strade per una micro-attività",
+"negD": "Non serve un grande capitale: inizia con ciò che hai e cresci passo dopo passo.",
+"neg": [
+[
+"Trasformazione",
+"Crei valore a partire da materie prime.",
+"Cibo, sartoria o riparazioni di abiti, riparazione di apparecchi, artigianato."
+],
+[
+"Servizio",
+"Vendi il tuo tempo e la tua abilità.",
+"Pulizie specializzate, cura della persona, lezioni private, servizi tecnici."
+],
+[
+"Intermediazione",
+"Guadagni mettendo in contatto chi ha con chi ha bisogno.",
+"Compravendita dell'usato, distribuzione locale, eventi, rappresentanza di prodotti."
+]
+],
+"idea": "La mia idea di reddito extra",
+"ideaPh": "Lezioni di matematica il sabato per studenti delle superiori",
+"guardar": "Salva",
+"guardado": "Salvato",
+"planT": "Piano per aumentare il tuo reddito",
+"planD": "Quattro fasi in 90 giorni. Segna ogni passo quando lo fai.",
+"hechos": "{n} su 12 fatti",
+"fases": [
+"Settimane 1 e 2: diagnosi",
+"Settimane 3 e 4: preparazione",
+"Mese 2: attuazione",
+"Mese 3: crescita"
+],
+"pasos": [
+"Fai il tuo inventario di competenze",
+"Osserva quali bisogni ci sono intorno a te",
+"Rivedi i tuoi attrezzi, contatti e conoscenze",
+"Scegli l'opportunità migliore per il tuo talento e le tue risorse",
+"Definisci cosa farai, quanto chiederai e come lo offrirai",
+"Procurati gli strumenti per iniziare",
+"Lancia la tua idea su piccola scala",
+"Misura cosa funziona e cosa no",
+"Correggi prezzi, modo di offrirlo o prodotti",
+"Cresci a poco a poco, con ordine",
+"Reinvesti parte dei guadagni",
+"Organizza o automatizza ciò che si ripete"
+],
+"resumen": "La tua ora vale {v}",
+"resumenSin": "Il valore della tua ora e il tuo piano di reddito"
+}

@@ -4680,4 +4680,5 @@
     <string name="asc_ayuda">Los mismos diez indicadores del Índice SuRoute, contados de 0 a 100 según qué tan cerca está cada uno del verde: se mueve con cada mejora pequeña.</string>
     <string name="intel_titulo">Inteligencia financiera</string>
     <string name="escudo_titulo">Escudo de protección</string>
+    <string name="ing_titulo">Tu camino de ingresos</string>
 </resources>

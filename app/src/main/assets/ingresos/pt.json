@@ -1,0 +1,92 @@
+{
+"t": "Seu caminho de renda",
+"d": "Quanto vale sua hora, o que você sabe fazer e como transformar isso numa nova fonte de renda.",
+"ref": "Do livro Camino financiero: «El valor de tu tiempo», «Descubriendo tus Talentos», micronegócios e «Plan de acción para aumentar tus ingresos».",
+"vhT": "O valor da sua hora",
+"vhD": "Renda do trabalho por mês ÷ horas trabalhadas por mês.",
+"vhHoras": "Horas que você trabalha por semana",
+"vhIng": "Sua renda de trabalho por mês (últimos 12 meses): {x}",
+"vhRes": "Sua hora vale {v}.",
+"vhSin": "Registre suas receitas para calcular o valor da sua hora.",
+"vhMeta": "Quanto você quer que valha sua hora?",
+"vhMetaRes": "A {v} por hora você ganharia {m} por mês: {d} a mais que hoje.",
+"vhPor": "Para justificar: aprenda habilidades que aumentem sua procura, busque trabalhos ou clientes que paguem melhor e delegue ou elimine tarefas de baixo valor.",
+"invT": "Seu inventário de habilidades",
+"invD": "Responda com calma. Aqui está a semente da sua nova renda.",
+"grupos": [
+"Habilidades técnicas: o que você faz com as mãos",
+"Habilidades sociais: como você se relaciona",
+"Conhecimentos especiais: o que você sabe melhor que a média"
+],
+"preguntas": [
+[
+"O que você sabe fazer com as mãos?",
+"Que máquinas ou ferramentas você domina?",
+"Que processos você conhece bem e pode aplicar num negócio ou trabalho?"
+],
+[
+"Você é bom em explicar coisas para os outros?",
+"É fácil para você convencer ou motivar as pessoas?",
+"Você sabe ouvir e aconselhar?"
+],
+[
+"O que você aprendeu nos seus trabalhos ou estudos?",
+"O que você faz melhor que a maioria?",
+"O que costumam pedir que você ensine ou explique?"
+]
+],
+"mapaT": "Seu mapa de renda",
+"mapaD": "De onde vem hoje seu dinheiro (últimos 12 meses).",
+"activo": "Depende do seu tempo",
+"pasivo": "Chega mesmo sem você trabalhar",
+"mapaSin": "Registre suas receitas para ver de onde vem seu dinheiro.",
+"mapaUna": "Tudo depende de uma única fonte: o livro recomenda não depender de uma só colheita.",
+"negT": "Três caminhos para um micronegócio",
+"negD": "Você não precisa de muito capital: comece com o que tem e cresça passo a passo.",
+"neg": [
+[
+"Transformação",
+"Você cria valor a partir de matérias-primas.",
+"Comida, costura ou conserto de roupa, conserto de aparelhos, artesanato."
+],
+[
+"Serviço",
+"Você vende seu tempo e sua habilidade.",
+"Limpeza especializada, cuidados pessoais, aulas particulares, serviços técnicos."
+],
+[
+"Intermediação",
+"Você ganha conectando quem tem com quem precisa.",
+"Compra e venda de usados, distribuição local, eventos, representação de produtos."
+]
+],
+"idea": "Minha ideia de renda extra",
+"ideaPh": "Aulas de matemática aos sábados para alunos do ensino médio",
+"guardar": "Salvar",
+"guardado": "Salvo",
+"planT": "Plano para aumentar sua renda",
+"planD": "Quatro fases em 90 dias. Marque cada passo quando fizer.",
+"hechos": "{n} de 12 feitos",
+"fases": [
+"Semanas 1 e 2: diagnóstico",
+"Semanas 3 e 4: preparação",
+"Mês 2: implementação",
+"Mês 3: crescimento"
+],
+"pasos": [
+"Faça seu inventário de habilidades",
+"Observe que necessidades existem ao seu redor",
+"Revise suas ferramentas, contatos e conhecimentos",
+"Escolha a melhor oportunidade segundo seu talento e seus recursos",
+"Defina o que fará, quanto cobrará e como vai oferecer",
+"Consiga as ferramentas para começar",
+"Lance sua ideia em pequena escala",
+"Meça o que funciona e o que não",
+"Ajuste preços, formas de oferecer ou produtos",
+"Cresça aos poucos, com ordem",
+"Reinvista parte dos lucros",
+"Organize ou automatize o que se repete"
+],
+"resumen": "Sua hora vale {v}",
+"resumenSin": "O valor da sua hora e seu plano de renda"
+}

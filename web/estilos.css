@@ -7839,3 +7839,14 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .esc-ver.alerta { color: var(--burdeos); }
 .esc-auxd summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .car-lista .sem { min-width: 0; white-space: nowrap; }
+
+/* Tu camino de ingresos (libro Camino financiero) */
+.ing-hora { margin: 0; font-family: var(--font-titulo); font-size: 22px; color: var(--burdeos); font-variant-numeric: tabular-nums; }
+.ing-mapa { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ing-mapa li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.ing-mapa b { font-weight: 600; } .ing-mapa small { display: block; color: var(--tinta-suave); font-size: 12px; }
+.ing-barra { height: 8px; border-radius: 4px; background: var(--linea); overflow: hidden; }
+.ing-barra i { display: block; height: 100%; background: var(--oro); border-radius: 4px; } .ing-barra i.pas { background: #2F7D4F; }
+.ing-v { text-align: right; font-variant-numeric: tabular-nums; } .ing-v small { font-weight: 400; }
+@media (max-width: 560px) { .ing-mapa li { grid-template-columns: 1fr auto; } .ing-barra { grid-column: 1 / -1; grid-row: 2; } }
+.ing-neg { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }

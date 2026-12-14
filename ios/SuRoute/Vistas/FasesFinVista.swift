@@ -149,6 +149,7 @@ struct FasesFinVista: View {
                 enlace("ff_b_deudas", "creditcard", c, ahora, principal: true) { DeudasVista() }
                 enlace("p9_titulo", "point.topleft.down.curvedto.point.bottomright.up", c, ahora) { Plan90Vista() }
                 enlace("cu_patrimonio_titulo", "arrow.up.arrow.down", c, ahora) { PatrimonioVista() }
+                enlace("ing_titulo", "briefcase", c, ahora) { IngresosVista() }
             case 4:
                 enlace("ff_h_logradas", "banknote", c, ahora, principal: true) { MetasFinVista() }
             case 5:
