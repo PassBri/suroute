@@ -1,0 +1,302 @@
+{
+"t": "财务智慧",
+"d": "你知道什么、你做了什么，以及你如何用钱做决定。不评判：这是你起点的一张照片。",
+"pt": "Base financiera 测验",
+"pd": "十二道题：九道关于你知道什么，三道关于你做了什么。不要查资料作答；没有人会看到你的答案。读完这本书（或三个月后）再做一次，看看你爬升了多少。",
+"nota": "教育工具，并非经过科学验证的量表。它不衡量你的智力，也不衡量你作为人的价值。",
+"p1": "第一部分：你知道什么",
+"p2": "第二部分：你做了什么",
+"si": "是",
+"no": "否",
+"nose": "不知道",
+"calificar": "查看我的分数",
+"empezar": "开始测验",
+"repetir": "再做一次",
+"inicial": "首次测验",
+"final": "重测",
+"res": "{n} / 12",
+"b0": "你在起点：Base financiera 这本书正是为你写的。",
+"b1": "你有基础，但需要整理。",
+"b2": "你的基础很稳：再打磨一下，就可以读下一本书了。",
+"sabes": "你知道的：{n} / 9",
+"haces": "你做到的：{n} / 3",
+"avance": "比首次测验提高了 {n}。",
+"igual": "与首次测验相同。",
+"bajo": "比首次测验少 {n}：复习下面的章节。",
+"correcta": "正确",
+"incorrecta": "正确答案：{r}",
+"q": [
+"假设你的储蓄账户里有 100 美元，年利率为 2%。如果五年不动这笔钱，你认为会有多少？",
+"假设你的储蓄账户年利率为 1%，通货膨胀率为每年 2%。一年后，用这个账户里的钱你能买到……",
+"对还是错？「只买一家公司的股票，通常比股票基金的回报更稳妥。」",
+"在哥伦比亚领取 2026 年最低工资（$1,750,905）并有交通补贴的人，每月实际到账多少？",
+"下列哪项支出是必要且可变的？",
+"你的储蓄账户有 $2,000,000，还有一笔 $3,000,000 的定期存款，欠债 $4,000,000。你的净资产是多少？",
+"按照 Base financiera 的说法，只用来上班的摩托车是……",
+"「蚂蚁支出」是……",
+"每月收取 15% 的「gota a gota」高利贷，与哥伦比亚 2026 年 12 月消费贷款高利贷上限（年实际利率 29.27%）相比……"
+],
+"o": [
+[
+"多于 102 美元。",
+"正好 102 美元。",
+"少于 102 美元。"
+],
+[
+"比今天多。",
+"和今天一样。",
+"比今天少。"
+],
+[
+"对。",
+"错。"
+],
+[
+"$1,750,905。",
+"$1,859,928。",
+"$2,000,000。"
+],
+[
+"房租。",
+"日常采购（食品杂货）。",
+"一个你不用的订阅。"
+],
+[
+"$9,000,000。",
+"$1,000,000。",
+"− $4,000,000。"
+],
+[
+"负债：每月都要花钱加油、保养，还会折旧。",
+"资产，因为可以卖掉。",
+"收入。"
+],
+[
+"一笔小而重复的支出，累积起来在一个月里很重。",
+"任何不必要的支出，不论大小。",
+"只有低收入者才有的支出。"
+],
+[
+"更便宜。",
+"差不多。",
+"贵得多。"
+]
+],
+"x": [
+"有利息，钱会增长：年利率 2%，五年后会超过 102 美元，因为利息也会生利息。",
+"如果物价涨得比你的钱快，同样的钱就买得更少。",
+"错：把钱都放在一家公司比分散到许多公司风险更大。",
+"$1,750,905 减去 8% 的医疗和养老金，加上 $249,095 的交通补贴。",
+"食品杂货是必要的，而且每个月都不同。",
+"净资产 = 资产 − 负债：$2,000,000 + $3,000,000 − $4,000,000 = $1,000,000。",
+"如果只用来代步，它是负债；如果用它赚钱（送货、载客），它就变成资产。",
+"小、重复、几乎看不见：一个月累积起来很重。",
+"每月 15% 约等于年实际利率 435%，几乎是高利贷上限的十五倍。"
+],
+"h": [
+"你知道（误差约 $20,000 以内）上周花了多少钱吗？",
+"你是否在日常用钱之外，单独存有至少够家里一个月基本开销的钱？",
+"你知道所有债务每月的还款合计是多少吗？包括商店分期和向家人借的钱。"
+],
+"ct": "帮你做决定的计算器",
+"cd": "购买或签字之前，先算一算。",
+"hT": "这要花你几个小时的工作？",
+"hPrecio": "价格",
+"hIng": "每月到手收入（税后）",
+"hHoras": "每周工作小时数",
+"hRes": "这要花你 {h} 小时的工作：{d} 个 8 小时工作日。",
+"hNota": "你的一小时值 {v}。",
+"cT": "贷款的真实成本",
+"cMonto": "借款金额",
+"cCuota": "每月还款额",
+"cN": "还款期数",
+"cRes": "利率：月利率 {m}%，即年实际利率 {ea}%。你总共支付 {tot}，其中利息 {int}。",
+"cUsura": "高于高利贷上限（年实际 {u}%）：违法或属于非正规借贷。不要借。",
+"cCaro": "高于年实际 20%：找更便宜的选择。",
+"cOk": "在健康范围内（年实际 20% 或以下）。",
+"iT": "复利",
+"iInicial": "初始储蓄",
+"iMensual": "每月存入",
+"iTasa": "年实际收益率（%）",
+"iAnios": "年数",
+"iRes": "最终你会有 {f}：你存入 {a}，利息增加了 {i}。",
+"fT": "通货膨胀：你的钱明天值多少",
+"fMonto": "今天的钱",
+"fInfl": "年通胀率（%）",
+"fAnios": "年数",
+"fRes": "{n} 年后，{m} 只能买到今天 {r} 能买的东西。要不吃亏，你需要有 {x}。",
+"kT": "一次付清还是分期？",
+"kPrecio": "一次付清价格",
+"kCuota": "每期金额",
+"kN": "按月分期数",
+"kRes": "分期共付 {tot}：比一次付清多 {s}（多 {p}%）。隐含利率：年实际 {ea}%。",
+"kIgual": "分期与一次付清金额相同：没有隐藏利息。",
+"rT": "你的阅读路线",
+"rD": "根据你的数据和测验，现在最适合你读的 Ruta a la Cima Financiera 系列内容。",
+"rDim": "因为你最弱的维度是「{d}」。",
+"rNivel": "根据你在山上的层级：{n}。",
+"rPrueba": "因为测验第 {n} 题。",
+"rHab": "因为你在测验中对这一题回答了「否」：{h}",
+"rVacio": "至少记录一个月的收入和支出，或完成测验，你的路线就会出现在这里。",
+"ok": [
+0,
+2,
+1,
+1,
+1,
+1,
+0,
+0,
+2
+],
+"ref": [
+[
+"Base financiera",
+"Los tres caminos del dinero"
+],
+[
+"Base financiera",
+"El dinero como almacén de valor"
+],
+[
+"Base financiera",
+"Ejemplo de diversificación: La mochila del senderista financiero"
+],
+[
+"Base financiera",
+"El flujo del dinero: Entradas y salidas"
+],
+[
+"Base financiera",
+"Categorías de gastos: La carga en tu mochila"
+],
+[
+"Base financiera",
+"Equipo financiero de alta montaña"
+],
+[
+"Base financiera",
+"Pasivos que pueden parecer activos (pero no lo son)"
+],
+[
+"Base financiera",
+"Identificación de gastos hormiga"
+],
+[
+"Base financiera",
+"Uso inteligente de la deuda"
+]
+],
+"ruta": {
+"gastar": [
+[
+"Base financiera",
+"Creación de presupuesto básico"
+],
+[
+"Cargas financieras",
+"Identificando Gastos Hormiga"
+]
+],
+"ahorrar": [
+[
+"Camino financiero",
+"El arte del ahorro"
+],
+[
+"Camino financiero",
+"El Fondo de Emergencia: Tu Refugio en la Tormenta"
+]
+],
+"deber": [
+[
+"Cargas financieras",
+"Dos Caminos Probados para Eliminar Deudas"
+],
+[
+"Cargas financieras",
+"Evitando el Sobreendeudamiento: Señales de Alerta"
+]
+],
+"crecer": [
+[
+"Camino financiero",
+"La Multiplicación de tus Ingresos: Diversifica tu Fuente de Ganancias"
+],
+[
+"Brújula financiera",
+"Reinversión inteligente"
+]
+],
+"dar": [
+[
+"Base financiera",
+"Donar: El dinero como herramienta de impacto"
+],
+[
+"Brújula financiera",
+"Economía colaborativa: la fuerza de la unión"
+]
+],
+"n1": [
+[
+"Cima financiera",
+"Primeros auxilios financieros: Tu plan de supervivencia"
+],
+[
+"Ascenso financiero",
+"Montaña del desarrollo financiero"
+]
+],
+"n2": [
+[
+"Cima financiera",
+"Indicadores de salud financiera"
+],
+[
+"Cima financiera",
+"Tu Primer Paso: El Plan de 7 Días"
+]
+],
+"n3": [
+[
+"Ascenso financiero",
+"Indicadores de preparación para el ascenso"
+]
+],
+"n4": [
+[
+"Brújula financiera",
+"Pensar en retorno de inversión"
+],
+[
+"Base financiera",
+"¿Qué pasa si NO diversificas?"
+]
+],
+"n6": [
+[
+"Base financiera",
+"Crear un Legado: Planificación para el Futuro"
+]
+],
+"h0": [
+[
+"Base financiera",
+"Registro de gastos diarios"
+]
+],
+"h1": [
+[
+"Camino financiero",
+"El Fondo de Emergencia: Tu Refugio en la Tormenta"
+]
+],
+"h2": [
+[
+"Cargas financieras",
+"Método Cash Flow Index: Identificar la Deuda Más Peligrosa"
+]
+]
+}
+}

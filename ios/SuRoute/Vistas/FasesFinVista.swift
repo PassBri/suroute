@@ -132,7 +132,9 @@ struct FasesFinVista: View {
         let c = Tema.fase(i)
         Fluir(espacio: 8) {
             switch i {
-            case 0: enlace("ff_b_diag", "waveform.path.ecg", c, ahora, principal: true) { SaludFinVista() }
+            case 0:
+                enlace("ff_b_diag", "waveform.path.ecg", c, ahora, principal: true) { SaludFinVista() }
+                enlace("intel_titulo", "graduationcap", c, ahora) { InteligenciaVista() }
             case 1:
                 enlace("tpl_titulo", "scalemass", c, ahora, principal: true) { TopesPlanVista() }
                 enlace("mf_titulo", "banknote", c, ahora) { MetasFinVista() }

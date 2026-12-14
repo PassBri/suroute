@@ -1,0 +1,302 @@
+{
+"t": "Finanzielle Intelligenz",
+"d": "Was du weißt, was du tust und wie du mit deinem Geld entscheidest. Ohne Urteil: ein Foto deines Ausgangspunkts.",
+"pt": "Der Test zu Base financiera",
+"pd": "Zwölf Fragen: neun zu deinem Wissen und drei zu deinem Handeln. Antworte, ohne etwas nachzuschlagen; niemand sieht deine Antworten. Am Ende des Buches (oder in drei Monaten) wiederholst du ihn und siehst, wie weit du gestiegen bist.",
+"nota": "Lernwerkzeug, kein wissenschaftlich validiertes Instrument. Es misst weder deine Intelligenz noch deinen Wert als Mensch.",
+"p1": "Teil eins: was du weißt",
+"p2": "Teil zwei: was du tust",
+"si": "Ja",
+"no": "Nein",
+"nose": "Weiß nicht",
+"calificar": "Ergebnis ansehen",
+"empezar": "Test machen",
+"repetir": "Wiederholen",
+"inicial": "Erster Test",
+"final": "Wiederholung",
+"res": "{n} von 12",
+"b0": "Du stehst am Ausgangspunkt: Das Buch Base financiera ist für dich geschrieben.",
+"b1": "Du hast eine Basis, die Ordnung braucht.",
+"b2": "Deine Basis ist fest: Verfeinere sie und geh zu den nächsten Büchern.",
+"sabes": "Was du weißt: {n} von 9",
+"haces": "Was du tust: {n} von 3",
+"avance": "Du bist seit deinem ersten Test um {n} gestiegen.",
+"igual": "Gleich wie dein erster Test.",
+"bajo": "{n} weniger als dein erster Test: Lies die Kapitel unten noch einmal.",
+"correcta": "Richtig",
+"incorrecta": "Richtig war: {r}",
+"q": [
+"Angenommen, du hast 100 Dollar auf einem Sparkonto mit 2 % Zinsen pro Jahr. Wenn du das Geld fünf Jahre lang nicht anrührst, wie viel wirst du haben?",
+"Stell dir vor, dein Sparkonto bringt 1 % pro Jahr und die Inflation beträgt 2 % pro Jahr. In einem Jahr kannst du mit dem Geld auf diesem Konto…",
+"Richtig oder falsch? „Aktien eines einzigen Unternehmens bringen meist eine sicherere Rendite als ein Aktienfonds.“",
+"Eine Person in Kolumbien mit dem Mindestlohn 2026 (1.750.905 $) und Transportzuschuss – wie viel kommt jeden Monat auf ihrem Konto an?",
+"Welche dieser Ausgaben ist notwendig und variabel?",
+"Du hast 2.000.000 $ auf dem Sparkonto und 3.000.000 $ als Festgeld und schuldest 4.000.000 $. Wie hoch ist dein Nettovermögen?",
+"Laut Base financiera ist das Motorrad, mit dem du nur zur Arbeit fährst…",
+"Eine „Ameisenausgabe“ ist…",
+"Ein „gota a gota“-Kredit mit 15 % pro Monat ist im Vergleich zur kolumbianischen Wuchergrenze für Konsumkredite im Dezember 2026 (29,27 % effektiv pro Jahr)…"
+],
+"o": [
+[
+"Mehr als 102 Dollar.",
+"Genau 102 Dollar.",
+"Weniger als 102 Dollar."
+],
+[
+"mehr kaufen als heute.",
+"gleich viel kaufen wie heute.",
+"weniger kaufen als heute."
+],
+[
+"Richtig.",
+"Falsch."
+],
+[
+"1.750.905 $.",
+"1.859.928 $.",
+"2.000.000 $."
+],
+[
+"Die Miete.",
+"Der Lebensmitteleinkauf.",
+"Ein Abo, das du nicht nutzt."
+],
+[
+"9.000.000 $.",
+"1.000.000 $.",
+"− 4.000.000 $."
+],
+[
+"eine Verbindlichkeit: Jeden Monat kostet es Benzin, Wartung und Wertverlust.",
+"ein Vermögenswert, weil du es verkaufen kannst.",
+"ein Einkommen."
+],
+[
+"Eine kleine, wiederholte Ausgabe, die sich im Monat zu viel summiert.",
+"Jede unnötige Ausgabe, egal wie groß.",
+"Eine Ausgabe, die nur Menschen mit wenig Einkommen haben."
+],
+[
+"billiger.",
+"ähnlich.",
+"viel, viel teurer."
+]
+],
+"x": [
+"Mit Zinsen wächst Geld: Bei 2 % pro Jahr sind es nach fünf Jahren mehr als 102 Dollar, weil auch die Zinsen Zinsen bringen.",
+"Wenn die Preise schneller steigen als dein Geld, kaufst du mit demselben Geld weniger.",
+"Falsch: Alles in ein einziges Unternehmen zu stecken ist riskanter, als es auf viele zu verteilen.",
+"1.750.905 $ minus 8 % für Kranken- und Rentenversicherung, plus 249.095 $ Transportzuschuss.",
+"Lebensmittel sind notwendig und ändern sich von Monat zu Monat.",
+"Nettovermögen = Vermögen − Schulden: 2.000.000 $ + 3.000.000 $ − 4.000.000 $ = 1.000.000 $.",
+"Wenn du es nur zum Fahren nutzt, ist es eine Verbindlichkeit. Wenn du damit Geld verdienst (Lieferungen, Transport), wird es ein Vermögenswert.",
+"Klein, wiederholt und fast unsichtbar: Über den Monat summiert wiegt sie viel.",
+"15 % pro Monat sind etwa 435 % effektiv pro Jahr, fast das Fünfzehnfache der Wuchergrenze."
+],
+"h": [
+"Weißt du auf etwa 20.000 $ genau, wie viel du letzte Woche ausgegeben hast?",
+"Hast du, getrennt vom Alltagsgeld, mindestens so viel zurückgelegt, wie dein Haushalt in einem Monat für das Nötigste ausgibt?",
+"Weißt du, wie viel alle deine Schuldenraten pro Monat zusammen ausmachen, einschließlich Ratenkäufen und Krediten von der Familie?"
+],
+"ct": "Rechner zum Entscheiden",
+"cd": "Bevor du kaufst oder unterschreibst, rechne nach.",
+"hT": "Wie viele Arbeitsstunden kostet es?",
+"hPrecio": "Preis",
+"hIng": "Was dir im Monat bleibt (nach Steuern)",
+"hHoras": "Arbeitsstunden pro Woche",
+"hRes": "Es kostet dich {h} Arbeitsstunden: {d} Tage zu 8 Stunden.",
+"hNota": "Deine Stunde ist {v} wert.",
+"cT": "Echte Kosten eines Kredits",
+"cMonto": "Kreditbetrag",
+"cCuota": "Monatliche Rate",
+"cN": "Anzahl der Raten",
+"cRes": "Zinssatz: {m} % pro Monat, also {ea} % effektiv pro Jahr. Du zahlst insgesamt {tot}: {int} Zinsen.",
+"cUsura": "Er liegt über der Wuchergrenze ({u} % eff. p. a.): illegal oder ein informeller Kredit. Nimm ihn nicht.",
+"cCaro": "Er kostet mehr als 20 % eff. p. a.: Such eine günstigere Option.",
+"cOk": "Er liegt im gesunden Bereich (20 % eff. p. a. oder weniger).",
+"iT": "Zinseszins",
+"iInicial": "Startguthaben",
+"iMensual": "Monatliche Einzahlung",
+"iTasa": "Effektive Jahresrendite (%)",
+"iAnios": "Jahre",
+"iRes": "Am Ende hättest du {f}: Du hast {a} eingezahlt und die Zinsen haben {i} beigetragen.",
+"fT": "Inflation: Was dein Geld morgen wert ist",
+"fMonto": "Geld heute",
+"fInfl": "Jährliche Inflation (%)",
+"fAnios": "Jahre",
+"fRes": "In {n} Jahren kauft {m} so viel wie heute {r}. Um nichts zu verlieren, bräuchtest du {x}.",
+"kT": "Bar oder in Raten?",
+"kPrecio": "Barpreis",
+"kCuota": "Höhe jeder Rate",
+"kN": "Anzahl der Monatsraten",
+"kRes": "In Raten zahlst du {tot}: {s} mehr als bar ({p} % mehr). Impliziter Zinssatz: {ea} % effektiv pro Jahr.",
+"kIgual": "In Raten zahlst du dasselbe wie bar: keine versteckten Zinsen.",
+"rT": "Deine Leseroute",
+"rD": "Was du jetzt in der Reihe Ruta a la Cima Financiera lesen solltest, nach deinen Zahlen und deinem Test.",
+"rDim": "Weil deine schwächste Dimension „{d}“ ist.",
+"rNivel": "Wegen deiner Stufe auf dem Berg: {n}.",
+"rPrueba": "Wegen Frage {n} im Test.",
+"rHab": "Weil du im Test „nein“ geantwortet hast auf: {h}",
+"rVacio": "Trag mindestens einen Monat Einnahmen und Ausgaben ein oder mach den Test, dann erscheint hier deine Route.",
+"ok": [
+0,
+2,
+1,
+1,
+1,
+1,
+0,
+0,
+2
+],
+"ref": [
+[
+"Base financiera",
+"Los tres caminos del dinero"
+],
+[
+"Base financiera",
+"El dinero como almacén de valor"
+],
+[
+"Base financiera",
+"Ejemplo de diversificación: La mochila del senderista financiero"
+],
+[
+"Base financiera",
+"El flujo del dinero: Entradas y salidas"
+],
+[
+"Base financiera",
+"Categorías de gastos: La carga en tu mochila"
+],
+[
+"Base financiera",
+"Equipo financiero de alta montaña"
+],
+[
+"Base financiera",
+"Pasivos que pueden parecer activos (pero no lo son)"
+],
+[
+"Base financiera",
+"Identificación de gastos hormiga"
+],
+[
+"Base financiera",
+"Uso inteligente de la deuda"
+]
+],
+"ruta": {
+"gastar": [
+[
+"Base financiera",
+"Creación de presupuesto básico"
+],
+[
+"Cargas financieras",
+"Identificando Gastos Hormiga"
+]
+],
+"ahorrar": [
+[
+"Camino financiero",
+"El arte del ahorro"
+],
+[
+"Camino financiero",
+"El Fondo de Emergencia: Tu Refugio en la Tormenta"
+]
+],
+"deber": [
+[
+"Cargas financieras",
+"Dos Caminos Probados para Eliminar Deudas"
+],
+[
+"Cargas financieras",
+"Evitando el Sobreendeudamiento: Señales de Alerta"
+]
+],
+"crecer": [
+[
+"Camino financiero",
+"La Multiplicación de tus Ingresos: Diversifica tu Fuente de Ganancias"
+],
+[
+"Brújula financiera",
+"Reinversión inteligente"
+]
+],
+"dar": [
+[
+"Base financiera",
+"Donar: El dinero como herramienta de impacto"
+],
+[
+"Brújula financiera",
+"Economía colaborativa: la fuerza de la unión"
+]
+],
+"n1": [
+[
+"Cima financiera",
+"Primeros auxilios financieros: Tu plan de supervivencia"
+],
+[
+"Ascenso financiero",
+"Montaña del desarrollo financiero"
+]
+],
+"n2": [
+[
+"Cima financiera",
+"Indicadores de salud financiera"
+],
+[
+"Cima financiera",
+"Tu Primer Paso: El Plan de 7 Días"
+]
+],
+"n3": [
+[
+"Ascenso financiero",
+"Indicadores de preparación para el ascenso"
+]
+],
+"n4": [
+[
+"Brújula financiera",
+"Pensar en retorno de inversión"
+],
+[
+"Base financiera",
+"¿Qué pasa si NO diversificas?"
+]
+],
+"n6": [
+[
+"Base financiera",
+"Crear un Legado: Planificación para el Futuro"
+]
+],
+"h0": [
+[
+"Base financiera",
+"Registro de gastos diarios"
+]
+],
+"h1": [
+[
+"Camino financiero",
+"El Fondo de Emergencia: Tu Refugio en la Tormenta"
+]
+],
+"h2": [
+[
+"Cargas financieras",
+"Método Cash Flow Index: Identificar la Deuda Más Peligrosa"
+]
+]
+}
+}

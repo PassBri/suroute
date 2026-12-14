@@ -7778,3 +7778,37 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .mt-crit li.falta span { color: var(--tinta); } .mt-crit li.ok span { color: var(--tinta-suave); }
 .mt-decl { display: grid; gap: 6px; font-size: 13px; }
 @media (max-width: 640px) { .mt-escala li span { display: none; } }
+
+/* Inteligencia financiera: prueba de Base financiera, calculadoras y ruta de lectura */
+.intel-prueba h4 { margin: 14px 0 6px; font-family: var(--font-titulo); font-weight: 600; }
+.intel-q { border: 0; margin: 0 0 12px; padding: 0; }
+.intel-q legend { display: flex; gap: 8px; font-weight: 600; margin-bottom: 6px; padding: 0; line-height: 1.4; }
+.intel-q legend span { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--hoja-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.intel-q label { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; margin-left: 32px; border-radius: 10px; cursor: pointer; line-height: 1.4; min-height: 44px; box-sizing: border-box; }
+.intel-q label:has(input:checked) { background: var(--hoja-2); }
+.intel-q input { margin-top: 3px; accent-color: var(--burdeos); }
+.intel-puntaje { display: flex; gap: 16px; align-items: center; }
+.intel-aro { --p: 0; flex: none; width: 84px; height: 84px; border-radius: 50%; display: grid; place-content: center; text-align: center;
+  background: radial-gradient(closest-side, var(--hoja) 78%, transparent 80%), conic-gradient(var(--oro) calc(var(--p) * 360deg), var(--linea) 0); }
+.intel-aro b { font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--burdeos); }
+.intel-aro small { font-size: 12px; color: var(--tinta-suave); }
+.intel-banda { margin: 0 0 4px; font-weight: 600; }
+.intel-puntaje .suave { margin: 0 0 2px; font-size: 13px; }
+.intel-mal { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.intel-mal li { display: grid; gap: 3px; padding: 10px 12px; border-radius: 10px; background: var(--hoja-2); }
+.intel-mal span { color: var(--burdeos); font-weight: 600; font-size: 14px; }
+.intel-mal small { color: var(--tinta-suave); font-size: 13px; line-height: 1.45; }
+.intel-nota { font-size: 12px; margin: 12px 0 0; }
+.intel-calc { border-top: 1px solid var(--linea); padding: 4px 0; }
+.intel-calc summary { cursor: pointer; font-weight: 600; padding: 10px 0; min-height: 44px; box-sizing: border-box; }
+.intel-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px 12px; }
+.intel-campos input { font-size: 16px; font-variant-numeric: tabular-nums; }
+.intel-res { margin: 10px 0 8px; display: grid; gap: 6px; }
+.intel-res b { font-weight: 600; line-height: 1.45; }
+.intel-res .sem { justify-self: start; font-size: 12.5px; }
+.intel-ruta { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
+.intel-ruta li { display: grid; gap: 2px; }
+.intel-ruta span { font-size: 13px; color: var(--burdeos); }
+.intel-ruta small { font-size: 12.5px; color: var(--tinta-suave); }
+.intel-campos .campo { display: flex; flex-direction: column; justify-content: flex-end; }
+.intel-res small:not(.sem) { font-size: 13px; color: var(--tinta-suave); }

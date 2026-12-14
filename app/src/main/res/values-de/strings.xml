@@ -4669,4 +4669,5 @@
     <string name="asc_nom">Aufstiegsindex</string>
     <string name="asc_barra">%1$d %% des Weges zum Grün bei deinen zehn Vitalzeichen</string>
     <string name="asc_ayuda">Dieselben zehn Kennzahlen wie im SuRoute-Index, gezählt von 0 bis 100 nach Nähe zum Grün: Er bewegt sich mit jeder kleinen Verbesserung.</string>
+    <string name="intel_titulo">Finanzielle Intelligenz</string>
 </resources>

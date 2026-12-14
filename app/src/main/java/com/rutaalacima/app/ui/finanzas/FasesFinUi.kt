@@ -2,6 +2,7 @@ package com.rutaalacima.app.ui.finanzas
 
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MonitorHeart
+import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Balance
 import androidx.compose.material.icons.filled.Savings
 import androidx.compose.material.icons.filled.CalendarMonth
@@ -188,7 +189,7 @@ fun FasesFinPantalla(libro: Libro, plata: (Double) -> String, vm: CuentasViewMod
 
 /** Las herramientas de cada fase (igual que la web, 68-fases-fin.js): la primera es la principal de la fase. */
 private fun herramientas(i: Int): List<Triple<Int, ImageVector, NivelCuentas>> = when (i) {
-    0 -> listOf(Triple(R.string.ff_b_diag, Icons.Filled.MonitorHeart, NivelCuentas.SaludN(null)))
+    0 -> listOf(Triple(R.string.ff_b_diag, Icons.Filled.MonitorHeart, NivelCuentas.SaludN(null)), Triple(R.string.intel_titulo, Icons.Filled.School, NivelCuentas.IntelN))
     1 -> listOf(Triple(R.string.tpl_titulo, Icons.Filled.Balance, NivelCuentas.TopesN), Triple(R.string.mf_titulo, Icons.Filled.Savings, NivelCuentas.MetasN),
         Triple(R.string.ff_h_presupuesto, Icons.Filled.CalendarMonth, NivelCuentas.Mes(java.time.YearMonth.now())), Triple(R.string.fb_fijos, Icons.Filled.Repeat, NivelCuentas.FijosN),
         Triple(R.string.fuga_titulo, Icons.Filled.Search, NivelCuentas.FugasN))
@@ -218,7 +219,7 @@ private fun evidencia(i: Int, e: FasesFin.Evidencia, plata: (Double) -> String, 
 
 /** La fase de cada herramienta (igual que la web, 72-cinta-fases.js). */
 fun faseDe(n: NivelCuentas): Int? = when (n) {
-    is NivelCuentas.SaludN -> 0
+    is NivelCuentas.SaludN, NivelCuentas.IntelN -> 0
     NivelCuentas.FugasN, NivelCuentas.TopesN, NivelCuentas.MetasN, NivelCuentas.FijosN, is NivelCuentas.Mes -> 1
     NivelCuentas.EsperaN, is NivelCuentas.Dia -> 2
     NivelCuentas.DeudasN, NivelCuentas.Plan90N, NivelCuentas.PatrimonioN -> 3

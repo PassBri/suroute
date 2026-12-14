@@ -1,0 +1,302 @@
+{
+"t": "Intelligence financière",
+"d": "Ce que vous savez, ce que vous faites et comment vous décidez avec votre argent. Sans jugement : c'est la photo de votre point de départ.",
+"pt": "Le test de Base financiera",
+"pd": "Douze questions : neuf sur ce que vous savez et trois sur ce que vous faites. Répondez sans rien chercher ; personne ne voit vos réponses. À la fin du livre (ou dans trois mois), refaites-le pour voir combien vous avez progressé.",
+"nota": "Outil éducatif ; ce n'est pas un instrument validé scientifiquement. Il ne mesure ni votre intelligence ni votre valeur.",
+"p1": "Première partie : ce que vous savez",
+"p2": "Deuxième partie : ce que vous faites",
+"si": "Oui",
+"no": "Non",
+"nose": "Je ne sais pas",
+"calificar": "Voir mon score",
+"empezar": "Faire le test",
+"repetir": "Le refaire",
+"inicial": "Premier test",
+"final": "Nouveau passage",
+"res": "{n} sur 12",
+"b0": "Vous êtes au point de départ : le livre Base financiera est écrit pour vous.",
+"b1": "Vous avez une base qu'il faut mettre en ordre.",
+"b2": "Votre base est solide : affinez-la et passez aux livres suivants.",
+"sabes": "Ce que vous savez : {n} sur 9",
+"haces": "Ce que vous faites : {n} sur 3",
+"avance": "Vous avez gagné {n} depuis votre premier test.",
+"igual": "Comme votre premier test.",
+"bajo": "{n} de moins que votre premier test : relisez les chapitres ci-dessous.",
+"correcta": "Correct",
+"incorrecta": "C'était : {r}",
+"q": [
+"Supposons que vous avez 100 dollars sur un compte d'épargne à 2 % par an. Si vous n'y touchez pas pendant cinq ans, combien pensez-vous avoir ?",
+"Imaginez que votre compte d'épargne rapporte 1 % par an et que l'inflation est de 2 % par an. Dans un an, avec cet argent vous pourrez acheter…",
+"Vrai ou faux ? « Acheter les actions d'une seule entreprise donne généralement un rendement plus sûr qu'un fonds d'actions. »",
+"Une personne payée au salaire minimum 2026 en Colombie (1 750 905 $) avec l'aide au transport, combien reçoit-elle sur son compte chaque mois ?",
+"Laquelle de ces dépenses est nécessaire et variable ?",
+"Vous avez 2 000 000 $ sur un compte d'épargne et un dépôt à terme de 3 000 000 $, et vous devez 4 000 000 $. Quel est votre patrimoine net ?",
+"Selon Base financiera, la moto que vous utilisez seulement pour aller au travail est…",
+"Une « dépense fourmi » est…",
+"Un prêt « gota a gota » à 15 % par mois, comparé au taux d'usure de décembre 2026 pour le crédit à la consommation en Colombie (29,27 % effectif annuel), est…"
+],
+"o": [
+[
+"Plus de 102 dollars.",
+"Exactement 102 dollars.",
+"Moins de 102 dollars."
+],
+[
+"Plus qu'aujourd'hui.",
+"Autant qu'aujourd'hui.",
+"Moins qu'aujourd'hui."
+],
+[
+"Vrai.",
+"Faux."
+],
+[
+"1 750 905 $.",
+"1 859 928 $.",
+"2 000 000 $."
+],
+[
+"Le loyer.",
+"Les courses.",
+"Un abonnement que vous n'utilisez pas."
+],
+[
+"9 000 000 $.",
+"1 000 000 $.",
+"− 4 000 000 $."
+],
+[
+"Un passif : chaque mois elle vous coûte en essence, entretien et dépréciation.",
+"Un actif, car vous pouvez la vendre.",
+"Un revenu."
+],
+[
+"Une petite dépense répétée qui, additionnée, pèse lourd dans le mois.",
+"Toute dépense inutile, quelle que soit sa taille.",
+"Une dépense que seules les personnes à faible revenu font."
+],
+[
+"Moins cher.",
+"Similaire.",
+"Beaucoup plus cher."
+]
+],
+"x": [
+"Avec les intérêts, l'argent grandit : à 2 % par an, en cinq ans il y aura plus de 102 dollars, car les intérêts rapportent aussi des intérêts.",
+"Si les prix montent plus vite que votre argent, le même argent achète moins.",
+"Faux : tout mettre dans une seule entreprise est plus risqué que de répartir entre plusieurs.",
+"1 750 905 $ moins 8 % de santé et retraite, plus 249 095 $ d'aide au transport.",
+"Les courses sont nécessaires et changent d'un mois à l'autre.",
+"Patrimoine = actifs − passifs : 2 000 000 $ + 3 000 000 $ − 4 000 000 $ = 1 000 000 $.",
+"Si vous l'utilisez seulement pour vous déplacer, c'est un passif. Si elle vous rapporte (livraisons, transport), elle devient un actif.",
+"Petite, répétée et presque invisible : additionnée sur le mois, elle pèse lourd.",
+"15 % par mois, c'est environ 435 % effectif annuel, presque quinze fois le taux d'usure."
+],
+"h": [
+"Savez-vous, à 20 000 $ près, combien vous avez dépensé la semaine dernière ?",
+"Avez-vous de côté, séparé de l'argent du quotidien, au moins ce que votre foyer dépense en un mois pour l'essentiel ?",
+"Savez-vous combien font chaque mois toutes vos mensualités de dettes, y compris crédits en magasin et prêts de la famille ?"
+],
+"ct": "Calculatrices pour décider",
+"cd": "Avant d'acheter ou de signer, faites le calcul.",
+"hT": "Combien d'heures de travail cela coûte ?",
+"hPrecio": "Prix",
+"hIng": "Ce qu'il vous reste par mois (après impôts)",
+"hHoras": "Heures travaillées par semaine",
+"hRes": "Cela vous coûte {h} heures de travail : {d} journées de 8 heures.",
+"hNota": "Votre heure vaut {v}.",
+"cT": "Coût réel d'un crédit",
+"cMonto": "Montant prêté",
+"cCuota": "Mensualité",
+"cN": "Nombre de mensualités",
+"cRes": "Taux : {m} % par mois, soit {ea} % effectif annuel. Vous payez au total {tot} : {int} d'intérêts.",
+"cUsura": "C'est au-dessus du taux d'usure ({u} % TEA) : illégal ou prêt informel. Ne le prenez pas.",
+"cCaro": "C'est plus cher que 20 % TEA : cherchez une option moins chère.",
+"cOk": "C'est dans la zone saine (20 % TEA ou moins).",
+"iT": "Intérêts composés",
+"iInicial": "Épargne de départ",
+"iMensual": "Versement mensuel",
+"iTasa": "Rendement effectif annuel (%)",
+"iAnios": "Années",
+"iRes": "À la fin vous auriez {f} : vous avez versé {a} et les intérêts ont ajouté {i}.",
+"fT": "Inflation : ce que vaudra votre argent demain",
+"fMonto": "Argent d'aujourd'hui",
+"fInfl": "Inflation annuelle (%)",
+"fAnios": "Années",
+"fRes": "Dans {n} ans, {m} achètera ce que {r} achète aujourd'hui. Pour ne pas perdre, il vous faudrait {x}.",
+"kT": "Comptant ou en plusieurs fois ?",
+"kPrecio": "Prix comptant",
+"kCuota": "Montant de chaque échéance",
+"kN": "Nombre d'échéances mensuelles",
+"kRes": "En plusieurs fois vous payez {tot} : {s} de plus qu'au comptant ({p} % de plus). Taux implicite : {ea} % effectif annuel.",
+"kIgual": "En plusieurs fois vous payez autant qu'au comptant : pas d'intérêts cachés.",
+"rT": "Votre parcours de lecture",
+"rD": "Ce qu'il vaut mieux lire maintenant dans la collection Ruta a la Cima Financiera, selon vos chiffres et votre test.",
+"rDim": "Parce que votre dimension la plus faible est « {d} ».",
+"rNivel": "Selon votre niveau sur la montagne : {n}.",
+"rPrueba": "À cause de la question {n} du test.",
+"rHab": "Parce qu'au test vous avez répondu « non » à : {h}",
+"rVacio": "Notez au moins un mois de revenus et de dépenses, ou faites le test, et votre parcours apparaîtra ici.",
+"ok": [
+0,
+2,
+1,
+1,
+1,
+1,
+0,
+0,
+2
+],
+"ref": [
+[
+"Base financiera",
+"Los tres caminos del dinero"
+],
+[
+"Base financiera",
+"El dinero como almacén de valor"
+],
+[
+"Base financiera",
+"Ejemplo de diversificación: La mochila del senderista financiero"
+],
+[
+"Base financiera",
+"El flujo del dinero: Entradas y salidas"
+],
+[
+"Base financiera",
+"Categorías de gastos: La carga en tu mochila"
+],
+[
+"Base financiera",
+"Equipo financiero de alta montaña"
+],
+[
+"Base financiera",
+"Pasivos que pueden parecer activos (pero no lo son)"
+],
+[
+"Base financiera",
+"Identificación de gastos hormiga"
+],
+[
+"Base financiera",
+"Uso inteligente de la deuda"
+]
+],
+"ruta": {
+"gastar": [
+[
+"Base financiera",
+"Creación de presupuesto básico"
+],
+[
+"Cargas financieras",
+"Identificando Gastos Hormiga"
+]
+],
+"ahorrar": [
+[
+"Camino financiero",
+"El arte del ahorro"
+],
+[
+"Camino financiero",
+"El Fondo de Emergencia: Tu Refugio en la Tormenta"
+]
+],
+"deber": [
+[
+"Cargas financieras",
+"Dos Caminos Probados para Eliminar Deudas"
+],
+[
+"Cargas financieras",
+"Evitando el Sobreendeudamiento: Señales de Alerta"
+]
+],
+"crecer": [
+[
+"Camino financiero",
+"La Multiplicación de tus Ingresos: Diversifica tu Fuente de Ganancias"
+],
+[
+"Brújula financiera",
+"Reinversión inteligente"
+]
+],
+"dar": [
+[
+"Base financiera",
+"Donar: El dinero como herramienta de impacto"
+],
+[
+"Brújula financiera",
+"Economía colaborativa: la fuerza de la unión"
+]
+],
+"n1": [
+[
+"Cima financiera",
+"Primeros auxilios financieros: Tu plan de supervivencia"
+],
+[
+"Ascenso financiero",
+"Montaña del desarrollo financiero"
+]
+],
+"n2": [
+[
+"Cima financiera",
+"Indicadores de salud financiera"
+],
+[
+"Cima financiera",
+"Tu Primer Paso: El Plan de 7 Días"
+]
+],
+"n3": [
+[
+"Ascenso financiero",
+"Indicadores de preparación para el ascenso"
+]
+],
+"n4": [
+[
+"Brújula financiera",
+"Pensar en retorno de inversión"
+],
+[
+"Base financiera",
+"¿Qué pasa si NO diversificas?"
+]
+],
+"n6": [
+[
+"Base financiera",
+"Crear un Legado: Planificación para el Futuro"
+]
+],
+"h0": [
+[
+"Base financiera",
+"Registro de gastos diarios"
+]
+],
+"h1": [
+[
+"Camino financiero",
+"El Fondo de Emergencia: Tu Refugio en la Tormenta"
+]
+],
+"h2": [
+[
+"Cargas financieras",
+"Método Cash Flow Index: Identificar la Deuda Más Peligrosa"
+]
+]
+}
+}

@@ -4669,4 +4669,5 @@
     <string name="asc_nom">攀登指数</string>
     <string name="asc_barra">十项生命体征距绿色还差的路程已走 %1$d%%</string>
     <string name="asc_ayuda">与 SuRoute 指数相同的十项指标，按接近绿色的程度计 0 到 100 分：每一点改进都会让它变化。</string>
+    <string name="intel_titulo">财务智慧</string>
 </resources>

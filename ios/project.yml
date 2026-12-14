@@ -55,6 +55,10 @@ targets:
       - path: ../app/src/main/assets/informe
         type: folder
         buildPhase: resources
+      # Inteligencia financiera: la prueba, las calculadoras y la ruta de lectura en 12 idiomas (los mismos de Android)
+      - path: ../app/src/main/assets/intel
+        type: folder
+        buildPhase: resources
     configFiles:
       Debug: Config/SuRoute.xcconfig
       Release: Config/SuRoute.xcconfig

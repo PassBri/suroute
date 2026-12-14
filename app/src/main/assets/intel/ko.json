@@ -1,0 +1,302 @@
+{
+"t": "금융 지능",
+"d": "당신이 아는 것, 하는 것, 그리고 돈으로 어떻게 결정하는지. 판단 없이: 출발점의 사진입니다.",
+"pt": "Base financiera 테스트",
+"pd": "12문항: 아는 것 9문항, 하는 것 3문항. 아무것도 찾아보지 말고 답하세요. 답은 아무도 보지 않습니다. 책을 다 읽은 뒤(또는 3개월 후) 다시 풀어 얼마나 올라갔는지 확인하세요.",
+"nota": "교육용 도구이며 과학적으로 검증된 척도가 아닙니다. 당신의 지능이나 사람으로서의 가치를 재지 않습니다.",
+"p1": "1부: 아는 것",
+"p2": "2부: 하는 것",
+"si": "예",
+"no": "아니요",
+"nose": "모르겠음",
+"calificar": "내 점수 보기",
+"empezar": "테스트 시작",
+"repetir": "다시 풀기",
+"inicial": "첫 테스트",
+"final": "재테스트",
+"res": "12점 중 {n}",
+"b0": "출발점에 있습니다. Base financiera는 당신을 위해 쓴 책입니다.",
+"b1": "기반은 있지만 정리가 필요합니다.",
+"b2": "기반이 탄탄합니다. 다듬고 다음 책으로 넘어가세요.",
+"sabes": "아는 것: 9점 중 {n}",
+"haces": "하는 것: 3점 중 {n}",
+"avance": "첫 테스트보다 {n}점 올랐습니다.",
+"igual": "첫 테스트와 같습니다.",
+"bajo": "첫 테스트보다 {n}점 낮습니다. 아래 장을 복습하세요.",
+"correcta": "정답",
+"incorrecta": "정답: {r}",
+"q": [
+"저축 계좌에 100달러가 있고 연 이자율이 2%라고 합시다. 5년 동안 손대지 않으면 얼마가 있을까요?",
+"저축 계좌 이자율이 연 1%이고 물가 상승률이 연 2%라고 합시다. 1년 뒤 그 계좌의 돈으로 살 수 있는 것은…",
+"참 또는 거짓? «한 회사의 주식만 사는 것이 보통 주식형 펀드보다 더 안전한 수익을 준다.»",
+"콜롬비아에서 2026년 최저임금($1,750,905)과 교통 보조금을 받는 사람은 매달 계좌로 얼마를 받나요?",
+"다음 중 필요하면서 변동하는 지출은?",
+"저축 계좌에 $2,000,000, 정기예금 $3,000,000이 있고 빚이 $4,000,000입니다. 순자산은 얼마인가요?",
+"Base financiera에 따르면 출퇴근에만 쓰는 오토바이는…",
+"«개미 지출»이란…",
+"월 15%를 받는 «gota a gota» 대출은 콜롬비아 2026년 12월 소비자 대출 법정 최고금리(실효 연 29.27%)와 비교하면…"
+],
+"o": [
+[
+"102달러보다 많다.",
+"정확히 102달러.",
+"102달러보다 적다."
+],
+[
+"오늘보다 많다.",
+"오늘과 같다.",
+"오늘보다 적다."
+],
+[
+"참.",
+"거짓."
+],
+[
+"$1,750,905.",
+"$1,859,928.",
+"$2,000,000."
+],
+[
+"월세.",
+"장보기(식료품).",
+"쓰지 않는 구독."
+],
+[
+"$9,000,000.",
+"$1,000,000.",
+"− $4,000,000."
+],
+[
+"부채: 매달 기름값, 정비비, 감가상각으로 돈이 나간다.",
+"팔 수 있으니 자산.",
+"소득."
+],
+[
+"작고 반복되는 지출로, 합치면 한 달에 큰 부담이 되는 것.",
+"크기와 상관없이 불필요한 모든 지출.",
+"저소득층만 하는 지출."
+],
+[
+"더 싸다.",
+"비슷하다.",
+"훨씬 더 비싸다."
+]
+],
+"x": [
+"이자가 붙으면 돈은 늘어납니다. 연 2%면 5년 뒤 102달러를 넘습니다. 이자에도 이자가 붙기 때문입니다.",
+"물가가 돈보다 빨리 오르면 같은 돈으로 더 적게 삽니다.",
+"거짓: 한 회사에 모두 넣는 것은 여러 회사에 나누는 것보다 위험합니다.",
+"$1,750,905에서 건강보험·연금 8%를 빼고 교통 보조금 $249,095를 더합니다.",
+"식료품은 필요하고 달마다 바뀝니다.",
+"순자산 = 자산 − 부채: $2,000,000 + $3,000,000 − $4,000,000 = $1,000,000.",
+"이동에만 쓰면 부채입니다. 소득을 만드는 데 쓰면(배달, 운송) 자산이 됩니다.",
+"작고, 반복되고, 거의 보이지 않습니다. 한 달을 합치면 무겁습니다.",
+"월 15%는 실효 연 약 435%로, 법정 최고금리의 거의 15배입니다."
+],
+"h": [
+"지난주에 얼마를 썼는지 $20,000 정도 오차로 알고 있나요?",
+"생활비와 별도로, 가정의 한 달 기본 지출 이상을 모아 두었나요?",
+"가게 할부와 가족에게 빌린 돈을 포함해 모든 빚의 월 상환액 합계를 알고 있나요?"
+],
+"ct": "결정을 돕는 계산기",
+"cd": "사거나 서명하기 전에 계산해 보세요.",
+"hT": "몇 시간의 노동이 드나요?",
+"hPrecio": "가격",
+"hIng": "월 실수령액(세후)",
+"hHoras": "주당 근무 시간",
+"hRes": "{h}시간의 노동이 듭니다: 8시간 근무일로 {d}일.",
+"hNota": "당신의 한 시간은 {v}입니다.",
+"cT": "대출의 실제 비용",
+"cMonto": "대출 금액",
+"cCuota": "월 상환액",
+"cN": "상환 횟수",
+"cRes": "금리: 월 {m}%, 실효 연 {ea}%. 총 {tot}을 내며 그중 이자는 {int}입니다.",
+"cUsura": "법정 최고금리(실효 연 {u}%)를 넘습니다: 불법이거나 비공식 대출입니다. 받지 마세요.",
+"cCaro": "실효 연 20%보다 비쌉니다: 더 싼 방법을 찾으세요.",
+"cOk": "건전한 범위입니다(실효 연 20% 이하).",
+"iT": "복리",
+"iInicial": "초기 저축",
+"iMensual": "월 적립액",
+"iTasa": "실효 연수익률(%)",
+"iAnios": "연수",
+"iRes": "결국 {f}이 됩니다: 당신이 넣은 돈은 {a}, 이자가 더한 돈은 {i}.",
+"fT": "인플레이션: 내일 당신 돈의 가치",
+"fMonto": "오늘의 돈",
+"fInfl": "연 인플레이션(%)",
+"fAnios": "연수",
+"fRes": "{n}년 뒤 {m}로는 오늘 {r}로 살 수 있는 만큼만 삽니다. 손해 보지 않으려면 {x}이 필요합니다.",
+"kT": "일시불인가 할부인가?",
+"kPrecio": "일시불 가격",
+"kCuota": "회당 금액",
+"kN": "월 할부 횟수",
+"kRes": "할부로는 {tot}을 냅니다: 일시불보다 {s} 더({p}% 더). 내재 금리: 실효 연 {ea}%.",
+"kIgual": "할부도 일시불과 같은 금액입니다: 숨은 이자가 없습니다.",
+"rT": "당신의 읽기 경로",
+"rD": "당신의 숫자와 테스트에 따라 Ruta a la Cima Financiera 시리즈에서 지금 읽으면 좋은 부분.",
+"rDim": "가장 약한 영역이 «{d}»이기 때문입니다.",
+"rNivel": "산에서의 당신의 단계: {n}.",
+"rPrueba": "테스트 {n}번 문항 때문입니다.",
+"rHab": "테스트에서 다음에 «아니요»라고 답했기 때문입니다: {h}",
+"rVacio": "최소 한 달의 수입과 지출을 기록하거나 테스트를 풀면 여기에 경로가 나타납니다.",
+"ok": [
+0,
+2,
+1,
+1,
+1,
+1,
+0,
+0,
+2
+],
+"ref": [
+[
+"Base financiera",
+"Los tres caminos del dinero"
+],
+[
+"Base financiera",
+"El dinero como almacén de valor"
+],
+[
+"Base financiera",
+"Ejemplo de diversificación: La mochila del senderista financiero"
+],
+[
+"Base financiera",
+"El flujo del dinero: Entradas y salidas"
+],
+[
+"Base financiera",
+"Categorías de gastos: La carga en tu mochila"
+],
+[
+"Base financiera",
+"Equipo financiero de alta montaña"
+],
+[
+"Base financiera",
+"Pasivos que pueden parecer activos (pero no lo son)"
+],
+[
+"Base financiera",
+"Identificación de gastos hormiga"
+],
+[
+"Base financiera",
+"Uso inteligente de la deuda"
+]
+],
+"ruta": {
+"gastar": [
+[
+"Base financiera",
+"Creación de presupuesto básico"
+],
+[
+"Cargas financieras",
+"Identificando Gastos Hormiga"
+]
+],
+"ahorrar": [
+[
+"Camino financiero",
+"El arte del ahorro"
+],
+[
+"Camino financiero",
+"El Fondo de Emergencia: Tu Refugio en la Tormenta"
+]
+],
+"deber": [
+[
+"Cargas financieras",
+"Dos Caminos Probados para Eliminar Deudas"
+],
+[
+"Cargas financieras",
+"Evitando el Sobreendeudamiento: Señales de Alerta"
+]
+],
+"crecer": [
+[
+"Camino financiero",
+"La Multiplicación de tus Ingresos: Diversifica tu Fuente de Ganancias"
+],
+[
+"Brújula financiera",
+"Reinversión inteligente"
+]
+],
+"dar": [
+[
+"Base financiera",
+"Donar: El dinero como herramienta de impacto"
+],
+[
+"Brújula financiera",
+"Economía colaborativa: la fuerza de la unión"
+]
+],
+"n1": [
+[
+"Cima financiera",
+"Primeros auxilios financieros: Tu plan de supervivencia"
+],
+[
+"Ascenso financiero",
+"Montaña del desarrollo financiero"
+]
+],
+"n2": [
+[
+"Cima financiera",
+"Indicadores de salud financiera"
+],
+[
+"Cima financiera",
+"Tu Primer Paso: El Plan de 7 Días"
+]
+],
+"n3": [
+[
+"Ascenso financiero",
+"Indicadores de preparación para el ascenso"
+]
+],
+"n4": [
+[
+"Brújula financiera",
+"Pensar en retorno de inversión"
+],
+[
+"Base financiera",
+"¿Qué pasa si NO diversificas?"
+]
+],
+"n6": [
+[
+"Base financiera",
+"Crear un Legado: Planificación para el Futuro"
+]
+],
+"h0": [
+[
+"Base financiera",
+"Registro de gastos diarios"
+]
+],
+"h1": [
+[
+"Camino financiero",
+"El Fondo de Emergencia: Tu Refugio en la Tormenta"
+]
+],
+"h2": [
+[
+"Cargas financieras",
+"Método Cash Flow Index: Identificar la Deuda Más Peligrosa"
+]
+]
+}
+}

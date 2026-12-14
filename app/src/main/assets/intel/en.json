@@ -1,0 +1,302 @@
+{
+"t": "Financial intelligence",
+"d": "What you know, what you do and how you decide with your money. No judgment: it's a photo of your starting point.",
+"pt": "The Base financiera test",
+"pd": "Twelve questions: nine about what you know and three about what you do. Answer without looking anything up; nobody sees your answers. At the end of the book (or in three months) repeat it to see how much you've climbed.",
+"nota": "Educational tool; not a scientifically validated instrument. It doesn't measure your intelligence or your worth as a person.",
+"p1": "Part one: what you know",
+"p2": "Part two: what you do",
+"si": "Yes",
+"no": "No",
+"nose": "I don't know",
+"calificar": "See my score",
+"empezar": "Take the test",
+"repetir": "Take it again",
+"inicial": "First test",
+"final": "Retake",
+"res": "{n} of 12",
+"b0": "You're at the starting point: the book Base financiera was written for you.",
+"b1": "You have a base that needs some order.",
+"b2": "Your base is solid: fine-tune it and move on to the next books.",
+"sabes": "What you know: {n} of 9",
+"haces": "What you do: {n} of 3",
+"avance": "You climbed {n} since your first test.",
+"igual": "Same as your first test.",
+"bajo": "{n} less than your first test: review the chapters below.",
+"correcta": "Correct",
+"incorrecta": "It was: {r}",
+"q": [
+"Suppose you have 100 dollars in a savings account and the interest rate is 2% per year. If you leave the money untouched for five years, how much do you think you'll have?",
+"Imagine your savings account pays 1% a year and inflation is 2% a year. In one year, with the money in that account you'll be able to buy…",
+"True or false? \"Buying shares of a single company usually gives a safer return than a stock fund.\"",
+"A person in Colombia earning the 2026 minimum wage ($1,750,905) with a transport allowance — how much reaches their account each month?",
+"Which of these expenses is necessary and variable?",
+"You have $2,000,000 in a savings account and a $3,000,000 fixed-term deposit, and you owe $4,000,000. What is your net worth?",
+"According to Base financiera, the motorbike you use only to get to work is…",
+"A \"gasto hormiga\" (ant expense) is…",
+"A \"gota a gota\" loan charging 15% a month, compared with Colombia's December 2026 usury cap for consumer credit (29.27% effective annual), is…"
+],
+"o": [
+[
+"More than 102 dollars.",
+"Exactly 102 dollars.",
+"Less than 102 dollars."
+],
+[
+"More than today.",
+"The same as today.",
+"Less than today."
+],
+[
+"True.",
+"False."
+],
+[
+"$1,750,905.",
+"$1,859,928.",
+"$2,000,000."
+],
+[
+"Rent.",
+"Groceries.",
+"A subscription you don't use."
+],
+[
+"$9,000,000.",
+"$1,000,000.",
+"− $4,000,000."
+],
+[
+"A liability: every month it takes money for fuel, maintenance and depreciation.",
+"An asset, because you can sell it.",
+"Income."
+],
+[
+"A small, repeated expense that adds up to a lot over the month.",
+"Any unnecessary expense, whatever its size.",
+"An expense only low-income people have."
+],
+[
+"Cheaper.",
+"Similar.",
+"Far more expensive."
+]
+],
+"x": [
+"With interest, money grows: at 2% a year, after five years there will be more than 102 dollars, because interest also earns interest.",
+"If prices rise faster than your money, the same money buys less.",
+"False: putting everything in one company is riskier than spreading it across many.",
+"$1,750,905 minus 8% for health and pension, plus a $249,095 transport allowance.",
+"Groceries are necessary and change from month to month.",
+"Net worth = assets − liabilities: $2,000,000 + $3,000,000 − $4,000,000 = $1,000,000.",
+"If you only use it to get around, it's a liability. If you use it to earn income (deliveries, transport), it becomes an asset.",
+"Small, repeated and almost invisible: added up over the month it weighs a lot.",
+"15% a month is about 435% effective annual, nearly fifteen times the usury cap."
+],
+"h": [
+"Do you know, within about $20,000, how much you spent last week?",
+"Do you have saved, separate from day-to-day money, at least what your household spends on the basics in a month?",
+"Do you know how much all your debt payments add up to each month, including store credit and loans from family?"
+],
+"ct": "Calculators for deciding",
+"cd": "Before buying or signing, do the math.",
+"hT": "How many hours of work does it cost?",
+"hPrecio": "Price",
+"hIng": "What you take home each month (after taxes)",
+"hHoras": "Hours you work per week",
+"hRes": "It costs you {h} hours of work: {d} 8-hour days.",
+"hNota": "Your hour is worth {v}.",
+"cT": "Real cost of a loan",
+"cMonto": "Amount lent",
+"cCuota": "Monthly payment",
+"cN": "Number of payments",
+"cRes": "Rate: {m}% monthly, which is {ea}% effective annual. You pay {tot} in total: {int} in interest.",
+"cUsura": "It's above the usury cap ({u}% EAR): illegal or an informal loan. Don't take it.",
+"cCaro": "It costs more than 20% EAR: look for a cheaper option.",
+"cOk": "It's in the healthy range (20% EAR or less).",
+"iT": "Compound interest",
+"iInicial": "Starting savings",
+"iMensual": "Monthly contribution",
+"iTasa": "Effective annual return (%)",
+"iAnios": "Years",
+"iRes": "In the end you'd have {f}: you put in {a} and interest added {i}.",
+"fT": "Inflation: what your money is worth tomorrow",
+"fMonto": "Money today",
+"fInfl": "Annual inflation (%)",
+"fAnios": "Years",
+"fRes": "In {n} years, {m} will buy what {r} buys today. To avoid losing, you'd need {x}.",
+"kT": "Cash or installments?",
+"kPrecio": "Cash price",
+"kCuota": "Each installment",
+"kN": "Number of monthly installments",
+"kRes": "In installments you pay {tot}: {s} more than cash ({p}% more). Implied rate: {ea}% effective annual.",
+"kIgual": "In installments you pay the same as cash: no hidden interest.",
+"rT": "Your reading route",
+"rD": "What you should read now in the Ruta a la Cima Financiera collection, based on your numbers and your test.",
+"rDim": "Because your weakest dimension is \"{d}\".",
+"rNivel": "Because of your level on the mountain: {n}.",
+"rPrueba": "Because of question {n} on the test.",
+"rHab": "Because on the test you answered \"no\" to: {h}",
+"rVacio": "Record at least one month of income and expenses, or take the test, and your route will appear here.",
+"ok": [
+0,
+2,
+1,
+1,
+1,
+1,
+0,
+0,
+2
+],
+"ref": [
+[
+"Base financiera",
+"Los tres caminos del dinero"
+],
+[
+"Base financiera",
+"El dinero como almacén de valor"
+],
+[
+"Base financiera",
+"Ejemplo de diversificación: La mochila del senderista financiero"
+],
+[
+"Base financiera",
+"El flujo del dinero: Entradas y salidas"
+],
+[
+"Base financiera",
+"Categorías de gastos: La carga en tu mochila"
+],
+[
+"Base financiera",
+"Equipo financiero de alta montaña"
+],
+[
+"Base financiera",
+"Pasivos que pueden parecer activos (pero no lo son)"
+],
+[
+"Base financiera",
+"Identificación de gastos hormiga"
+],
+[
+"Base financiera",
+"Uso inteligente de la deuda"
+]
+],
+"ruta": {
+"gastar": [
+[
+"Base financiera",
+"Creación de presupuesto básico"
+],
+[
+"Cargas financieras",
+"Identificando Gastos Hormiga"
+]
+],
+"ahorrar": [
+[
+"Camino financiero",
+"El arte del ahorro"
+],
+[
+"Camino financiero",
+"El Fondo de Emergencia: Tu Refugio en la Tormenta"
+]
+],
+"deber": [
+[
+"Cargas financieras",
+"Dos Caminos Probados para Eliminar Deudas"
+],
+[
+"Cargas financieras",
+"Evitando el Sobreendeudamiento: Señales de Alerta"
+]
+],
+"crecer": [
+[
+"Camino financiero",
+"La Multiplicación de tus Ingresos: Diversifica tu Fuente de Ganancias"
+],
+[
+"Brújula financiera",
+"Reinversión inteligente"
+]
+],
+"dar": [
+[
+"Base financiera",
+"Donar: El dinero como herramienta de impacto"
+],
+[
+"Brújula financiera",
+"Economía colaborativa: la fuerza de la unión"
+]
+],
+"n1": [
+[
+"Cima financiera",
+"Primeros auxilios financieros: Tu plan de supervivencia"
+],
+[
+"Ascenso financiero",
+"Montaña del desarrollo financiero"
+]
+],
+"n2": [
+[
+"Cima financiera",
+"Indicadores de salud financiera"
+],
+[
+"Cima financiera",
+"Tu Primer Paso: El Plan de 7 Días"
+]
+],
+"n3": [
+[
+"Ascenso financiero",
+"Indicadores de preparación para el ascenso"
+]
+],
+"n4": [
+[
+"Brújula financiera",
+"Pensar en retorno de inversión"
+],
+[
+"Base financiera",
+"¿Qué pasa si NO diversificas?"
+]
+],
+"n6": [
+[
+"Base financiera",
+"Crear un Legado: Planificación para el Futuro"
+]
+],
+"h0": [
+[
+"Base financiera",
+"Registro de gastos diarios"
+]
+],
+"h1": [
+[
+"Camino financiero",
+"El Fondo de Emergencia: Tu Refugio en la Tormenta"
+]
+],
+"h2": [
+[
+"Cargas financieras",
+"Método Cash Flow Index: Identificar la Deuda Más Peligrosa"
+]
+]
+}
+}

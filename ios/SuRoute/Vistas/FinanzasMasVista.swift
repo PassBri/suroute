@@ -21,6 +21,11 @@ struct EntradasFinanzas: View {
                     let s = SaludFin.de(a, anio: nil)
                     Entrada(icono: "heart.text.square", titulo: L("cu_salud"), sub: s.isf.map { "ISF \($0) · " + L("cu_salud_sub", s.indicadores.filter { $0.estado == .ok }.count, s.indicadores.count) } ?? L("cu_isf_escala"), color: Tema.fase(0))
                 }
+                Divider()
+                NavigationLink { InteligenciaVista() } label: {
+                    let u = Intel.leer().last
+                    Entrada(icono: "graduationcap", titulo: L("intel_titulo"), sub: u.map { Intel.s("res", ["n": $0.p]) } ?? Intel.s("ct"), color: Tema.fase(0))
+                }
             }
             fase(1, f.actual) {
                 NavigationLink { TopesPlanVista() } label: {

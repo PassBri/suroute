@@ -4669,4 +4669,5 @@
     <string name="asc_nom">Indice di Ascesa</string>
     <string name="asc_barra">%1$d %% del cammino verso il verde nei tuoi dieci segni vitali</string>
     <string name="asc_ayuda">Gli stessi dieci indicatori dell\'Indice SuRoute, contati da 0 a 100 secondo quanto ognuno è vicino al verde: si muove a ogni piccolo miglioramento.</string>
+    <string name="intel_titulo">Intelligenza finanziaria</string>
 </resources>

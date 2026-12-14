@@ -1,0 +1,302 @@
+{
+"t": "Intelligenza finanziaria",
+"d": "Ciò che sai, ciò che fai e come decidi con i tuoi soldi. Senza giudizi: è la foto del tuo punto di partenza.",
+"pt": "Il test di Base financiera",
+"pd": "Dodici domande: nove su ciò che sai e tre su ciò che fai. Rispondi senza cercare nulla; nessuno vede le tue risposte. Alla fine del libro (o fra tre mesi) ripetilo per vedere quanto sei salito.",
+"nota": "Strumento educativo; non è uno strumento validato scientificamente. Non misura la tua intelligenza né il tuo valore come persona.",
+"p1": "Prima parte: ciò che sai",
+"p2": "Seconda parte: ciò che fai",
+"si": "Sì",
+"no": "No",
+"nose": "Non so",
+"calificar": "Vedi il mio punteggio",
+"empezar": "Fai il test",
+"repetir": "Ripetilo",
+"inicial": "Primo test",
+"final": "Ripetizione",
+"res": "{n} su 12",
+"b0": "Sei al punto di partenza: il libro Base financiera è scritto per te.",
+"b1": "Hai una base che va messa in ordine.",
+"b2": "La tua base è solida: rifiniscila e passa ai libri successivi.",
+"sabes": "Ciò che sai: {n} su 9",
+"haces": "Ciò che fai: {n} su 3",
+"avance": "Sei salito di {n} dal primo test.",
+"igual": "Uguale al tuo primo test.",
+"bajo": "{n} in meno del primo test: ripassa i capitoli qui sotto.",
+"correcta": "Corretta",
+"incorrecta": "Era: {r}",
+"q": [
+"Supponi di avere 100 dollari su un conto di risparmio con un tasso del 2% annuo. Se lasci il denaro intatto per cinque anni, quanto pensi di avere?",
+"Immagina che il tuo conto renda l'1% annuo e l'inflazione sia del 2% annuo. Fra un anno, con il denaro di quel conto potrai comprare…",
+"Vero o falso? «Comprare azioni di una sola azienda dà di solito un rendimento più sicuro di un fondo azionario».",
+"Una persona in Colombia con il salario minimo 2026 ($1.750.905) e il sussidio di trasporto, quanto riceve sul conto ogni mese?",
+"Quale di queste spese è necessaria e variabile?",
+"Hai $2.000.000 sul conto di risparmio e un deposito vincolato di $3.000.000, e devi $4.000.000. Qual è il tuo patrimonio netto?",
+"Secondo Base financiera, la moto che usi solo per andare al lavoro è…",
+"Una «spesa formica» è…",
+"Un prestito «gota a gota» al 15% mensile, rispetto al tasso d'usura colombiano di dicembre 2026 per il credito al consumo (29,27% effettivo annuo), è…"
+],
+"o": [
+[
+"Più di 102 dollari.",
+"Esattamente 102 dollari.",
+"Meno di 102 dollari."
+],
+[
+"Più di oggi.",
+"Lo stesso di oggi.",
+"Meno di oggi."
+],
+[
+"Vero.",
+"Falso."
+],
+[
+"$1.750.905.",
+"$1.859.928.",
+"$2.000.000."
+],
+[
+"L'affitto.",
+"La spesa alimentare.",
+"Un abbonamento che non usi."
+],
+[
+"$9.000.000.",
+"$1.000.000.",
+"− $4.000.000."
+],
+[
+"Una passività: ogni mese ti costa benzina, manutenzione e svalutazione.",
+"Un'attività, perché puoi venderla.",
+"Un'entrata."
+],
+[
+"Una spesa piccola e ripetuta che, sommata, pesa molto nel mese.",
+"Qualsiasi spesa inutile, di qualunque importo.",
+"Una spesa che fanno solo le persone a basso reddito."
+],
+[
+"Più economico.",
+"Simile.",
+"Enormemente più caro."
+]
+],
+"x": [
+"Con gli interessi il denaro cresce: al 2% annuo, dopo cinque anni ci saranno più di 102 dollari, perché anche gli interessi producono interessi.",
+"Se i prezzi salgono più in fretta dei tuoi soldi, con gli stessi soldi compri meno.",
+"Falso: mettere tutto in una sola azienda è più rischioso che distribuirlo su molte.",
+"$1.750.905 meno l'8% di sanità e pensione, più $249.095 di sussidio di trasporto.",
+"La spesa alimentare è necessaria e cambia da un mese all'altro.",
+"Patrimonio = attività − passività: $2.000.000 + $3.000.000 − $4.000.000 = $1.000.000.",
+"Se la usi solo per spostarti è una passività. Se la usi per guadagnare (consegne, trasporto), diventa un'attività.",
+"Piccola, ripetuta e quasi invisibile: sommata nel mese pesa molto.",
+"Il 15% mensile è circa il 435% effettivo annuo, quasi quindici volte il tasso d'usura."
+],
+"h": [
+"Sai, con un margine di circa $20.000, quanto hai speso la settimana scorsa?",
+"Hai da parte, separato dai soldi di tutti i giorni, almeno quanto la tua casa spende per l'essenziale in un mese?",
+"Sai quanto sommano ogni mese tutte le rate dei tuoi debiti, compresi acquisti a rate e prestiti dei familiari?"
+],
+"ct": "Calcolatrici per decidere",
+"cd": "Prima di comprare o firmare, fai il conto.",
+"hT": "Quante ore di lavoro costa?",
+"hPrecio": "Prezzo",
+"hIng": "Quello che ti resta al mese (dopo le tasse)",
+"hHoras": "Ore lavorate a settimana",
+"hRes": "Ti costa {h} ore di lavoro: {d} giornate da 8 ore.",
+"hNota": "La tua ora vale {v}.",
+"cT": "Costo reale di un credito",
+"cMonto": "Importo prestato",
+"cCuota": "Rata mensile",
+"cN": "Numero di rate",
+"cRes": "Tasso: {m}% mensile, cioè {ea}% effettivo annuo. Paghi in totale {tot}: {int} di interessi.",
+"cUsura": "È sopra il tasso d'usura ({u}% annuo eff.): illegale o un prestito informale. Non prenderlo.",
+"cCaro": "Costa più del 20% annuo eff.: cerca un'opzione più economica.",
+"cOk": "È nella fascia sana (20% annuo eff. o meno).",
+"iT": "Interesse composto",
+"iInicial": "Risparmio iniziale",
+"iMensual": "Versamento mensile",
+"iTasa": "Rendimento effettivo annuo (%)",
+"iAnios": "Anni",
+"iRes": "Alla fine avresti {f}: hai versato {a} e gli interessi hanno aggiunto {i}.",
+"fT": "Inflazione: quanto vale domani il tuo denaro",
+"fMonto": "Denaro di oggi",
+"fInfl": "Inflazione annua (%)",
+"fAnios": "Anni",
+"fRes": "Fra {n} anni, {m} comprerà ciò che oggi comprano {r}. Per non perdere, ti servirebbero {x}.",
+"kT": "In contanti o a rate?",
+"kPrecio": "Prezzo in contanti",
+"kCuota": "Importo di ogni rata",
+"kN": "Numero di rate mensili",
+"kRes": "A rate paghi {tot}: {s} in più che in contanti ({p}% in più). Tasso implicito: {ea}% effettivo annuo.",
+"kIgual": "A rate paghi lo stesso che in contanti: nessun interesse nascosto.",
+"rT": "Il tuo percorso di lettura",
+"rD": "Cosa conviene leggere ora nella collana Ruta a la Cima Financiera, in base ai tuoi numeri e al tuo test.",
+"rDim": "Perché la tua dimensione più debole è «{d}».",
+"rNivel": "Per il tuo livello sulla montagna: {n}.",
+"rPrueba": "Per la domanda {n} del test.",
+"rHab": "Perché nel test hai risposto «no» a: {h}",
+"rVacio": "Registra almeno un mese di entrate e uscite, o fai il test, e qui apparirà il tuo percorso.",
+"ok": [
+0,
+2,
+1,
+1,
+1,
+1,
+0,
+0,
+2
+],
+"ref": [
+[
+"Base financiera",
+"Los tres caminos del dinero"
+],
+[
+"Base financiera",
+"El dinero como almacén de valor"
+],
+[
+"Base financiera",
+"Ejemplo de diversificación: La mochila del senderista financiero"
+],
+[
+"Base financiera",
+"El flujo del dinero: Entradas y salidas"
+],
+[
+"Base financiera",
+"Categorías de gastos: La carga en tu mochila"
+],
+[
+"Base financiera",
+"Equipo financiero de alta montaña"
+],
+[
+"Base financiera",
+"Pasivos que pueden parecer activos (pero no lo son)"
+],
+[
+"Base financiera",
+"Identificación de gastos hormiga"
+],
+[
+"Base financiera",
+"Uso inteligente de la deuda"
+]
+],
+"ruta": {
+"gastar": [
+[
+"Base financiera",
+"Creación de presupuesto básico"
+],
+[
+"Cargas financieras",
+"Identificando Gastos Hormiga"
+]
+],
+"ahorrar": [
+[
+"Camino financiero",
+"El arte del ahorro"
+],
+[
+"Camino financiero",
+"El Fondo de Emergencia: Tu Refugio en la Tormenta"
+]
+],
+"deber": [
+[
+"Cargas financieras",
+"Dos Caminos Probados para Eliminar Deudas"
+],
+[
+"Cargas financieras",
+"Evitando el Sobreendeudamiento: Señales de Alerta"
+]
+],
+"crecer": [
+[
+"Camino financiero",
+"La Multiplicación de tus Ingresos: Diversifica tu Fuente de Ganancias"
+],
+[
+"Brújula financiera",
+"Reinversión inteligente"
+]
+],
+"dar": [
+[
+"Base financiera",
+"Donar: El dinero como herramienta de impacto"
+],
+[
+"Brújula financiera",
+"Economía colaborativa: la fuerza de la unión"
+]
+],
+"n1": [
+[
+"Cima financiera",
+"Primeros auxilios financieros: Tu plan de supervivencia"
+],
+[
+"Ascenso financiero",
+"Montaña del desarrollo financiero"
+]
+],
+"n2": [
+[
+"Cima financiera",
+"Indicadores de salud financiera"
+],
+[
+"Cima financiera",
+"Tu Primer Paso: El Plan de 7 Días"
+]
+],
+"n3": [
+[
+"Ascenso financiero",
+"Indicadores de preparación para el ascenso"
+]
+],
+"n4": [
+[
+"Brújula financiera",
+"Pensar en retorno de inversión"
+],
+[
+"Base financiera",
+"¿Qué pasa si NO diversificas?"
+]
+],
+"n6": [
+[
+"Base financiera",
+"Crear un Legado: Planificación para el Futuro"
+]
+],
+"h0": [
+[
+"Base financiera",
+"Registro de gastos diarios"
+]
+],
+"h1": [
+[
+"Camino financiero",
+"El Fondo de Emergencia: Tu Refugio en la Tormenta"
+]
+],
+"h2": [
+[
+"Cargas financieras",
+"Método Cash Flow Index: Identificar la Deuda Más Peligrosa"
+]
+]
+}
+}

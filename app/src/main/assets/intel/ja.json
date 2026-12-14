@@ -1,0 +1,302 @@
+{
+"t": "金融リテラシー",
+"d": "知っていること、していること、そしてお金でどう決めるか。評価ではなく、あなたの出発点の写真です。",
+"pt": "Base financiera テスト",
+"pd": "12問：知っていることが9問、していることが3問。何も調べずに答えてください。回答は誰にも見えません。本を読み終えたら（または3か月後に）もう一度受けて、どれだけ登ったかを確かめましょう。",
+"nota": "学習用のツールで、科学的に検証された尺度ではありません。あなたの知能や人としての価値を測るものではありません。",
+"p1": "第1部：知っていること",
+"p2": "第2部：していること",
+"si": "はい",
+"no": "いいえ",
+"nose": "わからない",
+"calificar": "スコアを見る",
+"empezar": "テストを受ける",
+"repetir": "もう一度受ける",
+"inicial": "初回テスト",
+"final": "再テスト",
+"res": "12問中 {n}",
+"b0": "あなたは出発点にいます。Base financiera はあなたのための本です。",
+"b1": "土台はありますが、整理が必要です。",
+"b2": "土台はしっかりしています。磨きをかけて次の本へ進みましょう。",
+"sabes": "知っていること：9問中 {n}",
+"haces": "していること：3問中 {n}",
+"avance": "初回テストから {n} 上がりました。",
+"igual": "初回テストと同じです。",
+"bajo": "初回テストより {n} 少ないです。下の章を復習しましょう。",
+"correcta": "正解",
+"incorrecta": "正解：{r}",
+"q": [
+"普通預金口座に100ドルあり、金利は年2%だとします。5年間手をつけずにおくと、いくらになると思いますか？",
+"預金の金利が年1%、物価上昇率が年2%だとします。1年後、その口座のお金で買えるのは……",
+"正しいか誤りか？「1社だけの株を買うほうが、株式ファンドよりも通常は安全なリターンが得られる」",
+"コロンビアで2026年の最低賃金（$1,750,905）と交通手当を受け取る人は、毎月口座にいくら入りますか？",
+"次のうち、必要で変動する支出はどれですか？",
+"普通預金に$2,000,000、定期預金に$3,000,000あり、借金が$4,000,000あります。純資産はいくらですか？",
+"Base financiera によると、通勤にだけ使うバイクは……",
+"「アリの出費」とは……",
+"月15%の「gota a gota」ローンは、コロンビアの2026年12月の消費者ローンの上限金利（実効年率29.27%）と比べて……"
+],
+"o": [
+[
+"102ドルより多い。",
+"ちょうど102ドル。",
+"102ドルより少ない。"
+],
+[
+"今日より多い。",
+"今日と同じ。",
+"今日より少ない。"
+],
+[
+"正しい。",
+"誤り。"
+],
+[
+"$1,750,905。",
+"$1,859,928。",
+"$2,000,000。"
+],
+[
+"家賃。",
+"食料品の買い物。",
+"使っていないサブスクリプション。"
+],
+[
+"$9,000,000。",
+"$1,000,000。",
+"− $4,000,000。"
+],
+[
+"負債：毎月ガソリン代、整備費、減価でお金が出ていく。",
+"売れるので資産。",
+"収入。"
+],
+[
+"小さく繰り返す出費で、合計すると月に大きな負担になるもの。",
+"大きさに関係なく、不要な出費すべて。",
+"低所得の人だけがする出費。"
+],
+[
+"安い。",
+"同じくらい。",
+"はるかに高い。"
+]
+],
+"x": [
+"利息があるとお金は増えます。年2%なら5年後には102ドルを超えます。利息にも利息がつくからです。",
+"物価がお金より速く上がれば、同じお金で買えるものは減ります。",
+"誤り：1社にすべてを入れるのは、多くの会社に分散するよりリスクが高いです。",
+"$1,750,905から健康保険と年金の8%を引き、交通手当$249,095を足します。",
+"食料品は必要で、月ごとに変わります。",
+"純資産＝資産−負債：$2,000,000 + $3,000,000 − $4,000,000 = $1,000,000。",
+"移動に使うだけなら負債です。収入を生むのに使えば（配達、運送）、資産になります。",
+"小さく、繰り返し、ほとんど見えない。月で合計すると重くなります。",
+"月15%は実効年率約435%で、上限金利のほぼ15倍です。"
+],
+"h": [
+"先週いくら使ったか、$20,000程度の誤差で分かりますか？",
+"日常のお金とは別に、家庭の1か月分の基本的な支出以上を蓄えていますか？",
+"店のローンや家族からの借金も含め、すべての借金の毎月の返済額の合計を知っていますか？"
+],
+"ct": "決めるための計算機",
+"cd": "買う前、署名する前に計算しましょう。",
+"hT": "何時間分の労働になる？",
+"hPrecio": "価格",
+"hIng": "月の手取り（税引き後）",
+"hHoras": "週の労働時間",
+"hRes": "{h}時間分の労働です：8時間労働で{d}日分。",
+"hNota": "あなたの1時間の価値は{v}です。",
+"cT": "ローンの本当のコスト",
+"cMonto": "借入額",
+"cCuota": "毎月の返済額",
+"cN": "返済回数",
+"cRes": "金利：月{m}%、実効年率{ea}%。総額{tot}を支払い、そのうち利息は{int}です。",
+"cUsura": "上限金利（実効年率{u}%）を超えています：違法か非正規の貸付です。借りないでください。",
+"cCaro": "実効年率20%を超えています：もっと安い選択肢を探しましょう。",
+"cOk": "健全な範囲です（実効年率20%以下）。",
+"iT": "複利",
+"iInicial": "初期の貯金",
+"iMensual": "毎月の積立",
+"iTasa": "実効年利回り（%）",
+"iAnios": "年数",
+"iRes": "最終的に{f}になります：積み立てたのは{a}、利息が{i}増やしました。",
+"fT": "インフレ：明日のあなたのお金の価値",
+"fMonto": "今日のお金",
+"fInfl": "年間インフレ率（%）",
+"fAnios": "年数",
+"fRes": "{n}年後、{m}で買えるのは今日の{r}分です。損をしないには{x}が必要です。",
+"kT": "一括払いか分割払いか？",
+"kPrecio": "一括払いの価格",
+"kCuota": "各回の支払額",
+"kN": "月払いの回数",
+"kRes": "分割では{tot}を支払います：一括より{s}多い（{p}%多い）。実質金利：実効年率{ea}%。",
+"kIgual": "分割でも一括と同じ金額です：隠れた利息はありません。",
+"rT": "あなたの読書ルート",
+"rD": "あなたの数字とテストに基づき、Ruta a la Cima Financiera シリーズで今読むとよいところ。",
+"rDim": "いちばん弱い領域が「{d}」だからです。",
+"rNivel": "山でのあなたのレベル：{n}。",
+"rPrueba": "テストの第{n}問のためです。",
+"rHab": "テストで次の質問に「いいえ」と答えたためです：{h}",
+"rVacio": "少なくとも1か月分の収入と支出を記録するか、テストを受けると、ここにルートが表示されます。",
+"ok": [
+0,
+2,
+1,
+1,
+1,
+1,
+0,
+0,
+2
+],
+"ref": [
+[
+"Base financiera",
+"Los tres caminos del dinero"
+],
+[
+"Base financiera",
+"El dinero como almacén de valor"
+],
+[
+"Base financiera",
+"Ejemplo de diversificación: La mochila del senderista financiero"
+],
+[
+"Base financiera",
+"El flujo del dinero: Entradas y salidas"
+],
+[
+"Base financiera",
+"Categorías de gastos: La carga en tu mochila"
+],
+[
+"Base financiera",
+"Equipo financiero de alta montaña"
+],
+[
+"Base financiera",
+"Pasivos que pueden parecer activos (pero no lo son)"
+],
+[
+"Base financiera",
+"Identificación de gastos hormiga"
+],
+[
+"Base financiera",
+"Uso inteligente de la deuda"
+]
+],
+"ruta": {
+"gastar": [
+[
+"Base financiera",
+"Creación de presupuesto básico"
+],
+[
+"Cargas financieras",
+"Identificando Gastos Hormiga"
+]
+],
+"ahorrar": [
+[
+"Camino financiero",
+"El arte del ahorro"
+],
+[
+"Camino financiero",
+"El Fondo de Emergencia: Tu Refugio en la Tormenta"
+]
+],
+"deber": [
+[
+"Cargas financieras",
+"Dos Caminos Probados para Eliminar Deudas"
+],
+[
+"Cargas financieras",
+"Evitando el Sobreendeudamiento: Señales de Alerta"
+]
+],
+"crecer": [
+[
+"Camino financiero",
+"La Multiplicación de tus Ingresos: Diversifica tu Fuente de Ganancias"
+],
+[
+"Brújula financiera",
+"Reinversión inteligente"
+]
+],
+"dar": [
+[
+"Base financiera",
+"Donar: El dinero como herramienta de impacto"
+],
+[
+"Brújula financiera",
+"Economía colaborativa: la fuerza de la unión"
+]
+],
+"n1": [
+[
+"Cima financiera",
+"Primeros auxilios financieros: Tu plan de supervivencia"
+],
+[
+"Ascenso financiero",
+"Montaña del desarrollo financiero"
+]
+],
+"n2": [
+[
+"Cima financiera",
+"Indicadores de salud financiera"
+],
+[
+"Cima financiera",
+"Tu Primer Paso: El Plan de 7 Días"
+]
+],
+"n3": [
+[
+"Ascenso financiero",
+"Indicadores de preparación para el ascenso"
+]
+],
+"n4": [
+[
+"Brújula financiera",
+"Pensar en retorno de inversión"
+],
+[
+"Base financiera",
+"¿Qué pasa si NO diversificas?"
+]
+],
+"n6": [
+[
+"Base financiera",
+"Crear un Legado: Planificación para el Futuro"
+]
+],
+"h0": [
+[
+"Base financiera",
+"Registro de gastos diarios"
+]
+],
+"h1": [
+[
+"Camino financiero",
+"El Fondo de Emergencia: Tu Refugio en la Tormenta"
+]
+],
+"h2": [
+[
+"Cargas financieras",
+"Método Cash Flow Index: Identificar la Deuda Más Peligrosa"
+]
+]
+}
+}
