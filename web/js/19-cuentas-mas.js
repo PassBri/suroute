@@ -176,6 +176,7 @@ const ESCALAS = {
  * flujo neto, liquidez, tasa de ahorro, deuda/ingreso (DTI), gasto/ingreso, activos, pasivos, patrimonio,
  * libertad financiera y el Índice de Salud Financiera. Igual que Salud.de en la app.
  */
+const nivelIsfTxt = p => p == null ? "" : p >= 80 ? "Sólida" : p >= 60 ? "Estable" : p >= 40 ? "Frágil" : "Vulnerable";
 function saludDe(pref, { sinDeudas = false } = {}) {
   const dias = diasConMovs();
   let rango;
@@ -243,7 +244,12 @@ function saludDe(pref, { sinDeudas = false } = {}) {
     [lin(r.liqCorr, 0.5, 1), 1, "Liquidez corriente", "0,5 → 0 · 1 → 100"], [lin(r.rendAct, 0, 0.04), 0.5, "Rendimiento de tus activos", "0 % → 0 · 4 % → 100"]].filter(([v]) => v != null);
   const pesoT = partes.reduce((a, [, w]) => a + w, 0);
   r.partesIsf = partes.map(([v, w, n, regla]) => ({ n, regla, pts: Math.round(v * 100), peso: w, aporte: pesoT ? v * w / pesoT * 100 : 0 }));
-  r.isf = partes.length && s.ing > 0 ? Math.round(partes.reduce((a, [v, w]) => a + v * w, 0) / partes.reduce((a, [, w]) => a + w, 0) * 100) : null;
+  r.isfIndicadores = partes.length && s.ing > 0 ? Math.round(partes.reduce((a, [v, w]) => a + v * w, 0) / partes.reduce((a, [, w]) => a + w, 0) * 100) : null;
+  /* El Índice de Salud Financiera es el promedio de las cuatro dimensiones de la rúbrica (gastar, ahorrar, deber y crecer),
+   * como el FinHealth Score: así el número, su nivel y cada casilla «Estás aquí» dicen lo mismo. Los indicadores de arriba
+   * ubican a la persona dentro de cada dimensión; su promedio ponderado queda como detalle (isfIndicadores). */
+  r.dims = r.isfIndicadores != null && window.dimsSalud ? dimsSalud(r, s, deudas, actual) : null;
+  r.isf = r.dims?.length ? Math.round(r.dims.reduce((a, d) => a + d.p, 0) / r.dims.length) : r.isfIndicadores;
   // La misma escala del análisis de salud financiera (rúbrica): Sólida 80+, Estable 60-79, Frágil 40-59, Vulnerable 0-39
   // La frase del nivel dice la razón real (antes decía «sale más de lo que entra» aunque el flujo fuera positivo)
   const porQue = (r.flujo ?? 0) < 0 ? "Sale más de lo que entra: cubres la diferencia con ahorro o con deuda."
@@ -1459,13 +1465,12 @@ function informeFinanciero(opc = {}) {
     const caja = r.fijosMes > 0 || r.efectivo > 0 ? `<div class="kpis caja3"><div class="kpi"><span>Efectivo disponible</span><b>${plata(Math.round(r.efectivo || 0))}</b><small>Efectivo y cuentas en Activos</small></div>
       <div class="kpi"><span>Comprometido</span><b>${plata(Math.round(r.comprometido || 0))}</b><small>Otras metas, fijos y cuotas del próximo mes</small></div>
       <div class="kpi"><span>Fondo de emergencia real</span><b class="${(r.fondo ?? 0) < 1 ? "neg" : ""}">${plata(Math.round(r.fondoReal || 0))}</b><small>${r.fondo == null ? "—" : `${num2(r.fondo)} meses de tus fijos`}</small></div></div>` : "";
-    // La fórmula del ISF publicada: cada indicador, sus puntos, su peso y lo que aporta (no es el promedio de las cuatro dimensiones)
-    const dimsDx = window.diagnosticoFin ? diagnosticoFin(pref)?.dims : null;
-    const formulaIsf = r.partesIsf?.length ? `<h3 class="sub-h">Cómo se calcula tu índice (ISF ${r.isf})</h3>
-      <p class="isf-f">ISF = Σ (puntos × peso) ÷ Σ pesos. Cada indicador puntúa de 0 a 100 según qué tan cerca está de su meta; los que más pesan son los que más protegen tu mes (flujo y ahorro, peso 2).</p>
-      ${tabla(["Indicador", "Cómo puntúa", "Puntos", "Peso", "Aporta"], [...r.partesIsf.map(x => tr([x.n, `<small>${x.regla}</small>`, x.pts, num2(x.peso), num2(x.aporte)])),
-        tr(["Tu índice", "", "", num2(r.partesIsf.reduce((a, x) => a + x.peso, 0)), String(r.isf)], "total")])}
-      ${dimsDx ? `<p class="isf-f">Las cuatro dimensiones de la rúbrica (${dimsDx.map(d => `${d.t.toLowerCase()} ${d.p}`).join(", ")}; promedio simple ${num2(dimsDx.reduce((a, d) => a + d.p, 0) / dimsDx.length)}) son otra lectura: ubican cada área en su nivel para elegir tu plan. Por eso su promedio no tiene que coincidir con el ISF.</p>` : ""}` : "";
+    // La fórmula del ISF publicada: el promedio de las cuatro dimensiones, y debajo los indicadores que ubican cada una
+    const formulaIsf = r.dims?.length ? `<h3 class="sub-h">Cómo se calcula tu índice (ISF ${r.isf})</h3>
+      <p class="isf-f">ISF = promedio de tus cuatro dimensiones. Cada dimensión se ubica en su nivel de la rúbrica con los criterios de su casilla (déficit, gastos sobre ingresos, meses de fondo, cuotas de deuda, patrimonio) y sus indicadores dicen en qué punto de ese nivel estás. Así el número, el nivel y cada «Estás aquí» dicen lo mismo.</p>
+      ${tabla(["Dimensión", "Nivel", "Puntos"], [...r.dims.map(d => tr([d.t, d.nivel[1], d.p])), tr(["Tu índice (promedio)", nivelIsfTxt(r.isf), String(r.isf)], "total")])}
+      ${r.partesIsf?.length ? `<p class="isf-f">Detalle de los indicadores: cada uno puntúa de 0 a 100 según qué tan cerca está de su meta.</p>
+      ${tabla(["Indicador", "Cómo puntúa", "Puntos", "Peso"], r.partesIsf.map(x => tr([x.n, `<small>${x.regla}</small>`, x.pts, num2(x.peso)])))}` : ""}` : "";
     // Resumen ejecutivo: una página para ver en menos de un minuto dónde estás y tus tres prioridades
     bloque.ejecutivo = () => { if (!opc.resumen || r.isf == null) return "";
       const d = window.diagnosticoFin ? diagnosticoFin(pref) : null, e = d?.extra, prios = [];

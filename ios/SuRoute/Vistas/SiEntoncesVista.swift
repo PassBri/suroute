@@ -38,7 +38,7 @@ enum SiEntonces {
     @MainActor static func leer(_ a: Almacen, _ base: String) -> [String: String] {
         Dictionary(uniqueKeysWithValues: campos.map { ($0, a.respuesta("\(base)#\($0)")) })
     }
-    private static func esc(_ s: String) -> String { TapasInforme.esc(s) }
+    @MainActor private static func esc(_ s: String) -> String { TapasInforme.esc(s) }
     /// El plan en los informes (PDF), con estilos en línea; vacío si no hay plan.
     @MainActor static func informe(_ a: Almacen, _ base: String, _ titulo: String) -> String {
         let fr = frases(leer(a, base)); if fr.isEmpty { return "" }

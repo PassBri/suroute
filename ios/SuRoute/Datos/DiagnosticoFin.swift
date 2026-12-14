@@ -113,15 +113,13 @@ enum DiagnosticoFin {
         }
     }
 
-    static func de(_ r: SaludFin.Resultado) -> Resultado? {
-        guard let isf = r.isf, let det = r.det, r.ing > 0 else { return nil }
-        let n = max(1, det.meses); func M(_ v: Double) -> Double { v / n }
+    /// Las cuatro dimensiones de la rúbrica como (puntos, nivel 0 Sólida … 3 Vulnerable), en orden gastar, ahorrar, deber y crecer.
+    /// El Índice de Salud Financiera es su promedio (SaludFin.de lo usa), así el número, el nivel y cada «Estás aquí» dicen lo mismo.
+    @MainActor static func dimsP(_ r: SaludFin.Resultado) -> [(Int, Int)]? {
+        guard let det = r.det, r.ing > 0 else { return nil }
         func ind(_ k: String) -> Double? { r.indicadores.first { $0.clave == k }?.valor }
-        func cat(_ k: String) -> Double { det.cats[k] ?? 0 }
-        let ingM = M(r.ing), gasM = M(det.gas), ahoM = M(det.aho), invM = M(det.inv), genM = M(det.gen), construyeM = ahoM + invM
         let verde = det.fijos / r.ing, amarilla = (det.gas - det.fijos) / r.ing, roja = (det.aho + det.inv) / r.ing
-        let fijosM = M(det.fijos), fondo = ind("fondo"), emergencia = (fondo ?? 0) * fijosM
-        let flujo = ind("flujo"), liquidez = ind("liquidez"), gastoIng = ind("gasto"), tasaAhorro = ind("ahorro"), cons = ind("construye") ?? 0
+        let fondo = ind("fondo"), flujo = ind("flujo"), liquidez = ind("liquidez"), gastoIng = ind("gasto"), tasaAhorro = ind("ahorro"), cons = ind("construye") ?? 0
         let dti = ind("dti") ?? 0, endeuda = ind("endeuda"), liqCorr = ind("liqcorr"), buenas = ind("buenas"), pasivos = ind("pasivos") ?? 0
         let libertad = ind("libertad"), netoIng = ind("netoing")
         let vivas = det.deudas.filter { $0.actual > 0 }, malas = vivas.filter { !$0.deuda.buena }
@@ -144,11 +142,38 @@ enum DiagnosticoFin {
             "crecer": netoIng == nil ? (r.neto > 0 ? 2 : 3) : (netoIng! >= 1 && pasivos >= 0.1) ? 0 : (netoIng! >= 0.5 && (pasivos > 0 || (!metas.isEmpty && metasBien * 2 >= metas.count))) ? 1 : (r.neto > 0 || !metas.isEmpty) ? 2 : 3,
         ]
         let banda = [(80, 100), (60, 79), (40, 59), (0, 39)]
-        let dimsTx = textos["dims"] as? [String: [String: Any]] ?? [:]
-        let dims = ["gastar", "ahorrar", "deber", "crecer"].map { k -> Dim in
-            let idx = nivelK[k]!, (lo, hi) = banda[idx], f = min(1, max(0, (pts[k] ?? nil) ?? 0.5)), d = dimsTx[k] ?? [:]
-            return Dim(k: k, t: d["t"] as? String ?? k, q: d["q"] as? String ?? "", desc: d["desc"] as? [String] ?? [], p: Int((Double(lo) + f * Double(hi - lo)).rounded()), idx: idx)
+        return ["gastar", "ahorrar", "deber", "crecer"].map { k in
+            let idx = nivelK[k]!, (lo, hi) = banda[idx], f = min(1, max(0, (pts[k] ?? nil) ?? 0.5))
+            return (Int((Double(lo) + f * Double(hi - lo)).rounded()), idx)
         }
+    }
+
+    static func de(_ r: SaludFin.Resultado) -> Resultado? {
+        guard let isf = r.isf, let det = r.det, r.ing > 0 else { return nil }
+        let n = max(1, det.meses); func M(_ v: Double) -> Double { v / n }
+        func ind(_ k: String) -> Double? { r.indicadores.first { $0.clave == k }?.valor }
+        func cat(_ k: String) -> Double { det.cats[k] ?? 0 }
+        let ingM = M(r.ing), gasM = M(det.gas), ahoM = M(det.aho), invM = M(det.inv), genM = M(det.gen), construyeM = ahoM + invM
+        let verde = det.fijos / r.ing, amarilla = (det.gas - det.fijos) / r.ing, roja = (det.aho + det.inv) / r.ing
+        let fijosM = M(det.fijos), fondo = ind("fondo"), emergencia = (fondo ?? 0) * fijosM
+        let flujo = ind("flujo"), liquidez = ind("liquidez"), gastoIng = ind("gasto"), tasaAhorro = ind("ahorro"), cons = ind("construye") ?? 0
+        let dti = ind("dti") ?? 0, endeuda = ind("endeuda"), liqCorr = ind("liqcorr"), buenas = ind("buenas"), pasivos = ind("pasivos") ?? 0
+        let libertad = ind("libertad"), netoIng = ind("netoing")
+        let vivas = det.deudas.filter { $0.actual > 0 }, malas = vivas.filter { !$0.deuda.buena }
+        let metas = det.actual ? MetasFin.hoy(Libro.todos()) : []
+        let metasBien = metas.filter { $0.estado == .lograda || $0.estado == .aTiempo }.count
+        let penal = max(0, verde - 0.5) + max(0, amarilla - 0.3) + max(0, 0.2 - roja)
+        let pMetas: Double? = metas.isEmpty ? nil : Double(metasBien) / Double(metas.count)
+        // Las cuatro dimensiones: las mismas que dan el Índice de Salud Financiera (su promedio), calculadas en SaludFin.de
+        let dp = r.dimsP ?? dimsP(r) ?? []
+        let dimsTx = textos["dims"] as? [String: [String: Any]] ?? [:]
+        let dims = ["gastar", "ahorrar", "deber", "crecer"].enumerated().map { n, k -> Dim in
+            let (p, idx) = n < dp.count ? dp[n] : (0, 3), d = dimsTx[k] ?? [:]
+            return Dim(k: k, t: d["t"] as? String ?? k, q: d["q"] as? String ?? "", desc: d["desc"] as? [String] ?? [], p: p, idx: idx)
+        }
+        let nivelK = Dictionary(uniqueKeysWithValues: dims.map { ($0.k, $0.idx) })
+        let fl = flujo ?? 0, gi = gastoIng ?? 1, fo = fondo ?? 0
+        let en: Double = endeuda.map { $0.isFinite ? $0 : 2 } ?? 0
         let cumple = [flujo != nil && fl >= 0, fo >= 1, malas.isEmpty, fo >= 3, cons >= 0.2, (netoIng ?? 0) >= 1 && en <= 0.3, pasivos >= 0.2, (libertad ?? 0) >= 1]
         let etapa = cumple.firstIndex(of: false) ?? -1
         let etapasTx = textos["etapas"] as? [[String]] ?? []

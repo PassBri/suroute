@@ -263,19 +263,21 @@ object InformeFinanciero {
         val caja = if (r.fijos > 0 || r.efectivo > 0) "<div class=\"kpis caja3\"><div class=\"kpi\"><span>${esc(tx.ej("efectivo"))}</span><b>${plata(Math.round(r.efectivo).toDouble())}</b><small>${esc(tx.ej("efectivoD"))}</small></div>" +
             "<div class=\"kpi\"><span>${esc(tx.ej("comp"))}</span><b>${plata(Math.round(r.comprometido).toDouble())}</b><small>${esc(tx.ej("compD"))}</small></div>" +
             "<div class=\"kpi\"><span>${esc(tx.ej("fondo"))}</span><b class=\"${if ((fondoMeses ?: 0.0) < 1) "neg" else ""}\">${plata(Math.round(r.fondoReal).toDouble())}</b><small>${fondoMeses?.let { esc(tx.ej("fondoD", "n" to n2(it))) } ?: "—"}</small></div></div>" else ""
-        // La fórmula del ISF publicada: cada indicador, sus puntos, su peso y lo que aporta (no es el promedio de las cuatro dimensiones)
+        // La fórmula del ISF publicada: el promedio de las cuatro dimensiones, y debajo los indicadores que ubican cada una
         fun formulaIsf(dims: List<DiagnosticoFin.Dim>?): String {
-            val isfV = r.isf ?: return ""; if (r.partesIsf.isEmpty()) return ""
+            val isfV = r.isf ?: return ""; val ds = dims?.takeIf { it.isNotEmpty() } ?: return ""
             fun regla(p: Salud.ParteIsf) = when (p.clave) {
                 "fondo" -> "${n2(p.malo)} → 0 · ${n2(p.bueno)} → 100"; "netopos" -> "< 0 → 0 · ≥ 0 → 100"
                 "liquidez", "libertad", "liqcorr" -> "${n2(p.malo)} → 0 · ${n2(p.bueno)} → 100"
                 else -> "${Math.round(p.malo * 100)} % → 0 · ${Math.round(p.bueno * 100)} % → 100" }
             val nom = { k: String -> if (k == "netopos") tx.ej("netopos") else nomInd(k) }
+            val nivelDe = { p: Int -> tx.ej("nv" + when { p >= 80 -> 0; p >= 60 -> 1; p >= 40 -> 2; else -> 3 }) }
             return "<h3 class=\"sub-h\">${esc(tx.ej("isfT", "n" to isfV))}</h3><p class=\"isf-f\">${esc(tx.ej("isfF"))}</p>" +
-                tabla(listOf(tx.ej("colInd"), tx.ej("colRegla"), tx.ej("colPts"), tx.ej("colPeso"), tx.ej("colAporta")),
-                    r.partesIsf.map { p -> tr(listOf(esc(nom(p.clave)), "<small>${esc(regla(p))}</small>", "${p.pts}", n2(p.peso), n2(p.aporte))) } +
-                        tr(listOf(esc(tx.ej("tuIndice")), "", "", n2(r.partesIsf.sumOf { it.peso }), "$isfV"), "total")) +
-                (dims?.takeIf { it.isNotEmpty() }?.let { ds -> "<p class=\"isf-f\">${esc(tx.ej("isfDims", "d" to ds.joinToString(", ") { "${it.t.lowercase()} ${it.p}" }, "p" to n2(ds.map { it.p }.average())))}</p>" } ?: "")
+                tabla(listOf(tx.ej("colDim"), tx.ej("colNivel"), tx.ej("colPts")),
+                    ds.map { d -> tr(listOf(esc(d.t), esc(tx.ej("nv${d.idx}")), "${d.p}")) } + tr(listOf(esc(tx.ej("tuIndice")), esc(nivelDe(isfV)), "$isfV"), "total")) +
+                (if (r.partesIsf.isNotEmpty()) "<p class=\"isf-f\">${esc(tx.ej("isfDet"))}</p>" +
+                    tabla(listOf(tx.ej("colInd"), tx.ej("colRegla"), tx.ej("colPts"), tx.ej("colPeso")),
+                        r.partesIsf.map { p -> tr(listOf(esc(nom(p.clave)), "<small>${esc(regla(p))}</small>", "${p.pts}", n2(p.peso))) }) else "")
         }
 
         var sb = StringBuilder()

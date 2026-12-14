@@ -281,21 +281,23 @@ enum InformeFin {
         let caja = (det?.fijos ?? 0) > 0 || r.efectivo > 0 ? "<div class=\"kpis caja3\"><div class=\"kpi\"><span>\(esc(ej("efectivo")))</span><b>\(Plata.texto(r.efectivo.rounded()))</b><small>\(esc(ej("efectivoD")))</small></div>"
             + "<div class=\"kpi\"><span>\(esc(ej("comp")))</span><b>\(Plata.texto(r.comprometido.rounded()))</b><small>\(esc(ej("compD")))</small></div>"
             + "<div class=\"kpi\"><span>\(esc(ej("fondo")))</span><b class=\"\((fondoMeses ?? 0) < 1 ? "neg" : "")\">\(Plata.texto(r.fondoReal.rounded()))</b><small>\(fondoMeses.map { esc(ej("fondoD", ["n": n2($0)])) } ?? "—")</small></div></div>" : ""
-        // La fórmula del ISF publicada: cada indicador, sus puntos, su peso y lo que aporta (no es el promedio de las cuatro dimensiones)
+        // La fórmula del ISF publicada: el promedio de las cuatro dimensiones, y debajo los indicadores que ubican cada una
         func formulaIsf() -> String {
-            guard let isf = r.isf, !r.partesIsf.isEmpty else { return "" }
+            guard let isf = r.isf, let ds = dx0?.dims, !ds.isEmpty else { return "" }
             func regla(_ p: SaludFin.ParteIsf) -> String {
                 switch p.clave {
                 case "netopos": return "< 0 → 0 · ≥ 0 → 100"
                 case "fondo", "liquidez", "libertad", "liqcorr": return "\(n2(p.malo)) → 0 · \(n2(p.bueno)) → 100"
                 default: return "\(Int((p.malo * 100).rounded())) % → 0 · \(Int((p.bueno * 100).rounded())) % → 100" }
             }
+            let nivelIsf = isf >= 80 ? 0 : isf >= 60 ? 1 : isf >= 40 ? 2 : 3
             var x = "<h3 class=\"sub-h\">\(esc(ej("isfT", ["n": isf])))</h3><p class=\"isf-f\">\(esc(ej("isfF")))</p>"
-            x += tabla([ej("colInd"), ej("colRegla"), ej("colPts"), ej("colPeso"), ej("colAporta")],
-                       r.partesIsf.map { p in tr([esc(p.clave == "netopos" ? ej("netopos") : nomInd(p.clave)), "<small>\(esc(regla(p)))</small>", "\(p.pts)", n2(p.peso), n2(p.aporte)]) }
-                        + [tr([esc(ej("tuIndice")), "", "", n2(r.partesIsf.reduce(0) { $0 + $1.peso }), "\(isf)"], "total")])
-            if let ds = dx0?.dims, !ds.isEmpty {
-                x += "<p class=\"isf-f\">\(esc(ej("isfDims", ["d": ds.map { "\($0.t.lowercased()) \($0.p)" }.joined(separator: ", "), "p": n2(Double(ds.reduce(0) { $0 + $1.p }) / Double(ds.count))])))</p>"
+            x += tabla([ej("colDim"), ej("colNivel"), ej("colPts")],
+                       ds.map { d in tr([esc(d.t), esc(ej("nv\(d.idx)")), "\(d.p)"]) } + [tr([esc(ej("tuIndice")), esc(ej("nv\(nivelIsf)")), "\(isf)"], "total")])
+            if !r.partesIsf.isEmpty {
+                x += "<p class=\"isf-f\">\(esc(ej("isfDet")))</p>"
+                x += tabla([ej("colInd"), ej("colRegla"), ej("colPts"), ej("colPeso")],
+                           r.partesIsf.map { p in tr([esc(p.clave == "netopos" ? ej("netopos") : nomInd(p.clave)), "<small>\(esc(regla(p)))</small>", "\(p.pts)", n2(p.peso)]) })
             }
             return x
         }

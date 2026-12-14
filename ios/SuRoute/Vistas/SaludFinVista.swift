@@ -13,10 +13,12 @@ enum SaludFin {
         let porMes: [MesSuma]; let diasConAlgo, diasPeriodo: Int; let deudas: [Deudas.Hoy] }
     /// Una parte del ISF: el indicador, cómo puntúa (malo → 0, bueno → 100), sus puntos, su peso y lo que aporta.
     struct ParteIsf { let clave: String; let malo, bueno: Double; let pts: Int; let peso, aporte: Double }
-    struct Resultado { let indicadores: [Indicador]; let isf: Int?; let ing: Double; let egresos: Double; let activos: Double; let pasivos: Double; var det: Detalle? = nil
+    struct Resultado { let indicadores: [Indicador]; var isf: Int?; let ing: Double; let egresos: Double; let activos: Double; let pasivos: Double; var det: Detalle? = nil
         /// Tres cosas distintas (igual que la web y Android): el fondo de emergencia real, el efectivo de las cuentas y lo comprometido de ese efectivo.
         var fondoReal = 0.0, efectivo = 0.0, comprometido = 0.0
         var partesIsf: [ParteIsf] = []
+        /// Las cuatro dimensiones de la rúbrica (puntos, nivel); el ISF es su promedio. isfIndicadores: el promedio ponderado de los indicadores (detalle).
+        var dimsP: [(Int, Int)]? = nil, isfIndicadores: Int? = nil
         var neto: Double { activos - pasivos }
         var libreCaja: Double { max(0, efectivo - comprometido) } }
     static let fijas = ["hogar", "alimentacion", "transporte", "salud", "educacion", "familia", "deudas"]
@@ -108,8 +110,15 @@ enum SaludFin {
             guard p.count == 2, let d = Fecha.cal.date(from: DateComponents(year: p[0], month: p[1])) else { return t + 30 }; return t + (Fecha.cal.range(of: .day, in: .month, for: d)?.count ?? 30) }
         let det = Detalle(meses: meses, gas: gas, aho: aho, inv: inv, gen: gen, fijos: fijos, pasivoIng: pasivoIng, deudaMes: deudaMes, actual: actual, cats: cats,
                           porMes: porMes.values.sorted { $0.ym < $1.ym }, diasConAlgo: diasConAlgo, diasPeriodo: diasPeriodo, deudas: ds)
-        return Resultado(indicadores: ind, isf: isf, ing: ing, egresos: egresos, activos: totalActivos, pasivos: pasivos, det: det,
+        var res = Resultado(indicadores: ind, isf: isf, ing: ing, egresos: egresos, activos: totalActivos, pasivos: pasivos, det: det,
                          fondoReal: fondoReal, efectivo: efectivo, comprometido: comprometido, partesIsf: partesIsf)
+        // El Índice de Salud Financiera es el promedio de las cuatro dimensiones de la rúbrica (igual que la web y Android):
+        // así el número, su nivel y cada casilla «Estás aquí» dicen lo mismo.
+        if isf != nil, let dp = DiagnosticoFin.dimsP(res), dp.count == 4 {
+            res.isfIndicadores = isf; res.dimsP = dp
+            res.isf = Int((Double(dp.reduce(0) { $0 + $1.0 }) / 4).rounded())
+        }
+        return res
     }
     static func valor(_ i: Indicador) -> String {
         switch i.clave {

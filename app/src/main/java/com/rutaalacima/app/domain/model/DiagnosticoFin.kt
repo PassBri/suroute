@@ -74,20 +74,13 @@ object DiagnosticoFin {
      * (para saber qué días tienen algo anotado); @param plata da formato a la plata; @param mesTxt "marzo de 2028" dentro de k meses;
      * @param fechaTxt la fecha dentro de n días; @param nombreCat nombre de una categoría (tipo, código).
      */
-    fun de(
-        tx: Textos, r: Salud.Resultado, meses: List<Pair<String, Cuentas.Suma>>, diasConAlgo: Int, diasPeriodo: Int,
-        deudas: List<com.rutaalacima.app.domain.model.Deudas.Hoy>, deudasDatos: com.rutaalacima.app.domain.model.Deudas.Datos, metas: List<MetasFin.Hoy>,
-        plata: (Double) -> String, mesTxt: (Int) -> String, fechaTxt: (Int) -> String, nombreCat: (Cuentas.Tipo, String) -> String,
-    ): Resultado? {
-        val s = r.suma; val isf = r.isf ?: return null; if (s.n == 0 || s.ing <= 0) return null
-        val n = r.meses.coerceAtLeast(1).toDouble(); fun M(v: Double) = v / n
-        fun P(v: Double?) = "${((v ?: 0.0) * 100).roundToInt()} %"
-        fun N1(v: Double) = if (abs(v - v.roundToInt()) < 0.05) "${v.roundToInt()}" else String.format(java.util.Locale.getDefault(), "%.1f", v)
+    /** Las cuatro dimensiones de la rúbrica como (puntos, nivel 0 Sólida … 3 Vulnerable), en orden gastar, ahorrar, deber y crecer.
+     *  El Índice de Salud Financiera es su promedio (Salud.de lo llama), así el número, el nivel y cada «Estás aquí» dicen lo mismo. */
+    fun dimsP(r: Salud.Resultado, deudas: List<Deudas.Hoy>, metas: List<MetasFin.Hoy>): List<Pair<Int, Int>> {
+        val s = r.suma; if (s.ing <= 0) return emptyList()
         fun ind(k: String) = r.indicadores.firstOrNull { it.clave == k }?.valor
-        val ingM = M(s.ing); val gasM = M(s.gas); val ahoM = M(s.aho); val invM = M(s.inv); val genM = M(s.gen); val construyeM = ahoM + invM
         val verde = (s.mochilas[Cuentas.Mochila.VERDE] ?: 0.0) / s.ing; val amarilla = (s.mochilas[Cuentas.Mochila.AMARILLA] ?: 0.0) / s.ing; val roja = (s.aho + s.inv) / s.ing
-        val fijosM = M(r.fijos); val fondo = ind("fondo"); val emergencia = (fondo ?: 0.0) * fijosM
-        val flujo = ind("flujo"); val liquidez = ind("liquidez"); val gastoIng = ind("gasto"); val tasaAhorro = ind("ahorro"); val cons = ind("construye") ?: 0.0
+        val fondo = ind("fondo"); val flujo = ind("flujo"); val liquidez = ind("liquidez"); val gastoIng = ind("gasto"); val tasaAhorro = ind("ahorro"); val cons = ind("construye") ?: 0.0
         val dti = ind("dti") ?: 0.0; val endeuda = ind("endeuda"); val liqCorr = ind("liqcorr"); val buenas = ind("buenas"); val pasivos = ind("pasivos") ?: 0.0
         val libertad = ind("libertad"); val netoIng = ind("netoing")
         val vivas = deudas.filter { it.actual > 0 }; val malas = vivas.filter { it.deuda.tipo != "buena" }
@@ -111,11 +104,43 @@ object DiagnosticoFin {
                 netoIng >= 0.5 && (pasivos > 0 || (metas.isNotEmpty() && metasBien * 2 >= metas.size)) -> 1; r.neto > 0 || metas.isNotEmpty() -> 2; else -> 3 },
         )
         val banda = listOf(80 to 100, 60 to 79, 40 to 59, 0 to 39)
-        val dims = listOf("gastar", "ahorrar", "deber", "crecer").map { k ->
+        return listOf("gastar", "ahorrar", "deber", "crecer").map { k ->
             val idx = nivelK.getValue(k); val (lo, hi) = banda[idx]; val f = (pts[k] ?: 0.5).coerceIn(0.0, 1.0)
-            val d = tx.obj("dims")!![k]!!.jsonObject
-            Dim(k, d["t"]!!.jsonPrimitive.content, d["q"]!!.jsonPrimitive.content, d["desc"]!!.jsonArray.map { it.jsonPrimitive.content }, (lo + f * (hi - lo)).roundToInt(), idx)
+            (lo + f * (hi - lo)).roundToInt() to idx
         }
+    }
+
+    fun de(
+        tx: Textos, r: Salud.Resultado, meses: List<Pair<String, Cuentas.Suma>>, diasConAlgo: Int, diasPeriodo: Int,
+        deudas: List<com.rutaalacima.app.domain.model.Deudas.Hoy>, deudasDatos: com.rutaalacima.app.domain.model.Deudas.Datos, metas: List<MetasFin.Hoy>,
+        plata: (Double) -> String, mesTxt: (Int) -> String, fechaTxt: (Int) -> String, nombreCat: (Cuentas.Tipo, String) -> String,
+    ): Resultado? {
+        val s = r.suma; val isf = r.isf ?: return null; if (s.n == 0 || s.ing <= 0) return null
+        val n = r.meses.coerceAtLeast(1).toDouble(); fun M(v: Double) = v / n
+        fun P(v: Double?) = "${((v ?: 0.0) * 100).roundToInt()} %"
+        fun N1(v: Double) = if (abs(v - v.roundToInt()) < 0.05) "${v.roundToInt()}" else String.format(java.util.Locale.getDefault(), "%.1f", v)
+        fun ind(k: String) = r.indicadores.firstOrNull { it.clave == k }?.valor
+        val ingM = M(s.ing); val gasM = M(s.gas); val ahoM = M(s.aho); val invM = M(s.inv); val genM = M(s.gen); val construyeM = ahoM + invM
+        val verde = (s.mochilas[Cuentas.Mochila.VERDE] ?: 0.0) / s.ing; val amarilla = (s.mochilas[Cuentas.Mochila.AMARILLA] ?: 0.0) / s.ing; val roja = (s.aho + s.inv) / s.ing
+        val fijosM = M(r.fijos); val fondo = ind("fondo"); val emergencia = (fondo ?: 0.0) * fijosM
+        val flujo = ind("flujo"); val liquidez = ind("liquidez"); val gastoIng = ind("gasto"); val tasaAhorro = ind("ahorro"); val cons = ind("construye") ?: 0.0
+        val dti = ind("dti") ?: 0.0; val endeuda = ind("endeuda"); val liqCorr = ind("liqcorr"); val buenas = ind("buenas"); val pasivos = ind("pasivos") ?: 0.0
+        val libertad = ind("libertad"); val netoIng = ind("netoing")
+        val vivas = deudas.filter { it.actual > 0 }; val malas = vivas.filter { it.deuda.tipo != "buena" }
+        val estados = metas.map { it.estado }
+        val penal = maxOf(0.0, verde - 0.5) + maxOf(0.0, amarilla - 0.3) + maxOf(0.0, 0.2 - roja)
+        val pMetas = if (metas.isNotEmpty()) estados.count { it == MetasFin.Estado.LOGRADA || it == MetasFin.Estado.A_TIEMPO }.toDouble() / metas.size else null
+        // Las cuatro dimensiones: las mismas que dan el Índice de Salud Financiera (su promedio), calculadas en Salud.de
+        val dp = r.dimsP ?: dimsP(r, deudas, metas)
+        val dims = listOf("gastar", "ahorrar", "deber", "crecer").mapIndexed { n, k ->
+            val (p, idx) = dp[n]
+            val d = tx.obj("dims")!![k]!!.jsonObject
+            Dim(k, d["t"]!!.jsonPrimitive.content, d["q"]!!.jsonPrimitive.content, d["desc"]!!.jsonArray.map { it.jsonPrimitive.content }, p, idx)
+        }
+        val fl = flujo ?: 0.0; val fo = fondo ?: 0.0; val en = endeuda?.takeIf { it.isFinite() } ?: if (endeuda?.isInfinite() == true) 2.0 else 0.0
+        val gi = gastoIng ?: 1.0
+        val metasBien = estados.count { it == MetasFin.Estado.LOGRADA || it == MetasFin.Estado.A_TIEMPO }
+        val nivelK = dims.associate { it.k to it.idx }
         // Etapa: el primer campamento que no se cumple
         val cumple = listOf(flujo != null && flujo >= 0, fo >= 1, malas.isEmpty(), fo >= 3, cons >= 0.2, (netoIng ?: 0.0) >= 1 && en <= 0.3, pasivos >= 0.2, (libertad ?: 0.0) >= 1)
         val etapa = cumple.indexOfFirst { !it }

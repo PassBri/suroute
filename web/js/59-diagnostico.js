@@ -56,15 +56,12 @@
     ["Cumbre: libertad financiera", "Tus ingresos pasivos pagan tu vida."],
   ];
 
-  /** Todo el diagnóstico de un periodo ("" = últimos 12 meses, "aaaa-" = ese año). */
-  function diagnostico(pref = "") {
-    const r = saludDe(pref); if (!r.s.n || !(r.s.ing > 0)) return null;
-    const s = r.s, n = r.nMeses || 1, M = v => v / n;
-    const ingM = M(s.ing), gasM = M(s.gas), ahoM = M(s.aho), invM = M(s.inv), genM = M(s.gen || 0), construyeM = ahoM + invM;
+  /** Las cuatro dimensiones de la rúbrica. El Índice de Salud Financiera es su promedio, así el número, el nivel
+   *  y la casilla «Estás aquí» siempre dicen lo mismo (saludDe lo llama; el diagnóstico lo reutiliza). */
+  window.dimsSalud = (r, s, deudasT, actual) => {
+    const n = r.nMeses || 1;
     const verde = s.mochila.verde / s.ing, amarilla = s.mochila.amarilla / s.ing, roja = (s.aho + s.inv) / s.ing;
-    const fijosM = M(s.mochila.verde), emergencia = r.fondo != null ? r.fondo * fijosM : 0;
-    const actual = !pref || pref.startsWith(String(new Date().getFullYear()));
-    const deudas = actual ? deudasHoy().filter(x => x.actual > 0) : [], malas = deudas.filter(x => x.tipo !== "buena");
+    const deudas = (deudasT || []).filter(x => x.actual > 0), malas = deudas.filter(x => x.tipo !== "buena");
     const metas = actual && window.metasFinHoy ? metasFinHoy() : [];
     const penal = Math.max(0, verde - 0.5) + Math.max(0, amarilla - 0.3) + Math.max(0, 0.2 - roja);
     const pMetas = metas.length ? metas.filter(m => m.estado === "lograda" || m.estado === "atiempo").length / metas.length : null;
@@ -86,8 +83,24 @@
       crecer: ni == null ? (r.neto > 0 ? 2 : 3) : ni >= 1 && pa >= 0.1 ? 0 : ni >= 0.5 && (pa > 0 || (metas.length && metasBien * 2 >= metas.length)) ? 1 : r.neto > 0 || metas.length ? 2 : 3,
     };
     const BANDA = [[80, 100], [60, 79], [40, 59], [0, 39]];
-    const dims = DIMS.map(([k, t, q, desc]) => { const idx = nivelK[k], [lo, hi] = BANDA[idx], f = pts[k] ?? 0.5;
+    return DIMS.map(([k, t, q, desc]) => { const idx = nivelK[k], [lo, hi] = BANDA[idx], f = pts[k] ?? 0.5;
       const p = Math.round(lo + Math.max(0, Math.min(1, f)) * (hi - lo)); return { k, t, q, desc, p, nivel: NIVELES[idx], idx }; });
+  };
+  /** Todo el diagnóstico de un periodo ("" = últimos 12 meses, "aaaa-" = ese año). */
+  function diagnostico(pref = "") {
+    const r = saludDe(pref); if (!r.s.n || !(r.s.ing > 0)) return null;
+    const s = r.s, n = r.nMeses || 1, M = v => v / n;
+    const ingM = M(s.ing), gasM = M(s.gas), ahoM = M(s.aho), invM = M(s.inv), genM = M(s.gen || 0), construyeM = ahoM + invM;
+    const verde = s.mochila.verde / s.ing, amarilla = s.mochila.amarilla / s.ing, roja = (s.aho + s.inv) / s.ing;
+    const fijosM = M(s.mochila.verde), emergencia = r.fondo != null ? r.fondo * fijosM : 0;
+    const actual = !pref || pref.startsWith(String(new Date().getFullYear()));
+    const deudas = actual ? deudasHoy().filter(x => x.actual > 0) : [], malas = deudas.filter(x => x.tipo !== "buena");
+    const metas = actual && window.metasFinHoy ? metasFinHoy() : [];
+    // Las cuatro dimensiones: las mismas que dan el Índice de Salud Financiera (su promedio), calculadas una sola vez
+    const dims = r.dims || dimsSalud(r, s, actual ? deudasHoy() : [], actual);
+    const fl = r.flujo ?? 0, gi = r.gastoIng ?? 1, cons = r.tasaConstruye ?? 0, fo = r.fondo ?? 0, dti = r.dti ?? 0, en = r.endeuda ?? 0, ni = r.netoIng, pa = r.pasivosRatio ?? 0;
+    const metasBien = metas.filter(m => m.estado === "lograda" || m.estado === "atiempo").length, pMetas = metas.length ? metasBien / metas.length : null;
+    const penal = Math.max(0, verde - 0.5) + Math.max(0, amarilla - 0.3) + Math.max(0, 0.2 - roja);
     // La etapa: el primer campamento que no se cumple
     const cumple = [r.flujo != null && r.flujo >= 0, (r.fondo ?? 0) >= 1, malas.length === 0, (r.fondo ?? 0) >= 3, (r.tasaConstruye ?? 0) >= 0.2,
       (r.netoIng ?? 0) >= 1 && (r.endeuda ?? 0) <= 0.3, (r.pasivosRatio ?? 0) >= 0.2, (r.libertad ?? 0) >= 1];

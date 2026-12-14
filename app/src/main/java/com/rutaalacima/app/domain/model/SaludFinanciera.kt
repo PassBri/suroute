@@ -179,6 +179,8 @@ object Salud {
         val fondoReal: Double = 0.0, val efectivo: Double = 0.0, val comprometido: Double = 0.0,
         /** La fórmula del ISF publicada: cada indicador con sus puntos (0 a 100), su peso y lo que aporta. */
         val partesIsf: List<ParteIsf> = emptyList(),
+        /** Las cuatro dimensiones de la rúbrica (puntos, nivel); el ISF es su promedio. isfIndicadores: el promedio ponderado de los indicadores (detalle). */
+        val dimsP: List<Pair<Int, Int>>? = null, val isfIndicadores: Int? = null,
     ) {
         val libreCaja get() = maxOf(0.0, efectivo - comprometido)
         val neto get() = activos - pasivos
@@ -290,7 +292,12 @@ object Salud {
         val pesoT = crudas.sumOf { it.third }
         val partesIsf = crudas.map { (x, v, w) -> ParteIsf(x.first, x.third.first, x.third.second, Math.round(v * 100).toInt(), w, if (pesoT > 0) v * w / pesoT * 100 else 0.0) }
         val isf = if (crudas.isNotEmpty() && ing > 0) Math.round(crudas.sumOf { it.second * it.third } / pesoT * 100).toInt() else null
-        return Resultado(meses, s, ing - pasivoIng, pasivoIng, fijos, variables, egresos, ing - egresos, deudaMes, totalActivos, pasivos, actual, ind, isf,
+        val base = Resultado(meses, s, ing - pasivoIng, pasivoIng, fijos, variables, egresos, ing - egresos, deudaMes, totalActivos, pasivos, actual, ind, isf,
             fondoReal, efectivo, comprometido, partesIsf)
+        /* El Índice de Salud Financiera es el promedio de las cuatro dimensiones de la rúbrica (igual que la web), como el
+         * FinHealth Score: así el número, su nivel y cada casilla «Estás aquí» dicen lo mismo. */
+        if (isf == null) return base
+        val dp = DiagnosticoFin.dimsP(base, ds, if (actual) metas else emptyList()).takeIf { it.size == 4 } ?: return base
+        return base.copy(isf = Math.round(dp.sumOf { it.first }.toDouble() / dp.size).toInt(), dimsP = dp, isfIndicadores = isf)
     }
 }
