@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.MonitorHeart
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Hiking
@@ -174,7 +175,7 @@ fun BarraFinanzas(nivel: NivelCuentas, libro: Libro, plata: (Double) -> String, 
                 val actual = remember(libro) { libro.fases().actual }
                 val grupos = listOf(
                     listOf(Triple(NivelCuentas.SaludN(null), Icons.Filled.MonitorHeart, R.string.cu_salud), Triple(NivelCuentas.IntelN, Icons.Filled.School, R.string.intel_titulo)),
-                    listOf(Triple(NivelCuentas.TopesN, Icons.Filled.Balance, R.string.tpl_titulo), Triple(NivelCuentas.FijosN, Icons.Filled.Repeat, R.string.fb_fijos), Triple(NivelCuentas.MetasN, Icons.Filled.Savings, R.string.mf_titulo), Triple(NivelCuentas.FugasN, Icons.Filled.Search, R.string.fuga_titulo)),
+                    listOf(Triple(NivelCuentas.TopesN, Icons.Filled.Balance, R.string.tpl_titulo), Triple(NivelCuentas.FijosN, Icons.Filled.Repeat, R.string.fb_fijos), Triple(NivelCuentas.MetasN, Icons.Filled.Savings, R.string.mf_titulo), Triple(NivelCuentas.FugasN, Icons.Filled.Search, R.string.fuga_titulo), Triple(NivelCuentas.EscudoN, Icons.Filled.Shield, R.string.escudo_titulo)),
                     listOf(Triple(NivelCuentas.Dia(java.time.LocalDate.now()), Icons.Filled.Add, R.string.cu_hoy), Triple(NivelCuentas.EsperaN, Icons.Filled.HourglassTop, R.string.es_titulo)),
                     listOf(Triple(NivelCuentas.DeudasN, Icons.Filled.CreditCard, R.string.cu_deudas), Triple(NivelCuentas.Plan90N, Icons.AutoMirrored.Filled.TrendingUp, R.string.p9_titulo), Triple(NivelCuentas.PatrimonioN, Icons.Filled.SwapVert, R.string.cu_patrimonio_titulo)),
                     listOf(Triple(NivelCuentas.HitosN, Icons.Filled.Flag, R.string.hi_mis)),

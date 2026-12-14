@@ -4670,4 +4670,5 @@
     <string name="asc_barra">10 のバイタルサインで緑までの道のり %1$d%%</string>
     <string name="asc_ayuda">SuRoute 指数と同じ 10 指標を、緑への近さで 0〜100 点に数えます。小さな改善ごとに動きます。</string>
     <string name="intel_titulo">金融リテラシー</string>
+    <string name="escudo_titulo">お金の防護シールド</string>
 </resources>

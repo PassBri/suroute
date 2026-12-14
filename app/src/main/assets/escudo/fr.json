@@ -1,0 +1,277 @@
+{
+"t": "Bouclier de protection",
+"d": "Comme on ne gravit pas une montagne sans casque ni corde, votre argent a besoin d'une protection contre l'imprévu.",
+"ref": "Du livre Ascenso financiero : « Protección financiera: construyendo tu escudo contra lo inesperado » et « Prevención de estafas: protegiendo lo tuyo ».",
+"escT": "Votre bouclier",
+"escD": "Cochez ce que vous avez déjà. Ce que vos chiffres permettent de mesurer se coche tout seul.",
+"pct": "Protégé à {n} %",
+"b0": "Votre bouclier a de grandes brèches : commencez par ce qui est en rouge sur votre carte des risques.",
+"b1": "Vous construisez votre bouclier : complétez ce qui manque, une pièce à la fois.",
+"b2": "Votre bouclier est solide : revoyez-le chaque année ou quand votre vie change.",
+"capas": {
+"resp": "Réserve",
+"seg": "Assurances",
+"deu": "Dettes maîtrisées",
+"doc": "Documents et héritage",
+"dig": "Sécurité numérique"
+},
+"items": {
+"fondo": [
+"Fonds d'urgence de 3 mois ou plus",
+"Trois à six mois de dépenses fixes vous font tenir si vous perdez vos revenus, sans prêts coûteux."
+],
+"liquidez": [
+"Votre réserve est sur un compte utilisable le jour même",
+"Une réserve que vous ne pouvez pas retirer à temps ne vous protège pas."
+],
+"salud": [
+"Affilié à la santé (EPS) ou avec une assurance santé",
+"Un accident ou une maladie peut ruiner vos finances si vous n'êtes pas préparé."
+],
+"vida": [
+"Assurance vie si quelqu'un dépend de vous",
+"Elle protège votre famille et couvre les dettes et les frais d'obsèques."
+],
+"bienes": [
+"Votre logement ou votre véhicule est assuré",
+"Contre le vol, l'incendie, les dégâts ou les accidents : pas besoin du plan le plus cher, mais d'un qui couvre l'essentiel."
+],
+"trabajo": [
+"Vos outils, votre stock ou votre activité sont couverts",
+"Si vous êtes indépendant, une micro-assurance évite qu'un vol ou un incendie vous laisse à zéro."
+],
+"carga": [
+"Vos mensualités ne dépassent pas 30 % de vos revenus",
+"La règle du livre : ne consacrez pas plus de 30 % de ce qui entre aux dettes."
+],
+"usura": [
+"Aucune dette au-dessus du taux d'usure ni prêt « gota a gota »",
+"Ces taux vous coulent ; c'est la première chose à rembourser ou refinancer."
+],
+"segdeuda": [
+"Vos crédits longs ont une assurance emprunteur",
+"Elle évite que votre famille hérite de la dette s'il vous arrive quelque chose."
+],
+"carpeta": [
+"Votre famille sait où sont vos comptes, dettes et contrats",
+"Un dossier en lieu sûr avec ce que vous avez, ce que vous devez et qui appeler."
+],
+"legado": [
+"Testament ou plan de succession, et bénéficiaires à jour",
+"Il évite que vos biens restent bloqués dans des procédures judiciaires."
+],
+"dospasos": [
+"Validation en deux étapes sur votre e-mail et votre banque",
+"Même si on vole votre mot de passe, on n'entre pas sans la deuxième étape."
+],
+"alertas": [
+"Alertes d'opérations activées dans votre banque",
+"Vous êtes prévenu tout de suite d'un débit que vous n'avez pas fait."
+],
+"claves": [
+"Un mot de passe différent pour chaque compte",
+"Utilisez un gestionnaire de mots de passe et ne les réutilisez pas."
+]
+},
+"si": "Oui",
+"no": "Non",
+"na": "Ne s'applique pas",
+"auto": "D'après vos chiffres",
+"parcial": "En cours",
+"sinDatos": "Notez vos revenus et dépenses pour le mesurer",
+"mapaT": "Votre carte des risques",
+"mapaD": "Ce qui pourrait aujourd'hui faire tomber vos finances, du plus grave au moins grave.",
+"alto": "Élevé",
+"medio": "Moyen",
+"sinRiesgos": "Je ne vois pas de risque grave dans ce que vous avez noté et coché. Continuez ainsi.",
+"riesgos": {
+"sinfondo": [
+"Vous n'avez même pas un mois de réserve",
+"Mettez quelque chose de côté à chaque paie, même peu, jusqu'à réunir un mois de dépenses minimales."
+],
+"deficit": [
+"Il sort plus qu'il n'entre",
+"Appliquez les premiers secours financiers ci-dessous : c'est la priorité."
+],
+"usura": [
+"Vous avez une dette au-dessus du taux d'usure ou informelle",
+"Cherchez un rachat de crédit ou un crédit formel moins cher pour en sortir."
+],
+"carga": [
+"Vos mensualités pèsent trop",
+"Ne prenez plus de crédit et remboursez d'abord la dette la plus chère."
+],
+"unafuente": [
+"Tous vos revenus viennent d'une seule source",
+"Si cette source s'arrête, tout s'arrête : préparez votre plan B de revenus."
+],
+"salud": [
+"Sans protection santé",
+"Affiliez-vous à une EPS (contributive ou subventionnée) ou prenez une assurance santé."
+],
+"vida": [
+"Quelqu'un dépend de vous et vous n'avez pas d'assurance vie",
+"Demandez un devis d'assurance vie de base : elle coûte souvent moins qu'on ne croit."
+],
+"bienes": [
+"Votre logement ou votre véhicule n'est pas assuré",
+"Faites chiffrer au moins l'essentiel : vol, dégâts et responsabilité civile."
+],
+"digital": [
+"Vos comptes sont exposés",
+"Activez dès aujourd'hui la validation en deux étapes et les alertes de votre banque."
+]
+},
+"contT": "Si vos revenus s'arrêtent",
+"contD": "Votre réserve tient {m} avec votre budget de survie ({g} par mois : dépenses fixes et mensualités minimales).",
+"meses": "{n} mois",
+"menosMes": "moins d'un mois",
+"contSin": "Notez vos revenus et dépenses pour savoir combien de temps vous tenez.",
+"planB": "Votre plan B : si je perds mes revenus demain, la première chose que je fais est…",
+"planBPh": "Donner des cours particuliers le samedi",
+"guardar": "Enregistrer",
+"estT": "Est-ce une arnaque ?",
+"estD": "Avant d'investir, de prêter ou de payer d'avance, cochez ce que vous voyez dans l'offre.",
+"senales": [
+"Elle promet des gains très élevés ou rapides (« doublez votre argent en un mois »)",
+"Elle vous presse de décider (« plus que trois places »)",
+"Elle demande une avance pour un prêt, un prix ou pour débloquer quelque chose",
+"Elle dit qu'il n'y a aucun risque (« garanti à 100 % »)",
+"Vous gagnez plus si vous amenez d'autres personnes",
+"On vous demande mots de passe, codes ou données par WhatsApp, téléphone ou e-mail",
+"L'entreprise n'est pas contrôlée par la Superintendance financière"
+],
+"estOk": "Vous n'avez coché aucun signe. Vérifiez quand même l'entreprise auprès de la Superintendance financière avant de donner de l'argent.",
+"estAlerta": "{n} signes d'arnaque. N'envoyez ni argent ni données. En cas de doute, appelez vous-même l'organisme officiel.",
+"estUna": "Un signe d'arnaque. Arrêtez-vous et vérifiez avant de donner de l'argent ou des données.",
+"auxT": "Premiers secours financiers",
+"auxD": "Si vous êtes en crise, agissez comme un secouriste financier : stabilisez d'abord, grandissez ensuite.",
+"auxRef": "Du livre Cima financiera : « Primeros auxilios financieros: Tu plan de supervivencia inmediata ».",
+"semanas": [
+"Semaine 1 : stabilisation",
+"Semaine 2 : organisation",
+"Semaines 3 et 4 : mise en œuvre"
+],
+"aux": [
+"Assurez l'essentiel : nourriture, logement et services",
+"Appelez vos principaux créanciers avant d'être en retard",
+"Repérez d'où peut venir un revenu rapide",
+"Coupez tout ce qui n'est pas indispensable",
+"Payez au moins le minimum de chaque dette",
+"Commencez à générer le revenu supplémentaire",
+"Ajustez votre budget de survie",
+"Mettez chaque accord par écrit",
+"Respectez les accords de paiement",
+"Gardez les dépenses au minimum",
+"Développez le revenu supplémentaire",
+"Évaluez et ajustez ce qui n'a pas marché"
+],
+"auxNota": "Ils sont temporaires : leur but est de vous stabiliser pendant que vous bâtissez un vrai plan de croissance.",
+"auxHechos": "{n} sur 12 faits",
+"resumen": "Protégé à {n} %",
+"resumenSin": "Assurances, risques, arnaques et plan B",
+"lista": [
+[
+"fondo",
+"resp",
+true,
+false
+],
+[
+"liquidez",
+"resp",
+false,
+false
+],
+[
+"salud",
+"seg",
+false,
+false
+],
+[
+"vida",
+"seg",
+false,
+true
+],
+[
+"bienes",
+"seg",
+false,
+true
+],
+[
+"trabajo",
+"seg",
+false,
+true
+],
+[
+"carga",
+"deu",
+true,
+false
+],
+[
+"usura",
+"deu",
+true,
+false
+],
+[
+"segdeuda",
+"deu",
+false,
+true
+],
+[
+"carpeta",
+"doc",
+false,
+false
+],
+[
+"legado",
+"doc",
+false,
+true
+],
+[
+"dospasos",
+"dig",
+false,
+false
+],
+[
+"alertas",
+"dig",
+false,
+false
+],
+[
+"claves",
+"dig",
+false,
+false
+]
+],
+"orden": [
+"resp",
+"seg",
+"deu",
+"doc",
+"dig"
+],
+"ordenRiesgos": [
+"sinfondo",
+"deficit",
+"usura",
+"carga",
+"unafuente",
+"salud",
+"vida",
+"bienes",
+"digital"
+]
+}

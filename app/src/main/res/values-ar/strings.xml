@@ -4674,4 +4674,5 @@
     <string name="asc_barra">%1$d%% من الطريق إلى الأخضر في علاماتك العشر</string>
     <string name="asc_ayuda">المؤشرات العشرة نفسها في مؤشر SuRoute، محسوبة من 0 إلى 100 حسب قرب كل منها من الأخضر: يتحرك مع كل تحسن صغير.</string>
     <string name="intel_titulo">الذكاء المالي</string>
+    <string name="escudo_titulo">درع الحماية المالية</string>
 </resources>

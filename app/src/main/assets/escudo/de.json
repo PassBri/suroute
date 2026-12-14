@@ -1,0 +1,277 @@
+{
+"t": "Schutzschild",
+"d": "So wie du keinen Berg ohne Helm und Seil besteigst, braucht dein Geld Schutz vor dem Unerwarteten.",
+"ref": "Aus dem Buch Ascenso financiero: „Protección financiera: construyendo tu escudo contra lo inesperado“ und „Prevención de estafas: protegiendo lo tuyo“.",
+"escT": "Dein Schild",
+"escD": "Hak ab, was du schon hast. Was sich mit deinen Zahlen messen lässt, wird automatisch abgehakt.",
+"pct": "{n} % geschützt",
+"b0": "Dein Schild hat große Lücken: Fang mit dem an, was auf deiner Risikokarte rot ist.",
+"b1": "Du baust dein Schild auf: Ergänze, was fehlt, Stück für Stück.",
+"b2": "Dein Schild ist fest: Prüfe es jedes Jahr oder wenn sich dein Leben ändert.",
+"capas": {
+"resp": "Rücklage",
+"seg": "Versicherungen",
+"deu": "Schulden im Griff",
+"doc": "Dokumente und Nachlass",
+"dig": "Digitale Sicherheit"
+},
+"items": {
+"fondo": [
+"Notgroschen für 3 Monate oder mehr",
+"Drei bis sechs Monate Fixkosten tragen dich, wenn das Einkommen wegfällt – ohne teure Kredite."
+],
+"liquidez": [
+"Deine Rücklage liegt auf einem Konto, über das du sofort verfügst",
+"Eine Rücklage, die du nicht rechtzeitig abheben kannst, schützt nicht."
+],
+"salud": [
+"Krankenversichert (EPS) oder mit Krankenversicherung",
+"Ein Unfall oder eine Krankheit kann deine Finanzen ruinieren, wenn du nicht vorbereitet bist."
+],
+"vida": [
+"Lebensversicherung, wenn jemand von dir abhängt",
+"Sie schützt deine Familie und deckt Schulden und Bestattungskosten."
+],
+"bienes": [
+"Deine Wohnung oder dein Fahrzeug ist versichert",
+"Gegen Diebstahl, Feuer, Schaden oder Unfall: nicht der teuerste Tarif, aber einer, der das Wesentliche deckt."
+],
+"trabajo": [
+"Werkzeug, Ware oder Geschäft sind versichert",
+"Wenn du selbstständig bist, verhindert eine Mikroversicherung, dass dich ein Diebstahl oder Brand auf null setzt."
+],
+"carga": [
+"Deine Raten liegen unter 30 % deines Einkommens",
+"Die Regel des Buches: Nicht mehr als 30 % der Einnahmen für Schulden."
+],
+"usura": [
+"Keine Schulden über der Wuchergrenze und keine „gota a gota“-Kredite",
+"Solche Zinsen ziehen dich runter; sie sind als Erstes abzulösen oder umzuschulden."
+],
+"segdeuda": [
+"Deine langen Kredite haben eine Restschuldversicherung",
+"Damit erbt deine Familie die Schuld nicht, wenn dir etwas passiert."
+],
+"carpeta": [
+"Deine Familie weiß, wo Konten, Schulden und Policen sind",
+"Ein Ordner an einem sicheren Ort: was du hast, was du schuldest und wen man anruft."
+],
+"legado": [
+"Testament oder Nachlassplan und aktuelle Begünstigte",
+"So bleiben deine Güter nicht in Gerichtsverfahren blockiert."
+],
+"dospasos": [
+"Zwei-Faktor-Anmeldung bei E-Mail und Bank",
+"Selbst mit deinem gestohlenen Passwort kommt niemand ohne den zweiten Schritt rein."
+],
+"alertas": [
+"Umsatz-Benachrichtigungen deiner Bank aktiviert",
+"Du erfährst sofort von einer Abbuchung, die nicht von dir ist."
+],
+"claves": [
+"Für jedes Konto ein anderes Passwort",
+"Nutze einen Passwort-Manager und verwende Passwörter nicht doppelt."
+]
+},
+"si": "Ja",
+"no": "Nein",
+"na": "Trifft nicht zu",
+"auto": "Aus deinen Zahlen",
+"parcial": "Auf dem Weg",
+"sinDatos": "Trag Einnahmen und Ausgaben ein, um es zu messen",
+"mapaT": "Deine Risikokarte",
+"mapaD": "Was deine Finanzen heute umwerfen könnte, vom Schwersten zum Leichtesten.",
+"alto": "Hoch",
+"medio": "Mittel",
+"sinRiesgos": "In dem, was du eingetragen und abgehakt hast, sehe ich keine schweren Risiken. Weiter so.",
+"riesgos": {
+"sinfondo": [
+"Du hast nicht einmal einen Monat Rücklage",
+"Leg bei jeder Zahlung etwas zur Seite, auch wenig, bis ein Monat Mindestausgaben beisammen ist."
+],
+"deficit": [
+"Es geht mehr raus als rein",
+"Wende die finanzielle Erste Hilfe unten an: Sie kommt zuerst."
+],
+"usura": [
+"Du hast Schulden über der Wuchergrenze oder informelle Schulden",
+"Such eine Umschuldung oder einen günstigeren regulären Kredit, um herauszukommen."
+],
+"carga": [
+"Deine Raten wiegen zu schwer",
+"Nimm keine neuen Kredite auf und tilge zuerst die teuerste Schuld."
+],
+"unafuente": [
+"Dein ganzes Einkommen kommt aus einer Quelle",
+"Wenn diese Quelle versiegt, steht alles still: Bau deinen Plan B fürs Einkommen."
+],
+"salud": [
+"Ohne Gesundheitsschutz",
+"Melde dich bei einer EPS an (beitrags- oder sozialfinanziert) oder schließ eine Krankenversicherung ab."
+],
+"vida": [
+"Jemand hängt von dir ab und du hast keine Lebensversicherung",
+"Hol ein Angebot für eine einfache Lebensversicherung ein: Sie kostet meist weniger als gedacht."
+],
+"bienes": [
+"Deine Wohnung oder dein Fahrzeug ist nicht versichert",
+"Lass dir wenigstens das Wesentliche anbieten: Diebstahl, Schaden und Haftpflicht."
+],
+"digital": [
+"Deine Konten sind ungeschützt",
+"Aktivier noch heute die Zwei-Faktor-Anmeldung und die Benachrichtigungen deiner Bank."
+]
+},
+"contT": "Wenn dein Einkommen ausbleibt",
+"contD": "Deine Rücklage reicht {m} mit deinem Überlebensbudget ({g} im Monat: Fixkosten und Mindestraten).",
+"meses": "{n} Monate",
+"menosMes": "weniger als einen Monat",
+"contSin": "Trag Einnahmen und Ausgaben ein, um zu wissen, wie lange du durchhältst.",
+"planB": "Dein Plan B: Wenn ich morgen mein Einkommen verliere, tue ich als Erstes…",
+"planBPh": "Samstags Nachhilfe geben",
+"guardar": "Speichern",
+"estT": "Ist das Betrug?",
+"estD": "Bevor du investierst, verleihst oder im Voraus zahlst, hak ab, was du im Angebot siehst.",
+"senales": [
+"Es verspricht sehr hohe oder schnelle Gewinne („verdopple dein Geld in einem Monat“)",
+"Es drängt dich zur sofortigen Entscheidung („nur noch drei Plätze“)",
+"Es verlangt eine Vorauszahlung für einen Kredit, einen Gewinn oder eine Freischaltung",
+"Es heißt, es gebe kein Risiko („100 % sicher“)",
+"Du verdienst mehr, wenn du andere Leute anwirbst",
+"Man fragt nach Passwörtern, Codes oder Daten per WhatsApp, Anruf oder E-Mail",
+"Die Firma wird nicht von der Finanzaufsicht (Superintendencia Financiera) überwacht"
+],
+"estOk": "Du hast kein Anzeichen abgehakt. Prüf die Firma trotzdem bei der Finanzaufsicht, bevor du Geld übergibst.",
+"estAlerta": "{n} Betrugsanzeichen. Schick weder Geld noch Daten. Im Zweifel ruf selbst bei der offiziellen Stelle an.",
+"estUna": "Ein Betrugsanzeichen. Halt an und prüf, bevor du Geld oder Daten herausgibst.",
+"auxT": "Finanzielle Erste Hilfe",
+"auxD": "Wenn du in der Krise bist, handle wie ein finanzieller Sanitäter: erst stabilisieren, dann wachsen.",
+"auxRef": "Aus dem Buch Cima financiera: „Primeros auxilios financieros: Tu plan de supervivencia inmediata“.",
+"semanas": [
+"Woche 1: Stabilisierung",
+"Woche 2: Organisation",
+"Wochen 3 und 4: Umsetzung"
+],
+"aux": [
+"Sichere das Nötigste: Essen, Wohnung und Versorgung",
+"Ruf deine wichtigsten Gläubiger an, bevor du in Verzug gerätst",
+"Finde heraus, woher schnelles Einkommen kommen kann",
+"Streich alles, was nicht unverzichtbar ist",
+"Zahl bei jeder Schuld mindestens das Minimum",
+"Fang an, das Zusatzeinkommen zu erzielen",
+"Passe dein Überlebensbudget an",
+"Halte jede Vereinbarung schriftlich fest",
+"Halte die Zahlungsvereinbarungen ein",
+"Halte die Ausgaben minimal",
+"Bau das Zusatzeinkommen aus",
+"Bewerte und korrigiere, was nicht funktioniert hat"
+],
+"auxNota": "Sie sind vorübergehend: Ziel ist, dich zu stabilisieren, während du einen echten Wachstumsplan aufbaust.",
+"auxHechos": "{n} von 12 erledigt",
+"resumen": "{n} % geschützt",
+"resumenSin": "Versicherungen, Risiken, Betrug und Plan B",
+"lista": [
+[
+"fondo",
+"resp",
+true,
+false
+],
+[
+"liquidez",
+"resp",
+false,
+false
+],
+[
+"salud",
+"seg",
+false,
+false
+],
+[
+"vida",
+"seg",
+false,
+true
+],
+[
+"bienes",
+"seg",
+false,
+true
+],
+[
+"trabajo",
+"seg",
+false,
+true
+],
+[
+"carga",
+"deu",
+true,
+false
+],
+[
+"usura",
+"deu",
+true,
+false
+],
+[
+"segdeuda",
+"deu",
+false,
+true
+],
+[
+"carpeta",
+"doc",
+false,
+false
+],
+[
+"legado",
+"doc",
+false,
+true
+],
+[
+"dospasos",
+"dig",
+false,
+false
+],
+[
+"alertas",
+"dig",
+false,
+false
+],
+[
+"claves",
+"dig",
+false,
+false
+]
+],
+"orden": [
+"resp",
+"seg",
+"deu",
+"doc",
+"dig"
+],
+"ordenRiesgos": [
+"sinfondo",
+"deficit",
+"usura",
+"carga",
+"unafuente",
+"salud",
+"vida",
+"bienes",
+"digital"
+]
+}

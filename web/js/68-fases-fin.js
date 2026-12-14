@@ -25,7 +25,7 @@
    *  La primera de cada fase es la principal (la que mueve su evidencia): va resaltada y no se repite. */
   const HERRAMIENTAS = [
     [["salud", "Ver mi diagnóstico", "salud"], ["intel", "Inteligencia financiera", "aprende"]],
-    [["topes", "Topes del mes", "balanza"], ["metasfin", "Metas financieras", "alcancia"], ["mes", "Presupuesto del mes", "calendario"], ["fijos", "Cuentas fijas", "repetir"], ["fugas", "Detector de fugas", "buscar"]],
+    [["topes", "Topes del mes", "balanza"], ["metasfin", "Metas financieras", "alcancia"], ["mes", "Presupuesto del mes", "calendario"], ["fijos", "Cuentas fijas", "repetir"], ["fugas", "Detector de fugas", "buscar"], ["escudo", "Escudo de protección", "escudo"]],
     [["hoy", "Anotar hoy", "mas"], ["espera", "Lista de espera", "reloj"]],
     [["deudas", "Mi plan de deudas", "deuda"], ["plan90", "Plan de 90 días", "ruta"], ["patrimonio", "Patrimonio", "flechasVert"]],
     [["metasfin", "Metas logradas", "alcancia"], ["hitos", "Mis hitos", "bandera"]],

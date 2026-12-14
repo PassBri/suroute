@@ -141,6 +141,7 @@ struct FasesFinVista: View {
                 enlaceRuta("ff_h_presupuesto", "calendar", .mes(String(Fecha.iso().prefix(7))), c, ahora)
                 enlace("fb_fijos", "repeat", c, ahora) { FijosVista() }
                 enlace("fuga_titulo", "magnifyingglass", c, ahora) { FugasVista() }
+                enlace("escudo_titulo", "shield", c, ahora) { EscudoVista() }
             case 2:
                 enlaceRuta("ff_b_hoy", "plus", .dia(Fecha.iso()), c, ahora, principal: true)
                 enlace("es_titulo", "clock", c, ahora) { EsperaVista() }

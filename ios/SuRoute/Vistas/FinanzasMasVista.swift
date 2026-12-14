@@ -45,6 +45,11 @@ struct EntradasFinanzas: View {
                     let fu = Fugas.de()
                     Entrada(icono: "magnifyingglass", titulo: L("fuga_titulo"), sub: fu.mensual <= 0 ? L("fuga_sub") : L("fuga_recuperar", Plata.texto(fu.mensual.rounded())), color: Tema.fase(1))
                 }
+                Divider()
+                NavigationLink { EscudoVista() } label: {
+                    let es = Escudo.estado(a)
+                    Entrada(icono: "shield", titulo: L("escudo_titulo"), sub: es.cuentan > 0 ? Escudo.s("resumen", ["n": es.pct]) : Escudo.s("resumenSin"), color: Tema.fase(1))
+                }
             }
             fase(2, f.actual) {
                 NavigationLink(value: RutaFin.dia(Fecha.iso())) { Entrada(icono: "plus.circle", titulo: L("cu_hoy"), sub: L("ff_d_TRAVESIA"), color: Tema.fase(2)) }

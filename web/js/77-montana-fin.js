@@ -109,8 +109,8 @@ window.montanaNivelHtml = r => {
       : !m.confirmado ? `<p class="suave mt-nota">El libro pide sostener los criterios dos trimestres seguidos. Si el próximo trimestre sigues cumpliéndolos, este nivel queda confirmado.</p>` : ""}
     ${n < 8 ? `<h4>Para llegar al nivel ${m.sig}: ${esc(sig[1])} (${esc(sig[2].toLowerCase())})</h4>
       <ul class="mt-crit">${m.criterios.map(([t, si]) => `<li class="${si === false ? "falta" : "ok"}">${si === false ? `<i class="mt-o" aria-hidden="true"></i>` : ic("check")}<span>${esc(t)}</span></li>`).join("")}</ul>` : `<p>Estás en la cordillera: tu tarea es acompañar a quien viene detrás.</p>`}
-    ${n >= 6 ? `<div class="mt-decl"><label><input type="checkbox" data-acc="montanaDecl" data-arg="fuentes3" ${decl.fuentes3 ? "checked" : ""}> Tengo tres fuentes independientes de renta y ninguna pasa de la mitad</label>
-      <label><input type="checkbox" data-acc="montanaDecl" data-arg="legado" ${decl.legado ? "checked" : ""}> Mi plan de legado está al día y acompaño a otros</label></div>` : ""}
+    ${n >= 6 ? `<div class="mt-decl"><label><input type="checkbox" data-acc-change="montanaDecl" data-arg="fuentes3" ${decl.fuentes3 ? "checked" : ""}> Tengo tres fuentes independientes de renta y ninguna pasa de la mitad</label>
+      <label><input type="checkbox" data-acc-change="montanaDecl" data-arg="legado" ${decl.legado ? "checked" : ""}> Mi plan de legado está al día y acompaño a otros</label></div>` : ""}
     <p class="suave mt-ref">Los niveles describen dónde estás en la montaña, no cuánto vales. Modelo del libro Ascenso financiero, medido con tu Índice SuRoute.</p>
   </section>`;
 };

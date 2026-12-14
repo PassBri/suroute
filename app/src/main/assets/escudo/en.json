@@ -1,0 +1,277 @@
+{
+"t": "Protection shield",
+"d": "Just as you don't climb a mountain without a helmet or rope, your money needs protection against the unexpected.",
+"ref": "From the book Ascenso financiero: «Protección financiera: construyendo tu escudo contra lo inesperado» and «Prevención de estafas: protegiendo lo tuyo».",
+"escT": "Your shield",
+"escD": "Check what you already have. What your numbers can measure is checked automatically.",
+"pct": "{n}% protected",
+"b0": "Your shield has big gaps: start with what's red on your risk map.",
+"b1": "You're building your shield: complete what's missing, one piece at a time.",
+"b2": "Your shield is solid: review it every year or when your life changes.",
+"capas": {
+"resp": "Backup",
+"seg": "Insurance",
+"deu": "Debt under control",
+"doc": "Documents and legacy",
+"dig": "Digital security"
+},
+"items": {
+"fondo": [
+"Emergency fund of 3 months or more",
+"Three to six months of fixed expenses keep you going if you lose your income, without expensive loans."
+],
+"liquidez": [
+"Your backup is in an account you can use the same day",
+"A fund you can't withdraw in time doesn't protect you."
+],
+"salud": [
+"Enrolled in health coverage (EPS) or with health insurance",
+"An accident or illness can ruin your finances if you aren't prepared."
+],
+"vida": [
+"Life insurance if someone depends on you",
+"It protects your family and covers debts and funeral costs."
+],
+"bienes": [
+"Your home or vehicle is insured",
+"Against theft, fire, damage or accidents: you don't need the most expensive plan, just one that covers the essentials."
+],
+"trabajo": [
+"Your tools, inventory or business are covered",
+"If you're self-employed, micro-insurance keeps a theft or fire from leaving you at zero."
+],
+"carga": [
+"Your payments don't exceed 30% of your income",
+"The book's rule: don't put more than 30% of what comes in toward debt."
+],
+"usura": [
+"No debt above the usury cap and no «gota a gota» loans",
+"Those rates sink you; they're the first thing to pay off or refinance."
+],
+"segdeuda": [
+"Your long-term loans have credit insurance",
+"It keeps your family from inheriting the debt if something happens to you."
+],
+"carpeta": [
+"Your family knows where your accounts, debts and policies are",
+"A folder in a safe place with what you own, what you owe and whom to call."
+],
+"legado": [
+"A will or succession plan, with up-to-date beneficiaries",
+"It keeps your assets from being frozen in legal proceedings."
+],
+"dospasos": [
+"Two-step verification on your email and bank",
+"Even if someone steals your password, they can't get in without the second step."
+],
+"alertas": [
+"Transaction alerts turned on at your bank",
+"You find out instantly about a charge you didn't make."
+],
+"claves": [
+"A different password for each account",
+"Use a password manager and don't reuse passwords."
+]
+},
+"si": "Yes",
+"no": "No",
+"na": "Doesn't apply",
+"auto": "From your numbers",
+"parcial": "On the way",
+"sinDatos": "Record your income and expenses to measure it",
+"mapaT": "Your risk map",
+"mapaD": "What could knock down your finances today, from most to least serious.",
+"alto": "High",
+"medio": "Medium",
+"sinRiesgos": "I don't see serious risks in what you recorded and checked. Keep it up.",
+"riesgos": {
+"sinfondo": [
+"You don't have even one month of backup",
+"Set something aside every payday, even a little, until you have one month of minimum expenses."
+],
+"deficit": [
+"More goes out than comes in",
+"Apply the financial first aid below: it comes first."
+],
+"usura": [
+"You have debt above the usury cap or informal debt",
+"Look for a debt buyout or a cheaper formal loan to get out of it."
+],
+"carga": [
+"Your payments weigh too much",
+"Don't take on more credit and pay the most expensive debt first."
+],
+"unafuente": [
+"All your income comes from a single source",
+"If that source stops, everything stops: build your plan B for income."
+],
+"salud": [
+"No health protection",
+"Enroll in an EPS (contributory or subsidized) or get health insurance."
+],
+"vida": [
+"Someone depends on you and you have no life insurance",
+"Get a quote for basic life insurance: it usually costs less than you think."
+],
+"bienes": [
+"Your home or vehicle isn't insured",
+"Get a quote for at least the essentials: theft, damage and liability."
+],
+"digital": [
+"Your accounts are exposed",
+"Turn on two-step verification and your bank's alerts today."
+]
+},
+"contT": "If your income stops",
+"contD": "Your backup lasts {m} on your survival budget ({g} a month: fixed expenses and minimum payments).",
+"meses": "{n} months",
+"menosMes": "less than a month",
+"contSin": "Record your income and expenses to know how long you can hold out.",
+"planB": "Your plan B: if I lose my income tomorrow, the first thing I'll do is…",
+"planBPh": "Offer private lessons on Saturdays",
+"guardar": "Save",
+"estT": "Is it a scam?",
+"estD": "Before investing, lending or paying in advance, check what you see in the offer.",
+"senales": [
+"It promises very high or fast returns («double your money in a month»)",
+"It pressures you to decide now («only three spots left»)",
+"It asks for an advance to give you a loan, a prize or to unlock something",
+"It says there's no risk («100% guaranteed»)",
+"You earn more if you bring in other people",
+"They ask for passwords, codes or data by WhatsApp, phone or email",
+"The company isn't supervised by the Financial Superintendency"
+],
+"estOk": "You didn't check any signs. Still, verify the company with the Financial Superintendency before handing over money.",
+"estAlerta": "{n} scam signs. Don't send money or data. If in doubt, call the official institution yourself.",
+"estUna": "One scam sign. Stop and verify before handing over money or data.",
+"auxT": "Financial first aid",
+"auxD": "If you're in a crisis, act like a financial paramedic: stabilize first, then grow.",
+"auxRef": "From the book Cima financiera: «Primeros auxilios financieros: Tu plan de supervivencia inmediata».",
+"semanas": [
+"Week 1: stabilization",
+"Week 2: organization",
+"Weeks 3 and 4: implementation"
+],
+"aux": [
+"Secure the basics: food, housing and utilities",
+"Call your main creditors before you fall behind",
+"Identify where quick income could come from",
+"Cut everything that isn't essential",
+"Pay at least the minimum on each debt",
+"Start generating the extra income",
+"Adjust your survival budget",
+"Put every agreement in writing",
+"Keep your payment agreements",
+"Keep expenses to the minimum",
+"Grow the additional income",
+"Evaluate and adjust what didn't work"
+],
+"auxNota": "They're temporary: their goal is to stabilize you while you build a real growth plan.",
+"auxHechos": "{n} of 12 done",
+"resumen": "{n}% protected",
+"resumenSin": "Insurance, risks, scams and plan B",
+"lista": [
+[
+"fondo",
+"resp",
+true,
+false
+],
+[
+"liquidez",
+"resp",
+false,
+false
+],
+[
+"salud",
+"seg",
+false,
+false
+],
+[
+"vida",
+"seg",
+false,
+true
+],
+[
+"bienes",
+"seg",
+false,
+true
+],
+[
+"trabajo",
+"seg",
+false,
+true
+],
+[
+"carga",
+"deu",
+true,
+false
+],
+[
+"usura",
+"deu",
+true,
+false
+],
+[
+"segdeuda",
+"deu",
+false,
+true
+],
+[
+"carpeta",
+"doc",
+false,
+false
+],
+[
+"legado",
+"doc",
+false,
+true
+],
+[
+"dospasos",
+"dig",
+false,
+false
+],
+[
+"alertas",
+"dig",
+false,
+false
+],
+[
+"claves",
+"dig",
+false,
+false
+]
+],
+"orden": [
+"resp",
+"seg",
+"deu",
+"doc",
+"dig"
+],
+"ordenRiesgos": [
+"sinfondo",
+"deficit",
+"usura",
+"carga",
+"unafuente",
+"salud",
+"vida",
+"bienes",
+"digital"
+]
+}

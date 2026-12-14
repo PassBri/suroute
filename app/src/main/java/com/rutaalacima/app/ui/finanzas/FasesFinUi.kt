@@ -3,6 +3,7 @@ package com.rutaalacima.app.ui.finanzas
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MonitorHeart
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Balance
 import androidx.compose.material.icons.filled.Savings
 import androidx.compose.material.icons.filled.CalendarMonth
@@ -192,7 +193,7 @@ private fun herramientas(i: Int): List<Triple<Int, ImageVector, NivelCuentas>> =
     0 -> listOf(Triple(R.string.ff_b_diag, Icons.Filled.MonitorHeart, NivelCuentas.SaludN(null)), Triple(R.string.intel_titulo, Icons.Filled.School, NivelCuentas.IntelN))
     1 -> listOf(Triple(R.string.tpl_titulo, Icons.Filled.Balance, NivelCuentas.TopesN), Triple(R.string.mf_titulo, Icons.Filled.Savings, NivelCuentas.MetasN),
         Triple(R.string.ff_h_presupuesto, Icons.Filled.CalendarMonth, NivelCuentas.Mes(java.time.YearMonth.now())), Triple(R.string.fb_fijos, Icons.Filled.Repeat, NivelCuentas.FijosN),
-        Triple(R.string.fuga_titulo, Icons.Filled.Search, NivelCuentas.FugasN))
+        Triple(R.string.fuga_titulo, Icons.Filled.Search, NivelCuentas.FugasN), Triple(R.string.escudo_titulo, Icons.Filled.Shield, NivelCuentas.EscudoN))
     2 -> listOf(Triple(R.string.ff_b_hoy, Icons.Filled.Add, NivelCuentas.Dia(LocalDate.now())), Triple(R.string.es_titulo, Icons.Filled.Schedule, NivelCuentas.EsperaN))
     3 -> listOf(Triple(R.string.ff_b_deudas, Icons.Filled.CreditCard, NivelCuentas.DeudasN), Triple(R.string.p9_titulo, Icons.Filled.Route, NivelCuentas.Plan90N),
         Triple(R.string.cu_patrimonio_titulo, Icons.Filled.SwapVert, NivelCuentas.PatrimonioN))
@@ -220,7 +221,7 @@ private fun evidencia(i: Int, e: FasesFin.Evidencia, plata: (Double) -> String, 
 /** La fase de cada herramienta (igual que la web, 72-cinta-fases.js). */
 fun faseDe(n: NivelCuentas): Int? = when (n) {
     is NivelCuentas.SaludN, NivelCuentas.IntelN -> 0
-    NivelCuentas.FugasN, NivelCuentas.TopesN, NivelCuentas.MetasN, NivelCuentas.FijosN, is NivelCuentas.Mes -> 1
+    NivelCuentas.FugasN, NivelCuentas.EscudoN, NivelCuentas.TopesN, NivelCuentas.MetasN, NivelCuentas.FijosN, is NivelCuentas.Mes -> 1
     NivelCuentas.EsperaN, is NivelCuentas.Dia -> 2
     NivelCuentas.DeudasN, NivelCuentas.Plan90N, NivelCuentas.PatrimonioN -> 3
     NivelCuentas.HitosN -> 4

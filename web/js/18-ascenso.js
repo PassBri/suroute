@@ -501,6 +501,7 @@ LISTAS.finanzas = () => {
     h += item("espera", av(ic("bolsa"), "var(--oro)"), "Lista de espera", "", es.listas ? `${es.listas} ${es.listas === 1 ? "lista" : "listas"} para decidir` : es.vivas.length ? `${es.vivas.length} en espera` : "Antes de comprar por impulso, espera"); }
   if (window.fugasFin) { const fg = fugasFin(); if (fg.meses) h += item("fugas", av(ic("buscar"), "var(--oro)"), "Detector de fugas", "", fg.mensual > 0 ? `Fugas: ${plata(Math.round(fg.mensual))} al mes` : "Sin fugas a la vista"); }
   if (window.fasesFin) { const ff = fasesFin(); h += item("fases", av(ic("bandera"), "var(--ok)"), "Tu expedición financiera", "", `Ciclo ${ff.ciclo} · fase ${ff.actual + 1} de 7: ${["Orientación", "Preparación", "Travesía", "Ascenso", "Culminación", "Contemplación", "Descenso"][ff.actual]}`); }
+  if (window.escudoResumen) h += item("escudo", av(ic("escudo"), "var(--oro)"), "Escudo de protección", "", escudoResumen());
   if (window.intelResumen) h += item("intel", av(ic("aprende"), "var(--oro)"), "Inteligencia financiera", "", intelResumen());
   const sf = window.saludDe ? saludDe("") : null;
   h += item("grafica", av(ic("grafica"), "var(--ok)"), "Gráfica del ascenso", "", "Velas, barras y líneas por días, meses o años");

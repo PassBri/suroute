@@ -1,0 +1,277 @@
+{
+"t": "Escudo de protección",
+"d": "Así como no subes a la montaña sin casco ni cuerda, tu dinero necesita protección contra lo inesperado.",
+"ref": "Del libro Ascenso financiero: «Protección financiera: construyendo tu escudo contra lo inesperado» y «Prevención de estafas: protegiendo lo tuyo».",
+"escT": "Tu escudo",
+"escD": "Marca lo que ya tienes. Lo que se puede medir con tus cifras se marca solo.",
+"pct": "{n} % protegido",
+"b0": "Tu escudo tiene huecos grandes: empieza por lo que está en rojo en tu mapa de riesgos.",
+"b1": "Vas armando tu escudo: completa lo que falta, una pieza a la vez.",
+"b2": "Tu escudo está firme: revísalo cada año o cuando cambie tu vida.",
+"capas": {
+"resp": "Respaldo",
+"seg": "Seguros",
+"deu": "Deudas bajo control",
+"doc": "Documentos y legado",
+"dig": "Seguridad digital"
+},
+"items": {
+"fondo": [
+"Fondo de emergencia de 3 meses o más",
+"Entre tres y seis meses de gastos fijos te sostienen si pierdes el ingreso, sin préstamos caros."
+],
+"liquidez": [
+"Tu respaldo está en una cuenta que puedes usar el mismo día",
+"Un fondo que no puedes sacar a tiempo no te protege."
+],
+"salud": [
+"Afiliado a salud (EPS) o con seguro de salud",
+"Un accidente o una enfermedad puede arruinar tus finanzas si no estás preparado."
+],
+"vida": [
+"Seguro de vida si alguien depende de ti",
+"Protege a tu familia y cubre deudas y gastos funerarios."
+],
+"bienes": [
+"Tu vivienda o tu vehículo tienen seguro",
+"Contra robo, incendio, daño o accidente: no necesitas el plan más caro, sí uno que cubra lo esencial."
+],
+"trabajo": [
+"Tus herramientas, inventario o negocio están cubiertos",
+"Si trabajas por tu cuenta, un microseguro evita que un robo o un incendio te deje en cero."
+],
+"carga": [
+"Tus cuotas no pasan del 30 % de tu ingreso",
+"La regla del libro: no destines más del 30 % de lo que entra a deudas."
+],
+"usura": [
+"Ninguna deuda sobre la usura ni préstamos «gota a gota»",
+"Esas tasas te hunden; son lo primero que hay que salir a pagar o refinanciar."
+],
+"segdeuda": [
+"Tus créditos largos tienen seguro de deuda",
+"Evita que tu familia herede la deuda si a ti te pasa algo."
+],
+"carpeta": [
+"Tu familia sabe dónde están tus cuentas, deudas y pólizas",
+"Una carpeta en un lugar seguro con lo que tienes, lo que debes y a quién llamar."
+],
+"legado": [
+"Testamento o plan de sucesión, y beneficiarios al día",
+"Evita que tus bienes queden congelados en procesos legales."
+],
+"dospasos": [
+"Verificación en dos pasos en tu correo y tu banco",
+"Aunque alguien robe tu clave, no entra sin el segundo paso."
+],
+"alertas": [
+"Alertas de movimientos activadas en tu banco",
+"Te enteras al instante de un cobro que no hiciste."
+],
+"claves": [
+"Una contraseña distinta en cada cuenta",
+"Usa un gestor de contraseñas y no repitas claves."
+]
+},
+"si": "Sí",
+"no": "No",
+"na": "No aplica",
+"auto": "Con tus cifras",
+"parcial": "En camino",
+"sinDatos": "Anota tus ingresos y gastos para medirlo",
+"mapaT": "Tu mapa de riesgos",
+"mapaD": "Lo que hoy podría tumbar tus finanzas, de lo más grave a lo menos grave.",
+"alto": "Alto",
+"medio": "Medio",
+"sinRiesgos": "No veo riesgos graves con lo que anotaste y marcaste. Sigue así.",
+"riesgos": {
+"sinfondo": [
+"No tienes ni un mes de respaldo",
+"Separa algo cada vez que te pagan, aunque sea poco, hasta juntar un mes de gastos mínimos."
+],
+"deficit": [
+"Sale más de lo que entra",
+"Aplica los primeros auxilios financieros de abajo: es lo primero."
+],
+"usura": [
+"Tienes deuda sobre la usura o informal",
+"Busca una compra de cartera o un crédito formal más barato para salir de ella."
+],
+"carga": [
+"Tus cuotas pesan demasiado",
+"No tomes más créditos y abona primero a la deuda más cara."
+],
+"unafuente": [
+"Todo tu ingreso viene de una sola fuente",
+"Si esa fuente se detiene, todo se detiene: arma tu plan B de ingresos."
+],
+"salud": [
+"Sin protección de salud",
+"Afíliate a una EPS (contributiva o subsidiada) o consigue un seguro de salud."
+],
+"vida": [
+"Alguien depende de ti y no tienes seguro de vida",
+"Cotiza un seguro de vida básico: suele costar menos de lo que crees."
+],
+"bienes": [
+"Tu vivienda o vehículo no tiene seguro",
+"Cotiza al menos lo esencial: robo, daño y responsabilidad civil."
+],
+"digital": [
+"Tus cuentas están expuestas",
+"Activa la verificación en dos pasos y las alertas de tu banco hoy mismo."
+]
+},
+"contT": "Si tu ingreso se detiene",
+"contD": "Tu respaldo alcanza para {m} con tu presupuesto de supervivencia ({g} al mes: gastos fijos y cuotas mínimas).",
+"meses": "{n} meses",
+"menosMes": "menos de un mes",
+"contSin": "Anota tus ingresos y gastos para saber cuánto tiempo aguantas.",
+"planB": "Tu plan B: si mañana pierdo mi ingreso, lo primero que hago es…",
+"planBPh": "Ofrecer clases particulares los sábados",
+"guardar": "Guardar",
+"estT": "¿Es una estafa?",
+"estD": "Antes de invertir, prestar o pagar por adelantado, marca lo que ves en la oferta.",
+"senales": [
+"Promete ganancias muy altas o rápidas («duplica tu dinero en un mes»)",
+"Te presiona para decidir ya («solo quedan tres cupos»)",
+"Te pide un anticipo para darte un préstamo, un premio o desbloquear algo",
+"Dice que no hay riesgo («100 % asegurada»)",
+"Ganas más si traes a otras personas",
+"Te piden claves, códigos o datos por WhatsApp, llamada o correo",
+"La empresa no está vigilada por la Superintendencia Financiera"
+],
+"estOk": "No marcaste ninguna señal. Igual, verifica la empresa en la Superintendencia Financiera antes de entregar dinero.",
+"estAlerta": "{n} señales de estafa. No envíes dinero ni datos. Si dudas, llama tú directamente a la entidad oficial.",
+"estUna": "Una señal de estafa. Detente y verifica antes de entregar dinero o datos.",
+"auxT": "Primeros auxilios financieros",
+"auxD": "Si estás en crisis, actúa como un paramédico financiero: primero estabiliza, después creces.",
+"auxRef": "Del libro Cima financiera: «Primeros auxilios financieros: Tu plan de supervivencia inmediata».",
+"semanas": [
+"Semana 1: estabilización",
+"Semana 2: organización",
+"Semanas 3 y 4: implementación"
+],
+"aux": [
+"Asegura lo básico: comida, vivienda y servicios",
+"Llama a tus acreedores principales antes de atrasarte",
+"Identifica de dónde puede salir un ingreso rápido",
+"Recorta todo lo que no sea indispensable",
+"Paga al menos el mínimo de cada deuda",
+"Empieza a generar el ingreso extra",
+"Ajusta tu presupuesto de supervivencia",
+"Deja por escrito cada acuerdo",
+"Cumple los acuerdos de pago",
+"Mantén los gastos mínimos",
+"Haz crecer el ingreso adicional",
+"Evalúa y ajusta lo que no funcionó"
+],
+"auxNota": "Son temporales: su objetivo es estabilizarte mientras armas un plan de crecimiento real.",
+"auxHechos": "{n} de 12 hechos",
+"resumen": "{n} % protegido",
+"resumenSin": "Seguros, riesgos, estafas y plan B",
+"lista": [
+[
+"fondo",
+"resp",
+true,
+false
+],
+[
+"liquidez",
+"resp",
+false,
+false
+],
+[
+"salud",
+"seg",
+false,
+false
+],
+[
+"vida",
+"seg",
+false,
+true
+],
+[
+"bienes",
+"seg",
+false,
+true
+],
+[
+"trabajo",
+"seg",
+false,
+true
+],
+[
+"carga",
+"deu",
+true,
+false
+],
+[
+"usura",
+"deu",
+true,
+false
+],
+[
+"segdeuda",
+"deu",
+false,
+true
+],
+[
+"carpeta",
+"doc",
+false,
+false
+],
+[
+"legado",
+"doc",
+false,
+true
+],
+[
+"dospasos",
+"dig",
+false,
+false
+],
+[
+"alertas",
+"dig",
+false,
+false
+],
+[
+"claves",
+"dig",
+false,
+false
+]
+],
+"orden": [
+"resp",
+"seg",
+"deu",
+"doc",
+"dig"
+],
+"ordenRiesgos": [
+"sinfondo",
+"deficit",
+"usura",
+"carga",
+"unafuente",
+"salud",
+"vida",
+"bienes",
+"digital"
+]
+}

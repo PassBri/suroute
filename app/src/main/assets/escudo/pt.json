@@ -1,0 +1,277 @@
+{
+"t": "Escudo de proteção",
+"d": "Assim como você não sobe a montanha sem capacete nem corda, seu dinheiro precisa de proteção contra o inesperado.",
+"ref": "Do livro Ascenso financiero: «Protección financiera: construyendo tu escudo contra lo inesperado» e «Prevención de estafas: protegiendo lo tuyo».",
+"escT": "Seu escudo",
+"escD": "Marque o que você já tem. O que dá para medir com seus números é marcado sozinho.",
+"pct": "{n}% protegido",
+"b0": "Seu escudo tem buracos grandes: comece pelo que está em vermelho no seu mapa de riscos.",
+"b1": "Você está montando seu escudo: complete o que falta, uma peça de cada vez.",
+"b2": "Seu escudo está firme: revise-o todo ano ou quando sua vida mudar.",
+"capas": {
+"resp": "Reserva",
+"seg": "Seguros",
+"deu": "Dívidas sob controle",
+"doc": "Documentos e legado",
+"dig": "Segurança digital"
+},
+"items": {
+"fondo": [
+"Reserva de emergência de 3 meses ou mais",
+"Entre três e seis meses de gastos fixos sustentam você se perder a renda, sem empréstimos caros."
+],
+"liquidez": [
+"Sua reserva está numa conta que você pode usar no mesmo dia",
+"Uma reserva que você não consegue sacar a tempo não protege."
+],
+"salud": [
+"Com cobertura de saúde (EPS) ou seguro de saúde",
+"Um acidente ou uma doença pode arruinar suas finanças se você não estiver preparado."
+],
+"vida": [
+"Seguro de vida se alguém depende de você",
+"Protege sua família e cobre dívidas e despesas funerárias."
+],
+"bienes": [
+"Sua casa ou seu veículo têm seguro",
+"Contra roubo, incêndio, dano ou acidente: não precisa do plano mais caro, mas de um que cubra o essencial."
+],
+"trabajo": [
+"Suas ferramentas, estoque ou negócio estão cobertos",
+"Se você trabalha por conta própria, um microsseguro evita que um roubo ou incêndio deixe você no zero."
+],
+"carga": [
+"Suas parcelas não passam de 30% da sua renda",
+"A regra do livro: não destine mais de 30% do que entra a dívidas."
+],
+"usura": [
+"Nenhuma dívida acima da usura nem empréstimos «gota a gota»",
+"Essas taxas afundam você; são as primeiras a quitar ou refinanciar."
+],
+"segdeuda": [
+"Seus créditos longos têm seguro prestamista",
+"Evita que sua família herde a dívida se algo acontecer com você."
+],
+"carpeta": [
+"Sua família sabe onde estão suas contas, dívidas e apólices",
+"Uma pasta em lugar seguro com o que você tem, o que deve e a quem ligar."
+],
+"legado": [
+"Testamento ou plano de sucessão, e beneficiários em dia",
+"Evita que seus bens fiquem congelados em processos judiciais."
+],
+"dospasos": [
+"Verificação em duas etapas no e-mail e no banco",
+"Mesmo que roubem sua senha, não entram sem a segunda etapa."
+],
+"alertas": [
+"Alertas de movimentação ativados no banco",
+"Você fica sabendo na hora de uma cobrança que não fez."
+],
+"claves": [
+"Uma senha diferente em cada conta",
+"Use um gerenciador de senhas e não repita senhas."
+]
+},
+"si": "Sim",
+"no": "Não",
+"na": "Não se aplica",
+"auto": "Com seus números",
+"parcial": "A caminho",
+"sinDatos": "Registre suas receitas e gastos para medir",
+"mapaT": "Seu mapa de riscos",
+"mapaD": "O que hoje poderia derrubar suas finanças, do mais grave ao menos grave.",
+"alto": "Alto",
+"medio": "Médio",
+"sinRiesgos": "Não vejo riscos graves no que você registrou e marcou. Continue assim.",
+"riesgos": {
+"sinfondo": [
+"Você não tem nem um mês de reserva",
+"Separe algo a cada pagamento, mesmo que pouco, até juntar um mês de gastos mínimos."
+],
+"deficit": [
+"Sai mais do que entra",
+"Aplique os primeiros socorros financeiros abaixo: são o primeiro passo."
+],
+"usura": [
+"Você tem dívida acima da usura ou informal",
+"Procure uma portabilidade ou um crédito formal mais barato para sair dela."
+],
+"carga": [
+"Suas parcelas pesam demais",
+"Não pegue mais crédito e pague primeiro a dívida mais cara."
+],
+"unafuente": [
+"Toda a sua renda vem de uma única fonte",
+"Se essa fonte parar, tudo para: monte seu plano B de renda."
+],
+"salud": [
+"Sem proteção de saúde",
+"Filie-se a uma EPS (contributiva ou subsidiada) ou contrate um seguro de saúde."
+],
+"vida": [
+"Alguém depende de você e você não tem seguro de vida",
+"Faça uma cotação de seguro de vida básico: costuma custar menos do que você imagina."
+],
+"bienes": [
+"Sua casa ou seu veículo não tem seguro",
+"Cote pelo menos o essencial: roubo, dano e responsabilidade civil."
+],
+"digital": [
+"Suas contas estão expostas",
+"Ative hoje mesmo a verificação em duas etapas e os alertas do banco."
+]
+},
+"contT": "Se sua renda parar",
+"contD": "Sua reserva dura {m} com seu orçamento de sobrevivência ({g} por mês: gastos fixos e parcelas mínimas).",
+"meses": "{n} meses",
+"menosMes": "menos de um mês",
+"contSin": "Registre suas receitas e gastos para saber quanto tempo você aguenta.",
+"planB": "Seu plano B: se amanhã eu perder minha renda, a primeira coisa que faço é…",
+"planBPh": "Dar aulas particulares aos sábados",
+"guardar": "Salvar",
+"estT": "É golpe?",
+"estD": "Antes de investir, emprestar ou pagar adiantado, marque o que você vê na oferta.",
+"senales": [
+"Promete ganhos muito altos ou rápidos («dobre seu dinheiro em um mês»)",
+"Pressiona você a decidir já («só restam três vagas»)",
+"Pede um adiantamento para liberar um empréstimo, um prêmio ou desbloquear algo",
+"Diz que não há risco («100% garantido»)",
+"Você ganha mais se trouxer outras pessoas",
+"Pedem senhas, códigos ou dados por WhatsApp, ligação ou e-mail",
+"A empresa não é supervisionada pela Superintendência Financeira"
+],
+"estOk": "Você não marcou nenhum sinal. Mesmo assim, verifique a empresa na Superintendência Financeira antes de entregar dinheiro.",
+"estAlerta": "{n} sinais de golpe. Não envie dinheiro nem dados. Se tiver dúvida, ligue você mesmo para a entidade oficial.",
+"estUna": "Um sinal de golpe. Pare e verifique antes de entregar dinheiro ou dados.",
+"auxT": "Primeiros socorros financeiros",
+"auxD": "Se você está em crise, aja como um paramédico financeiro: primeiro estabilize, depois cresça.",
+"auxRef": "Do livro Cima financiera: «Primeros auxilios financieros: Tu plan de supervivencia inmediata».",
+"semanas": [
+"Semana 1: estabilização",
+"Semana 2: organização",
+"Semanas 3 e 4: implementação"
+],
+"aux": [
+"Garanta o básico: comida, moradia e serviços",
+"Ligue para seus principais credores antes de atrasar",
+"Identifique de onde pode vir uma renda rápida",
+"Corte tudo o que não for indispensável",
+"Pague pelo menos o mínimo de cada dívida",
+"Comece a gerar a renda extra",
+"Ajuste seu orçamento de sobrevivência",
+"Deixe cada acordo por escrito",
+"Cumpra os acordos de pagamento",
+"Mantenha os gastos mínimos",
+"Faça crescer a renda adicional",
+"Avalie e ajuste o que não funcionou"
+],
+"auxNota": "São temporários: o objetivo é estabilizar você enquanto monta um plano de crescimento real.",
+"auxHechos": "{n} de 12 feitos",
+"resumen": "{n}% protegido",
+"resumenSin": "Seguros, riscos, golpes e plano B",
+"lista": [
+[
+"fondo",
+"resp",
+true,
+false
+],
+[
+"liquidez",
+"resp",
+false,
+false
+],
+[
+"salud",
+"seg",
+false,
+false
+],
+[
+"vida",
+"seg",
+false,
+true
+],
+[
+"bienes",
+"seg",
+false,
+true
+],
+[
+"trabajo",
+"seg",
+false,
+true
+],
+[
+"carga",
+"deu",
+true,
+false
+],
+[
+"usura",
+"deu",
+true,
+false
+],
+[
+"segdeuda",
+"deu",
+false,
+true
+],
+[
+"carpeta",
+"doc",
+false,
+false
+],
+[
+"legado",
+"doc",
+false,
+true
+],
+[
+"dospasos",
+"dig",
+false,
+false
+],
+[
+"alertas",
+"dig",
+false,
+false
+],
+[
+"claves",
+"dig",
+false,
+false
+]
+],
+"orden": [
+"resp",
+"seg",
+"deu",
+"doc",
+"dig"
+],
+"ordenRiesgos": [
+"sinfondo",
+"deficit",
+"usura",
+"carga",
+"unafuente",
+"salud",
+"vida",
+"bienes",
+"digital"
+]
+}
