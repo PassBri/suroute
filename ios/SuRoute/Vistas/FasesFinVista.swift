@@ -37,7 +37,7 @@ enum FasesFin {
         let P = { (v: Double) in Int((v * 100).rounded()) }
         var ev: [Ev] = []
         if let isf = s.isf {
-            let n = isf >= 80 ? "cu_nivel_excelente" : isf >= 60 ? "cu_nivel_buena" : isf >= 40 ? "cu_nivel_moderada" : "cu_nivel_riesgo"
+            let n = SaludFin.bandaClave(s)
             ev.append(Ev(ok: true, texto: L("ff_e_isf", isf, L(n))))
         } else { ev.append(Ev(ok: false, texto: L("ff_e_isf_no"))) }
         let prep = nuevo ? !delCiclo.isEmpty : nTopes > 0 || !metas.isEmpty

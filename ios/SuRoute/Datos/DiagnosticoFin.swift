@@ -154,7 +154,8 @@ enum DiagnosticoFin {
     }
 
     static func de(_ r: SaludFin.Resultado) -> Resultado? {
-        guard let isf = r.isf, let det = r.det, r.ing > 0 else { return nil }
+        // El anillo del diagnóstico es el de la rúbrica (coincide con cada «Estás aquí»); el Índice SuRoute va aparte
+        guard let isf = r.rubrica ?? r.isf, let det = r.det, r.ing > 0 else { return nil }
         let n = max(1, det.meses); func M(_ v: Double) -> Double { v / n }
         func ind(_ k: String) -> Double? { r.indicadores.first { $0.clave == k }?.valor }
         func cat(_ k: String) -> Double { det.cats[k] ?? 0 }

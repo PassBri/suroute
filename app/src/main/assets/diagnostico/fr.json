@@ -179,7 +179,7 @@
  "ui": {
   "titulo": "Diagnostic de votre santé financière",
   "subtitulo": "Rédigé à partir de vos propres données · il change quand vos chiffres changent",
-  "resumen": "Votre Indice de santé financière est de {isf} sur 100 : finances {nivel}. {texto} Votre point le plus fort est « {fuerte} » et celui qui vous freine le plus est « {debil} ». {etapa}",
+  "resumen": "Votre grille donne {isf} sur 100 : finances {nivel}. {texto} Votre point le plus fort est « {fuerte} » et celui qui vous freine le plus est « {debil} ». {etapa}",
   "etapaTxt": "Vous êtes au camp {n} sur 8 : {nombre}.",
   "cumbreTxt": "Vous avez atteint le sommet : vos revenus passifs paient votre vie.",
   "de100": "sur 100",

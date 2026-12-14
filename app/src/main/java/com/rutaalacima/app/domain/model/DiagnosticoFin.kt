@@ -120,7 +120,8 @@ object DiagnosticoFin {
         deudas: List<com.rutaalacima.app.domain.model.Deudas.Hoy>, deudasDatos: com.rutaalacima.app.domain.model.Deudas.Datos, metas: List<MetasFin.Hoy>,
         plata: (Double) -> String, mesTxt: (Int) -> String, fechaTxt: (Int) -> String, nombreCat: (Cuentas.Tipo, String) -> String,
     ): Resultado? {
-        val s = r.suma; val isf = r.isf ?: return null; if (s.n == 0 || s.ing <= 0) return null
+        // El anillo del diagnóstico es el de la rúbrica (coincide con cada «Estás aquí»); el Índice SuRoute va aparte
+        val s = r.suma; val isf = r.rubrica ?: r.isf ?: return null; if (s.n == 0 || s.ing <= 0) return null
         val n = r.meses.coerceAtLeast(1).toDouble(); fun M(v: Double) = v / n
         fun P(v: Double?) = "${((v ?: 0.0) * 100).roundToInt()} %"
         fun N1(v: Double) = if (abs(v - v.roundToInt()) < 0.05) "${v.roundToInt()}" else String.format(java.util.Locale.getDefault(), "%.1f", v)

@@ -1505,15 +1505,15 @@
     <string name="cu_cat_inv_otro">その他の投資</string>
     <string name="cu_salud">お金の健康</string>
     <string name="cu_12_meses">12か月</string>
-    <string name="cu_isf_escala">家計健康指数: 80-100 盤石 · 60-79 安定 · 40-59 不安定 · 0-39 危険</string>
-    <string name="cu_nivel_excelente">盤石</string>
-    <string name="cu_nivel_excelente_d">堅実な家計：資産・貯蓄・投資が十分です。</string>
+    <string name="cu_isf_escala">SuRoute 家計健康指数（『Cima financiera』）：70-100 健全な家計 · 40-65 注意 · 0-35 警報</string>
+    <string name="cu_nivel_excelente">健全な家計</string>
+    <string name="cu_nivel_excelente_d">バイタルサインの多くが緑で、警報は一つもありません。</string>
     <string name="cu_nivel_buena">安定</string>
     <string name="cu_nivel_buena_d">余裕を持って安定：すべてをまかない、貯蓄もできます。</string>
-    <string name="cu_nivel_moderada">不安定</string>
-    <string name="cu_nivel_moderada_d">やりくりできているが余裕が少ない：予想外の出費で崩れるかもしれません。</string>
-    <string name="cu_nivel_riesgo">危険</string>
-    <string name="cu_nivel_riesgo_d">支出が収入を上回るか借金が重い：借金返済プランと緊急資金から始めましょう。</string>
+    <string name="cu_nivel_moderada">注意</string>
+    <string name="cu_nivel_moderada_d">直すべき点がいくつかありますが、まだ順序立てて直す余裕があります。</string>
+    <string name="cu_nivel_riesgo">警報</string>
+    <string name="cu_nivel_riesgo_d">複数のサインが同時に崩れています。最も重いものから始めましょう。行動計画が道を示します。</string>
     <string name="cu_c_concepto">項目</string>
     <string name="cu_c_mensual">月平均</string>
     <string name="cu_c_ing_act">労働収入</string>
@@ -1676,7 +1676,7 @@
     <string name="cu_ocultar_cifras">数字を隠す</string>
     <string name="cu_salud_sub">%2$d 項目中 %1$d 項目が目標達成・グラフを見る</string>
     <string name="cu_salud_vacia">この期間はまだ記録がなく、お金の健康を測れません。入出金を記録すると、ここに指標が表示されます。</string>
-    <string name="cu_isf_periodo">%1$s のお金の健康指数。</string>
+    <string name="cu_isf_periodo">%1$sの SuRoute 家計健康指数：『Cima financiera』の 10 指標。</string>
     <string name="cu_ultimos_12">直近12か月</string>
     <string name="cu_salud_de">%1$s のお金の健康</string>
     <string name="cu_riesgo_c">危険</string>
@@ -4667,6 +4667,6 @@
     <string name="inf_anhelos">私の願い</string>
     <string name="inf_carta">%1$d 年の手紙</string>
     <string name="asc_nom">登頂指数</string>
-    <string name="asc_barra">理想の目標までの %1$d%%</string>
-    <string name="asc_ayuda">指標が理想の目標にどれだけ近いか。あなたのレベルではなく理想と比べます。</string>
+    <string name="asc_barra">10 のバイタルサインで緑までの道のり %1$d%%</string>
+    <string name="asc_ayuda">SuRoute 指数と同じ 10 指標を、緑への近さで 0〜100 点に数えます。小さな改善ごとに動きます。</string>
 </resources>

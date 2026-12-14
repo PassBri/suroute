@@ -285,7 +285,7 @@ fun SaludCard(r: Salud.Resultado, anio: Int?, libro: Libro, plata: (Double) -> S
                     }
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("$isf", style = MaterialTheme.typography.displaySmall.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Serif), fontWeight = FontWeight.SemiBold)
-                        Text("ISF %", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("/ 100", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 Spacer(Modifier.width(16.dp))
@@ -295,7 +295,7 @@ fun SaludCard(r: Salud.Resultado, anio: Int?, libro: Libro, plata: (Double) -> S
                     // La frase dice la razón real del nivel (igual que el informe y la web)
                     val ctxN = androidx.compose.ui.platform.LocalContext.current
                     Text(InformeFinanciero.nivelDesc(ctxN, r) ?: stringResource(desc), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 8.dp))
-                    EscalaIsf(isf)
+                    EscalaIsf(isf, r.banda)
                 }
             }
             Text(stringResource(R.string.cu_isf_periodo, periodo), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
@@ -312,6 +312,8 @@ fun SaludCard(r: Salud.Resultado, anio: Int?, libro: Libro, plata: (Double) -> S
                     Text(stringResource(R.string.asc_barra, asc), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
+            // Los diez signos vitales del libro, con su semáforo
+            if (r.indLibro.isNotEmpty()) SemaforoLibro(r)
             androidx.compose.foundation.layout.FlowRow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(Salud.Estado.OK to R.string.cu_cuenta_ok, Salud.Estado.MEDIO to R.string.cu_cuenta_medio, Salud.Estado.BAJO to R.string.cu_cuenta_bajo).forEach { (e, t) ->
                     val n = r.indicadores.count { it.estado == e && it.clave !in Salud.NEGOCIO }

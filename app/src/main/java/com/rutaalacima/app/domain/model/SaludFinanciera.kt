@@ -159,7 +159,7 @@ object Patrimonio {
 
 /**
  * Salud financiera de un periodo (promedio mensual de los meses con movimientos), con el Índice de
- * Salud Financiera (ISF): 80-100 Sólida, 60-79 Estable, 40-59 Frágil, menos de 40 Vulnerable (los nombres del enum son históricos).
+ * Salud Financiera SuRoute del libro Cima financiera (10 indicadores con semáforo; bandas verde 70-100, amarillo 40-65, rojo 0-35).
  */
 object Salud {
     enum class Estado { OK, MEDIO, BAJO, NA }
@@ -181,10 +181,17 @@ object Salud {
         val partesIsf: List<ParteIsf> = emptyList(),
         /** Las cuatro dimensiones de la rúbrica (puntos, nivel); el ISF es su promedio. isfIndicadores: el promedio ponderado de los indicadores (detalle). */
         val dimsP: List<Pair<Int, Int>>? = null, val isfIndicadores: Int? = null,
+        /** Los 10 indicadores del libro Cima financiera con su semáforo; banda del Índice ("verde", "amarillo", "rojo"); las alarmas en rojo. */
+        val indLibro: List<IndLibro.Ind> = emptyList(), val banda: String? = null, val alarmas: List<String> = emptyList(),
+        /** El Índice de Ascenso (los mismos 10, continuos) y el puntaje de la rúbrica de 5 dimensiones. */
+        val ascenso: Int? = null, val rubrica: Int? = null,
+        val ingPrudente: Double = 0.0, val gastosMin: Double = 0.0, val bienesUso: Double = 0.0, val productivos: Double = 0.0,
     ) {
         val libreCaja get() = maxOf(0.0, efectivo - comprometido)
         val neto get() = activos - pasivos
-        val nivel: Nivel? get() = isf?.let { when { it >= 80 -> Nivel.EXCELENTE; it >= 60 -> Nivel.BUENA; it >= 40 -> Nivel.MODERADA; else -> Nivel.RIESGO } }
+        /** La banda del Índice SuRoute (los nombres del enum son históricos): verde = hogar sano, amarillo = alerta, rojo = alarma. */
+        val nivel: Nivel? get() = isf?.let { when (banda) { "verde" -> Nivel.EXCELENTE; "amarillo" -> Nivel.MODERADA; else -> Nivel.RIESGO } }
+        val topeAlarma get() = (isf ?: 0) >= 70 && alarmas.isNotEmpty()
         fun mensual(v: Double) = v / meses
     }
 
@@ -292,12 +299,64 @@ object Salud {
         val pesoT = crudas.sumOf { it.third }
         val partesIsf = crudas.map { (x, v, w) -> ParteIsf(x.first, x.third.first, x.third.second, Math.round(v * 100).toInt(), w, if (pesoT > 0) v * w / pesoT * 100 else 0.0) }
         val isf = if (crudas.isNotEmpty() && ing > 0) Math.round(crudas.sumOf { it.second * it.third } / pesoT * 100).toInt() else null
-        val base = Resultado(meses, s, ing - pasivoIng, pasivoIng, fijos, variables, egresos, ing - egresos, deudaMes, totalActivos, pasivos, actual, ind, isf,
-            fondoReal, efectivo, comprometido, partesIsf)
-        /* El Índice de Salud Financiera es el promedio de las cinco dimensiones de la rúbrica (igual que la web), como el
-         * FinHealth Score: así el número, su nivel y cada casilla «Estás aquí» dicen lo mismo. */
-        if (isf == null) return base
+        /* ---------- Los 10 indicadores del libro Cima financiera (capítulos 7 y 8), igual que la web ----------
+         * Ingreso prudente: el piso de lo que entra (el peor mes con ingresos; con menos de 3 meses, el promedio).
+         * Gastos mínimos: los fijos (mochila verde) con las cuotas de deuda completas. */
+        val porMes = rango.groupBy { it.take(7) }.mapValues { (_, fs) -> fs.flatMap { dias[it].orEmpty() }.filter { it.t == Cuentas.Tipo.ING.codigo && !it.prog }.sumOf { it.m } }
+        val ingPos = porMes.values.filter { it > 0 }; val ingM = ing / meses
+        val ingP = if (ingPos.size >= 3) minOf(ingM, ingPos.min()) else ingM
+        val vivas = ds.filter { it.actual > 0 }; val cuotasMin = vivas.sumOf { it.deuda.minimo }
+        val gastosMin = maxOf(fijos / meses, fijos / meses - (s.categorias[Cuentas.Tipo.GAS to "deudas"] ?: 0.0) / meses + cuotasMin)
+        val bienesUso = if (actual) activos.filter { it.tipo == "bienes" }.sumOf { it.valor } else 0.0
+        val productivos = if (actual) activos.filter { it.tipo == "inversion" || it.tipo == "negocio" }.sumOf { it.valor } + (if (Patrimonio.libroSuma(activos)) maxOf(0.0, hasta.inv) else 0.0) else 0.0
+        val tasaMax = vivas.maxOfOrNull { it.deuda.tasa } ?: 0.0
+        val disponible = fondoReal + maxOf(0.0, efectivo - comprometido); val neto = totalActivos - pasivos
+        val indLibro = IndLibro.calcular(mapOf(
+            "margen" to (if (ingP > 0) (ingP - egresos / meses) / ingP else null),
+            "ahorro" to (if (ingP > 0) (s.aho + s.inv) / meses / ingP else null),
+            "carga" to (if (ingP > 0) deudaMes / ingP else null),
+            "costo" to (if (actual) tasaMax else null),
+            "endeuda" to (if (!actual) null else if (pasivos == 0.0) 0.0 else if (totalActivos > 0) pasivos / totalActivos else Double.POSITIVE_INFINITY),
+            "patrimonio" to (if (actual) (if (neto - bienesUso > 0) 2.0 else if (neto > 0) 1.0 else 0.0) else null),
+            "cobertura" to (if (gastosMin > 0) disponible / gastosMin else null),
+            "vivienda" to (if (ingP > 0) (s.categorias[Cuentas.Tipo.GAS to "hogar"] ?: 0.0) / meses / ingP else null),
+            "productivos" to (if (actual) (if (totalActivos > 0) productivos / totalActivos else 0.0) else null),
+            "autonomia" to (if (gastosMin > 0) pasivoIng / meses / gastosMin else null),
+        ))
+        val validos = indLibro.filter { it.color != null }
+        // Índice de Salud Financiera SuRoute: verde 10, amarillo 5, rojo 0; con menos de 10 medibles se lleva a 100
+        val isfLibro = if (validos.isNotEmpty() && ing > 0) Math.round(validos.sumOf { it.pts }.toDouble() / (validos.size * 10) * 100 / 5).toInt() * 5 else null
+        val ascenso = if (validos.isNotEmpty() && ing > 0) Math.round(validos.sumOf { it.cont } / validos.size * 100).toInt() else null
+        // La regla de las tres alarmas: margen, costo de la deuda o cobertura en rojo no dejan leer el Índice en verde
+        val alarmas = validos.filter { it.k in setOf("margen", "costo", "cobertura") && it.color == "rojo" }.map { it.k }
+        val banda = isfLibro?.let { if (it >= 70 && alarmas.isEmpty()) "verde" else if (it >= 40) "amarillo" else "rojo" }
+        val base = Resultado(meses, s, ing - pasivoIng, pasivoIng, fijos, variables, egresos, ing - egresos, deudaMes, totalActivos, pasivos, actual, ind, isfLibro,
+            fondoReal, efectivo, comprometido, partesIsf, null, ascenso, indLibro, banda, alarmas, ascenso, null, ingP, gastosMin, bienesUso, productivos)
+        /* La rúbrica de cinco dimensiones (gastar, ahorrar, deber, crecer y dar) es el diagnóstico que arma el plan: su promedio es
+         * el puntaje de la rúbrica, y su nivel coincide con cada «Estás aquí». */
+        if (ing <= 0) return base
         val dp = DiagnosticoFin.dimsP(base, ds, if (actual) metas else emptyList()).takeIf { it.size == 5 } ?: return base
-        return base.copy(isf = Math.round(dp.sumOf { it.first }.toDouble() / dp.size).toInt(), dimsP = dp, isfIndicadores = isf)
+        return base.copy(dimsP = dp, rubrica = Math.round(dp.sumOf { it.first }.toDouble() / dp.size).toInt())
+    }
+}
+
+/** Los 10 indicadores del libro Cima financiera, con sus cortes de semáforo (igual que la web, IND_LIBRO en 19-cuentas-mas.js). */
+object IndLibro {
+    /** La tasa de usura de referencia para créditos de consumo (efectivo anual), la del libro: diciembre de 2026. */
+    const val USURA_EA = 29.27
+    /** clave, mayor es mejor, inicio del amarillo, inicio del verde, cómo se muestra */
+    data class Def(val k: String, val mayor: Boolean, val a: Double, val v: Double, val fmt: String)
+    val DEFS = listOf(Def("margen", true, 0.0, 0.05, "pct"), Def("ahorro", true, 0.01, 0.10, "pct"), Def("carga", false, 0.35, 0.20, "pct"),
+        Def("costo", false, USURA_EA, 20.0, "ea"), Def("endeuda", false, 0.50, 0.30, "pct"), Def("patrimonio", true, 1.0, 2.0, "pat"),
+        Def("cobertura", true, 1.0, 3.0, "meses"), Def("vivienda", false, 0.40, 0.30, "pct"), Def("productivos", true, 0.05, 0.20, "pct"), Def("autonomia", true, 0.0, 0.10, "pct"))
+    /** color: "verde", "amarillo", "rojo" o null si no se pudo medir; pts 10/5/0; cont de 0 a 1 (qué tan cerca está del verde). */
+    data class Ind(val k: String, val v: Double?, val color: String?, val pts: Int, val cont: Double, val fmt: String)
+    fun calcular(valores: Map<String, Double?>): List<Ind> = DEFS.map { d ->
+        val v = valores[d.k] ?: return@map Ind(d.k, null, null, 0, 0.0, d.fmt)
+        val x = if (v.isInfinite()) 1e9 else v
+        val color = if (d.mayor) (if (x >= d.v) "verde" else if (x >= d.a) "amarillo" else "rojo") else (if (x <= d.v) "verde" else if (x <= d.a) "amarillo" else "rojo")
+        val span = kotlin.math.abs(d.v - d.a).takeIf { it > 0 } ?: 1.0; val dd = if (d.mayor) x - d.a else d.a - x
+        val cont = when (color) { "verde" -> 1.0; "amarillo" -> 0.5 + 0.5 * minOf(1.0, dd / span); else -> if (x == 1e9) 0.0 else maxOf(0.0, 0.5 * (1 + dd / span)) }
+        Ind(d.k, v, color, when (color) { "verde" -> 10; "amarillo" -> 5; else -> 0 }, cont, d.fmt)
     }
 }

@@ -1505,15 +1505,15 @@
     <string name="cu_cat_inv_otro">Другие вложения</string>
     <string name="cu_salud">Финансовое здоровье</string>
     <string name="cu_12_meses">12 месяцев</string>
-    <string name="cu_isf_escala">Индекс финансового здоровья: 80-100 Надёжные · 60-79 Стабильные · 40-59 Хрупкие · 0-39 Уязвимые</string>
-    <string name="cu_nivel_excelente">Надёжные</string>
-    <string name="cu_nivel_excelente_d">Крепкие финансы: хороший капитал, сбережения и инвестиции.</string>
+    <string name="cu_isf_escala">Индекс финансового здоровья SuRoute (книга Cima financiera): 70-100 здоровый бюджет · 40-65 внимание · 0-35 тревога</string>
+    <string name="cu_nivel_excelente">Здоровый бюджет</string>
+    <string name="cu_nivel_excelente_d">Большинство ваших жизненных показателей зелёные, тревог нет.</string>
     <string name="cu_nivel_buena">Стабильные</string>
     <string name="cu_nivel_buena_d">Вы устойчивы и с запасом: покрываете всё и можете откладывать.</string>
-    <string name="cu_nivel_moderada">Хрупкие</string>
-    <string name="cu_nivel_moderada_d">Вы держитесь, но запас мал: одна неожиданность может выбить из равновесия.</string>
-    <string name="cu_nivel_riesgo">Уязвимые</string>
-    <string name="cu_nivel_riesgo_d">Расходы больше доходов или долги слишком тяжелы: начните с плана по долгам и резервного фонда.</string>
+    <string name="cu_nivel_moderada">Внимание</string>
+    <string name="cu_nivel_moderada_d">Есть что исправить, но у вашей семьи ещё есть запас, чтобы сделать это по порядку.</string>
+    <string name="cu_nivel_riesgo">Тревога</string>
+    <string name="cu_nivel_riesgo_d">Несколько показателей падают одновременно. Начните с самого тяжёлого: план действий подскажет, откуда.</string>
     <string name="cu_c_concepto">Статья</string>
     <string name="cu_c_mensual">В месяц (среднее)</string>
     <string name="cu_c_ing_act">Активный доход</string>
@@ -1676,7 +1676,7 @@
     <string name="cu_ocultar_cifras">Скрыть цифры</string>
     <string name="cu_salud_sub">%1$d из %2$d показателей в норме · смотреть графики</string>
     <string name="cu_salud_vacia">За этот период ещё нет записей, чтобы оценить финансовое здоровье. Записывай доходы и расходы — здесь появятся показатели.</string>
-    <string name="cu_isf_periodo">Индекс финансового здоровья за %1$s.</string>
+    <string name="cu_isf_periodo">Индекс финансового здоровья SuRoute за %1$s: десять показателей из книги Cima financiera.</string>
     <string name="cu_ultimos_12">Последние 12 месяцев</string>
     <string name="cu_salud_de">Финансовое здоровье за %1$s</string>
     <string name="cu_riesgo_c">Риск</string>
@@ -4669,6 +4669,6 @@
     <string name="inf_anhelos">Мои стремления</string>
     <string name="inf_carta">Моё письмо на %1$d</string>
     <string name="asc_nom">Индекс восхождения</string>
-    <string name="asc_barra">%1$d %% пути к идеальным целям</string>
-    <string name="asc_ayuda">Насколько ваши показатели близки к идеальным целям. Сравнивает с идеалом, а не с вашим уровнем.</string>
+    <string name="asc_barra">%1$d %% пути к зелёному по десяти показателям</string>
+    <string name="asc_ayuda">Те же десять показателей индекса SuRoute, от 0 до 100 по близости к зелёному: меняется с каждым небольшим улучшением.</string>
 </resources>

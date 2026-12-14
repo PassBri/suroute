@@ -29883,73 +29883,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "مدى قربك من الأهداف المثالية لمؤشراتك. يقيس مقابل المثالي لا مقابل مستواك."
+      "value": "المؤشرات العشرة نفسها في مؤشر SuRoute، محسوبة من 0 إلى 100 حسب قرب كل منها من الأخضر: يتحرك مع كل تحسن صغير."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Wie nah du den Idealzielen deiner Kennzahlen bist. Er misst am Ideal, nicht an deiner Stufe."
+      "value": "Dieselben zehn Kennzahlen wie im SuRoute-Index, gezählt von 0 bis 100 nach Nähe zum Grün: Er bewegt sich mit jeder kleinen Verbesserung."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "How close you are to the ideal targets of your indicators. It measures against the ideal, not against your level."
+      "value": "The same ten indicators as the SuRoute Index, counted 0 to 100 by how close each is to green: it moves with every small improvement."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Qué tan cerca estás de las metas ideales de tus indicadores. Mide contra lo ideal, no contra tu nivel."
+      "value": "Los mismos diez indicadores del Índice SuRoute, contados de 0 a 100 según qué tan cerca está cada uno del verde: se mueve con cada mejora pequeña."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "À quel point tu es proche des objectifs idéaux de tes indicateurs. Il mesure par rapport à l'idéal, pas à ton niveau."
+      "value": "Les mêmes dix indicateurs que l'indice SuRoute, comptés de 0 à 100 selon leur proximité du vert : il bouge à chaque petite amélioration."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "आपके संकेतक अपने आदर्श लक्ष्यों के कितने करीब हैं। यह स्तर से नहीं, आदर्श से तुलना करता है।"
+      "value": "SuRoute सूचकांक वाले वही दस संकेतक, हर एक के हरे के करीब होने के अनुसार 0 से 100: हर छोटे सुधार से बदलता है।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Quanto sei vicino agli obiettivi ideali dei tuoi indicatori. Misura rispetto all'ideale, non al tuo livello."
+      "value": "Gli stessi dieci indicatori dell'Indice SuRoute, contati da 0 a 100 secondo quanto ognuno è vicino al verde: si muove a ogni piccolo miglioramento."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "指標が理想の目標にどれだけ近いか。あなたのレベルではなく理想と比べます。"
+      "value": "SuRoute 指数と同じ 10 指標を、緑への近さで 0〜100 点に数えます。小さな改善ごとに動きます。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "지표가 이상적인 목표에 얼마나 가까운지. 수준이 아니라 이상과 비교해요."
+      "value": "SuRoute 지수와 같은 10가지 지표를 초록에 가까운 정도로 0~100점으로 세요. 작은 개선마다 움직여요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Quão perto você está das metas ideais dos seus indicadores. Mede contra o ideal, não contra o seu nível."
+      "value": "Os mesmos dez indicadores do Índice SuRoute, contados de 0 a 100 conforme a proximidade do verde: se move a cada pequena melhora."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Насколько ваши показатели близки к идеальным целям. Сравнивает с идеалом, а не с вашим уровнем."
+      "value": "Те же десять показателей индекса SuRoute, от 0 до 100 по близости к зелёному: меняется с каждым небольшим улучшением."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "你的各项指标距离理想目标有多近。它以理想为标准，而不是你的等级。"
+      "value": "与 SuRoute 指数相同的十项指标，按接近绿色的程度计 0 到 100 分：每一点改进都会让它变化。"
      }
     }
    }
@@ -29960,73 +29960,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld%% من الطريق إلى الأهداف المثالية"
+      "value": "%1$ld%% من الطريق إلى الأخضر في علاماتك العشر"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld %% des Weges zu den Idealzielen"
+      "value": "%1$ld %% des Weges zum Grün bei deinen zehn Vitalzeichen"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld%% of the way to the ideal targets"
+      "value": "%1$ld%% of the way to green in your ten vital signs"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld %% del camino a las metas ideales"
+      "value": "%1$ld %% del camino al verde en tus diez signos vitales"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld %% du chemin vers les objectifs idéaux"
+      "value": "%1$ld %% du chemin vers le vert sur tes dix signes vitaux"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "आदर्श लक्ष्यों तक %1$ld%% रास्ता"
+      "value": "आपके दस जीवन-संकेतों में हरे तक %1$ld%% रास्ता"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld %% del cammino verso gli obiettivi ideali"
+      "value": "%1$ld %% del cammino verso il verde nei tuoi dieci segni vitali"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "理想の目標までの %1$ld%%"
+      "value": "10 のバイタルサインで緑までの道のり %1$ld%%"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "이상적인 목표까지 %1$ld%%"
+      "value": "10가지 생명 신호의 초록까지 %1$ld%%"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld %% do caminho até as metas ideais"
+      "value": "%1$ld %% do caminho ao verde nos seus dez sinais vitais"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld %% пути к идеальным целям"
+      "value": "%1$ld %% пути к зелёному по десяти показателям"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "距理想目标的 %1$ld%%"
+      "value": "十项生命体征距绿色还差的路程已走 %1$ld%%"
      }
     }
    }
@@ -121483,73 +121483,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "مؤشر الصحة المالية: 80-100 متينة · 60-79 مستقرة · 40-59 هشّة · 0-39 معرّضة للخطر"
+      "value": "مؤشر الصحة المالية SuRoute (كتاب Cima financiera): 70-100 أسرة سليمة · 40-65 تنبيه · 0-35 إنذار"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Index der finanziellen Gesundheit: 80-100 Solide · 60-79 Stabil · 40-59 Fragil · 0-39 Verwundbar"
+      "value": "SuRoute-Finanzgesundheitsindex (Buch Cima financiera): 70-100 gesunder Haushalt · 40-65 Warnung · 0-35 Alarm"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Financial Health Index: 80-100 Solid · 60-79 Stable · 40-59 Fragile · 0-39 Vulnerable"
+      "value": "SuRoute Financial Health Index (book Cima financiera): 70-100 healthy household · 40-65 alert · 0-35 alarm"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Índice de Salud Financiera: 80-100 Sólida · 60-79 Estable · 40-59 Frágil · 0-39 Vulnerable"
+      "value": "Índice de Salud Financiera SuRoute (libro Cima financiera): 70-100 hogar sano · 40-65 alerta · 0-35 alarma"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Indice de santé financière: 80-100 Solide · 60-79 Stable · 40-59 Fragile · 0-39 Vulnérable"
+      "value": "Indice de santé financière SuRoute (livre Cima financiera) : 70-100 foyer sain · 40-65 alerte · 0-35 alarme"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "वित्तीय स्वास्थ्य सूचकांक: 80-100 मज़बूत · 60-79 स्थिर · 40-59 कमज़ोर · 0-39 जोखिम में"
+      "value": "SuRoute वित्तीय स्वास्थ्य सूचकांक (पुस्तक Cima financiera): 70-100 स्वस्थ परिवार · 40-65 चेतावनी · 0-35 ख़तरा"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Indice di salute finanziaria: 80-100 Solida · 60-79 Stabile · 40-59 Fragile · 0-39 Vulnerabile"
+      "value": "Indice di Salute Finanziaria SuRoute (libro Cima financiera): 70-100 famiglia in salute · 40-65 allerta · 0-35 allarme"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "家計健康指数: 80-100 盤石 · 60-79 安定 · 40-59 不安定 · 0-39 危険"
+      "value": "SuRoute 家計健康指数（『Cima financiera』）：70-100 健全な家計 · 40-65 注意 · 0-35 警報"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "재정 건강 지수: 80-100 탄탄 · 60-79 안정 · 40-59 취약 · 0-39 위험"
+      "value": "SuRoute 재정 건강 지수(『Cima financiera』): 70-100 건강한 가계 · 40-65 주의 · 0-35 경보"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Índice de Saúde Financeira: 80-100 Sólida · 60-79 Estável · 40-59 Frágil · 0-39 Vulnerável"
+      "value": "Índice de Saúde Financeira SuRoute (livro Cima financiera): 70-100 lar saudável · 40-65 alerta · 0-35 alarme"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Индекс финансового здоровья: 80-100 Надёжные · 60-79 Стабильные · 40-59 Хрупкие · 0-39 Уязвимые"
+      "value": "Индекс финансового здоровья SuRoute (книга Cima financiera): 70-100 здоровый бюджет · 40-65 внимание · 0-35 тревога"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "财务健康指数: 80-100 稳固 · 60-79 稳定 · 40-59 脆弱 · 0-39 危险"
+      "value": "SuRoute 财务健康指数（《Cima financiera》）：70-100 家庭健康 · 40-65 警示 · 0-35 警报"
      }
     }
    }
@@ -121560,73 +121560,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "مؤشر الصحة المالية في %1$@."
+      "value": "مؤشر الصحة المالية SuRoute في %1$@: المؤشرات العشرة من كتاب Cima financiera."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Index der finanziellen Gesundheit für %1$@."
+      "value": "SuRoute-Finanzgesundheitsindex für %1$@: die zehn Kennzahlen aus dem Buch Cima financiera."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Financial Health Index for %1$@."
+      "value": "SuRoute Financial Health Index for %1$@: the ten indicators of the book Cima financiera."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Índice de Salud Financiera en %1$@."
+      "value": "Índice de Salud Financiera SuRoute en %1$@: los diez indicadores del libro Cima financiera."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Indice de santé financière sur %1$@."
+      "value": "Indice de santé financière SuRoute sur %1$@ : les dix indicateurs du livre Cima financiera."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@ का वित्तीय सेहत सूचकांक।"
+      "value": "%1$@ में SuRoute वित्तीय स्वास्थ्य सूचकांक: Cima financiera पुस्तक के दस संकेतक।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Indice di salute finanziaria per %1$@."
+      "value": "Indice di Salute Finanziaria SuRoute in %1$@: i dieci indicatori del libro Cima financiera."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@ のお金の健康指数。"
+      "value": "%1$@の SuRoute 家計健康指数：『Cima financiera』の 10 指標。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@ 재정 건강 지수."
+      "value": "%1$@ SuRoute 재정 건강 지수: 『Cima financiera』의 10가지 지표."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Índice de Saúde Financeira em %1$@."
+      "value": "Índice de Saúde Financeira SuRoute em %1$@: os dez indicadores do livro Cima financiera."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Индекс финансового здоровья за %1$@."
+      "value": "Индекс финансового здоровья SuRoute за %1$@: десять показателей из книги Cima financiera."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$@ 的财务健康指数。"
+      "value": "%1$@的 SuRoute 财务健康指数：《Cima financiera》的十项指标。"
      }
     }
    }
@@ -124948,73 +124948,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "متينة"
+      "value": "أسرة سليمة"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Solide"
+      "value": "Gesunder Haushalt"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Solid"
+      "value": "Healthy household"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sólida"
+      "value": "Hogar sano"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Solide"
+      "value": "Foyer sain"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "मज़बूत"
+      "value": "स्वस्थ परिवार"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Solida"
+      "value": "Famiglia in salute"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "盤石"
+      "value": "健全な家計"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "탄탄"
+      "value": "건강한 가계"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sólida"
+      "value": "Lar saudável"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Надёжные"
+      "value": "Здоровый бюджет"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "稳固"
+      "value": "家庭健康"
      }
     }
    }
@@ -125025,73 +125025,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "أموال متينة: ثروة جيدة وادخار واستثمار."
+      "value": "معظم علاماتك الحيوية خضراء ولا شيء في حالة إنذار."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Solide Finanzen: gutes Vermögen, Ersparnisse und Investitionen."
+      "value": "Die meisten deiner Vitalzeichen sind grün und nichts steht auf Alarm."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Solid finances: good net worth, savings and investment."
+      "value": "Most of your vital signs are green and nothing is in alarm."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Finanzas sólidas: buen patrimonio, ahorro e inversión."
+      "value": "La mayoría de tus signos vitales está en verde y nada en alarma."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Finances solides : bon patrimoine, épargne et investissement."
+      "value": "La plupart de tes signes vitaux sont au vert et rien n'est en alarme."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "मज़बूत वित्त: अच्छी संपत्ति, बचत और निवेश।"
+      "value": "आपके ज़्यादातर जीवन-संकेत हरे हैं और कुछ भी ख़तरे में नहीं।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Finanze solide: buon patrimonio, risparmio e investimenti."
+      "value": "La maggior parte dei tuoi segni vitali è verde e niente è in allarme."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "堅実な家計：資産・貯蓄・投資が十分です。"
+      "value": "バイタルサインの多くが緑で、警報は一つもありません。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "탄탄한 재정: 자산, 저축, 투자가 좋아요."
+      "value": "생명 신호 대부분이 초록이고 경보는 없어요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Finanças sólidas: bom patrimônio, poupança e investimento."
+      "value": "A maioria dos seus sinais vitais está no verde e nada em alarme."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Крепкие финансы: хороший капитал, сбережения и инвестиции."
+      "value": "Большинство ваших жизненных показателей зелёные, тревог нет."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "财务稳固：资产、储蓄和投资都不错。"
+      "value": "你的大多数生命体征是绿色，没有警报。"
      }
     }
    }
@@ -125102,73 +125102,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "هشّة"
+      "value": "تنبيه"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Fragil"
+      "value": "Warnung"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Fragile"
+      "value": "Alert"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Frágil"
+      "value": "Alerta"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Fragile"
+      "value": "Alerte"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "कमज़ोर"
+      "value": "चेतावनी"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Fragile"
+      "value": "Allerta"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "不安定"
+      "value": "注意"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "취약"
+      "value": "주의"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Frágil"
+      "value": "Alerta"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Хрупкие"
+      "value": "Внимание"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "脆弱"
+      "value": "警示"
      }
     }
    }
@@ -125179,73 +125179,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "أنت صامد لكن بهامش ضيق: أي طارئ قد يخلّ بتوازنك."
+      "value": "هناك أمور عدة يجب تصحيحها، لكن أسرتك ما زال لديها هامش لفعل ذلك بنظام."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Du kommst zurecht, aber mit wenig Spielraum: Eine Überraschung könnte dich aus dem Gleichgewicht bringen."
+      "value": "Es gibt einiges zu korrigieren, aber dein Haushalt hat noch Spielraum, es geordnet zu tun."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "You get by, but with little margin: one surprise could throw you off."
+      "value": "There are several things to fix, but your household still has room to do it in order."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Te sostienes, pero con poco margen: un imprevisto podría desbalancearte."
+      "value": "Hay varias cosas que corregir, pero tu hogar todavía tiene margen para hacerlo con orden."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Tu tiens, mais avec peu de marge : un imprévu pourrait te déséquilibrer."
+      "value": "Il y a plusieurs choses à corriger, mais ton foyer a encore la marge pour le faire avec ordre."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "आप संभाल रहे हैं, पर गुंजाइश कम है: एक अचानक खर्च संतुलन बिगाड़ सकता है।"
+      "value": "कई चीज़ें सुधारनी हैं, पर आपके परिवार के पास अभी व्यवस्थित ढंग से करने की गुंजाइश है।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ti sostieni, ma con poco margine: un imprevisto potrebbe sbilanciarti."
+      "value": "Ci sono diverse cose da correggere, ma la tua famiglia ha ancora margine per farlo con ordine."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "やりくりできているが余裕が少ない：予想外の出費で崩れるかもしれません。"
+      "value": "直すべき点がいくつかありますが、まだ順序立てて直す余裕があります。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "버티고 있지만 여유가 적어요: 예상치 못한 일 하나로 흔들릴 수 있어요."
+      "value": "고칠 점이 몇 가지 있지만 아직 차근차근 고칠 여유가 있어요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Você se sustenta, mas com pouca folga: um imprevisto pode desequilibrar."
+      "value": "Há várias coisas a corrigir, mas seu lar ainda tem margem para fazê-lo com ordem."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Вы держитесь, но запас мал: одна неожиданность может выбить из равновесия."
+      "value": "Есть что исправить, но у вашей семьи ещё есть запас, чтобы сделать это по порядку."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "你能维持，但余地很小：一次意外就可能失衡。"
+      "value": "有几处需要修正，但你的家庭仍有余地有序地完成。"
      }
     }
    }
@@ -125256,73 +125256,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "معرّضة للخطر"
+      "value": "إنذار"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Verwundbar"
+      "value": "Alarm"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Vulnerable"
+      "value": "Alarm"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Vulnerable"
+      "value": "Alarma"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Vulnérable"
+      "value": "Alarme"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "जोखिम में"
+      "value": "ख़तरा"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Vulnerabile"
+      "value": "Allarme"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "危険"
+      "value": "警報"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "위험"
+      "value": "경보"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Vulnerável"
+      "value": "Alarme"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Уязвимые"
+      "value": "Тревога"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "危险"
+      "value": "警报"
      }
     }
    }
@@ -125333,73 +125333,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "ما يخرج أكثر مما يدخل أو الديون ثقيلة: ابدأ بخطة الديون وصندوق الطوارئ."
+      "value": "عدة علامات تفشل معًا. ابدأ بالأثقل: خطة عملك تدلك من أين."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Es geht mehr raus als rein oder Schulden wiegen schwer: Fang mit dem Schuldenplan und dem Notgroschen an."
+      "value": "Mehrere Zeichen versagen gleichzeitig. Fang mit dem an, was am meisten wiegt: Dein Aktionsplan zeigt dir, wo."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "More goes out than comes in, or debts weigh heavily: start with the debt plan and the emergency fund."
+      "value": "Several signs fail at once. Start with what weighs most: your action plan tells you where."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sale más de lo que entra o las deudas pesan mucho: empieza por el plan de deudas y el fondo de emergencia."
+      "value": "Varios signos fallan a la vez. Empieza por lo que más pesa: tu plan de acción te dice por dónde."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Il sort plus qu’il n’entre ou les dettes pèsent lourd : commence par le plan de dettes et le fonds d’urgence."
+      "value": "Plusieurs signes échouent à la fois. Commence par ce qui pèse le plus : ton plan d'action te dit par où."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "आय से ज़्यादा खर्च है या कर्ज़ भारी है: कर्ज़ योजना और आपात कोष से शुरू करें।"
+      "value": "कई संकेत एक साथ बिगड़े हैं। सबसे भारी से शुरू करें: आपकी कार्य योजना बताती है कहाँ से।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Esce più di quanto entra o i debiti pesano molto: inizia dal piano debiti e dal fondo di emergenza."
+      "value": "Diversi segni falliscono insieme. Comincia da ciò che pesa di più: il tuo piano d'azione ti dice da dove."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "支出が収入を上回るか借金が重い：借金返済プランと緊急資金から始めましょう。"
+      "value": "複数のサインが同時に崩れています。最も重いものから始めましょう。行動計画が道を示します。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "나가는 돈이 더 많거나 부채가 무거워요: 부채 계획과 비상금부터 시작하세요."
+      "value": "여러 신호가 동시에 무너졌어요. 가장 무거운 것부터 시작하세요. 행동 계획이 방향을 알려 줘요."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sai mais do que entra ou as dívidas pesam muito: comece pelo plano de dívidas e pelo fundo de emergência."
+      "value": "Vários sinais falham ao mesmo tempo. Comece pelo que mais pesa: seu plano de ação diz por onde."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "Расходы больше доходов или долги слишком тяжелы: начните с плана по долгам и резервного фонда."
+      "value": "Несколько показателей падают одновременно. Начните с самого тяжёлого: план действий подскажет, откуда."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "支出多于收入或债务过重：先从债务计划和应急基金开始。"
+      "value": "多个指标同时失守。先从最重的开始：你的行动计划会告诉你从哪里入手。"
      }
     }
    }

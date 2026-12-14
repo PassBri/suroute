@@ -179,7 +179,7 @@
  "ui": {
   "titulo": "您的财务健康诊断",
   "subtitulo": "根据您自己的数据撰写 · 数字变化时随之更新",
-  "resumen": "您的财务健康指数为 {isf}/100：财务{nivel}。{texto}您最强的方面是“{fuerte}”，最拖后腿的是“{debil}”。{etapa}",
+  "resumen": "您的评分表得分为 {isf}/100：财务{nivel}。{texto}您最强的方面是“{fuerte}”，最拖后腿的是“{debil}”。{etapa}",
   "etapaTxt": "您位于 8 个营地中的第 {n} 个：{nombre}。",
   "cumbreTxt": "您已到达顶峰：被动收入支付您的生活。",
   "de100": "/100",

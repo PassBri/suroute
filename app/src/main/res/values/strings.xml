@@ -1507,15 +1507,15 @@
     <string name="cu_cat_inv_otro">Otra inversión</string>
     <string name="cu_salud">Salud financiera</string>
     <string name="cu_12_meses">12 meses</string>
-    <string name="cu_isf_escala">Índice de Salud Financiera: 80-100 Sólida · 60-79 Estable · 40-59 Frágil · 0-39 Vulnerable</string>
-    <string name="cu_nivel_excelente">Sólida</string>
-    <string name="cu_nivel_excelente_d">Finanzas sólidas: buen patrimonio, ahorro e inversión.</string>
+    <string name="cu_isf_escala">Índice de Salud Financiera SuRoute (libro Cima financiera): 70-100 hogar sano · 40-65 alerta · 0-35 alarma</string>
+    <string name="cu_nivel_excelente">Hogar sano</string>
+    <string name="cu_nivel_excelente_d">La mayoría de tus signos vitales está en verde y nada en alarma.</string>
     <string name="cu_nivel_buena">Estable</string>
     <string name="cu_nivel_buena_d">Te sostienes con margen: cubres todo y te queda para ahorrar.</string>
-    <string name="cu_nivel_moderada">Frágil</string>
-    <string name="cu_nivel_moderada_d">Te sostienes, pero con poco margen: un imprevisto podría desbalancearte.</string>
-    <string name="cu_nivel_riesgo">Vulnerable</string>
-    <string name="cu_nivel_riesgo_d">Sale más de lo que entra o las deudas pesan mucho: empieza por el plan de deudas y el fondo de emergencia.</string>
+    <string name="cu_nivel_moderada">Alerta</string>
+    <string name="cu_nivel_moderada_d">Hay varias cosas que corregir, pero tu hogar todavía tiene margen para hacerlo con orden.</string>
+    <string name="cu_nivel_riesgo">Alarma</string>
+    <string name="cu_nivel_riesgo_d">Varios signos fallan a la vez. Empieza por lo que más pesa: tu plan de acción te dice por dónde.</string>
     <string name="cu_c_concepto">Concepto</string>
     <string name="cu_c_mensual">Mensual (promedio)</string>
     <string name="cu_c_ing_act">Ingresos activos</string>
@@ -1678,7 +1678,7 @@
     <string name="cu_ocultar_cifras">Ocultar las cifras</string>
     <string name="cu_salud_sub">%1$d de %2$d indicadores en meta · ver gráficos</string>
     <string name="cu_salud_vacia">Aún no hay movimientos en este periodo para medir tu salud financiera. Anota lo que entra y sale y aquí verás tus indicadores.</string>
-    <string name="cu_isf_periodo">Índice de Salud Financiera en %1$s.</string>
+    <string name="cu_isf_periodo">Índice de Salud Financiera SuRoute en %1$s: los diez indicadores del libro Cima financiera.</string>
     <string name="cu_ultimos_12">Últimos 12 meses</string>
     <string name="cu_salud_de">Salud financiera de %1$s</string>
     <string name="cu_riesgo_c">Riesgo</string>
@@ -4676,6 +4676,6 @@
     <string name="inf_anhelos">Mis anhelos</string>
     <string name="inf_carta">Mi carta de %1$d</string>
     <string name="asc_nom">Índice de Ascenso</string>
-    <string name="asc_barra">%1$d %% del camino a las metas ideales</string>
-    <string name="asc_ayuda">Qué tan cerca estás de las metas ideales de tus indicadores. Mide contra lo ideal, no contra tu nivel.</string>
+    <string name="asc_barra">%1$d %% del camino al verde en tus diez signos vitales</string>
+    <string name="asc_ayuda">Los mismos diez indicadores del Índice SuRoute, contados de 0 a 100 según qué tan cerca está cada uno del verde: se mueve con cada mejora pequeña.</string>
 </resources>

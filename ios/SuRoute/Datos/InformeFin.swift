@@ -282,24 +282,32 @@ enum InformeFin {
             + "<div class=\"kpi\"><span>\(esc(ej("comp")))</span><b>\(Plata.texto(r.comprometido.rounded()))</b><small>\(esc(ej("compD")))</small></div>"
             + "<div class=\"kpi\"><span>\(esc(ej("fondo")))</span><b class=\"\((fondoMeses ?? 0) < 1 ? "neg" : "")\">\(Plata.texto(r.fondoReal.rounded()))</b><small>\(fondoMeses.map { esc(ej("fondoD", ["n": n2($0)])) } ?? "—")</small></div></div>" : ""
         // La fórmula del ISF publicada: el promedio de las cuatro dimensiones, y debajo los indicadores que ubican cada una
+        // Los índices publicados (igual que la web y Android): el Índice SuRoute del libro Cima financiera, el de Ascenso, la rúbrica y la montaña
         func formulaIsf() -> String {
-            guard let isf = r.isf, let ds = dx0?.dims, !ds.isEmpty else { return "" }
-            func regla(_ p: SaludFin.ParteIsf) -> String {
-                switch p.clave {
-                case "netopos": return "< 0 → 0 · ≥ 0 → 100"
-                case "fondo", "liquidez", "libertad", "liqcorr": return "\(n2(p.malo)) → 0 · \(n2(p.bueno)) → 100"
-                default: return "\(Int((p.malo * 100).rounded())) % → 0 · \(Int((p.bueno * 100).rounded())) % → 100" }
+            guard let isf = r.isf else { return "" }
+            let m = IndLibro.t
+            func sem(_ c: String?) -> String { c.map { "<span class=\"sem sem-\($0)\">\(esc(m("sem_\($0)")))</span>" } ?? "—" }
+            let banda = L(SaludFin.bandaClave(r)), validos = r.indLibro.filter { $0.color != nil }
+            var x = "<h3 class=\"sub-h\">\(esc(m("isfLibT").replacingOccurrences(of: "{n}", with: "\(isf)").replacingOccurrences(of: "{b}", with: banda)))</h3>"
+            x += "<p class=\"isf-f\">\(esc(m("isfLibF").replacingOccurrences(of: "{p}", with: Plata.texto(r.ingPrudente.rounded()))))"
+            if validos.count < 10 { x += " " + esc(m("isfLibParcial").replacingOccurrences(of: "{n}", with: "\(validos.count)")) }
+            x += "</p>"
+            x += tabla([ej("colInd"), m("colFormula"), m("colValor"), m("colSem"), ej("colPts")],
+                       r.indLibro.map { i in tr([esc(m("i_\(i.k)")), "<small>\(esc(m("f_\(i.k)")))<br>\(esc(m("c_\(i.k)").replacingOccurrences(of: "{u}", with: n2(IndLibro.usuraEA))))</small>",
+                                                 esc(IndLibro.valor(i)), sem(i.color), i.color != nil ? "\(i.pts)" : "—"]) }
+                        + [tr([esc(ej("tuIndice")), "", "", esc(banda), "\(isf)"], "total")])
+            if let asc = r.ascenso {
+                x += "<h3 class=\"sub-h\">\(esc(ej("ascT", ["n": asc])))</h3><p class=\"isf-f\">\(esc(m("ascF")))</p>"
+                x += tabla([ej("colInd"), m("colSem"), m("colCamino")], validos.map { i in tr([esc(m("i_\(i.k)")), sem(i.color), "\(Int((i.cont * 100).rounded())) %"]) }
+                            + [tr([esc(ej("ascNom")), "", "\(asc) %"], "total")])
             }
-            let nivelIsf = isf >= 80 ? 0 : isf >= 60 ? 1 : isf >= 40 ? 2 : 3
-            var x = "<h3 class=\"sub-h\">\(esc(ej("isfT", ["n": isf])))</h3><p class=\"isf-f\">\(esc(ej("isfF")))</p>"
-            x += tabla([ej("colDim"), ej("colNivel"), ej("colPts")],
-                       ds.map { d in tr([esc(d.t), esc(ej("nv\(d.idx)")), "\(d.p)"]) } + [tr([esc(ej("tuIndice")), esc(ej("nv\(nivelIsf)")), "\(isf)"], "total")])
-            if !r.partesIsf.isEmpty, let asc = r.isfIndicadores {
-                x += "<h3 class=\"sub-h\">\(esc(ej("ascT", ["n": asc])))</h3><p class=\"isf-f\">\(esc(ej("ascF")))</p>"
-                x += tabla([ej("colInd"), ej("colRegla"), ej("colPts"), ej("colPeso"), ej("colAporta")],
-                           r.partesIsf.map { p in tr([esc(p.clave == "netopos" ? ej("netopos") : nomInd(p.clave)), "<small>\(esc(regla(p)))</small>", "\(p.pts)", n2(p.peso), n2(p.aporte)]) }
-                            + [tr([esc(ej("ascNom")), "", "", n2(r.partesIsf.reduce(0) { $0 + $1.peso }), "\(asc) %"], "total")])
+            if let ds = dx0?.dims, !ds.isEmpty, let rub = r.rubrica {
+                let nr = rub >= 80 ? 0 : rub >= 60 ? 1 : rub >= 40 ? 2 : 3
+                x += "<h3 class=\"sub-h\">\(esc(m("rubT").replacingOccurrences(of: "{n}", with: "\(rub)").replacingOccurrences(of: "{b}", with: ej("nv\(nr)"))))</h3><p class=\"isf-f\">\(esc(m("rubF")))</p>"
+                x += tabla([ej("colDim"), ej("colNivel"), ej("colPts")],
+                           ds.map { d in tr([esc(d.t), esc(ej("nv\(d.idx)")), "\(d.p)"]) } + [tr([esc(m("tuRubrica")), esc(ej("nv\(nr)")), "\(rub)"], "total")])
             }
+            if anio == nil && sel == nil { x += MontanaFin.informe(r) }
             return x
         }
         siguiente("salud")

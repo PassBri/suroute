@@ -391,6 +391,8 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
 
     fun elegirMoneda(m: String) = viewModelScope.launch { escribir(Cuentas.CLAVE_MONEDA, m) }
     private fun poner(clave: String, v: String) = viewModelScope.launch { escribir(clave, v) }
+    /** Guardar una respuesta de finanzas (la montaña de 8 niveles: fin#niveles y fin#montana). */
+    fun ponerFin(clave: String, v: String) = poner(clave, v)
     /** Las siete fases: guardar lo aprendido o cerrar el ciclo. */
     fun ponerFases(d: com.rutaalacima.app.domain.model.FasesFin.Datos) = poner(com.rutaalacima.app.domain.model.FasesFin.CLAVE, com.rutaalacima.app.domain.model.FasesFin.escribir(d))
     /** Lista de espera: poner algo en espera y decidir (si lo compra, se anota como gasto de hoy en su bolsillo). */

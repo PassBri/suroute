@@ -1505,15 +1505,15 @@
     <string name="cu_cat_inv_otro">기타 투자</string>
     <string name="cu_salud">재정 건강</string>
     <string name="cu_12_meses">12개월</string>
-    <string name="cu_isf_escala">재정 건강 지수: 80-100 탄탄 · 60-79 안정 · 40-59 취약 · 0-39 위험</string>
-    <string name="cu_nivel_excelente">탄탄</string>
-    <string name="cu_nivel_excelente_d">탄탄한 재정: 자산, 저축, 투자가 좋아요.</string>
+    <string name="cu_isf_escala">SuRoute 재정 건강 지수(『Cima financiera』): 70-100 건강한 가계 · 40-65 주의 · 0-35 경보</string>
+    <string name="cu_nivel_excelente">건강한 가계</string>
+    <string name="cu_nivel_excelente_d">생명 신호 대부분이 초록이고 경보는 없어요.</string>
     <string name="cu_nivel_buena">안정</string>
     <string name="cu_nivel_buena_d">여유 있게 유지 중: 모두 감당하고 저축도 할 수 있어요.</string>
-    <string name="cu_nivel_moderada">취약</string>
-    <string name="cu_nivel_moderada_d">버티고 있지만 여유가 적어요: 예상치 못한 일 하나로 흔들릴 수 있어요.</string>
-    <string name="cu_nivel_riesgo">위험</string>
-    <string name="cu_nivel_riesgo_d">나가는 돈이 더 많거나 부채가 무거워요: 부채 계획과 비상금부터 시작하세요.</string>
+    <string name="cu_nivel_moderada">주의</string>
+    <string name="cu_nivel_moderada_d">고칠 점이 몇 가지 있지만 아직 차근차근 고칠 여유가 있어요.</string>
+    <string name="cu_nivel_riesgo">경보</string>
+    <string name="cu_nivel_riesgo_d">여러 신호가 동시에 무너졌어요. 가장 무거운 것부터 시작하세요. 행동 계획이 방향을 알려 줘요.</string>
     <string name="cu_c_concepto">항목</string>
     <string name="cu_c_mensual">월평균</string>
     <string name="cu_c_ing_act">능동 소득</string>
@@ -1676,7 +1676,7 @@
     <string name="cu_ocultar_cifras">숫자 숨기기</string>
     <string name="cu_salud_sub">%2$d개 중 %1$d개 지표 목표 달성 · 그래프 보기</string>
     <string name="cu_salud_vacia">이 기간에는 아직 기록이 없어 재정 건강을 잴 수 없어요. 들어오고 나간 돈을 적으면 여기에 지표가 나와요.</string>
-    <string name="cu_isf_periodo">%1$s 재정 건강 지수.</string>
+    <string name="cu_isf_periodo">%1$s SuRoute 재정 건강 지수: 『Cima financiera』의 10가지 지표.</string>
     <string name="cu_ultimos_12">최근 12개월</string>
     <string name="cu_salud_de">%1$s 재정 건강</string>
     <string name="cu_riesgo_c">위험</string>
@@ -4667,6 +4667,6 @@
     <string name="inf_anhelos">나의 바람</string>
     <string name="inf_carta">%1$d년의 편지</string>
     <string name="asc_nom">등정 지수</string>
-    <string name="asc_barra">이상적인 목표까지 %1$d%%</string>
-    <string name="asc_ayuda">지표가 이상적인 목표에 얼마나 가까운지. 수준이 아니라 이상과 비교해요.</string>
+    <string name="asc_barra">10가지 생명 신호의 초록까지 %1$d%%</string>
+    <string name="asc_ayuda">SuRoute 지수와 같은 10가지 지표를 초록에 가까운 정도로 0~100점으로 세요. 작은 개선마다 움직여요.</string>
 </resources>

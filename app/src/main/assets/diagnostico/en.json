@@ -179,7 +179,7 @@
  "ui": {
   "titulo": "Your financial health diagnosis",
   "subtitulo": "Written from your own data · it changes when your numbers change",
-  "resumen": "Your Financial Health Index is {isf} out of 100: {nivel} finances. {texto} Your strongest point is “{fuerte}” and the one holding you back most is “{debil}”. {etapa}",
+  "resumen": "Your rubric scores {isf} out of 100: {nivel} finances. {texto} Your strongest point is “{fuerte}” and the one holding you back most is “{debil}”. {etapa}",
   "etapaTxt": "You are at camp {n} of 8: {nombre}.",
   "cumbreTxt": "You have reached the summit: your passive income pays for your life.",
   "de100": "out of 100",

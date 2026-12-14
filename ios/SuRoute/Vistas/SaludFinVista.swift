@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Salud financiera (igual que Android y la web): los indicadores de los libros 4 a 7 y el Índice de Salud
-/// Financiera (ISF): 80-100 excelente, 50-79 buena, 20-49 moderada, menos de 20 en riesgo. Promedio mensual de
+/// Financiera SuRoute del libro Cima financiera (10 indicadores con semáforo; verde 70-100, amarillo 40-65, rojo 0-35). Promedio mensual de
 /// los meses con movimientos de un año (o de los últimos 12 meses).
 @MainActor
 enum SaludFin {
@@ -19,9 +19,17 @@ enum SaludFin {
         var partesIsf: [ParteIsf] = []
         /// Las cinco dimensiones de la rúbrica (puntos, nivel); el ISF es su promedio. isfIndicadores: el promedio ponderado de los indicadores (detalle).
         var dimsP: [(Int, Int)]? = nil, isfIndicadores: Int? = nil
+        /// Los 10 indicadores del libro Cima financiera con su semáforo, la banda del Índice y las alarmas en rojo.
+        var indLibro: [IndLibro.Ind] = [], banda: String? = nil, alarmas: [String] = []
+        /// El Índice de Ascenso (los mismos 10, continuos) y el puntaje de la rúbrica de 5 dimensiones.
+        var ascenso: Int? = nil, rubrica: Int? = nil
+        var ingPrudente = 0.0, gastosMin = 0.0, bienesUso = 0.0, productivos = 0.0, ingPasivoMes = 0.0, gastoMes = 0.0
+        var topeAlarma: Bool { (isf ?? 0) >= 70 && !alarmas.isEmpty }
         var neto: Double { activos - pasivos }
         var libreCaja: Double { max(0, efectivo - comprometido) } }
     static let fijas = ["hogar", "alimentacion", "transporte", "salud", "educacion", "familia", "deudas"]
+    /// La banda del Índice SuRoute como clave de texto (los nombres de las claves son históricos).
+    static func bandaClave(_ r: Resultado) -> String { r.banda == "verde" ? "cu_nivel_excelente" : r.banda == "amarillo" ? "cu_nivel_moderada" : "cu_nivel_riesgo" }
 
     static func de(_ a: Almacen, anio: Int?, meses elegidos: Set<String>? = nil) -> Resultado {
         let todas = Movs.dias("").filter { $0 <= Fecha.iso() }
@@ -110,13 +118,52 @@ enum SaludFin {
             guard p.count == 2, let d = Fecha.cal.date(from: DateComponents(year: p[0], month: p[1])) else { return t + 30 }; return t + (Fecha.cal.range(of: .day, in: .month, for: d)?.count ?? 30) }
         let det = Detalle(meses: meses, gas: gas, aho: aho, inv: inv, gen: gen, fijos: fijos, pasivoIng: pasivoIng, deudaMes: deudaMes, actual: actual, cats: cats,
                           porMes: porMes.values.sorted { $0.ym < $1.ym }, diasConAlgo: diasConAlgo, diasPeriodo: diasPeriodo, deudas: ds)
-        var res = Resultado(indicadores: ind, isf: isf, ing: ing, egresos: egresos, activos: totalActivos, pasivos: pasivos, det: det,
+        _ = isf
+        // ---------- Los 10 indicadores del libro Cima financiera (capítulos 7 y 8), igual que la web y Android ----------
+        // Ingreso prudente: el piso de lo que entra (el peor mes con ingresos; con menos de 3 meses, el promedio).
+        // Gastos mínimos: los fijos (mochila verde) con las cuotas de deuda completas.
+        let ingPos = porMes.values.map(\.ing).filter { $0 > 0 }, ingM = ing / meses
+        let ingP = ingPos.count >= 3 ? min(ingM, ingPos.min() ?? ingM) : ingM
+        let cuotasMin = ds.reduce(0) { $0 + $1.deuda.minimo }
+        let gastosMin = max(fijos / meses, fijos / meses - deudasPag / meses + cuotasMin)
+        let bienesUso = act.filter { $0.tipo == "bienes" }.reduce(0) { $0 + $1.valor }
+        var invLibro = 0.0
+        if actual && Patrimonio.libroSuma(act) { for f in todas { for m in Movs.del(f) where !m.virtual && m.t == "inv" { invLibro += m.m } } }
+        let productivos = act.filter { $0.tipo == "inversion" || $0.tipo == "negocio" }.reduce(0) { $0 + $1.valor } + max(0, invLibro)
+        let tasaMax = ds.map(\.deuda.tasa).max() ?? 0
+        let disponible = fondoReal + max(0, efectivo - comprometido), neto = totalActivos - pasivos
+        let vMargen: Double? = ingP > 0 ? (ingP - egresos / meses) / ingP : nil
+        let vAhorro: Double? = ingP > 0 ? (aho + inv) / meses / ingP : nil
+        let vCarga: Double? = ingP > 0 ? deudaMes / ingP : nil
+        let vCosto: Double? = actual ? tasaMax : nil
+        var vEndeuda: Double? = nil
+        if actual { vEndeuda = pasivos == 0 ? 0.0 : (totalActivos > 0 ? pasivos / totalActivos : Double.infinity) }
+        var vPatrimonio: Double? = nil
+        if actual { vPatrimonio = neto - bienesUso > 0 ? 2.0 : (neto > 0 ? 1.0 : 0.0) }
+        let vCobertura: Double? = gastosMin > 0 ? disponible / gastosMin : nil
+        let vVivienda: Double? = ingP > 0 ? (cats["gas:hogar"] ?? 0) / meses / ingP : nil
+        var vProductivos: Double? = nil
+        if actual { vProductivos = totalActivos > 0 ? productivos / totalActivos : 0.0 }
+        let vAutonomia: Double? = gastosMin > 0 ? pasivoIng / meses / gastosMin : nil
+        let valores: [String: Double?] = ["margen": vMargen, "ahorro": vAhorro, "carga": vCarga, "costo": vCosto, "endeuda": vEndeuda,
+                                           "patrimonio": vPatrimonio, "cobertura": vCobertura, "vivienda": vVivienda, "productivos": vProductivos, "autonomia": vAutonomia]
+        let indLibro = IndLibro.calcular(valores)
+        let validos = indLibro.filter { $0.color != nil }
+        // Índice de Salud Financiera SuRoute: verde 10, amarillo 5, rojo 0; con menos de 10 medibles se lleva a 100
+        let isfLibro: Int? = !validos.isEmpty && ing > 0 ? Int((Double(validos.reduce(0) { $0 + $1.pts }) / Double(validos.count * 10) * 100 / 5).rounded()) * 5 : nil
+        let ascenso: Int? = !validos.isEmpty && ing > 0 ? Int((validos.reduce(0) { $0 + $1.cont } / Double(validos.count) * 100).rounded()) : nil
+        // La regla de las tres alarmas: margen, costo de la deuda o cobertura en rojo no dejan leer el Índice en verde
+        let alarmas = validos.filter { ["margen", "costo", "cobertura"].contains($0.k) && $0.color == "rojo" }.map(\.k)
+        var res = Resultado(indicadores: ind, isf: isfLibro, ing: ing, egresos: egresos, activos: totalActivos, pasivos: pasivos, det: det,
                          fondoReal: fondoReal, efectivo: efectivo, comprometido: comprometido, partesIsf: partesIsf)
-        // El Índice de Salud Financiera es el promedio de las cuatro dimensiones de la rúbrica (igual que la web y Android):
-        // así el número, su nivel y cada casilla «Estás aquí» dicen lo mismo.
-        if isf != nil, let dp = DiagnosticoFin.dimsP(res), dp.count == 5 {
-            res.isfIndicadores = isf; res.dimsP = dp
-            res.isf = Int((Double(dp.reduce(0) { $0 + $1.0 }) / 5).rounded())
+        res.indLibro = indLibro; res.alarmas = alarmas; res.ascenso = ascenso; res.isfIndicadores = ascenso
+        res.banda = isfLibro.map { $0 >= 70 && alarmas.isEmpty ? "verde" : $0 >= 40 ? "amarillo" : "rojo" }
+        res.ingPrudente = ingP; res.gastosMin = gastosMin; res.bienesUso = bienesUso; res.productivos = productivos
+        res.ingPasivoMes = pasivoIng / meses; res.gastoMes = gas / meses
+        // La rúbrica de cinco dimensiones es el diagnóstico que arma el plan: su promedio es el puntaje de la rúbrica
+        if ing > 0, let dp = DiagnosticoFin.dimsP(res), dp.count == 5 {
+            res.dimsP = dp
+            res.rubrica = Int((Double(dp.reduce(0) { $0 + $1.0 }) / 5).rounded())
         }
         return res
     }
@@ -148,13 +195,15 @@ struct SaludFinVista: View {
                     HStack(spacing: 16) {
                         ZStack {
                             Circle().stroke(Tema.linea, lineWidth: 8)
-                            Circle().trim(from: 0, to: Double(r.isf ?? 0) / 100).stroke(color(r.isf), style: StrokeStyle(lineWidth: 8, lineCap: .round)).rotationEffect(.degrees(-90))
+                            Circle().trim(from: 0, to: Double(r.isf ?? 0) / 100).stroke(color(r), style: StrokeStyle(lineWidth: 8, lineCap: .round)).rotationEffect(.degrees(-90))
                             Text(r.isf.map(String.init) ?? "—").font(.title.weight(.bold).monospacedDigit())
                         }
                         .frame(width: 86, height: 86)
                         VStack(alignment: .leading, spacing: 4) {
                             Text(L("cu_salud")).font(.headline)
-                            if let i = r.isf { Text(L(i >= 80 ? "cu_nivel_excelente" : i >= 60 ? "cu_nivel_buena" : i >= 40 ? "cu_nivel_moderada" : "cu_nivel_riesgo")).font(.subheadline.weight(.semibold)).foregroundStyle(color(r.isf)) }
+                            // La banda del Índice SuRoute (libro Cima financiera): hogar sano, alerta o alarma
+                            if r.isf != nil { Text(L(SaludFin.bandaClave(r))).font(.subheadline.weight(.semibold)).foregroundStyle(color(r)) }
+                            if r.topeAlarma { Text(IndLibro.t("bt_tope").replacingOccurrences(of: "{n}", with: "\(r.isf ?? 0)").replacingOccurrences(of: "{x}", with: r.alarmas.map { IndLibro.t("i_\($0)").lowercased() }.joined(separator: " · "))).font(.caption).foregroundStyle(Tema.tintaSuave) }
                             Text(L("cu_salud_sub", r.indicadores.filter { $0.estado == .ok }.count, r.indicadores.count)).font(.caption).foregroundStyle(Tema.tintaSuave)
                         }
                     }
@@ -172,7 +221,10 @@ struct SaludFinVista: View {
                         .accessibilityElement(children: .combine)
                         .accessibilityHint(L("asc_ayuda"))
                     }
+                    if !r.indLibro.isEmpty { SemaforoLibro(r: r) }
                 } footer: { Text(L("cu_isf_escala")) }
+                // Tu lugar en la montaña (libro Ascenso financiero): solo con los últimos 12 meses, la medición de cada trimestre
+                if anio == nil, r.isf != nil { Section { MontanaVista(r: r) } }
                 Section {
                     // Cada indicador se abre: qué es, para qué sirve, la fórmula con tus cifras y la rúbrica
                     ForEach(r.indicadores) { i in IndicadorFichaVista(i: i, r: r) }
@@ -184,5 +236,39 @@ struct SaludFinVista: View {
         .fondoPapel()
         .navigationTitle(L("cu_salud"))
     }
-    private func color(_ i: Int?) -> Color { guard let i else { return Tema.linea }; return i >= 80 ? Tema.ok : i >= 60 ? Tema.oro : Tema.burdeos }
+    private func color(_ r: SaludFin.Resultado) -> Color { guard r.isf != nil else { return Tema.linea }; return r.banda == "verde" ? Tema.ok : r.banda == "amarillo" ? Tema.oro : Tema.burdeos }
+}
+
+/// Los 10 indicadores del libro Cima financiera, con sus cortes de semáforo (igual que la web y Android).
+enum IndLibro {
+    /// La tasa de usura de referencia para créditos de consumo (efectivo anual), la del libro: diciembre de 2026.
+    static let usuraEA = 29.27
+    struct Def { let k: String; let mayor: Bool; let a, v: Double; let fmt: String }
+    static let defs = [Def(k: "margen", mayor: true, a: 0, v: 0.05, fmt: "pct"), Def(k: "ahorro", mayor: true, a: 0.01, v: 0.10, fmt: "pct"), Def(k: "carga", mayor: false, a: 0.35, v: 0.20, fmt: "pct"),
+        Def(k: "costo", mayor: false, a: usuraEA, v: 20, fmt: "ea"), Def(k: "endeuda", mayor: false, a: 0.50, v: 0.30, fmt: "pct"), Def(k: "patrimonio", mayor: true, a: 1, v: 2, fmt: "pat"),
+        Def(k: "cobertura", mayor: true, a: 1, v: 3, fmt: "meses"), Def(k: "vivienda", mayor: false, a: 0.40, v: 0.30, fmt: "pct"), Def(k: "productivos", mayor: true, a: 0.05, v: 0.20, fmt: "pct"), Def(k: "autonomia", mayor: true, a: 0, v: 0.10, fmt: "pct")]
+    /// color: "verde", "amarillo", "rojo" o nil si no se pudo medir; pts 10/5/0; cont de 0 a 1 (qué tan cerca está del verde).
+    struct Ind { let k: String; let v: Double?; let color: String?; let pts: Int; let cont: Double; let fmt: String }
+    static func calcular(_ valores: [String: Double?]) -> [Ind] {
+        defs.map { d in
+            guard let vv = valores[d.k], let v = vv else { return Ind(k: d.k, v: nil, color: nil, pts: 0, cont: 0, fmt: d.fmt) }
+            let x = v.isInfinite ? 1e9 : v
+            let color = d.mayor ? (x >= d.v ? "verde" : x >= d.a ? "amarillo" : "rojo") : (x <= d.v ? "verde" : x <= d.a ? "amarillo" : "rojo")
+            let span = abs(d.v - d.a) > 0 ? abs(d.v - d.a) : 1, dd = d.mayor ? x - d.a : d.a - x
+            let cont = color == "verde" ? 1 : color == "amarillo" ? 0.5 + 0.5 * min(1, dd / span) : (x == 1e9 ? 0 : max(0, 0.5 * (1 + dd / span)))
+            return Ind(k: d.k, v: v, color: color, pts: color == "verde" ? 10 : color == "amarillo" ? 5 : 0, cont: cont, fmt: d.fmt)
+        }
+    }
+    /// Un texto del grupo «mt» del informe (Índice SuRoute del libro y montaña de 8 niveles).
+    @MainActor static func t(_ k: String) -> String { TapasInforme.grupo("mt", k) }
+    @MainActor static func valor(_ x: Ind) -> String {
+        guard let v = x.v else { return "—" }
+        if v.isInfinite { return t("v_sinActivos") }
+        switch x.fmt {
+        case "pct": return String(format: "%.1f %%", v * 100)
+        case "ea": return v == 0 ? t("v_sinDeudas") : String(format: "%.2f %% E.A.", v)
+        case "meses": return t("v_meses").replacingOccurrences(of: "{n}", with: String(format: "%.1f", v))
+        default: return t(v >= 2 ? "v_patV" : v >= 1 ? "v_patA" : "v_patR")
+        }
+    }
 }

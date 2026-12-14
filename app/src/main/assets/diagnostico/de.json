@@ -179,7 +179,7 @@
  "ui": {
   "titulo": "Diagnose Ihrer finanziellen Gesundheit",
   "subtitulo": "Aus Ihren eigenen Daten erstellt · ändert sich, wenn sich Ihre Zahlen ändern",
-  "resumen": "Ihr Index der finanziellen Gesundheit liegt bei {isf} von 100: {nivel} Finanzen. {texto} Ihre größte Stärke ist „{fuerte}“ und was Sie am meisten bremst, ist „{debil}“. {etapa}",
+  "resumen": "Ihre Bewertung ergibt {isf} von 100: {nivel} Finanzen. {texto} Ihre größte Stärke ist „{fuerte}“ und was Sie am meisten bremst, ist „{debil}“. {etapa}",
   "etapaTxt": "Sie sind im Lager {n} von 8: {nombre}.",
   "cumbreTxt": "Sie haben den Gipfel erreicht: Ihr passives Einkommen bezahlt Ihr Leben.",
   "de100": "von 100",

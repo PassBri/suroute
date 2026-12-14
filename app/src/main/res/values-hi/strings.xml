@@ -1505,15 +1505,15 @@
     <string name="cu_cat_inv_otro">अन्य निवेश</string>
     <string name="cu_salud">वित्तीय सेहत</string>
     <string name="cu_12_meses">12 महीने</string>
-    <string name="cu_isf_escala">वित्तीय स्वास्थ्य सूचकांक: 80-100 मज़बूत · 60-79 स्थिर · 40-59 कमज़ोर · 0-39 जोखिम में</string>
-    <string name="cu_nivel_excelente">मज़बूत</string>
-    <string name="cu_nivel_excelente_d">मज़बूत वित्त: अच्छी संपत्ति, बचत और निवेश।</string>
+    <string name="cu_isf_escala">SuRoute वित्तीय स्वास्थ्य सूचकांक (पुस्तक Cima financiera): 70-100 स्वस्थ परिवार · 40-65 चेतावनी · 0-35 ख़तरा</string>
+    <string name="cu_nivel_excelente">स्वस्थ परिवार</string>
+    <string name="cu_nivel_excelente_d">आपके ज़्यादातर जीवन-संकेत हरे हैं और कुछ भी ख़तरे में नहीं।</string>
     <string name="cu_nivel_buena">स्थिर</string>
     <string name="cu_nivel_buena_d">आप गुंजाइश के साथ स्थिर हैं: सब संभाल लेते हैं और बचत भी होती है।</string>
-    <string name="cu_nivel_moderada">कमज़ोर</string>
-    <string name="cu_nivel_moderada_d">आप संभाल रहे हैं, पर गुंजाइश कम है: एक अचानक खर्च संतुलन बिगाड़ सकता है।</string>
-    <string name="cu_nivel_riesgo">जोखिम में</string>
-    <string name="cu_nivel_riesgo_d">आय से ज़्यादा खर्च है या कर्ज़ भारी है: कर्ज़ योजना और आपात कोष से शुरू करें।</string>
+    <string name="cu_nivel_moderada">चेतावनी</string>
+    <string name="cu_nivel_moderada_d">कई चीज़ें सुधारनी हैं, पर आपके परिवार के पास अभी व्यवस्थित ढंग से करने की गुंजाइश है।</string>
+    <string name="cu_nivel_riesgo">ख़तरा</string>
+    <string name="cu_nivel_riesgo_d">कई संकेत एक साथ बिगड़े हैं। सबसे भारी से शुरू करें: आपकी कार्य योजना बताती है कहाँ से।</string>
     <string name="cu_c_concepto">मद</string>
     <string name="cu_c_mensual">मासिक (औसत)</string>
     <string name="cu_c_ing_act">सक्रिय आय</string>
@@ -1676,7 +1676,7 @@
     <string name="cu_ocultar_cifras">आंकड़े छिपाएँ</string>
     <string name="cu_salud_sub">%2$d में से %1$d सूचक लक्ष्य पर · चार्ट देखें</string>
     <string name="cu_salud_vacia">इस अवधि में अभी कोई लेन-देन नहीं है जिससे वित्तीय सेहत मापी जा सके। आने-जाने वाला पैसा लिखें, यहाँ आपके सूचक दिखेंगे।</string>
-    <string name="cu_isf_periodo">%1$s का वित्तीय सेहत सूचकांक।</string>
+    <string name="cu_isf_periodo">%1$s में SuRoute वित्तीय स्वास्थ्य सूचकांक: Cima financiera पुस्तक के दस संकेतक।</string>
     <string name="cu_ultimos_12">पिछले 12 महीने</string>
     <string name="cu_salud_de">%1$s की वित्तीय सेहत</string>
     <string name="cu_riesgo_c">जोखिम</string>
@@ -4667,6 +4667,6 @@
     <string name="inf_anhelos">मेरी आकांक्षाएँ</string>
     <string name="inf_carta">%1$d का मेरा पत्र</string>
     <string name="asc_nom">आरोहण सूचकांक</string>
-    <string name="asc_barra">आदर्श लक्ष्यों तक %1$d%% रास्ता</string>
-    <string name="asc_ayuda">आपके संकेतक अपने आदर्श लक्ष्यों के कितने करीब हैं। यह स्तर से नहीं, आदर्श से तुलना करता है।</string>
+    <string name="asc_barra">आपके दस जीवन-संकेतों में हरे तक %1$d%% रास्ता</string>
+    <string name="asc_ayuda">SuRoute सूचकांक वाले वही दस संकेतक, हर एक के हरे के करीब होने के अनुसार 0 से 100: हर छोटे सुधार से बदलता है।</string>
 </resources>

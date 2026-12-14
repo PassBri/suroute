@@ -49,6 +49,7 @@ import com.rutaalacima.app.domain.model.Deudas
 import com.rutaalacima.app.domain.model.MetasFin
 import com.rutaalacima.app.domain.model.Negocio
 import com.rutaalacima.app.domain.model.Salud
+import com.rutaalacima.app.domain.model.IndLibro
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonArray
@@ -91,6 +92,9 @@ object InformeFinanciero {
             v.forEach { (a, b) -> s = s.replace("{$a}", b.toString()) }
             return s
         }
+        /** Textos del Índice SuRoute del libro y de la montaña de 8 niveles. */
+        fun mt(k: String, vararg v: Pair<String, Any>) = de("mt", k, v)
+        fun mtTexto(k: String) = de("mt", k, emptyArray())
         /** Textos de la gráfica del ascenso (indicadores y cifras de analista). */
         fun gr(k: String, vararg v: Pair<String, Any>) = de("gr", k, v)
         /** Textos del balance: mochilas y «¿A dónde fue tu dinero?». */
@@ -156,6 +160,9 @@ object InformeFinanciero {
         }
     }.getOrDefault(emptyList())
 
+    /** Un texto del grupo «mt» (Índice SuRoute del libro y montaña de 8 niveles), en el idioma de la persona. */
+    fun mt(ctx: Context, k: String): String = textos(ctx).mtTexto(k)
+
     /** La frase del nivel con su razón real (igual que la web): nunca dice «sale más de lo que entra» si el flujo es positivo. */
     fun nivelDesc(ctx: Context, r: Salud.Resultado): String? {
         val n = r.nivel ?: return null
@@ -168,7 +175,8 @@ object InformeFinanciero {
         return when (n) {
             Salud.Nivel.EXCELENTE -> ctx.getString(R.string.cu_nivel_excelente_d)
             Salud.Nivel.BUENA -> ctx.getString(R.string.cu_nivel_buena_d)
-            Salud.Nivel.MODERADA -> if (flujo < 0) razon() + " " + ctx.getString(R.string.cu_nv_imprevisto) else ctx.getString(R.string.cu_nivel_moderada_d)
+            Salud.Nivel.MODERADA -> if (r.topeAlarma) mt(ctx, "bt_tope").replace("{n}", "${r.isf}").replace("{x}", r.alarmas.joinToString(" · ") { mt(ctx, "i_$it").lowercase() })
+                else if (flujo < 0) razon() + " " + ctx.getString(R.string.cu_nv_imprevisto) else ctx.getString(R.string.cu_nivel_moderada_d)
             Salud.Nivel.RIESGO -> razon() + " " + ctx.getString(R.string.cu_nv_empieza)
         }
     }
@@ -264,21 +272,34 @@ object InformeFinanciero {
             "<div class=\"kpi\"><span>${esc(tx.ej("comp"))}</span><b>${plata(Math.round(r.comprometido).toDouble())}</b><small>${esc(tx.ej("compD"))}</small></div>" +
             "<div class=\"kpi\"><span>${esc(tx.ej("fondo"))}</span><b class=\"${if ((fondoMeses ?: 0.0) < 1) "neg" else ""}\">${plata(Math.round(r.fondoReal).toDouble())}</b><small>${fondoMeses?.let { esc(tx.ej("fondoD", "n" to n2(it))) } ?: "—"}</small></div></div>" else ""
         // La fórmula del ISF publicada: el promedio de las cuatro dimensiones, y debajo los indicadores que ubican cada una
+        /* Los índices publicados (igual que la web): el Índice de Salud Financiera SuRoute del libro Cima financiera, el de Ascenso
+         * (los mismos 10, continuos), la rúbrica de 5 dimensiones y el lugar en la montaña de 8 niveles. */
         fun formulaIsf(dims: List<DiagnosticoFin.Dim>?): String {
-            val isfV = r.isf ?: return ""; val ds = dims?.takeIf { it.isNotEmpty() } ?: return ""
-            fun regla(p: Salud.ParteIsf) = when (p.clave) {
-                "fondo" -> "${n2(p.malo)} → 0 · ${n2(p.bueno)} → 100"; "netopos" -> "< 0 → 0 · ≥ 0 → 100"
-                "liquidez", "libertad", "liqcorr" -> "${n2(p.malo)} → 0 · ${n2(p.bueno)} → 100"
-                else -> "${Math.round(p.malo * 100)} % → 0 · ${Math.round(p.bueno * 100)} % → 100" }
-            val nom = { k: String -> if (k == "netopos") tx.ej("netopos") else nomInd(k) }
-            val nivelDe = { p: Int -> tx.ej("nv" + when { p >= 80 -> 0; p >= 60 -> 1; p >= 40 -> 2; else -> 3 }) }
-            return "<h3 class=\"sub-h\">${esc(tx.ej("isfT", "n" to isfV))}</h3><p class=\"isf-f\">${esc(tx.ej("isfF"))}</p>" +
-                tabla(listOf(tx.ej("colDim"), tx.ej("colNivel"), tx.ej("colPts")),
-                    ds.map { d -> tr(listOf(esc(d.t), esc(tx.ej("nv${d.idx}")), "${d.p}")) } + tr(listOf(esc(tx.ej("tuIndice")), esc(nivelDe(isfV)), "$isfV"), "total")) +
-                (if (r.partesIsf.isNotEmpty() && r.isfIndicadores != null) "<h3 class=\"sub-h\">${esc(tx.ej("ascT", "n" to r.isfIndicadores))}</h3><p class=\"isf-f\">${esc(tx.ej("ascF"))}</p>" +
-                    tabla(listOf(tx.ej("colInd"), tx.ej("colRegla"), tx.ej("colPts"), tx.ej("colPeso"), tx.ej("colAporta")),
-                        r.partesIsf.map { p -> tr(listOf(esc(nom(p.clave)), "<small>${esc(regla(p))}</small>", "${p.pts}", n2(p.peso), n2(p.aporte))) } +
-                            tr(listOf(esc(tx.ej("ascNom")), "", "", n2(r.partesIsf.sumOf { it.peso }), "${r.isfIndicadores} %"), "total")) else "")
+            val isfV = r.isf ?: return ""
+            fun m(k: String) = tx.mt(k)
+            fun sem(c: String?) = if (c == null) "—" else "<span class=\"sem sem-$c\">${esc(m("sem_$c"))}</span>"
+            val banda = ctx.getString(when (r.nivel) { Salud.Nivel.EXCELENTE -> R.string.cu_nivel_excelente; Salud.Nivel.MODERADA -> R.string.cu_nivel_moderada; else -> R.string.cu_nivel_riesgo })
+            val validos = r.indLibro.filter { it.color != null }
+            val pct: (Double) -> String = { v -> n2(v * 100) + " %" }
+            var h = "<h3 class=\"sub-h\">${esc(m("isfLibT").replace("{n}", "$isfV").replace("{b}", banda))}</h3>" +
+                "<p class=\"isf-f\">${esc(m("isfLibF").replace("{p}", plata(Math.round(r.ingPrudente).toDouble())))}${if (validos.size < 10) " " + esc(m("isfLibParcial").replace("{n}", "${validos.size}")) else ""}</p>" +
+                tabla(listOf(tx.ej("colInd"), m("colFormula"), m("colValor"), m("colSem"), tx.ej("colPts")),
+                    r.indLibro.map { x -> tr(listOf(esc(m("i_${x.k}")), "<small>${esc(m("f_${x.k}"))}<br>${esc(m("c_${x.k}").replace("{u}", n2(IndLibro.USURA_EA)))}</small>",
+                        esc(valorLibro(ctx, x, pct)), sem(x.color), if (x.color != null) "${x.pts}" else "—")) } + tr(listOf(esc(tx.ej("tuIndice")), "", "", esc(banda), "$isfV"), "total"))
+            r.ascenso?.let { asc ->
+                h += "<h3 class=\"sub-h\">${esc(tx.ej("ascT", "n" to asc))}</h3><p class=\"isf-f\">${esc(m("ascF"))}</p>" +
+                    tabla(listOf(tx.ej("colInd"), m("colSem"), m("colCamino")), validos.map { x -> tr(listOf(esc(m("i_${x.k}")), sem(x.color), "${Math.round(x.cont * 100)} %")) } +
+                        tr(listOf(esc(tx.ej("ascNom")), "", "$asc %"), "total"))
+            }
+            val ds = dims?.takeIf { it.isNotEmpty() }
+            if (ds != null && r.rubrica != null) {
+                val nivelDe = { p: Int -> tx.ej("nv" + when { p >= 80 -> 0; p >= 60 -> 1; p >= 40 -> 2; else -> 3 }) }
+                h += "<h3 class=\"sub-h\">${esc(m("rubT").replace("{n}", "${r.rubrica}").replace("{b}", nivelDe(r.rubrica)))}</h3><p class=\"isf-f\">${esc(m("rubF"))}</p>" +
+                    tabla(listOf(tx.ej("colDim"), tx.ej("colNivel"), tx.ej("colPts")),
+                        ds.map { d -> tr(listOf(esc(d.t), esc(tx.ej("nv${d.idx}")), "${d.p}")) } + tr(listOf(esc(m("tuRubrica")), esc(nivelDe(r.rubrica)), "${r.rubrica}"), "total"))
+            }
+            if (anio == null && sel == null) h += MontanaFin.informe(ctx, r, libro.respuestas, libro.dias.keys.any { it.startsWith(YearMonth.now().toString()) })
+            return h
         }
 
         var sb = StringBuilder()

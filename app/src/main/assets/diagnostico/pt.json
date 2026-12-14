@@ -179,7 +179,7 @@
  "ui": {
   "titulo": "Diagnóstico da sua saúde financeira",
   "subtitulo": "Escrito a partir dos seus próprios dados · muda quando seus números mudam",
-  "resumen": "Seu Índice de Saúde Financeira é {isf} de 100: finanças {nivel}. {texto} Seu ponto mais forte é «{fuerte}» e o que mais te freia é «{debil}». {etapa}",
+  "resumen": "Sua rubrica dá {isf} de 100: finanças {nivel}. {texto} Seu ponto mais forte é «{fuerte}» e o que mais te freia é «{debil}». {etapa}",
   "etapaTxt": "Você está no acampamento {n} de 8: {nombre}.",
   "cumbreTxt": "Você chegou ao cume: suas rendas pagam a sua vida.",
   "de100": "de 100",

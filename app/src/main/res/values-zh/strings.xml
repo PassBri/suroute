@@ -1505,15 +1505,15 @@
     <string name="cu_cat_inv_otro">其他投资</string>
     <string name="cu_salud">财务健康</string>
     <string name="cu_12_meses">12 个月</string>
-    <string name="cu_isf_escala">财务健康指数: 80-100 稳固 · 60-79 稳定 · 40-59 脆弱 · 0-39 危险</string>
-    <string name="cu_nivel_excelente">稳固</string>
-    <string name="cu_nivel_excelente_d">财务稳固：资产、储蓄和投资都不错。</string>
+    <string name="cu_isf_escala">SuRoute 财务健康指数（《Cima financiera》）：70-100 家庭健康 · 40-65 警示 · 0-35 警报</string>
+    <string name="cu_nivel_excelente">家庭健康</string>
+    <string name="cu_nivel_excelente_d">你的大多数生命体征是绿色，没有警报。</string>
     <string name="cu_nivel_buena">稳定</string>
     <string name="cu_nivel_buena_d">你有余地地维持着：能覆盖所有开支，还能存钱。</string>
-    <string name="cu_nivel_moderada">脆弱</string>
-    <string name="cu_nivel_moderada_d">你能维持，但余地很小：一次意外就可能失衡。</string>
-    <string name="cu_nivel_riesgo">危险</string>
-    <string name="cu_nivel_riesgo_d">支出多于收入或债务过重：先从债务计划和应急基金开始。</string>
+    <string name="cu_nivel_moderada">警示</string>
+    <string name="cu_nivel_moderada_d">有几处需要修正，但你的家庭仍有余地有序地完成。</string>
+    <string name="cu_nivel_riesgo">警报</string>
+    <string name="cu_nivel_riesgo_d">多个指标同时失守。先从最重的开始：你的行动计划会告诉你从哪里入手。</string>
     <string name="cu_c_concepto">项目</string>
     <string name="cu_c_mensual">月均</string>
     <string name="cu_c_ing_act">主动收入</string>
@@ -1676,7 +1676,7 @@
     <string name="cu_ocultar_cifras">收起数字</string>
     <string name="cu_salud_sub">%2$d 项指标中 %1$d 项达标 · 查看图表</string>
     <string name="cu_salud_vacia">这个时间段还没有记录，无法衡量你的财务健康。记下收入和支出，这里就会显示指标。</string>
-    <string name="cu_isf_periodo">%1$s 的财务健康指数。</string>
+    <string name="cu_isf_periodo">%1$s的 SuRoute 财务健康指数：《Cima financiera》的十项指标。</string>
     <string name="cu_ultimos_12">最近 12 个月</string>
     <string name="cu_salud_de">%1$s 财务健康</string>
     <string name="cu_riesgo_c">风险</string>
@@ -4667,6 +4667,6 @@
     <string name="inf_anhelos">我的愿望</string>
     <string name="inf_carta">我的 %1$d 年信</string>
     <string name="asc_nom">攀登指数</string>
-    <string name="asc_barra">距理想目标的 %1$d%%</string>
-    <string name="asc_ayuda">你的各项指标距离理想目标有多近。它以理想为标准，而不是你的等级。</string>
+    <string name="asc_barra">十项生命体征距绿色还差的路程已走 %1$d%%</string>
+    <string name="asc_ayuda">与 SuRoute 指数相同的十项指标，按接近绿色的程度计 0 到 100 分：每一点改进都会让它变化。</string>
 </resources>

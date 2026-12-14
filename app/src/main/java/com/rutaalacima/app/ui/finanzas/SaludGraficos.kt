@@ -150,11 +150,13 @@ fun ChipEstado(e: Salud.Estado, soloIcono: Boolean = false) {
 
 /** La escala del ISF: riesgo, moderada, buena y excelente, con el tramo actual resaltado. */
 @Composable
-fun EscalaIsf(isf: Int) {
-    val tramos = listOf(Triple(R.string.cu_riesgo_c, 0, 20), Triple(R.string.cu_nivel_moderada, 20, 50), Triple(R.string.cu_nivel_buena, 50, 80), Triple(R.string.cu_nivel_excelente, 80, 101))
+fun EscalaIsf(isf: Int, banda: String? = null) {
+    // Las tres bandas del Índice SuRoute (libro Cima financiera): alarma 0-35, alerta 40-65, hogar sano 70-100
+    val tramos = listOf(Triple(R.string.cu_nivel_riesgo, 0, 40), Triple(R.string.cu_nivel_moderada, 40, 70), Triple(R.string.cu_nivel_excelente, 70, 101))
+    val bandaK = banda ?: if (isf >= 70) "verde" else if (isf >= 40) "amarillo" else "rojo"
     Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         tramos.forEach { (n, a, b) ->
-            val aqui = isf in a until b
+            val aqui = when (a) { 0 -> bandaK == "rojo"; 40 -> bandaK == "amarillo"; else -> bandaK == "verde" }
             Column(Modifier.weight((b - a).toFloat()), horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp))
                     .background(if (aqui) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest))
@@ -398,6 +400,8 @@ fun LazyListScope.saludNivel(anio: Int?, libro: Libro, plata: (Double) -> String
         if (r.suma.n == 0) RutaCard { Text(stringResource(R.string.cu_salud_vacia), style = MaterialTheme.typography.bodyMedium) }
         else SaludCard(r, anio, libro, plata, irNegocio = { ir(NivelCuentas.NegocioN) }, onPlan = onPlan, irDim = { d -> ir(when (d) { "gastar" -> NivelCuentas.TopesN; "deber" -> NivelCuentas.DeudasN; else -> NivelCuentas.MetasN }) })
     }
+    // Tu lugar en la montaña (libro Ascenso financiero): solo con los últimos 12 meses, que es la medición de cada trimestre
+    if (anio == null && r.isf != null) item(key = "montana-nivel") { MontanaCard(r, libro) }
     item(key = "atajos-salud") {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { ir(NivelCuentas.PatrimonioN) }, Modifier.weight(1f)) {

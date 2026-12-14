@@ -1505,15 +1505,15 @@
     <string name="cu_cat_inv_otro">Other investment</string>
     <string name="cu_salud">Financial health</string>
     <string name="cu_12_meses">12 months</string>
-    <string name="cu_isf_escala">Financial Health Index: 80-100 Solid · 60-79 Stable · 40-59 Fragile · 0-39 Vulnerable</string>
-    <string name="cu_nivel_excelente">Solid</string>
-    <string name="cu_nivel_excelente_d">Solid finances: good net worth, savings and investment.</string>
+    <string name="cu_isf_escala">SuRoute Financial Health Index (book Cima financiera): 70-100 healthy household · 40-65 alert · 0-35 alarm</string>
+    <string name="cu_nivel_excelente">Healthy household</string>
+    <string name="cu_nivel_excelente_d">Most of your vital signs are green and nothing is in alarm.</string>
     <string name="cu_nivel_buena">Stable</string>
     <string name="cu_nivel_buena_d">You\'re steady with room to spare: you cover everything and can save.</string>
-    <string name="cu_nivel_moderada">Fragile</string>
-    <string name="cu_nivel_moderada_d">You get by, but with little margin: one surprise could throw you off.</string>
-    <string name="cu_nivel_riesgo">Vulnerable</string>
-    <string name="cu_nivel_riesgo_d">More goes out than comes in, or debts weigh heavily: start with the debt plan and the emergency fund.</string>
+    <string name="cu_nivel_moderada">Alert</string>
+    <string name="cu_nivel_moderada_d">There are several things to fix, but your household still has room to do it in order.</string>
+    <string name="cu_nivel_riesgo">Alarm</string>
+    <string name="cu_nivel_riesgo_d">Several signs fail at once. Start with what weighs most: your action plan tells you where.</string>
     <string name="cu_c_concepto">Item</string>
     <string name="cu_c_mensual">Monthly (average)</string>
     <string name="cu_c_ing_act">Active income</string>
@@ -1676,7 +1676,7 @@
     <string name="cu_ocultar_cifras">Hide the figures</string>
     <string name="cu_salud_sub">%1$d of %2$d indicators on target · see charts</string>
     <string name="cu_salud_vacia">There are no entries in this period yet to measure your financial health. Log what comes in and goes out and your indicators will show here.</string>
-    <string name="cu_isf_periodo">Financial Health Index for %1$s.</string>
+    <string name="cu_isf_periodo">SuRoute Financial Health Index for %1$s: the ten indicators of the book Cima financiera.</string>
     <string name="cu_ultimos_12">Last 12 months</string>
     <string name="cu_salud_de">Financial health in %1$s</string>
     <string name="cu_riesgo_c">Risk</string>
@@ -4667,6 +4667,6 @@
     <string name="inf_anhelos">My hopes</string>
     <string name="inf_carta">My letter for %1$d</string>
     <string name="asc_nom">Ascent Index</string>
-    <string name="asc_barra">%1$d%% of the way to the ideal targets</string>
-    <string name="asc_ayuda">How close you are to the ideal targets of your indicators. It measures against the ideal, not against your level.</string>
+    <string name="asc_barra">%1$d%% of the way to green in your ten vital signs</string>
+    <string name="asc_ayuda">The same ten indicators as the SuRoute Index, counted 0 to 100 by how close each is to green: it moves with every small improvement.</string>
 </resources>

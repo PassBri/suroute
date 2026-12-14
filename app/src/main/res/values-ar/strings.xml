@@ -1505,15 +1505,15 @@
     <string name="cu_cat_inv_otro">استثمار آخر</string>
     <string name="cu_salud">الصحة المالية</string>
     <string name="cu_12_meses">12 شهرًا</string>
-    <string name="cu_isf_escala">مؤشر الصحة المالية: 80-100 متينة · 60-79 مستقرة · 40-59 هشّة · 0-39 معرّضة للخطر</string>
-    <string name="cu_nivel_excelente">متينة</string>
-    <string name="cu_nivel_excelente_d">أموال متينة: ثروة جيدة وادخار واستثمار.</string>
+    <string name="cu_isf_escala">مؤشر الصحة المالية SuRoute (كتاب Cima financiera): 70-100 أسرة سليمة · 40-65 تنبيه · 0-35 إنذار</string>
+    <string name="cu_nivel_excelente">أسرة سليمة</string>
+    <string name="cu_nivel_excelente_d">معظم علاماتك الحيوية خضراء ولا شيء في حالة إنذار.</string>
     <string name="cu_nivel_buena">مستقرة</string>
     <string name="cu_nivel_buena_d">أنت مستقر مع هامش: تغطي كل شيء ويبقى لك ما تدّخره.</string>
-    <string name="cu_nivel_moderada">هشّة</string>
-    <string name="cu_nivel_moderada_d">أنت صامد لكن بهامش ضيق: أي طارئ قد يخلّ بتوازنك.</string>
-    <string name="cu_nivel_riesgo">معرّضة للخطر</string>
-    <string name="cu_nivel_riesgo_d">ما يخرج أكثر مما يدخل أو الديون ثقيلة: ابدأ بخطة الديون وصندوق الطوارئ.</string>
+    <string name="cu_nivel_moderada">تنبيه</string>
+    <string name="cu_nivel_moderada_d">هناك أمور عدة يجب تصحيحها، لكن أسرتك ما زال لديها هامش لفعل ذلك بنظام.</string>
+    <string name="cu_nivel_riesgo">إنذار</string>
+    <string name="cu_nivel_riesgo_d">عدة علامات تفشل معًا. ابدأ بالأثقل: خطة عملك تدلك من أين.</string>
     <string name="cu_c_concepto">البند</string>
     <string name="cu_c_mensual">شهري (متوسط)</string>
     <string name="cu_c_ing_act">الدخل النشط</string>
@@ -1676,7 +1676,7 @@
     <string name="cu_ocultar_cifras">إخفاء الأرقام</string>
     <string name="cu_salud_sub">%1$d من %2$d مؤشرات ضمن الهدف · عرض الرسوم</string>
     <string name="cu_salud_vacia">لا توجد حركات في هذه الفترة بعد لقياس صحتك المالية. سجّل ما يدخل وما يخرج وستظهر مؤشراتك هنا.</string>
-    <string name="cu_isf_periodo">مؤشر الصحة المالية في %1$s.</string>
+    <string name="cu_isf_periodo">مؤشر الصحة المالية SuRoute في %1$s: المؤشرات العشرة من كتاب Cima financiera.</string>
     <string name="cu_ultimos_12">آخر 12 شهرًا</string>
     <string name="cu_salud_de">الصحة المالية في %1$s</string>
     <string name="cu_riesgo_c">خطر</string>
@@ -4671,6 +4671,6 @@
     <string name="inf_anhelos">أمنياتي</string>
     <string name="inf_carta">رسالتي لعام %1$d</string>
     <string name="asc_nom">مؤشر الصعود</string>
-    <string name="asc_barra">%1$d%% من الطريق إلى الأهداف المثالية</string>
-    <string name="asc_ayuda">مدى قربك من الأهداف المثالية لمؤشراتك. يقيس مقابل المثالي لا مقابل مستواك.</string>
+    <string name="asc_barra">%1$d%% من الطريق إلى الأخضر في علاماتك العشر</string>
+    <string name="asc_ayuda">المؤشرات العشرة نفسها في مؤشر SuRoute، محسوبة من 0 إلى 100 حسب قرب كل منها من الأخضر: يتحرك مع كل تحسن صغير.</string>
 </resources>

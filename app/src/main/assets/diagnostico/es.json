@@ -179,7 +179,7 @@
  "ui": {
   "titulo": "Diagnóstico de tu salud financiera",
   "subtitulo": "Se escribe solo con tus datos · cambia cuando cambian tus cifras",
-  "resumen": "Tu Índice de Salud Financiera es {isf} de 100: finanzas {nivel}. {texto} Tu punto más fuerte es «{fuerte}» y el que más te frena es «{debil}». {etapa}",
+  "resumen": "Tu rúbrica da {isf} de 100: finanzas {nivel}. {texto} Tu punto más fuerte es «{fuerte}» y el que más te frena es «{debil}». {etapa}",
   "etapaTxt": "Estás en el campamento {n} de 8: {nombre}.",
   "cumbreTxt": "Ya llegaste a la cumbre: tus ingresos pasivos pagan tu vida.",
   "de100": "de 100",
@@ -384,7 +384,7 @@
   "eAhoHoy": "Hoy apartas el {p} ({v})",
   "eAhoRitmo": "Subiendo un punto por mes: {t}",
   "eTodNo": "No tienes deudas",
-  "ayudaPuntaje": "Tu puntaje de salud financiera es {isf} de 100 ({nivel}): estos escalones se eligen según él y cambian solos cuando tu puntaje sube o baja.",
+  "ayudaPuntaje": "Tu puntaje en la rúbrica es {isf} de 100 ({nivel}): estos escalones se eligen según él y cambian solos cuando tu puntaje sube o baja.",
   "hRubEsc": "Tus escalones según la rúbrica",
   "ayudaRubEsc": "Cada escalón es un criterio de la rúbrica de evaluación: cuando cumples los de un nivel, esa dimensión sube. Empiezan por tu dimensión más débil. Tu puntaje hoy: {isf} de 100 ({nivel}).",
   "paraLlegar": "Para llegar a {n}",
