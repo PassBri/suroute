@@ -1,0 +1,30 @@
+{
+"t": "Il tuo semaforo del credito",
+"d": "Ogni debito con il suo colore in base a quanto costa e a quanto pesa sul tuo mese.",
+"verde": "Sano · fino al 20% annuo eff.",
+"amarillo": "Caro · fino al tasso d'usura",
+"rojo": "Oltre l'usura",
+"sinTasa": "Tasso non indicato",
+"cfi": "{n} mesi di rate",
+"cfiNota": "Mesi di rate = saldo ÷ pagamento minimo. Quello con meno mesi libera prima il tuo flusso di cassa: è così che li ordina il metodo Flusso di cassa.",
+"buena": "Buono: produce",
+"mala": "Cattivo: costa e basta",
+"reglaT": "La regola del 30%",
+"reglaD": "Mentre esci dai debiti, il libro propone di destinarvi fino al 30% di ciò che entra: {x} al mese con il tuo reddito prudente.",
+"reglaOk": "Oggi i tuoi minimi sono {m}: puoi aggiungere fino a {e} di pagamento extra.",
+"reglaPasa": "I tuoi minimi ({m}) superano già il 30%: non prendere altri crediti e valuta una surroga.",
+"reglaUsar": "Usa {e} come pagamento extra",
+"reglaSin": "Registra le entrate per calcolare il tuo 30%.",
+"senT": "Segnali di sovraindebitamento",
+"senD": "Segna quelli che ti riguardano. Nessun altro li vede.",
+"senOk": "Nessun segnale: continua con il tuo piano.",
+"senAlerta": "{n} segnali su 5. È ora di correggere: segui il tuo piano di pagamenti, rivedi il budget e cerca come aumentare le entrate.",
+"ref": "Dal libro Cargas financieras: «Evitando el Sobreendeudamiento: Señales de Alerta», «Método Cash Flow Index» e «El Método 50/30/20 Aplicado a Deudas».",
+"senales": [
+"Uso un credito per pagarne un altro",
+"Pago solo il minimo ogni mese",
+"Non so con certezza quanto devo né a chi",
+"Provo ansia o stress pensando ai miei debiti",
+"Nascondo debiti alla mia famiglia o al partner"
+]
+}

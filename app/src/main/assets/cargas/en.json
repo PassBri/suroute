@@ -1,0 +1,30 @@
+{
+"t": "Your credit traffic light",
+"d": "Each debt with its color by what it costs and how much it squeezes your month.",
+"verde": "Healthy · up to 20% EAR",
+"amarillo": "Expensive · up to the usury cap",
+"rojo": "Above usury",
+"sinTasa": "No rate recorded",
+"cfi": "{n} months of payments",
+"cfiNota": "Months of payments = balance ÷ minimum payment. The one with the fewest months frees up your cash flow fastest: that's how the Cash flow method orders them.",
+"buena": "Good: it produces",
+"mala": "Bad: it only costs",
+"reglaT": "The 30% rule",
+"reglaD": "While you get out of debt, the book suggests putting up to 30% of what comes in toward it: {x} a month with your prudent income.",
+"reglaOk": "Your minimums today are {m}: you can add up to {e} in extra payments.",
+"reglaPasa": "Your minimums ({m}) already exceed 30%: don't take on more credit and look at a debt buyout.",
+"reglaUsar": "Use {e} as extra payment",
+"reglaSin": "Record your income to calculate your 30%.",
+"senT": "Signs of over-indebtedness",
+"senD": "Check the ones that apply to you. Nobody else sees them.",
+"senOk": "No signs: keep going with your plan.",
+"senAlerta": "{n} of 5 signs. Time to adjust: follow your payment plan, review your budget and look for ways to increase your income.",
+"ref": "From the book Cargas financieras: «Evitando el Sobreendeudamiento: Señales de Alerta», «Método Cash Flow Index» and «El Método 50/30/20 Aplicado a Deudas».",
+"senales": [
+"I use one loan to pay another",
+"I only pay the minimum each month",
+"I don't know for sure how much I owe or to whom",
+"I feel anxiety or stress when I think about my debts",
+"I hide debts from my family or partner"
+]
+}

@@ -1,0 +1,30 @@
+{
+"t": "Seu semáforo de crédito",
+"d": "Cada dívida com sua cor segundo o que custa e quanto pesa no seu mês.",
+"verde": "Saudável · até 20% a.a.",
+"amarillo": "Cara · até a usura",
+"rojo": "Acima da usura",
+"sinTasa": "Sem taxa registrada",
+"cfi": "{n} meses de parcela",
+"cfiNota": "Meses de parcela = saldo ÷ pagamento mínimo. A de menos meses é a que libera seu fluxo mais rápido: é assim que o método Fluxo de caixa ordena.",
+"buena": "Boa: produz",
+"mala": "Ruim: só custa",
+"reglaT": "A regra dos 30%",
+"reglaD": "Enquanto você sai das dívidas, o livro propõe destinar até 30% do que entra: {x} por mês com sua renda prudente.",
+"reglaOk": "Hoje seus mínimos são {m}: você pode somar até {e} de pagamento extra.",
+"reglaPasa": "Seus mínimos ({m}) já passam de 30%: não pegue mais crédito e veja a portabilidade.",
+"reglaUsar": "Usar {e} como pagamento extra",
+"reglaSin": "Registre suas receitas para calcular seus 30%.",
+"senT": "Sinais de superendividamento",
+"senD": "Marque os que acontecem com você. Ninguém mais vê.",
+"senOk": "Nenhum sinal: siga com seu plano.",
+"senAlerta": "{n} de 5 sinais. Hora de ajustar: siga seu plano de pagamentos, revise seu orçamento e busque como aumentar sua renda.",
+"ref": "Do livro Cargas financieras: «Evitando el Sobreendeudamiento: Señales de Alerta», «Método Cash Flow Index» e «El Método 50/30/20 Aplicado a Deudas».",
+"senales": [
+"Uso um crédito para pagar outro",
+"Pago só o mínimo todo mês",
+"Não sei ao certo quanto devo nem a quem",
+"Sinto ansiedade ou estresse ao pensar nas minhas dívidas",
+"Escondo dívidas da minha família ou parceiro"
+]
+}

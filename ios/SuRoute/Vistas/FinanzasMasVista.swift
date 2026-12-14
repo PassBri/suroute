@@ -405,6 +405,7 @@ struct DeudasVista: View {
             } footer: { Text(L(metodo == "bola" ? "cu_bola_d" : metodo == "avalancha" ? "cu_avalancha_d" : "cu_\(metodo)_d")) }
             if total > 0.005, ps.meses != nil { Section { GraficaDeudasApiladaVista(l: l, plan: ps, base: base) } }
             SimDeudasSecciones(l: l, metodo: metodo, extra: Deudas.extra)
+            if total > 0.005 { SemaforoCreditoSeccion(l: l) { e in Deudas.guardar(extra: e); extra = Plata.texto(e).filter { $0.isNumber || $0 == "," || $0 == "." } } }
             Section {
                 if l.isEmpty { Text(L("cu_deudas_ayuda")).foregroundStyle(Tema.tintaSuave) }
                 ForEach(l, id: \.deuda.id) { h in

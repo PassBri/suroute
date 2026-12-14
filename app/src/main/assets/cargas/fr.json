@@ -1,0 +1,30 @@
+{
+"t": "Votre feu tricolore du crédit",
+"d": "Chaque dette avec sa couleur selon ce qu'elle coûte et combien elle pèse sur votre mois.",
+"verde": "Saine · jusqu'à 20 % TEA",
+"amarillo": "Chère · jusqu'au taux d'usure",
+"rojo": "Au-dessus de l'usure",
+"sinTasa": "Taux non noté",
+"cfi": "{n} mois de mensualités",
+"cfiNota": "Mois de mensualités = solde ÷ paiement minimum. Celle qui en a le moins libère votre trésorerie le plus vite : c'est ainsi que la méthode Flux de trésorerie les classe.",
+"buena": "Bonne : elle produit",
+"mala": "Mauvaise : elle ne fait que coûter",
+"reglaT": "La règle des 30 %",
+"reglaD": "Pendant que vous sortez des dettes, le livre propose d'y consacrer jusqu'à 30 % de ce qui entre : {x} par mois avec votre revenu prudent.",
+"reglaOk": "Aujourd'hui vos minimums sont de {m} : vous pouvez ajouter jusqu'à {e} de paiement supplémentaire.",
+"reglaPasa": "Vos minimums ({m}) dépassent déjà 30 % : ne prenez plus de crédit et étudiez un rachat de crédit.",
+"reglaUsar": "Utiliser {e} comme paiement supplémentaire",
+"reglaSin": "Notez vos revenus pour calculer vos 30 %.",
+"senT": "Signes de surendettement",
+"senD": "Cochez ceux qui vous concernent. Personne d'autre ne les voit.",
+"senOk": "Aucun signe : continuez votre plan.",
+"senAlerta": "{n} signes sur 5. Il est temps d'ajuster : suivez votre plan de paiement, revoyez votre budget et cherchez à augmenter vos revenus.",
+"ref": "Du livre Cargas financieras : « Evitando el Sobreendeudamiento: Señales de Alerta », « Método Cash Flow Index » et « El Método 50/30/20 Aplicado a Deudas ».",
+"senales": [
+"J'utilise un crédit pour en payer un autre",
+"Je ne paie que le minimum chaque mois",
+"Je ne sais pas exactement combien je dois ni à qui",
+"Je ressens de l'anxiété ou du stress en pensant à mes dettes",
+"Je cache des dettes à ma famille ou à mon conjoint"
+]
+}

@@ -1,0 +1,30 @@
+{
+"t": "Deine Kreditampel",
+"d": "Jede Schuld mit ihrer Farbe nach Kosten und danach, wie sehr sie deinen Monat belastet.",
+"verde": "Gesund · bis 20 % eff. p. a.",
+"amarillo": "Teuer · bis zur Wuchergrenze",
+"rojo": "Über der Wuchergrenze",
+"sinTasa": "Kein Zinssatz eingetragen",
+"cfi": "{n} Monatsraten",
+"cfiNota": "Monatsraten = Saldo ÷ Mindestrate. Die mit den wenigsten Raten setzt deinen Geldfluss am schnellsten frei: so sortiert die Cashflow-Methode.",
+"buena": "Gut: bringt Ertrag",
+"mala": "Schlecht: kostet nur",
+"reglaT": "Die 30-%-Regel",
+"reglaD": "Solange du Schulden abbaust, schlägt das Buch vor, bis zu 30 % deiner Einnahmen dafür einzusetzen: {x} im Monat mit deinem vorsichtigen Einkommen.",
+"reglaOk": "Deine Mindestraten sind heute {m}: Du kannst bis zu {e} Sonderzahlung draufpacken.",
+"reglaPasa": "Deine Mindestraten ({m}) liegen schon über 30 %: Nimm keine Kredite mehr auf und prüfe eine Umschuldung.",
+"reglaUsar": "{e} als Sonderzahlung nutzen",
+"reglaSin": "Trag deine Einnahmen ein, um deine 30 % zu berechnen.",
+"senT": "Anzeichen von Überschuldung",
+"senD": "Hak an, was auf dich zutrifft. Niemand sonst sieht es.",
+"senOk": "Kein Anzeichen: Bleib bei deinem Plan.",
+"senAlerta": "{n} von 5 Anzeichen. Zeit nachzusteuern: Folge deinem Zahlungsplan, prüfe dein Budget und such Wege, mehr zu verdienen.",
+"ref": "Aus dem Buch Cargas financieras: „Evitando el Sobreendeudamiento: Señales de Alerta“, „Método Cash Flow Index“ und „El Método 50/30/20 Aplicado a Deudas“.",
+"senales": [
+"Ich nutze einen Kredit, um einen anderen zu bezahlen",
+"Ich zahle jeden Monat nur das Minimum",
+"Ich weiß nicht genau, wie viel ich wem schulde",
+"Ich habe Angst oder Stress, wenn ich an meine Schulden denke",
+"Ich verheimliche Schulden vor Familie oder Partner"
+]
+}

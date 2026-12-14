@@ -7838,3 +7838,4 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .esc-ver { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--hoja-2); font-weight: 600; }
 .esc-ver.alerta { color: var(--burdeos); }
 .esc-auxd summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.car-lista .sem { min-width: 0; white-space: nowrap; }

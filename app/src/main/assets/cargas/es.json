@@ -1,0 +1,30 @@
+{
+"t": "Tu semáforo de crédito",
+"d": "Cada deuda con su color según lo que cuesta y cuánto presiona tu mes.",
+"verde": "Sana · hasta 20 % E.A.",
+"amarillo": "Cara · hasta la usura",
+"rojo": "Sobre la usura",
+"sinTasa": "Sin tasa anotada",
+"cfi": "{n} meses de cuota",
+"cfiNota": "Meses de cuota = saldo ÷ pago mínimo. La de menos meses es la que más rápido libera tu flujo: así ordena el método Flujo de caja.",
+"buena": "Buena: produce",
+"mala": "Mala: solo cuesta",
+"reglaT": "La regla del 30 %",
+"reglaD": "Mientras sales de deudas, el libro propone destinarles hasta el 30 % de lo que entra: {x} al mes con tu ingreso prudente.",
+"reglaOk": "Hoy tus mínimos son {m}: puedes sumar hasta {e} de pago extra.",
+"reglaPasa": "Tus mínimos ({m}) ya pasan del 30 %: no tomes más crédito y revisa la compra de cartera.",
+"reglaUsar": "Usar {e} como pago extra",
+"reglaSin": "Anota tus ingresos para calcular tu 30 %.",
+"senT": "Señales de sobreendeudamiento",
+"senD": "Marca las que te pasan. Nadie más las ve.",
+"senOk": "Ninguna señal: sigue con tu plan.",
+"senAlerta": "{n} de 5 señales. Es hora de ajustar: sigue tu plan de pagos, revisa tu presupuesto y busca cómo aumentar tus ingresos.",
+"ref": "Del libro Cargas financieras: «Evitando el Sobreendeudamiento: Señales de Alerta», «Método Cash Flow Index» y «El Método 50/30/20 Aplicado a Deudas».",
+"senales": [
+"Uso un crédito para pagar otro",
+"Pago solo el mínimo cada mes",
+"No sé con certeza cuánto debo ni a quién",
+"Siento ansiedad o estrés al pensar en mis deudas",
+"Oculto deudas a mi familia o pareja"
+]
+}

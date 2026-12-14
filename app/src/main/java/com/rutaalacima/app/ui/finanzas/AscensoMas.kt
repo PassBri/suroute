@@ -513,6 +513,7 @@ fun LazyListScope.deudasNivel(libro: Libro, plata: (Double) -> String, vm: Cuent
         mover = if (d.metodo == "propio") ({ paso: Int -> vm.deudaMover(h.deuda.id, paso) }) else null) }
     item(key = "d-nueva") { NuevaDeuda(plata) { n, s, t, m, b -> vm.deudaAgregar(n, s, t, m, b) } }
     if (l.isNotEmpty()) item(key = "d-pagos") { PagosDeDeudas(libro, plata, vm) }
+    if (l.any { it.actual > 0 }) item(key = "d-semaforo") { SemaforoCredito(libro, plata, vm) }
     item(key = "d-nota") { Text(stringResource(R.string.cu_deudas_nota), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
 }
 
