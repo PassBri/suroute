@@ -176,6 +176,63 @@ const ESCALAS = {
  * flujo neto, liquidez, tasa de ahorro, deuda/ingreso (DTI), gasto/ingreso, activos, pasivos, patrimonio,
  * libertad financiera y el Índice de Salud Financiera. Igual que Salud.de en la app.
  */
+/** La tasa de usura de referencia para créditos de consumo (efectivo anual), la del libro Cima financiera: diciembre de 2026. */
+const USURA_EA = 29.27;
+/** Los 10 indicadores del libro Cima financiera, con sus cortes de semáforo (verde 10 puntos, amarillo 5, rojo 0).
+ *  Cada uno: k, n (nombre), v (valor), color, pts, cont (0 a 1: qué tan cerca está del verde, para el Índice de Ascenso), meta y cómo se lee. */
+const IND_LIBRO = [
+  // [clave, nombre, mayor es mejor, inicio del amarillo, inicio del verde, cómo se muestra, fórmula, cortes]
+  ["margen", "Margen después de ahorrar", true, 0, 0.05, "pct", "(ingreso prudente − gastos totales con el ahorro) ÷ ingreso prudente", "verde 5 % o más · amarillo 0 a 5 % · rojo negativo"],
+  ["ahorro", "Tasa de ahorro", true, 0.01, 0.10, "pct", "ahorro e inversión deliberados ÷ ingreso prudente", "verde 10 % o más · amarillo 1 a 10 % · rojo menos de 1 %"],
+  ["carga", "Carga de deuda", false, 0.35, 0.20, "pct", "cuotas de deuda ÷ ingreso prudente", "verde hasta 20 % · amarillo hasta 35 % · rojo más de 35 %"],
+  ["costo", "Costo de la deuda", false, USURA_EA, 20, "ea", "tasa efectiva anual de tu deuda más cara", `verde hasta 20 % E.A. o sin deudas · amarillo hasta la usura (${USURA_EA} %) · rojo sobre la usura o informal`],
+  ["endeuda", "Endeudamiento", false, 0.50, 0.30, "pct", "pasivos ÷ activos", "verde menos de 30 % · amarillo 30 a 50 % · rojo más de 50 %"],
+  ["patrimonio", "Patrimonio neto", true, 1, 2, "pat", "activos − pasivos, y la prueba sin bienes de uso", "verde positivo aun sin bienes de uso · amarillo positivo solo con ellos · rojo negativo"],
+  ["cobertura", "Cobertura de emergencia", true, 1, 3, "meses", "dinero disponible ÷ gastos mínimos (fijos y cuotas)", "verde 3 meses o más · amarillo 1 a 3 · rojo menos de 1"],
+  ["vivienda", "Peso de la vivienda", false, 0.40, 0.30, "pct", "hogar (arriendo o cuota y servicios) ÷ ingreso prudente", "verde hasta 30 % · amarillo hasta 40 % · rojo más de 40 %"],
+  ["productivos", "Activos productivos", true, 0.05, 0.20, "pct", "activos que generan ingreso ÷ activos totales", "verde 20 % o más · amarillo 5 a 20 % · rojo menos de 5 %"],
+  ["autonomia", "Indicador de autonomía", true, 0, 0.10, "pct", "ingresos de tus activos ÷ gastos mínimos", "verde 10 % o más · amarillo 0 a 10 % · rojo negativo"],
+];
+function indicadoresLibro(val) {
+  return IND_LIBRO.map(([k, n, mayor, a, V, fmt, formula, cortes]) => {
+    const v = val[k];
+    if (v == null || Number.isNaN(v)) return { k, n, v: null, color: null, pts: 0, cont: 0, fmt, formula, cortes };
+    const x = v === Infinity ? (mayor ? 1e9 : 1e9) : v;
+    const color = mayor ? (x >= V ? "verde" : x >= a ? "amarillo" : "rojo") : (x <= V ? "verde" : x <= a ? "amarillo" : "rojo");
+    // Ascenso: 100 en el verde; del inicio del amarillo al verde, de 50 a 100; por debajo del amarillo baja hasta 0 en la misma distancia
+    const span = Math.abs(V - a) || 1, d = mayor ? x - a : a - x;
+    const cont = color === "verde" ? 1 : color === "amarillo" ? 0.5 + 0.5 * Math.min(1, d / span) : Math.max(0, 0.5 * (1 + d / span)) * (x === 1e9 ? 0 : 1);
+    return { k, n, v, color, pts: color === "verde" ? 10 : color === "amarillo" ? 5 : 0, cont, fmt, formula, cortes };
+  });
+}
+window.indicadoresLibro = indicadoresLibro; window.IND_LIBRO = IND_LIBRO;
+/** Cómo se muestra el valor de un indicador del libro. */
+function valorLibro(x) {
+  if (x.v == null) return "—";
+  if (x.v === Infinity) return "sin activos";
+  if (x.fmt === "pct") return (x.v * 100).toLocaleString("es", { maximumFractionDigits: 1 }) + " %";
+  if (x.fmt === "ea") return x.v ? x.v.toLocaleString("es", { maximumFractionDigits: 2 }) + " % E.A." : "sin deudas con interés";
+  if (x.fmt === "meses") return x.v.toLocaleString("es", { maximumFractionDigits: 1 }) + " meses";
+  return x.v === 2 ? "positivo sin bienes de uso" : x.v === 1 ? "positivo con bienes de uso" : "negativo";
+}
+window.valorLibro = valorLibro;
+const SEMAFORO = { verde: "Verde", amarillo: "Amarillo", rojo: "Rojo" };
+/** Los índices en el informe: el ISF SuRoute (Cima financiera), el Índice de Ascenso, la rúbrica y el nivel en la montaña. */
+function indicesInforme(r, tabla, tr) {
+  const ok = r.indLibro.filter(x => x.color);
+  let h = `<h3 class="sub-h">Tu Índice de Salud Financiera SuRoute: ${r.isf} de 100 · ${r.nivel[0]}</h3>
+    <p class="isf-f">Los diez indicadores del libro Cima financiera, con el ingreso prudente (${plata(Math.round(r.ingPrudente))} al mes: el piso de lo que entra). Cada uno en verde vale 10 puntos; en amarillo, 5; en rojo, 0. Bandas: verde de 70 a 100 (hogar sano), amarillo de 40 a 65 (alerta) y rojo de 0 a 35 (alarma). Regla de las tres alarmas: si el margen, el costo de la deuda o la cobertura de emergencia están en rojo, el Índice no se lee en verde.${ok.length < 10 ? ` En este periodo se pudieron medir ${ok.length} de 10; el total se lleva a 100.` : ""}</p>
+    ${tabla(["Indicador", "Fórmula", "Tu valor", "Semáforo", "Puntos"], [...r.indLibro.map(x => tr([x.n, `<small>${x.formula}<br>${x.cortes}</small>`, valorLibro(x), x.color ? `<span class="sem sem-${x.color}">${SEMAFORO[x.color]}</span>` : "—", x.color ? x.pts : "—"])),
+      tr(["Tu Índice", "", "", r.nivel[0], String(r.isf)], "total")])}`;
+  if (r.ascenso != null) h += `<h3 class="sub-h">Tu Índice de Ascenso: ${r.ascenso} %</h3>
+    <p class="isf-f">Los mismos diez indicadores, pero cada uno cuenta de 0 a 100 según qué tan cerca está del verde (en el inicio del amarillo vale 50). El Índice SuRoute sube por saltos de 5 puntos; el de Ascenso se mueve con cada mejora pequeña, así ves el avance antes de cambiar de color.</p>
+    ${tabla(["Indicador", "Semáforo", "Camino al verde"], [...ok.map(x => tr([x.n, SEMAFORO[x.color], Math.round(x.cont * 100) + " %"])), tr(["Tu Índice de Ascenso", "", r.ascenso + " %"], "total")])}`;
+  if (r.dims?.length) h += `<h3 class="sub-h">Tu rúbrica: ${r.rubrica} de 100 · ${r.nivelRubrica}</h3>
+    <p class="isf-f">Las cinco dimensiones del diagnóstico (gastar, ahorrar, deber, crecer y dar). Cada una se ubica en su nivel con los criterios de su casilla, y su puntaje dice en qué punto de ese nivel estás. Es la que arma tu plan de acción.</p>
+    ${tabla(["Dimensión", "Nivel", "Puntos"], [...r.dims.map(d => tr([d.t, d.nivel[1], d.p])), tr(["Tu rúbrica (promedio)", r.nivelRubrica, String(r.rubrica)], "total")])}`;
+  if (window.montanaInformeNivel) h += montanaInformeNivel(r);
+  return h;
+}
 const nivelIsfTxt = p => p == null ? "" : p >= 80 ? "Sólida" : p >= 60 ? "Estable" : p >= 40 ? "Frágil" : "Vulnerable";
 function saludDe(pref, { sinDeudas = false } = {}) {
   const dias = diasConMovs();
@@ -234,31 +291,56 @@ function saludDe(pref, { sinDeudas = false } = {}) {
     liqCorr: actual && pasCorr > 0 ? emergencia / pasCorr : null, rendAct: actual && activos > 0 ? mes(pasivoIng) * 12 / activos : null,
     ventasNeg: ventas, actNeg, rotNeg: actNeg > 0 && ventas > 0 ? mes(ventas) * 12 / actNeg : null, pesoNeg: s.ing > 0 && ventas > 0 ? ventas / s.ing : null,
   };
-  // Índice de Salud Financiera: cada indicador puntúa de 0 a 1 y se promedia con su peso
+  // El Índice de Ascenso de antes (11 indicadores con peso) queda como referencia interna: lin y partes siguen sirviendo a la rúbrica
   const lin = (v, malo, bueno) => v == null || !Number.isFinite(v) ? (v === Infinity ? (bueno > malo ? 1 : 0) : null) : Math.max(0, Math.min(1, (v - malo) / (bueno - malo)));
-  // Cada parte: [puntos de 0 a 1, peso, indicador, cómo puntúa]. Se publica en el informe para que se vea de dónde sale el número.
-  const partes = [[lin(r.flujo, 0, 0.2), 2, "Porcentaje de flujo neto", "0 % → 0 · 20 % → 100"], [lin(r.tasaConstruye, 0, 0.2), 2, "Ahorro + inversión ÷ ingresos", "0 % → 0 · 20 % → 100"],
-    [lin(r.dti, 0.5, 0.2), 1.5, "Deuda ÷ ingreso (DTI)", "50 % → 0 · 20 % → 100"], [lin(r.gastoIng, 1, 0.7), 1.5, "Relación gasto ÷ ingreso", "100 % → 0 · 70 % → 100"], [lin(r.liquidez, 1, 1.2), 1, "Índice de liquidez", "1 → 0 · 1,2 → 100"],
-    [lin(r.fondo, 0, 6), 1.5, "Fondo de emergencia", "0 meses → 0 · 6 meses → 100"], [r.endeuda == null ? null : lin(r.endeuda, 1, 0.3), 1.5, "Índice de endeudamiento", "100 % → 0 · 30 % → 100"],
-    [actual ? (neto >= 0 ? 1 : 0) : null, 1, "Patrimonio neto positivo", "negativo → 0 · positivo → 100"], [lin(r.libertad, 0, 1), 0.5, "Índice de libertad financiera", "0 → 0 · 1 → 100"],
-    [lin(r.liqCorr, 0.5, 1), 1, "Liquidez corriente", "0,5 → 0 · 1 → 100"], [lin(r.rendAct, 0, 0.04), 0.5, "Rendimiento de tus activos", "0 % → 0 · 4 % → 100"]].filter(([v]) => v != null);
-  const pesoT = partes.reduce((a, [, w]) => a + w, 0);
-  r.partesIsf = partes.map(([v, w, n, regla]) => ({ n, regla, pts: Math.round(v * 100), peso: w, aporte: pesoT ? v * w / pesoT * 100 : 0 }));
-  r.isfIndicadores = partes.length && s.ing > 0 ? Math.round(partes.reduce((a, [v, w]) => a + v * w, 0) / partes.reduce((a, [, w]) => a + w, 0) * 100) : null;
-  /* El Índice de Salud Financiera es el promedio de las cinco dimensiones de la rúbrica (gastar, ahorrar, deber, crecer y dar),
-   * como el FinHealth Score: así el número, su nivel y cada casilla «Estás aquí» dicen lo mismo. Los indicadores de arriba
-   * ubican a la persona dentro de cada dimensión; su promedio ponderado queda como detalle (isfIndicadores). */
-  r.dims = r.isfIndicadores != null && window.dimsSalud ? dimsSalud(r, s, deudas, actual) : null;
-  r.isf = r.dims?.length ? Math.round(r.dims.reduce((a, d) => a + d.p, 0) / r.dims.length) : r.isfIndicadores;
-  // La misma escala del análisis de salud financiera (rúbrica): Sólida 80+, Estable 60-79, Frágil 40-59, Vulnerable 0-39
-  // La frase del nivel dice la razón real (antes decía «sale más de lo que entra» aunque el flujo fuera positivo)
+  /* ---------- Los 10 indicadores del libro Cima financiera (capítulos 7 y 8) ----------
+   * Con el ingreso prudente: el piso de lo que entra (el peor mes con ingresos de los meses medidos; con menos de 3 meses, el promedio).
+   * Gastos mínimos: los fijos (mochila verde) con las cuotas de deuda completas. */
+  const ingMeses = {}; rango.forEach(f => { const ym = f.slice(0, 7); ingMeses[ym] = (ingMeses[ym] || 0) + movsDe(f).filter(x => x.t === "ing" && !x.prog).reduce((a, x) => a + (Number(x.m) || 0), 0); });
+  const ingPos = Object.values(ingMeses).filter(v => v > 0), ingM = mes(s.ing);
+  const ingP = ingPos.length >= 3 ? Math.min(ingM, ...ingPos) : ingM;
+  const cuotasMin = deudas.filter(x => x.actual > 0).reduce((a, x) => a + (Number(x.minimo) || 0), 0);
+  const gastosMin = Math.max(mes(fijos), mes(fijos) - mes(s.cat["gas:deudas"] || 0) + cuotasMin);
+  const bienesUso = actual ? activosDatos().filter(x => x.tipo === "bienes").reduce((a, x) => a + (Number(x.valor) || 0), 0) : 0;
+  const productivos = actual ? activosDatos().filter(x => x.tipo === "inversion" || x.tipo === "negocio").reduce((a, x) => a + (Number(x.valor) || 0), 0) + (libroSuma ? Math.max(0, hasta.inv || 0) : 0) : 0;
+  const vivas = deudas.filter(x => x.actual > 0), tasaMax = vivas.length ? Math.max(...vivas.map(x => Number(x.tasa) || 0)) : 0;
+  const disponible = fondoReal + Math.max(0, liquidos - comprometido);
+  r.ingPrudente = ingP; r.gastosMin = gastosMin; r.bienesUso = bienesUso; r.productivos = productivos; r.tasaMax = tasaMax;
+  r.indLibro = indicadoresLibro({
+    margen: ingP > 0 ? (ingP - mes(egresos)) / ingP : null,
+    ahorro: ingP > 0 ? mes(s.aho + s.inv) / ingP : null,
+    carga: ingP > 0 ? (sinDeudas ? 0 : deudaMes) / ingP : null,
+    costo: actual ? (vivas.length ? tasaMax : 0) : null,
+    endeuda: actual ? (pasivos === 0 ? 0 : activos > 0 ? pasivos / activos : Infinity) : null,
+    patrimonio: actual ? (neto - bienesUso > 0 ? 2 : neto > 0 ? 1 : 0) : null,
+    cobertura: gastosMin > 0 ? disponible / gastosMin : null,
+    vivienda: ingP > 0 ? mes(s.cat["gas:hogar"] || 0) / ingP : null,
+    productivos: actual ? (activos > 0 ? productivos / activos : 0) : null,
+    autonomia: gastosMin > 0 ? mes(pasivoIng) / gastosMin : null,
+  });
+  const valid = r.indLibro.filter(x => x.color);
+  // Índice de Salud Financiera SuRoute: verde 10, amarillo 5, rojo 0; con menos de 10 medibles se lleva a 100
+  r.isf = valid.length && s.ing > 0 ? Math.round(valid.reduce((a, x) => a + x.pts, 0) / (valid.length * 10) * 100 / 5) * 5 : null;
+  // Índice de Ascenso: los mismos 10 indicadores, pero cada uno puntúa de 0 a 100 según qué tan cerca está del verde
+  r.ascenso = valid.length && s.ing > 0 ? Math.round(valid.reduce((a, x) => a + x.cont, 0) / valid.length * 100) : null;
+  r.isfIndicadores = r.ascenso;   // nombre anterior (compatibilidad)
+  // La regla de las tres alarmas: margen, costo de la deuda o cobertura en rojo no dejan leer el Índice en verde
+  r.alarmas = r.indLibro.filter(x => ["margen", "costo", "cobertura"].includes(x.k) && x.color === "rojo").map(x => x.n);
+  r.banda = r.isf == null ? null : r.isf >= 70 && !r.alarmas.length ? "verde" : r.isf >= 40 || r.isf >= 70 ? "amarillo" : "rojo";
+  r.topeAlarma = r.isf != null && r.isf >= 70 && r.alarmas.length > 0;
+  /* La rúbrica de cinco dimensiones (gastar, ahorrar, deber, crecer y dar) es el diagnóstico que arma el plan:
+   * su promedio es el puntaje de la rúbrica, y su nivel (Sólida, Estable, Frágil, Vulnerable) coincide con cada «Estás aquí». */
+  r.dims = s.ing > 0 && window.dimsSalud ? dimsSalud(r, s, deudas, actual) : null;
+  r.rubrica = r.dims?.length ? Math.round(r.dims.reduce((a, d) => a + d.p, 0) / r.dims.length) : null;
+  // La frase de la banda dice la razón real
   const porQue = (r.flujo ?? 0) < 0 ? "Sale más de lo que entra: cubres la diferencia con ahorro o con deuda."
-    : (r.dti ?? 0) > 0.4 || (Number.isFinite(r.endeuda) ? r.endeuda : 0) > 0.5 ? "Las deudas pesan mucho frente a lo que ganas y a lo que tienes."
-    : (r.fondo ?? 0) < 1 ? "Te alcanza, pero casi sin margen y sin un fondo que te respalde."
+    : (r.dti ?? 0) > 0.35 || tasaMax > USURA_EA ? "Las deudas pesan mucho o cuestan demasiado frente a lo que ganas."
+    : (r.indLibro.find(x => x.k === "cobertura")?.v ?? 0) < 1 ? "Te alcanza, pero casi sin margen y sin un fondo que te respalde."
     : "Te alcanza, pero con poco margen para ahorrar e invertir.";
-  r.nivel = r.isf == null ? null : r.isf >= 80 ? ["Sólida", "Finanzas sólidas: buen patrimonio, ahorro e inversión.", "ok"] : r.isf >= 60 ? ["Estable", "Te sostienes con margen: cubres todo y te queda para ahorrar.", "ok"]
-    : r.isf >= 40 ? ["Frágil", (r.flujo ?? 0) < 0 ? porQue + " Un imprevisto podría desbalancearte." : "Te sostienes, pero con poco margen: un imprevisto podría desbalancearte.", "medio"]
-    : ["Vulnerable", porQue + " Empieza por lo que más pesa: tu plan de acción te dice por dónde.", "bajo"];
+  r.nivel = r.isf == null ? null : r.banda === "verde" ? ["Hogar sano", "La mayoría de tus signos vitales está en verde y nada en alarma.", "ok"]
+    : r.banda === "amarillo" ? ["Alerta", r.topeAlarma ? `Sumas ${r.isf}, pero tener en rojo ${r.alarmas.join(" y ").toLowerCase()} no te deja leerlo en verde: ese signo va primero.` : "Hay varias cosas que corregir, pero tu hogar todavía tiene margen para hacerlo con orden. " + porQue, "medio"]
+    : ["Alarma", "Varios signos fallan a la vez. " + porQue + " Empieza por lo que más pesa: tu plan de acción te dice por dónde.", "bajo"];
+  r.nivelRubrica = r.rubrica == null ? null : r.rubrica >= 80 ? "Sólida" : r.rubrica >= 60 ? "Estable" : r.rubrica >= 40 ? "Frágil" : "Vulnerable";
   const pct = v => (v * 100).toLocaleString(ascLocale, { maximumFractionDigits: 1 }) + " %", num = v => v.toLocaleString(ascLocale, { maximumFractionDigits: 2 });
   // La fórmula con tus propias cifras (promedio al mes o saldo de hoy), para ver de dónde sale cada número
   const M = v => plata(Math.round(v / nMeses)), T = v => plata(Math.round(v)), gen = s.gen || 0;
@@ -458,7 +540,8 @@ function saludHoja(pref) {
   const periodo = pref ? `en ${pref.slice(0, 4)}` : "en tus últimos 12 meses", actual = !pref || pref.startsWith(String(new Date().getFullYear()));
   const m = v => plata(Math.round(v / r.nMeses));
   const cuenta = e => r.ind.filter(x => x.estado === e && !x.negocio).length;
-  const nivelK = r.isf == null ? "" : r.isf >= 80 ? "excelente" : r.isf >= 60 ? "buena" : r.isf >= 40 ? "moderada" : "riesgo";
+  // El color de la tarjeta sigue la banda del Índice SuRoute: verde, amarillo o rojo
+  const nivelK = r.isf == null ? "" : r.banda === "verde" ? "excelente" : r.banda === "amarillo" ? "moderada" : "riesgo";
   const usados = new Set();
   const grupos = GRUPOS_SALUD.map(([t, icono, nombres]) => {
     const xs = nombres.map(n => r.ind.find(x => x.nombre === n)).filter(Boolean); xs.forEach(x => usados.add(x));
@@ -472,13 +555,15 @@ function saludHoja(pref) {
       <p class="suave sal-nota">${r.actNeg ? "" : "Anota tu negocio en <button class=\"enlace\" data-sel=\"patrimonio\">Activos</button> (tipo «Negocio») para ver su rotación. "}Las ventas son tus ingresos de «Negocio» y «Ventas». Para ver su rentabilidad, su punto de equilibrio y su balance, lleva sus cuentas en <button class=\"enlace\" data-sel=\"negocio\">Mi negocio</button>.</p></section>` : "";
   return `<section class="sal-hero niv-${nivelK}">
       <div class="cab-lista-btn sal-hero-cab"><h3>Cómo está tu salud financiera</h3>${publicaFin() ? `<button class="btn mini tonal" data-acc="ascCompartir" data-arg="${pref}">${ic("publicar")} Compartir mi avance</button>` : ""}</div>
-      ${r.isf != null ? `<div class="salud-cab"><div class="salud-anillo" style="--p:${r.isf}" role="img" aria-label="Índice de Salud Financiera ${r.isf} %"><b>${r.isf}</b><small>ISF %</small></div>
+      ${r.isf != null ? `<div class="salud-cab"><div class="salud-anillo" style="--p:${r.isf}" role="img" aria-label="Índice de Salud Financiera ${r.isf} %"><b>${r.isf}</b><small>de 100</small></div>
         <div class="salud-nivel"><span class="sal-nivel-chip">${r.nivel[0]}</span><p class="sal-nivel-txt">${r.nivel[1]}</p>
-          <div class="isf-escala" aria-label="Escala del índice">${[["Vulnerable", 0, 40], ["Frágil", 40, 60], ["Estable", 60, 80], ["Sólida", 80, 100]].map(([n, a, b]) => `<span class="${r.isf >= a && (r.isf < b || b === 100) ? "aqui" : ""}" style="flex:${b - a}">${n}</span>`).join("")}<i style="left:${r.isf}%"></i></div>
-          <p class="suave sal-periodo">Índice de Salud Financiera ${periodo}.</p>
+          <div class="isf-escala" aria-label="Bandas del Índice SuRoute">${[["Alarma", 0, 40, "rojo"], ["Alerta", 40, 70, "amarillo"], ["Hogar sano", 70, 100, "verde"]].map(([n, a, b, k]) => `<span class="${r.banda === k ? "aqui" : ""}" style="flex:${b - a}">${n}</span>`).join("")}<i style="left:${r.isf}%"></i></div>
+          <p class="suave sal-periodo">Índice de Salud Financiera SuRoute ${periodo}: los diez indicadores del libro Cima financiera.</p>
           ${r.isfIndicadores != null ? `<div class="asc-idx" title="Qué tan cerca estás de las metas ideales de tus indicadores. Mide contra lo ideal, no contra tu nivel."><span>Índice de Ascenso</span><span class="asc-bar"><i style="width:${r.isfIndicadores}%"></i></span><b>${r.isfIndicadores} %</b><small>del camino a las metas ideales</small></div>` : ""}
+          <div class="sem-10" aria-label="Tus diez signos vitales">${r.indLibro.map(x => `<span class="sem sem-${x.color || "na"}" title="${esc(x.n)}: ${esc(valorLibro(x))}">${esc(x.n)}</span>`).join("")}</div>
           <div class="sal-resumen">${[["ok", "en meta"], ["medio", "en atención"], ["bajo", "por mejorar"]].filter(([e]) => cuenta(e)).map(([e, t]) => `<span class="sal-cuenta e-${e}"><i aria-hidden="true">${EST_SALUD[e][1]}</i><b>${cuenta(e)}</b> ${t}</span>`).join("")}</div></div></div>` : ""}
     </section>
+    ${!pref && window.montanaNivelHtml ? montanaNivelHtml(r) : ""}
     <section class="sal-card">${barraPeso(r)}</section>
     <h3 class="sal-ambito">${ic("perfil")} Tus finanzas personales</h3>
     ${grupos}${otros.length ? `<section class="sal-grupo"><h4>${ic("salud")}Otros</h4><div class="sal-inds">${otros.map(medidor).join("")}</div></section>` : ""}
@@ -1466,14 +1551,8 @@ function informeFinanciero(opc = {}) {
     const caja = r.fijosMes > 0 || r.efectivo > 0 ? `<div class="kpis caja3"><div class="kpi"><span>Efectivo disponible</span><b>${plata(Math.round(r.efectivo || 0))}</b><small>Efectivo y cuentas en Activos</small></div>
       <div class="kpi"><span>Comprometido</span><b>${plata(Math.round(r.comprometido || 0))}</b><small>Otras metas, fijos y cuotas del próximo mes</small></div>
       <div class="kpi"><span>Fondo de emergencia real</span><b class="${(r.fondo ?? 0) < 1 ? "neg" : ""}">${plata(Math.round(r.fondoReal || 0))}</b><small>${r.fondo == null ? "—" : `${num2(r.fondo)} meses de tus fijos`}</small></div></div>` : "";
-    // La fórmula del ISF publicada: el promedio de las cuatro dimensiones, y debajo los indicadores que ubican cada una
-    const formulaIsf = r.dims?.length ? `<h3 class="sub-h">Cómo se calcula tu índice (ISF ${r.isf})</h3>
-      <p class="isf-f">ISF = promedio de tus cinco dimensiones. Cada dimensión se ubica en su nivel de la rúbrica con los criterios de su casilla (déficit, gastos sobre ingresos, meses de fondo, cuotas de deuda, patrimonio) y sus indicadores dicen en qué punto de ese nivel estás. Así el número, el nivel y cada «Estás aquí» dicen lo mismo.</p>
-      ${tabla(["Dimensión", "Nivel", "Puntos"], [...r.dims.map(d => tr([d.t, d.nivel[1], d.p])), tr(["Tu índice (promedio)", nivelIsfTxt(r.isf), String(r.isf)], "total")])}
-      ${r.partesIsf?.length && r.isfIndicadores != null ? `<h3 class="sub-h">Tu Índice de Ascenso (${r.isfIndicadores} %)</h3>
-      <p class="isf-f">Índice de Ascenso = Σ (puntos × peso) ÷ Σ pesos. Cada indicador puntúa de 0 a 100 según qué tan cerca está de su meta; los que más pesan son los que más protegen tu mes (flujo y ahorro, peso 2). El índice de salud dice en qué nivel estás; el de ascenso, cuánto te falta para lo ideal; por eso los dos números pueden ser distintos.</p>
-      ${tabla(["Indicador", "Cómo puntúa", "Puntos", "Peso", "Aporta"], [...r.partesIsf.map(x => tr([x.n, `<small>${x.regla}</small>`, x.pts, num2(x.peso), num2(x.aporte)])),
-        tr(["Tu Índice de Ascenso", "", "", num2(r.partesIsf.reduce((a, x) => a + x.peso, 0)), r.isfIndicadores + " %"], "total")])}` : ""}` : "";
+    // Los índices publicados: el Índice de Salud Financiera SuRoute del libro, el de Ascenso, la rúbrica y el nivel en la montaña
+    const formulaIsf = r.isf != null ? indicesInforme(r, tabla, tr) : "";
     // Resumen ejecutivo: una página para ver en menos de un minuto dónde estás y tus tres prioridades
     bloque.ejecutivo = () => { if (!opc.resumen || r.isf == null) return "";
       const d = window.diagnosticoFin ? diagnosticoFin(pref) : null, e = d?.extra, prios = [];

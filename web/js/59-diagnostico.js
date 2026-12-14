@@ -168,9 +168,10 @@
     if (!metas.length) anio.push("Escribe al menos una meta financiera con monto y fecha en «Metas financieras».");
     if (!anio.length) anio.push("Sube tu inversión y diversifica: ya tienes la base para que tu dinero trabaje más.");
 
-    const isf = r.isf, nivelG = nivelDe(isf);
+    // El anillo del diagnóstico es el de la rúbrica (coincide con cada «Estás aquí»); el Índice SuRoute va en la frase
+    const isf = r.rubrica ?? r.isf, nivelG = nivelDe(isf);
     const fuerte = [...dims].filter(d => d.p != null).sort((a, b) => b.p - a.p)[0], debil = [...dims].filter(d => d.p != null).sort((a, b) => a.p - b.p)[0];
-    const resumen = `Tu Índice de Salud Financiera es ${isf} de 100: ${nivelG ? `finanzas ${({ solida: "sólidas", estable: "estables", fragil: "frágiles", vulnerable: "vulnerables" })[nivelG[0]]}` : ""}. ${({
+    const resumen = `Tu rúbrica da ${isf} de 100: ${nivelG ? `finanzas ${({ solida: "sólidas", estable: "estables", fragil: "frágiles", vulnerable: "vulnerables" })[nivelG[0]]}` : ""}. ${({
       solida: "Tienes una base firme: gastas con medida, te pagas primero y tu patrimonio crece. El reto ahora es que tu dinero trabaje más que tú.",
       estable: "Vas bien encaminado: cubres tus gastos y construyes algo cada mes, pero hay puntos que, si se descuidan, pueden frenar tu ascenso.",
       fragil: "Te sostienes, pero con poco margen: un imprevisto podría desbalancearte. Con unos pocos ajustes puedes pasar a una base estable.",
@@ -334,7 +335,7 @@
     const lista = (t, xs, cls) => xs.length ? `<div class="dx-lista ${cls}"><h5>${t}</h5><ul>${xs.map(x => `<li>${x}</li>`).join("")}</ul></div>` : "";
     const h = pdf ? "h3" : "h4";
     const full = `⟦salud⟧
-      <div class="dx-resumen"><div class="dx-isf dx-${d.nivelG?.[0] || "na"}"><b>${d.isf}</b><small>de 100</small><span>${d.nivelG?.[1] || ""}</span></div><p>${d.resumen}${d.r.isfIndicadores != null ? ` Tu Índice de Ascenso es <b>${d.r.isfIndicadores} %</b>: lo que llevas del camino a las metas ideales de tus indicadores.` : ""}</p></div>
+      <div class="dx-resumen"><div class="dx-isf dx-${d.nivelG?.[0] || "na"}"><b>${d.isf}</b><small>de 100</small><span>${d.nivelG?.[1] || ""}</span></div><p>${d.resumen}${d.r.isf != null && d.r.ascenso != null ? ` Tu Índice de Salud Financiera SuRoute es <b>${d.r.isf} de 100 (${esc(d.r.nivel[0].toLowerCase())})</b> y tu Índice de Ascenso, <b>${d.r.ascenso} %</b> del camino al verde en tus diez signos vitales.` : ""}</p></div>
       <${h}>Tus cinco dimensiones</${h}>${barras}
       <${h}>Rúbrica de evaluación</${h}><p class="dx-ayuda">Cada fila es una dimensión de tus finanzas y cada columna un nivel. La casilla marcada es donde estás hoy según tus datos.</p>${rubrica}
       <${h}>Tu etapa del ascenso</${h}><p class="dx-ayuda">Ocho campamentos en orden. Se sube uno a la vez: saltarse uno suele hacer resbalar.</p>${etapas}
