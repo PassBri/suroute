@@ -92,9 +92,9 @@ internal val V_VARIABLES = Color(0xFFD98A1C) to Color(0xFFC98500)
 internal val V_AHORRO = Color(0xFF2A78D6) to Color(0xFF3987E5)
 internal val V_INVERSION = Color(0xFFC2447E) to Color(0xFFD55181)
 internal val V_LIBRE = Color(0xFFC9D1D4) to Color(0xFF3A4750)
-internal val ST_OK = Color(0xFF0CA30C)
-internal val ST_MEDIO = Color(0xFFFAB219)
-internal val ST_BAJO = Color(0xFFD03B3B)
+internal val ST_OK = Color(0xFF2F7D4F)   // el semáforo del libro, igual que la web (--st-ok)
+internal val ST_MEDIO = Color(0xFFC98A12)
+internal val ST_BAJO = Color(0xFFB3261E)
 
 @Composable internal fun oscuro() = MaterialTheme.colorScheme.surface.luminance() < 0.5f
 @Composable internal fun vc(p: Pair<Color, Color>) = if (oscuro()) p.second else p.first

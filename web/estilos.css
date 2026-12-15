@@ -24,21 +24,21 @@
   --m-verde: #4C7A5A; --m-amarilla: #B08A3E; --m-roja: #6B2A1A; --m-libre: #DCE2E4;
   /* Gráficos de salud financiera: paleta validada (daltonismo y contraste) y estados fijos */
   --v-fijos: #2E8B57; --v-variables: #D98A1C; --v-ahorro: #2A78D6; --v-inversion: #C2447E; --v-generosidad: #B5653A; --v-libre: #C9D1D4;
-  --st-ok: #0ca30c; --st-medio: #fab219; --st-bajo: #d03b3b;
+  --st-ok: #2F7D4F; --st-medio: #C98A12; --st-bajo: #B3261E;   /* el semáforo del libro, el mismo en barras, chips y gráficas */
   --font-titulo: "Roboto Serif", Georgia, "Times New Roman", serif;
   --font-texto: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --fondo: #0A0E12; --hoja: #12181D; --hoja-2: #0E1418; --tinta: #E8EDEF; --tinta-suave: #98A6AD;
   --linea: #243039; --burdeos: #F0B3A1; --burdeos-suave: #3A2420; --oro: #C9AE84; --oro-suave: #2E2817;
-  --sobre-burdeos: #2B1209; --sombra: 0 0 0; --ok: #8CC796; --franja: #070B10; --burbuja-yo: #2E2817; color-scheme: dark;
+  --sobre-burdeos: #2B1209; --sombra: 0 0 0; --ok: #8CC796; --st-ok: #5FAE7A; --st-medio: #E0A43A; --st-bajo: #E5736B; --franja: #070B10; --burbuja-yo: #2E2817; color-scheme: dark;
   --c-ing: #8CC796; --c-gas: #F0B3A1; --c-aho: #9CC3E0; --c-inv: #C9AEDB; --c-gen: #E8B08A; --m-verde: #86BC93; --m-amarilla: #D9B871; --m-roja: #F0B3A1; --m-libre: #243039;
   --v-fijos: #45A86E; --v-variables: #C98500; --v-ahorro: #3987E5; --v-inversion: #D55181; --v-generosidad: #D98A5E; --v-libre: #3A4750;
 } }
 :root[data-theme="dark"] {
   --fondo: #0A0E12; --hoja: #12181D; --hoja-2: #0E1418; --tinta: #E8EDEF; --tinta-suave: #98A6AD;
   --linea: #243039; --burdeos: #F0B3A1; --burdeos-suave: #3A2420; --oro: #C9AE84; --oro-suave: #2E2817;
-  --sobre-burdeos: #2B1209; --sombra: 0 0 0; --ok: #8CC796; --franja: #070B10; --burbuja-yo: #2E2817; color-scheme: dark;
+  --sobre-burdeos: #2B1209; --sombra: 0 0 0; --ok: #8CC796; --st-ok: #5FAE7A; --st-medio: #E0A43A; --st-bajo: #E5736B; --franja: #070B10; --burbuja-yo: #2E2817; color-scheme: dark;
   --c-ing: #8CC796; --c-gas: #F0B3A1; --c-aho: #9CC3E0; --c-inv: #C9AEDB; --c-gen: #E8B08A; --m-verde: #86BC93; --m-amarilla: #D9B871; --m-roja: #F0B3A1; --m-libre: #243039;
   --v-fijos: #45A86E; --v-variables: #C98500; --v-ahorro: #3987E5; --v-inversion: #D55181; --v-generosidad: #D98A5E; --v-libre: #3A4750;
 }
@@ -7751,7 +7751,7 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .sem-10 { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 8px; }
 .sem { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; line-height: 1.3; background: var(--hoja-2); color: var(--tinta); }
 .sem::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--tinta-suave); flex: none; }
-.sem-verde::before { background: #2F7D4F; } .sem-amarillo::before { background: #C98A12; } .sem-rojo::before { background: #B3261E; }
+.sem-verde::before { background: var(--st-ok); } .sem-amarillo::before { background: var(--st-medio); } .sem-rojo::before { background: var(--st-bajo); }
 .sem-na { opacity: .55; }
 
 /* Tu lugar en la montaña (libro Ascenso financiero) */
@@ -7872,7 +7872,7 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .ind-riel { position: relative; height: 10px; border-radius: 5px; background: var(--linea); margin: 6px 0 4px; }
 .ind-riel i { display: block; height: 100%; border-radius: 5px; transition: width .4s cubic-bezier(.2,0,0,1); }
 .ind-riel em { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; border-radius: 1px; background: var(--tinta-suave); }
-.ind-verde { background: #2F7D4F; } .ind-amarillo { background: #C98A12; } .ind-rojo { background: #B3261E; }
+.ind-verde { background: var(--st-ok); } .ind-amarillo { background: var(--st-medio); } .ind-rojo { background: var(--st-bajo); }
 .ind-f small { font-size: 12.5px; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
 .sem-na::before { background: #8C7F75; }
 .dx-resumen-sola { display: block; }
@@ -7904,3 +7904,43 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 @media (min-width: 701px) { .asc-compacto .asc-fila-nueva:has(.asc-quien) { grid-template-columns: minmax(110px, 1fr) minmax(130px, 1.1fr) minmax(140px, 1.8fr) minmax(110px, .9fr) auto auto; } }
 .asc-movs select.paga-deuda.quien.sin { color: var(--tinta-suave); }
 @media (max-width: 700px) { .asc-compacto .asc-fila-nueva .asc-quien { grid-column: 1 / -1; order: 1; } }
+
+/* ---------- Teléfono: cada movimiento en dos líneas que caben sin cortarse ----------
+ * Línea 1: tipo · bolsillo · monto. Línea 2: asa · concepto (y sus «¿qué deuda?», «¿para qué meta?», «¿de quién?») · cada mes · acciones.
+ * La tabla se vuelve bloque para que su ancho no lo decida el texto más largo de un select. */
+@media (max-width: 640px) {
+  #detalle[data-sec="finanzas"] table.asc-movs, #detalle[data-sec="finanzas"] .asc-movs tbody, #detalle[data-sec="finanzas"] .asc-movs tfoot { display: block; width: 100%; min-width: 0; }
+  #detalle[data-sec="finanzas"] .asc-movs tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; padding: 8px 0; }
+  #detalle[data-sec="finanzas"] .asc-movs tbody tr::after { content: ""; order: 4; flex-basis: 100%; height: 0; }
+  #detalle[data-sec="finanzas"] .asc-movs tbody td:nth-child(2) { order: 1; flex: none; }
+  #detalle[data-sec="finanzas"] .asc-movs tbody td:nth-child(3) { order: 2; flex: 1 1 0; min-width: 0; }
+  #detalle[data-sec="finanzas"] .asc-movs tbody td:nth-child(5) { order: 3; flex: none; width: 92px; }
+  #detalle[data-sec="finanzas"] .asc-movs tbody td:nth-child(1) { order: 5; flex: none; }
+  #detalle[data-sec="finanzas"] .asc-movs tbody td:nth-child(4) { order: 6; flex: 1 1 0; min-width: 0; }
+  #detalle[data-sec="finanzas"] .asc-movs tbody td:nth-child(6) { order: 7; flex: none; }
+  #detalle[data-sec="finanzas"] .asc-movs tbody td:nth-child(7) { order: 8; flex: none; }
+  #detalle[data-sec="finanzas"] .asc-movs tbody td[colspan] { order: 0; flex: 1 1 100%; }
+  #detalle[data-sec="finanzas"] .asc-movs tbody td:nth-child(3) select { font-weight: 500; text-overflow: ellipsis; }
+  #detalle[data-sec="finanzas"] .asc-movs tbody td:nth-child(5) input.num { text-align: right; padding-inline: 4px; }
+  #detalle[data-sec="finanzas"] .asc-movs tbody td:nth-child(4) input { color: var(--tinta-suave); }
+  #detalle[data-sec="finanzas"] .asc-movs tfoot tr { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  #detalle[data-sec="finanzas"] .asc-movs tfoot th { white-space: normal; min-width: 0; }
+  #detalle[data-sec="finanzas"] .asc-movs tfoot th small { display: block; font-weight: 400; }
+}
+/* Computador: columnas fijas para que el concepto tenga el espacio que le sobra al monto */
+@media (min-width: 641px) {
+  #detalle[data-sec="finanzas"] table.asc-movs { table-layout: fixed; width: 100%; }
+  #detalle[data-sec="finanzas"] .asc-movs thead th:nth-child(1) { width: 36px; }
+  #detalle[data-sec="finanzas"] .asc-movs thead th:nth-child(2) { width: 88px; }
+  #detalle[data-sec="finanzas"] .asc-movs thead th:nth-child(3) { width: 24%; }
+  #detalle[data-sec="finanzas"] .asc-movs thead th:nth-child(5) { width: 112px; }
+  #detalle[data-sec="finanzas"] .asc-movs thead th:nth-child(6) { width: 48px; }
+  #detalle[data-sec="finanzas"] .asc-movs thead th:nth-child(7) { width: 124px; }
+  #detalle[data-sec="finanzas"] .asc-movs td select { min-width: 0; text-overflow: ellipsis; }
+  #detalle[data-sec="finanzas"] .asc-movs td.num, #detalle[data-sec="finanzas"] .asc-movs td:nth-child(4) { width: auto; }
+}
+/* Teléfono: los cinco tipos no caben; el borde se desvanece para mostrar que hay más al deslizar */
+@media (max-width: 700px) {
+  #detalle[data-sec="finanzas"] .fr-fila { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); padding-right: 28px; scrollbar-width: none; }
+  #detalle[data-sec="finanzas"] .asc-compacto .seg { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); padding-right: 28px; }
+}
