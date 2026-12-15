@@ -55,6 +55,7 @@ enum Fijos {
             var d: Doc = ["id": .texto("fx-" + x.id), "t": .texto(x.t), "m": .numero(x.m), "c": .texto(x.c), "fx": .texto(x.id)]
             if !x.n.isEmpty { d["n"] = .texto(x.n) }
             if let dd = x.d["d"], dd != .nulo { d["d"] = dd }
+            if !x.d.t("q").isEmpty { d["q"] = .texto(x.d.t("q")) }   // de quién es (en pareja o en familia)
             var mv = Mov(d: d); mv.virtual = true; return mv
         }
     }
@@ -70,10 +71,11 @@ enum Fijos {
         }
         return Array(r)
     }
-    static func nuevo(t: String, m: Double, c: String, n: String, fecha f: String) {
+    static func nuevo(t: String, m: Double, c: String, n: String, fecha f: String, q: String = "") {
         var d: Doc = ["id": .texto("f" + String(Int(Date().timeIntervalSince1970 * 1000), radix: 36)), "t": .texto(t), "m": .numero((m * 100).rounded() / 100),
                       "c": .texto(c), "dia": .entero(Int64(Int(f.suffix(2)) ?? 1)), "desde": .texto(String(f.prefix(7))), "hasta": .texto(""), "saltar": .lista([])]
         if !n.isEmpty { d["n"] = .texto(String(n.prefix(120))) }
+        if !q.isEmpty { d["q"] = .texto(q) }
         guardar(lista() + [Fijo(d: d)])
     }
     /// Quitarlo solo de un mes (los demás meses sigue).

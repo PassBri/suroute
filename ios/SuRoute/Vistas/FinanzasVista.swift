@@ -192,6 +192,7 @@ struct DiaFin: View {
     @State private var nuevaCat = ""
     @State private var esencial = true
     @State private var alcance: String?
+    @State private var quien = ""   // en pareja o en familia: de quién es
     @FocusState private var enMonto: Bool
 
     var body: some View {
@@ -238,16 +239,19 @@ struct DiaFin: View {
                         ForEach(Deudas.lista()) { x in Text(x.nombre).tag(x.id) }
                     }
                 }
+                let personas = Ambito.personas()
+                if !personas.isEmpty { QuienPicker(q: $quien, personas: personas) }
                 Toggle(L("cu_repite_dia", Int(fecha.suffix(2)) ?? 1), isOn: $repite).tint(Tema.ok)
                 Button {
                     let m = Plata.leer(monto); guard m > 0 else { return }
                     let n = concepto.trimmingCharacters(in: .whitespaces)
                     if repite {
-                        Fijos.nuevo(t: tipo.rawValue, m: m, c: cat, n: n, fecha: fecha)
+                        Fijos.nuevo(t: tipo.rawValue, m: m, c: cat, n: n, fecha: fecha, q: Ambito.personas().isEmpty ? "" : quien)
                     } else {
                         var extra: Doc = [:]
                         if !meta.isEmpty, let mm = MetasFin.lista().first(where: { $0.id == meta }), mm.clase == claseMov { extra["meta"] = .texto(meta); if mm.clase == "deu" && deuda.isEmpty && !mm.deuda.isEmpty { extra["d"] = .texto(mm.deuda) } }
                         if tipo == .gas && cat == "deudas" && !deuda.isEmpty { extra["d"] = .texto(deuda) }
+                        if !quien.isEmpty && !Ambito.personas().isEmpty { extra["q"] = .texto(quien) }
                         Movs.agregar(fecha, t: tipo, m: m, c: cat, n: n, extra: extra)
                         alcance = tipo == .gas ? Bolsos.meAlcanza(String(fecha.prefix(7)), cat) : nil   // «¿Me alcanza?»
                     }
@@ -266,7 +270,7 @@ struct DiaFin: View {
                         Image(systemName: tt.icono).foregroundStyle(tt == .ing ? Tema.ok : Tema.tintaSuave)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(m.n.isEmpty ? tt.nombreCat(m.c) : m.n)
-                            Text(tt.nombre + (m.n.isEmpty ? "" : " · " + tt.nombreCat(m.c)) + (m.virtual ? " · " + L("cu_fijo_marca") : "")).font(.caption).foregroundStyle(Tema.tintaSuave)
+                            Text(tt.nombre + (m.n.isEmpty ? "" : " · " + tt.nombreCat(m.c)) + (m.virtual ? " · " + L("cu_fijo_marca") : "") + (Ambito.personas().isEmpty ? "" : " · " + Ambito.nombre(m.q))).font(.caption).foregroundStyle(Tema.tintaSuave)
                         }
                         Spacer()
                         let nr = Recibos.de(m).count
@@ -278,6 +282,16 @@ struct DiaFin: View {
                         Text((tt == .ing ? "+" : "−") + Plata.texto(m.m)).monospacedDigit().fontWeight(.semibold).foregroundStyle(tt == .ing ? Tema.ok : Tema.tinta)
                     }
                     .swipeActions { Button(L("cu_quitar"), role: .destructive) { Movs.quitar(fecha, m.id) } }
+                    .contextMenu {
+                        // En pareja o en familia: cambiar de quién es (en un fijo, cambia el fijo de los meses que vienen)
+                        let ps = Ambito.personas()
+                        if !ps.isEmpty {
+                            Picker(Ambito.s("quien"), selection: Binding(get: { m.q }, set: { Movs.ponerQuien(fecha, m, $0) })) {
+                                Text(Ambito.s("hogar")).tag("")
+                                ForEach(ps) { Text($0.n).tag($0.id) }
+                            }
+                        }
+                    }
                 }
                 if !movs.isEmpty {
                     // Lo disponible del mes hasta este día (lo que entró en el mes menos lo que salió hasta hoy), igual que la web y Android

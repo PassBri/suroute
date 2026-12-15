@@ -176,7 +176,7 @@ object InformeFinanciero {
             Salud.Nivel.EXCELENTE -> ctx.getString(R.string.cu_nivel_excelente_d)
             Salud.Nivel.BUENA -> ctx.getString(R.string.cu_nivel_buena_d)
             Salud.Nivel.MODERADA -> if (r.topeAlarma) mt(ctx, "bt_tope").replace("{n}", "${r.isf}").replace("{x}", r.alarmas.joinToString(" · ") { mt(ctx, "i_$it").lowercase() })
-                else if (flujo < 0) razon() + " " + ctx.getString(R.string.cu_nv_imprevisto) else ctx.getString(R.string.cu_nivel_moderada_d)
+                else if (flujo < 0) razon() + " " + ctx.getString(R.string.cu_nv_imprevisto) else Ambito.txt(ctx, R.string.cu_nivel_moderada_d)
             Salud.Nivel.RIESGO -> razon() + " " + ctx.getString(R.string.cu_nv_empieza)
         }
     }
@@ -278,11 +278,11 @@ object InformeFinanciero {
             val isfV = r.isf ?: return ""
             fun m(k: String) = tx.mt(k)
             fun sem(c: String?) = if (c == null) "—" else "<span class=\"sem sem-$c\">${esc(m("sem_$c"))}</span>"
-            val banda = ctx.getString(when (r.nivel) { Salud.Nivel.EXCELENTE -> R.string.cu_nivel_excelente; Salud.Nivel.MODERADA -> R.string.cu_nivel_moderada; else -> R.string.cu_nivel_riesgo })
+            val banda = Ambito.txt(ctx, when (r.nivel) { Salud.Nivel.EXCELENTE -> R.string.cu_nivel_excelente; Salud.Nivel.MODERADA -> R.string.cu_nivel_moderada; else -> R.string.cu_nivel_riesgo })
             val validos = r.indLibro.filter { it.color != null }
             val pct: (Double) -> String = { v -> n2(v * 100) + " %" }
             var h = "<h3 class=\"sub-h\">${esc(m("isfLibT").replace("{n}", "$isfV").replace("{b}", banda))}</h3>" +
-                "<p class=\"isf-f\">${esc(m("isfLibF").replace("{p}", plata(Math.round(r.ingPrudente).toDouble())))}${if (validos.size < 10) " " + esc(m("isfLibParcial").replace("{n}", "${validos.size}")) else ""}</p>" +
+                "<p class=\"isf-f\">${esc(Ambito.txt(ctx, m("isfLibF")).replace("{p}", plata(Math.round(r.ingPrudente).toDouble())))}${if (validos.size < 10) " " + esc(m("isfLibParcial").replace("{n}", "${validos.size}")) else ""}</p>" +
                 tabla(listOf(tx.ej("colInd"), m("colFormula"), m("colValor"), m("colSem"), tx.ej("colPts")),
                     r.indLibro.map { x -> tr(listOf(esc(m("i_${x.k}")), "<small>${esc(m("f_${x.k}"))}<br>${esc(m("c_${x.k}").replace("{u}", n2(IndLibro.USURA_EA)))}</small>",
                         esc(valorLibro(ctx, x, pct)), sem(x.color), if (x.color != null) "${x.pts}" else "—")) } + tr(listOf(esc(tx.ej("tuIndice")), "", "", esc(banda), "$isfV"), "total"))
@@ -324,7 +324,7 @@ object InformeFinanciero {
             sb.append("<div class=\"resumen\"><svg viewBox=\"0 0 120 120\" class=\"anillo\"><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#EEF1F2\" stroke-width=\"12\"/>")
             sb.append("<circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"$nivelColor\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-dasharray=\"${L * (r.isf ?: 0) / 100} $L\" transform=\"rotate(-90 60 60)\"/>")
             sb.append("<text x=\"60\" y=\"62\" text-anchor=\"middle\" class=\"anillo-n\">${r.isf ?: "—"}</text><text x=\"60\" y=\"82\" text-anchor=\"middle\" class=\"anillo-t\">ISF %</text></svg><div>")
-            if (nivel != null) sb.append("<span class=\"nivel\" style=\"background:$nivelColor\">${esc(ctx.getString(nivel.first))}</span><p style=\"margin:8px 0 0\">${esc(nivelDesc(ctx, r) ?: "")}</p>")
+            if (nivel != null) sb.append("<span class=\"nivel\" style=\"background:$nivelColor\">${esc(Ambito.txt(ctx, nivel.first))}</span><p style=\"margin:8px 0 0\">${esc(nivelDesc(ctx, r) ?: "")}</p>")
             else sb.append("<p class=\"sub\">${esc(tx.t("anota"))}</p>")
             sb.append("<div class=\"kpis\"><div class=\"kpi\"><span>${esc(tx.t("ingresos"))}</span><b>${plata(r.suma.ing)}</b></div><div class=\"kpi\"><span>${esc(tx.t("egresos"))}</span><b>${plata(r.egresos)}</b></div>")
             sb.append("<div class=\"kpi\"><span>${esc(tx.t("flujo"))}</span><b>${neg(r.flujoNeto)}</b></div><div class=\"kpi\"><span>${esc(tx.t("neto"))}</span><b>${neg(r.neto)}</b></div></div></div></div>")
@@ -409,7 +409,7 @@ object InformeFinanciero {
             sb.append(tabla(listOf(tx.t("cDia"), tx.t("ingresos"), tx.t("cGastos"), tx.t("cAhorro"), tx.t("cInversion"), tx.t("cDar"), tx.t("cDisp")), filas, "meses"))
             sb.append("<h3 class=\"sub-h\">${esc(tx.t("cadaMov"))}</h3><table class=\"movs-dia\"><thead><tr><th>${esc(tx.t("cDia"))}</th><th>${esc(tx.t("cTipo"))}</th><th>${esc(tx.t("cBolsillo"))}</th><th>${esc(tx.t("concepto"))}</th><th class=\"n\">${esc(tx.t("cMonto"))}</th></tr></thead><tbody>")
             ds.forEach { f -> libro.dias[f].orEmpty().forEach { x -> val t = Cuentas.Tipo.de(x.t)
-                sb.append("<tr><th>${f.takeLast(2).toInt()}</th><td>${esc(s(ctx, "cu_${t.codigo}1").let { if (it.startsWith("cu_")) s(ctx, "cu_${t.codigo}") else it })}</td><td>${esc(nomCat(t, x.c))}</td><td>${esc(x.n)}${if (x.fx != null) " <small class=\"sub\">· ${esc(tx.t("fijoTag"))}</small>" else ""}</td><td class=\"n\">${if (t == Cuentas.Tipo.ING) "+ " else "− "}${plata(x.m)}</td></tr>") } }
+                sb.append("<tr><th>${f.takeLast(2).toInt()}</th><td>${esc(s(ctx, "cu_${t.codigo}1").let { if (it.startsWith("cu_")) s(ctx, "cu_${t.codigo}") else it })}</td><td>${esc(nomCat(t, x.c))}</td><td>${esc(x.n)}${if (x.fx != null) " <small class=\"sub\">· ${esc(tx.t("fijoTag"))}</small>" else ""}${if (!Ambito.actual.personal) " <small class=\"sub\">· ${esc(Ambito.nombre(ctx, x.q))}</small>" else ""}</td><td class=\"n\">${if (t == Cuentas.Tipo.ING) "+ " else "− "}${plata(x.m)}</td></tr>") } }
             sb.append("</tbody></table>")
         }
         sb = StringBuilder().also { trozos["montana"] = it }
@@ -439,6 +439,7 @@ object InformeFinanciero {
                     sb.append("</div>") }
                 sb.append("</div>")
             }
+            sb.append(Ambito.informeHtml(ctx, libro, { it.take(7) in meses }, plata, ::esc))   // en pareja o en familia: de quién es cada parte
             sb.append(formulaIsf(dx0?.dims))
             sb.append(h2(tx.t("queHacer")))
             if (malos.isEmpty()) sb.append("<p>${esc(tx.t("todosMeta"))}</p>")
@@ -562,7 +563,7 @@ object InformeFinanciero {
             append("<section class=\"ej\"><h2 class=\"ej-tit\">${esc(tx.ej("tit"))}<small>${esc(tx.ej("sub"))}</small></h2><div class=\"ej-cab\"><div><svg viewBox=\"0 0 120 120\" class=\"anillo\"><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#EEF1F2\" stroke-width=\"12\"/>")
             append("<circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"$nivelColor\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-dasharray=\"${L * isfV / 100} $L\" transform=\"rotate(-90 60 60)\"/>")
             append("<text x=\"60\" y=\"62\" text-anchor=\"middle\" class=\"anillo-n\">$isfV</text><text x=\"60\" y=\"82\" text-anchor=\"middle\" class=\"anillo-t\">ISF %</text></svg></div><div>")
-            append("<span class=\"nivel\" style=\"background:$nivelColor\">${esc(nivel?.let { ctx.getString(it.first) } ?: "")}</span><p>${esc(nivelDesc(ctx, r) ?: "")}</p><div class=\"kpis ej-neto\">")
+            append("<span class=\"nivel\" style=\"background:$nivelColor\">${esc(nivel?.let { Ambito.txt(ctx, it.first) } ?: "")}</span><p>${esc(nivelDesc(ctx, r) ?: "")}</p><div class=\"kpis ej-neto\">")
             append("<div class=\"kpi\"><span>${esc(tx.ej("neto"))}</span><b>${neg(Math.round(r.neto).toDouble())}</b></div><div class=\"kpi\"><span>${esc(tx.ej("periodo"))}</span><b>${esc(if (r.meses == 1) tx.ej("unMes") else tx.ej("nMeses", "n" to r.meses))}</b></div>")
             append("</div></div></div>")
             // Tus indicadores: valor, meta y estado de cada uno (las cifras mes a mes van en la página 2)
@@ -601,7 +602,7 @@ object InformeFinanciero {
         val numerado = Regex("§N§").replace(sb.toString()) { "%02d".format(++nH) }
         sb.clear(); sb.append(numerado)
         sb.append("<p class=\"nota\">${esc(tx.t("pie"))}</p></div></div></body></html>")
-        val nivelTxt = nivel?.let { ctx.getString(it.first) to (nivelDesc(ctx, r) ?: ctx.getString(it.second)) }
+        val nivelTxt = nivel?.let { Ambito.txt(ctx, it.first) to (nivelDesc(ctx, r) ?: Ambito.txt(ctx, it.second)) }
         val por = TapasInforme.Portada(tx.tapa("ascenso"), tx.tapa("infFin"), tx.tapa("tituloFin"), periodo,
             nivelTxt?.let { tx.tapa("tuNivel", "n" to it.first) } ?: tx.tapa("partida"), esc(nivelTxt?.second ?: tx.tapa("partidaTxt")),
             listOf(tx.tapa("titular") to titular.ifBlank { "—" }, tx.tapa("emitido") to fecha, tx.tapa("isf") to (r.isf?.let { "$it %" } ?: "—"), tx.tapa("patrimonio") to plata(r.neto)))

@@ -202,7 +202,7 @@ struct SaludFinVista: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(L("cu_salud")).font(.headline)
                             // La banda del Índice SuRoute (libro Cima financiera): hogar sano, alerta o alarma
-                            if r.isf != nil { Text(L(SaludFin.bandaClave(r))).font(.subheadline.weight(.semibold)).foregroundStyle(color(r)) }
+                            if r.isf != nil { Text(LB(SaludFin.bandaClave(r))).font(.subheadline.weight(.semibold)).foregroundStyle(color(r)) }
                             if r.topeAlarma { Text(IndLibro.t("bt_tope").replacingOccurrences(of: "{n}", with: "\(r.isf ?? 0)").replacingOccurrences(of: "{x}", with: r.alarmas.map { IndLibro.t("i_\($0)").lowercased() }.joined(separator: " · "))).font(.caption).foregroundStyle(Tema.tintaSuave) }
                             Text(L("cu_salud_sub", r.indicadores.filter { $0.estado == .ok }.count, r.indicadores.count)).font(.caption).foregroundStyle(Tema.tintaSuave)
                         }
@@ -221,7 +221,7 @@ struct SaludFinVista: View {
                         .accessibilityElement(children: .combine)
                         .accessibilityHint(L("asc_ayuda"))
                     }
-                } footer: { Text(L("cu_isf_escala")) }
+                } footer: { Text(LB("cu_isf_escala")) }
                 // Tu lugar en la montaña (libro Ascenso financiero): solo con los últimos 12 meses, la medición de cada trimestre
                 if r.isf != nil, !r.indLibro.isEmpty { Section(IndLibro.t("signos")) { SignosVitalesVista(r: r) } }
                 if anio == nil, r.isf != nil { Section { MontanaVista(r: r) } }

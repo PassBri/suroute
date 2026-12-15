@@ -52,7 +52,7 @@ enum InformeFin {
         }
         if isf >= 80 { return L("cu_nivel_excelente_d") }
         if isf >= 60 { return L("cu_nivel_buena_d") }
-        if isf >= 40 { return flujo < 0 ? razon() + " " + L("cu_nv_imprevisto") : L("cu_nivel_moderada_d") }
+        if isf >= 40 { return flujo < 0 ? razon() + " " + L("cu_nv_imprevisto") : LB("cu_nivel_moderada_d") }
         return razon() + " " + L("cu_nv_empieza")
     }
     /// Qué hacer con un indicador por mejorar, con las cifras de la persona y según su estado (no un consejo general).
@@ -179,7 +179,7 @@ enum InformeFin {
             s += "<div class=\"resumen\"><svg viewBox=\"0 0 120 120\" class=\"anillo\"><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#EEF1F2\" stroke-width=\"12\"/>"
             s += "<circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"\(nivelColor)\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-dasharray=\"\(f1(Lg * Double(r.isf ?? 0) / 100)) \(f1(Lg))\" transform=\"rotate(-90 60 60)\"/>"
             s += "<text x=\"60\" y=\"62\" text-anchor=\"middle\" class=\"anillo-n\">\(r.isf.map(String.init) ?? "—")</text><text x=\"60\" y=\"82\" text-anchor=\"middle\" class=\"anillo-t\">ISF %</text></svg><div>"
-            if let nivel { s += "<span class=\"nivel\" style=\"background:\(nivelColor)\">\(esc(L(nivel)))</span><p style=\"margin:8px 0 0\">\(esc(nivelDesc(r) ?? L(nivel + "_d")))</p>" } else { s += "<p class=\"sub\">\(esc(t("anota")))</p>" }
+            if let nivel { s += "<span class=\"nivel\" style=\"background:\(nivelColor)\">\(esc(LB(nivel)))</span><p style=\"margin:8px 0 0\">\(esc(nivelDesc(r) ?? LB(nivel + "_d")))</p>" } else { s += "<p class=\"sub\">\(esc(t("anota")))</p>" }
             s += "<div class=\"kpis\"><div class=\"kpi\"><span>\(esc(t("ingresos")))</span><b>\(Plata.texto(r.ing))</b></div><div class=\"kpi\"><span>\(esc(t("egresos")))</span><b>\(Plata.texto(r.egresos))</b></div>"
             s += "<div class=\"kpi\"><span>\(esc(t("flujo")))</span><b>\(neg(r.ing - r.egresos))</b></div><div class=\"kpi\"><span>\(esc(t("neto")))</span><b>\(neg(r.neto))</b></div></div></div></div>"
             var claves: [String] = []
@@ -264,7 +264,7 @@ enum InformeFin {
                 s += tabla([t("cDia"), t("ingresos"), t("cGastos"), t("cAhorro"), t("cInversion"), t("cDar"), t("cDisp")], filas, "meses")
                 s += "<h3 class=\"sub-h\">\(esc(t("cadaMov")))</h3><table class=\"movs-dia\"><thead><tr><th>\(esc(t("cDia")))</th><th>\(esc(t("cTipo")))</th><th>\(esc(t("cBolsillo")))</th><th>\(esc(t("concepto")))</th><th class=\"n\">\(esc(t("cMonto")))</th></tr></thead><tbody>"
                 for f in ds { for m in Movs.del(f) { let tt = TipoMov(rawValue: m.t) ?? .gas
-                    s += "<tr><th>\(Int(f.suffix(2)) ?? 0)</th><td>\(esc(tt.nombre))</td><td>\(esc(tt.nombreCat(m.c)))</td><td>\(esc(m.n))\(m.d.t("fx").isEmpty ? "" : " <small class=\"sub\">· \(esc(t("fijoTag")))</small>")</td><td class=\"n\">\(tt == .ing ? "+ " : "− ")\(Plata.texto(m.m))</td></tr>" } }
+                    s += "<tr><th>\(Int(f.suffix(2)) ?? 0)</th><td>\(esc(tt.nombre))</td><td>\(esc(tt.nombreCat(m.c)))</td><td>\(esc(m.n))\(m.d.t("fx").isEmpty ? "" : " <small class=\"sub\">· \(esc(t("fijoTag")))</small>")\(Ambito.personas().isEmpty ? "" : " <small class=\"sub\">· \(esc(Ambito.nombre(m.q)))</small>")</td><td class=\"n\">\(tt == .ing ? "+ " : "− ")\(Plata.texto(m.m))</td></tr>" } }
                 s += "</tbody></table>"
             }
         }
@@ -287,9 +287,9 @@ enum InformeFin {
             guard let isf = r.isf else { return "" }
             let m = IndLibro.t
             func sem(_ c: String?) -> String { c.map { "<span class=\"sem sem-\($0)\">\(esc(m("sem_\($0)")))</span>" } ?? "—" }
-            let banda = L(SaludFin.bandaClave(r)), validos = r.indLibro.filter { $0.color != nil }
+            let banda = LB(SaludFin.bandaClave(r)), validos = r.indLibro.filter { $0.color != nil }
             var x = "<h3 class=\"sub-h\">\(esc(m("isfLibT").replacingOccurrences(of: "{n}", with: "\(isf)").replacingOccurrences(of: "{b}", with: banda)))</h3>"
-            x += "<p class=\"isf-f\">\(esc(m("isfLibF").replacingOccurrences(of: "{p}", with: Plata.texto(r.ingPrudente.rounded()))))"
+            x += "<p class=\"isf-f\">\(esc(Ambito.txt(m("isfLibF")).replacingOccurrences(of: "{p}", with: Plata.texto(r.ingPrudente.rounded()))))"
             if validos.count < 10 { x += " " + esc(m("isfLibParcial").replacingOccurrences(of: "{n}", with: "\(validos.count)")) }
             x += "</p>"
             x += tabla([ej("colInd"), m("colFormula"), m("colValor"), m("colSem"), ej("colPts")],
@@ -337,6 +337,7 @@ enum InformeFin {
                 }
                 s += "</div>"
             }
+            s += Ambito.informeHtml { meses.contains(String($0.prefix(7))) }   // en pareja o en familia: de quién es cada parte
             s += formulaIsf()
             s += h2(t("queHacer"))
             if malos.isEmpty { s += "<p>\(esc(t("todosMeta")))</p>" }
@@ -458,7 +459,7 @@ enum InformeFin {
             ejecutivo += "<section class=\"ej\"><h2 class=\"ej-tit\">\(esc(ej("tit")))<small>\(esc(ej("sub")))</small></h2><div class=\"ej-cab\"><div><svg viewBox=\"0 0 120 120\" class=\"anillo\"><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"#EEF1F2\" stroke-width=\"12\"/>"
             ejecutivo += "<circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"\(nivelColor)\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-dasharray=\"\(f1(Lg * Double(isf) / 100)) \(f1(Lg))\" transform=\"rotate(-90 60 60)\"/>"
             ejecutivo += "<text x=\"60\" y=\"62\" text-anchor=\"middle\" class=\"anillo-n\">\(isf)</text><text x=\"60\" y=\"82\" text-anchor=\"middle\" class=\"anillo-t\">ISF %</text></svg></div><div>"
-            ejecutivo += "<span class=\"nivel\" style=\"background:\(nivelColor)\">\(esc(L(nivel)))</span><p>\(esc(nivelDesc(r) ?? ""))</p><div class=\"kpis ej-neto\">"
+            ejecutivo += "<span class=\"nivel\" style=\"background:\(nivelColor)\">\(esc(LB(nivel)))</span><p>\(esc(nivelDesc(r) ?? ""))</p><div class=\"kpis ej-neto\">"
             let nm = Int(m)
             ejecutivo += "<div class=\"kpi\"><span>\(esc(ej("neto")))</span><b>\(neg(r.neto.rounded()))</b></div><div class=\"kpi\"><span>\(esc(ej("periodo")))</span><b>\(esc(nm == 1 ? ej("unMes") : ej("nMeses", ["n": nm])))</b></div>"
             ejecutivo += "</div></div></div>"
@@ -623,7 +624,7 @@ enum InformeFin {
         let periodo = meses.flatMap { $0.isEmpty ? nil : $0.sorted() }.map { s in s.count == 1 ? nomMes(s[0]) : "\(nomMes(s.first!)) – \(nomMes(s.last!)) · " + t("mesesN", ["n": s.count]) } ?? anio.map { t("anio", ["a": $0]) } ?? t("ultimos12")
         let T = TapasInforme.self
         let p = TapasInforme.Portada(lado: T.t("ascenso"), sobre: T.t("infFin"), titulo: T.t("tituloFin"), anio: periodo,
-            citaTit: nivel.map { T.t("tuNivel", ["n": L($0)]) } ?? T.t("partida"), cita: esc(nivelDesc(r) ?? nivel.map { L($0 + "_d") } ?? T.t("partidaTxt")),
+            citaTit: nivel.map { T.t("tuNivel", ["n": LB($0)]) } ?? T.t("partida"), cita: esc(nivelDesc(r) ?? nivel.map { LB($0 + "_d") } ?? T.t("partidaTxt")),
             ficha: [(T.t("titular"), pf.nombre.isEmpty ? "—" : pf.nombre), (T.t("emitido"), T.hoyLargo), (T.t("isf"), r.isf.map { "\($0) %" } ?? "—"), (T.t("patrimonio"), Plata.texto(r.neto))])
         return await T.pdf(T.conFirmas(html(anio: anio, secs: secs, meses: meses), sec: "fin", doc: "\(t("titulo")) · \(periodo)", acento: "#1D4535"), nombre: "SuRoute-analisis-financiero.pdf", tema: .verde,
                            cab: ("SuRoute · \(T.t("ascenso")) · \(periodo)", t("titulo")), portada: p, contra: T.contraFin("msjFin"))

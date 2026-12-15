@@ -1,0 +1,53 @@
+{
+"t": "De quem são estas finanças?",
+"d": "Leve suas contas sozinho, em casal ou em família.",
+"modos": [
+"Só eu",
+"Em casal",
+"Em família"
+],
+"modosD": [
+"Suas contas pessoais.",
+"Uma pessoa anota pelos dois e marca de quem é cada entrada ou gasto.",
+"Uma pessoa anota por todos: o casal, os filhos e quem contribui ou gasta em casa."
+],
+"yo": "Eu",
+"hogar": "De todos",
+"quien": "De quem?",
+"miembrosT": "Quem está nestas contas",
+"miembrosD": "Escreva o nome de cada pessoa. Você já está.",
+"nombre": "Nome (por exemplo, Ana)",
+"agregar": "Adicionar",
+"quitar": "Remover {n}",
+"pareja1": "Em casal se leva mais uma pessoa.",
+"repartoT": "Este mês, por pessoa",
+"repartoD": "O que entrou e saiu em nome de cada um. O marcado «De todos» é compartilhado.",
+"entro": "Entrou",
+"salio": "Saiu",
+"sinMovs": "Ainda não há movimentos este mês.",
+"nota": "Sua saúde financeira, o diagnóstico e o relatório são calculados sobre o total de todos.",
+"resumen": [
+"Só eu",
+"Em casal: {n}",
+"Em família: {n}"
+],
+"informe": [
+"",
+"Contas em casal: {n}. Os indicadores são calculados sobre o total dos dois.",
+"Contas em família: {n}. Os indicadores são calculados sobre o total de todos."
+],
+"pares": [
+[
+"Lar saudável",
+"Finanças saudáveis"
+],
+[
+"lar saudável",
+"finanças saudáveis"
+],
+[
+"seu lar ainda tem margem",
+"suas finanças ainda têm margem"
+]
+]
+}

@@ -3,6 +3,7 @@ package com.rutaalacima.app.ui.finanzas
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MonitorHeart
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
+import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Balance
@@ -191,7 +192,7 @@ fun FasesFinPantalla(libro: Libro, plata: (Double) -> String, vm: CuentasViewMod
 
 /** Las herramientas de cada fase (igual que la web, 68-fases-fin.js): la primera es la principal de la fase. */
 private fun herramientas(i: Int): List<Triple<Int, ImageVector, NivelCuentas>> = when (i) {
-    0 -> listOf(Triple(R.string.ff_b_diag, Icons.Filled.MonitorHeart, NivelCuentas.SaludN(null)), Triple(R.string.intel_titulo, Icons.Filled.School, NivelCuentas.IntelN))
+    0 -> listOf(Triple(R.string.ff_b_diag, Icons.Filled.MonitorHeart, NivelCuentas.SaludN(null)), Triple(R.string.intel_titulo, Icons.Filled.School, NivelCuentas.IntelN), Triple(R.string.amb_titulo, Icons.Filled.People, NivelCuentas.AmbitoN))
     1 -> listOf(Triple(R.string.tpl_titulo, Icons.Filled.Balance, NivelCuentas.TopesN), Triple(R.string.mf_titulo, Icons.Filled.Savings, NivelCuentas.MetasN),
         Triple(R.string.ff_h_presupuesto, Icons.Filled.CalendarMonth, NivelCuentas.Mes(java.time.YearMonth.now())), Triple(R.string.fb_fijos, Icons.Filled.Repeat, NivelCuentas.FijosN),
         Triple(R.string.fuga_titulo, Icons.Filled.Search, NivelCuentas.FugasN), Triple(R.string.escudo_titulo, Icons.Filled.Shield, NivelCuentas.EscudoN))
@@ -205,9 +206,9 @@ private fun herramientas(i: Int): List<Triple<Int, ImageVector, NivelCuentas>> =
 
 @Composable
 private fun evidencia(i: Int, e: FasesFin.Evidencia, plata: (Double) -> String, cicloNuevo: Boolean): String = when (i) {
-    0 -> if (e.isf != null && e.nivel != null) stringResource(R.string.ff_e_isf, e.isf, stringResource(when (e.nivel) {
+    0 -> if (e.isf != null && e.nivel != null) stringResource(R.string.ff_e_isf, e.isf, Ambito.txt(LocalContext.current, stringResource(when (e.nivel) {
         Salud.Nivel.EXCELENTE -> R.string.cu_nivel_excelente; Salud.Nivel.BUENA -> R.string.cu_nivel_buena
-        Salud.Nivel.MODERADA -> R.string.cu_nivel_moderada; Salud.Nivel.RIESGO -> R.string.cu_nivel_riesgo })) else stringResource(R.string.ff_e_isf_no)
+        Salud.Nivel.MODERADA -> R.string.cu_nivel_moderada; Salud.Nivel.RIESGO -> R.string.cu_nivel_riesgo }))) else stringResource(R.string.ff_e_isf_no)
     1 -> if (e.ok) stringResource(R.string.ff_e_prep, e.topes, e.metas) else stringResource(if (cicloNuevo) R.string.ff_e_prep_ciclo else R.string.ff_e_prep_no)
     2 -> if (e.ok) stringResource(R.string.ff_e_trav, e.meses) else stringResource(R.string.ff_e_trav, e.meses) + " " + stringResource(R.string.ff_e_trav_no)
     3 -> if (e.ok) listOfNotNull(
@@ -221,7 +222,7 @@ private fun evidencia(i: Int, e: FasesFin.Evidencia, plata: (Double) -> String, 
 
 /** La fase de cada herramienta (igual que la web, 72-cinta-fases.js). */
 fun faseDe(n: NivelCuentas): Int? = when (n) {
-    is NivelCuentas.SaludN, NivelCuentas.IntelN -> 0
+    is NivelCuentas.SaludN, NivelCuentas.IntelN, NivelCuentas.AmbitoN -> 0
     NivelCuentas.FugasN, NivelCuentas.EscudoN, NivelCuentas.TopesN, NivelCuentas.MetasN, NivelCuentas.FijosN, is NivelCuentas.Mes -> 1
     NivelCuentas.EsperaN, is NivelCuentas.Dia -> 2
     NivelCuentas.DeudasN, NivelCuentas.Plan90N, NivelCuentas.PatrimonioN, NivelCuentas.IngresosN, NivelCuentas.InvertirN -> 3

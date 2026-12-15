@@ -1,0 +1,53 @@
+{
+"t": "Whose finances are these?",
+"d": "Keep your accounts on your own, as a couple or as a family.",
+"modos": [
+"Just me",
+"As a couple",
+"As a family"
+],
+"modosD": [
+"Your personal accounts.",
+"One person records for both and marks whose each income or expense is.",
+"One person records for everyone: your partner, the children and anyone who adds to or spends at home."
+],
+"yo": "Me",
+"hogar": "Everyone's",
+"quien": "Whose?",
+"miembrosT": "Who is in these accounts",
+"miembrosD": "Write each person's name. You're already in.",
+"nombre": "Name (for example, Ana)",
+"agregar": "Add",
+"quitar": "Remove {n}",
+"pareja1": "A couple adds one more person.",
+"repartoT": "This month, by person",
+"repartoD": "What came in and went out under each name. Anything marked «Everyone's» is shared.",
+"entro": "In",
+"salio": "Out",
+"sinMovs": "No entries yet this month.",
+"nota": "Your financial health, the diagnosis and the report are calculated on everyone's total.",
+"resumen": [
+"Just me",
+"As a couple: {n}",
+"As a family: {n}"
+],
+"informe": [
+"",
+"Couple's accounts: {n}. The indicators are calculated on the total of both.",
+"Family accounts: {n}. The indicators are calculated on everyone's total."
+],
+"pares": [
+[
+"Healthy household",
+"Healthy finances"
+],
+[
+"healthy household",
+"healthy finances"
+],
+[
+"your household still has room",
+"your finances still have room"
+]
+]
+}

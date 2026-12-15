@@ -185,7 +185,7 @@ ACC.fbResMes = (_, d) => { const s = fbResMes(fbDatos()), [a, m] = s.ym.split("-
  * Las herramientas del riel agrupadas por las 7 fases del Viaje Transformativo (igual que en las apps): cada fase con su
  * número y su color, y la fase en la que va la persona resaltada. Así se sigue el método en todo el módulo.
  */
-const FB_FASES = [["Orientación", ["salud", "intel"]], ["Preparación", ["topes", "fijos", "metasfin", "fugas", "escudo"]], ["Travesía", ["HOY", "espera"]],
+const FB_FASES = [["Orientación", ["salud", "intel", "ambito"]], ["Preparación", ["topes", "fijos", "metasfin", "fugas", "escudo"]], ["Travesía", ["HOY", "espera"]],
   ["Ascenso", ["deudas", "plan90", "patrimonio", "ingresos", "invertir"]], ["Culminación", ["hitos"]], ["Contemplación", ["grafica"]], ["Descenso", ["fases"]]];
 function fbFases(v, ATJ, btn) {
   const actual = window.fasesFin ? fasesFin().actual : -1, hoyS = `d:${iso(hoyFecha())}`;
@@ -199,7 +199,7 @@ function fbBarra() {
   const v = String(estado.sel || ""), arriba = fbArriba(), datos = fbDatos();
   const ATAJOS = [["b", "plata", "Balance general"], ["fijos", "repetir", "Mis cuentas fijas"], ["deudas", "deuda", "Deudas"], ["metasfin", "alcancia", "Metas financieras"], ["hitos", "bandera", "Mis hitos"], ["negocio", "bolsa", "Mi negocio"],
     ["salud", "salud", "Salud financiera"], ["grafica", "grafica", "Gráfica del ascenso"], ["patrimonio", "flechasVert", "Activos y pasivos"],
-    ["intel", "aprende", "Inteligencia financiera"], ["escudo", "escudo", "Escudo de protección"], ["ingresos", "crecer", "Tu camino de ingresos"], ["invertir", "grafica", "Inversiones accesibles"], ["fugas", "buscar", "Detector de fugas"], ["topes", "balanza", "Topes del mes"], [`d:${iso(hoyFecha())}`, "mas", "Anotar hoy"], ["espera", "reloj", "Lista de espera"], ["plan90", "ruta", "Plan de 90 días"], ["fases", "cumbre", "Tu expedición financiera"]];
+    ["intel", "aprende", "Inteligencia financiera"], ["ambito", "personas", "¿De quién son estas finanzas?"], ["escudo", "escudo", "Escudo de protección"], ["ingresos", "crecer", "Tu camino de ingresos"], ["invertir", "grafica", "Inversiones accesibles"], ["fugas", "buscar", "Detector de fugas"], ["topes", "balanza", "Topes del mes"], [`d:${iso(hoyFecha())}`, "mas", "Anotar hoy"], ["espera", "reloj", "Lista de espera"], ["plan90", "ruta", "Plan de 90 días"], ["fases", "cumbre", "Tu expedición financiera"]];
   const donde = l.d ? `${l.d} ${MES_CORTO[l.m - 1]} ${l.a}` : l.m ? `${mayus(MESES[l.m - 1])} ${l.a}` : l.a ? String(l.a) : ATAJOS.find(x => x[0] === v)?.[2] || "Ascenso financiero";
   let meses = "";
   for (let k = 1; k <= 12; k++) {

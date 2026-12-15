@@ -75,6 +75,10 @@ targets:
       - path: ../app/src/main/assets/invertir
         type: folder
         buildPhase: resources
+      # ¿De quién son estas finanzas? (solo yo, en pareja o en familia) en 12 idiomas (los mismos de Android)
+      - path: ../app/src/main/assets/ambito
+        type: folder
+        buildPhase: resources
     configFiles:
       Debug: Config/SuRoute.xcconfig
       Release: Config/SuRoute.xcconfig

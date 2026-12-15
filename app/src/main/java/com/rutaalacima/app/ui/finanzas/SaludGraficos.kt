@@ -1,6 +1,7 @@
 package com.rutaalacima.app.ui.finanzas
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -160,7 +161,7 @@ fun EscalaIsf(isf: Int, banda: String? = null) {
             Column(Modifier.weight((b - a).toFloat()), horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp))
                     .background(if (aqui) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest))
-                Text(stringResource(n), style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp), textAlign = TextAlign.Center,
+                Text(Ambito.txt(LocalContext.current, stringResource(n)), style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp), textAlign = TextAlign.Center,
                     fontWeight = if (aqui) FontWeight.SemiBold else FontWeight.Normal,
                     color = if (aqui) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 3.dp))
             }
@@ -366,10 +367,10 @@ fun LineaMeses(anio: Int?, libro: Libro) {
 @Composable
 fun SaludAcceso(r: Salud.Resultado, anio: Int?, onAbrir: () -> Unit) {
     val isf = r.isf ?: return
-    val nivel = stringResource(when (r.nivel!!) {
+    val nivel = Ambito.txt(LocalContext.current, stringResource(when (r.nivel!!) {
         Salud.Nivel.EXCELENTE -> R.string.cu_nivel_excelente; Salud.Nivel.BUENA -> R.string.cu_nivel_buena
         Salud.Nivel.MODERADA -> R.string.cu_nivel_moderada; Salud.Nivel.RIESGO -> R.string.cu_nivel_riesgo
-    })
+    }))
     val conEstado = r.indicadores.filter { it.estado != Salud.Estado.NA }
     RutaCard(onClick = onAbrir) {
         Row(verticalAlignment = Alignment.CenterVertically) {

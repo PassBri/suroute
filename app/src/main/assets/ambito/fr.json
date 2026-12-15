@@ -1,0 +1,53 @@
+{
+"t": "À qui sont ces finances ?",
+"d": "Tiens tes comptes seul, en couple ou en famille.",
+"modos": [
+"Moi seul",
+"En couple",
+"En famille"
+],
+"modosD": [
+"Tes comptes personnels.",
+"Une personne note pour les deux et indique à qui est chaque revenu ou dépense.",
+"Une personne note pour tous : le couple, les enfants et ceux qui apportent ou dépensent à la maison."
+],
+"yo": "Moi",
+"hogar": "À tous",
+"quien": "À qui ?",
+"miembrosT": "Qui est dans ces comptes",
+"miembrosD": "Écris le prénom de chaque personne. Tu y es déjà.",
+"nombre": "Prénom (par exemple, Ana)",
+"agregar": "Ajouter",
+"quitar": "Retirer {n}",
+"pareja1": "En couple, on ajoute une personne.",
+"repartoT": "Ce mois-ci, par personne",
+"repartoD": "Ce qui est entré et sorti au nom de chacun. Ce qui est marqué « À tous » est partagé.",
+"entro": "Entré",
+"salio": "Sorti",
+"sinMovs": "Pas encore de mouvements ce mois-ci.",
+"nota": "Ta santé financière, le diagnostic et le rapport se calculent sur le total de tous.",
+"resumen": [
+"Moi seul",
+"En couple : {n}",
+"En famille : {n}"
+],
+"informe": [
+"",
+"Comptes en couple : {n}. Les indicateurs se calculent sur le total des deux.",
+"Comptes en famille : {n}. Les indicateurs se calculent sur le total de tous."
+],
+"pares": [
+[
+"Foyer sain",
+"Finances saines"
+],
+[
+"foyer sain",
+"finances saines"
+],
+[
+"ton foyer a encore la marge",
+"tes finances ont encore la marge"
+]
+]
+}

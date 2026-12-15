@@ -32,7 +32,9 @@ object Cuentas {
                    /** De un pago de deuda: lo que fue a capital (baja el saldo) y si fue abono a capital ("plazo", "cuota" o "total"). */
                    val cap: Double? = null, val ab: String? = null,
                    /** La meta financiera a la que va este ahorro (MetasFin). */
-                   val meta: String? = null) {
+                   val meta: String? = null,
+                   /** De quién es (cuentas en pareja o en familia, ver Ambito): "yo", el id de una persona o null = de todos. */
+                   val q: String? = null) {
         /** Si viene del control financiero de antes: el campo de la agenda ("ingresos"…). */
         @kotlinx.serialization.Transient var agenda: String? = null
         /** Si es un fijo del mes que aún no se ha cambiado a mano (fx = el fijo; ver Fijos). */

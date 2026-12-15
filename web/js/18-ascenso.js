@@ -96,8 +96,8 @@ function guardarOrdenDia(f, ids) {
   responder(ASC.WB, claveOrden(f), JSON.stringify(ids.map(id => por.get(id)).filter(Boolean).map(llaveOrden)));
 }
 function guardarMovs(f, xs) {
-  const l = xs.filter(x => !x.ag && !x.virtual).map(({ id, t, m, c, n, r, d, fx, cap, ab, meta }) => ({ id, t, m: Math.round(Number(m) * 100) / 100, c, n: String(n || "").slice(0, 120), ...(r?.length ? { r } : {}), ...(d ? { d } : {}), ...(fx ? { fx } : {}),
-    ...(cap != null ? { cap: Math.round(Number(cap) * 100) / 100 } : {}), ...(ab ? { ab } : {}), ...(meta ? { meta } : {}) }));   // meta: la meta financiera a la que va; cap: lo que bajó la deuda; ab: abono a capital
+  const l = xs.filter(x => !x.ag && !x.virtual).map(({ id, t, m, c, n, r, d, fx, cap, ab, meta, q }) => ({ id, t, m: Math.round(Number(m) * 100) / 100, c, n: String(n || "").slice(0, 120), ...(r?.length ? { r } : {}), ...(d ? { d } : {}), ...(fx ? { fx } : {}),
+    ...(cap != null ? { cap: Math.round(Number(cap) * 100) / 100 } : {}), ...(ab ? { ab } : {}), ...(meta ? { meta } : {}), ...(q ? { q } : {}) }));   // q: de quién es (Solo yo, en pareja o en familia); meta: la meta financiera a la que va; cap: lo que bajó la deuda; ab: abono a capital
   return responder(ASC.WB, claveMov(f), l.length ? JSON.stringify(l) : "");
 }
 const catDe = (t, c) => (window.categorias ? categorias(t, true) : ASC.CAT[t] || []).find(x => x[0] === normCat(t, c)) || ASC.CAT[t]?.at(-1);
@@ -448,6 +448,7 @@ const dispHasta = f => sumar(diasConMovs().filter(d => d.startsWith(f.slice(0, 7
 DET["finanzas.d"] = f => {
   if (window.finBloqueado?.()) return pantallaBloqueo();
   const d = deIso(f), a = d.getFullYear(), m = d.getMonth() + 1, ym = ymDe(a, m), movs = movsDe(f), s = sumar(movs), mes = totalesDe(ym + "-");
+  const quienes = window.ambitoPersonas ? ambitoPersonas() : [];   // en pareja o en familia: ¿de quién es cada movimiento?
   const tipo = estado.ascTipo || "gas", deudasLista = window.deudasDatos ? deudasDatos().lista : [], metasLista = window.metasFinDatos ? metasFinDatos() : [];
   // Las metas a las que puede ir un movimiento: ahorro → ahorrar, inversión → invertir, Dar → dar, un gasto en Deudas → pagar una deuda
   const claseMov = x => x.t === "aho" ? "aho" : x.t === "inv" ? "inv" : x.t === "gen" ? "gen" : x.t === "ing" ? "gan" : x.t === "gas" && (x.c === "deudas" || x.d) ? "deu" : "";
@@ -462,13 +463,14 @@ DET["finanzas.d"] = f => {
           <label class="campo"><span>Monto</span><input name="monto" inputmode="decimal" autocomplete="off" placeholder="${plata(0)}" required aria-label="Monto"></label>
           <label class="campo"><span>Bolsillo <button type="button" class="enlace" data-acc="ascCrearCat" data-arg="${tipo}">+ Nuevo</button></span><select name="cat" data-acc-change="ascCatElegida">${opc(tipo)}</select></label>
           <label class="campo"><span>Concepto</span><input name="texto" maxlength="120" autocomplete="off" list="conceptosBol" placeholder="${{ ing: "Pago de la quincena", gas: "Mercado de la semana", aho: "Aporte al fondo", inv: "Curso de finanzas", gen: "Mercado para la señora Rosa" }[tipo]}"></label>
+          ${quienes.length ? `<label class="campo asc-quien"><span>${esc(window.AMBITO?.quien || "¿De quién?")}</span><select name="quien" data-acc-change="ascQuienNuevo">${ambitoOpciones(estado.ascQuien)}</select></label>` : ""}
           <label class="asc-repite rep-tog" title="Se repite cada mes el día ${d.getDate()} (arriendo, salario, internet…)"><input type="checkbox" name="repite" aria-label="Se repite cada mes el día ${d.getDate()}">${ic("repetir")}<span class="rep-txt">Cada mes</span></label>
           <button class="btn lleno asc-agregar" type="submit" aria-label="Agregar">${ic("mas")}<span>Agregar</span></button>
         </div><datalist id="conceptosBol">${sugeridos.map(x => `<option value="${esc(x)}"></option>`).join("")}</datalist></form>
       <div class="asc-tabla"><table class="asc-movs"><thead><tr><th class="asa-col"><span class="oculto">Ordenar</span></th><th>Bolso</th><th>Bolsillo</th><th>Concepto</th><th class="num">Monto</th><th class="cada-mes" title="Se repite cada mes">${ic("repetir")}<span class="oculto">Se repite cada mes</span></th><th><span class="oculto">Recibos y quitar</span></th></tr></thead><tbody>
         ${movs.length ? movs.map(x => `<tr class="t-${x.t}${x.prog ? " prog" : ""}" data-mov="${esc(x.id)}"><td class="asa-col">${movs.length > 1 ? `<button type="button" class="asc-asa" data-mover-mov="${esc(x.id)}" data-dia="${f}" aria-label="Arrastrar para cambiar el orden (o usa las flechas)" title="Arrastrar para cambiar el orden">${ic("arrastrar")}</button>` : ""}</td><td><span class="pildora t-${x.t}">${ASC.TIPOS.find(y => y[0] === x.t)[2]}</span></td>
           <td><select data-acc-change="ascCat" data-arg="${f}|${x.id}" aria-label="Bolsillo">${[...categorias(x.t), ...(categorias(x.t).some(y => y[0] === x.c) ? [] : [catDe(x.t, x.c)])].map(([c, n]) => `<option value="${c}" ${c === x.c ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></td>
-          <td><input value="${esc(x.n || "")}" data-acc-change="ascNota" data-arg="${f}|${x.id}" maxlength="120" placeholder="Concepto" aria-label="Concepto">${x.t === "gas" && (x.c === "deudas" || x.d) && !x.ag && deudasLista.length ? `<select class="paga-deuda${x.d ? "" : " sin"}" data-acc-change="ascDeudaDe" data-arg="${f}|${x.id}" aria-label="Deuda que paga"><option value="">¿Qué deuda paga?</option>${deudasLista.map(y => `<option value="${y.id}" ${x.d === y.id ? "selected" : ""}>Paga: ${esc(y.nombre)}</option>`).join("")}</select>` : ""}${!x.ag && metasDe(x).length ? `<select class="paga-deuda${x.meta ? "" : " sin"}" data-acc-change="ascMetaDe" data-arg="${f}|${x.id}" aria-label="Meta financiera"><option value="">¿Para qué meta?</option>${metasDe(x).map(y => `<option value="${y.id}" ${x.meta === y.id ? "selected" : ""}>Meta: ${esc(y.nombre)}</option>`).join("")}</select>` : ""}</td>
+          <td><input value="${esc(x.n || "")}" data-acc-change="ascNota" data-arg="${f}|${x.id}" maxlength="120" placeholder="Concepto" aria-label="Concepto">${x.t === "gas" && (x.c === "deudas" || x.d) && !x.ag && deudasLista.length ? `<select class="paga-deuda${x.d ? "" : " sin"}" data-acc-change="ascDeudaDe" data-arg="${f}|${x.id}" aria-label="Deuda que paga"><option value="">¿Qué deuda paga?</option>${deudasLista.map(y => `<option value="${y.id}" ${x.d === y.id ? "selected" : ""}>Paga: ${esc(y.nombre)}</option>`).join("")}</select>` : ""}${!x.ag && metasDe(x).length ? `<select class="paga-deuda${x.meta ? "" : " sin"}" data-acc-change="ascMetaDe" data-arg="${f}|${x.id}" aria-label="Meta financiera"><option value="">¿Para qué meta?</option>${metasDe(x).map(y => `<option value="${y.id}" ${x.meta === y.id ? "selected" : ""}>Meta: ${esc(y.nombre)}</option>`).join("")}</select>` : ""}${quienes.length && !x.ag ? `<select class="paga-deuda quien${x.q ? "" : " sin"}" data-acc-change="ascQuien" data-arg="${f}|${x.id}" aria-label="${esc(window.AMBITO?.quien || "¿De quién?")}">${ambitoOpciones(x.q)}</select>` : ""}</td>
           <td class="num"> <input class="num" inputmode="decimal" value="${esc(numAsc(x.m))}" data-acc-change="ascMonto" data-arg="${f}|${x.id}" aria-label="Monto"></td>
           <td class="cada-mes">${x.ag ? "" : `<label class="rep-tog" title="${x.prog ? "Programado: cuenta el día que llegue" : `Se repite cada mes el día ${d.getDate()}`}"><input type="checkbox" ${x.fx ? "checked" : ""} data-acc-change="ascRepite" data-arg="${f}|${x.id}" aria-label="Se repite cada mes el día ${d.getDate()}${x.prog ? " · programado: cuenta el día que llegue" : ""}">${ic("repetir")}</label>`}</td>
           <td class="acc-mov">${x.ag ? "" : `<button class="rb${x.r?.length ? " con" : ""}" data-acc="ascRecibos" data-arg="${f}|${x.id}" aria-label="Recibos (${x.r?.length || 0})" title="Recibos">${ic("adjunto")}${x.r?.length ? `<small>${x.r.length}</small>` : ""}</button>`}${`<button class="rb" data-acc="ascDuplicar" data-arg="${f}|${x.id}" aria-label="Duplicar al mes siguiente" title="Duplicar al mes siguiente">${ic("copiar")}</button>`}<button class="rb" data-acc="ascBorrar" data-arg="${f}|${x.id}" aria-label="Quitar este movimiento">${ic("borrar")}</button></td></tr>`).join("")
@@ -501,6 +503,7 @@ LISTAS.finanzas = () => {
     h += item("espera", av(ic("bolsa"), "var(--oro)"), "Lista de espera", "", es.listas ? `${es.listas} ${es.listas === 1 ? "lista" : "listas"} para decidir` : es.vivas.length ? `${es.vivas.length} en espera` : "Antes de comprar por impulso, espera"); }
   if (window.fugasFin) { const fg = fugasFin(); if (fg.meses) h += item("fugas", av(ic("buscar"), "var(--oro)"), "Detector de fugas", "", fg.mensual > 0 ? `Fugas: ${plata(Math.round(fg.mensual))} al mes` : "Sin fugas a la vista"); }
   if (window.fasesFin) { const ff = fasesFin(); h += item("fases", av(ic("bandera"), "var(--ok)"), "Tu expedición financiera", "", `Ciclo ${ff.ciclo} · fase ${ff.actual + 1} de 7: ${["Orientación", "Preparación", "Travesía", "Ascenso", "Culminación", "Contemplación", "Descenso"][ff.actual]}`); }
+  if (window.ambitoResumen) h += item("ambito", av(ic("personas"), "var(--ok)"), window.AMBITO?.t || "¿De quién son estas finanzas?", "", ambitoResumen());
   if (window.ingresosResumen) h += item("ingresos", av(ic("crecer"), "var(--oro)"), "Tu camino de ingresos", "", ingresosResumen());
   if (window.invertirResumen) h += item("invertir", av(ic("grafica"), "var(--oro)"), "Inversiones accesibles", "", invertirResumen());
   if (window.escudoResumen) h += item("escudo", av(ic("escudo"), "var(--oro)"), "Escudo de protección", "", escudoResumen());
@@ -631,11 +634,11 @@ window.FORMULARIOS = Object.assign(window.FORMULARIOS || {}, {
   ascMov(form, datos, texto) {
     const f = form.dataset.arg, m = Math.abs(montoFin(datos.get("monto")));
     if (!m) { toast("Escribe el monto"); form.querySelector('[name="monto"]').focus(); return; }
-    const t = estado.ascTipo || "gas";
+    const t = estado.ascTipo || "gas", q = window.ambitoPersonal?.() === false ? String(datos.get("quien") || "") : "";
     if (datos.get("repite")) {                          // fijo: aparece solo cada mes en este día
-      const l = fijosDatos(); l.push({ id: "f" + nuevoId(), t, m, c: datos.get("cat") || "otro", n: texto, dia: Number(f.slice(8)), desde: f.slice(0, 7), hasta: "", saltar: [] });
+      const l = fijosDatos(); l.push({ id: "f" + nuevoId(), t, m, c: datos.get("cat") || "otro", n: texto, dia: Number(f.slice(8)), desde: f.slice(0, 7), hasta: "", saltar: [], ...(q ? { q } : {}) });
       guardarFijos(l); form.reset(); toast(`Quedó fijo: ${plata(m)} cada mes el día ${Number(f.slice(8))}`);
-    } else { guardarMovs(f, [...movsGuardados(f), { id: "m" + nuevoId(), t, m, c: datos.get("cat") || "otro", n: texto }]);
+    } else { guardarMovs(f, [...movsGuardados(f), { id: "m" + nuevoId(), t, m, c: datos.get("cat") || "otro", n: texto, ...(q ? { q } : {}) }]);
       form.reset(); toast(window.meAlcanza?.(f.slice(0, 7), t, datos.get("cat") || "otro") || `${ASC.TIPOS.find(y => y[0] === t)[2]} de ${plata(m)} anotado`); }
     setTimeout(() => document.querySelector('.asc-nuevo [name="monto"]')?.focus(), 50);
   },

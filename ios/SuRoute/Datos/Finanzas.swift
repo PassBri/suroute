@@ -150,6 +150,8 @@ struct Mov: Identifiable, Hashable {
     /// Los bolsillos de antes que se unieron en uno nuevo pasan solos a su bolsillo (igual que la web y Android).
     var c: String { TipoMov.norm(d.t("t"), d.t("c")) }
     var n: String { d.t("n") }
+    /// De quién es (cuentas en pareja o en familia, ver Ambito): "yo", el id de una persona o vacío = de todos.
+    var q: String { d.t("q") }
 }
 
 enum TipoMov: String, CaseIterable, Identifiable {
@@ -185,6 +187,14 @@ enum Movs {
         var d: Doc = extra.merging(["id": .texto("i" + String(Int(Date().timeIntervalSince1970 * 1000), radix: 36)), "t": .texto(t.rawValue), "m": .numero((m * 100).rounded() / 100), "c": .texto(c)]) { $1 }
         if !n.isEmpty { d["n"] = .texto(String(n.prefix(120))) }
         guardar(fecha, guardados(fecha) + [Mov(d: d)])
+    }
+    /// De quién es un movimiento (en pareja o en familia). En un fijo, cambia el fijo (los meses que vienen), igual que la web.
+    static func ponerQuien(_ fecha: String, _ m: Mov, _ q: String) {
+        if m.virtual, let fx = m.d["fx"]?.texto {
+            Fijos.guardar(Fijos.lista().map { var x = $0; if x.id == fx { if q.isEmpty { x.d["q"] = nil } else { x.d["q"] = .texto(q) } }; return x })
+            return
+        }
+        guardar(fecha, guardados(fecha).map { var x = $0; if x.id == m.id { if q.isEmpty { x.d["q"] = nil } else { x.d["q"] = .texto(q) } }; return x })
     }
     /// Quitar: si es un fijo, se salta solo ese mes.
     static func quitar(_ fecha: String, _ id: String) {

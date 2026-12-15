@@ -216,6 +216,7 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
         val validos = dias.filterKeys { runCatching { LocalDate.parse(it) }.isSuccess }
         val hoyS = hoy().toString()
         validos.forEach { (f, xs) -> if (f > hoyS) xs.forEach { it.prog = true } }   // lo de un día que aún no llega (un fijo o algo anotado por adelantado): cuenta cuando llegue
+        Ambito.actual = Ambito.leer(r)   // solo yo, en pareja o en familia: cambia «hogar sano» por «finanzas sanas» en las bandas
         Libro(com.rutaalacima.app.domain.model.Fijos.unir(validos, com.rutaalacima.app.domain.model.Fijos.leer(r[com.rutaalacima.app.domain.model.Fijos.CLAVE]), hoy()), Cuentas.moneda(r[Cuentas.CLAVE_MONEDA]), r)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, Libro())
 
@@ -253,9 +254,9 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
     private suspend fun guardados(f: String) = Cuentas.leer(c.respuestas.cargar(Cuentas.WB)[Cuentas.claveDia(f)])
     private suspend fun guardar(f: String, xs: List<Mov>) = escribir(Cuentas.claveDia(f), Cuentas.escribir(xs))
 
-    fun agregar(f: String, t: Tipo, monto: Double, cat: String, nota: String, repite: Boolean = false) = viewModelScope.launch {
-        if (repite) fijos { it + com.rutaalacima.app.domain.model.Fijos.Fijo("f" + System.currentTimeMillis(), t.codigo, monto, cat, nota.trim(), f.takeLast(2).toInt(), f.take(7)) }
-        else guardar(f, guardados(f) + Mov("m" + System.currentTimeMillis(), t.codigo, monto, cat, nota.trim()))
+    fun agregar(f: String, t: Tipo, monto: Double, cat: String, nota: String, repite: Boolean = false, q: String? = null) = viewModelScope.launch {
+        if (repite) fijos { it + com.rutaalacima.app.domain.model.Fijos.Fijo("f" + System.currentTimeMillis(), t.codigo, monto, cat, nota.trim(), f.takeLast(2).toInt(), f.take(7), q = q?.ifEmpty { null }) }
+        else guardar(f, guardados(f) + Mov("m" + System.currentTimeMillis(), t.codigo, monto, cat, nota.trim(), q = q?.ifEmpty { null }))
     }
 
     /** Anota un movimiento frecuente en el día [f] con su mismo monto (y la deuda o meta que paga). Devuelve su id para deshacer. */
@@ -361,6 +362,9 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
     /** Cambia un movimiento; si venía del control de antes, pasa al libro de cuentas y se borra de la agenda. */
     fun editar(f: String, x: Mov, nuevo: Mov) = viewModelScope.launch {
         val campo = x.agenda
+        // Un fijo al que solo se le cambió de quién es: cambia el fijo (los meses que vienen), igual que la web
+        if (x.virtual && nuevo.q != x.q) { fijos { l -> l.map { if (it.id == x.fx) it.copy(q = nuevo.q) else it } }
+            if (nuevo.m == x.m && nuevo.c == x.c && nuevo.n == x.n) return@launch }
         if (x.virtual) guardar(f, guardados(f) + nuevo.copy(id = "m" + System.currentTimeMillis(), fx = x.fx))   // un fijo cambiado solo este mes
         else if (campo != null) {
             limpiarAgenda(f, campo)
@@ -737,16 +741,18 @@ sealed interface NivelCuentas {
     data object IngresosN : NivelCuentas
     /** Inversiones accesibles: ¿listo?, presupuesto, perfil de riesgo y plan de seis meses. */
     data object InvertirN : NivelCuentas
+    /** ¿De quién son estas finanzas?: solo yo, en pareja o en familia. */
+    data object AmbitoN : NivelCuentas
     /** Registro: todo lo anotado, por año, mes, semana o día (escala: anio|mes|semana|dia). */
     data class RegistroN(val escala: String, val f: LocalDate, val cat: String? = null) : NivelCuentas
 
-    fun codigo(): String = when (this) { Balance -> "b"; is Anio -> "a:$a"; is Mes -> "m:$ym"; is Dia -> "d:$f"; DeudasN -> "deudas"; PatrimonioN -> "patrimonio"; is SaludN -> if (a == null) "salud" else "salud:$a"; GraficaN -> "grafica"; MetasN -> "metasfin"; FijosN -> "fijos"; HitosN -> "hitos"; NegocioN -> "negocio"; FasesN -> "fases"; FugasN -> "fugas"; TopesN -> "topes"; Plan90N -> "plan90"; EsperaN -> "espera"; IntelN -> "intel"; EscudoN -> "escudo"; IngresosN -> "ingresos"; InvertirN -> "invertir"; is RegistroN -> "r:$escala,$f" + (cat?.let { ",$it" } ?: "") }
-    fun arriba(): NivelCuentas? = when (this) { Balance -> null; is Anio -> Balance; is Mes -> Anio(ym.year); is Dia -> Mes(YearMonth.from(f)); DeudasN, PatrimonioN, is SaludN, GraficaN, MetasN, FijosN, HitosN, NegocioN, FasesN, FugasN, TopesN, Plan90N, EsperaN, IntelN, EscudoN, IngresosN, InvertirN, is RegistroN -> Balance }
+    fun codigo(): String = when (this) { Balance -> "b"; is Anio -> "a:$a"; is Mes -> "m:$ym"; is Dia -> "d:$f"; DeudasN -> "deudas"; PatrimonioN -> "patrimonio"; is SaludN -> if (a == null) "salud" else "salud:$a"; GraficaN -> "grafica"; MetasN -> "metasfin"; FijosN -> "fijos"; HitosN -> "hitos"; NegocioN -> "negocio"; FasesN -> "fases"; FugasN -> "fugas"; TopesN -> "topes"; Plan90N -> "plan90"; EsperaN -> "espera"; IntelN -> "intel"; EscudoN -> "escudo"; IngresosN -> "ingresos"; InvertirN -> "invertir"; AmbitoN -> "ambito"; is RegistroN -> "r:$escala,$f" + (cat?.let { ",$it" } ?: "") }
+    fun arriba(): NivelCuentas? = when (this) { Balance -> null; is Anio -> Balance; is Mes -> Anio(ym.year); is Dia -> Mes(YearMonth.from(f)); DeudasN, PatrimonioN, is SaludN, GraficaN, MetasN, FijosN, HitosN, NegocioN, FasesN, FugasN, TopesN, Plan90N, EsperaN, IntelN, EscudoN, IngresosN, InvertirN, AmbitoN, is RegistroN -> Balance }
 
     companion object {
         fun de(c: String?): NivelCuentas = runCatching {
             val (t, v) = (c ?: "b").split(":", limit = 2).let { it[0] to it.getOrElse(1) { "" } }
-            when (t) { "a" -> Anio(v.toInt()); "m" -> Mes(YearMonth.parse(v)); "d" -> Dia(LocalDate.parse(v)); "deudas" -> DeudasN; "patrimonio" -> PatrimonioN; "salud" -> SaludN(v.toIntOrNull()); "grafica" -> GraficaN; "fases" -> FasesN; "fugas" -> FugasN; "topes" -> TopesN; "plan90" -> Plan90N; "espera" -> EsperaN; "intel" -> IntelN; "escudo" -> EscudoN; "ingresos" -> IngresosN; "invertir" -> InvertirN; "metasfin" -> MetasN; "fijos" -> FijosN; "hitos" -> HitosN; "negocio" -> NegocioN; "r" -> v.split(",").let { RegistroN(EscalaReg.de(it[0]).codigo, LocalDate.parse(it[1]), it.getOrNull(2)) }; else -> Balance }
+            when (t) { "a" -> Anio(v.toInt()); "m" -> Mes(YearMonth.parse(v)); "d" -> Dia(LocalDate.parse(v)); "deudas" -> DeudasN; "patrimonio" -> PatrimonioN; "salud" -> SaludN(v.toIntOrNull()); "grafica" -> GraficaN; "fases" -> FasesN; "fugas" -> FugasN; "topes" -> TopesN; "plan90" -> Plan90N; "espera" -> EsperaN; "intel" -> IntelN; "escudo" -> EscudoN; "ingresos" -> IngresosN; "invertir" -> InvertirN; "ambito" -> AmbitoN; "metasfin" -> MetasN; "fijos" -> FijosN; "hitos" -> HitosN; "negocio" -> NegocioN; "r" -> v.split(",").let { RegistroN(EscalaReg.de(it[0]).codigo, LocalDate.parse(it[1]), it.getOrNull(2)) }; else -> Balance }
         }.getOrDefault(Balance)
     }
 }
@@ -933,6 +939,7 @@ fun AscensoFinancieroScreen(inicial: String?, onBack: () -> Unit, onAprende: () 
                         NivelCuentas.EscudoN -> item(key = "escudo-solo") { EscudoPantalla(libro, plata, vm) }
                         NivelCuentas.IngresosN -> item(key = "ingresos-solo") { IngresosPantalla(libro, plata, vm) }
                         NivelCuentas.InvertirN -> item(key = "invertir-solo") { InvertirPantalla(libro, plata, vm) }
+                        NivelCuentas.AmbitoN -> item(key = "ambito-solo") { AmbitoPantalla(libro, plata, vm) }
                         is NivelCuentas.SaludN -> saludNivel(n.a, libro, plata, ir) { vm.planPasos(it) }
                         is NivelCuentas.RegistroN -> registro(n, libro, plata, ir)
                         NivelCuentas.GraficaN -> item(key = "grafica-sola") { if (libro.dias.isEmpty()) RutaCard { Text(stringResource(R.string.gr_vacia), style = MaterialTheme.typography.bodyMedium) } else GraficaAscensoCard(libro, plata) }
@@ -968,6 +975,7 @@ private fun Migas(n: NivelCuentas, ir: (NivelCuentas) -> Unit) {
             NivelCuentas.EscudoN -> add(stringResource(R.string.escudo_titulo) to n)
             NivelCuentas.IngresosN -> add(stringResource(R.string.ing_titulo) to n)
             NivelCuentas.InvertirN -> add(stringResource(R.string.inv_titulo) to n)
+            NivelCuentas.AmbitoN -> add(stringResource(R.string.amb_titulo) to n)
             is NivelCuentas.SaludN -> add(stringResource(R.string.cu_salud) to n)
             NivelCuentas.GraficaN -> add(stringResource(R.string.gr_titulo) to n)
             is NivelCuentas.RegistroN -> add(stringResource(R.string.reg_titulo) to n)
@@ -1530,11 +1538,14 @@ private fun LazyListScope.dia(f: LocalDate, libro: Libro, plata: (Double) -> Str
     val fs = f.toString(); val movs = libro.movs(fs); val s = Cuentas.sumar(movs); val ym = YearMonth.from(f); val mesS = libro.suma("$ym-")
     item(key = "nuevo") {
         val ctx = LocalContext.current; val alcance = androidx.compose.runtime.rememberCoroutineScope()
-        NuevoMovimiento(plata, f.dayOfMonth, sugerir = { t, c -> libro.conceptos(t, c) }) { t, m, c, n, rep ->
+        val personas = Ambito.personas(ctx, libro.respuestas)
+        var quien by rememberSaveable { mutableStateOf("") }
+        NuevoMovimiento(plata, f.dayOfMonth, sugerir = { t, c -> libro.conceptos(t, c) },
+            extra = { if (personas.isNotEmpty()) QuienChips(personas, quien, Modifier.padding(top = 8.dp)) { quien = it } }) { t, m, c, n, rep ->
             // «¿Me alcanza?»: si el bolsillo tiene tope, el aviso dice cuánto queda (igual que la web)
             val aviso = if (t == Tipo.GAS && !rep) meAlcanza(ctx, libro, fs.take(7), c, m, libro.propias[t.codigo]?.firstOrNull { it.c == c }?.n
                 ?: ctx.resources.getIdentifier("cu_cat_gas_$c", "string", ctx.packageName).let { if (it != 0) ctx.getString(it) else c }, plata) else null
-            vm.agregar(fs, t, m, c, n, rep)
+            vm.agregar(fs, t, m, c, n, rep, quien.takeIf { personas.isNotEmpty() })
             if (aviso != null) alcance.launch { avisos.currentSnackbarData?.dismiss(); avisos.showSnackbar(aviso, withDismissAction = true) }
         }
     }
@@ -1617,7 +1628,7 @@ private fun AvisoFijosAntes(ym: YearMonth, libro: Libro, vm: CuentasViewModel) {
 /** Anotar un movimiento: tipo, monto, categoría y concepto. El monto y la categoría bastan. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo, String) -> List<String> = { _, _ -> emptyList() }, onAgregar: (Tipo, Double, String, String, Boolean) -> Unit) {
+private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo, String) -> List<String> = { _, _ -> emptyList() }, extra: @Composable () -> Unit = {}, onAgregar: (Tipo, Double, String, String, Boolean) -> Unit) {
     var repite by rememberSaveable { mutableStateOf(false) }
     var tipo by rememberSaveable { mutableStateOf(Tipo.GAS) }
     var monto by rememberSaveable { mutableStateOf("") }
@@ -1682,6 +1693,7 @@ private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo,
         }
         if (repite) Text(stringResource(R.string.cu_repite_dia, dia) + " · " + stringResource(R.string.cu_repite_ej),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp, start = 4.dp))
+        extra()   // en pareja o en familia: ¿de quién es?
     }
 }
 
@@ -1751,7 +1763,8 @@ private fun FilaMovimiento(x: Mov, fecha: String, plata: (Double) -> String, vm:
         Column(Modifier.weight(1f)) {
             Text(nombreCategoria(t, x.c), style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (nota.isNotBlank()) Text(nota, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-
+            // En pareja o en familia: de quién es
+            if (!Ambito.actual.personal) Text(Ambito.nombre(LocalContext.current, x.q), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, maxLines = 1)
         }
         if (x.r.isNotEmpty()) Icon(Icons.Filled.AttachFile, stringResource(R.string.cu_recibos_n, x.r.size), Modifier.size(18.dp).padding(end = 2.dp), tint = MaterialTheme.colorScheme.primary)
         Text(plata(x.m), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold,
@@ -1779,7 +1792,10 @@ private fun EditarMovimiento(x: Mov, fecha: String, plata: (Double) -> String, v
     var monto by remember { mutableStateOf(Cuentas.numero(x.m)) }
     var cat by remember { mutableStateOf(x.c) }
     var nota by remember { mutableStateOf(x.n) }
+    var quien by remember { mutableStateOf(x.q.orEmpty()) }
     val v = kotlin.math.abs(Finanzas.monto(monto))
+    val ctxE = LocalContext.current
+    val personas = if (x.agenda == null) Ambito.personas(ctxE, vm.libro.value.respuestas) else emptyList()
     AlertDialog(
         onDismissRequest = onCerrar,
         title = { Text(stringResource(R.string.cu_editar_mov)) },
@@ -1789,6 +1805,7 @@ private fun EditarMovimiento(x: Mov, fecha: String, plata: (Double) -> String, v
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), supportingText = { Text(plata(v)) }, modifier = Modifier.fillMaxWidth())
                 SelectorCategoria(t, cat, Modifier.fillMaxWidth()) { cat = it }
                 OutlinedTextField(nota, { nota = it.take(120) }, label = { Text(stringResource(R.string.cu_concepto)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                if (personas.isNotEmpty()) QuienChips(personas, quien) { quien = it }
                 if (x.agenda == null) RecibosMovimiento(x, fecha, vm)
                 run {
                     val ctxD = androidx.compose.ui.platform.LocalContext.current
@@ -1802,7 +1819,7 @@ private fun EditarMovimiento(x: Mov, fecha: String, plata: (Double) -> String, v
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { onGuardar(x.copy(m = v, c = cat, n = nota.trim())) }, enabled = v > 0) { Text(stringResource(R.string.guardar)) } },
+        confirmButton = { TextButton(onClick = { onGuardar(x.copy(m = v, c = cat, n = nota.trim(), q = quien.ifEmpty { null })) }, enabled = v > 0) { Text(stringResource(R.string.guardar)) } },
         dismissButton = { TextButton(onClick = onCerrar) { Text(stringResource(R.string.cancelar)) } },
     )
 }

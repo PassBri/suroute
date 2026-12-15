@@ -38,7 +38,7 @@ enum FasesFin {
         var ev: [Ev] = []
         if let isf = s.isf {
             let n = SaludFin.bandaClave(s)
-            ev.append(Ev(ok: true, texto: L("ff_e_isf", isf, L(n))))
+            ev.append(Ev(ok: true, texto: L("ff_e_isf", isf, LB(n))))
         } else { ev.append(Ev(ok: false, texto: L("ff_e_isf_no"))) }
         let prep = nuevo ? !delCiclo.isEmpty : nTopes > 0 || !metas.isEmpty
         ev.append(Ev(ok: prep, texto: prep ? L("ff_e_prep", nTopes, delCiclo.count) : L(nuevo ? "ff_e_prep_ciclo" : "ff_e_prep_no")))
@@ -135,6 +135,7 @@ struct FasesFinVista: View {
             case 0:
                 enlace("ff_b_diag", "waveform.path.ecg", c, ahora, principal: true) { SaludFinVista() }
                 enlace("intel_titulo", "graduationcap", c, ahora) { InteligenciaVista() }
+                enlace("amb_titulo", "person.2", c, ahora) { AmbitoVista() }
             case 1:
                 enlace("tpl_titulo", "scalemass", c, ahora, principal: true) { TopesPlanVista() }
                 enlace("mf_titulo", "banknote", c, ahora) { MetasFinVista() }

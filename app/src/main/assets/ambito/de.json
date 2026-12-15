@@ -1,0 +1,53 @@
+{
+"t": "Wessen Finanzen sind das?",
+"d": "Führe deine Konten allein, als Paar oder als Familie.",
+"modos": [
+"Nur ich",
+"Als Paar",
+"Als Familie"
+],
+"modosD": [
+"Deine persönlichen Konten.",
+"Eine Person trägt für beide ein und markiert, wem jede Einnahme oder Ausgabe gehört.",
+"Eine Person trägt für alle ein: Partner, Kinder und alle, die zu Hause beitragen oder ausgeben."
+],
+"yo": "Ich",
+"hogar": "Gemeinsam",
+"quien": "Wessen?",
+"miembrosT": "Wer zu diesen Konten gehört",
+"miembrosD": "Schreib den Namen jeder Person. Du bist schon dabei.",
+"nombre": "Name (zum Beispiel Ana)",
+"agregar": "Hinzufügen",
+"quitar": "{n} entfernen",
+"pareja1": "Als Paar kommt eine Person dazu.",
+"repartoT": "Dieser Monat, pro Person",
+"repartoD": "Was auf jeden Namen herein- und hinausging. «Gemeinsam» markierte Posten sind geteilt.",
+"entro": "Rein",
+"salio": "Raus",
+"sinMovs": "Diesen Monat noch keine Einträge.",
+"nota": "Deine Finanzgesundheit, die Diagnose und der Bericht werden aus der Summe aller berechnet.",
+"resumen": [
+"Nur ich",
+"Als Paar: {n}",
+"Als Familie: {n}"
+],
+"informe": [
+"",
+"Konten als Paar: {n}. Die Kennzahlen werden aus der Summe beider berechnet.",
+"Familienkonten: {n}. Die Kennzahlen werden aus der Summe aller berechnet."
+],
+"pares": [
+[
+"Gesunder Haushalt",
+"Gesunde Finanzen"
+],
+[
+"gesunder Haushalt",
+"gesunde Finanzen"
+],
+[
+"dein Haushalt hat noch Spielraum",
+"deine Finanzen haben noch Spielraum"
+]
+]
+}

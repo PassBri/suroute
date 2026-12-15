@@ -1,0 +1,53 @@
+{
+"t": "Di chi sono queste finanze?",
+"d": "Tieni i conti da solo, in coppia o in famiglia.",
+"modos": [
+"Solo io",
+"In coppia",
+"In famiglia"
+],
+"modosD": [
+"I tuoi conti personali.",
+"Una persona annota per entrambi e segna di chi è ogni entrata o spesa.",
+"Una persona annota per tutti: la coppia, i figli e chi contribuisce o spende in casa."
+],
+"yo": "Io",
+"hogar": "Di tutti",
+"quien": "Di chi?",
+"miembrosT": "Chi c'è in questi conti",
+"miembrosD": "Scrivi il nome di ogni persona. Tu ci sei già.",
+"nombre": "Nome (per esempio, Ana)",
+"agregar": "Aggiungi",
+"quitar": "Togli {n}",
+"pareja1": "In coppia si aggiunge una persona.",
+"repartoT": "Questo mese, per persona",
+"repartoD": "Ciò che è entrato e uscito a nome di ciascuno. Ciò che è segnato «Di tutti» è condiviso.",
+"entro": "Entrato",
+"salio": "Uscito",
+"sinMovs": "Ancora nessun movimento questo mese.",
+"nota": "La tua salute finanziaria, la diagnosi e il rapporto si calcolano sul totale di tutti.",
+"resumen": [
+"Solo io",
+"In coppia: {n}",
+"In famiglia: {n}"
+],
+"informe": [
+"",
+"Conti di coppia: {n}. Gli indicatori si calcolano sul totale dei due.",
+"Conti di famiglia: {n}. Gli indicatori si calcolano sul totale di tutti."
+],
+"pares": [
+[
+"Famiglia in salute",
+"Finanze in salute"
+],
+[
+"famiglia in salute",
+"finanze in salute"
+],
+[
+"la tua famiglia ha ancora margine",
+"le tue finanze hanno ancora margine"
+]
+]
+}
