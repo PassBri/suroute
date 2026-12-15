@@ -689,6 +689,17 @@
 "c8a": "Indice di 90 o più, mantenuto due anni",
 "c8b": "Sei mesi o più di copertura",
 "c8c": "I tuoi attivi pagano il 100 % delle spese minime",
-"c8d": "Piano di eredità aggiornato e accompagni altri (lo segni tu)"
+"c8d": "Piano di eredità aggiornato e accompagni altri (lo segni tu)",
+"metaMas": "Obiettivo: {v} o più",
+"metaHasta": "Obiettivo: fino a {v}",
+"metaPat": "Obiettivo: positivo senza beni d'uso",
+"sinDatos": "Nessun dato",
+"camino": "{n}% del cammino verso il verde",
+"grafD": "I dieci indicatori che formano il tuo Indice SuRoute. Ogni barra mostra quanto è vicino al verde; la linea segna dove inizia il giallo.",
+"grafInfT": "I tuoi dieci segni vitali in grafico",
+"dosNumT": "Perché due numeri?",
+"dosNum": "Il tuo Indice SuRoute ({i}) misura i tuoi dieci segni vitali rispetto agli obiettivi del libro Cima financiera. La tua rubrica ({r}) colloca ciascuna delle tue cinque dimensioni a un livello per costruire il tuo piano. Misurano cose diverse; per questo possono non coincidere.",
+"isfFrase": "Il tuo Indice di salute finanziaria SuRoute è {i} su 100 ({b}) e il tuo Indice di ascesa è al {a}% del cammino verso il verde.",
+"isfFraseSin": "Il tuo Indice di salute finanziaria SuRoute è {i} su 100 ({b})."
 }
 }

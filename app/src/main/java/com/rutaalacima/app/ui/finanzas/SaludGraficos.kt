@@ -401,6 +401,7 @@ fun LazyListScope.saludNivel(anio: Int?, libro: Libro, plata: (Double) -> String
         else SaludCard(r, anio, libro, plata, irNegocio = { ir(NivelCuentas.NegocioN) }, onPlan = onPlan, irDim = { d -> ir(when (d) { "gastar" -> NivelCuentas.TopesN; "deber" -> NivelCuentas.DeudasN; else -> NivelCuentas.MetasN }) })
     }
     // Tu lugar en la montaña (libro Ascenso financiero): solo con los últimos 12 meses, que es la medición de cada trimestre
+    if (r.isf != null && r.indLibro.isNotEmpty()) item(key = "signos-vitales") { SignosVitales(r) }
     if (anio == null && r.isf != null) item(key = "montana-nivel") { MontanaCard(r, libro) }
     item(key = "atajos-salud") {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

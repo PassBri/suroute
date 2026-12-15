@@ -217,13 +217,31 @@ function valorLibro(x) {
 }
 window.valorLibro = valorLibro;
 const SEMAFORO = { verde: "Verde", amarillo: "Amarillo", rojo: "Rojo" };
+/** La meta (el inicio del verde) de un indicador del libro, en palabras. */
+function metaLibro(def) {
+  const [, , mayor, , V, fmt] = def;
+  if (fmt === "pat") return "Meta: positivo sin bienes de uso";
+  const v = fmt === "pct" ? (V * 100).toLocaleString("es") + " %" : fmt === "ea" ? V + " % E.A." : V + " meses";
+  return mayor ? `Meta: ${v} o más` : `Meta: hasta ${v}`;
+}
+/** Los diez signos vitales en una gráfica de barras: cada barra es qué tan cerca está ese indicador del verde (0 a 100 %),
+ *  con su color de semáforo escrito, la marca del inicio del amarillo (50 %), su valor y su meta. Sirve en pantalla y en el PDF. */
+function graficaIndicadores(r) {
+  return `<div class="ind-graf" role="list" aria-label="Tus diez signos vitales">${r.indLibro.map((x, i) => `<div class="ind-f" role="listitem">
+      <div class="ind-t"><b>${esc(x.n)}</b><span class="sem sem-${x.color || "na"}">${x.color ? SEMAFORO[x.color] : "Sin datos"}</span></div>
+      <div class="ind-riel" aria-hidden="true"><i class="ind-${x.color || "na"}" style="width:${x.color ? Math.max(2, Math.round(x.cont * 100)) : 0}%"></i><em></em></div>
+      <small>${x.color ? `${esc(valorLibro(x))} · ` : ""}${esc(metaLibro(IND_LIBRO[i]))}${x.color ? ` · ${Math.round(x.cont * 100)} % del camino al verde` : ""}</small></div>`).join("")}</div>`;
+}
+window.graficaIndicadores = graficaIndicadores;
 /** Los índices en el informe: el ISF SuRoute (Cima financiera), el Índice de Ascenso, la rúbrica y el nivel en la montaña. */
 function indicesInforme(r, tabla, tr) {
   const ok = r.indLibro.filter(x => x.color);
   let h = `<h3 class="sub-h">Tu Índice de Salud Financiera SuRoute: ${r.isf} de 100 · ${r.nivel[0]}</h3>
     <p class="isf-f">Los diez indicadores del libro Cima financiera, con el ingreso prudente (${plata(Math.round(r.ingPrudente))} al mes: el piso de lo que entra). Cada uno en verde vale 10 puntos; en amarillo, 5; en rojo, 0. Bandas: verde de 70 a 100 (hogar sano), amarillo de 40 a 65 (alerta) y rojo de 0 a 35 (alarma). Regla de las tres alarmas: si el margen, el costo de la deuda o la cobertura de emergencia están en rojo, el Índice no se lee en verde.${ok.length < 10 ? ` En este periodo se pudieron medir ${ok.length} de 10; el total se lleva a 100.` : ""}</p>
     ${tabla(["Indicador", "Fórmula", "Tu valor", "Semáforo", "Puntos"], [...r.indLibro.map(x => tr([x.n, `<small>${x.formula}<br>${x.cortes}</small>`, valorLibro(x), x.color ? `<span class="sem sem-${x.color}">${SEMAFORO[x.color]}</span>` : "—", x.color ? x.pts : "—"])),
-      tr(["Tu Índice", "", "", r.nivel[0], String(r.isf)], "total")])}`;
+      tr(["Tu Índice", "", "", r.nivel[0], String(r.isf)], "total")])}
+    <h3 class="sub-h">Tus diez signos vitales en gráfica</h3>
+    <p class="isf-f">Cada barra muestra qué tan cerca está ese indicador del verde. La línea marca dónde empieza el amarillo.</p>${graficaIndicadores(r)}`;
   if (r.ascenso != null) h += `<h3 class="sub-h">Tu Índice de Ascenso: ${r.ascenso} %</h3>
     <p class="isf-f">Los mismos diez indicadores, pero cada uno cuenta de 0 a 100 según qué tan cerca está del verde (en el inicio del amarillo vale 50). El Índice SuRoute sube por saltos de 5 puntos; el de Ascenso se mueve con cada mejora pequeña, así ves el avance antes de cambiar de color.</p>
     ${tabla(["Indicador", "Semáforo", "Camino al verde"], [...ok.map(x => tr([x.n, SEMAFORO[x.color], Math.round(x.cont * 100) + " %"])), tr(["Tu Índice de Ascenso", "", r.ascenso + " %"], "total")])}`;
@@ -560,9 +578,9 @@ function saludHoja(pref) {
           <div class="isf-escala" aria-label="Bandas del Índice SuRoute">${[["Alarma", 0, 40, "rojo"], ["Alerta", 40, 70, "amarillo"], ["Hogar sano", 70, 100, "verde"]].map(([n, a, b, k]) => `<span class="${r.banda === k ? "aqui" : ""}" style="flex:${b - a}">${n}</span>`).join("")}<i style="left:${r.isf}%"></i></div>
           <p class="suave sal-periodo">Índice de Salud Financiera SuRoute ${periodo}: los diez indicadores del libro Cima financiera.</p>
           ${r.isfIndicadores != null ? `<div class="asc-idx" title="Qué tan cerca estás de las metas ideales de tus indicadores. Mide contra lo ideal, no contra tu nivel."><span>Índice de Ascenso</span><span class="asc-bar"><i style="width:${r.isfIndicadores}%"></i></span><b>${r.isfIndicadores} %</b><small>del camino a las metas ideales</small></div>` : ""}
-          <div class="sem-10" aria-label="Tus diez signos vitales">${r.indLibro.map(x => `<span class="sem sem-${x.color || "na"}" title="${esc(x.n)}: ${esc(valorLibro(x))}">${esc(x.n)}</span>`).join("")}</div>
           <div class="sal-resumen">${[["ok", "en meta"], ["medio", "en atención"], ["bajo", "por mejorar"]].filter(([e]) => cuenta(e)).map(([e, t]) => `<span class="sal-cuenta e-${e}"><i aria-hidden="true">${EST_SALUD[e][1]}</i><b>${cuenta(e)}</b> ${t}</span>`).join("")}</div></div></div>` : ""}
     </section>
+    ${r.isf != null ? `<section class="sal-card"><h4 class="ind-h">Tus diez signos vitales</h4><p class="suave ind-ayuda">Los diez indicadores que forman tu Índice SuRoute. Cada barra muestra qué tan cerca está del verde; la línea marca dónde empieza el amarillo.</p>${graficaIndicadores(r)}</section>` : ""}
     ${!pref && window.montanaNivelHtml ? montanaNivelHtml(r) : ""}
     <section class="sal-card">${barraPeso(r)}</section>
     <h3 class="sal-ambito">${ic("perfil")} Tus finanzas personales</h3>
@@ -1435,7 +1453,7 @@ function informeFinanciero(opc = {}) {
       .hit{display:grid;grid-template-columns:22px 1fr auto;gap:10px;padding:8px 0;border-bottom:1px solid #EEF1F2;break-inside:avoid}.hit i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff}
       .dx-salto{height:0}.dx h3{font:600 15px "Roboto Serif",Georgia,serif;color:#1D4535;margin:22px 0 8px;break-after:avoid}
       .dx-resumen{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center;padding:14px 16px;border-radius:12px;background:#F5F7F8}.dx-resumen p{margin:0;font-size:13.5px;line-height:1.6}
-      .dx-isf{display:grid;place-items:center;text-align:center;width:104px;height:104px;border-radius:50%;border:8px solid;align-content:center}.dx-isf b{font:600 30px/1 "Roboto Serif",Georgia,serif}.dx-isf small{font-size:10px;color:#5A666B}.dx-isf span{font-size:11px;font-weight:700}
+      .dx-resumen-sola{display:block}.dx-dos-num{margin:8px 0 0}.dx-isf{display:grid;place-items:center;text-align:center;width:104px;height:104px;border-radius:50%;border:8px solid;align-content:center}.dx-isf b{font:600 30px/1 "Roboto Serif",Georgia,serif}.dx-isf small{font-size:10px;color:#5A666B}.dx-isf span{font-size:11px;font-weight:700}
       .dx-isf.dx-solida{border-color:#1E7B4A}.dx-isf.dx-estable{border-color:#5E9C6E}.dx-isf.dx-fragil{border-color:#B7791F}.dx-isf.dx-vulnerable{border-color:#B3261E}
       .dx-dims{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}.dx-dim{display:grid;gap:3px;break-inside:avoid}.dx-dim>div:first-child{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12.5px}.dx-dim small{font-size:11px;color:#5A666B}
       .dx-riel{height:8px;border-radius:4px;background:#EEF1F2}.dx-riel i{display:block;height:100%;border-radius:4px}
@@ -1486,7 +1504,7 @@ function informeFinanciero(opc = {}) {
       .ej-ok{border-color:#1E7B4A}.ej-medio{border-color:#B7791F}.ej-bajo{border-color:#B3261E}
       .ej-cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ej-cf{padding:8px 10px;border-radius:10px;background:#F5F7F8;border-left:3px solid #C9C2B8}.ej-cf span{display:block;font-size:11px;color:#5A666B}.ej-cf b{font-size:15px}.ej-cf small{display:block;font-size:10.5px;color:#5A666B}
       .ej-ing{border-color:#3E5868}.ej-gas{border-color:#C9A24A}.ej-aho{border-color:#1E7B4A}.ej-inv{border-color:#2E7D52}.ej-gen{border-color:#86683A}.ej-lib{border-color:#6B2A1A}.ej-h small{font:400 11px Roboto,sans-serif;color:#5A666B;margin-left:6px}.ej-neto{grid-template-columns:1fr 1fr!important}
-      .ej-fin{break-after:page}.isf-f{font-size:11.5px;color:#5A666B;margin:4px 0 8px}.sem{display:inline-flex;align-items:center;gap:4px;font-size:11px;white-space:nowrap}.sem::before{content:"";width:8px;height:8px;border-radius:50%;background:#8C7F75}.sem-verde::before{background:#2F7D4F}.sem-amarillo::before{background:#C98A12}.sem-rojo::before{background:#B3261E}
+      .ej-fin{break-after:page}.isf-f{font-size:11.5px;color:#5A666B;margin:4px 0 8px}.sem{display:inline-flex;align-items:center;gap:4px;font-size:11px;white-space:nowrap}.sem::before{content:"";width:8px;height:8px;border-radius:50%;background:#8C7F75}.sem-verde::before{background:#2F7D4F}.sem-amarillo::before{background:#C98A12}.sem-rojo::before{background:#B3261E}.ind-graf{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:6px 0 12px;break-inside:avoid}.ind-f{break-inside:avoid}.ind-t{display:flex;justify-content:space-between;gap:8px;font-size:12px}.ind-riel{position:relative;height:9px;border-radius:5px;background:#E6E1D8;margin:4px 0 3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ind-riel i{display:block;height:100%;border-radius:5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ind-riel em{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#5A666B}.ind-verde{background:#2F7D4F}.ind-amarillo{background:#C98A12}.ind-rojo{background:#B3261E}.ind-f small{font-size:10.5px;color:#5A666B}
       .dx-res{display:grid;gap:10px}.dx-re{border:1px solid #DCE2E4;border-radius:12px;padding:10px 12px;break-inside:avoid}.dx-re header{display:flex;align-items:center;gap:8px;margin-bottom:6px}.dx-re header b{font:600 13.5px "Roboto Serif",Georgia,serif;flex:1}.dx-re header small{color:#5A666B;font-size:11px}.dx-re h6{margin:8px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6B2A1A}
       .dx-escalones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;break-inside:avoid}.dx-escalones>div{border:1px solid #DCE2E4;border-radius:10px;padding:8px;font-size:11px}.dx-escalones>div:nth-child(2){min-height:90px}.dx-escalones>div:nth-child(3){min-height:105px}.dx-escalones>div:nth-child(4){min-height:120px}
       .dx-escalones b{display:block;font-size:12px}.dx-escalones span,.dx-escalones small{display:block}.dx-escalones small{color:#5A666B;font-size:10px}.dx-escalones .ok{background:#E3F2E9}.dx-escalones em{font-style:normal;font-weight:700;color:#1E7B4A}

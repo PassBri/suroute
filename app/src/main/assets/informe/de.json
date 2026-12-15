@@ -689,6 +689,17 @@
 "c8a": "Index von 90 oder mehr, zwei Jahre gehalten",
 "c8b": "Sechs Monate oder mehr Deckung",
 "c8c": "Dein Vermögen zahlt 100 % deiner Mindestausgaben",
-"c8d": "Nachlassplan aktuell und du begleitest andere (markierst du)"
+"c8d": "Nachlassplan aktuell und du begleitest andere (markierst du)",
+"metaMas": "Ziel: {v} oder mehr",
+"metaHasta": "Ziel: bis {v}",
+"metaPat": "Ziel: positiv ohne Gebrauchsgüter",
+"sinDatos": "Keine Daten",
+"camino": "{n} % des Wegs zu Grün",
+"grafD": "Die zehn Kennzahlen deines SuRoute-Index. Jeder Balken zeigt, wie nah sie an Grün ist; die Linie markiert, wo Gelb beginnt.",
+"grafInfT": "Deine zehn Vitalzeichen als Grafik",
+"dosNumT": "Warum zwei Zahlen?",
+"dosNum": "Dein SuRoute-Index ({i}) misst deine zehn Vitalzeichen an den Zielen des Buches Cima financiera. Deine Bewertungsmatrix ({r}) ordnet jede deiner fünf Dimensionen einer Stufe zu, um deinen Plan zu bauen. Sie messen Verschiedenes; deshalb müssen sie nicht übereinstimmen.",
+"isfFrase": "Dein SuRoute-Index für finanzielle Gesundheit liegt bei {i} von 100 ({b}) und dein Aufstiegsindex bei {a} % des Wegs zu Grün.",
+"isfFraseSin": "Dein SuRoute-Index für finanzielle Gesundheit liegt bei {i} von 100 ({b})."
 }
 }

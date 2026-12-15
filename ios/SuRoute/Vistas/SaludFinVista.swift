@@ -221,9 +221,9 @@ struct SaludFinVista: View {
                         .accessibilityElement(children: .combine)
                         .accessibilityHint(L("asc_ayuda"))
                     }
-                    if !r.indLibro.isEmpty { SemaforoLibro(r: r) }
                 } footer: { Text(L("cu_isf_escala")) }
                 // Tu lugar en la montaña (libro Ascenso financiero): solo con los últimos 12 meses, la medición de cada trimestre
+                if r.isf != nil, !r.indLibro.isEmpty { Section(IndLibro.t("signos")) { SignosVitalesVista(r: r) } }
                 if anio == nil, r.isf != nil { Section { MontanaVista(r: r) } }
                 Section {
                     // Cada indicador se abre: qué es, para qué sirve, la fórmula con tus cifras y la rúbrica

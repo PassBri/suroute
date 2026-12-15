@@ -110,6 +110,68 @@ struct SemaforoLibro: View {
     }
 }
 
+extension IndLibro {
+    /// La meta (el inicio del verde) de un indicador del libro, en palabras.
+    @MainActor static func meta(_ d: Def) -> String {
+        if d.fmt == "pat" { return t("metaPat") }
+        let v = d.fmt == "pct" ? "\(Int((d.v * 100).rounded())) %" : d.fmt == "ea" ? "\(Int(d.v.rounded())) % E.A." : t("v_meses").replacingOccurrences(of: "{n}", with: "\(Int(d.v.rounded()))")
+        return t(d.mayor ? "metaMas" : "metaHasta").replacingOccurrences(of: "{v}", with: v)
+    }
+}
+
+extension SaludFin {
+    /// «Tu Índice de Salud Financiera SuRoute es … y tu Índice de Ascenso, …» (con espacio al final), o vacío.
+    @MainActor static func fraseIsf(_ r: Resultado) -> String {
+        guard let i = r.isf else { return "" }
+        return IndLibro.t(r.ascenso != nil ? "isfFrase" : "isfFraseSin").replacingOccurrences(of: "{i}", with: "\(i)")
+            .replacingOccurrences(of: "{b}", with: IndLibro.t("b_\(r.banda ?? "rojo")").lowercased()).replacingOccurrences(of: "{a}", with: "\(r.ascenso ?? 0)") + " "
+    }
+    /// La aclaración «¿Por qué dos números?» (Índice SuRoute frente a la rúbrica).
+    @MainActor static func dosNumeros(_ r: Resultado) -> String? {
+        guard let i = r.isf, let ru = r.rubrica else { return nil }
+        return IndLibro.t("dosNum").replacingOccurrences(of: "{i}", with: "\(i)").replacingOccurrences(of: "{r}", with: "\(ru)")
+    }
+    @MainActor static func dosNumerosHtml(_ r: Resultado) -> String {
+        guard let d = dosNumeros(r) else { return "" }
+        return "<p class=\"dx-ayuda dx-dos-num\"><b>\(TapasInforme.esc(IndLibro.t("dosNumT")))</b> \(TapasInforme.esc(d))</p>"
+    }
+}
+
+/// Los diez signos vitales en gráfica: cada barra es qué tan cerca está ese indicador del verde (0 a 100 %), con su
+/// semáforo escrito, la marca del inicio del amarillo (50 %), su valor y su meta. Igual que la web y Android.
+struct SignosVitalesVista: View {
+    let r: SaludFin.Resultado
+    var body: some View {
+        let t = IndLibro.t
+        VStack(alignment: .leading, spacing: 12) {
+            Text(t("grafD")).font(.caption).foregroundStyle(Tema.tintaSuave)
+            ForEach(Array(r.indLibro.enumerated()), id: \.element.k) { i, x in
+                let col = x.color == "verde" ? verdeS : x.color == "amarillo" ? amarilloS : x.color == "rojo" ? rojoS : Tema.linea
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack {
+                        Text(t("i_\(x.k)")).font(.subheadline.weight(.semibold))
+                        Spacer()
+                        HStack(spacing: 4) { Circle().fill(col).frame(width: 8, height: 8); Text(x.color.map { t("sem_\($0)") } ?? t("sinDatos")).font(.caption2) }
+                            .padding(.horizontal, 8).padding(.vertical, 2).background(Tema.hoja2, in: Capsule())
+                    }
+                    GeometryReader { g in
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(Tema.linea).frame(height: 10)
+                            if x.color != nil { Capsule().fill(col).frame(width: g.size.width * max(0.02, min(1, x.cont)), height: 10) }
+                            Rectangle().fill(Tema.tintaSuave).frame(width: 2, height: 14).offset(x: g.size.width / 2 - 1)
+                        }.frame(maxHeight: .infinity)
+                    }.frame(height: 14)
+                    Text([x.color != nil ? IndLibro.valor(x) : nil, i < IndLibro.defs.count ? IndLibro.meta(IndLibro.defs[i]) : nil,
+                          x.color != nil ? t("camino").replacingOccurrences(of: "{n}", with: "\(Int((x.cont * 100).rounded()))") : nil].compactMap { $0 }.joined(separator: " · "))
+                        .font(.caption).foregroundStyle(Tema.tintaSuave)
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+        .padding(.vertical, 4)
+    }
+}
+
 /// La tarjeta «Tu lugar en la montaña» (Salud financiera, últimos 12 meses).
 struct MontanaVista: View {
     @Environment(Almacen.self) private var a
@@ -130,15 +192,35 @@ struct MontanaVista: View {
                     Text(t(m.confirmado ? "mtConf" : "mtProv")).font(.caption.weight(.semibold)).padding(.horizontal, 10).padding(.vertical, 4)
                         .background(m.confirmado ? verdeS.opacity(0.15) : Tema.oroSuave, in: Capsule()).foregroundStyle(m.confirmado ? verdeS : Tema.tinta)
                 }
-                HStack(spacing: 2) {
-                    ForEach(1...8, id: \.self) { k in
-                        VStack(spacing: 3) {
-                            Text("\(k)").font(.caption.weight(.bold)).frame(width: 26, height: 26)
-                                .background(k == m.n ? Tema.burdeos : k < m.n ? Tema.oroSuave : Tema.hoja2, in: Circle())
-                                .foregroundStyle(k == m.n ? Tema.sobreColor : Tema.tintaSuave)
-                            Text(t("l\(k)")).font(.system(size: 9)).multilineTextAlignment(.center).lineLimit(2).foregroundStyle(k == m.n ? Tema.tinta : Tema.tintaSuave)
+                // Escalón tipo «stepper» de Material: número, lugar en la montaña y, debajo, el rol con que el libro ilustra cada nivel
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(alignment: .top, spacing: 0) {
+                        ForEach(1...8, id: \.self) { k in
+                            let aqui = k == m.n, hecho = k < m.n
+                            VStack(spacing: 4) {
+                                ZStack {
+                                    HStack(spacing: 0) {
+                                        Rectangle().fill(k == 1 ? .clear : (hecho || aqui) ? Tema.oro : Tema.linea).frame(height: 2)
+                                        Rectangle().fill(k == 8 ? .clear : hecho ? Tema.oro : Tema.linea).frame(height: 2)
+                                    }
+                                    ZStack {
+                                        Circle().fill(aqui ? Tema.burdeos : hecho ? Tema.oroSuave : Tema.hoja)
+                                        Circle().strokeBorder(aqui ? Tema.burdeos : hecho ? Tema.oro : Tema.linea, lineWidth: 2)
+                                        if hecho { Image(systemName: "checkmark").font(.caption.weight(.bold)).foregroundStyle(Tema.tinta) }
+                                        else { Text("\(k)").font(.caption.weight(.bold)).foregroundStyle(aqui ? Tema.sobreColor : Tema.tintaSuave) }
+                                    }.frame(width: 30, height: 30)
+                                }.frame(height: 32)
+                                Text(t("l\(k)")).font(.caption2.weight(aqui ? .semibold : .regular)).multilineTextAlignment(.center).lineLimit(2, reservesSpace: true)
+                                    .foregroundStyle(aqui ? Tema.tinta : Tema.tintaSuave)
+                                Text(t("r\(k)")).font(.caption2.weight(aqui ? .semibold : .regular)).lineLimit(1).padding(.horizontal, 8).padding(.vertical, 3)
+                                    .background(aqui ? Tema.burdeos : Tema.hoja2, in: RoundedRectangle(cornerRadius: 8))
+                                    .foregroundStyle(aqui ? Tema.sobreColor : Tema.tintaSuave)
+                            }
+                            .frame(width: 88)
+                            .accessibilityElement(children: .combine)
+                            .accessibilityLabel("\(t("n\(k)")) · \(t("l\(k)")) · \(t("r\(k)"))")
+                            .accessibilityAddTraits(aqui ? .isSelected : [])
                         }
-                        .frame(maxWidth: .infinity)
                     }
                 }
                 Text(t("mtRoles").replacingOccurrences(of: "{x}", with: MontanaFin.roles(r).map { t($0) }.joined(separator: " + "))).font(.subheadline)

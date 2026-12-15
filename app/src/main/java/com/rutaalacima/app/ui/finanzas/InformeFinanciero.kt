@@ -286,6 +286,14 @@ object InformeFinanciero {
                 tabla(listOf(tx.ej("colInd"), m("colFormula"), m("colValor"), m("colSem"), tx.ej("colPts")),
                     r.indLibro.map { x -> tr(listOf(esc(m("i_${x.k}")), "<small>${esc(m("f_${x.k}"))}<br>${esc(m("c_${x.k}").replace("{u}", n2(IndLibro.USURA_EA)))}</small>",
                         esc(valorLibro(ctx, x, pct)), sem(x.color), if (x.color != null) "${x.pts}" else "—")) } + tr(listOf(esc(tx.ej("tuIndice")), "", "", esc(banda), "$isfV"), "total"))
+            // Los diez signos vitales en gráfica (como en la pantalla): cada barra es el camino al verde; la línea, el inicio del amarillo
+            h += "<h3 class=\"sub-h\">${esc(m("grafInfT"))}</h3><p class=\"isf-f\">${esc(m("grafD"))}</p><div class=\"ind-graf\">" +
+                r.indLibro.mapIndexed { i, x ->
+                    val camino = Math.round(x.cont * 100)
+                    val txt = listOfNotNull(if (x.color != null) valorLibro(ctx, x, pct) else null, metaLibro(ctx, IndLibro.DEFS[i]), if (x.color != null) m("camino").replace("{n}", "$camino") else null).joinToString(" · ")
+                    "<div class=\"ind-f\"><div class=\"ind-t\"><b>${esc(m("i_${x.k}"))}</b>${if (x.color != null) sem(x.color) else esc(m("sinDatos"))}</div>" +
+                        "<div class=\"ind-riel\"><i class=\"ind-${x.color ?: "na"}\" style=\"width:${if (x.color != null) maxOf(2L, camino) else 0}%\"></i><em></em></div><small>${esc(txt)}</small></div>"
+                }.joinToString("") + "</div>"
             r.ascenso?.let { asc ->
                 h += "<h3 class=\"sub-h\">${esc(tx.ej("ascT", "n" to asc))}</h3><p class=\"isf-f\">${esc(m("ascF"))}</p>" +
                     tabla(listOf(tx.ej("colInd"), m("colSem"), m("colCamino")), validos.map { x -> tr(listOf(esc(m("i_${x.k}")), sem(x.color), "${Math.round(x.cont * 100)} %")) } +
@@ -608,7 +616,11 @@ object InformeFinanciero {
         fun sem(e: Salud.Estado) = when (e) { Salud.Estado.OK -> "<span class=\"dx-sem dx-s-ok\">✓</span>"; Salud.Estado.MEDIO -> "<span class=\"dx-sem dx-s-medio\">!</span>"; else -> "<span class=\"dx-sem dx-s-bajo\">✕</span>" }
         fun pc(v: Double) = "${Math.round(v * 100)} %"
         val h = "h3"; val sb = StringBuilder("⟦salud⟧")   // por tramos, como la web: cada uno va a su capítulo del informe
-        sb.append("<div class=\"dx-resumen\"><div class=\"dx-isf dx-${niv[d.nivel]}\"><b>${d.isf}</b><small>${u("de100")}</small><span>${esc(niveles[d.nivel])}</span></div><p>${esc(d.resumen)}</p></div>")
+        // Un solo número grande (el Índice SuRoute, en la portada); aquí se nombra y se explica por qué la rúbrica es otro
+        val mtx = { k: String -> InformeFinanciero.mt(ctx, k) }
+        val frase = r.isf?.let { i -> (if (r.ascenso != null) mtx("isfFrase") else mtx("isfFraseSin")).replace("{i}", "$i").replace("{b}", mtx("b_${r.banda}").lowercase()).replace("{a}", "${r.ascenso ?: 0}") + " " } ?: ""
+        sb.append("<div class=\"dx-resumen dx-resumen-sola\"><p>${esc(frase + d.resumen)}</p>" +
+            (if (r.isf != null && r.rubrica != null) "<p class=\"dx-ayuda dx-dos-num\"><b>${esc(mtx("dosNumT"))}</b> ${esc(mtx("dosNum").replace("{i}", "${r.isf}").replace("{r}", "${r.rubrica}"))}</p>" else "") + "</div>")
         sb.append("<$h>${u("hDims")}</$h><div class=\"dx-dims\">")
         d.dims.forEach { x -> sb.append("<div class=\"dx-dim\"><div><b>${esc(x.t)}</b><span class=\"dx-nv dx-${niv[x.idx]}\">${esc(niveles[x.idx])}</span></div><div class=\"dx-riel\"><i class=\"dx-${niv[x.idx]}\" style=\"width:${x.p}%\"></i></div><small>${x.p} / 100</small></div>") }
         sb.append("</div><$h>${u("hRubrica")}</$h><p class=\"dx-ayuda\">${u("ayudaRubrica")}</p><div class=\"dx-rub\"><div class=\"dx-rub-f dx-rub-cab\"><span></span>")

@@ -61,3 +61,13 @@
 .ej .ej-h{margin:12px 0 6px}.ej .ej-prio{gap:6px}.ej .ej-prio li{padding:7px 10px}.ej .ej-prio b{font-size:13px}.ej .ej-prio span,.ej .ej-prio em{font-size:11px}
 .ej .anillo{width:120px;height:120px}.ej-cab{grid-template-columns:130px 1fr!important}.ej-tit{margin-bottom:8px!important}
 .sem{display:inline-flex;align-items:center;gap:4px;font-size:11px;white-space:nowrap}.sem::before{content:"";width:8px;height:8px;border-radius:50%;background:#8C7F75}.sem-verde::before{background:#2F7D4F}.sem-amarillo::before{background:#C98A12}.sem-rojo::before{background:#B3261E}
+/* Los diez signos vitales en gráfica */
+.ind-graf{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:6px 0 12px;break-inside:avoid}
+.ind-f{break-inside:avoid}
+.ind-t{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+.ind-riel{position:relative;height:9px;border-radius:5px;background:#E6E1D8;margin:4px 0 3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ind-riel i{display:block;height:100%;border-radius:5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ind-riel em{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#5A666B}
+.ind-verde{background:#2F7D4F}.ind-amarillo{background:#C98A12}.ind-rojo{background:#B3261E}
+.ind-f small{font-size:10.5px;color:#5A666B}
+.dx-resumen-sola{display:block}.dx-dos-num{margin:8px 0 0}

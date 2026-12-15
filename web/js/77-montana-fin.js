@@ -99,7 +99,8 @@ window.montanaNivelHtml = r => {
   const m = nivelMontana(r); if (!m) return "";
   const [n, nombre, lugar, rol, sentido] = m.datos, sig = MONTANA[m.sig - 1];
   const decl = leerJson(MONTANA_DECL, {});
-  const pasos = MONTANA.map(([k, nom, lug]) => `<li class="${k === n ? "aqui" : k < n ? "hecho" : ""}" title="${esc(nom)} · ${esc(lug)}"><i>${k}</i><span>${esc(lug)}</span></li>`).join("");
+  // Escalón tipo «stepper» de Material: número, lugar en la montaña y, debajo, el rol con que el libro ilustra cada nivel
+  const pasos = MONTANA.map(([k, nom, lug, rolK]) => `<li class="${k === n ? "aqui" : k < n ? "hecho" : ""}" ${k === n ? 'aria-current="step"' : ""} aria-label="Nivel ${k}: ${esc(nom)}, ${esc(lug)}, ${esc(rolK)}"><i>${k < n ? ic("check") : k}</i><span>${esc(lug)}</span><em>${esc(rolK)}</em></li>`).join("");
   return `<section class="sal-card mt-card" id="montana-nivel">
     <div class="mt-cab"><div><small>Tu lugar en la montaña</small><h3>Nivel ${n} · ${esc(nombre)}</h3><p class="suave">${esc(lugar)} · ${esc(sentido)}. Se ilustra con el ${esc(rol.toLowerCase())}, pero cualquier rol cabe en cualquier nivel.</p></div>
       <span class="mt-chip ${m.confirmado ? "" : "prov"}">${m.confirmado ? "Confirmado" : "Por confirmar"}</span></div>

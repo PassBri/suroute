@@ -87,13 +87,15 @@ struct DiagnosticoSecciones: View {
 
     var body: some View {
         Section {
-            HStack(alignment: .top, spacing: 14) {
-                ZStack {
-                    Circle().stroke(colorNivel(d.nivel), lineWidth: 7)
-                    VStack(spacing: 0) { Text("\(d.isf)").font(Tema.serif(.title2, .semibold)); Text(nivel(d.nivel)).font(.caption2.weight(.semibold)) }
+            // Un solo número grande en la pantalla (el Índice SuRoute, arriba); aquí se nombra y se explica por qué la rúbrica es otro
+            VStack(alignment: .leading, spacing: 8) {
+                Text(SaludFin.fraseIsf(r) + d.resumen).font(.subheadline)
+                if let dos = SaludFin.dosNumeros(r) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(IndLibro.t("dosNumT")).font(.caption.weight(.semibold))
+                        Text(dos).font(.caption).foregroundStyle(Tema.tintaSuave)
+                    }.padding(10).frame(maxWidth: .infinity, alignment: .leading).background(Tema.hoja2, in: RoundedRectangle(cornerRadius: 10))
                 }
-                .frame(width: 80, height: 80)
-                Text(d.resumen).font(.subheadline)
             }
             .padding(.vertical, 4)
         } header: { Text(D.ui("titulo")) } footer: { Text(D.ui("subtitulo")) }

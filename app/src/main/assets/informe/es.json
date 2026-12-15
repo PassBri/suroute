@@ -689,6 +689,17 @@
 "c8a": "Índice de 90 o más, sostenido dos años",
 "c8b": "Seis meses o más de cobertura",
 "c8c": "Tus activos pagan el 100 % de tus gastos mínimos",
-"c8d": "Plan de legado al día y acompañas a otros (lo marcas tú)"
+"c8d": "Plan de legado al día y acompañas a otros (lo marcas tú)",
+"metaMas": "Meta: {v} o más",
+"metaHasta": "Meta: hasta {v}",
+"metaPat": "Meta: positivo sin bienes de uso",
+"sinDatos": "Sin datos",
+"camino": "{n} % del camino al verde",
+"grafD": "Los diez indicadores que forman tu Índice SuRoute. Cada barra muestra qué tan cerca está del verde; la línea marca dónde empieza el amarillo.",
+"grafInfT": "Tus diez signos vitales en gráfica",
+"dosNumT": "¿Por qué dos números?",
+"dosNum": "Tu Índice SuRoute ({i}) mide tus diez signos vitales contra las metas del libro Cima financiera. Tu rúbrica ({r}) ubica cada una de tus cinco dimensiones en un nivel para armar tu plan. Miden cosas distintas; por eso pueden no coincidir.",
+"isfFrase": "Tu Índice de Salud Financiera SuRoute es {i} de 100 ({b}) y tu Índice de Ascenso, {a} % del camino al verde.",
+"isfFraseSin": "Tu Índice de Salud Financiera SuRoute es {i} de 100 ({b})."
 }
 }

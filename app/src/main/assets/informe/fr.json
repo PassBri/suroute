@@ -689,6 +689,17 @@
 "c8a": "Indice de 90 ou plus, tenu deux ans",
 "c8b": "Six mois ou plus de couverture",
 "c8c": "Tes actifs paient 100 % de tes dépenses minimales",
-"c8d": "Plan de transmission à jour et tu accompagnes d'autres (tu le coches)"
+"c8d": "Plan de transmission à jour et tu accompagnes d'autres (tu le coches)",
+"metaMas": "Objectif : {v} ou plus",
+"metaHasta": "Objectif : jusqu'à {v}",
+"metaPat": "Objectif : positif sans biens d'usage",
+"sinDatos": "Sans données",
+"camino": "{n} % du chemin vers le vert",
+"grafD": "Les dix indicateurs qui composent votre Indice SuRoute. Chaque barre montre à quel point il est proche du vert ; la ligne marque le début du jaune.",
+"grafInfT": "Vos dix signes vitaux en graphique",
+"dosNumT": "Pourquoi deux nombres ?",
+"dosNum": "Votre Indice SuRoute ({i}) mesure vos dix signes vitaux par rapport aux objectifs du livre Cima financiera. Votre grille ({r}) situe chacune de vos cinq dimensions à un niveau pour bâtir votre plan. Ils mesurent des choses différentes ; ils peuvent donc ne pas coïncider.",
+"isfFrase": "Votre Indice de santé financière SuRoute est de {i} sur 100 ({b}) et votre Indice d'ascension, de {a} % du chemin vers le vert.",
+"isfFraseSin": "Votre Indice de santé financière SuRoute est de {i} sur 100 ({b})."
 }
 }

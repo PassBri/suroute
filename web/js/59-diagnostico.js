@@ -335,7 +335,8 @@
     const lista = (t, xs, cls) => xs.length ? `<div class="dx-lista ${cls}"><h5>${t}</h5><ul>${xs.map(x => `<li>${x}</li>`).join("")}</ul></div>` : "";
     const h = pdf ? "h3" : "h4";
     const full = `⟦salud⟧
-      <div class="dx-resumen"><div class="dx-isf dx-${d.nivelG?.[0] || "na"}"><b>${d.isf}</b><small>de 100</small><span>${d.nivelG?.[1] || ""}</span></div><p>${d.resumen}${d.r.isf != null && d.r.ascenso != null ? ` Tu Índice de Salud Financiera SuRoute es <b>${d.r.isf} de 100 (${esc(d.r.nivel[0].toLowerCase())})</b> y tu Índice de Ascenso, <b>${d.r.ascenso} %</b> del camino al verde en tus diez signos vitales.` : ""}</p></div>
+      <div class="dx-resumen dx-resumen-sola"><p>${d.r.isf != null ? `Tu Índice de Salud Financiera SuRoute es <b>${d.r.isf} de 100 (${esc(d.r.nivel[0].toLowerCase())})</b>${d.r.ascenso != null ? ` y tu Índice de Ascenso, <b>${d.r.ascenso} %</b> del camino al verde` : ""}. ` : ""}${d.resumen}</p>
+        ${d.r.isf != null && d.r.rubrica != null ? `<p class="dx-ayuda dx-dos-num"><b>¿Por qué dos números?</b> Tu Índice SuRoute (${d.r.isf}) mide tus diez signos vitales contra las metas del libro Cima financiera. Tu rúbrica (${d.r.rubrica}) ubica cada una de tus cinco dimensiones en un nivel para armar tu plan. Miden cosas distintas; por eso pueden no coincidir.</p>` : ""}</div>
       <${h}>Tus cinco dimensiones</${h}>${barras}
       <${h}>Rúbrica de evaluación</${h}><p class="dx-ayuda">Cada fila es una dimensión de tus finanzas y cada columna un nivel. La casilla marcada es donde estás hoy según tus datos.</p>${rubrica}
       <${h}>Tu etapa del ascenso</${h}><p class="dx-ayuda">Ocho campamentos en orden. Se sube uno a la vez: saltarse uno suele hacer resbalar.</p>${etapas}

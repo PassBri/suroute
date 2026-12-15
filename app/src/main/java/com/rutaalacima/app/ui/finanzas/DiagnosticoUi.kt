@@ -249,14 +249,15 @@ fun DiagnosticoCard(r: Salud.Resultado, libro: Libro, anio: Int?, plata: (Double
     }
     RutaCard {
         // Resumen
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(84.dp).clip(CircleShape).border(7.dp, colorNivel(d.nivel), CircleShape), contentAlignment = Alignment.Center) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("${d.isf}", style = MaterialTheme.typography.headlineSmall.copy(fontFamily = FontFamily.Serif), fontWeight = FontWeight.SemiBold)
-                    Text(niveles[d.nivel], style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
-                }
-            }
-            Spacer(Modifier.width(14.dp)); Text(d.resumen, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        // Un solo número grande en la pantalla (el Índice SuRoute, arriba); aquí se nombra y se explica por qué la rúbrica es otro
+        val isfR = r.isf
+        val mt = { k: String -> InformeFinanciero.mt(ctx, k) }
+        val frase = if (isfR == null) "" else (if (r.ascenso != null) mt("isfFrase") else mt("isfFraseSin")).replace("{i}", "$isfR")
+            .replace("{b}", mt("b_${r.banda}").lowercase()).replace("{a}", "${r.ascenso ?: 0}") + " "
+        Text(frase + d.resumen, style = MaterialTheme.typography.bodyMedium)
+        if (isfR != null && r.rubrica != null) Column(Modifier.fillMaxWidth().padding(top = 8.dp).clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = .5f)).padding(10.dp)) {
+            Text(mt("dosNumT"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+            Text(mt("dosNum").replace("{i}", "$isfR").replace("{r}", "${r.rubrica}"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         // Dimensiones
         Subtitulo(tx.ui("hDims"))

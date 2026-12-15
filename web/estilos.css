@@ -7762,12 +7762,21 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .mt-cab p { margin: 0; font-size: 13px; }
 .mt-chip { flex: none; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #E3F2E9; color: #1E7B4A; }
 .mt-chip.prov { background: var(--oro-suave); color: var(--tinta); }
-.mt-escala { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
-.mt-escala li { display: grid; justify-items: center; gap: 3px; text-align: center; font-size: 10.5px; color: var(--tinta-suave); }
-.mt-escala li i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 12px; background: var(--hoja-2); border: 1px solid var(--linea); color: var(--tinta-suave); }
-.mt-escala li.hecho i { background: var(--oro-suave); color: var(--tinta); border-color: transparent; }
-.mt-escala li.aqui i { background: var(--burdeos); color: #fff; border-color: var(--burdeos); }
+.mt-escala { list-style: none; margin: 4px 0 0; padding: 0 0 4px; display: grid; grid-template-columns: repeat(8, minmax(84px, 1fr)); gap: 0; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.mt-escala li { position: relative; display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; padding: 0 4px; scroll-snap-align: start; }
+/* La línea que une los pasos */
+.mt-escala li::before { content: ""; position: absolute; top: 14px; left: -50%; width: 100%; height: 2px; background: var(--linea); z-index: 0; }
+.mt-escala li:first-child::before { display: none; }
+.mt-escala li.hecho::before, .mt-escala li.aqui::before { background: var(--oro); }
+.mt-escala li i { position: relative; z-index: 1; font-style: normal; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; background: var(--hoja); border: 2px solid var(--linea); color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.mt-escala li i svg { width: 16px; height: 16px; }
+.mt-escala li.hecho i { background: var(--oro-suave); color: var(--tinta); border-color: var(--oro); }
+.mt-escala li.aqui i { background: var(--burdeos); color: #fff; border-color: var(--burdeos); box-shadow: 0 0 0 4px color-mix(in srgb, var(--burdeos) 18%, transparent); }
+.mt-escala li span { font-size: 11.5px; line-height: 1.25; color: var(--tinta-suave); min-height: 2.5em; display: flex; align-items: flex-start; justify-content: center; }
 .mt-escala li.aqui span { color: var(--tinta); font-weight: 600; }
+.mt-escala li em { font-style: normal; font-size: 11px; line-height: 1.2; padding: 3px 8px; border-radius: 8px; background: var(--hoja-2); color: var(--tinta-suave); white-space: nowrap; }
+.mt-escala li.hecho em { color: var(--tinta); }
+.mt-escala li.aqui em { background: var(--burdeos); color: #fff; font-weight: 600; }
 .mt-roles { margin: 0; font-size: 13px; }
 .mt-nota, .mt-ref { margin: 0; font-size: 12.5px; }
 .mt-card h4 { margin: 4px 0 0; font-size: 14px; }
@@ -7853,3 +7862,19 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .inv-perfil { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--hoja-2); }
 .inv-perfil b { font-family: var(--font-titulo); font-size: 18px; color: var(--burdeos); }
 .inv-perfil p { margin: 4px 0 0; }
+
+/* Los diez signos vitales en gráfica (también en el PDF) */
+.ind-h { margin: 0 0 2px; font-family: var(--font-titulo); font-weight: 600; font-size: 17px; }
+.ind-ayuda { margin: 0 0 12px; font-size: 13px; }
+.ind-graf { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 28px; }
+.ind-t { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ind-t b { font-weight: 600; font-size: 14px; }
+.ind-riel { position: relative; height: 10px; border-radius: 5px; background: var(--linea); margin: 6px 0 4px; }
+.ind-riel i { display: block; height: 100%; border-radius: 5px; transition: width .4s cubic-bezier(.2,0,0,1); }
+.ind-riel em { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; border-radius: 1px; background: var(--tinta-suave); }
+.ind-verde { background: #2F7D4F; } .ind-amarillo { background: #C98A12; } .ind-rojo { background: #B3261E; }
+.ind-f small { font-size: 12.5px; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.sem-na::before { background: #8C7F75; }
+.dx-resumen-sola { display: block; }
+.dx-dos-num { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .ind-riel i { transition: none; } }

@@ -313,7 +313,6 @@ fun SaludCard(r: Salud.Resultado, anio: Int?, libro: Libro, plata: (Double) -> S
                 }
             }
             // Los diez signos vitales del libro, con su semáforo
-            if (r.indLibro.isNotEmpty()) SemaforoLibro(r)
             androidx.compose.foundation.layout.FlowRow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(Salud.Estado.OK to R.string.cu_cuenta_ok, Salud.Estado.MEDIO to R.string.cu_cuenta_medio, Salud.Estado.BAJO to R.string.cu_cuenta_bajo).forEach { (e, t) ->
                     val n = r.indicadores.count { it.estado == e && it.clave !in Salud.NEGOCIO }

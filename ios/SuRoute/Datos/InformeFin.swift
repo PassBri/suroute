@@ -296,6 +296,16 @@ enum InformeFin {
                        r.indLibro.map { i in tr([esc(m("i_\(i.k)")), "<small>\(esc(m("f_\(i.k)")))<br>\(esc(m("c_\(i.k)").replacingOccurrences(of: "{u}", with: n2(IndLibro.usuraEA))))</small>",
                                                  esc(IndLibro.valor(i)), sem(i.color), i.color != nil ? "\(i.pts)" : "—"]) }
                         + [tr([esc(ej("tuIndice")), "", "", esc(banda), "\(isf)"], "total")])
+            // Los diez signos vitales en gráfica (como en la pantalla): cada barra es el camino al verde; la línea, el inicio del amarillo
+            x += "<h3 class=\"sub-h\">\(esc(m("grafInfT")))</h3><p class=\"isf-f\">\(esc(m("grafD")))</p><div class=\"ind-graf\">"
+            for (n, i) in r.indLibro.enumerated() {
+                let camino = Int((i.cont * 100).rounded())
+                let txt = [i.color != nil ? IndLibro.valor(i) : nil, n < IndLibro.defs.count ? IndLibro.meta(IndLibro.defs[n]) : nil,
+                           i.color != nil ? m("camino").replacingOccurrences(of: "{n}", with: "\(camino)") : nil].compactMap { $0 }.joined(separator: " · ")
+                x += "<div class=\"ind-f\"><div class=\"ind-t\"><b>\(esc(m("i_\(i.k)")))</b>\(i.color != nil ? sem(i.color) : esc(m("sinDatos")))</div>"
+                x += "<div class=\"ind-riel\"><i class=\"ind-\(i.color ?? "na")\" style=\"width:\(i.color != nil ? max(2, camino) : 0)%\"></i><em></em></div><small>\(esc(txt))</small></div>"
+            }
+            x += "</div>"
             if let asc = r.ascenso {
                 x += "<h3 class=\"sub-h\">\(esc(ej("ascT", ["n": asc])))</h3><p class=\"isf-f\">\(esc(m("ascF")))</p>"
                 x += tabla([ej("colInd"), m("colSem"), m("colCamino")], validos.map { i in tr([esc(m("i_\(i.k)")), sem(i.color), "\(Int((i.cont * 100).rounded())) %"]) }
@@ -504,7 +514,8 @@ enum InformeFin {
         func nv(_ i: Int) -> String { i < niveles.count ? niveles[i] : "" }
         func sem(_ e: SaludFin.Estado) -> String { e == .ok ? "<span class=\"dx-sem dx-s-ok\">✓</span>" : e == .medio ? "<span class=\"dx-sem dx-s-medio\">!</span>" : "<span class=\"dx-sem dx-s-bajo\">✕</span>" }
         let h = "h3"; var s = "⟦salud⟧"   // por tramos, como la web: cada uno va a su capítulo del informe
-        s += "<div class=\"dx-resumen\"><div class=\"dx-isf dx-\(niv[d.nivel])\"><b>\(d.isf)</b><small>\(u("de100"))</small><span>\(esc(nv(d.nivel)))</span></div><p>\(esc(d.resumen))</p></div>"
+        // Un solo número grande (el Índice SuRoute, en la portada); aquí se nombra y se explica por qué la rúbrica es otro
+        s += "<div class=\"dx-resumen dx-resumen-sola\"><p>\(esc(SaludFin.fraseIsf(r) + d.resumen))</p>" + SaludFin.dosNumerosHtml(r) + "</div>"
         s += "<\(h)>\(u("hDims"))</\(h)><div class=\"dx-dims\">"
         for x in d.dims { s += "<div class=\"dx-dim\"><div><b>\(esc(x.t))</b><span class=\"dx-nv dx-\(niv[x.idx])\">\(esc(nv(x.idx)))</span></div><div class=\"dx-riel\"><i class=\"dx-\(niv[x.idx])\" style=\"width:\(x.p)%\"></i></div><small>\(x.p) / 100</small></div>" }
         s += "</div><\(h)>\(u("hRubrica"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaRubrica"))</p><div class=\"dx-rub\"><div class=\"dx-rub-f dx-rub-cab\"><span></span>"

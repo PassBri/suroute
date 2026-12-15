@@ -689,6 +689,17 @@
 "c8a": "Index of 90 or more, held for two years",
 "c8b": "Six months or more of coverage",
 "c8c": "Your assets pay 100% of your minimum expenses",
-"c8d": "Legacy plan up to date and you mentor others (you mark it)"
+"c8d": "Legacy plan up to date and you mentor others (you mark it)",
+"metaMas": "Goal: {v} or more",
+"metaHasta": "Goal: up to {v}",
+"metaPat": "Goal: positive without personal-use assets",
+"sinDatos": "No data",
+"camino": "{n}% of the way to green",
+"grafD": "The ten indicators that make up your SuRoute Index. Each bar shows how close it is to green; the line marks where yellow begins.",
+"grafInfT": "Your ten vital signs in a chart",
+"dosNumT": "Why two numbers?",
+"dosNum": "Your SuRoute Index ({i}) measures your ten vital signs against the goals in the book Cima financiera. Your rubric ({r}) places each of your five dimensions at a level to build your plan. They measure different things, so they may not match.",
+"isfFrase": "Your SuRoute Financial Health Index is {i} out of 100 ({b}) and your Ascent Index is {a}% of the way to green.",
+"isfFraseSin": "Your SuRoute Financial Health Index is {i} out of 100 ({b})."
 }
 }

@@ -11,6 +11,11 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -34,6 +39,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.layout.BoxWithConstraints
+import kotlin.math.roundToInt
 import com.rutaalacima.app.domain.model.Cuentas
 import com.rutaalacima.app.domain.model.IndLibro
 import com.rutaalacima.app.domain.model.Salud
@@ -145,6 +154,47 @@ fun SemaforoLibro(r: Salud.Resultado) {
     }
 }
 
+/** La meta (el inicio del verde) de un indicador del libro, en palabras. */
+fun metaLibro(ctx: Context, d: IndLibro.Def): String {
+    fun t(k: String) = InformeFinanciero.mt(ctx, k)
+    if (d.fmt == "pat") return t("metaPat")
+    val v = when (d.fmt) { "pct" -> "${(d.v * 100).roundToInt()} %"; "ea" -> "${d.v.roundToInt()} % E.A."; else -> t("v_meses").replace("{n}", "${d.v.roundToInt()}") }
+    return t(if (d.mayor) "metaMas" else "metaHasta").replace("{v}", v)
+}
+
+/** Los diez signos vitales en gráfica: cada barra es qué tan cerca está ese indicador del verde (0 a 100 %), con su
+ *  semáforo escrito, la marca del inicio del amarillo (50 %), su valor y su meta. Igual que la web (graficaIndicadores). */
+@Composable
+fun SignosVitales(r: Salud.Resultado) {
+    val ctx = LocalContext.current
+    fun t(k: String) = InformeFinanciero.mt(ctx, k)
+    val cs = MaterialTheme.colorScheme
+    RutaCard {
+        Text(t("signos"), style = MaterialTheme.typography.titleMedium.copy(fontFamily = FontFamily.Serif))
+        Text(t("grafD"), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp, bottom = 6.dp))
+        r.indLibro.forEachIndexed { i, x ->
+            val col = when (x.color) { "verde" -> VERDE; "amarillo" -> AMARILLO; "rojo" -> ROJO; else -> cs.outline }
+            val pct = (x.cont * 100).roundToInt()
+            Column(Modifier.padding(vertical = 6.dp).semantics(mergeDescendants = true) {}) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(t("i_${x.k}"), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                    Row(Modifier.clip(RoundedCornerShape(50)).background(cs.surfaceVariant.copy(alpha = .6f)).padding(horizontal = 8.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(8.dp).clip(CircleShape).background(col)); Spacer(Modifier.width(4.dp))
+                        Text(if (x.color != null) t("sem_${x.color}") else t("sinDatos"), style = MaterialTheme.typography.labelSmall)
+                    }
+                }
+                BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 5.dp).height(14.dp), contentAlignment = Alignment.CenterStart) {
+                    Box(Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp)).background(cs.surfaceVariant))
+                    if (x.color != null) Box(Modifier.fillMaxWidth((x.cont.coerceIn(0.02, 1.0)).toFloat()).height(10.dp).clip(RoundedCornerShape(5.dp)).background(col))
+                    Box(Modifier.offset(x = maxWidth / 2 - 1.dp).width(2.dp).height(14.dp).background(cs.onSurfaceVariant))
+                }
+                val partes = listOfNotNull(if (x.color != null) valorLibro(ctx, x) else null, metaLibro(ctx, IndLibro.DEFS[i]), if (x.color != null) t("camino").replace("{n}", "$pct") else null)
+                Text(partes.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+            }
+        }
+    }
+}
+
 /** La tarjeta «Tu lugar en la montaña» (Salud financiera, últimos 12 meses). */
 @Composable
 fun MontanaCard(r: Salud.Resultado, libro: Libro) {
@@ -169,17 +219,28 @@ fun MontanaCard(r: Salud.Resultado, libro: Libro) {
             Text(t(if (m.confirmado) "mtConf" else "mtProv"), Modifier.clip(RoundedCornerShape(50)).background(if (m.confirmado) Color(0xFFE3F2E9) else MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 10.dp, vertical = 4.dp),
                 style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = if (m.confirmado) Color(0xFF1E7B4A) else MaterialTheme.colorScheme.onSecondaryContainer)
         }
-        // Los ocho niveles
-        Row(Modifier.fillMaxWidth().padding(top = 12.dp)) {
+        // Los ocho niveles: escalón tipo «stepper» de Material, con el lugar en la montaña y, debajo, el rol con que el libro ilustra cada nivel
+        Row(Modifier.fillMaxWidth().padding(top = 12.dp).horizontalScroll(rememberScrollState())) {
             (1..8).forEach { k ->
-                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                    val aqui = k == m.n; val hecho = k < m.n
-                    Box(Modifier.size(26.dp).clip(CircleShape).background(if (aqui) MaterialTheme.colorScheme.primary else if (hecho) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceVariant)
-                        .border(1.dp, if (aqui || hecho) Color.Transparent else MaterialTheme.colorScheme.outlineVariant, CircleShape), contentAlignment = Alignment.Center) {
-                        Text("$k", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = if (aqui) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant)
+                val aqui = k == m.n; val hecho = k < m.n
+                Column(Modifier.width(88.dp).semantics(mergeDescendants = true) { contentDescription = "${t("n$k")} · ${t("l$k")} · ${t("r$k")}" }, horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(Modifier.fillMaxWidth().height(32.dp), contentAlignment = Alignment.Center) {
+                        // La línea que une los pasos
+                        Row(Modifier.fillMaxWidth()) {
+                            Box(Modifier.weight(1f).height(2.dp).background(if (k == 1) Color.Transparent else if (hecho || aqui) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.outlineVariant))
+                            Box(Modifier.weight(1f).height(2.dp).background(if (k == 8) Color.Transparent else if (hecho) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.outlineVariant))
+                        }
+                        Box(Modifier.size(30.dp).clip(CircleShape).background(if (aqui) MaterialTheme.colorScheme.primary else if (hecho) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.surface)
+                            .border(2.dp, if (aqui) MaterialTheme.colorScheme.primary else if (hecho) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.outlineVariant, CircleShape), contentAlignment = Alignment.Center) {
+                            if (hecho) Icon(Icons.Filled.Check, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onTertiaryContainer)
+                            else Text("$k", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = if (aqui) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
-                    Text(t("l$k"), style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp), textAlign = TextAlign.Center, maxLines = 2,
-                        fontWeight = if (aqui) FontWeight.SemiBold else FontWeight.Normal, color = if (aqui) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 3.dp))
+                    Text(t("l$k"), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, maxLines = 2, minLines = 2,
+                        fontWeight = if (aqui) FontWeight.SemiBold else FontWeight.Normal, color = if (aqui) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp, start = 2.dp, end = 2.dp))
+                    Text(t("r$k"), Modifier.padding(top = 4.dp).clip(RoundedCornerShape(8.dp)).background(if (aqui) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant).padding(horizontal = 8.dp, vertical = 3.dp),
+                        style = MaterialTheme.typography.labelSmall, maxLines = 1, fontWeight = if (aqui) FontWeight.SemiBold else FontWeight.Normal,
+                        color = if (aqui) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
