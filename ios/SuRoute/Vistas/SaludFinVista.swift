@@ -36,10 +36,10 @@ enum SaludFin {
         // elegidos: los meses que la persona eligió al descargar el informe ("aaaa-mm")
         let sel = anio == nil ? elegidos.flatMap { $0.isEmpty ? nil : $0 } : nil
         let rango: [String] = sel.map { s in todas.filter { s.contains(String($0.prefix(7))) } } ?? anio.map { y in todas.filter { $0.hasPrefix("\(y)-") } } ?? {
-            // Los últimos 12 meses cerrados (igual que la web y Android): el mes en curso aún no termina y bajaría los promedios; si solo hay ese, se usa
+            // Los últimos 12 meses, con el mes en curso (igual que la web y Android): lo que ya entró este mes, como una prima,
+            // cuenta. El piso de ingresos (ingreso prudente) sí se mide solo con los meses cerrados.
             let todos = Array(Set(todas.map { String($0.prefix(7)) })).sorted(), ymHoy = String(Fecha.iso().prefix(7))
-            let cerrados = todos.filter { $0 < ymHoy }
-            let ms = (cerrados.isEmpty ? todos.filter { $0 <= ymHoy } : cerrados).suffix(12)
+            let ms = todos.filter { $0 <= ymHoy }.suffix(12)
             return todas.filter { ms.contains(String($0.prefix(7))) }
         }()
         var ing = 0.0, gas = 0.0, aho = 0.0, inv = 0.0, gen = 0.0, fijos = 0.0, pasivoIng = 0.0, deudasPag = 0.0
@@ -122,7 +122,8 @@ enum SaludFin {
         // ---------- Los 10 indicadores del libro Cima financiera (capítulos 7 y 8), igual que la web y Android ----------
         // Ingreso prudente: el piso de lo que entra (el peor mes con ingresos; con menos de 3 meses, el promedio).
         // Gastos mínimos: los fijos (mochila verde) con las cuotas de deuda completas.
-        let ingPos = porMes.values.map(\.ing).filter { $0 > 0 }, ingM = ing / meses
+        let ymHoyP = String(Fecha.iso().prefix(7))
+        let ingPos = porMes.filter { $0.key < ymHoyP }.values.map(\.ing).filter { $0 > 0 }, ingM = ing / meses
         let ingP = ingPos.count >= 3 ? min(ingM, ingPos.min() ?? ingM) : ingM
         let cuotasMin = ds.reduce(0) { $0 + $1.deuda.minimo }
         let gastosMin = max(fijos / meses, fijos / meses - deudasPag / meses + cuotasMin)

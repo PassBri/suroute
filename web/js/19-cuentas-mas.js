@@ -261,10 +261,10 @@ function saludDe(pref, { sinDeudas = false } = {}) {
   if (pref) rango = dias.filter(f => f.startsWith(pref));
   else if (sel) rango = dias.filter(f => sel.includes(f.slice(0, 7)));
   else {
-    // Los últimos 12 meses cerrados: el mes en curso aún no termina y, a mitad de mes, bajaría los promedios mensuales.
-    // Si solo hay el mes en curso (persona nueva), se usa ese.
-    const todos = [...new Set(dias.map(f => f.slice(0, 7)))].sort(), ymHoy = iso(hoyFecha()).slice(0, 7), cerrados = todos.filter(m => m < ymHoy);
-    const meses = (cerrados.length ? cerrados : todos.filter(m => m <= ymHoy)).slice(-12); rango = dias.filter(f => meses.includes(f.slice(0, 7)));
+    // Los últimos 12 meses, con el mes en curso: lo que ya entró este mes (una prima de diciembre, por ejemplo) cuenta.
+    // El piso de ingresos (ingreso prudente) sí se mide solo con los meses cerrados (abajo).
+    const todos = [...new Set(dias.map(f => f.slice(0, 7)))].sort(), ymHoy = iso(hoyFecha()).slice(0, 7);
+    const meses = todos.filter(m => m <= ymHoy).slice(-12); rango = dias.filter(f => meses.includes(f.slice(0, 7)));
   }
   const s = sumar(rango.flatMap(movsDe)), nMeses = Math.max(1, new Set(rango.map(f => f.slice(0, 7))).size), mes = v => v / nMeses;
   const corte = pref ? pref.slice(0, 4) + "-12-31" : sel ? sel.at(-1) + "-31" : "9999-12-31", hasta = sumar(dias.filter(f => f <= corte).flatMap(movsDe));
@@ -317,7 +317,8 @@ function saludDe(pref, { sinDeudas = false } = {}) {
    * Con el ingreso prudente: el piso de lo que entra (el peor mes con ingresos de los meses medidos; con menos de 3 meses, el promedio).
    * Gastos mínimos: los fijos (mochila verde) con las cuotas de deuda completas. */
   const ingMeses = {}; rango.forEach(f => { const ym = f.slice(0, 7); ingMeses[ym] = (ingMeses[ym] || 0) + movsDe(f).filter(x => x.t === "ing" && !x.prog).reduce((a, x) => a + (Number(x.m) || 0), 0); });
-  const ingPos = Object.values(ingMeses).filter(v => v > 0), ingM = mes(s.ing);
+  // El mes en curso no cuenta para el piso: a mitad de mes aún no ha entrado todo
+  const ymHoyP = iso(hoyFecha()).slice(0, 7), ingPos = Object.entries(ingMeses).filter(([m, v]) => v > 0 && m < ymHoyP).map(([, v]) => v), ingM = mes(s.ing);
   const ingP = ingPos.length >= 3 ? Math.min(ingM, ...ingPos) : ingM;
   const cuotasMin = deudas.filter(x => x.actual > 0).reduce((a, x) => a + (Number(x.minimo) || 0), 0);
   const gastosMin = Math.max(mes(fijos), mes(fijos) - mes(s.cat["gas:deudas"] || 0) + cuotasMin);

@@ -207,9 +207,10 @@ object Salud {
         val sel = soloMeses?.takeIf { anio == null && it.isNotEmpty() }
         val rango = if (sel != null) fechas.filter { it.take(7) in sel } else if (anio != null) fechas.filter { it.startsWith("$anio-") }
             else {
-                // Los últimos 12 meses cerrados (igual que la web): el mes en curso aún no termina y bajaría los promedios; si solo hay ese, se usa
-                val todos = fechas.map { it.take(7) }.distinct().sorted(); val ymHoy = java.time.YearMonth.now().toString(); val cerrados = todos.filter { it < ymHoy }
-                val ms = (cerrados.ifEmpty { todos.filter { it <= ymHoy } }).takeLast(12).toSet(); fechas.filter { it.take(7) in ms } }
+                // Los últimos 12 meses, con el mes en curso (igual que la web): lo que ya entró este mes, como una prima, cuenta.
+                // El piso de ingresos (ingreso prudente) sí se mide solo con los meses cerrados.
+                val todos = fechas.map { it.take(7) }.distinct().sorted(); val ymHoy = java.time.YearMonth.now().toString()
+                val ms = todos.filter { it <= ymHoy }.takeLast(12).toSet(); fechas.filter { it.take(7) in ms } }
         val s = Cuentas.sumar(rango.flatMap { dias[it].orEmpty() }, propias)
         val meses = rango.map { it.take(7) }.distinct().size.coerceAtLeast(1)
         val corte = if (sel != null) sel.max() + "-31" else if (anio != null) "$anio-12-31" else "9999-12-31"
@@ -303,7 +304,8 @@ object Salud {
          * Ingreso prudente: el piso de lo que entra (el peor mes con ingresos; con menos de 3 meses, el promedio).
          * Gastos mínimos: los fijos (mochila verde) con las cuotas de deuda completas. */
         val porMes = rango.groupBy { it.take(7) }.mapValues { (_, fs) -> fs.flatMap { dias[it].orEmpty() }.filter { it.t == Cuentas.Tipo.ING.codigo && !it.prog }.sumOf { it.m } }
-        val ingPos = porMes.values.filter { it > 0 }; val ingM = ing / meses
+        val ymHoyP = java.time.YearMonth.now().toString()
+        val ingPos = porMes.filter { (m, v) -> v > 0 && m < ymHoyP }.values; val ingM = ing / meses
         val ingP = if (ingPos.size >= 3) minOf(ingM, ingPos.min()) else ingM
         val vivas = ds.filter { it.actual > 0 }; val cuotasMin = vivas.sumOf { it.deuda.minimo }
         val gastosMin = maxOf(fijos / meses, fijos / meses - (s.categorias[Cuentas.Tipo.GAS to "deudas"] ?: 0.0) / meses + cuotasMin)
