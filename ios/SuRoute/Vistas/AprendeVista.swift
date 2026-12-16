@@ -3,14 +3,19 @@ import SwiftUI
 /// Aprende y Mochila: los cuadernos del método (los mismos JSON de la app Android, app/src/main/assets/content).
 /// Las respuestas se guardan como en Android y la web: respuesta con la clave del bloque y el cuaderno.
 struct Cuaderno: Decodable, Identifiable, Hashable {
-    let id: String, title: String
-    let subtitle: String?, category: String?, order: Int?
-    let sections: [Seccion]?
+    var id: String, title: String
+    var subtitle: String?, category: String?, order: Int?
+    var sections: [Seccion]?
+    /// Solo la muestra gratis (la biblioteca): `total` es cuántas secciones tiene la obra completa.
+    var muestra: Bool?, total: Int?
     struct Seccion: Decodable, Hashable { let id: String?; let title: String?; let blocks: [Bloque]? }
 }
 struct IndiceCuaderno: Decodable, Identifiable, Hashable {
-    let id: String, title: String
-    let subtitle: String?, category: String?, order: Int?, inputs: Int?
+    var id: String, title: String
+    var subtitle: String?, category: String?, order: Int?, inputs: Int?
+    // Biblioteca (tools/obras.py y la tabla «obras»): "obra" se lee en la app; "imprimible" solo se descarga en PDF
+    var kind: String?, descripcion: String?, precio: Int?, gratis: Bool?, publicada: Bool?, version: Int?, sections: Int?, mb: Double?, pdf: Bool?, enApp: Bool?
+    var imprimible: Bool { kind == "imprimible" }
 }
 final class Bloque: Decodable, Hashable {
     let type: String
@@ -38,10 +43,13 @@ final class Bloque: Decodable, Hashable {
 
 enum Contenido {
     static func url(_ id: String) -> URL? { Bundle.main.url(forResource: id, withExtension: "json", subdirectory: "content") }
-    static let indice: [IndiceCuaderno] = {
+    static let local: [IndiceCuaderno] = {
         guard let u = url("index"), let d = try? Data(contentsOf: u) else { return [] }
         return ((try? JSONDecoder().decode([IndiceCuaderno].self, from: d)) ?? []).sorted { ($0.order ?? 0) < ($1.order ?? 0) }
     }()
+    /// El catálogo: el de la nube (Biblioteca) cuando ya cargó; si no, el que trae la app.
+    static var indice: [IndiceCuaderno] { (Biblioteca.catalogo ?? local).filter { $0.publicada != false } }
+    /// La obra que trae la app (sin la nube): las pantallas nativas (Kit, niebla) la siguen usando.
     static func cuaderno(_ id: String) -> Cuaderno? {
         guard let u = url(id), let d = try? Data(contentsOf: u) else { return nil }
         return try? JSONDecoder().decode(Cuaderno.self, from: d)
@@ -60,8 +68,9 @@ enum Contenido {
 struct AprendeVista: View {
     @Environment(Almacen.self) private var a
     var mochila = false
+    @State private var listo = false   // la biblioteca terminó de cargar el catálogo de la nube
     var body: some View {
-        let _ = a.version
+        let _ = a.version, _ = listo
         List {
             if mochila {
                 ForEach(Contenido.mochila, id: \.0) { (grupo, ids) in
@@ -71,11 +80,12 @@ struct AprendeVista: View {
                 let lista = Contenido.indice.filter { !Contenido.idsMochila.contains($0.id) }
                 let cats = lista.reduce(into: [String]()) { r, x in let c = x.category ?? ""; if !r.contains(c) { r.append(c) } }
                 ForEach(cats, id: \.self) { c in
-                    Section(c.isEmpty ? "" : c.capitalizedPrimeraLetra) { ForEach(lista.filter { ($0.category ?? "") == c }) { fila($0) } }
+                    Section(Biblioteca.nombreColeccion(c)) { ForEach(lista.filter { ($0.category ?? "") == c }) { fila($0) } }
                 }
             }
         }
         .fondoPapel()
+        .task { await Biblioteca.cargar(); listo = true }
         .navigationTitle(L(mochila ? "ios_mochila" : "tab_aprende"))
     }
     private func fila(_ x: IndiceCuaderno) -> some View {
@@ -87,6 +97,11 @@ struct AprendeVista: View {
                     if let s = x.subtitle, !s.isEmpty { Text(s).font(.footnote).foregroundStyle(Tema.tintaSuave) }
                 }
                 Spacer()
+                if x.imprimible || !Biblioteca.puede(x.id) {
+                    Label(L(x.imprimible ? "bib_imprimir" : "bib_muestra"), systemImage: x.imprimible ? "printer" : "lock.fill")
+                        .font(.caption2).labelStyle(.titleAndIcon).padding(.horizontal, 8).padding(.vertical, 3)
+                        .background(Capsule().fill(Tema.oro.opacity(0.16))).foregroundStyle(Tema.tinta)
+                }
                 if let t = x.inputs, t > 0, n > 0 { Text("\(min(n, t))/\(t)").font(.caption.monospacedDigit()).foregroundStyle(Tema.oro) }
             }
         }
@@ -100,8 +115,11 @@ struct CuadernoVista: View {
     @State private var seccion = 0
     var body: some View {
         ScrollView {
-            if let c, let secs = c.sections, !secs.isEmpty {
+            if let c, Biblioteca.ficha(id)?.imprimible == true || (c.sections ?? []).isEmpty {
+                VStack(alignment: .leading, spacing: 14) { FichaBiblioteca(id: id, c: c) }.padding(16)
+            } else if let c, let secs = c.sections, !secs.isEmpty {
                 VStack(alignment: .leading, spacing: 14) {
+                    FichaBiblioteca(id: id, c: c)
                     if secs.count > 1 {
                         Picker(L("ios_seccion"), selection: $seccion) {
                             ForEach(secs.indices, id: \.self) { i in Text(secs[i].title ?? "\(i + 1)").tag(i) }
@@ -128,7 +146,7 @@ struct CuadernoVista: View {
         .fondoPapel()
         .navigationTitle(c?.title ?? "")
         .navigationBarTitleDisplayMode(.inline)
-        .task { c = Contenido.cuaderno(id) }
+        .task { c = await Biblioteca.cuaderno(id) }
     }
 }
 
@@ -274,5 +292,50 @@ private struct Celda: View {
             .onAppear { t = a.respuesta(clave) }
             .onSubmit { a.responder(wb, clave, t) }
             .onDisappear { if t != a.respuesta(clave) { a.responder(wb, clave, t) } }
+    }
+}
+
+/// Lo de la biblioteca en la portada de una obra (igual que la web y Android): descargar el PDF, el candado de la
+/// muestra gratis y, en los planificadores, la ficha para imprimir.
+struct FichaBiblioteca: View {
+    let id: String, c: Cuaderno
+    @Environment(\.openURL) private var abrir
+    @State private var bajando = false
+    @State private var error = false
+    var body: some View {
+        let x = Biblioteca.ficha(id), imprimible = x?.imprimible == true
+        let precio = x?.precio.map { "$" + $0.formatted(.number.locale(Locale(identifier: "es_CO"))) }
+        VStack(alignment: .leading, spacing: 10) {
+            if imprimible {
+                Text(x?.descripcion.flatMap { $0.isEmpty ? nil : $0 } ?? L("bib_imprimir_d")).font(.body)
+                Text([x?.pdf == true ? "PDF" + (x?.mb.map { " · " + $0.formatted(.number.precision(.fractionLength(1))) + " MB" } ?? "") : L("bib_pdf_preparando"), precio].compactMap { $0 }.joined(separator: " · "))
+                    .font(.footnote).foregroundStyle(Tema.tintaSuave)
+            }
+            if c.muestra == true && !imprimible {
+                HStack(alignment: .top, spacing: 10) {
+                    Image(systemName: "lock.fill").foregroundStyle(Tema.burdeos)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(L("bib_muestra_t")).font(.subheadline.weight(.semibold))
+                        Text(L("bib_muestra_d", (c.sections ?? []).count, max(c.total ?? 0, (c.sections ?? []).count))).font(.footnote)
+                        if let precio { Text(L("bib_precio", precio)).font(.footnote) }
+                        Text(L(Biblioteca.conCuenta ? "bib_pronto" : "bib_sesion")).font(.footnote).foregroundStyle(Tema.tintaSuave)
+                    }
+                }
+                .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                .background(RoundedRectangle(cornerRadius: 14).fill(Tema.oro.opacity(0.14)))
+            }
+            if x?.pdf == true {
+                if Biblioteca.conCuenta && Biblioteca.puede(id) {
+                    Button {
+                        bajando = true
+                        Task { if let u = await Biblioteca.enlacePDF(id) { abrir(u) } else { error = true }; bajando = false }
+                    } label: { Label(L(bajando ? "bib_descargando" : imprimible ? "bib_descargar_imprimir" : "bib_descargar"), systemImage: "arrow.down.circle") }
+                        .buttonStyle(.bordered).disabled(bajando)
+                } else if imprimible {
+                    Label(L(Biblioteca.conCuenta ? "bib_pronto" : "bib_sesion"), systemImage: "lock.fill").font(.footnote).foregroundStyle(Tema.tintaSuave)
+                }
+            }
+            if error { Text(L("bib_error_pdf")).font(.footnote).foregroundStyle(Tema.burdeos) }
+        }
     }
 }

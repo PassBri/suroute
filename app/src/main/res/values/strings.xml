@@ -4683,4 +4683,23 @@
     <string name="ing_titulo">Tu camino de ingresos</string>
     <string name="inv_titulo">Inversiones accesibles</string>
     <string name="amb_titulo">¿De quién son estas finanzas\?</string>
+    <string name="bib_muestra">Muestra</string>
+    <string name="bib_imprimir">Para imprimir</string>
+    <string name="bib_descargar">Descargar PDF</string>
+    <string name="bib_descargar_imprimir">Descargar para imprimir</string>
+    <string name="bib_descargando">Descargando…</string>
+    <string name="bib_error_pdf">No se pudo descargar el PDF. Intenta de nuevo.</string>
+    <string name="bib_muestra_t">Muestra gratis</string>
+    <string name="bib_muestra_d">Lees %1$d de %2$d secciones.</string>
+    <string name="bib_sesion">Inicia sesión para leerla completa y descargarla.</string>
+    <string name="bib_pronto">Muy pronto podrás comprarla aquí y leerla completa.</string>
+    <string name="bib_actualizando">Vuelve a abrirla en un momento: tu acceso se está actualizando.</string>
+    <string name="bib_mas_secciones">%1$d secciones más en la obra completa</string>
+    <string name="bib_pdf_preparando">El PDF se está preparando.</string>
+    <string name="bib_imprimir_d">Para imprimir en tamaño carta (21,59 × 27,94 cm) y llenar a mano, al ritmo de tu ascenso.</string>
+    <string name="bib_precio">Precio: %1$s</string>
+    <string name="etapa_bonos">Bonos</string>
+    <string name="etapa_bonos_desc">Retos y herramientas extra para tu camino</string>
+    <string name="etapa_planificadores">Planificadores para imprimir</string>
+    <string name="etapa_planificadores_desc">Descárgalos en PDF y llénalos a mano</string>
 </resources>

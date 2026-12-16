@@ -30,6 +30,38 @@ def ptext(p):
     return ''.join(parts).replace('\xa0', ' ').strip()
 
 
+def ptext_md(p):
+    """Como ptext, pero con las negritas de Word marcadas **así** (el lector de la app y la web las muestra).
+    Un párrafo entero en negrita no se marca: suele ser un subtítulo."""
+    trozos = []   # (texto, negrita)
+    for r in p.iter(W + 'r'):
+        rpr = r.find(W + 'rPr')
+        b = rpr is not None and rpr.find(W + 'b') is not None and rpr.find(W + 'b').get(W + 'val') not in ('0', 'false')
+        t = ''
+        for el in r.iterchildren():
+            if el.tag == W + 't':
+                t += el.text or ''
+            elif el.tag in (W + 'br', W + 'cr'):
+                t += '\n'
+            elif el.tag == W + 'tab':
+                t += ' '
+        if t:
+            if trozos and trozos[-1][1] == b:
+                trozos[-1] = (trozos[-1][0] + t, b)
+            else:
+                trozos.append((t, b))
+    if not any(b for _, b in trozos) or all(b or not t.strip() for t, b in trozos):
+        return None
+    out = ''
+    for t, b in trozos:
+        if b and t.strip():
+            pre, nucleo, post = re.match(r'^(\s*)(.*?)(\s*)$', t, re.S).groups()
+            out += pre + '**' + nucleo + '**' + post if '\n' not in nucleo else t
+        else:
+            out += t
+    return out.replace('\xa0', ' ').strip()
+
+
 def pstyle(p, styles):
     ps = p.find(W + 'pPr/' + W + 'pStyle')
     if ps is None:
@@ -75,6 +107,7 @@ class Converter:
         self.rids = set()
         self.cover = None
         self.n_img = 0
+        self.negritas = False   # las obras de lectura sí llevan negritas (tools/obras.py)
 
     def images(self, p, blocks):
         """Extrae las imágenes del párrafo: la primera del documento es la portada; los sellos cuadrados se omiten."""
@@ -108,13 +141,15 @@ class Converter:
         return f'{self.wid}.{kind}{self.n}'
 
     # ------------------------------------------------------------------ paragraphs
-    def add_text(self, blocks, t, style='', bullet=False):
+    def add_text(self, blocks, t, style='', bullet=False, md=None):
         if not t:
             return
         if '\n' in t:
-            for line in t.split('\n'):
-                self.add_text(blocks, line.strip(), style, bullet)
+            lineas_md = md.split('\n') if md and md.count('\n') == t.count('\n') else None
+            for i, line in enumerate(t.split('\n')):
+                self.add_text(blocks, line.strip(), style, bullet, lineas_md[i].strip() if lineas_md else None)
             return
+        mdt = md if md and md.replace('**', '').strip() == t else None
         mscale = re.match(r'^(.+?):?\s+1\s+2\s+3\s+4\s+5\s+6\s+7\s+8\s+9\s+10', t)
         if mscale:
             blocks.append({'type': 'scale', 'id': self.nid('s'), 'label': mscale.group(1).strip(' :').title(), 'min': 1, 'max': 10})
@@ -174,12 +209,12 @@ class Converter:
             blocks.append({'type': 'quote', 'text': t.strip('"“”')})
             return
         if t[0] in '✓✗•→-' or bullet:
-            blocks.append({'type': 'bullet', 'text': t.lstrip('✓✗•→- \t').strip(), 'mark': t[0] if t[0] in '✓✗→' else '•'})
+            blocks.append({'type': 'bullet', 'text': (mdt or t).lstrip('✓✗•→- \t').strip(), 'mark': t[0] if t[0] in '✓✗→' else '•'})
             return
         if is_caps_heading(t):
             blocks.append({'type': 'heading', 'level': 2, 'text': t})
             return
-        blocks.append({'type': 'paragraph', 'text': t})
+        blocks.append({'type': 'paragraph', 'text': mdt or t})
 
     def on_marker(self, blocks):
         if not blocks:
@@ -315,7 +350,7 @@ class Converter:
                 if st.lower().startswith('toc') or ptext(child).lower() in ('tabla de contenido', 'contenido', 'índice'):
                     continue
                 self.images(child, blocks)
-                self.add_text(blocks, ptext(child), pstyle(child, self.styles), is_bullet(child))
+                self.add_text(blocks, ptext(child), pstyle(child, self.styles), is_bullet(child), ptext_md(child) if self.negritas else None)
             elif tag == 'tbl':
                 self.table(child, blocks)
             elif tag == 'sdt':
@@ -394,10 +429,11 @@ def sectionize(blocks, wid):
     return [{'id': s['id'], 'title': s['title'], 'blocks': s['blocks']} for s in final]
 
 
-def convert(path, meta, img_dir=None):
+def convert(path, meta, img_dir=None, negritas=False):
     doc = Document(path)
     styles = {s.style_id: s.name for s in doc.styles}
     c = Converter(meta['id'], styles, doc.part, img_dir)
+    c.negritas = negritas
     blocks = []
     c.container(doc.element.body, blocks)
     blocks = clean(blocks)

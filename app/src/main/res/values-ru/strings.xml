@@ -4676,4 +4676,23 @@
     <string name="ing_titulo">Ваш путь к доходу</string>
     <string name="inv_titulo">Доступные инвестиции</string>
     <string name="amb_titulo">Чьи это финансы\?</string>
+    <string name="bib_muestra">Фрагмент</string>
+    <string name="bib_imprimir">Для печати</string>
+    <string name="bib_descargar">Скачать PDF</string>
+    <string name="bib_descargar_imprimir">Скачать для печати</string>
+    <string name="bib_descargando">Скачивание…</string>
+    <string name="bib_error_pdf">Не удалось скачать PDF. Попробуйте ещё раз.</string>
+    <string name="bib_muestra_t">Бесплатный фрагмент</string>
+    <string name="bib_muestra_d">Вы читаете %1$d из %2$d разделов.</string>
+    <string name="bib_sesion">Войдите, чтобы прочитать полностью и скачать.</string>
+    <string name="bib_pronto">Скоро здесь можно будет купить и прочитать полностью.</string>
+    <string name="bib_actualizando">Откройте снова через минуту: доступ обновляется.</string>
+    <string name="bib_mas_secciones">Ещё %1$d разделов в полной версии</string>
+    <string name="bib_pdf_preparando">PDF готовится.</string>
+    <string name="bib_imprimir_d">Для печати на формате Letter (21,59 × 27,94 см) и заполнения от руки в темпе вашего восхождения.</string>
+    <string name="bib_precio">Цена: %1$s</string>
+    <string name="etapa_bonos">Бонусы</string>
+    <string name="etapa_bonos_desc">Испытания и дополнительные инструменты для вашего пути</string>
+    <string name="etapa_planificadores">Планеры для печати</string>
+    <string name="etapa_planificadores_desc">Скачайте в PDF и заполняйте от руки</string>
 </resources>

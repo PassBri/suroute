@@ -4674,4 +4674,23 @@
     <string name="ing_titulo">Seu caminho de renda</string>
     <string name="inv_titulo">Investimentos acessíveis</string>
     <string name="amb_titulo">De quem são estas finanças\?</string>
+    <string name="bib_muestra">Amostra</string>
+    <string name="bib_imprimir">Para imprimir</string>
+    <string name="bib_descargar">Baixar PDF</string>
+    <string name="bib_descargar_imprimir">Baixar para imprimir</string>
+    <string name="bib_descargando">Baixando…</string>
+    <string name="bib_error_pdf">Não foi possível baixar o PDF. Tente de novo.</string>
+    <string name="bib_muestra_t">Amostra grátis</string>
+    <string name="bib_muestra_d">Você lê %1$d de %2$d seções.</string>
+    <string name="bib_sesion">Entre na sua conta para ler tudo e baixar.</string>
+    <string name="bib_pronto">Em breve você poderá comprá-la aqui e ler tudo.</string>
+    <string name="bib_actualizando">Abra de novo em instantes: seu acesso está sendo atualizado.</string>
+    <string name="bib_mas_secciones">Mais %1$d seções na obra completa</string>
+    <string name="bib_pdf_preparando">O PDF está sendo preparado.</string>
+    <string name="bib_imprimir_d">Para imprimir em tamanho carta (21,59 × 27,94 cm) e preencher à mão, no ritmo da sua subida.</string>
+    <string name="bib_precio">Preço: %1$s</string>
+    <string name="etapa_bonos">Bônus</string>
+    <string name="etapa_bonos_desc">Desafios e ferramentas extras para o seu caminho</string>
+    <string name="etapa_planificadores">Planejadores para imprimir</string>
+    <string name="etapa_planificadores_desc">Baixe em PDF e preencha à mão</string>
 </resources>

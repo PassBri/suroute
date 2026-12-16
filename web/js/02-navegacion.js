@@ -216,18 +216,23 @@ const LISTAS = {
     return h + `</div>`;
   },
   aprende() {
-    const CAT = { ruta: "Tu ruta", finanzas: "Inteligencia financiera", herramientas: "Herramientas", bonos: "Bonos", lecturas: "Lecturas", facilitador: "Facilitadores" };
-    let h = cabLista("Aprende", { chips: [["todo", "Todo"], ["ruta", "Ruta"], ["finanzas", "Finanzas"], ["herramientas", "Herramientas"], ["lecturas", "Lecturas"]] }) + `<div class="items">`;
+    // La biblioteca (84-biblioteca.js): libros, guías, bonos y planificadores para imprimir
+    const CAT = window.BIB_COLS ? Object.fromEntries(window.BIB_COLS) : { ruta: "Tu ruta", finanzas: "Inteligencia financiera", herramientas: "Herramientas", bonos: "Bonos", lecturas: "Lecturas", facilitador: "Facilitadores" };
+    let h = cabLista("Aprende", { chips: [["todo", "Todo"], ["lecturas", "Libros"], ["ruta", "Guías"], ["finanzas", "Finanzas"], ["herramientas", "Herramientas"], ["planificadores", "Para imprimir"]] }) + `<div class="items">`;
+    if (typeof MOD !== "undefined" && MOD.soy && estado.filtro === "todo" && !estado.busqueda) h += item("bibpanel", av(ic("editar"), "var(--burdeos)"), "Panel de la biblioteca", "", "Sube y edita tus libros, guías y PDF");
     // Los bonos viven en la mochila: herramientas para usar mientras construyes tus metas
     if (estado.filtro === "todo" && !estado.busqueda) h += `<button class="item" data-sec="mochila">${av(ic("mochila"), "var(--oro)")}<span class="txt"><span class="t1"><span>Tu equipo</span><span class="hora"></span></span><span class="t2"><span>Las herramientas del método para el camino</span></span></span></button>`;
+    window.BIB?.revisar();
     if (!Contenido.indice) { Contenido.cargarIndice(); return h + `<p class="vacio-mini">Cargando las guías…</p></div>`; }
     const resp = Store.lista("respuesta");
     let g = "";
     [...Contenido.indice].sort((a, b) => Object.keys(CAT).indexOf(a.category) - Object.keys(CAT).indexOf(b.category) || a.order - b.order)
-      .filter(x => !window.MOCHILA_IDS?.has(x.id) && (estado.filtro === "todo" || x.category === estado.filtro) && coincide(x.title + x.subtitle)).forEach(x => {
+      .filter(x => !window.MOCHILA_IDS?.has(x.id) && (x.publicada !== false || (typeof MOD !== "undefined" && MOD.soy)) && (estado.filtro === "todo" || x.category === estado.filtro) && coincide(x.title + x.subtitle)).forEach(x => {
         if (x.category !== g) { h += grupo(CAT[x.category] || x.category); g = x.category; }
         const n = resp.filter(r => r.workbookId === x.id && !r.clave.includes("#")).length;
-        h += item("wb:" + x.id, av(esc(x.title.trim()[0]), x.category === "bonos" ? "var(--oro)" : "var(--burdeos)"), esc(x.title), n ? `${n}/${x.inputs}` : "", esc(x.subtitle));
+        const etq = window.bibEtiqueta ? bibEtiqueta(x) : "";
+        h += item("wb:" + x.id, av(x.kind === "imprimible" ? ic("pdf") : esc(x.title.trim()[0]), x.category === "bonos" || x.kind === "imprimible" ? "var(--oro)" : "var(--burdeos)"), esc(x.title), n ? `${n}/${x.inputs}` : "", esc(x.subtitle),
+          etq ? `<span class="bib-etq${etq === "Muestra" ? " muestra" : ""}">${etq === "Muestra" ? ic("candado") : ""}${etq}</span>` : "");
       });
     return h + `</div>`;
   },

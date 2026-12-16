@@ -4678,4 +4678,23 @@
     <string name="ing_titulo">طريق دخلك</string>
     <string name="inv_titulo">استثمارات في المتناول</string>
     <string name="amb_titulo">لمن هذه الأموال؟</string>
+    <string name="bib_muestra">عيّنة</string>
+    <string name="bib_imprimir">للطباعة</string>
+    <string name="bib_descargar">تنزيل PDF</string>
+    <string name="bib_descargar_imprimir">تنزيل للطباعة</string>
+    <string name="bib_descargando">جارٍ التنزيل…</string>
+    <string name="bib_error_pdf">تعذّر تنزيل ملف PDF. حاول مرة أخرى.</string>
+    <string name="bib_muestra_t">عيّنة مجانية</string>
+    <string name="bib_muestra_d">تقرأ %1$d من %2$d أقسام.</string>
+    <string name="bib_sesion">سجّل الدخول لقراءتها كاملة وتنزيلها.</string>
+    <string name="bib_pronto">قريبًا يمكنك شراؤها هنا وقراءتها كاملة.</string>
+    <string name="bib_actualizando">افتحها مرة أخرى بعد لحظة: يجري تحديث وصولك.</string>
+    <string name="bib_mas_secciones">%1$d أقسام إضافية في العمل الكامل</string>
+    <string name="bib_pdf_preparando">يجري تجهيز ملف PDF.</string>
+    <string name="bib_imprimir_d">للطباعة بمقاس letter ‏(21.59 × 27.94 سم) والتعبئة باليد، على إيقاع صعودك.</string>
+    <string name="bib_precio">السعر: %1$s</string>
+    <string name="etapa_bonos">مكافآت</string>
+    <string name="etapa_bonos_desc">تحديات وأدوات إضافية لطريقك</string>
+    <string name="etapa_planificadores">مخططات للطباعة</string>
+    <string name="etapa_planificadores_desc">نزّلها بصيغة PDF واملأها باليد</string>
 </resources>

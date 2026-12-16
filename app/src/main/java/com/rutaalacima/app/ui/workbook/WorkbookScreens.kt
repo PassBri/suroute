@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material3.Button
@@ -115,6 +116,10 @@ fun WorkbookIndexScreen(
                     Spacer(Modifier.height(12.dp))
                     Text(wb.subtitle, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(12.dp))
+                    // Biblioteca: descargar el PDF, el candado de la muestra o la ficha para imprimir
+                    BibliotecaFicha(wb)
+                    if (wb.sections.isEmpty()) return@Column
+                    Spacer(Modifier.height(12.dp))
                     val p = wb.progreso(respuestas)
                     ProgressLine(p)
                     Spacer(Modifier.height(4.dp))
@@ -192,6 +197,16 @@ fun WorkbookIndexScreen(
                                 Text("${(r.pct * 100).toInt()}%", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                             }
                         }
+                    }
+                }
+            }
+            // Lo que falta de la obra: la muestra solo trae las primeras secciones
+            if (wb.muestra && wb.total > wb.sections.size) item(key = "bib-faltan") {
+                RutaCard {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Filled.Lock, null, tint = MaterialTheme.colorScheme.outline, modifier = Modifier.size(22.dp))
+                        Spacer(Modifier.width(12.dp))
+                        Text(stringResource(R.string.bib_mas_secciones, wb.total - wb.sections.size), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }

@@ -872,7 +872,9 @@ const Contenido = {
   async json(ruta) { const r = await fetch(CONFIG.contenido + ruta); if (!r.ok) throw new Error(ruta); return r.json(); },
   async cargarIndice() {
     if (this._i) return; this._i = true;
-    try { this.indice = await this.json("content/index.json"); } catch { this.indice = window.RUTACIMA_INDICE || []; }
+    let l; try { l = await this.json("content/index.json"); } catch { l = window.RUTACIMA_INDICE || []; }
+    if (this._bib) return;   // la biblioteca (84-biblioteca.js) ya tomó el catálogo, con la nube y los accesos
+    this.indice = l;
     if (estado.sec === "aprende") { pintarLista(); pintarDetalle(); }
   },
   async cargarFrases() {
@@ -936,6 +938,7 @@ Object.assign(DET, {
       `<div class="tabs">${secs.map((x, k) => `<button data-acc="seccion" data-arg="${esc(id)}|${k}" aria-pressed="${k === i}">${esc(x.title || `Sección ${k + 1}`)}</button>`).join("")}</div>` +
       (s ? `<div id="audioBarra" data-cap="${esc(id)}|${i}">${htmlAudioBarra(id, i)}</div>` : "") +
       (s ? hoja(`<div class="wb">${s.title ? `<h2 style="margin-top:0">${esc(s.title)}</h2>` : ""}${(s.blocks || []).map(b => bloque(b, id)).join("")}</div>`) : `<p class="vacio-mini">Esta guía no se pudo cargar.</p>`) +
+      (window.bibExtra ? bibExtra(id, g, i) : "") +   // descargar el PDF, editar (moderación) o el candado de la muestra (84-biblioteca.js)
       `<div class="botones" style="justify-content:space-between"><button class="btn" data-acc="seccion" data-arg="${esc(id)}|${i - 1}" ${i <= 0 ? "disabled" : ""}>Anterior</button>
         <span class="suave">${i + 1} de ${secs.length}</span>
         <button class="btn lleno" data-acc="seccion" data-arg="${esc(id)}|${i + 1}" ${i >= secs.length - 1 ? "disabled" : ""}>Siguiente</button></div>`, "max-width:860px");

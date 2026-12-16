@@ -20,6 +20,19 @@ data class WorkbookSummary(
     val inputs: Int = 0,
     /** Imagen de portada en assets/content/img (opcional). */
     val cover: String? = null,
+    // Biblioteca (tools/obras.py y la tabla «obras» de Supabase)
+    /** "obra" se lee en la app; "imprimible" solo se descarga en PDF. */
+    val kind: String = "obra",
+    val descripcion: String? = null,
+    val precio: Long? = null,
+    val gratis: Boolean = false,
+    val publicada: Boolean = true,
+    val version: Int = 1,
+    val mb: Double? = null,
+    /** Ya tiene su PDF para descargar. */
+    val pdf: Boolean = false,
+    /** La obra completa todavía viene dentro de la app (transición, hasta que esté en el depósito privado). */
+    val enApp: Boolean = true,
 )
 
 @Serializable
@@ -31,6 +44,10 @@ data class Workbook(
     val order: Int = 0,
     val cover: String? = null,
     val sections: List<Section> = emptyList(),
+    /** Solo la muestra gratis: [total] es cuántas secciones tiene la obra completa. */
+    val muestra: Boolean = false,
+    val total: Int = 0,
+    val version: Int = 1,
 ) {
     /** Todos los campos editables del workbook (incluye los anidados en recuadros). */
     val fields: List<InputBlock> by lazy { sections.flatMap { it.fields } }

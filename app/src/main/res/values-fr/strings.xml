@@ -4674,4 +4674,23 @@
     <string name="ing_titulo">Votre chemin de revenus</string>
     <string name="inv_titulo">Investir à sa portée</string>
     <string name="amb_titulo">À qui sont ces finances \?</string>
+    <string name="bib_muestra">Extrait</string>
+    <string name="bib_imprimir">À imprimer</string>
+    <string name="bib_descargar">Télécharger le PDF</string>
+    <string name="bib_descargar_imprimir">Télécharger pour imprimer</string>
+    <string name="bib_descargando">Téléchargement…</string>
+    <string name="bib_error_pdf">Impossible de télécharger le PDF. Réessaie.</string>
+    <string name="bib_muestra_t">Extrait gratuit</string>
+    <string name="bib_muestra_d">Tu lis %1$d sections sur %2$d.</string>
+    <string name="bib_sesion">Connecte-toi pour tout lire et le télécharger.</string>
+    <string name="bib_pronto">Bientôt, tu pourras l’acheter ici et tout lire.</string>
+    <string name="bib_actualizando">Rouvre-le dans un instant : ton accès se met à jour.</string>
+    <string name="bib_mas_secciones">%1$d sections de plus dans l’œuvre complète</string>
+    <string name="bib_pdf_preparando">Le PDF est en préparation.</string>
+    <string name="bib_imprimir_d">À imprimer en format lettre (21,59 × 27,94 cm) et à remplir à la main, au rythme de ton ascension.</string>
+    <string name="bib_precio">Prix : %1$s</string>
+    <string name="etapa_bonos">Bonus</string>
+    <string name="etapa_bonos_desc">Défis et outils en plus pour ton chemin</string>
+    <string name="etapa_planificadores">Agendas à imprimer</string>
+    <string name="etapa_planificadores_desc">Télécharge-les en PDF et remplis-les à la main</string>
 </resources>

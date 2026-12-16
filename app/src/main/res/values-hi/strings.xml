@@ -4674,4 +4674,23 @@
     <string name="ing_titulo">आपकी आय की राह</string>
     <string name="inv_titulo">सुलभ निवेश</string>
     <string name="amb_titulo">ये किसके पैसे हैं\?</string>
+    <string name="bib_muestra">नमूना</string>
+    <string name="bib_imprimir">प्रिंट के लिए</string>
+    <string name="bib_descargar">PDF डाउनलोड करें</string>
+    <string name="bib_descargar_imprimir">प्रिंट के लिए डाउनलोड करें</string>
+    <string name="bib_descargando">डाउनलोड हो रहा है…</string>
+    <string name="bib_error_pdf">PDF डाउनलोड नहीं हो सका। फिर से कोशिश करें।</string>
+    <string name="bib_muestra_t">मुफ़्त नमूना</string>
+    <string name="bib_muestra_d">आप %2$d में से %1$d खंड पढ़ रहे हैं।</string>
+    <string name="bib_sesion">पूरा पढ़ने और डाउनलोड करने के लिए साइन इन करें।</string>
+    <string name="bib_pronto">जल्द ही आप इसे यहाँ ख़रीदकर पूरा पढ़ सकेंगे।</string>
+    <string name="bib_actualizando">थोड़ी देर में फिर खोलें: आपकी पहुँच अपडेट हो रही है।</string>
+    <string name="bib_mas_secciones">पूरी किताब में %1$d खंड और</string>
+    <string name="bib_pdf_preparando">PDF तैयार हो रहा है।</string>
+    <string name="bib_imprimir_d">लेटर आकार (21.59 × 27.94 सेमी) में प्रिंट करें और अपनी चढ़ाई की गति से हाथ से भरें।</string>
+    <string name="bib_precio">क़ीमत: %1$s</string>
+    <string name="etapa_bonos">बोनस</string>
+    <string name="etapa_bonos_desc">आपके रास्ते के लिए चुनौतियाँ और अतिरिक्त साधन</string>
+    <string name="etapa_planificadores">प्रिंट करने वाले प्लानर</string>
+    <string name="etapa_planificadores_desc">PDF में डाउनलोड करें और हाथ से भरें</string>
 </resources>

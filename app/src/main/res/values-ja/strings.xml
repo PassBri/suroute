@@ -4674,4 +4674,23 @@
     <string name="ing_titulo">あなたの収入の道</string>
     <string name="inv_titulo">少額からの投資</string>
     <string name="amb_titulo">誰のお金ですか？</string>
+    <string name="bib_muestra">試し読み</string>
+    <string name="bib_imprimir">印刷用</string>
+    <string name="bib_descargar">PDFをダウンロード</string>
+    <string name="bib_descargar_imprimir">印刷用にダウンロード</string>
+    <string name="bib_descargando">ダウンロード中…</string>
+    <string name="bib_error_pdf">PDFをダウンロードできませんでした。もう一度お試しください。</string>
+    <string name="bib_muestra_t">無料の試し読み</string>
+    <string name="bib_muestra_d">%2$d セクション中 %1$d セクションを読めます。</string>
+    <string name="bib_sesion">ログインすると全部読めて、ダウンロードもできます。</string>
+    <string name="bib_pronto">まもなくここで購入して全部読めるようになります。</string>
+    <string name="bib_actualizando">少ししてからもう一度開いてください。アクセスを更新中です。</string>
+    <string name="bib_mas_secciones">完全版にはあと %1$d セクション</string>
+    <string name="bib_pdf_preparando">PDFを準備中です。</string>
+    <string name="bib_imprimir_d">レターサイズ（21.59 × 27.94 cm）で印刷し、登山のペースに合わせて手書きで記入します。</string>
+    <string name="bib_precio">価格：%1$s</string>
+    <string name="etapa_bonos">特典</string>
+    <string name="etapa_bonos_desc">あなたの道のためのチャレンジと追加ツール</string>
+    <string name="etapa_planificadores">印刷用プランナー</string>
+    <string name="etapa_planificadores_desc">PDFでダウンロードして手書きで記入</string>
 </resources>

@@ -7952,3 +7952,41 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
   .bolsillo { grid-template-columns: minmax(0, 1fr) 40px auto; grid-template-areas: "nom nom cifra" "tope acc acc" "barra barra barra"; }
   .bl-nom { grid-area: nom; } .bl-cifra { grid-area: cifra; } .bl-tope { grid-area: tope; } .bl-acc { grid-area: acc; justify-self: end; } .bl-barra { grid-area: barra; }
 }
+
+/* ---------- Biblioteca (84-biblioteca.js): muestra, candado, descargar y panel de la moderación ---------- */
+.item .t2 .bib-etq, .bib-etq { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 3px; flex: none; width: auto; height: auto; min-width: 0; margin-left: 6px;
+  font-size: 11.5px; line-height: 1.6; padding: 0 8px; border-radius: 99px; background: var(--hoja-2); color: var(--tinta-suave); white-space: nowrap; }
+.bib-etq svg { width: 12px; height: 12px; fill: currentColor; }
+.item .t2 .bib-etq.muestra, .bib-etq.muestra { background: color-mix(in srgb, var(--oro-suave) 60%, transparent); color: var(--tinta); }
+.bib-acciones { justify-content: flex-start; flex-wrap: wrap; }
+.bib-acciones .btn svg, .bib-subir svg { width: 18px; height: 18px; fill: currentColor; vertical-align: -4px; }
+.bib-candado { display: flex; gap: 14px; align-items: flex-start; }
+.bib-candado > svg { flex: none; width: 28px; height: 28px; fill: var(--burdeos); margin-top: 4px; }
+.bib-candado h3 { margin: 0 0 4px; font-family: var(--font-titulo); }
+.bib-candado p { margin: 0 0 6px; }
+.bib-chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 99px; background: var(--hoja-2); color: var(--tinta-suave); font-size: 14px; }
+.bib-chip svg { width: 16px; height: 16px; fill: currentColor; }
+.bib-subir { cursor: pointer; }
+.bib-subir:focus-within { outline: 2px solid var(--oro); outline-offset: 2px; }
+.bib-aviso { display: flex; gap: 10px; margin: 0; } .bib-aviso svg { flex: none; width: 20px; height: 20px; fill: var(--burdeos); }
+.bib-h { margin: 18px 0 6px; font-family: var(--font-titulo); font-size: 16px; }
+.bib-panel { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
+.bib-panel li { border-bottom: 1px solid var(--linea); }
+.bib-panel button { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 10px; justify-content: space-between; padding: 10px 4px; min-height: 52px; cursor: pointer; }
+.bib-panel button:focus-visible { outline: 2px solid var(--oro); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .bib-panel button:hover { background: var(--hoja-2); } }
+.bib-panel b { display: block; font-weight: 600; } .bib-panel small { color: var(--tinta-suave); font-size: 12.5px; }
+.bib-est { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex: none; max-width: 50%; }
+.bib-ok, .bib-falta { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; padding: 2px 8px; border-radius: 99px; font-weight: 500; }
+.bib-ok { background: color-mix(in srgb, var(--st-ok) 14%, transparent); color: var(--st-ok); }
+.bib-falta { background: var(--hoja-2); color: var(--tinta-suave); }
+.bib-ok svg, .bib-falta svg { width: 13px; height: 13px; fill: currentColor; }
+.bib-fila { display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: 10px; }
+@media (max-width: 640px) { .bib-fila { grid-template-columns: 1fr 1fr; } .bib-fila label:first-child { grid-column: 1 / -1; } }
+.bib-bloques { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 10px; }
+.bib-b { border: 1px solid var(--linea); border-radius: 12px; padding: 8px 10px; background: var(--hoja); }
+.bib-b-cab { display: flex; justify-content: space-between; align-items: center; } .bib-b-cab > span { display: flex; gap: 2px; }
+.bib-b-cab small { color: var(--tinta-suave); font-size: 12px; }
+.bib-b textarea, .bib-b input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--linea); border-radius: 10px; background: var(--fondo); color: var(--tinta); resize: vertical; }
+.bib-b input { margin-top: 6px; }
+.bib-agregar { justify-content: flex-start; flex-wrap: wrap; }

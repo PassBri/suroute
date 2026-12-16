@@ -4674,4 +4674,23 @@
     <string name="ing_titulo">Il tuo cammino di reddito</string>
     <string name="inv_titulo">Investimenti accessibili</string>
     <string name="amb_titulo">Di chi sono queste finanze\?</string>
+    <string name="bib_muestra">Anteprima</string>
+    <string name="bib_imprimir">Da stampare</string>
+    <string name="bib_descargar">Scarica il PDF</string>
+    <string name="bib_descargar_imprimir">Scarica per stampare</string>
+    <string name="bib_descargando">Download in corso…</string>
+    <string name="bib_error_pdf">Non è stato possibile scaricare il PDF. Riprova.</string>
+    <string name="bib_muestra_t">Anteprima gratuita</string>
+    <string name="bib_muestra_d">Leggi %1$d sezioni su %2$d.</string>
+    <string name="bib_sesion">Accedi per leggerla tutta e scaricarla.</string>
+    <string name="bib_pronto">Presto potrai acquistarla qui e leggerla tutta.</string>
+    <string name="bib_actualizando">Riaprila tra un momento: il tuo accesso si sta aggiornando.</string>
+    <string name="bib_mas_secciones">Altre %1$d sezioni nell’opera completa</string>
+    <string name="bib_pdf_preparando">Il PDF è in preparazione.</string>
+    <string name="bib_imprimir_d">Da stampare in formato lettera (21,59 × 27,94 cm) e compilare a mano, al ritmo della tua salita.</string>
+    <string name="bib_precio">Prezzo: %1$s</string>
+    <string name="etapa_bonos">Bonus</string>
+    <string name="etapa_bonos_desc">Sfide e strumenti in più per il tuo cammino</string>
+    <string name="etapa_planificadores">Agende da stampare</string>
+    <string name="etapa_planificadores_desc">Scaricale in PDF e compilale a mano</string>
 </resources>

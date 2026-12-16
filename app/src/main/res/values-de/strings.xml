@@ -4674,4 +4674,23 @@
     <string name="ing_titulo">Dein Einkommensweg</string>
     <string name="inv_titulo">Investieren mit kleinem Budget</string>
     <string name="amb_titulo">Wessen Finanzen sind das\?</string>
+    <string name="bib_muestra">Leseprobe</string>
+    <string name="bib_imprimir">Zum Drucken</string>
+    <string name="bib_descargar">PDF herunterladen</string>
+    <string name="bib_descargar_imprimir">Zum Drucken herunterladen</string>
+    <string name="bib_descargando">Wird heruntergeladen…</string>
+    <string name="bib_error_pdf">Das PDF konnte nicht heruntergeladen werden. Versuch es noch einmal.</string>
+    <string name="bib_muestra_t">Kostenlose Leseprobe</string>
+    <string name="bib_muestra_d">Du liest %1$d von %2$d Abschnitten.</string>
+    <string name="bib_sesion">Melde dich an, um alles zu lesen und herunterzuladen.</string>
+    <string name="bib_pronto">Bald kannst du es hier kaufen und ganz lesen.</string>
+    <string name="bib_actualizando">Öffne es gleich noch einmal: Dein Zugang wird aktualisiert.</string>
+    <string name="bib_mas_secciones">%1$d weitere Abschnitte im vollständigen Werk</string>
+    <string name="bib_pdf_preparando">Das PDF wird vorbereitet.</string>
+    <string name="bib_imprimir_d">Zum Drucken im Letter-Format (21,59 × 27,94 cm) und zum Ausfüllen von Hand, im Tempo deines Aufstiegs.</string>
+    <string name="bib_precio">Preis: %1$s</string>
+    <string name="etapa_bonos">Boni</string>
+    <string name="etapa_bonos_desc">Herausforderungen und zusätzliche Werkzeuge für deinen Weg</string>
+    <string name="etapa_planificadores">Planer zum Drucken</string>
+    <string name="etapa_planificadores_desc">Lade sie als PDF herunter und fülle sie von Hand aus</string>
 </resources>

@@ -33,7 +33,7 @@ class AppContainer(context: Context) {
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     val supabase = SupabaseClient(context)
-    val contenido = ContentRepository(context)
+    val contenido = ContentRepository(context, supabase)
     val bancos = BancosRepository(context)
     val perfil = PerfilRepository(db)
     /** Foto de perfil y portada de Mi vida (en el teléfono y, con cuenta, en la nube). */

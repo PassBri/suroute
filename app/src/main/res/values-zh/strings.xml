@@ -4674,4 +4674,23 @@
     <string name="ing_titulo">你的收入之路</string>
     <string name="inv_titulo">人人可及的投资</string>
     <string name="amb_titulo">这是谁的财务？</string>
+    <string name="bib_muestra">试读</string>
+    <string name="bib_imprimir">可打印</string>
+    <string name="bib_descargar">下载 PDF</string>
+    <string name="bib_descargar_imprimir">下载打印</string>
+    <string name="bib_descargando">正在下载…</string>
+    <string name="bib_error_pdf">无法下载 PDF，请重试。</string>
+    <string name="bib_muestra_t">免费试读</string>
+    <string name="bib_muestra_d">你正在阅读 %2$d 个部分中的 %1$d 个。</string>
+    <string name="bib_sesion">登录后即可阅读全部内容并下载。</string>
+    <string name="bib_pronto">很快你就能在这里购买并阅读全部内容。</string>
+    <string name="bib_actualizando">请稍后再打开：你的权限正在更新。</string>
+    <string name="bib_mas_secciones">完整版还有 %1$d 个部分</string>
+    <string name="bib_pdf_preparando">PDF 正在准备中。</string>
+    <string name="bib_imprimir_d">用信纸尺寸（21.59 × 27.94 厘米）打印，按你攀登的节奏手写填写。</string>
+    <string name="bib_precio">价格：%1$s</string>
+    <string name="etapa_bonos">赠品</string>
+    <string name="etapa_bonos_desc">为你的道路准备的挑战和额外工具</string>
+    <string name="etapa_planificadores">可打印的计划本</string>
+    <string name="etapa_planificadores_desc">下载 PDF 后手写填写</string>
 </resources>

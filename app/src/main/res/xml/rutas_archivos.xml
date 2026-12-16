@@ -2,4 +2,6 @@
 <!-- Archivos que la app comparte con otras apps: la foto que toma la cámara para un recuerdo del álbum -->
 <paths>
     <cache-path name="camara" path="camara/" />
+    <!-- Los PDF de la biblioteca, para abrirlos en el visor del teléfono -->
+    <cache-path name="pdf" path="pdf/" />
 </paths>

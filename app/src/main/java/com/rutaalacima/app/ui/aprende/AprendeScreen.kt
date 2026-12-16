@@ -23,6 +23,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Print
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -63,11 +66,14 @@ enum class Etapa(@StringRes val titulo: Int, @StringRes val descripcion: Int, va
     SUPERA(R.string.etapa_4, R.string.etapa_4_desc, 2, listOf("caidas", "niebla", "kit")),
     CIMA(R.string.etapa_5, R.string.etapa_5_desc, 1, listOf("desde_cima", "planificador_cierre")),
     FINANZAS(R.string.etapa_finanzas, R.string.etapa_finanzas_desc, 2, listOf("fin_base", "fin_camino", "fin_cargas", "fin_brujula", "fin_supervivencia", "fin_cima", "fin_ascenso")),
-    LECTURAS(R.string.etapa_lecturas, R.string.etapa_lecturas_desc, 5, listOf("ebook", "teoria")),
+    LECTURAS(R.string.etapa_lecturas, R.string.etapa_lecturas_desc, 5, listOf("viaje_senderista", "mochila", "cumbres", "propositivismo", "gota", "ebook", "teoria")),
+    BONOS(R.string.etapa_bonos, R.string.etapa_bonos_desc, 3, listOf("reto_7_dias", "diagnostico_6_ejes", "biblioteca_rutas", "bloques_impacto")),
+    PLANIFICADORES(R.string.etapa_planificadores, R.string.etapa_planificadores_desc, 4, listOf("plan_5_anos", "plan_anual", "plan_diario", "plan_caminos", "plan_terreno", "plan_racion")),
     FACILITADORES(R.string.etapa_facilitadores, R.string.etapa_facilitadores_desc, 6, listOf("facilitadores")),
 }
 
-data class GuiaItem(val resumen: WorkbookSummary, val progreso: Float)
+/** [muestra]: sin la obra completa (se lee la muestra gratis). */
+data class GuiaItem(val resumen: WorkbookSummary, val progreso: Float, val muestra: Boolean = false)
 
 class AprendeViewModel(c: AppContainer) : ViewModel() {
     val guias: StateFlow<Map<String, GuiaItem>> =
@@ -78,7 +84,7 @@ class AprendeViewModel(c: AppContainer) : ViewModel() {
                     w.sections > 0 -> ultimas[w.id]?.let { (it + 1).toFloat() / w.sections } ?: 0f
                     else -> 0f
                 }
-                w.id to GuiaItem(w, p.coerceAtMost(1f))
+                w.id to GuiaItem(w, p.coerceAtMost(1f), w.kind != "imprimible" && !c.contenido.puede(w.id))
             }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 }
@@ -155,7 +161,14 @@ private fun GuiaCard(g: GuiaItem, paleta: Int, onClick: () -> Unit) {
         MontanaArte(g.resumen.id, Modifier.fillMaxWidth().height(110.dp), paleta = paleta, bandera = false) {
             Box(Modifier.fillMaxSize().padding(10.dp), contentAlignment = Alignment.TopStart) {
                 Box(Modifier.size(40.dp).clip(CircleShape).background(Color(0xE6FFFFFF)), contentAlignment = Alignment.Center) {
-                    Icon(iconoGuia(g.resumen.id), null, tint = MaterialTheme.colorScheme.primary)
+                    Icon(if (g.resumen.kind == "imprimible") Icons.Filled.Print else iconoGuia(g.resumen.id), null, tint = MaterialTheme.colorScheme.primary)
+                }
+            }
+            // La muestra gratis o «para imprimir»
+            if (g.muestra || g.resumen.kind == "imprimible") Box(Modifier.fillMaxSize().padding(10.dp), contentAlignment = Alignment.TopEnd) {
+                Row(Modifier.clip(RoundedCornerShape(50)).background(Color(0xE6FFFFFF)).padding(horizontal = 8.dp, vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (g.muestra) { Icon(Icons.Filled.Lock, null, Modifier.size(12.dp), tint = MaterialTheme.colorScheme.primary); Spacer(Modifier.width(3.dp)) }
+                    Text(stringResource(if (g.muestra) R.string.bib_muestra else R.string.bib_imprimir), style = MaterialTheme.typography.labelSmall, color = Color(0xFF1F2328))
                 }
             }
         }

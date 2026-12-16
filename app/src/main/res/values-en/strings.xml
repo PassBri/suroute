@@ -4674,4 +4674,23 @@
     <string name="ing_titulo">Your income path</string>
     <string name="inv_titulo">Accessible investing</string>
     <string name="amb_titulo">Whose finances are these\?</string>
+    <string name="bib_muestra">Sample</string>
+    <string name="bib_imprimir">Printable</string>
+    <string name="bib_descargar">Download PDF</string>
+    <string name="bib_descargar_imprimir">Download to print</string>
+    <string name="bib_descargando">Downloading…</string>
+    <string name="bib_error_pdf">The PDF couldn\'t be downloaded. Try again.</string>
+    <string name="bib_muestra_t">Free sample</string>
+    <string name="bib_muestra_d">You\'re reading %1$d of %2$d sections.</string>
+    <string name="bib_sesion">Sign in to read it all and download it.</string>
+    <string name="bib_pronto">Soon you\'ll be able to buy it here and read it all.</string>
+    <string name="bib_actualizando">Open it again in a moment: your access is updating.</string>
+    <string name="bib_mas_secciones">%1$d more sections in the full work</string>
+    <string name="bib_pdf_preparando">The PDF is being prepared.</string>
+    <string name="bib_imprimir_d">To print on letter size (21.59 × 27.94 cm) and fill in by hand, at the pace of your climb.</string>
+    <string name="bib_precio">Price: %1$s</string>
+    <string name="etapa_bonos">Bonuses</string>
+    <string name="etapa_bonos_desc">Challenges and extra tools for your path</string>
+    <string name="etapa_planificadores">Planners to print</string>
+    <string name="etapa_planificadores_desc">Download them as PDF and fill them in by hand</string>
 </resources>
