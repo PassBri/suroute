@@ -270,7 +270,7 @@ struct DiaFin: View {
                         Image(systemName: tt.icono).foregroundStyle(tt == .ing ? Tema.ok : Tema.tintaSuave)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(m.n.isEmpty ? tt.nombreCat(m.c) : m.n)
-                            Text(tt.nombre + (m.n.isEmpty ? "" : " · " + tt.nombreCat(m.c)) + (m.virtual ? " · " + L("cu_fijo_marca") : "") + (Ambito.personas().isEmpty ? "" : " · " + Ambito.nombre(m.q))).font(.caption).foregroundStyle(Tema.tintaSuave)
+                            Text(Self.detalle(m, tt)).font(.caption).foregroundStyle(Tema.tintaSuave)
                         }
                         Spacer()
                         let nr = Recibos.de(m).count
@@ -317,6 +317,14 @@ struct DiaFin: View {
             else { Button(L("cu_crear")) { crear(false) } }
             Button(L("cancelar"), role: .cancel) {}
         } message: { Text(tipo == .gas ? L("cu_mochilas") : L("cu_nueva_categoria")) }
+    }
+    /// La línea pequeña de cada movimiento: tipo · bolsillo · fijo · de quién (en pareja o en familia).
+    static func detalle(_ m: Mov, _ tt: TipoMov) -> String {
+        var partes: [String] = [tt.nombre]
+        if !m.n.isEmpty { partes.append(tt.nombreCat(m.c)) }
+        if m.virtual { partes.append(L("cu_fijo_marca")) }
+        if !Ambito.personas().isEmpty { partes.append(Ambito.nombre(m.q)) }
+        return partes.joined(separator: " · ")
     }
     private func crear(_ es: Bool) {
         let n = nuevaCat.trimmingCharacters(in: .whitespaces); guard !n.isEmpty else { return }
