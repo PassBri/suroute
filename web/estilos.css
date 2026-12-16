@@ -7944,3 +7944,11 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
   #detalle[data-sec="finanzas"] .fr-fila { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); padding-right: 28px; scrollbar-width: none; }
   #detalle[data-sec="finanzas"] .asc-compacto .seg { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); padding-right: 28px; }
 }
+/* Cabeceras con botones: el título no se parte palabra por palabra; los botones bajan de línea si no caben */
+.cab-lista-btn { flex-wrap: wrap; }
+.cab-lista-btn > h3 { flex: 1 1 auto; white-space: nowrap; }
+/* Teléfono: el nombre del bolsillo usa el espacio que no necesita la cifra (las acciones ya no ensanchan su columna) */
+@media (max-width: 640px) {
+  .bolsillo { grid-template-columns: minmax(0, 1fr) 40px auto; grid-template-areas: "nom nom cifra" "tope acc acc" "barra barra barra"; }
+  .bl-nom { grid-area: nom; } .bl-cifra { grid-area: cifra; } .bl-tope { grid-area: tope; } .bl-acc { grid-area: acc; justify-self: end; } .bl-barra { grid-area: barra; }
+}
