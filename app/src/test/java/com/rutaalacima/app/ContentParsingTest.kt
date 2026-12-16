@@ -19,13 +19,26 @@ class ContentParsingTest {
 
     @Test
     fun indiceTieneTodosLosWorkbooks() {
-        assertEquals(31, indice.size)  // 24 del método + 7 de inteligencia financiera
+        assertEquals(46, indice.size)  // la biblioteca: libros, guías, bonos, finanzas y planificadores (tools/obras.py)
         assertEquals(indice.size, indice.map { it.id }.toSet().size)
+    }
+
+    /** Las que la app todavía trae completas (transición) y la muestra gratis de cada obra que se lee en la app. */
+    private val completas by lazy { indice.filter { it.enApp && it.kind == "obra" } }
+
+    @Test
+    fun cadaMuestraSeDecodifica() {
+        for (resumen in indice.filter { it.kind == "obra" }) {
+            val m: Workbook = ContentJson.decodeFromString(leer("muestras/${resumen.id}.json"))
+            assertEquals(resumen.id, m.id)
+            assertTrue("${m.id}: la muestra no tiene secciones", m.sections.isNotEmpty())
+            assertTrue("${m.id}: la muestra es la obra entera", m.muestra && (m.total > m.sections.size || m.total == 1))
+        }
     }
 
     @Test
     fun cadaWorkbookSeDecodificaYTieneCampos() {
-        for (resumen in indice) {
+        for (resumen in completas) {
             val wb: Workbook = ContentJson.decodeFromString(leer("${resumen.id}.json"))
             assertEquals(resumen.id, wb.id)
             assertTrue("${wb.id} sin secciones", wb.sections.isNotEmpty())
@@ -38,7 +51,7 @@ class ContentParsingTest {
     @Test
     fun todasLasImagenesExisten() {
         fun existe(ruta: String) = javaClass.classLoader?.getResource(ruta) != null
-        for (resumen in indice) {
+        for (resumen in completas) {
             val wb: Workbook = ContentJson.decodeFromString(leer("${resumen.id}.json"))
             wb.cover?.let { assertTrue("Falta portada $it", existe("content/img/$it")) }
             assertEquals(wb.cover, resumen.cover)

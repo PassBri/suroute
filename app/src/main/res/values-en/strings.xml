@@ -4693,4 +4693,7 @@
     <string name="etapa_bonos_desc">Challenges and extra tools for your path</string>
     <string name="etapa_planificadores">Planners to print</string>
     <string name="etapa_planificadores_desc">Download them as PDF and fill them in by hand</string>
+    <string name="plan_por_submeta">Each sub-goal has its own plan. Write the steps that achieve it.</string>
+    <string name="plan_toda_meta">For the whole goal</string>
+    <string name="plan_sin_pasos">No steps</string>
 </resources>

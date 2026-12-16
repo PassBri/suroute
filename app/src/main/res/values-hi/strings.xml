@@ -4693,4 +4693,7 @@
     <string name="etapa_bonos_desc">आपके रास्ते के लिए चुनौतियाँ और अतिरिक्त साधन</string>
     <string name="etapa_planificadores">प्रिंट करने वाले प्लानर</string>
     <string name="etapa_planificadores_desc">PDF में डाउनलोड करें और हाथ से भरें</string>
+    <string name="plan_por_submeta">हर उप-लक्ष्य की अपनी योजना है। उसे पूरा करने वाले कदम लिखें।</string>
+    <string name="plan_toda_meta">पूरे लक्ष्य के लिए</string>
+    <string name="plan_sin_pasos">कोई कदम नहीं</string>
 </resources>

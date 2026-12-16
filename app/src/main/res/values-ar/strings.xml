@@ -4697,4 +4697,7 @@
     <string name="etapa_bonos_desc">تحديات وأدوات إضافية لطريقك</string>
     <string name="etapa_planificadores">مخططات للطباعة</string>
     <string name="etapa_planificadores_desc">نزّلها بصيغة PDF واملأها باليد</string>
+    <string name="plan_por_submeta">لكل هدف فرعي خطته الخاصة. اكتب الخطوات التي تحققه.</string>
+    <string name="plan_toda_meta">للهدف كله</string>
+    <string name="plan_sin_pasos">لا خطوات</string>
 </resources>

@@ -7,6 +7,7 @@ struct PlanAccionLista: View {
     let ref: PlanRef
     var color: Color = Tema.burdeos
     @State private var nuevo = ""
+    @State private var nuevos: [Int: String] = [:]   // lo que se escribe para agregar, por grupo (sub-meta o -1)
     @FocusState private var escribiendo: Bool
     var body: some View {
         let _ = a.version
@@ -23,23 +24,21 @@ struct PlanAccionLista: View {
                     }
                 }
             }
-            Section(L("plan_accion")) {
-                ForEach(Array(ps.enumerated()), id: \.offset) { i, p in
-                    Button { withAnimation(.snappy) { PlanAccion.alternar(a, ref, i) } } label: {
-                        HStack(alignment: .firstTextBaseline, spacing: 12) {
-                            Image(systemName: p.h ? "checkmark.square.fill" : "square").font(.title3).foregroundStyle(color)
-                            Text(p.t).foregroundStyle(p.h ? Tema.tintaSuave : Tema.tinta).frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                        .frame(minHeight: 44).contentShape(Rectangle())
+            let subs = PlanAccion.subMetas(a, ref), validos = Set(subs.map(\.0))
+            let conIndice = Array(ps.enumerated())
+            if subs.isEmpty {
+                Section(L("plan_accion")) { filas(conIndice, subs); campo(-1, nil) }
+            } else {
+                Section { Text(L("plan_por_submeta")).font(.footnote).foregroundStyle(Tema.tintaSuave) }
+                ForEach(subs, id: \.0) { (i, t) in
+                    let lista = conIndice.filter { $0.element.s == i }
+                    Section { filas(lista, subs); campo(i, i) } header: {
+                        HStack { Text("\(i + 1). \(t)"); Spacer(); Text(lista.isEmpty ? L("plan_sin_pasos") : L("plan_hechos", lista.filter(\.element.h).count, lista.count)).monospacedDigit() }
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(p.h ? .isSelected : [])
                 }
-                .onDelete { idx in idx.sorted(by: >).forEach { PlanAccion.quitar(a, ref, $0) } }
-                HStack {
-                    TextField(L("nuevo_paso"), text: $nuevo, axis: .vertical).lineLimit(1...3).focused($escribiendo)
-                        .submitLabel(.done).onSubmit(agregar)
-                    Button(L("submeta_agregar"), action: agregar).disabled(nuevo.trimmingCharacters(in: .whitespaces).isEmpty)
+                let generales = conIndice.filter { !validos.contains($0.element.s ?? -1) }
+                if !generales.isEmpty {
+                    Section(L("plan_toda_meta")) { filas(generales, subs); campo(-1, nil) }
                 }
             }
         }
@@ -50,6 +49,37 @@ struct PlanAccionLista: View {
         .sensoryFeedback(.selection, trigger: hechos)
     }
     private func agregar() { PlanAccion.agregar(a, ref, nuevo); nuevo = ""; escribiendo = true }
+
+    /// Los pasos de un grupo (con su número en el plan completo): marcar, quitar y cambiar de sub-meta.
+    @MainActor @ViewBuilder private func filas(_ lista: [EnumeratedSequence<[PasoPlan]>.Element], _ subs: [(Int, String)]) -> some View {
+        ForEach(lista, id: \.offset) { (i, p) in
+            Button { withAnimation(.snappy) { PlanAccion.alternar(a, ref, i) } } label: {
+                HStack(alignment: .firstTextBaseline, spacing: 12) {
+                    Image(systemName: p.h ? "checkmark.square.fill" : "square").font(.title3).foregroundStyle(color)
+                    Text(p.t).foregroundStyle(p.h ? Tema.tintaSuave : Tema.tinta).frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .frame(minHeight: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(p.h ? .isSelected : [])
+            .contextMenu {
+                if !subs.isEmpty {
+                    Button(L("plan_toda_meta")) { PlanAccion.mover(a, ref, i, nil) }
+                    ForEach(subs, id: \.0) { (k, t) in Button("\(k + 1). \(t)") { PlanAccion.mover(a, ref, i, k) } }
+                }
+            }
+        }
+        .onDelete { idx in idx.map { lista[$0].offset }.sorted(by: >).forEach { PlanAccion.quitar(a, ref, $0) } }
+    }
+    /// El campo para agregar un paso a un grupo (clave -1: toda la meta).
+    @MainActor private func campo(_ clave: Int, _ sub: Int?) -> some View {
+        HStack {
+            TextField(L("nuevo_paso"), text: Binding(get: { nuevos[clave] ?? "" }, set: { nuevos[clave] = $0 }), axis: .vertical).lineLimit(1...3)
+                .submitLabel(.done).onSubmit { agregarA(clave, sub) }
+            Button(L("submeta_agregar")) { agregarA(clave, sub) }.disabled((nuevos[clave] ?? "").trimmingCharacters(in: .whitespaces).isEmpty)
+        }
+    }
+    @MainActor private func agregarA(_ clave: Int, _ sub: Int?) { PlanAccion.agregar(a, ref, nuevos[clave] ?? "", sub: sub); nuevos[clave] = "" }
 }
 
 /// La hoja del plan, para abrirlo desde la Brújula.

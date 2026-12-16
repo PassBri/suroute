@@ -3,26 +3,62 @@
  * Se guarda como respuesta "plan:a:<id>" (libro "metas") con [{t, h}], así viaja igual entre la web y la app. */
 const PlanMeta = {
   clave: id => `plan:a:${id}`,
+  /** Cada paso: {t, h, s}. «s» es la sub-meta a la que pertenece (su número de línea en las sub-metas); sin «s», de toda la meta. */
   leer(id) {
-    try { const v = JSON.parse(respuesta(this.clave(id)) || "[]"); return Array.isArray(v) ? v.filter(x => x && typeof x.t === "string").map(x => ({ t: x.t, h: !!x.h })) : []; }
+    try { const v = JSON.parse(respuesta(this.clave(id)) || "[]"); return Array.isArray(v) ? v.filter(x => x && typeof x.t === "string").map(x => ({ t: x.t, h: !!x.h, ...(Number.isInteger(x.s) ? { s: x.s } : {}) })) : []; }
     catch { return []; }
   },
-  guardar(id, ps) { return responder("metas", this.clave(id), ps.length ? JSON.stringify(ps) : ""); },
+  guardar(id, ps) { return responder("metas", this.clave(id), ps.length ? JSON.stringify(ps.map(x => ({ t: x.t, h: !!x.h, ...(Number.isInteger(x.s) ? { s: x.s } : {}) }))) : ""); },
+  /** Al quitar la sub-meta i (y correrse las de abajo), sus pasos quedan para toda la meta y los de abajo suben un número. */
+  async quitarSub(id, i) {
+    const ps = this.leer(id); if (!ps.some(x => Number.isInteger(x.s) && x.s >= i)) return;
+    ps.forEach(x => { if (x.s === i) delete x.s; else if (x.s > i) x.s--; });
+    await this.guardar(id, ps);
+  },
 };
 window.PlanMeta = PlanMeta;
+// Si una sub-meta sale de la lista (sin Brújula, o desde la 9), los pasos de su plan no se cruzan con otra
+if (window.Sincro) {
+  const ponerLineaBase = Sincro.ponerLinea.bind(Sincro);
+  Sincro.ponerLinea = async function (tipo, id, i, texto) {
+    const antes = tipo === "meta_anio" ? Sincro.lineas(Store.get(tipo, id)?.subMetas).length : 0;
+    await ponerLineaBase(tipo, id, i, texto);
+    if (tipo === "meta_anio" && Sincro.lineas(Store.get(tipo, id)?.subMetas).length < antes) await PlanMeta.quitarSub(Number(id), i);
+  };
+}
 
+/** El plan de acción de una meta del año: un plan por cada sub-meta (y, aparte, los pasos de toda la meta). */
 function planMetaHtml(m, suelto = false) {
   const ps = PlanMeta.leer(m.id), hechos = ps.filter(x => x.h).length;
+  const subs = (window.Sincro ? Sincro.lineas(m.subMetas) : String(m.subMetas || "").split("\n").map(x => x.trim())).map((t, i) => [i, t]).filter(([, t]) => t);
+  const valido = s => Number.isInteger(s) && subs.some(([i]) => i === s);
+  const opciones = s => subs.length ? `<select class="pm-mover" data-acc-change="planMetaMover" aria-label="Sub-meta de este paso" title="¿De qué sub-meta es este paso?">
+      <option value="">Toda la meta</option>${subs.map(([i, t]) => `<option value="${i}" ${s === i ? "selected" : ""}>${i + 1}. ${esc(t.length > 38 ? t.slice(0, 37) + "…" : t)}</option>`).join("")}</select>` : "";
+  const fila = (x, k) => `<div class="sm-fila${x.h ? " ganada" : ""}">
+      <button class="sm-check" data-acc="planMetaHecho" data-arg="${m.id}|${k}" aria-pressed="${x.h}" aria-label="${x.h ? "Desmarcar" : "Marcar hecho"}: ${esc(x.t)}">${ic("check")}</button>
+      <input class="sm-texto" value="${esc(x.t)}" data-acc-change="planMetaEditar" data-arg="${m.id}|${k}" aria-label="Paso del plan" maxlength="200">
+      ${opciones(valido(x.s) ? x.s : null).replace('data-acc-change="planMetaMover"', `data-acc-change="planMetaMover" data-arg="${m.id}|${k}"`)}
+      <button class="sm-quitar" data-acc="planMetaQuitar" data-arg="${m.id}|${k}" aria-label="Quitar: ${esc(x.t)}" title="Quitar">${ic("cerrar")}</button></div>`;
+  const nueva = (s, ph) => `<form class="sm-nueva" data-form="planMetaNuevo" data-arg="${m.id}|${s ?? ""}"><input name="texto" placeholder="${esc(ph)}" aria-label="${esc(ph)}" autocomplete="off" maxlength="200">
+      <button class="btn mini" aria-label="Agregar paso">${ic("mas")} Agregar</button></form>`;
+  const grupo = (titulo, lista, s, ph, num) => {
+    const h = lista.filter(([x]) => x.h).length;
+    return `<section class="pm-grupo">${titulo ? `<div class="pm-sub"><span class="pm-num">${num ?? ""}</span><b>${esc(titulo)}</b><small>${lista.length ? `${h} de ${lista.length}` : "Sin pasos"}</small></div>` : ""}
+      ${lista.length ? `<div class="pm-barra fina" role="img" aria-label="${h} de ${lista.length} pasos hechos"><i style="width:${Math.round(h * 100 / lista.length)}%"></i></div>` : ""}
+      <div class="sm">${lista.map(([x, k]) => fila(x, k)).join("")}${nueva(s, ph)}</div></section>`;
+  };
+  const conIndice = ps.map((x, k) => [x, k]);
+  let cuerpoP;
+  if (!subs.length) cuerpoP = `<div class="sm">${conIndice.map(([x, k]) => fila(x, k)).join("") || `<p class="suave sm-vacio">Sin pasos todavía. Agrega los que necesites para lograr esta meta (o escribe primero sus sub-metas: cada una tendrá su plan).</p>`}${nueva(null, "Nuevo paso del plan")}</div>`;
+  else {
+    const generales = conIndice.filter(([x]) => !valido(x.s));
+    cuerpoP = `<p class="suave pm-ayuda">Cada sub-meta tiene su propio plan. Escribe los pasos que la cumplen.</p>` +
+      subs.map(([i, t]) => grupo(t, conIndice.filter(([x]) => x.s === i), i, `Nuevo paso para «${t.length > 40 ? t.slice(0, 39) + "…" : t}»`, i + 1)).join("") +
+      (generales.length ? grupo("Para toda la meta", generales, null, "Nuevo paso para toda la meta", "·") + `<p class="suave pm-ayuda">Estos pasos aún no tienen sub-meta: elige la suya en cada uno.</p>` : "");
+  }
   return (suelto ? (h => `<div class="pm-suelto">${h}</div>`) : hoja)(`<div class="cab-lista-btn"><div class="etiqueta">Plan de acción${ps.length ? ` · ${hechos} de ${ps.length}` : ""}</div></div>
     ${ps.length ? `<div class="pm-barra" role="img" aria-label="${hechos} de ${ps.length} pasos hechos"><i style="width:${Math.round(hechos * 100 / ps.length)}%"></i></div>` : ""}
-    <div class="sm">${ps.map((x, i) => `<div class="sm-fila${x.h ? " ganada" : ""}">
-      <button class="sm-check" data-acc="planMetaHecho" data-arg="${m.id}|${i}" aria-pressed="${x.h}" aria-label="${x.h ? "Desmarcar" : "Marcar hecho"}: ${esc(x.t)}">${ic("check")}</button>
-      <input class="sm-texto" value="${esc(x.t)}" data-acc-change="planMetaEditar" data-arg="${m.id}|${i}" aria-label="Paso ${i + 1} del plan" maxlength="200">
-      <small class="sm-donde">${i + 1}</small>
-      <button class="sm-quitar" data-acc="planMetaQuitar" data-arg="${m.id}|${i}" aria-label="Quitar: ${esc(x.t)}" title="Quitar">${ic("cerrar")}</button></div>`).join("")
-      || `<p class="suave sm-vacio">Sin pasos todavía. Agrega los que necesites para lograr esta meta.</p>`}
-    <form class="sm-nueva" data-form="planMetaNuevo" data-arg="${m.id}"><input name="texto" placeholder="Nuevo paso del plan" aria-label="Nuevo paso del plan" autocomplete="off" maxlength="200">
-      <button class="btn mini" aria-label="Agregar paso">${ic("mas")} Agregar</button></form></div>`);
+    ${cuerpoP}`);
 }
 window.planMetaHtml = planMetaHtml;
 
@@ -33,11 +69,12 @@ ACC.planMetaEditar = (el, arg) => {
   const [id, i] = arg.split("|"), t = el.value.trim();
   planCambiar(id, ps => { if (!ps[i]) return; if (t) ps[i].t = t; else ps.splice(Number(i), 1); });
 };
+ACC.planMetaMover = (el, arg) => { const [id, i] = arg.split("|"); planCambiar(id, ps => { if (!ps[i]) return; if (el.value === "") delete ps[i].s; else ps[i].s = Number(el.value); }); };
 (window.FORMULARIOS ||= {}).planMetaNuevo = async (f, _d, texto) => {
   if (!texto) return;
-  const id = f.dataset.arg;
-  await planCambiar(id, ps => ps.push({ t: texto.slice(0, 200), h: false }));
-  requestAnimationFrame(() => document.querySelector(`form[data-form="planMetaNuevo"][data-arg="${id}"] input`)?.focus());
+  const [id, s] = f.dataset.arg.split("|");
+  await planCambiar(id, ps => ps.push({ t: texto.slice(0, 200), h: false, ...(s !== "" && s != null ? { s: Number(s) } : {}) }));
+  requestAnimationFrame(() => document.querySelector(`form[data-form="planMetaNuevo"][data-arg="${id}|${s ?? ""}"] input`)?.focus());
 };
 
 /* Orden de mayor a menor: propósitos (Brújula general) → metas del año (Brújula del año) → metas del mes (las del año que

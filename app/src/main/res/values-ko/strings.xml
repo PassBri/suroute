@@ -4693,4 +4693,7 @@
     <string name="etapa_bonos_desc">당신의 길을 위한 도전과 추가 도구</string>
     <string name="etapa_planificadores">인쇄용 플래너</string>
     <string name="etapa_planificadores_desc">PDF로 다운로드해 손으로 채워 보세요</string>
+    <string name="plan_por_submeta">하위 목표마다 자기 계획이 있어요. 그것을 이루는 단계를 적어 보세요.</string>
+    <string name="plan_toda_meta">목표 전체</string>
+    <string name="plan_sin_pasos">단계 없음</string>
 </resources>

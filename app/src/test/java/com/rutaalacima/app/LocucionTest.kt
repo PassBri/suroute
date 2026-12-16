@@ -53,8 +53,9 @@ class LocucionTest {
         fun leer(n: String) = requireNotNull(javaClass.classLoader?.getResource("content/$n")).readText()
         val indice = ContentJson.decodeFromString<List<WorkbookSummary>>(leer("index.json"))
         var minutos = 0
-        indice.forEach { w ->
-            val wb = ContentJson.decodeFromString<Workbook>(leer("${w.id}.json"))
+        indice.filter { it.kind == "obra" }.forEach { w ->
+            // Completa si la app aún la trae; si no, su muestra gratis (la obra completa vive en el depósito privado)
+            val wb = ContentJson.decodeFromString<Workbook>(leer(if (w.enApp) "${w.id}.json" else "muestras/${w.id}.json"))
             wb.sections.forEach { s ->
                 val f = Locucion.fragmentos(s)
                 assertTrue("${w.id}/${s.id} sin texto", f.isNotEmpty())

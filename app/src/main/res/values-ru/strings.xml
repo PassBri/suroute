@@ -4695,4 +4695,7 @@
     <string name="etapa_bonos_desc">Испытания и дополнительные инструменты для вашего пути</string>
     <string name="etapa_planificadores">Планеры для печати</string>
     <string name="etapa_planificadores_desc">Скачайте в PDF и заполняйте от руки</string>
+    <string name="plan_por_submeta">У каждой подцели свой план. Запишите шаги, которые к ней ведут.</string>
+    <string name="plan_toda_meta">Для всей цели</string>
+    <string name="plan_sin_pasos">Нет шагов</string>
 </resources>

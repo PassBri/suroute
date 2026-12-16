@@ -1,7 +1,8 @@
 import Foundation
 
 /// Un paso (tarea) del plan de acción: texto y si ya se hizo. [clave]: el documento «accion» (solo en la Brújula general).
-struct PasoPlan: Hashable { var t: String; var h: Bool; var clave: String? = nil }
+/// [s]: la sub-meta a la que pertenece (su línea en las sub-metas de la meta); nil = toda la meta (igual que la web y Android).
+struct PasoPlan: Hashable { var t: String; var h: Bool; var clave: String? = nil; var s: Int? = nil }
 
 /// De quién es un plan: de una meta del año («plan:a:<id>», como PlanMeta en Android y la web) o, en la Brújula general,
 /// de un propósito (sus documentos «accion»).
@@ -34,11 +35,11 @@ enum PlanAccion {
                 .filter { !$0.t.trimmingCharacters(in: .whitespaces).isEmpty }
         }
         guard let d = a.respuesta(clave(r.num)).data(using: .utf8), let l = (try? JSONSerialization.jsonObject(with: d)) as? [[String: Any]] else { return [] }
-        return l.compactMap { o in (o["t"] as? String).flatMap { $0.trimmingCharacters(in: .whitespaces).isEmpty ? nil : PasoPlan(t: $0, h: (o["h"] as? Bool) ?? false) } }
+        return l.compactMap { o in (o["t"] as? String).flatMap { $0.trimmingCharacters(in: .whitespaces).isEmpty ? nil : PasoPlan(t: $0, h: (o["h"] as? Bool) ?? false, s: o["s"] as? Int) } }
     }
 
     static func escribir(_ a: Almacen, _ r: PlanRef, _ ps: [PasoPlan]) {
-        let l = ps.map { ["t": $0.t, "h": $0.h] as [String: Any] }
+        let l = ps.map { p -> [String: Any] in var d: [String: Any] = ["t": p.t, "h": p.h]; if let s = p.s { d["s"] = s }; return d }
         let txt = ps.isEmpty ? "" : (try? JSONSerialization.data(withJSONObject: l)).flatMap { String(data: $0, encoding: .utf8) } ?? ""
         a.responder(wb, clave(r.num), txt)
     }
@@ -47,7 +48,17 @@ enum PlanAccion {
         if r.general, let k = ps[i].clave { a.cambiar("accion", k, ["hecha": .bool(!ps[i].h)]); return }
         ps[i].h.toggle(); escribir(a, r, ps)
     }
-    static func agregar(_ a: Almacen, _ r: PlanRef, _ texto: String) {
+    /// Las sub-metas de la meta (número de línea y texto): cada una lleva su propio plan.
+    static func subMetas(_ a: Almacen, _ r: PlanRef) -> [(Int, String)] {
+        guard !r.general, let d = (a.docs["meta_anio"] ?? [:]).values.first(where: { $0.i("id") == Int(r.num) }) else { return [] }
+        return d.t("subMetas").components(separatedBy: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.enumerated().filter { !$0.element.isEmpty }.map { ($0.offset, $0.element) }
+    }
+    /** Cambia de sub-meta un paso (nil = toda la meta). */
+    static func mover(_ a: Almacen, _ r: PlanRef, _ i: Int, _ sub: Int?) {
+        var ps = pasos(a, r); guard !r.general, ps.indices.contains(i) else { return }
+        ps[i].s = sub; escribir(a, r, ps)
+    }
+    static func agregar(_ a: Almacen, _ r: PlanRef, _ texto: String, sub: Int? = nil) {
         let t = String(texto.trimmingCharacters(in: .whitespacesAndNewlines).prefix(200)); guard !t.isEmpty else { return }
         let ps = pasos(a, r)
         if r.general {
@@ -55,7 +66,7 @@ enum PlanAccion {
             a.guardar("accion", String(id), ["id": .entero(id), "propositoId": .entero(r.num), "orden": .entero(Int64(ps.count)), "texto": .texto(t), "hecha": .bool(false)])
             return
         }
-        escribir(a, r, ps + [PasoPlan(t: t, h: false)])
+        escribir(a, r, ps + [PasoPlan(t: t, h: false, s: sub)])
     }
     static func quitar(_ a: Almacen, _ r: PlanRef, _ i: Int) {
         var ps = pasos(a, r); guard ps.indices.contains(i) else { return }

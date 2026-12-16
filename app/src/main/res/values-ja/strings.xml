@@ -4693,4 +4693,7 @@
     <string name="etapa_bonos_desc">あなたの道のためのチャレンジと追加ツール</string>
     <string name="etapa_planificadores">印刷用プランナー</string>
     <string name="etapa_planificadores_desc">PDFでダウンロードして手書きで記入</string>
+    <string name="plan_por_submeta">サブ目標ごとに計画があります。達成するためのステップを書きましょう。</string>
+    <string name="plan_toda_meta">目標全体</string>
+    <string name="plan_sin_pasos">ステップなし</string>
 </resources>

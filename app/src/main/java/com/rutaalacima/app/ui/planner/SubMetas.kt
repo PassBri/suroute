@@ -2,6 +2,9 @@ package com.rutaalacima.app.ui.planner
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -49,6 +52,8 @@ internal fun SubMetasEditor(
     casillaId: Long?,
     mandala: Map<String, String>,
     onGanado: (Int) -> Unit,
+    /** Una sub-meta salió de la lista (y las de abajo subieron un número): su plan de acción se acomoda. */
+    onQuitada: (Int) -> Unit = {},
 ) {
     val ls = SincroBrujula.lineas(valor)
     val enBrujula = casillaId != null
@@ -56,8 +61,10 @@ internal fun SubMetasEditor(
     fun poner(i: Int, t: String) {
         val x = ls.toMutableList(); while (x.size <= i) x.add("")
         x[i] = t
-        if (t.isBlank() && (!enBrujula || i >= SincroBrujula.PASOS)) x.removeAt(i)
+        val sale = t.isBlank() && (!enBrujula || i >= SincroBrujula.PASOS)
+        if (sale) x.removeAt(i)
         onCambio(SincroBrujula.unir(x))
+        if (sale) onQuitada(i)
     }
     fun agregar() {
         val t = nueva.trim(); if (t.isEmpty()) return
@@ -102,8 +109,8 @@ internal fun SubMetasEditor(
     }
 }
 
-/** Un paso del plan de acción de una meta: texto y si ya se hizo. */
-internal data class PasoPlan(val t: String, val h: Boolean)
+/** Un paso del plan de acción de una meta: texto, si ya se hizo y [s], la sub-meta a la que pertenece (su línea); null = toda la meta. */
+internal data class PasoPlan(val t: String, val h: Boolean, val s: Int? = null)
 
 /** Plan de acción de cada meta del año (igual que la web): respuesta "plan:a:<id>" del libro "metas", con [{t, h}]. */
 internal object PlanMeta {
@@ -111,51 +118,119 @@ internal object PlanMeta {
     fun clave(id: Long) = "plan:a:$id"
     fun leer(v: String?): List<PasoPlan> = runCatching {
         val a = org.json.JSONArray(v.orEmpty().ifBlank { "[]" })
-        (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { o -> o.optString("t").takeIf { it.isNotBlank() }?.let { PasoPlan(it, o.optBoolean("h")) } } }
+        (0 until a.length()).mapNotNull { i -> a.optJSONObject(i)?.let { o -> o.optString("t").takeIf { it.isNotBlank() }?.let {
+            PasoPlan(it, o.optBoolean("h"), if (o.has("s") && !o.isNull("s")) o.optInt("s") else null) } } }
     }.getOrDefault(emptyList())
     fun escribir(ps: List<PasoPlan>): String = if (ps.isEmpty()) "" else org.json.JSONArray().apply {
-        ps.forEach { put(org.json.JSONObject().put("t", it.t).put("h", it.h)) }
+        ps.forEach { put(org.json.JSONObject().put("t", it.t).put("h", it.h).apply { it.s?.let { s -> put("s", s) } }) }
     }.toString()
+    /** Al quitar la sub-meta [i]: sus pasos quedan para toda la meta y los de las de abajo suben un número (igual que la web). */
+    fun quitarSub(ps: List<PasoPlan>, i: Int): List<PasoPlan> = ps.map { p -> when { p.s == null -> p; p.s == i -> p.copy(s = null); p.s > i -> p.copy(s = p.s - 1); else -> p } }
 }
 
-/** El plan de acción de una meta: los pasos que la persona quiera, cada uno con su casilla, editar y quitar. */
+/** El plan de acción de una meta: un plan por cada sub-meta (y aparte los pasos de toda la meta), cada paso con su casilla,
+ *  editar, cambiar de sub-meta y quitar. Igual que planMetaHtml en la web. [subMetas]: las líneas de las sub-metas (con vacías). */
 @Composable
-internal fun PlanMetaEditor(pasos: List<PasoPlan>, onCambio: (List<PasoPlan>) -> Unit) {
-    var nuevo by remember { mutableStateOf("") }
+internal fun PlanMetaEditor(pasos: List<PasoPlan>, onCambio: (List<PasoPlan>) -> Unit, subMetas: List<String> = emptyList()) {
     val hechos = pasos.count { it.h }
+    val subs = subMetas.withIndex().filter { it.value.isNotBlank() }
+    fun valido(s: Int?) = s != null && subs.any { it.index == s }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(stringResource(R.string.plan_accion) + if (pasos.isNotEmpty()) " · " + stringResource(R.string.plan_hechos, hechos, pasos.size) else "",
             style = MaterialTheme.typography.labelLarge)
         if (pasos.isNotEmpty()) androidx.compose.material3.LinearProgressIndicator(progress = { hechos.toFloat() / pasos.size }, modifier = Modifier.fillMaxWidth())
         else Text(stringResource(R.string.plan_vacio), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        pasos.forEachIndexed { i, p ->
-            Surface(shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                color = if (p.h) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface) {
-                Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    FilledIconToggleButton(checked = p.h, onCheckedChange = { si -> onCambio(pasos.toMutableList().also { it[i] = p.copy(h = si) }) }) {
-                        Icon(Icons.Filled.Check, null, Modifier.size(18.dp))
-                    }
-                    // El texto se edita aquí y se guarda al salir del campo (o con Listo), sin saltos del cursor
-                    var t by remember(i, p.t) { mutableStateOf(p.t) }
-                    fun guardarTexto() { if (t.trim() != p.t) onCambio(pasos.toMutableList().also { l -> if (t.isBlank()) l.removeAt(i) else l[i] = p.copy(t = t.trim()) }) }
-                    TextField(t, { t = it }, Modifier.weight(1f).onFocusChanged { if (!it.isFocused) guardarTexto() }, singleLine = true,
-                        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { guardarTexto() }),
-                        colors = TextFieldDefaults.colors(focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
-                            unfocusedIndicatorColor = Color.Transparent))
-                    IconButton(onClick = { onCambio(pasos.toMutableList().also { it.removeAt(i) }) }) {
-                        Icon(Icons.Filled.Close, stringResource(R.string.eliminar_paso), Modifier.size(18.dp))
+        val conIndice = pasos.withIndex().toList()
+        if (subs.isEmpty()) {
+            conIndice.forEach { (i, p) -> FilaPaso(pasos, i, p, subs, onCambio) }
+            NuevoPaso(stringResource(R.string.nuevo_paso)) { t -> onCambio(pasos + PasoPlan(t, false)) }
+        } else {
+            Text(stringResource(R.string.plan_por_submeta), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            subs.forEach { (i, t) ->
+                val lista = conIndice.filter { it.value.s == i }
+                GrupoPlan("${i + 1}", t, lista.count { it.value.h }, lista.size)
+                lista.forEach { (k, p) -> FilaPaso(pasos, k, p, subs, onCambio) }
+                NuevoPaso(stringResource(R.string.nuevo_paso)) { x -> onCambio(pasos + PasoPlan(x, false, i)) }
+            }
+            val generales = conIndice.filter { !valido(it.value.s) }
+            if (generales.isNotEmpty()) {
+                GrupoPlan("·", stringResource(R.string.plan_toda_meta), generales.count { it.value.h }, generales.size)
+                generales.forEach { (k, p) -> FilaPaso(pasos, k, p, subs, onCambio) }
+                NuevoPaso(stringResource(R.string.nuevo_paso)) { x -> onCambio(pasos + PasoPlan(x, false)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GrupoPlan(num: String, titulo: String, hechos: Int, total: Int) {
+    Column(Modifier.padding(top = 10.dp)) {
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Row(Modifier.padding(top = 8.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+            Surface(shape = androidx.compose.foundation.shape.CircleShape, color = MaterialTheme.colorScheme.surfaceVariant, modifier = Modifier.size(26.dp)) {
+                Box(contentAlignment = Alignment.Center) { Text(num, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary) }
+            }
+            Text(titulo, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f).padding(horizontal = 10.dp))
+            Text(if (total > 0) stringResource(R.string.plan_hechos, hechos, total) else stringResource(R.string.plan_sin_pasos),
+                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (total > 0) androidx.compose.material3.LinearProgressIndicator(progress = { hechos.toFloat() / total }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
+    }
+}
+
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+private fun FilaPaso(pasos: List<PasoPlan>, i: Int, p: PasoPlan, subs: List<IndexedValue<String>>, onCambio: (List<PasoPlan>) -> Unit) {
+    Surface(shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        color = if (p.h) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface) {
+        Column {
+            Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                FilledIconToggleButton(checked = p.h, onCheckedChange = { si -> onCambio(pasos.toMutableList().also { it[i] = p.copy(h = si) }) }) {
+                    Icon(Icons.Filled.Check, null, Modifier.size(18.dp))
+                }
+                // El texto se edita aquí y se guarda al salir del campo (o con Listo), sin saltos del cursor
+                var t by remember(i, p.t) { mutableStateOf(p.t) }
+                fun guardarTexto() { if (t.trim() != p.t) onCambio(pasos.toMutableList().also { l -> if (t.isBlank()) l.removeAt(i) else l[i] = p.copy(t = t.trim()) }) }
+                TextField(t, { t = it }, Modifier.weight(1f).onFocusChanged { if (!it.isFocused) guardarTexto() }, singleLine = true,
+                    keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { guardarTexto() }),
+                    colors = TextFieldDefaults.colors(focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
+                        unfocusedIndicatorColor = Color.Transparent))
+                IconButton(onClick = { onCambio(pasos.toMutableList().also { it.removeAt(i) }) }) {
+                    Icon(Icons.Filled.Close, stringResource(R.string.eliminar_paso), Modifier.size(18.dp))
+                }
+            }
+            // ¿De qué sub-meta es este paso?
+            if (subs.isNotEmpty()) {
+                var abierto by remember { mutableStateOf(false) }
+                val actual = subs.firstOrNull { it.index == p.s }
+                Box(Modifier.padding(start = 52.dp, bottom = 6.dp)) {
+                    androidx.compose.material3.AssistChip(onClick = { abierto = true },
+                        label = { Text(actual?.let { "${it.index + 1}. ${it.value}" } ?: stringResource(R.string.plan_toda_meta), maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 220.dp)) })
+                    androidx.compose.material3.DropdownMenu(abierto, { abierto = false }) {
+                        androidx.compose.material3.DropdownMenuItem(text = { Text(stringResource(R.string.plan_toda_meta)) },
+                            onClick = { abierto = false; onCambio(pasos.toMutableList().also { it[i] = p.copy(s = null) }) })
+                        subs.forEach { (k, x) ->
+                            androidx.compose.material3.DropdownMenuItem(text = { Text("${k + 1}. $x", maxLines = 2) },
+                                onClick = { abierto = false; onCambio(pasos.toMutableList().also { it[i] = p.copy(s = k) }) })
+                        }
                     }
                 }
             }
         }
-        fun agregar() { val t = nuevo.trim(); if (t.isNotEmpty()) { onCambio(pasos + PasoPlan(t.take(200), false)); nuevo = "" } }
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(nuevo, { nuevo = it }, Modifier.weight(1f), singleLine = true, placeholder = { Text(stringResource(R.string.nuevo_paso)) },
-                keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { agregar() }),
-                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done))
-            FilledTonalButton(onClick = { agregar() }, enabled = nuevo.isNotBlank()) {
-                Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Text(stringResource(R.string.submeta_agregar), Modifier.padding(start = 4.dp))
-            }
+    }
+}
+
+@Composable
+private fun NuevoPaso(placeholder: String, onAgregar: (String) -> Unit) {
+    var nuevo by remember { mutableStateOf("") }
+    fun agregar() { val t = nuevo.trim(); if (t.isNotEmpty()) { onAgregar(t.take(200)); nuevo = "" } }
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(nuevo, { nuevo = it }, Modifier.weight(1f), singleLine = true, placeholder = { Text(placeholder) },
+            keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { agregar() }),
+            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done))
+        FilledTonalButton(onClick = { agregar() }, enabled = nuevo.isNotBlank()) {
+            Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Text(stringResource(R.string.submeta_agregar), Modifier.padding(start = 4.dp))
         }
     }
 }

@@ -80,7 +80,7 @@ struct Brujula {
             for x in ["mano", "pct", "estado"] { a.responder("vision", "vision:\(x):\(k)", a.respuesta("vision:\(x):\(s.clave)").trimmingCharacters(in: .whitespacesAndNewlines)) }
             // El plan de acción del campamento: el de su meta del año de origen (o, desde la general, las acciones de su propósito)
             if let o = PlanAccion.ref(a, anio: de, cod: cod), let d = PlanAccion.ref(a, anio: anio, cod: cod) {
-                let ps = PlanAccion.pasos(a, o).map { PasoPlan(t: $0.t, h: $0.h) }
+                let ps = PlanAccion.pasos(a, o).map { PasoPlan(t: $0.t, h: $0.h, s: $0.s) }   // con su sub-meta: las sub-metas pasan iguales
                 if !ps.isEmpty { PlanAccion.escribir(a, d, ps) }
             }
         }

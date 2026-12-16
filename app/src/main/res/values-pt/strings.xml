@@ -4693,4 +4693,7 @@
     <string name="etapa_bonos_desc">Desafios e ferramentas extras para o seu caminho</string>
     <string name="etapa_planificadores">Planejadores para imprimir</string>
     <string name="etapa_planificadores_desc">Baixe em PDF e preencha à mão</string>
+    <string name="plan_por_submeta">Cada submeta tem seu próprio plano. Escreva os passos que a cumprem.</string>
+    <string name="plan_toda_meta">Para toda a meta</string>
+    <string name="plan_sin_pasos">Sem passos</string>
 </resources>

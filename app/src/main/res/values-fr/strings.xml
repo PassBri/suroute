@@ -4693,4 +4693,7 @@
     <string name="etapa_bonos_desc">Défis et outils en plus pour ton chemin</string>
     <string name="etapa_planificadores">Agendas à imprimer</string>
     <string name="etapa_planificadores_desc">Télécharge-les en PDF et remplis-les à la main</string>
+    <string name="plan_por_submeta">Chaque sous-objectif a son propre plan. Écris les étapes qui le réalisent.</string>
+    <string name="plan_toda_meta">Pour tout l’objectif</string>
+    <string name="plan_sin_pasos">Aucune étape</string>
 </resources>

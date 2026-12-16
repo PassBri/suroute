@@ -7990,3 +7990,22 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
 .bib-b textarea, .bib-b input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--linea); border-radius: 10px; background: var(--fondo); color: var(--tinta); resize: vertical; }
 .bib-b input { margin-top: 6px; }
 .bib-agregar { justify-content: flex-start; flex-wrap: wrap; }
+/* Plan de acción por sub-meta (38-plan-meta.js): cada sub-meta con sus pasos, su avance y su campo para agregar */
+.pm-ayuda { margin: 4px 0 10px; font-size: 13px; }
+.pm-grupo { padding: 10px 0 12px; border-top: 1px solid var(--linea); }
+.pm-grupo:first-of-type { border-top: 0; }
+.pm-sub { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.pm-sub b { flex: 1; min-width: 0; font-weight: 600; }
+.pm-sub small { color: var(--tinta-suave); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pm-num { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--hoja-2); color: var(--burdeos); font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; }
+.pm-barra.fina { height: 4px; margin: 0 0 8px 36px; }
+.pm-grupo .sm { margin-left: 36px; }
+.pm-mover { flex: none; max-width: 150px; min-height: 36px; font: inherit; font-size: 13px; padding: 4px 6px; border: 1px solid var(--linea); border-radius: 8px; background: var(--fondo); color: var(--tinta-suave); }
+@media (max-width: 640px) { .pm-grupo .sm, .pm-barra.fina { margin-left: 0; } .pm-mover { max-width: 110px; font-size: 16px; } }
+@media (max-width: 640px) {
+  .pm-grupo .sm-fila, .pm-suelto .sm-fila { flex-wrap: wrap; }
+  .pm-grupo .sm-texto, .pm-suelto .sm-texto { flex: 1 1 0; min-width: 0; }
+  .pm-mover { order: 5; flex: 1 1 100%; max-width: none; margin: 0 0 6px 44px; }
+  .pm-grupo .sm-nueva, .pm-suelto .sm-nueva { min-width: 0; }
+  .pm-grupo .sm-nueva input, .pm-suelto .sm-nueva input { min-width: 0; flex: 1 1 0; }
+}

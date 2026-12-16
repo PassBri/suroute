@@ -4693,4 +4693,7 @@
     <string name="etapa_bonos_desc">为你的道路准备的挑战和额外工具</string>
     <string name="etapa_planificadores">可打印的计划本</string>
     <string name="etapa_planificadores_desc">下载 PDF 后手写填写</string>
+    <string name="plan_por_submeta">每个子目标都有自己的计划。写下实现它的步骤。</string>
+    <string name="plan_toda_meta">整个目标</string>
+    <string name="plan_sin_pasos">没有步骤</string>
 </resources>

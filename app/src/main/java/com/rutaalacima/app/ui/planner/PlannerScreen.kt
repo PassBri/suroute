@@ -77,6 +77,7 @@ import com.rutaalacima.app.ui.components.formatoFechaUtc
 import com.rutaalacima.app.ui.components.rutaViewModel
 import com.rutaalacima.app.ui.theme.asColor
 import com.rutaalacima.app.R
+import com.rutaalacima.app.data.vision.SincroBrujula
 import com.rutaalacima.app.ui.i18n.Textos
 import com.rutaalacima.app.ui.i18n.texto
 
@@ -355,9 +356,10 @@ private fun MetaEditor(
             }
         }
         when (pestana) {
-            0 -> SubMetasEditor(m.subMetas, { m = m.copy(subMetas = it) }, casillaId = vinculo?.id, mandala = mandala, onGanado = { i -> vinculo?.let { onGanado(it.id, i) } })
-            // Plan de acción: se guarda al instante (una meta nueva lo tiene cuando se guarda)
-            1 -> if (inicial.id != 0L) PlanMetaEditor(plan, onPlan)
+            0 -> SubMetasEditor(m.subMetas, { m = m.copy(subMetas = it) }, casillaId = vinculo?.id, mandala = mandala, onGanado = { i -> vinculo?.let { onGanado(it.id, i) } },
+                onQuitada = { i -> if (inicial.id != 0L) onPlan(PlanMeta.quitarSub(plan, i)) })
+            // Plan de acción: uno por cada sub-meta; se guarda al instante (una meta nueva lo tiene cuando se guarda)
+            1 -> if (inicial.id != 0L) PlanMetaEditor(plan, onPlan, SincroBrujula.lineas(m.subMetas))
                 else Text(stringResource(R.string.plan_guarda_meta), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             else -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (propositos.isNotEmpty()) {

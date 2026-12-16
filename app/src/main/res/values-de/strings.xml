@@ -4693,4 +4693,7 @@
     <string name="etapa_bonos_desc">Herausforderungen und zusätzliche Werkzeuge für deinen Weg</string>
     <string name="etapa_planificadores">Planer zum Drucken</string>
     <string name="etapa_planificadores_desc">Lade sie als PDF herunter und fülle sie von Hand aus</string>
+    <string name="plan_por_submeta">Jedes Teilziel hat seinen eigenen Plan. Schreib die Schritte auf, die es erfüllen.</string>
+    <string name="plan_toda_meta">Für das ganze Ziel</string>
+    <string name="plan_sin_pasos">Keine Schritte</string>
 </resources>
