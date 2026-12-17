@@ -42,9 +42,9 @@ struct Raiz: View {
         .onOpenURL { u in
             guard u.scheme == "rutacima" else { return }
             // Desde los widgets: rutacima://anotar/gas (anotar en el día de hoy) y rutacima://brujula
-            if u.host == "anotar" { Atajo.shared.anotar = u.lastPathComponent; Atajo.shared.pestana = "finanzas"; return }
-            if u.host == "brujula" { Atajo.shared.pestana = "brujula"; return }
-            if u.host == "ascenso" { Atajo.shared.pestana = "finanzas"; return }
+            if u.host == "anotar" { AtajoWidget.shared.anotar = u.lastPathComponent; AtajoWidget.shared.pestana = "finanzas"; return }
+            if u.host == "brujula" { AtajoWidget.shared.pestana = "brujula"; return }
+            if u.host == "ascenso" { AtajoWidget.shared.pestana = "finanzas"; return }
             if let c = Vinculo.codigo(u.absoluteString) { vinculo = c }
         }
         .sheet(item: Binding(get: { vinculo.map(AnioCodigo.init) }, set: { vinculo = $0?.id })) { x in NavigationStack { WebVista(codigoEntrante: x.id) } }
@@ -55,8 +55,8 @@ struct Raiz: View {
 /// Comunidad, como en Mail), no una pestaña; el perfil va en el botón de arriba a la derecha.
 /// A dónde ir cuando se abre la app desde un widget.
 @MainActor @Observable
-final class Atajo {
-    static let shared = Atajo()
+final class AtajoWidget {
+    static let shared = AtajoWidget()
     var pestana: String?
     /// El tipo para anotar en el día de hoy (ing, gas, aho, inv, gen).
     var anotar: String?
@@ -64,7 +64,7 @@ final class Atajo {
 
 struct Pestanas: View {
     enum P: String { case hoy, ruta, brujula, comunidad, finanzas }
-    @State private var atajo = Atajo.shared
+    @State private var atajo = AtajoWidget.shared
     @State private var sel: P = P(rawValue: (Config.pestanaInicial ?? Pestanas.abrirEn).replacingOccurrences(of: "81", with: "").replacingOccurrences(of: "publicar", with: "comunidad")) ?? .hoy
     /// Dónde se abre la app (Ajustes). Automático, igual que Android: Comunidad con cuenta y cumbre escrita; si no, Mi ruta.
     @MainActor static var abrirEn: String {

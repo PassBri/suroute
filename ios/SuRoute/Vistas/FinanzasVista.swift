@@ -8,7 +8,7 @@ struct FinanzasVista: View {
     @Environment(\.scenePhase) private var fase
     @State private var anio = Fecha.anio
     @State private var ruta: [RutaFin] = []
-    @State private var atajo = Atajo.shared
+    @State private var atajo = AtajoWidget.shared
 
     /// Desde el widget: abrir el día de hoy para anotar (cuando las finanzas ya están abiertas).
     private func abrirAnotar() {
@@ -216,8 +216,8 @@ struct DiaFin: View {
                 TextField(L("cu_monto"), text: $monto).keyboardType(.decimalPad).font(.title2.monospacedDigit()).focused($enMonto)
                     .onAppear {
                         // Desde el widget: el tipo ya elegido y el teclado en el monto
-                        guard let t = Atajo.shared.anotar, let x = TipoMov(rawValue: t) else { return }
-                        Atajo.shared.anotar = nil
+                        guard let t = AtajoWidget.shared.anotar, let x = TipoMov(rawValue: t) else { return }
+                        AtajoWidget.shared.anotar = nil
                         tipo = x; cat = x.todasCategorias.first ?? "otro"
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { enMonto = true }
                     }
