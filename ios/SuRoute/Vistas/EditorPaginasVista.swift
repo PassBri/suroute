@@ -4,7 +4,7 @@ import WebKit
 /// Ver y editar páginas (igual que la web, ACC.albEditor en 67-album.js, y Android, EditorPaginas.kt):
 /// todas las páginas del álbum a la vista con el motor compartido (modo «editor»); tocar una abre abajo sus textos,
 /// la ubicación, cómo van las fotos y su diseño. Cada cambio se guarda y la página se vuelve a armar.
-struct PaginaElegida: Equatable { let i: Int; let r: String; let tipo: String }
+struct PaginaElegida: Equatable { let i: Int; let r: String; let tipo: String; var k = 0 }
 
 struct EditorPaginasVista: View {
     @Environment(Almacen.self) private var a
@@ -84,6 +84,8 @@ struct EditorPaginasVista: View {
                 default:
                     if let r = Album.todos(a).first(where: { $0.id == s.r }) {
                         EditarRecuerdoPagina(r: r) { version += 1 } onMas: { masDe = r }
+                        // Cada página a mano: su diseño, qué fotos lleva, en qué orden y de qué tamaño (igual que la web y Android)
+                        PaginasRecuerdoVista(r: r, exf: Album.lista(c, "exf"), pagSel: s.k) { version += 1 } onAgregar: { masDe = r }
                     } else {
                         Text(L("alb_ed_otro")).font(.subheadline).foregroundStyle(Tema.tintaSuave)
                     }
@@ -132,8 +134,10 @@ private struct EditarRecuerdoPagina: View {
                 Button(L("guardar")) { var x = r; x.t = t.trimmingCharacters(in: .whitespaces); x.l = l.trimmingCharacters(in: .whitespaces); x.n = n.trimmingCharacters(in: .whitespacesAndNewlines); Album.guardar(a, x, antes: r); listo() }
                     .buttonStyle(.borderedProminent).tint(Tema.burdeos).foregroundStyle(Tema.sobreColor)
             }
-            Picker(L("alb_combinacion"), selection: Binding(get: { r.ly.isEmpty ? "AUTO" : r.ly }, set: { v in var x = r; x.ly = v; Album.guardar(a, x, antes: r); listo() })) {
-                ForEach(Album.layouts, id: \.0) { k, nn in Text(L(nn)).tag(k) }
+            if r.pg.isEmpty {
+                Picker(L("alb_combinacion"), selection: Binding(get: { r.ly.isEmpty ? "AUTO" : r.ly }, set: { v in var x = r; x.ly = v; Album.guardar(a, x, antes: r); listo() })) {
+                    ForEach(Album.layouts, id: \.0) { k, nn in Text(L(nn)).tag(k) }
+                }
             }
             Text(L("alb_dz")).font(.caption).foregroundStyle(Tema.tintaSuave)
             ScrollView(.horizontal, showsIndicators: false) {
@@ -182,11 +186,158 @@ private struct PaginasWeb: UIViewRepresentable {
         init(_ p: PaginasWeb) { padre = p }
         func userContentController(_ u: WKUserContentController, didReceive m: WKScriptMessage) {
             guard let o = m.body as? [String: Any] else { return }
-            let p = PaginaElegida(i: (o["i"] as? NSNumber)?.intValue ?? 0, r: o["r"] as? String ?? "", tipo: o["tipo"] as? String ?? "")
+            let p = PaginaElegida(i: (o["i"] as? NSNumber)?.intValue ?? 0, r: o["r"] as? String ?? "", tipo: o["tipo"] as? String ?? "", k: (o["k"] as? NSNumber)?.intValue ?? 0)
             Task { @MainActor in self.padre.alElegir(p) }
         }
         func webView(_ w: WKWebView, didFinish navigation: WKNavigation!) {
             if let s = padre.sel { w.evaluateJavaScript("window.elegirPagina&&elegirPagina(\(s.i))") }
         }
+    }
+}
+
+/// Las páginas de un recuerdo, armadas a mano (igual que la web y Android): el diseño de cada página, sus fotos y su orden,
+/// pasarlas a otra página, recortarlas y hacerlas más pequeñas. Se guarda en el recuerdo («pg»).
+private struct PaginasRecuerdoVista: View {
+    @Environment(Almacen.self) private var a
+    let r: Recuerdo
+    let exf: Set<String>
+    let pagSel: Int?
+    let listo: () -> Void
+    let onAgregar: () -> Void
+    @State private var editar: FotoSel?
+    private struct FotoSel: Identifiable { let f: FotoAlb; var id: String { f.r } }
+    private static let nombres = ["UNA": "alb_pg_una", "VERTICAL": "alb_pg_vertical", "COMPLETA": "alb_pg_completa", "MARCO": "alb_pg_marco",
+                                  "DOS": "alb_pg_dos", "TRES": "alb_pg_tres", "CUATRO": "alb_pg_cuatro", "SEIS": "alb_pg_seis"]
+
+    /// Las páginas como están: las armadas a mano o una propuesta a partir de cómo las arma el álbum solo.
+    private var paginas: [PagAlb] {
+        let fs = r.fotos.map(\.r).filter { !exf.contains($0) }
+        if !r.pg.isEmpty { return r.pg.map { p in var x = p; x.f = p.f.filter { fs.contains($0) }; return x } }
+        if let una = ["COMPLETA": "COMPLETA", "UNA": "UNA", "MARCO": "MARCO", "LADO": "VERTICAL"][r.ly] { return fs.map { PagAlb(ly: una, f: [$0]) } }
+        let grupos = stride(from: 0, to: fs.count, by: 4).map { Array(fs[$0..<min($0 + 4, fs.count)]) }
+        return grupos.isEmpty ? [PagAlb()] : grupos.map { PagAlb(ly: PagAlb.paraN($0.count), f: $0) }
+    }
+    private func guardar(_ cambio: (inout [PagAlb]) -> Void) {
+        var ps = paginas
+        cambio(&ps)
+        for i in ps.indices where ps[i].f.count > PagAlb.cupo(ps[i].ly) { ps[i].ly = PagAlb.paraN(ps[i].f.count) }
+        let ultima = ps.count - 1
+        var x = r; x.pg = ps.enumerated().filter { !$0.element.f.isEmpty || $0.offset == ultima }.map(\.element)
+        Album.guardar(a, x, antes: r); listo()
+    }
+
+    var body: some View {
+        let ps = paginas, puestas = Set(ps.flatMap(\.f))
+        let sueltas = r.fotos.filter { !exf.contains($0.r) && !puestas.contains($0.r) }
+        VStack(alignment: .leading, spacing: 10) {
+            Text(L("alb_pg_titulo")).font(.headline)
+            Text(L("alb_pg_ayuda")).font(.caption).foregroundStyle(Tema.tintaSuave)
+            ForEach(Array(ps.enumerated()), id: \.offset) { pi, p in pagina(pi, p, total: ps.count) }
+            HStack {
+                Button { guardar { $0.append(PagAlb()) } } label: { Label(L("alb_pg_nueva"), systemImage: "plus") }.buttonStyle(.bordered)
+                if !r.pg.isEmpty { Button(L("alb_pg_auto")) { var x = r; x.pg = []; Album.guardar(a, x, antes: r); listo() }.buttonStyle(.bordered) }
+            }
+            if !sueltas.isEmpty {
+                let destino = min(max(pagSel ?? ps.count - 1, 0), ps.count - 1)
+                Text(L("alb_pg_sueltas", destino + 1)).font(.caption).foregroundStyle(Tema.tintaSuave)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(sueltas, id: \.r) { f in
+                            Button { guardar { $0[destino].f.append(f.r) } } label: { FotoAlbum(ruta: f.r).frame(width: 64, height: 64).clipShape(RoundedRectangle(cornerRadius: 10)) }
+                                .buttonStyle(.plain)
+                        }
+                    }
+                }
+            }
+        }
+        .sheet(item: $editar) { sel in
+            let f = sel.f
+            HojaEncuadre(foto: f) { x in var n = r; n.fotos = r.fotos.map { $0.r == f.r ? x : $0 }; Album.guardar(a, n, antes: r); listo() }
+        }
+    }
+
+    @ViewBuilder private func pagina(_ pi: Int, _ p: PagAlb, total: Int) -> some View {
+        let cupo = PagAlb.cupo(p.ly), sel = pagSel == pi
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(L("alb_ed_pagina", pi + 1)).font(.subheadline.weight(.semibold))
+                Text("\(p.f.count)/\(cupo)").font(.caption.monospacedDigit()).foregroundStyle(Tema.tintaSuave)
+                Spacer()
+                boton("chevron.up", L("alb_pg_subir"), pi > 0) { guardar { $0.swapAt(pi, pi - 1) } }
+                boton("chevron.down", L("alb_pg_bajar"), pi < total - 1) { guardar { $0.swapAt(pi, pi + 1) } }
+                boton("trash", L("alb_pg_quitar"), true) { guardar { ps in ps.remove(at: pi); if ps.isEmpty { ps.append(PagAlb()) } } }
+            }
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(PagAlb.disenos, id: \.0) { ly, _ in
+                        Button { guardar { $0[pi].ly = ly } } label: {
+                            Text(L(Self.nombres[ly] ?? "alb_pg_una")).font(.caption.weight(p.ly == ly ? .semibold : .regular))
+                                .padding(.horizontal, 10).frame(height: 32)
+                                .background(p.ly == ly ? Tema.burdeosSuave : Color.clear, in: Capsule())
+                                .overlay(Capsule().stroke(p.ly == ly ? Tema.burdeos : Tema.linea, lineWidth: 1))
+                        }
+                        .buttonStyle(.plain).accessibilityAddTraits(p.ly == ly ? .isSelected : [])
+                    }
+                }
+            }
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(Array(p.f.enumerated()), id: \.offset) { j, ruta in
+                        VStack(spacing: 0) {
+                            FotoAlbum(ruta: ruta).frame(width: 132, height: 96).clipped()
+                            HStack(spacing: 0) {
+                                boton("arrow.left", L("alb_pg_antes"), j > 0) { guardar { $0[pi].f.swapAt(j, j - 1) } }
+                                boton("arrow.right", L("alb_pg_despues"), j < p.f.count - 1) { guardar { $0[pi].f.swapAt(j, j + 1) } }
+                                boton("arrow.up", L("alb_pg_a_anterior"), pi > 0) { guardar { ps in let x = ps[pi].f.remove(at: j); ps[pi - 1].f.append(x) } }
+                            }
+                            HStack(spacing: 0) {
+                                boton("arrow.down", L("alb_pg_a_siguiente"), true) { guardar { ps in let x = ps[pi].f.remove(at: j); if pi + 1 >= ps.count { ps.append(PagAlb()) }; ps[pi + 1].f.insert(x, at: 0) } }
+                                boton("crop", L("alb_pg_recortar"), true) { editar = r.fotos.first { $0.r == ruta }.map { FotoSel(f: $0) } }
+                                boton("xmark", L("alb_pg_sacar"), true) { guardar { $0[pi].f.remove(at: j) } }
+                            }
+                        }
+                        .frame(width: 132)
+                        .background(Tema.hoja, in: RoundedRectangle(cornerRadius: 10))
+                        .overlay(RoundedRectangle(cornerRadius: 10).stroke(Tema.linea))
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                    }
+                    if p.f.count < cupo {
+                        Button(action: onAgregar) {
+                            VStack(spacing: 4) { Image(systemName: "plus"); Text(L("alb_pg_agregar")).font(.caption) }
+                                .frame(width: 132, height: 156)
+                                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Tema.linea, style: StrokeStyle(lineWidth: 1.5, dash: [5])))
+                        }
+                        .buttonStyle(.plain).foregroundStyle(Tema.tintaSuave)
+                    }
+                }
+            }
+            if p.f.count > cupo { Text(L("alb_pg_sobran", cupo)).font(.caption).foregroundStyle(Tema.burdeos) }
+            if !p.f.isEmpty { TamanoPagina(t: p.t) { v in guardar { $0[pi].t = v } } }
+        }
+        .padding(10)
+        .background(Tema.hoja, in: RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(sel ? Tema.burdeos : Tema.linea, lineWidth: sel ? 2 : 1))
+    }
+
+    private func boton(_ icono: String, _ nombre: String, _ activo: Bool, _ hacer: @escaping () -> Void) -> some View {
+        Button(action: hacer) { Image(systemName: icono).font(.footnote.weight(.semibold)).frame(width: 44, height: 36) }
+            .buttonStyle(.plain).foregroundStyle(activo ? Tema.tinta : Tema.tintaSuave.opacity(0.4)).disabled(!activo)
+            .accessibilityLabel(nombre)
+    }
+}
+
+/// El tamaño de las fotos de una página (60–100 %); se guarda al soltar.
+private struct TamanoPagina: View {
+    let t: Int
+    let guardar: (Int) -> Void
+    @State private var v = 100.0
+    var body: some View {
+        HStack {
+            Text(L("alb_pg_tamano")).font(.caption)
+            Slider(value: $v, in: 60...100, step: 5) { editando in if !editando { guardar(Int(v)) } }.tint(Tema.burdeos)
+            Text("\(Int(v)) %").font(.caption.monospacedDigit()).frame(width: 44, alignment: .trailing)
+        }
+        .onAppear { v = Double(t) }
+        .onChange(of: t) { _, n in v = Double(n) }
     }
 }

@@ -33,14 +33,28 @@ struct FotoAlb: Hashable {
     /// Lo que entiende el motor del álbum
     func motor(_ src: String) -> [String: Any] { var o: [String: Any] = ["src": src, "w": w, "h": h]; edicion(&o); return o }
 }
+/// Una página armada a mano: su diseño (UNA, VERTICAL, COMPLETA, MARCO, DOS, TRES, CUATRO, SEIS), sus fotos y su tamaño (60–100 %).
+struct PagAlb: Hashable {
+    var ly = "UNA"; var f: [String] = []; var t = 100
+    static let disenos: [(String, Int)] = [("UNA", 1), ("VERTICAL", 1), ("COMPLETA", 1), ("MARCO", 1), ("DOS", 2), ("TRES", 3), ("CUATRO", 4), ("SEIS", 6)]
+    static func cupo(_ ly: String) -> Int { disenos.first { $0.0 == ly }?.1 ?? 1 }
+    static func paraN(_ n: Int) -> String { n <= 1 ? "UNA" : n == 2 ? "DOS" : n == 3 ? "TRES" : n == 4 ? "CUATRO" : "SEIS" }
+    static func de(_ x: Any?) -> [PagAlb] {
+        (x as? [[String: Any]] ?? []).map { o in PagAlb(ly: o["ly"] as? String ?? "UNA", f: o["f"] as? [String] ?? [], t: (o["t"] as? NSNumber)?.intValue ?? 100) }
+    }
+    static func json(_ l: [PagAlb]) -> [[String: Any]] { l.map { p in var o: [String: Any] = ["ly": p.ly, "f": p.f]; if p.t < 100 { o["t"] = p.t }; return o } }
+}
 struct Recuerdo: Identifiable, Hashable {
     var id: String; var f: String; var h = ""; var o = ""; var t = ""; var l = ""; var v = ""; var p = ""; var n = ""; var ly = ""; var m = ""; var dz = ""; var c: Int64 = 0
     var fotos: [FotoAlb] = []
+    /// Páginas armadas a mano (igual que la web y Android): diseño, fotos (sus rutas, en orden) y tamaño. Vacío: el álbum las arma.
+    var pg: [PagAlb] = []
     var personas: [String] { p.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty } }
     func json() -> String {
         var o: [String: Any] = ["f": f, "c": c]
         for (k, x) in [("h", h), ("o", self.o), ("t", t), ("l", l), ("v", v), ("p", p), ("n", n), ("ly", ly), ("m", m), ("dz", dz)] where !x.isEmpty && !(k == "ly" && x == "AUTO") { o[k] = x.trimmingCharacters(in: .whitespacesAndNewlines) }
         o["fotos"] = fotos.map { f -> [String: Any] in var x: [String: Any] = ["r": f.r, "w": f.w, "h": f.h]; f.edicion(&x); return x }
+        if !pg.isEmpty { o["pg"] = PagAlb.json(pg) }
         return (try? JSONSerialization.data(withJSONObject: o, options: [.sortedKeys])).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
     }
     static func de(_ id: String, _ valor: String) -> Recuerdo? {
@@ -50,7 +64,7 @@ struct Recuerdo: Identifiable, Hashable {
             guard let r = x["r"] as? String else { return nil }
             return FotoAlb.de(x, r: r)
         }
-        return Recuerdo(id: id, f: f, h: s("h"), o: s("o"), t: s("t"), l: s("l"), v: s("v"), p: s("p"), n: s("n"), ly: s("ly"), m: s("m"), dz: s("dz"), c: (o["c"] as? NSNumber)?.int64Value ?? 0, fotos: fotos)
+        return Recuerdo(id: id, f: f, h: s("h"), o: s("o"), t: s("t"), l: s("l"), v: s("v"), p: s("p"), n: s("n"), ly: s("ly"), m: s("m"), dz: s("dz"), c: (o["c"] as? NSNumber)?.int64Value ?? 0, fotos: fotos, pg: PagAlb.de(o["pg"]))
     }
     static func nuevo(_ fecha: String) -> Recuerdo { Recuerdo(id: String(Int64(Date().timeIntervalSince1970 * 1000)), f: fecha) }
 }
@@ -175,9 +189,10 @@ enum Album {
         var lista: [[String: Any]] = []
         for r in rs {
             var fotos: [[String: Any]] = []
-            for f in r.fotos where !exf.contains(f.r) { if let u = await asegurar(f.r) { fotos.append(f.motor(u.absoluteString)) } }
+            for f in r.fotos where !exf.contains(f.r) { if let u = await asegurar(f.r) { var x = f.motor(u.absoluteString); x["k"] = f.r; fotos.append(x) } }
             var o: [String: Any] = ["id": r.id, "fecha": r.f, "ocasion": r.o, "titulo": r.t, "nota": r.n, "lugar": r.l, "fotos": fotos]
             if !r.h.isEmpty { o["fin"] = r.h }; if !esViaje && !r.v.isEmpty { o["viaje"] = r.v }; if !r.ly.isEmpty { o["ly"] = r.ly }; if !r.m.isEmpty { o["media"] = r.m }; if !r.dz.isEmpty { o["diseno"] = r.dz }
+            if !r.pg.isEmpty { o["pg"] = PagAlb.json(r.pg) }
             lista.append(o)
         }
         for r in await AlbumNube.shared.aportes(alc) where !ex.contains(r.id) && enRango(r.f) {
