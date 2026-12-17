@@ -39,15 +39,32 @@ struct Raiz: View {
         }
         .task(id: a.sincronizado) { if a.sincronizado { await Recordatorios.programar(); await AvisosAlbum.programar(a) } }
         .onChange(of: fase) { _, f in if f == .active { PuenteWidget.actualizar(); Task { await a.traerDeLaNube() } } }
-        .onOpenURL { u in if u.scheme == "rutacima", let c = Vinculo.codigo(u.absoluteString) { vinculo = c } }
+        .onOpenURL { u in
+            guard u.scheme == "rutacima" else { return }
+            // Desde los widgets: rutacima://anotar/gas (anotar en el día de hoy) y rutacima://brujula
+            if u.host == "anotar" { Atajo.shared.anotar = u.lastPathComponent; Atajo.shared.pestana = "finanzas"; return }
+            if u.host == "brujula" { Atajo.shared.pestana = "brujula"; return }
+            if u.host == "ascenso" { Atajo.shared.pestana = "finanzas"; return }
+            if let c = Vinculo.codigo(u.absoluteString) { vinculo = c }
+        }
         .sheet(item: Binding(get: { vinculo.map(AnioCodigo.init) }, set: { vinculo = $0?.id })) { x in NavigationStack { WebVista(codigoEntrante: x.id) } }
     }
 }
 
 /// Las pestañas al estilo iPhone: ícono con su nombre. Publicar es una acción (botón de redactar en
 /// Comunidad, como en Mail), no una pestaña; el perfil va en el botón de arriba a la derecha.
+/// A dónde ir cuando se abre la app desde un widget.
+@MainActor @Observable
+final class Atajo {
+    static let shared = Atajo()
+    var pestana: String?
+    /// El tipo para anotar en el día de hoy (ing, gas, aho, inv, gen).
+    var anotar: String?
+}
+
 struct Pestanas: View {
     enum P: String { case hoy, ruta, brujula, comunidad, finanzas }
+    @State private var atajo = Atajo.shared
     @State private var sel: P = P(rawValue: (Config.pestanaInicial ?? Pestanas.abrirEn).replacingOccurrences(of: "81", with: "").replacingOccurrences(of: "publicar", with: "comunidad")) ?? .hoy
     /// Dónde se abre la app (Ajustes). Automático, igual que Android: Comunidad con cuenta y cumbre escrita; si no, Mi ruta.
     @MainActor static var abrirEn: String {
@@ -63,6 +80,7 @@ struct Pestanas: View {
             ComunidadVista(abrirPublicar: Config.pestanaInicial == "publicar").tabItem { Label(L("tab_comunidad"), systemImage: "flame") }.tag(P.comunidad)
             FinanzasVista().tabItem { Label(L("ios_tab_finanzas"), systemImage: "dollarsign.circle") }.tag(P.finanzas)
         }
+        .onChange(of: atajo.pestana, initial: true) { _, p in if let p, let x = P(rawValue: p) { sel = x; atajo.pestana = nil } }
         .sheet(isPresented: .constant(Config.pestanaInicial == "cuenta")) { CuentaVista() }
         .fullScreenCover(isPresented: .constant(["bienestar", "ajustes", "agenda", "mes", "deudas", "metasfin"].contains(Config.pestanaInicial ?? ""))) {
             NavigationStack {
@@ -101,10 +119,31 @@ enum PuenteWidget {
         let h = Habitos.lista(a), m = Habitos.marcados(a)
         let lista = h.map { HabitoWidget(id: $0.id, t: $0.texto, h: m.contains($0.id)) }
         let v = proximoVencimiento(a)
-        let r = ResumenWidget(hechos: lista.filter(\.h).count, total: h.count, cumbre: Perfil(a).cumbre,
+        var r = ResumenWidget(hechos: lista.filter(\.h).count, total: h.count, cumbre: Perfil(a).cumbre,
                               siguiente: lista.first { !$0.h }?.t ?? "", fecha: Fecha.iso(),
                               habitos: lista, vence: v?.0, venceFecha: v?.1)
-        let firma = "\(r.hechos)|\(r.total)|\(r.cumbre)|\(r.fecha)|\(lista.map { $0.id + ($0.h ? "+" : "-") + $0.t }.joined())|\(r.vence ?? "")|\(r.venceFecha ?? "")"
+        // «Mi Brújula»: la de este año si existe; si no, la general
+        let b = Brujula(a, anio: Fecha.anio).vacia ? Brujula(a, anio: nil) : Brujula(a, anio: Fecha.anio)
+        let hoy = Fecha.iso()
+        r.cumbreBrujula = b.cumbre?.titulo
+        r.metasBrujula = b.campamentos.compactMap { $0 }.compactMap { c -> MetaWidget? in
+            let subs: [SubMetaWidget] = (0..<8).compactMap { p in
+                let t = b.paso(a, c, p).trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !t.isEmpty else { return nil }
+                let base = Brujula.clavePaso(c.clave, p)
+                let js = a.respuesta(base + "#jornadas").split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+                return SubMetaWidget(p: p, t: t, j: js.count, req: Int(a.respuesta(base + "#req")) ?? 3, hoy: js.contains(hoy), g: b.hecho(a, c, p))
+            }
+            return subs.isEmpty ? nil : MetaWidget(clave: c.clave, t: c.titulo, subs: subs)
+        }
+        // «Ascenso financiero»: con PIN o cifrado, las cifras no salen de la app
+        let fin = Fin.shared
+        r.finProtegido = fin.conBloqueo || fin.cifrado
+        if r.finProtegido != true {
+            let t = Movs.totales(String(hoy.prefix(7)))
+            r.finMes = FinWidget(ing: t.ing, gas: t.gas, aho: t.aho, inv: t.inv, gen: t.gen, moneda: Plata.moneda)
+        }
+        let firma = (try? JSONEncoder().encode(r)).map { $0.base64EncodedString() } ?? ""
         guard firma != ultimo else { return }
         ultimo = firma; r.guardar(); WidgetCenter.shared.reloadAllTimelines()
     }
@@ -115,8 +154,35 @@ enum PuenteWidget {
         let p = PendientesWidget.leer(); guard !p.isEmpty else { return }
         PendientesWidget.limpiar()
         for (k, marcado) in p {
+            // La jornada de una sub-meta: «j|fecha|casilla|paso»
+            if k.hasPrefix("j|") {
+                let x = k.split(separator: "|").map(String.init)
+                if x.count == 4, let paso = Int(x[3]) { jornada(a, casilla: x[2], paso: paso, fecha: x[1], si: marcado) }
+                continue
+            }
             let partes = k.split(separator: "|", maxSplits: 1).map(String.init); guard partes.count == 2 else { continue }
             if Habitos.marcados(a, partes[0]).contains(partes[1]) != marcado { Habitos.alternar(a, partes[1], partes[0]) }
+        }
+    }
+
+    /// La jornada de [fecha] en una sub-meta (igual que Android y la web): al juntar las que pide, queda ganada; al quitar
+    /// la del día en que se ganó, deja de estarlo.
+    static func jornada(_ a: Almacen, casilla: String, paso: Int, fecha: String, si: Bool) {
+        let base = Brujula.clavePaso(casilla, paso)
+        var js = Set(a.respuesta(base + "#jornadas").split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty })
+        let req = Int(a.respuesta(base + "#req")) ?? 3
+        let hecho = a.respuesta(base + "#hecho").trimmingCharacters(in: .whitespaces)
+        if si {
+            guard hecho.isEmpty, !js.contains(fecha) else { return }
+            js.insert(fecha)
+            a.responder("mandala", base + "#jornadas", js.sorted().joined(separator: ","))
+            a.responder("mandala", base + "#req", String(req))
+            if js.count >= req { a.responder("mandala", base + "#hecho", fecha) }
+        } else {
+            guard js.contains(fecha) else { return }
+            js.remove(fecha)
+            a.responder("mandala", base + "#jornadas", js.sorted().joined(separator: ","))
+            if hecho == fecha && js.count < req { a.responder("mandala", base + "#hecho", "") }
         }
     }
 

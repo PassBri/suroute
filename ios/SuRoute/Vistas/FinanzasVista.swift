@@ -7,10 +7,17 @@ struct FinanzasVista: View {
     @State private var fin = Fin.shared
     @Environment(\.scenePhase) private var fase
     @State private var anio = Fecha.anio
+    @State private var ruta: [RutaFin] = []
+    @State private var atajo = Atajo.shared
+
+    /// Desde el widget: abrir el día de hoy para anotar (cuando las finanzas ya están abiertas).
+    private func abrirAnotar() {
+        if atajo.anotar != nil && !fin.cerrado { ruta = [.dia(Fecha.iso())] }
+    }
 
     var body: some View {
         let _ = a.version
-        NavigationStack {
+        NavigationStack(path: $ruta) {
             Group {
                 if fin.cerrado { BloqueoFin() }
                 else {
@@ -93,6 +100,8 @@ struct FinanzasVista: View {
                 }
             }
             .onChange(of: fase) { _, f in if f == .active { fin.revisarCierre() } else { fin.ultimoUso = min(fin.ultimoUso, Date()) } }
+            .onChange(of: atajo.anotar, initial: true) { _, _ in abrirAnotar() }
+            .onChange(of: fin.cerrado) { _, _ in abrirAnotar() }
         }
     }
 }
@@ -205,6 +214,13 @@ struct DiaFin: View {
                     .pickerStyle(.segmented)
                     .onChange(of: tipo) { _, n in cat = n.todasCategorias.first ?? "otro" }
                 TextField(L("cu_monto"), text: $monto).keyboardType(.decimalPad).font(.title2.monospacedDigit()).focused($enMonto)
+                    .onAppear {
+                        // Desde el widget: el tipo ya elegido y el teclado en el monto
+                        guard let t = Atajo.shared.anotar, let x = TipoMov(rawValue: t) else { return }
+                        Atajo.shared.anotar = nil
+                        tipo = x; cat = x.todasCategorias.first ?? "otro"
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { enMonto = true }
+                    }
                 Picker(L("cu_categoria"), selection: $cat) {
                     if tipo == .gas {
                         // Los gastos, agrupados por mochila: lo esencial y lo variable

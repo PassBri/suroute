@@ -17,6 +17,12 @@ struct ResumenWidget: Codable {
     /// Lo que vence más pronto (la cumbre, una meta o una sub-meta) y cuándo (aaaa-mm-dd).
     var vence: String? = nil
     var venceFecha: String? = nil
+    /// «Mi Brújula»: la cumbre y sus metas (campamentos) con sus sub-metas escritas.
+    var cumbreBrujula: String? = nil
+    var metasBrujula: [MetaWidget]? = nil
+    /// «Ascenso financiero»: lo del mes (nil si las finanzas tienen PIN o cifrado: nunca salen en la pantalla de inicio).
+    var finMes: FinWidget? = nil
+    var finProtegido: Bool? = nil
 
     static let grupo = "group.com.rutaalacima.app"
     static func leer() -> ResumenWidget? {
@@ -43,6 +49,36 @@ struct ResumenWidget: Codable {
         let n = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: fin).day ?? -1
         return n >= 0 ? n : nil
     }
+}
+
+/// Una sub-meta en el widget: su paso (0…7), texto, jornadas que lleva y las que pide, si ya tiene la de hoy y si está ganada.
+struct SubMetaWidget: Codable, Hashable { var p: Int; var t: String; var j: Int; var req: Int; var hoy: Bool; var g: Bool }
+/// Una meta del año (un campamento de la Brújula) con sus sub-metas.
+struct MetaWidget: Codable, Hashable {
+    var clave: String; var t: String; var subs: [SubMetaWidget]
+    var ganadas: Int { subs.filter(\.g).count }
+}
+/// Lo que va del mes en el Ascenso financiero, ya con su moneda.
+struct FinWidget: Codable, Hashable {
+    var ing: Double, gas: Double, aho: Double, inv: Double, gen: Double
+    var moneda: String
+    var libre: Double { ing - gas - aho - inv - gen }
+    func texto(_ v: Double) -> String {
+        let f = NumberFormatter(); f.numberStyle = .currency; f.currencyCode = moneda; f.locale = .current
+        f.maximumFractionDigits = ["COP", "CLP", "PYG", "JPY", "KRW", "VES"].contains(moneda) ? 0 : 2
+        return f.string(from: NSNumber(value: v)) ?? String(v)
+    }
+}
+
+/// Lo que eligió la persona en los widgets: la meta que se ve y hasta cuándo se ven las cifras.
+enum EstadoWidget {
+    static var defaults: UserDefaults? { UserDefaults(suiteName: ResumenWidget.grupo) }
+    static var meta: Int { get { defaults?.integer(forKey: "brujulaMeta") ?? 0 } set { defaults?.set(newValue, forKey: "brujulaMeta") } }
+    static var verPlataHasta: Date {
+        get { Date(timeIntervalSince1970: defaults?.double(forKey: "verPlataHasta") ?? 0) }
+        set { defaults?.set(newValue.timeIntervalSince1970, forKey: "verPlataHasta") }
+    }
+    static let segundosPlata: TimeInterval = 30
 }
 
 /// Lo marcado desde el widget mientras la app está cerrada: «aaaa-mm-dd|id» → marcado. La app lo aplica al abrir
@@ -76,6 +112,58 @@ struct MarcarHabitoIntent: AppIntent {
         r.guardar()
         PendientesWidget.poner(hoy, id, l[i].h)
         WidgetCenter.shared.reloadAllTimelines()
+        return .result()
+    }
+}
+
+/// Sumar (o quitar) la jornada de hoy en una sub-meta, desde «Mi Brújula». La app la aplica al abrir, igual que los hábitos.
+struct JornadaIntent: AppIntent {
+    static var title: LocalizedStringResource = "widget_br_sumar"
+    static var isDiscoverable = false
+    @Parameter(title: "meta") var clave: String
+    @Parameter(title: "paso") var p: Int
+    init() {}
+    init(clave: String, p: Int) { self.clave = clave; self.p = p }
+    func perform() async throws -> some IntentResult {
+        guard var r = ResumenWidget.leer(), var metas = r.metasBrujula,
+              let i = metas.firstIndex(where: { $0.clave == clave }), let k = metas[i].subs.firstIndex(where: { $0.p == p }) else { return .result() }
+        // Si el resumen es de otro día, ninguna sub-meta tiene aún la jornada de hoy
+        if r.fecha != ResumenWidget.hoy() { for a in metas.indices { for b in metas[a].subs.indices { metas[a].subs[b].hoy = false } } }
+        var x = metas[i].subs[k]
+        if x.g && !x.hoy { return .result() }
+        x.hoy.toggle()
+        x.j = max(0, x.j + (x.hoy ? 1 : -1))
+        x.g = x.j >= x.req
+        metas[i].subs[k] = x
+        r.metasBrujula = metas; r.guardar()
+        PendientesWidget.poner("j", "\(ResumenWidget.hoy())|\(clave)|\(p)", x.hoy)
+        WidgetCenter.shared.reloadAllTimelines()
+        return .result()
+    }
+}
+
+/// ‹ › en «Mi Brújula»: cambiar de meta.
+struct MoverMetaIntent: AppIntent {
+    static var title: LocalizedStringResource = "widget_siguiente"
+    static var isDiscoverable = false
+    @Parameter(title: "d") var d: Int
+    init() {}
+    init(d: Int) { self.d = d }
+    func perform() async throws -> some IntentResult {
+        EstadoWidget.meta = EstadoWidget.meta + d
+        WidgetCenter.shared.reloadTimelines(ofKind: "MiBrujula")
+        return .result()
+    }
+}
+
+/// El ojo del «Ascenso financiero»: muestra las cifras 30 segundos (o las oculta ya).
+struct VerPlataIntent: AppIntent {
+    static var title: LocalizedStringResource = "widget_fin_ver"
+    static var isDiscoverable = false
+    init() {}
+    func perform() async throws -> some IntentResult {
+        EstadoWidget.verPlataHasta = EstadoWidget.verPlataHasta > Date() ? .distantPast : Date().addingTimeInterval(EstadoWidget.segundosPlata)
+        WidgetCenter.shared.reloadTimelines(ofKind: "AscensoFin")
         return .result()
     }
 }

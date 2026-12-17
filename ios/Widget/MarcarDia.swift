@@ -8,6 +8,8 @@ struct WidgetsSuRoute: WidgetBundle {
     var body: some Widget {
         PasoDeHoy()
         MarcarDia()
+        MiBrujula()
+        AscensoFin()
     }
 }
 
