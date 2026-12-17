@@ -68,6 +68,9 @@ function nivelCalculado(r) {
   }
   return n;
 }
+/** El nivel que eligió la persona (1 a 8) o null si deja que lo calcule SuRoute. */
+const NIVEL_ELEGIDO = "fin#nivel-elegido";
+function nivelElegido() { const v = Number(respuesta(NIVEL_ELEGIDO)); return v >= 1 && v <= 8 ? v : null; }
 /** El nivel con la regla de los dos trimestres; guarda el de este trimestre. */
 function nivelMontana(r) {
   if (r?.isf == null || !r.indLibro) return null;
@@ -75,10 +78,12 @@ function nivelMontana(r) {
   if (h[t] !== calc) { h[t] = calc; responder("finanzas", MONTANA_CLAVE, JSON.stringify(h)); }
   const prev = h[trimestreAnterior(t)];
   // Bajar es inmediato; subir se confirma cuando el trimestre anterior también lo cumplía
-  const n = prev == null ? calc : Math.min(calc, prev);
-  const confirmado = calc === 1 || (prev != null && prev >= calc);
+  const sugerido = prev == null ? calc : Math.min(calc, prev);
+  // Lo que la persona elige manda: el cálculo queda como sugerencia (igual que Android y el iPhone)
+  const elegido = nivelElegido(), n = elegido || sugerido;
+  const confirmado = !!elegido || calc === 1 || (prev != null && prev >= calc);
   const c = criteriosMontana(r), sig = Math.min(8, n + 1);
-  return { n, calc, confirmado, sig, faltan: n < 8 ? c[sig].filter(([, si]) => si === false).map(([t]) => t) : [], criterios: c[sig] || [], datos: MONTANA[n - 1] };
+  return { n, calc, sugerido, elegido, confirmado, sig, faltan: n < 8 ? c[sig].filter(([, si]) => si === false).map(([t]) => t) : [], criterios: c[sig] || [], datos: MONTANA[n - 1] };
 }
 window.nivelMontana = nivelMontana;
 
@@ -100,14 +105,17 @@ window.montanaNivelHtml = r => {
   const [n, nombre, lugar, rol, sentido] = m.datos, sig = MONTANA[m.sig - 1];
   const decl = leerJson(MONTANA_DECL, {});
   // Escalón tipo «stepper» de Material: número, lugar en la montaña y, debajo, el rol con que el libro ilustra cada nivel
-  const pasos = MONTANA.map(([k, nom, lug, rolK]) => `<li class="${k === n ? "aqui" : k < n ? "hecho" : ""}" ${k === n ? 'aria-current="step"' : ""} aria-label="Nivel ${k}: ${esc(nom)}, ${esc(lug)}, ${esc(rolK)}"><i>${k < n ? ic("check") : k}</i><span>${esc(lug)}</span><em>${esc(rolK)}</em></li>`).join("");
+  // Cada nivel se puede tocar para decir «aquí estoy yo»
+  const pasos = MONTANA.map(([k, nom, lug, rolK]) => `<li class="${k === n ? "aqui" : k < n ? "hecho" : ""}${k === m.sugerido && m.elegido && k !== n ? " sug" : ""}" ${k === n ? 'aria-current="step"' : ""}><button class="mt-elegir" data-acc="montanaElegir" data-arg="${k}" aria-pressed="${k === n}" aria-label="Estoy en el nivel ${k}: ${esc(nom)}, ${esc(lug)}, ${esc(rolK)}"><i>${k < n ? ic("check") : k}</i><span>${esc(lug)}</span><em>${esc(rolK)}</em></button></li>`).join("");
   return `<section class="sal-card mt-card" id="montana-nivel">
     <div class="mt-cab"><div><small>Tu lugar en la montaña</small><h3>Nivel ${n} · ${esc(nombre)}</h3><p class="suave">${esc(lugar)} · ${esc(sentido)}. Se ilustra con el ${esc(rol.toLowerCase())}, pero cualquier rol cabe en cualquier nivel.</p></div>
-      <span class="mt-chip ${m.confirmado ? "" : "prov"}">${m.confirmado ? "Confirmado" : "Por confirmar"}</span></div>
-    <ol class="mt-escala" aria-label="Los ocho niveles">${pasos}</ol>
+      <span class="mt-chip ${m.confirmado ? "" : "prov"}">${m.elegido ? "Elegido por ti" : m.confirmado ? "Confirmado" : "Por confirmar"}</span></div>
+    <ol class="mt-escala" aria-label="Los ocho niveles: toca el tuyo">${pasos}</ol>
+    <p class="suave mt-nota">${m.elegido ? `Tú elegiste el nivel ${n}. Según tus datos serías el nivel ${m.sugerido} (${esc(MONTANA[m.sugerido - 1][1])}). <button class="btn mini" data-acc="montanaElegir" data-arg="">Usar el de mis datos</button>`
+      : `Tu nivel sale de tus datos. Si sientes que estás en otro, toca ese nivel: el que elijas manda.`}</p>
     <p class="mt-roles">Tus roles hoy: <b>${rolesDe(r).map(esc).join(" + ")}</b></p>
-    ${m.calc > n ? `<p class="suave mt-nota">Este trimestre ya cumples los criterios del nivel ${m.calc} (${esc(MONTANA[m.calc - 1][1])}). El libro pide sostenerlos dos trimestres seguidos: si el próximo los sigues cumpliendo, subes.</p>`
-      : !m.confirmado ? `<p class="suave mt-nota">El libro pide sostener los criterios dos trimestres seguidos. Si el próximo trimestre sigues cumpliéndolos, este nivel queda confirmado.</p>` : ""}
+    ${!m.elegido && m.calc > n ? `<p class="suave mt-nota">Este trimestre ya cumples los criterios del nivel ${m.calc} (${esc(MONTANA[m.calc - 1][1])}). El libro pide sostenerlos dos trimestres seguidos: si el próximo los sigues cumpliendo, subes.</p>`
+      : !m.elegido && !m.confirmado ? `<p class="suave mt-nota">El libro pide sostener los criterios dos trimestres seguidos. Si el próximo trimestre sigues cumpliéndolos, este nivel queda confirmado.</p>` : ""}
     ${n < 8 ? `<h4>Para llegar al nivel ${m.sig}: ${esc(sig[1])} (${esc(sig[2].toLowerCase())})</h4>
       <ul class="mt-crit">${m.criterios.map(([t, si]) => `<li class="${si === false ? "falta" : "ok"}">${si === false ? `<i class="mt-o" aria-hidden="true"></i>` : ic("check")}<span>${esc(t)}</span></li>`).join("")}</ul>` : `<p>Estás en la cordillera: tu tarea es acompañar a quien viene detrás.</p>`}
     ${n >= 6 ? `<div class="mt-decl"><label><input type="checkbox" data-acc-change="montanaDecl" data-arg="fuentes3" ${decl.fuentes3 ? "checked" : ""}> Tengo tres fuentes independientes de renta y ninguna pasa de la mitad</label>
@@ -115,6 +123,7 @@ window.montanaNivelHtml = r => {
     <p class="suave mt-ref">Los niveles describen dónde estás en la montaña, no cuánto vales. Modelo del libro Ascenso financiero, medido con tu Índice SuRoute.</p>
   </section>`;
 };
+ACC.montanaElegir = async (_, k) => { await responder("finanzas", NIVEL_ELEGIDO, k ? String(k) : ""); pintarDetalle(); };
 ACC.montanaDecl = (el, k) => { const d = leerJson(MONTANA_DECL, {}); d[k] = !!el.checked; responder("finanzas", MONTANA_DECL, JSON.stringify(d)); pintarDetalle(); };
 
 /** El nivel en el informe PDF. */
@@ -122,6 +131,6 @@ window.montanaInformeNivel = r => {
   const m = nivelMontana(r); if (!m) return "";
   const [n, nombre, lugar, , sentido] = m.datos;
   return `<h3 class="sub-h">Tu lugar en la montaña: nivel ${n} · ${esc(nombre)}</h3>
-    <p class="isf-f">${esc(lugar)} · ${esc(sentido)}. ${m.confirmado ? "Confirmado con dos trimestres." : "Por confirmar: el libro pide sostener los criterios dos trimestres seguidos."} Tus roles: ${rolesDe(r).map(esc).join(" + ")}.</p>
+    <p class="isf-f">${esc(lugar)} · ${esc(sentido)}. ${m.elegido ? "Nivel elegido por ti." : m.confirmado ? "Confirmado con dos trimestres." : "Por confirmar: el libro pide sostener los criterios dos trimestres seguidos."} Tus roles: ${rolesDe(r).map(esc).join(" + ")}.</p>
     ${n < 8 ? `<p class="isf-f"><b>Para llegar al nivel ${m.sig} (${esc(MONTANA[m.sig - 1][1])}):</b> ${m.criterios.map(([t, si]) => `${si === false ? "☐" : "☑"} ${esc(t)}`).join(" · ")}</p>` : ""}`;
 };

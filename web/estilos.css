@@ -8069,3 +8069,19 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
   .mc-grid-mas { grid-template-columns: 1fr 1fr; }
   .smc { padding: 6px 6px 6px 4px; }
 }
+
+/* ---------- Nivel de la montaña y etapa del ascenso: los elige la persona (77-montana-fin.js, 59-diagnostico.js) ---------- */
+.mt-elegir { all: unset; box-sizing: border-box; display: grid; justify-items: center; align-content: start; gap: 4px; width: 100%; min-height: 48px; padding: 2px 0 4px; border-radius: 12px; cursor: pointer; }
+.mt-elegir:focus-visible { outline: 2px solid var(--burdeos); outline-offset: 2px; }
+.mt-escala li.sug i { border-style: dashed; border-color: var(--oro); }
+.dx-etapas li:has(> .dx-etapa-btn) { display: block; padding: 0; }
+.dx-etapa-btn { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; width: 100%; min-height: 48px; padding: 8px 10px; border-radius: 12px; cursor: pointer; }
+.dx-etapa-btn:focus-visible { outline: 2px solid var(--burdeos); outline-offset: 2px; }
+.dx-etapa-btn > span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 13px; background: var(--hoja-2); color: var(--tinta-suave); }
+.dx-etapas li.hecha .dx-etapa-btn > span { background: var(--st-ok); color: #fff; }
+.dx-etapas li.ahora .dx-etapa-btn > span { background: var(--burdeos); color: var(--sobre-burdeos); }
+.dx-etapas em.sug { color: var(--tinta-suave); font-weight: 500; }
+@media (hover: hover) and (pointer: fine) {
+  .mt-elegir:hover i { border-color: var(--burdeos); }
+  .dx-etapa-btn:hover { background: color-mix(in srgb, var(--oro-suave) 40%, transparent); }
+}

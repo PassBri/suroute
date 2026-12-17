@@ -114,7 +114,9 @@
     // La etapa: el primer campamento que no se cumple
     const cumple = [r.flujo != null && r.flujo >= 0, (r.fondo ?? 0) >= 1, malas.length === 0, (r.fondo ?? 0) >= 3, (r.tasaConstruye ?? 0) >= 0.2,
       (r.netoIng ?? 0) >= 1 && (r.endeuda ?? 0) <= 0.3, (r.pasivosRatio ?? 0) >= 0.2, (r.libertad ?? 0) >= 1];
-    const etapa = cumple.findIndex(x => !x), enCumbre = etapa < 0;
+    // Lo que la persona elige manda; lo calculado queda como sugerencia (igual que Android y el iPhone)
+    const etapaSug = cumple.findIndex(x => !x), eleg = respuesta("fin#etapa-elegida"), etapaEleg = eleg !== "" && Number(eleg) >= 0 && Number(eleg) <= 7 ? Number(eleg) : null;
+    const etapa = etapaEleg ?? etapaSug, enCumbre = etapa < 0;
 
     // Cifras concretas para el plan
     const faltaConstr = Math.max(0, 0.2 * ingM - construyeM), deficitM = Math.max(0, -(ingM - gasM - ahoM - invM - genM));
@@ -314,7 +316,7 @@
     const ruta = { hitos: hitos.slice(0, 10), escenarios, escalones, cumbre, pasivoM, vidaM: vidaLib, isf, nivTxt };
     const extra = { conf, tendencia, mejor, peor, nomM, cvIng, cvGas, fuentes, mochilas, cats, estres, deudaInfo, metas, margen, aporteMetas, revision, compromisos, estrategias, ruta };
 
-    return { r, dims, etapa, enCumbre, cumple, resumen, fortalezas, alertas, txt, plan: { ya, tres, anio }, numLibertad, proy, proy20, construyeM, ingM, nivelG, isf, extra };
+    return { r, dims, etapa, etapaSug, etapaEleg, enCumbre, cumple, resumen, fortalezas, alertas, txt, plan: { ya, tres, anio }, numLibertad, proy, proy20, construyeM, ingM, nivelG, isf, extra };
   }
   window.diagnosticoFin = diagnostico;
   window.NIVELES_DX = NIVELES; window.ETAPAS_DX = ETAPAS;
@@ -331,7 +333,11 @@
       <div class="dx-rub-f dx-rub-cab" role="row"><span role="columnheader">Dimensión</span>${NIVELES.map(n => `<span role="columnheader">${n[1]}<small>${n[2] ? n[2] + "–" + (n[2] === 80 ? 100 : n[2] + 19) : "0–39"}</small></span>`).join("")}</div>
       ${d.dims.map(x => `<div class="dx-rub-f" role="row"><span role="rowheader"><b>${x.t}</b><small>${x.q}</small>${x.p != null ? `<em>${x.p} / 100</em>` : ""}</span>${x.desc.map((t, i) => `<span role="cell" class="${x.idx === i ? "aqui dx-" + NIVELES[i][0] : ""}">${t}${x.idx === i ? `<i>Estás aquí</i>` : ""}</span>`).join("")}</div>`).join("")}</div>`;
     const barras = `<div class="dx-dims">${d.dims.map(x => `<div class="dx-dim"><div><b>${x.t}</b>${x.idx != null ? chip(x.idx) : ""}</div><div class="dx-riel"><i class="dx-${x.nivel?.[0] || "na"}" style="width:${x.p ?? 0}%"></i></div><small>${x.p ?? "—"} / 100</small></div>`).join("")}</div>`;
-    const etapas = `<ol class="dx-etapas">${ETAPAS.map(([t, a], i) => `<li class="${d.cumple[i] ? "hecha" : ""}${i === d.etapa ? " ahora" : ""}"><span>${d.cumple[i] ? "✓" : i + 1}</span><div><b>${t}</b><small>${a}</small></div>${i === d.etapa ? `<em>Estás aquí</em>` : ""}</li>`).join("")}</ol>`;
+    // Cada campamento se puede tocar para decir «aquí voy yo»
+    const sugTxt = d.etapaSug < 0 ? "la cumbre" : `el campamento ${d.etapaSug + 1}`;
+    const etapas = `<ol class="dx-etapas">${ETAPAS.map(([t, a], i) => { const fila = `<span>${d.cumple[i] ? "✓" : i + 1}</span><div><b>${t}</b><small>${a}</small></div>${i === d.etapa ? `<em>Estás aquí</em>` : d.etapaEleg != null && i === d.etapaSug ? `<em class="sug">Según tus datos</em>` : ""}`;
+      return `<li class="${d.cumple[i] ? "hecha" : ""}${i === d.etapa ? " ahora" : ""}">${pdf ? fila : `<button class="dx-etapa-btn" data-acc="etapaElegir" data-arg="${i}" aria-pressed="${i === d.etapa}" aria-label="Voy en la etapa ${i + 1}: ${esc(t)}">${fila}</button>`}</li>`; }).join("")}</ol>
+      ${pdf ? "" : `<p class="dx-ayuda">${d.etapaEleg != null ? `Tú elegiste la etapa ${d.etapaEleg + 1}. Según tus datos irías en ${sugTxt}. <button class="btn mini" data-acc="etapaElegir" data-arg="">Usar la de mis datos</button>` : "Tu etapa sale de tus datos. Si sientes que vas en otra, tócala: la que elijas manda."}</p>`}`;
     const lista = (t, xs, cls) => xs.length ? `<div class="dx-lista ${cls}"><h5>${t}</h5><ul>${xs.map(x => `<li>${x}</li>`).join("")}</ul></div>` : "";
     const h = pdf ? "h3" : "h4";
     const full = `⟦salud⟧
@@ -442,3 +448,5 @@ Object.assign(ACC, {
     guardarPlanPasos(o); toast(o[k] ? "Compromiso aceptado: lo verás marcado aquí y en tu informe" : "Quitaste tu compromiso"); pintarDetalle();
   },
 });
+
+ACC.etapaElegir = async (_, i) => { await responder("finanzas", "fin#etapa-elegida", i === "" || i == null ? "" : String(i)); pintarDetalle(); };
