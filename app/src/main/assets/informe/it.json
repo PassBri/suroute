@@ -701,5 +701,10 @@
 "dosNum": "Il tuo Indice SuRoute ({i}) misura i tuoi dieci segni vitali rispetto agli obiettivi del libro Cima financiera. La tua rubrica ({r}) colloca ciascuna delle tue cinque dimensioni a un livello per costruire il tuo piano. Misurano cose diverse; per questo possono non coincidere.",
 "isfFrase": "Il tuo Indice di salute finanziaria SuRoute è {i} su 100 ({b}) e il tuo Indice di ascesa è al {a}% del cammino verso il verde.",
 "isfFraseSin": "Il tuo Indice di salute finanziaria SuRoute è {i} su 100 ({b})."
-}
+},
+"mtElegido": "Scelto da te",
+"mtEligio": "Hai scelto il livello {n}. Secondo i tuoi dati saresti al livello {m} ({x}).",
+"mtUsarDatos": "Usa quello dei miei dati",
+"mtToca": "Il tuo livello viene dai tuoi dati. Se senti di essere altrove, tocca quel livello: vale la tua scelta.",
+"mtInfElegido": "Livello scelto da te."
 }

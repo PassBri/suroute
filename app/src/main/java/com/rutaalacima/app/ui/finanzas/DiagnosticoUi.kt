@@ -103,8 +103,12 @@ fun diagnosticoDe(ctx: android.content.Context, tx: DiagnosticoFin.Textos, r: Sa
         val id = ctx.resources.getIdentifier("cu_cat_${t.codigo}_$c", "string", ctx.packageName); return if (id != 0) ctx.getString(id) else c
     }
     return DiagnosticoFin.de(tx, r, meses, conAlgo, diasPeriodo, libro.deudas, libro.deudasDatos, if (r.actual) libro.metas else emptyList(), plata,
-        mesTxt = { k -> fmtMes.format(YearMonth.now().plusMonths(k.toLong())) }, fechaTxt = { n -> fmtDia.format(LocalDate.now().plusDays(n.toLong())) }, nombreCat = ::nombreCat)
+        mesTxt = { k -> fmtMes.format(YearMonth.now().plusMonths(k.toLong())) }, fechaTxt = { n -> fmtDia.format(LocalDate.now().plusDays(n.toLong())) }, nombreCat = ::nombreCat,
+        etapaElegida = libro.respuestas[ETAPA_ELEGIDA]?.trim()?.toIntOrNull()?.takeIf { it in 0..7 })
 }
+
+/** La etapa del ascenso que eligió la persona (0 a 7), igual que la web y el iPhone. */
+const val ETAPA_ELEGIDA = "fin#etapa-elegida"
 
 private fun colorNivel(i: Int) = when (i) { 0 -> ST_OK; 1 -> Color(0xFF5E9C6E); 2 -> ST_MEDIO; else -> ST_BAJO }
 private fun colorEst(e: Salud.Estado) = when (e) { Salud.Estado.OK -> ST_OK; Salud.Estado.MEDIO -> ST_MEDIO; Salud.Estado.BAJO -> ST_BAJO; Salud.Estado.NA -> Color.Gray }
@@ -296,8 +300,10 @@ fun DiagnosticoCard(r: Salud.Resultado, libro: Libro, anio: Int?, plata: (Double
         }
         // Etapa del ascenso
         Subtitulo(tx.ui("hEtapa"), tx.ui("ayudaEtapa"))
+        val vmEtapa = com.rutaalacima.app.ui.components.rutaViewModel { CuentasViewModel(it) }
         d.etapas.forEachIndexed { i, e ->
-            Row(Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(12.dp))
+            // Cada campamento se toca para decir «aquí voy yo»: la que elija la persona manda
+            Row(Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(12.dp)).clickable { vmEtapa.ponerFin(ETAPA_ELEGIDA, "$i") }
                 .background(if (e.ahora) MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.5f) else Color.Transparent).padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(28.dp).clip(CircleShape).background(if (e.hecha) ST_OK else if (e.ahora) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHighest), contentAlignment = Alignment.Center) {
                     if (e.hecha) Icon(Icons.Filled.Check, null, Modifier.size(16.dp), tint = Color.White)
@@ -306,8 +312,16 @@ fun DiagnosticoCard(r: Salud.Resultado, libro: Libro, anio: Int?, plata: (Double
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) { Text(e.t, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium); Text(e.a, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 if (e.ahora) EstasAqui(tx.ui("estasAqui"))
+                else if (e.sugerida) Text(tx.ui("etapaSegun"), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+        val elegida = vmEtapa.libro.value.respuestas[ETAPA_ELEGIDA]?.trim()?.toIntOrNull()?.takeIf { it in 0..7 }
+        val sug = d.etapas.indexOfFirst { it.sugerida }.takeIf { it >= 0 } ?: elegida ?: 0
+        if (elegida != null) Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(tx.ui("etapaEligio").replace("{n}", "${elegida + 1}").replace("{x}", tx.ui("etapaCampN").replace("{n}", "${sug + 1}")),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+            androidx.compose.material3.TextButton(onClick = { vmEtapa.ponerFin(ETAPA_ELEGIDA, "") }) { Text(tx.ui("etapaUsar")) }
+        } else Text(tx.ui("etapaToca"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
         // Diagnóstico por dimensión
         Subtitulo(tx.ui("hPorDim"))
         d.porDim.forEach { (t, x) -> Parrafo(t, x); Spacer(Modifier.height(6.dp)) }

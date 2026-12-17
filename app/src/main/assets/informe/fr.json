@@ -701,5 +701,10 @@
 "dosNum": "Votre Indice SuRoute ({i}) mesure vos dix signes vitaux par rapport aux objectifs du livre Cima financiera. Votre grille ({r}) situe chacune de vos cinq dimensions à un niveau pour bâtir votre plan. Ils mesurent des choses différentes ; ils peuvent donc ne pas coïncider.",
 "isfFrase": "Votre Indice de santé financière SuRoute est de {i} sur 100 ({b}) et votre Indice d'ascension, de {a} % du chemin vers le vert.",
 "isfFraseSin": "Votre Indice de santé financière SuRoute est de {i} sur 100 ({b})."
-}
+},
+"mtElegido": "Choisi par vous",
+"mtEligio": "Vous avez choisi le niveau {n}. D'après vos données, vous seriez au niveau {m} ({x}).",
+"mtUsarDatos": "Utiliser celui de mes données",
+"mtToca": "Votre niveau vient de vos données. Si vous sentez que vous êtes ailleurs, touchez ce niveau : votre choix l'emporte.",
+"mtInfElegido": "Niveau choisi par vous."
 }

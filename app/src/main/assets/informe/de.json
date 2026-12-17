@@ -701,5 +701,10 @@
 "dosNum": "Dein SuRoute-Index ({i}) misst deine zehn Vitalzeichen an den Zielen des Buches Cima financiera. Deine Bewertungsmatrix ({r}) ordnet jede deiner fünf Dimensionen einer Stufe zu, um deinen Plan zu bauen. Sie messen Verschiedenes; deshalb müssen sie nicht übereinstimmen.",
 "isfFrase": "Dein SuRoute-Index für finanzielle Gesundheit liegt bei {i} von 100 ({b}) und dein Aufstiegsindex bei {a} % des Wegs zu Grün.",
 "isfFraseSin": "Dein SuRoute-Index für finanzielle Gesundheit liegt bei {i} von 100 ({b})."
-}
+},
+"mtElegido": "Von dir gewählt",
+"mtEligio": "Du hast Stufe {n} gewählt. Nach deinen Daten wärst du auf Stufe {m} ({x}).",
+"mtUsarDatos": "Stufe aus meinen Daten nutzen",
+"mtToca": "Deine Stufe ergibt sich aus deinen Daten. Wenn du dich woanders siehst, tippe diese Stufe an: deine Wahl gilt.",
+"mtInfElegido": "Von dir gewählte Stufe."
 }

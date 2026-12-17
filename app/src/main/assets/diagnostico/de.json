@@ -421,7 +421,13 @@
   "dar": "Du gibst {p} deiner Einnahmen ({m} im Monat).",
   "darDeficit": "Aber dein Monat endet im Defizit: Gleiche zuerst aus; dauerhafte Großzügigkeit beginnt, wenn etwas übrig bleibt.",
   "darBien": "Eine gesunde Art, zu teilen, was du aufbaust.",
-  "darNo": "In deinem Budget ist noch kein Platz zum Geben. Wenn dein Monat Spielraum hat, fang mit 1 % an und steigere langsam; du kannst unter Finanzziele ein Ziel „Geben“ anlegen."
+  "darNo": "In deinem Budget ist noch kein Platz zum Geben. Wenn dein Monat Spielraum hat, fang mit 1 % an und steigere langsam; du kannst unter Finanzziele ein Ziel „Geben“ anlegen.",
+  "etapaToca": "Deine Etappe ergibt sich aus deinen Daten. Wenn du dich woanders siehst, tippe sie an: deine Wahl gilt.",
+  "etapaEligio": "Du hast Etappe {n} gewählt. Nach deinen Daten wärst du bei {x}.",
+  "etapaUsar": "Etappe aus meinen Daten nutzen",
+  "etapaSegun": "Nach deinen Daten",
+  "etapaCampN": "Lager {n}",
+  "etapaCumbre": "dem Gipfel"
  },
  "estrategias": [
   {

@@ -421,7 +421,13 @@
   "dar": "You give {p} of what comes in ({m} a month).",
   "darDeficit": "But your month ends in deficit: balance it first; lasting generosity starts when you have something left over.",
   "darBien": "It's a healthy way to share what you build.",
-  "darNo": "There's no room for giving in your budget yet. When your month has margin, start with 1% and raise it little by little; you can create a “Give” goal in Financial goals."
+  "darNo": "There's no room for giving in your budget yet. When your month has margin, start with 1% and raise it little by little; you can create a “Give” goal in Financial goals.",
+  "etapaToca": "Your stage comes from your data. If you feel you're at another one, tap it: your choice wins.",
+  "etapaEligio": "You chose stage {n}. Based on your data you'd be at {x}.",
+  "etapaUsar": "Use my data's stage",
+  "etapaSegun": "Based on your data",
+  "etapaCampN": "camp {n}",
+  "etapaCumbre": "the summit"
  },
  "estrategias": [
   {

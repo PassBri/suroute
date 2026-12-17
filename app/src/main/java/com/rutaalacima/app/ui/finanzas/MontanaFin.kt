@@ -1,5 +1,7 @@
 package com.rutaalacima.app.ui.finanzas
 
+import androidx.compose.ui.semantics.selected
+import androidx.compose.foundation.clickable
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -92,7 +94,12 @@ object MontanaFin {
             8 to listOf("c8a" to (isf >= 90), "c8b" to (cob >= 6), "c8c" to (aut >= 1), "c8d" to declarado(resp, "legado")),
         )
     }
-    data class Nivel(val n: Int, val calc: Int, val confirmado: Boolean, val sig: Int, val criterios: List<Pair<String, Boolean?>>)
+    data class Nivel(val n: Int, val calc: Int, val confirmado: Boolean, val sig: Int, val criterios: List<Pair<String, Boolean?>>,
+                     /** El que sale de los datos y, si la persona eligió uno, ese (manda sobre el calculado). */
+                     val sugerido: Int = n, val elegido: Int? = null)
+    /** El nivel que eligió la persona (igual que la web y el iPhone). */
+    const val ELEGIDO = "fin#nivel-elegido"
+    fun elegido(resp: Map<String, String>): Int? = resp[ELEGIDO]?.trim()?.toIntOrNull()?.takeIf { it in 1..8 }
     fun calcular(r: Salud.Resultado, resp: Map<String, String>, registroAlDia: Boolean): Nivel? {
         if (r.isf == null || r.indLibro.isEmpty()) return null
         val c = criterios(r, resp, registroAlDia); fun ok(n: Int) = c.getValue(n).all { it.second != false }
@@ -106,9 +113,10 @@ object MontanaFin {
             if (seguidos >= 7) calc = 8
         }
         val prev = historia(resp)[anterior(trimestre())]
-        val n = if (prev == null) calc else minOf(calc, prev)
+        val sugerido = if (prev == null) calc else minOf(calc, prev)
+        val eleg = elegido(resp); val n = eleg ?: sugerido
         val sig = minOf(8, n + 1)
-        return Nivel(n, calc, calc == 1 || (prev != null && prev >= calc), sig, if (n < 8) c.getValue(sig) else emptyList())
+        return Nivel(n, calc, eleg != null || calc == 1 || (prev != null && prev >= calc), sig, if (n < 8) c.getValue(sig) else emptyList(), sugerido, eleg)
     }
     /** Los roles económicos: cómo entran tus ingresos (la segunda dimensión del mapa). */
     fun roles(r: Salud.Resultado): List<String> {
@@ -128,7 +136,7 @@ object MontanaFin {
         fun esc(s: String) = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         val sig = m.sig
         return "<h3 class=\"sub-h\">${esc(t("mtInfT").replace("{n}", "${m.n}").replace("{x}", t("n${m.n}")))}</h3>" +
-            "<p class=\"isf-f\">${esc(t("l${m.n}"))} · ${esc(t("s${m.n}"))}. ${esc(t(if (m.confirmado) "mtInfConf" else "mtInfProv"))} " +
+            "<p class=\"isf-f\">${esc(t("l${m.n}"))} · ${esc(t("s${m.n}"))}. ${esc(t(if (m.elegido != null) "mtInfElegido" else if (m.confirmado) "mtInfConf" else "mtInfProv"))} " +
             esc(t("mtRoles").replace("{x}", roles(r).joinToString(" + ") { t(it) })) + "</p>" +
             (if (m.n < 8) "<p class=\"isf-f\"><b>${esc(t("mtPara").replace("{n}", "$sig").replace("{x}", t("n$sig")).replace("{l}", t("l$sig").lowercase()))}:</b> " +
                 m.criterios.joinToString(" · ") { (k, si) -> (if (si == false) "☐ " else "☑ ") + esc(t(k)) } + "</p>" else "")
@@ -216,14 +224,16 @@ fun MontanaCard(r: Salud.Resultado, libro: Libro) {
                 Text(t("mtDesc").replace("{l}", t("l${m.n}")).replace("{s}", t("s${m.n}")).replace("{r}", t("r${m.n}").lowercase()), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
             }
             Spacer(Modifier.width(8.dp))
-            Text(t(if (m.confirmado) "mtConf" else "mtProv"), Modifier.clip(RoundedCornerShape(50)).background(if (m.confirmado) Color(0xFFE3F2E9) else MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 10.dp, vertical = 4.dp),
+            Text(t(if (m.elegido != null) "mtElegido" else if (m.confirmado) "mtConf" else "mtProv"), Modifier.clip(RoundedCornerShape(50)).background(if (m.confirmado) Color(0xFFE3F2E9) else MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 10.dp, vertical = 4.dp),
                 style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = if (m.confirmado) Color(0xFF1E7B4A) else MaterialTheme.colorScheme.onSecondaryContainer)
         }
         // Los ocho niveles: escalón tipo «stepper» de Material, con el lugar en la montaña y, debajo, el rol con que el libro ilustra cada nivel
         Row(Modifier.fillMaxWidth().padding(top = 12.dp).horizontalScroll(rememberScrollState())) {
             (1..8).forEach { k ->
                 val aqui = k == m.n; val hecho = k < m.n
-                Column(Modifier.width(88.dp).semantics(mergeDescendants = true) { contentDescription = "${t("n$k")} · ${t("l$k")} · ${t("r$k")}" }, horizontalAlignment = Alignment.CenterHorizontally) {
+                // Cada nivel se toca para decir «aquí estoy yo»: el que elija la persona manda
+                Column(Modifier.width(88.dp).clip(RoundedCornerShape(12.dp)).clickable { vm.ponerFin(MontanaFin.ELEGIDO, "$k") }
+                    .semantics(mergeDescendants = true) { contentDescription = "${t("n$k")} · ${t("l$k")} · ${t("r$k")}"; selected = aqui }, horizontalAlignment = Alignment.CenterHorizontally) {
                     Box(Modifier.fillMaxWidth().height(32.dp), contentAlignment = Alignment.Center) {
                         // La línea que une los pasos
                         Row(Modifier.fillMaxWidth()) {
@@ -245,7 +255,13 @@ fun MontanaCard(r: Salud.Resultado, libro: Libro) {
             }
         }
         Text(t("mtRoles").replace("{x}", MontanaFin.roles(r).joinToString(" + ") { t(it) }), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 10.dp))
-        if (m.calc > m.n) Text(t("mtNotaSube").replace("{n}", "${m.calc}").replace("{x}", t("n${m.calc}")), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
+        if (m.elegido != null) Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(t("mtEligio").replace("{n}", "${m.n}").replace("{m}", "${m.sugerido}").replace("{x}", t("n${m.sugerido}")), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+            androidx.compose.material3.TextButton(onClick = { vm.ponerFin(MontanaFin.ELEGIDO, "") }) { Text(t("mtUsarDatos")) }
+        } else Text(t("mtToca"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
+        if (m.elegido != null) Unit
+        else if (m.calc > m.n) Text(t("mtNotaSube").replace("{n}", "${m.calc}").replace("{x}", t("n${m.calc}")), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
         else if (!m.confirmado) Text(t("mtNotaProv"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
         if (m.n < 8) {
             Text(t("mtPara").replace("{n}", "${m.sig}").replace("{x}", t("n${m.sig}")).replace("{l}", t("l${m.sig}").lowercase()), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))

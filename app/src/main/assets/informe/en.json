@@ -701,5 +701,10 @@
 "dosNum": "Your SuRoute Index ({i}) measures your ten vital signs against the goals in the book Cima financiera. Your rubric ({r}) places each of your five dimensions at a level to build your plan. They measure different things, so they may not match.",
 "isfFrase": "Your SuRoute Financial Health Index is {i} out of 100 ({b}) and your Ascent Index is {a}% of the way to green.",
 "isfFraseSin": "Your SuRoute Financial Health Index is {i} out of 100 ({b})."
-}
+},
+"mtElegido": "Chosen by you",
+"mtEligio": "You chose level {n}. Based on your data you'd be at level {m} ({x}).",
+"mtUsarDatos": "Use my data's level",
+"mtToca": "Your level comes from your data. If you feel you're somewhere else, tap that level: your choice wins.",
+"mtInfElegido": "Level chosen by you."
 }

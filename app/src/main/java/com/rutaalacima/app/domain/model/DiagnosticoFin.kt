@@ -36,7 +36,7 @@ object DiagnosticoFin {
     }
 
     data class Dim(val k: String, val t: String, val q: String, val desc: List<String>, val p: Int, val idx: Int)
-    data class Etapa(val t: String, val a: String, val hecha: Boolean, val ahora: Boolean)
+    data class Etapa(val t: String, val a: String, val hecha: Boolean, val ahora: Boolean, val sugerida: Boolean = false)
     data class Moch(val k: String, val nombre: String, val v: Double, val ideal: Double, val ok: Boolean, val txt: String)
     data class Cat(val nombre: String, val mes: Double, val pctIng: Double, val tope: Double?, val alto: Boolean, val txt: String)
     data class Tend(val nombre: String, val v: Double?, val subeBien: Boolean)
@@ -119,6 +119,8 @@ object DiagnosticoFin {
         tx: Textos, r: Salud.Resultado, meses: List<Pair<String, Cuentas.Suma>>, diasConAlgo: Int, diasPeriodo: Int,
         deudas: List<com.rutaalacima.app.domain.model.Deudas.Hoy>, deudasDatos: com.rutaalacima.app.domain.model.Deudas.Datos, metas: List<MetasFin.Hoy>,
         plata: (Double) -> String, mesTxt: (Int) -> String, fechaTxt: (Int) -> String, nombreCat: (Cuentas.Tipo, String) -> String,
+        /** La etapa que eligió la persona (0 a 7); manda sobre la calculada (igual que la web y el iPhone). */
+        etapaElegida: Int? = null,
     ): Resultado? {
         // El anillo del diagnóstico es el de la rúbrica (coincide con cada «Estás aquí»); el Índice SuRoute va aparte
         val s = r.suma; val isf = r.rubrica ?: r.isf ?: return null; if (s.n == 0 || s.ing <= 0) return null
@@ -149,9 +151,10 @@ object DiagnosticoFin {
         val nivelK = dims.associate { it.k to it.idx }
         // Etapa: el primer campamento que no se cumple
         val cumple = listOf(flujo != null && flujo >= 0, fo >= 1, malas.isEmpty(), fo >= 3, cons >= 0.2, (netoIng ?: 0.0) >= 1 && en <= 0.3, pasivos >= 0.2, (libertad ?: 0.0) >= 1)
-        val etapa = cumple.indexOfFirst { !it }
+        val etapaSug = cumple.indexOfFirst { !it }
+        val etapa = etapaElegida?.takeIf { it in 0..7 } ?: etapaSug
         val etapasTx = tx.arr("etapas").map { it.jsonArray.map { x -> x.jsonPrimitive.content } }
-        val etapas = etapasTx.mapIndexed { i, (t, a) -> Etapa(t, a, cumple[i], i == etapa) }
+        val etapas = etapasTx.mapIndexed { i, (t, a) -> Etapa(t, a, cumple[i], i == etapa, etapaElegida != null && i == etapaSug && i != etapa) }
 
         val faltaConstr = maxOf(0.0, 0.2 * ingM - construyeM); val deficitM = maxOf(0.0, -(ingM - gasM - ahoM - invM - genM))
         val falta1 = maxOf(0.0, fijosM - emergencia); val falta3 = maxOf(0.0, 3 * fijosM - emergencia)

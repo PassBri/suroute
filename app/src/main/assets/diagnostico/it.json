@@ -421,7 +421,13 @@
   "dar": "Doni il {p} di ciò che entra ({m} al mese).",
   "darDeficit": "Ma il tuo mese chiude in deficit: prima equilibra; la generosità che dura inizia quando ti avanza qualcosa.",
   "darBien": "È un modo sano di condividere ciò che costruisci.",
-  "darNo": "Nel tuo budget non c'è ancora spazio per donare. Quando il mese avrà margine, inizia con l'1 % e aumenta poco a poco; puoi creare un obiettivo «Donare» in Obiettivi finanziari."
+  "darNo": "Nel tuo budget non c'è ancora spazio per donare. Quando il mese avrà margine, inizia con l'1 % e aumenta poco a poco; puoi creare un obiettivo «Donare» in Obiettivi finanziari.",
+  "etapaToca": "La tua tappa viene dai tuoi dati. Se senti di essere in un'altra, toccala: vale la tua scelta.",
+  "etapaEligio": "Hai scelto la tappa {n}. Secondo i tuoi dati saresti a {x}.",
+  "etapaUsar": "Usa quella dei miei dati",
+  "etapaSegun": "Secondo i tuoi dati",
+  "etapaCampN": "il campo {n}",
+  "etapaCumbre": "la vetta"
  },
  "estrategias": [
   {
