@@ -4721,4 +4721,12 @@
     <string name="widget_fin_ocultar">숨기기</string>
     <string name="widget_fin_protegido">재정에 PIN이 있어 금액은 앱에서 볼 수 있습니다</string>
     <string name="widget_fin_anotar">기록</string>
+    <string name="mc_la_meta">목표</string>
+    <string name="mc_mas_datos">더 보기: 목적, 상태, 우선순위, 결정</string>
+    <string name="mc_menos_datos">접기</string>
+    <string name="mc_indicador">지표</string>
+    <string name="mc_evidencia">관찰 가능한 증거</string>
+    <string name="mc_meses">월</string>
+    <string name="mc_meses_vacio">아직 어느 달에도 진행하지 않았습니다. 내 경로의 달에서 선택하세요.</string>
+    <string name="mc_mes_dias">%2$d일 중 %1$d일</string>
 </resources>

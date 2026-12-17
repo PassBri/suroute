@@ -50,16 +50,13 @@ function planDeCampamento(anio, cod) {
   return { tipo: anio ? "a" : "p", id: o.id, titulo: o.titulo || "", pasos, hechos: pasos.filter(x => x.h).length, siguiente: pasos.find(x => !x.h)?.t || "" };
 }
 window.planDeCampamento = planDeCampamento;
-/** La línea discreta del plan en la tarjeta: cuántas tareas van y cuál sigue; al tocarla se abre el plan de la meta. */
+/** En la tarjeta solo dice «Plan de acción» (sin mostrar sus pasos); al tocarla se abre la meta en tarjetas para registrar. */
 function lineaPlanCamp(a, cod) {
   const pl = planDeCampamento(a, cod); if (!pl) return "";
-  const n = pl.pasos.length, txt = !n ? `<b>Plan de acción</b><span>Escribir la primera tarea</span>`
-    : pl.hechos === n ? `<b>Plan de acción · ${n} de ${n}</b><span>Plan completo</span>`
-    : `<b>Plan de acción · ${pl.hechos} de ${n}</b><span>Siguiente: ${esc(pl.siguiente)}</span>`;
-  return `<button class="ba-plan${n && pl.hechos === n ? " listo" : ""}" data-acc="planCamp" data-arg="${pl.tipo}|${pl.id}" aria-label="Abrir el plan de acción de ${esc(Mandala.nombre(cod))}">
-    ${ic(n && pl.hechos === n ? "check" : "lista")}<span class="ba-plan-txt">${txt}</span>${n ? `<i class="ba-plan-bar" aria-hidden="true"><b style="width:${Math.round(pl.hechos / n * 100)}%"></b></i>` : ""}</button>`;
+  return `<button class="ba-plan" data-acc="planCamp" data-arg="${pl.tipo}|${pl.id}" aria-label="Abrir el plan de acción de ${esc(Mandala.nombre(cod))}">
+    ${ic("lista")}<span class="ba-plan-txt"><b>Plan de acción</b></span>${ic("derecha")}</button>`;
 }
-ACC.planCamp = (_, arg) => { const [t, id] = String(arg).split("|"); estado.metaTab = "plan"; ir("ruta", (t === "a" ? "ma:" : "p:") + id); };
+ACC.planCamp = (_, arg) => { const [t, id] = String(arg).split("|"); estado.metaTab = "plan"; estado.smAbierta = null; ir("ruta", (t === "a" ? "ma:" : "p:") + id); };
 
 /** La tarjeta de un campamento con sus sub-metas (check, % y su barra). La usan Mi ruta y la Brújula (modo Edición);
  *  con [editable] el nombre y cada sub-meta se escriben ahí mismo, y salen las 8 filas para llenar las que falten. */

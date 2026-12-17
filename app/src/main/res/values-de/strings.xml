@@ -4721,4 +4721,12 @@
     <string name="widget_fin_ocultar">Verbergen</string>
     <string name="widget_fin_protegido">Deine Finanzen haben eine PIN: Beträge siehst du in der App</string>
     <string name="widget_fin_anotar">Eintragen</string>
+    <string name="mc_la_meta">Das Ziel</string>
+    <string name="mc_mas_datos">Mehr: Sinn, Status, Priorität und Entscheidung</string>
+    <string name="mc_menos_datos">Weniger</string>
+    <string name="mc_indicador">Indikator</string>
+    <string name="mc_evidencia">Beobachtbarer Nachweis</string>
+    <string name="mc_meses">Monate</string>
+    <string name="mc_meses_vacio">Du arbeitest noch in keinem Monat daran. Wähle es im Monat unter Meine Route.</string>
+    <string name="mc_mes_dias">%1$d von %2$d Tagen</string>
 </resources>

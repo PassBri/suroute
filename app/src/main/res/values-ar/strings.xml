@@ -4725,4 +4725,12 @@
     <string name="widget_fin_ocultar">إخفاء</string>
     <string name="widget_fin_protegido">لماليتك رمز PIN: تظهر المبالغ داخل التطبيق</string>
     <string name="widget_fin_anotar">سجّل</string>
+    <string name="mc_la_meta">الهدف</string>
+    <string name="mc_mas_datos">المزيد: الغاية والحالة والأولوية والقرار</string>
+    <string name="mc_menos_datos">أقل</string>
+    <string name="mc_indicador">المؤشر</string>
+    <string name="mc_evidencia">دليل ملموس</string>
+    <string name="mc_meses">الأشهر</string>
+    <string name="mc_meses_vacio">لم تعمل عليه في أي شهر بعد. اختره في الشهر من مساري.</string>
+    <string name="mc_mes_dias">%1$d من %2$d يومًا</string>
 </resources>

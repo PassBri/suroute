@@ -4721,4 +4721,12 @@
     <string name="widget_fin_ocultar">隐藏</string>
     <string name="widget_fin_protegido">你的财务设有 PIN：金额请在应用中查看</string>
     <string name="widget_fin_anotar">记录</string>
+    <string name="mc_la_meta">目标</string>
+    <string name="mc_mas_datos">更多：使命、状态、优先级和决定</string>
+    <string name="mc_menos_datos">收起</string>
+    <string name="mc_indicador">指标</string>
+    <string name="mc_evidencia">可观察的证据</string>
+    <string name="mc_meses">月份</string>
+    <string name="mc_meses_vacio">你还没有在任何月份推进它。请在「我的路线」的月份中选择它。</string>
+    <string name="mc_mes_dias">%2$d 天中的 %1$d 天</string>
 </resources>

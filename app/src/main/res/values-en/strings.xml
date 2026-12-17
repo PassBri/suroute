@@ -4721,4 +4721,12 @@
     <string name="widget_fin_ocultar">Hide</string>
     <string name="widget_fin_protegido">Your finances have a PIN: amounts show in the app</string>
     <string name="widget_fin_anotar">Log</string>
+    <string name="mc_la_meta">The goal</string>
+    <string name="mc_mas_datos">More: purpose, status, priority and decision</string>
+    <string name="mc_menos_datos">Less</string>
+    <string name="mc_indicador">Indicator</string>
+    <string name="mc_evidencia">Observable evidence</string>
+    <string name="mc_meses">Months</string>
+    <string name="mc_meses_vacio">You haven\'t worked on it in any month yet. Pick it in the month from My route.</string>
+    <string name="mc_mes_dias">%1$d of %2$d days</string>
 </resources>

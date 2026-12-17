@@ -4723,4 +4723,12 @@
     <string name="widget_fin_ocultar">Скрыть</string>
     <string name="widget_fin_protegido">У ваших финансов есть PIN: суммы видны в приложении</string>
     <string name="widget_fin_anotar">Записать</string>
+    <string name="mc_la_meta">Цель</string>
+    <string name="mc_mas_datos">Ещё: предназначение, статус, приоритет и решение</string>
+    <string name="mc_menos_datos">Свернуть</string>
+    <string name="mc_indicador">Показатель</string>
+    <string name="mc_evidencia">Наблюдаемое подтверждение</string>
+    <string name="mc_meses">Месяцы</string>
+    <string name="mc_meses_vacio">Вы ещё не работали над ней ни в одном месяце. Выберите её в месяце в разделе «Мой путь».</string>
+    <string name="mc_mes_dias">%1$d из %2$d дней</string>
 </resources>

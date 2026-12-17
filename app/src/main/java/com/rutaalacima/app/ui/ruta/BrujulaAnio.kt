@@ -24,6 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.automirrored.filled.List as IconoLista
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.runtime.getValue
@@ -255,26 +256,17 @@ internal fun BrujulaAnioCard(
     }
 }
 
-/** La línea discreta del plan de acción al pie de un campamento: «Plan de acción · 2 de 5» y la tarea que sigue. */
+/** Al pie de un campamento solo dice «Plan de acción» (sin mostrar sus tareas); al tocarla se abre la meta en tarjetas. */
 @Composable
-private fun LineaPlanCamp(pasos: List<com.rutaalacima.app.ui.planner.PasoPlan>, color: Color, nombre: String, onClick: () -> Unit) {
-    val n = pasos.size; val h = pasos.count { it.h }; val listo = n > 0 && h == n
+private fun LineaPlanCamp(@Suppress("UNUSED_PARAMETER") pasos: List<com.rutaalacima.app.ui.planner.PasoPlan>, color: Color, nombre: String, onClick: () -> Unit) {
     val desc = stringResource(R.string.bja_plan_abrir, nombre)
     androidx.compose.material3.HorizontalDivider(Modifier.padding(top = 6.dp), color = color.copy(alpha = .25f))
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp)).clickable(onClick = onClick)
         .semantics(mergeDescendants = true) { contentDescription = desc }.padding(horizontal = 4.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically) {
-        Icon(if (listo) Icons.Filled.Check else Icons.AutoMirrored.Filled.IconoLista, null, Modifier.size(18.dp), tint = color)
+        Icon(Icons.AutoMirrored.Filled.IconoLista, null, Modifier.size(18.dp), tint = color)
         Spacer(Modifier.width(10.dp))
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(if (n == 0) stringResource(R.string.plan_accion) else stringResource(R.string.bja_plan, h, n),
-                style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"), color = color, fontWeight = FontWeight.Bold)
-            Text(when { n == 0 -> stringResource(R.string.bja_plan_vacio); listo -> stringResource(R.string.bja_plan_listo)
-                else -> stringResource(R.string.bja_plan_sig, pasos.first { !it.h }.t) },
-                style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                color = if (listo) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
-            if (n > 0) LinearProgressIndicator(progress = { h.toFloat() / n }, modifier = Modifier.padding(top = 4.dp).fillMaxWidth().height(3.dp),
-                color = color, trackColor = color.copy(alpha = .14f), drawStopIndicator = {}, gapSize = 0.dp)
-        }
+        Text(stringResource(R.string.plan_accion), style = MaterialTheme.typography.labelLarge, color = color, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

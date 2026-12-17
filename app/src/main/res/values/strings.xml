@@ -4730,4 +4730,12 @@
     <string name="widget_fin_ocultar">Ocultar</string>
     <string name="widget_fin_protegido">Tus finanzas tienen PIN: las cifras se ven en la app</string>
     <string name="widget_fin_anotar">Anotar</string>
+    <string name="mc_la_meta">La meta</string>
+    <string name="mc_mas_datos">Más datos: propósito, estado, prioridad y decisión</string>
+    <string name="mc_menos_datos">Menos datos</string>
+    <string name="mc_indicador">Indicador</string>
+    <string name="mc_evidencia">Evidencia observable</string>
+    <string name="mc_meses">Meses</string>
+    <string name="mc_meses_vacio">Aún no la trabajas en ningún mes. Elígela en el mes desde Mi ruta.</string>
+    <string name="mc_mes_dias">%1$d de %2$d días</string>
 </resources>

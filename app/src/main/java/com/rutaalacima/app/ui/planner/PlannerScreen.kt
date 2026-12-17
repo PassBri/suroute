@@ -21,6 +21,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material3.Surface
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.Insights
+import androidx.compose.material.icons.outlined.Explore
+import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Remove
@@ -239,6 +247,7 @@ internal fun MetasTab(vm: PlannerViewModel, bottom: androidx.compose.ui.unit.Dp,
             androidx.compose.runtime.LaunchedEffect(meta.id) { vm.cargarVinculo(meta) }
             val mandala by vm.mandala.collectAsState()
             val planes by vm.planes.collectAsState()
+            val metasMes by vm.metasMes.collectAsState()
             // La fase del proyecto (Teoría del Viaje Transformativo), arriba de todo, igual que la web
             val fase: @Composable () -> Unit = { if (meta.id != 0L) {
                 val amb = com.rutaalacima.app.domain.model.Tvt.ambMeta(meta.id)
@@ -254,6 +263,7 @@ internal fun MetasTab(vm: PlannerViewModel, bottom: androidx.compose.ui.unit.Dp,
             MetaEditor(
                 plan = PlanMeta.leer(planes[PlanMeta.clave(meta.id)]), onPlan = { vm.guardarPlan(meta.id, it) },
                 fechasSub = FechasSub.leer(planes[FechasSub.clave("a", meta.id)]), onFechasSub = { vm.guardarFechasSub("a", meta.id, it) },
+                meses = metasMes,
                 inicial = meta, fase = fase,
                 propositos = propositos,
                 vinculo = vm.vinculo, mandala = mandala, onGanado = { cid, i -> vm.alternarGanado(cid, i) },
@@ -331,6 +341,7 @@ private fun MetaEditor(
     onPlan: (List<PasoPlan>) -> Unit = {},
     fechasSub: Map<Int, FechasSub.Rango> = emptyMap(),
     onFechasSub: (Map<Int, FechasSub.Rango>) -> Unit = {},
+    meses: List<com.rutaalacima.app.data.local.MetaMensualEntity> = emptyList(),
 ) {
     var m by remember(inicial.id) { mutableStateOf(inicial) }
     Column(
@@ -338,38 +349,28 @@ private fun MetaEditor(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(stringResource(if (inicial.id == 0L) R.string.nueva_meta else R.string.editar_meta) + " · ${inicial.anio}", style = MaterialTheme.typography.titleLarge)
-        if (m.id != 0L) com.rutaalacima.app.ui.components.ApodoField("a", m.id)
         fase()
-        OutlinedTextField(m.titulo, { m = m.copy(titulo = it) }, label = { Text(stringResource(R.string.actividad_meta)) }, modifier = Modifier.fillMaxWidth())
-        // Inicio y fin de la meta: un ícono a la vista (antes estaban al fondo de «Seguimiento»)
-        ChipFechas(FechasSub.Rango(m.fechaInicio, m.fechaFin), FechasSub.anios(m.anio, m.anio)) { r -> m = m.copy(fechaInicio = r.i, fechaFin = r.f) }
-        // Lo esencial arriba (nombre y avance); el resto en pestañas para verlo todo sin bajar tanto (igual que la web)
-        Text(stringResource(R.string.avance_pct, m.avance), style = MaterialTheme.typography.labelLarge)
-        Slider(
-            value = m.avance.toFloat(),
-            onValueChange = {
-                val v = (it / 5).toInt() * 5
-                val estado = EstadoMeta.from(m.estado)
-                m = m.copy(avance = v, estado = if (estado == EstadoMeta.EN_PAUSA) estado.name else EstadoMeta.desdePorcentaje(v).name)
-            },
-            valueRange = 0f..100f,
-        )
-        var pestana by remember(inicial.id) { mutableIntStateOf(0) }
-        androidx.compose.material3.SecondaryScrollableTabRow(selectedTabIndex = pestana, edgePadding = 0.dp) {
-            listOf(R.string.mc_tab_sub, R.string.mc_tab_plan, R.string.mc_tab_seg).forEachIndexed { i, t ->
-                androidx.compose.material3.Tab(selected = pestana == i, onClick = { pestana = i }, text = { Text(stringResource(t), maxLines = 1) })
+        // Todo en tarjetas, una debajo de otra (igual que la web): la meta, sus sub-metas con su plan, el seguimiento y los meses
+        TarjetaMeta(Icons.Outlined.Flag, stringResource(R.string.mc_la_meta)) {
+            OutlinedTextField(m.titulo, { m = m.copy(titulo = it) }, label = { Text(stringResource(R.string.actividad_meta)) }, modifier = Modifier.fillMaxWidth())
+            if (m.id != 0L) com.rutaalacima.app.ui.components.ApodoField("a", m.id)
+            ChipFechas(FechasSub.Rango(m.fechaInicio, m.fechaFin), FechasSub.anios(m.anio, m.anio)) { r -> m = m.copy(fechaInicio = r.i, fechaFin = r.f) }
+            Text(stringResource(R.string.avance_pct, m.avance), style = MaterialTheme.typography.labelLarge)
+            Slider(
+                value = m.avance.toFloat(),
+                onValueChange = {
+                    val v = (it / 5).toInt() * 5
+                    val estado = EstadoMeta.from(m.estado)
+                    m = m.copy(avance = v, estado = if (estado == EstadoMeta.EN_PAUSA) estado.name else EstadoMeta.desdePorcentaje(v).name)
+                },
+                valueRange = 0f..100f,
+            )
+            var mas by remember(inicial.id) { mutableStateOf(false) }
+            TextButton(onClick = { mas = !mas }) {
+                Icon(if (mas) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, Modifier.size(18.dp))
+                Text(stringResource(if (mas) R.string.mc_menos_datos else R.string.mc_mas_datos), Modifier.padding(start = 6.dp))
             }
-        }
-        when (pestana) {
-            0 -> SubMetasEditor(m.subMetas, { m = m.copy(subMetas = it) }, casillaId = vinculo?.id, mandala = mandala, onGanado = { i -> vinculo?.let { onGanado(it.id, i) } },
-                onQuitada = { i -> if (inicial.id != 0L) { onPlan(PlanMeta.quitarSub(plan, i)); onFechasSub(FechasSub.quitarSub(fechasSub, i)) } },
-                fechas = if (inicial.id != 0L) fechasSub else null,
-                sugerido = if (m.fechaInicio != null || m.fechaFin != null) FechasSub.Rango(m.fechaInicio, m.fechaFin) else FechasSub.anios(m.anio, m.anio),
-                onFecha = { i, r -> onFechasSub(fechasSub + (i to r)) })
-            // Plan de acción: uno por cada sub-meta; se guarda al instante (una meta nueva lo tiene cuando se guarda)
-            1 -> if (inicial.id != 0L) PlanMetaEditor(plan, onPlan, SincroBrujula.lineas(m.subMetas))
-                else Text(stringResource(R.string.plan_guarda_meta), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            else -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (mas) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (propositos.isNotEmpty()) {
                     ChipSelector(
                         stringResource(R.string.proposito_aporta),
@@ -384,15 +385,68 @@ private fun MetaEditor(
                 ChipSelector(stringResource(R.string.prioridad), Prioridad.entries, Prioridad.from(m.prioridad), { "${it.clave} · " + it.texto() },
                     { m = m.copy(prioridad = it.name) }, color = { it.color.asColor() })
                 ChipSelector(stringResource(R.string.matriz_decision), Decision.entries, Decision.from(m.decision), { it.texto() }, { m = m.copy(decision = it.name) })
-                OutlinedTextField(m.obstaculo, { m = m.copy(obstaculo = it) }, label = { Text(stringResource(R.string.obstaculo_principal)) }, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(m.proximaAccion, { m = m.copy(proximaAccion = it) }, label = { Text(stringResource(R.string.proxima_accion)) }, modifier = Modifier.fillMaxWidth())
-                FechaField(stringResource(R.string.fecha_revision), m.fechaRevision, { m = m.copy(fechaRevision = it) })
+            }
+        }
+        // Las sub-metas: cada una en su tarjeta, con su plan de acción adentro
+        val lineas = SincroBrujula.lineas(m.subMetas)
+        var abierta by remember(inicial.id) { mutableStateOf<Int?>(null) }
+        TarjetaMeta(Icons.Outlined.Explore, stringResource(R.string.mc_tab_sub)) {
+            SubMetasEditor(m.subMetas, { m = m.copy(subMetas = it) }, casillaId = vinculo?.id, mandala = mandala, onGanado = { i -> vinculo?.let { onGanado(it.id, i) } },
+                onQuitada = { i -> if (inicial.id != 0L) { onPlan(PlanMeta.quitarSub(plan, i)); onFechasSub(FechasSub.quitarSub(fechasSub, i)) } },
+                fechas = if (inicial.id != 0L) fechasSub else null,
+                sugerido = if (m.fechaInicio != null || m.fechaFin != null) FechasSub.Rango(m.fechaInicio, m.fechaFin) else FechasSub.anios(m.anio, m.anio),
+                onFecha = { i, r -> onFechasSub(fechasSub + (i to r)) },
+                conTitulo = false,
+                debajo = if (inicial.id == 0L) null else ({ i -> PlanDeSubMeta(plan, i, lineas, onPlan, abierta == i) { abierta = if (abierta == i) null else i } }))
+            // Los pasos que aún no tienen sub-meta (o todos, si la meta no tiene sub-metas)
+            if (inicial.id != 0L) {
+                val sinSub = plan.any { p -> p.s == null || lineas.getOrNull(p.s).isNullOrBlank() }
+                if (sinSub || lineas.none { it.isNotBlank() }) Surface(shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), color = MaterialTheme.colorScheme.surface) {
+                    Column {
+                        Text(stringResource(R.string.plan_toda_meta), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 4.dp))
+                        PlanDeSubMeta(plan, null, lineas, onPlan, abierta == -1) { abierta = if (abierta == -1) null else -1 }
+                    }
+                }
+            } else Text(stringResource(R.string.plan_guarda_meta), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        TarjetaMeta(Icons.Outlined.Insights, stringResource(R.string.mc_tab_seg)) {
+            OutlinedTextField(m.indicador, { m = m.copy(indicador = it) }, label = { Text(stringResource(R.string.mc_indicador)) }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(m.proximaAccion, { m = m.copy(proximaAccion = it) }, label = { Text(stringResource(R.string.proxima_accion)) }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(m.observable, { m = m.copy(observable = it) }, label = { Text(stringResource(R.string.mc_evidencia)) }, modifier = Modifier.fillMaxWidth(), minLines = 2)
+            OutlinedTextField(m.obstaculo, { m = m.copy(obstaculo = it) }, label = { Text(stringResource(R.string.obstaculo_principal)) }, modifier = Modifier.fillMaxWidth())
+            FechaField(stringResource(R.string.fecha_revision), m.fechaRevision, { m = m.copy(fechaRevision = it) })
+        }
+        if (inicial.id != 0L) TarjetaMeta(Icons.Outlined.CalendarMonth, stringResource(R.string.mc_meses)) {
+            val delaMeta = meses.filter { it.metaAnualId == inicial.id }.sortedWith(compareBy({ it.anio }, { it.mes }))
+            if (delaMeta.isEmpty()) Text(stringResource(R.string.mc_meses_vacio), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            delaMeta.forEach { x ->
+                val nombre = java.time.Month.of(x.mes).getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, java.util.Locale.getDefault()).replaceFirstChar { it.titlecase() }
+                val dias = x.dias.split(',').count { it.isNotBlank() }
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text("$nombre ${x.anio}", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.mc_mes_dias, dias, x.objetivoDias), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             onEliminar?.let { OutlinedButton(onClick = it) { Text(stringResource(R.string.eliminar)) } }
             Spacer(Modifier.weight(1f))
             Button(onClick = { onGuardar(m.copy(titulo = m.titulo.trim())) }, enabled = m.titulo.isNotBlank()) { Text(stringResource(R.string.guardar)) }
+        }
+    }
+}
+
+/** Una tarjeta de la meta: su ícono, su título y lo que se registra en ella. */
+@Composable
+private fun TarjetaMeta(icono: androidx.compose.ui.graphics.vector.ImageVector, titulo: String, contenido: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+    androidx.compose.material3.OutlinedCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(icono, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
+                Text(titulo, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 10.dp))
+            }
+            contenido()
         }
     }
 }

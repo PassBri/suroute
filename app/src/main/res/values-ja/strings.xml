@@ -4721,4 +4721,12 @@
     <string name="widget_fin_ocultar">隠す</string>
     <string name="widget_fin_protegido">家計に PIN があります。金額はアプリで確認できます</string>
     <string name="widget_fin_anotar">記録</string>
+    <string name="mc_la_meta">目標</string>
+    <string name="mc_mas_datos">詳細：目的・状態・優先度・判断</string>
+    <string name="mc_menos_datos">閉じる</string>
+    <string name="mc_indicador">指標</string>
+    <string name="mc_evidencia">観察できる証拠</string>
+    <string name="mc_meses">月</string>
+    <string name="mc_meses_vacio">まだどの月でも取り組んでいません。「マイルート」の月で選んでください。</string>
+    <string name="mc_mes_dias">%2$d 日中 %1$d 日</string>
 </resources>

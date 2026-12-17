@@ -37,6 +37,10 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.foundation.layout.heightIn
 import com.rutaalacima.app.R
 import com.rutaalacima.app.data.vision.SincroBrujula
 import com.rutaalacima.app.domain.model.Mandala
@@ -58,6 +62,10 @@ internal fun SubMetasEditor(
     fechas: Map<Int, FechasSub.Rango>? = null,
     sugerido: FechasSub.Rango = FechasSub.Rango(null, null),
     onFecha: (Int, FechasSub.Rango) -> Unit = { _, _ -> },
+    /** Lo que va debajo de cada sub-meta en su tarjeta (su plan de acción). */
+    debajo: (@Composable (Int) -> Unit)? = null,
+    /** Sin el título de arriba (cuando ya va dentro de su propia tarjeta). */
+    conTitulo: Boolean = true,
 ) {
     val ls = SincroBrujula.lineas(valor)
     val enBrujula = casillaId != null
@@ -78,7 +86,7 @@ internal fun SubMetasEditor(
         poner(i, t); nueva = ""
     }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(stringResource(R.string.submetas_titulo), style = MaterialTheme.typography.labelLarge)
+        if (conTitulo) Text(stringResource(R.string.submetas_titulo), style = MaterialTheme.typography.labelLarge)
         ls.forEachIndexed { i, t ->
             if (t.isBlank()) return@forEachIndexed
             val paso = enBrujula && i < SincroBrujula.PASOS
@@ -103,6 +111,7 @@ internal fun SubMetasEditor(
                     Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.padding(start = if (paso) 52.dp else 16.dp, bottom = 8.dp))
                 }
+                debajo?.invoke(i)
                 }
             }
         }
@@ -243,6 +252,39 @@ private fun NuevoPaso(placeholder: String, onAgregar: (String) -> Unit) {
             keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done))
         FilledTonalButton(onClick = { agregar() }, enabled = nuevo.isNotBlank()) {
             Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Text(stringResource(R.string.submeta_agregar), Modifier.padding(start = 4.dp))
+        }
+    }
+}
+
+
+/**
+ * El plan de acción de una sub-meta dentro de su tarjeta (igual que la web): una fila «Plan de acción · 1 de 3» que al
+ * tocarla muestra sus pasos para marcarlos, editarlos o agregar uno nuevo ahí mismo. [sub] null = los pasos de toda la meta.
+ */
+@Composable
+internal fun PlanDeSubMeta(pasos: List<PasoPlan>, sub: Int?, subMetas: List<String>, onCambio: (List<PasoPlan>) -> Unit, abierto: Boolean, onAbrir: () -> Unit) {
+    val subs = subMetas.withIndex().filter { it.value.isNotBlank() }
+    fun valido(s: Int?) = s != null && subs.any { it.index == s }
+    val lista = pasos.withIndex().filter { if (sub == null) !valido(it.value.s) else it.value.s == sub }
+    val hechos = lista.count { it.value.h }
+    Column(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Surface(onClick = onAbrir, shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.AutoMirrored.Filled.List, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+                    Text(stringResource(R.string.plan_accion), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(start = 8.dp).weight(1f))
+                    Text(if (lista.isEmpty()) stringResource(R.string.plan_sin_pasos) else stringResource(R.string.plan_hechos, hechos, lista.size),
+                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(if (abierto) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, Modifier.padding(start = 4.dp).size(20.dp))
+                }
+                if (lista.isNotEmpty()) androidx.compose.material3.LinearProgressIndicator(progress = { hechos.toFloat() / lista.size },
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
+            }
+        }
+        if (abierto) {
+            lista.forEach { (k, p) -> FilaPaso(pasos, k, p, if (sub == null) subs else emptyList(), onCambio) }
+            NuevoPaso(stringResource(R.string.nuevo_paso)) { x -> onCambio(pasos + PasoPlan(x, false, sub)) }
         }
     }
 }

@@ -8036,3 +8036,36 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
   .sm-fx { margin-left: 0; }
   .fx-acc { margin-left: 0; }
 }
+
+/* ---------- La meta en tarjetas: la meta, sus sub-metas (cada una con su plan), seguimiento y meses ---------- */
+.ba-plan { grid-template-columns: auto 1fr auto; }
+.ba-plan > svg:last-child { width: 18px; height: 18px; fill: var(--tinta-suave); }
+.mc-c-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+.mc-c-cab h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-family: var(--font-titulo); font-size: 18px; font-weight: 600; color: var(--tinta); }
+.mc-c-cab h3 svg { width: 20px; height: 20px; fill: var(--burdeos); }
+.mc-c-cab h3 small { font-family: inherit; font-size: 13px; font-weight: 500; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.mc-c-vacio { margin: 0 0 8px; }
+.mc-mas { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; min-height: 40px; padding: 4px 10px 4px 6px; border: 0; border-radius: 10px; background: none; color: var(--tinta-suave); font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
+.mc-mas svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.mc-grid-mas { margin-top: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.smc-lista { display: grid; gap: 10px; }
+.smc { border: 1px solid var(--linea); border-radius: 14px; background: var(--hoja); padding: 8px 10px 8px 8px; }
+.smc.abierta { border-color: color-mix(in srgb, var(--oro) 55%, var(--linea)); box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 4px 14px -8px rgba(0, 0, 0, .18); }
+.smc.ganada .smc-texto { color: var(--tinta-suave); }
+.smc-cab { display: flex; align-items: center; gap: 6px; }
+.smc-cab .smc-texto { flex: 1; min-width: 0; font-weight: 600; }
+.smc-cab b.smc-texto { padding: 8px 4px; }
+.smc-plan { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 4px 8px; width: 100%; min-height: 44px; margin-top: 6px; padding: 6px 10px; border: 0; border-radius: 10px; background: var(--hoja-2, var(--fondo)); color: var(--tinta); font: inherit; font-size: 14px; cursor: pointer; text-align: left; }
+.smc-plan svg { width: 18px; height: 18px; fill: var(--burdeos); }
+.smc-plan small { color: var(--tinta-suave); font-variant-numeric: tabular-nums; justify-self: end; }
+.smc-plan .smc-barra { grid-column: 2 / 4; grid-row: 2; height: 3px; border-radius: 3px; background: var(--linea); overflow: hidden; }
+.smc-plan .smc-barra b { display: block; height: 100%; background: var(--burdeos); }
+.smc-plan > svg:last-child { grid-column: 4; grid-row: 1; fill: var(--tinta-suave); }
+.smc-pasos { padding: 8px 2px 2px 8px; }
+.smc-nueva { margin-top: 10px; }
+.smc-general { margin-top: 10px; border-style: dashed; }
+@media (hover: hover) and (pointer: fine) { .smc-plan:hover, .mc-mas:hover { background: color-mix(in srgb, var(--oro-suave) 50%, var(--hoja)); color: var(--tinta); } }
+@media (max-width: 600px) {
+  .mc-grid-mas { grid-template-columns: 1fr 1fr; }
+  .smc { padding: 6px 6px 6px 4px; }
+}

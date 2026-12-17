@@ -4721,4 +4721,12 @@
     <string name="widget_fin_ocultar">Masquer</string>
     <string name="widget_fin_protegido">Vos finances ont un code : les montants s\'affichent dans l\'app</string>
     <string name="widget_fin_anotar">Noter</string>
+    <string name="mc_la_meta">L\'objectif</string>
+    <string name="mc_mas_datos">Plus : raison d\'être, état, priorité et décision</string>
+    <string name="mc_menos_datos">Moins</string>
+    <string name="mc_indicador">Indicateur</string>
+    <string name="mc_evidencia">Preuve observable</string>
+    <string name="mc_meses">Mois</string>
+    <string name="mc_meses_vacio">Vous ne l\'avez encore travaillé dans aucun mois. Choisissez-le dans le mois depuis Ma route.</string>
+    <string name="mc_mes_dias">%1$d sur %2$d jours</string>
 </resources>

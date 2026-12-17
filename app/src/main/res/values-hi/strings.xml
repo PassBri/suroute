@@ -4721,4 +4721,12 @@
     <string name="widget_fin_ocultar">छिपाएँ</string>
     <string name="widget_fin_protegido">आपके वित्त पर PIN है: राशियाँ ऐप में दिखती हैं</string>
     <string name="widget_fin_anotar">दर्ज करें</string>
+    <string name="mc_la_meta">लक्ष्य</string>
+    <string name="mc_mas_datos">और: उद्देश्य, स्थिति, प्राथमिकता और निर्णय</string>
+    <string name="mc_menos_datos">कम</string>
+    <string name="mc_indicador">संकेतक</string>
+    <string name="mc_evidencia">दिखाई देने वाला प्रमाण</string>
+    <string name="mc_meses">महीने</string>
+    <string name="mc_meses_vacio">आपने अभी किसी महीने में इस पर काम नहीं किया है। मेरा मार्ग में महीने में इसे चुनें।</string>
+    <string name="mc_mes_dias">%2$d में से %1$d दिन</string>
 </resources>

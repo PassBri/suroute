@@ -42,6 +42,9 @@ class PlannerViewModel(private val c: AppContainer) : ViewModel() {
     var vinculo by mutableStateOf<com.rutaalacima.app.data.local.VisionCasillaEntity?>(null)
         private set
     fun cargarVinculo(m: MetaAnualEntity) = viewModelScope.launch { vinculo = if (m.id != 0L) c.sincro.casillaDeMeta(m) else null }
+    /** Las metas del mes (para la tarjeta «Meses» de cada meta del año). */
+    val metasMes: StateFlow<List<com.rutaalacima.app.data.local.MetaMensualEntity>> =
+        c.planAnual.todasMetasMes.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     /** Planes de acción de las metas (libro "metas"), igual que la web. */
     val planes: StateFlow<Map<String, String>> =
         c.respuestas.observar(PlanMeta.WB).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
