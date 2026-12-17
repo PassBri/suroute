@@ -9,12 +9,30 @@ struct PlanAccionLista: View {
     @State private var nuevo = ""
     @State private var nuevos: [Int: String] = [:]   // lo que se escribe para agregar, por grupo (sub-meta o -1)
     @State private var fechaDe: Int?                  // la sub-meta cuyas fechas se están eligiendo
+    @State private var abiertas: Set<Int> = []        // las sub-metas con su plan abierto (-1: toda la meta)
     @FocusState private var escribiendo: Bool
     var body: some View {
         let _ = a.version
         let ps = PlanAccion.pasos(a, ref), hechos = ps.filter(\.h).count
         List {
-            Section {
+            // La meta del año en tarjetas (igual que la web y Android): la meta, cada sub-meta con su plan, seguimiento y meses
+            if !ref.general, let md = metaDoc() {
+                let k = md.0, d = md.1
+                Section {
+                    Text(d.t("titulo")).font(Tema.serif(.title3)).foregroundStyle(Tema.tinta)
+                    BotonFechas(titulo: d.t("titulo"), actual: FechasSub.Rango(i: FechasSub.deMs(d.i("fechaInicio")), f: FechasSub.deMs(d.i("fechaFin"))),
+                                sugerido: FechasSub.anios(d.i("anio") ?? Fecha.anio, d.i("anio") ?? Fecha.anio)) { r in
+                        a.cambiar("meta_anio", k, ["fechaInicio": FechasSub.aMs(r.i), "fechaFin": FechasSub.aMs(r.f)])
+                    }
+                    if !ps.isEmpty {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(L("plan_hechos", hechos, ps.count)).font(.subheadline.monospacedDigit()).foregroundStyle(Tema.tintaSuave)
+                            Avance(valor: Double(hechos) / Double(ps.count), color: color, alto: 4)
+                        }
+                    }
+                } header: { Label(L("mc_la_meta"), systemImage: "flag") }
+            }
+            if ref.general { Section {
                 Text(ref.titulo).font(Tema.serif(.headline)).foregroundStyle(Tema.tinta)
                 if ps.isEmpty {
                     Text(L("plan_vacio")).font(.subheadline).foregroundStyle(Tema.tintaSuave)
@@ -24,21 +42,49 @@ struct PlanAccionLista: View {
                         Avance(valor: Double(hechos) / Double(ps.count), color: color, alto: 4)
                     }
                 }
-            }
+            } }
             let subs = PlanAccion.subMetas(a, ref), validos = Set(subs.map(\.0))
             let conIndice = Array(ps.enumerated())
             if subs.isEmpty {
                 Section(L("plan_accion")) { filas(conIndice, subs); campo(-1, nil) }
             } else {
-                Section { Text(L("plan_por_submeta")).font(.footnote).foregroundStyle(Tema.tintaSuave) }
+                // Cada sub-meta es una tarjeta: su plan se abre al tocar «Plan de acción»
                 ForEach(subs, id: \.0) { (i, t) in
                     let lista = conIndice.filter { $0.element.s == i }
-                    Section { filas(lista, subs); campo(i, i) } header: { cabeza(i, t, lista) }
+                    Section {
+                        botonPlan(i, lista)
+                        if abiertas.contains(i) { filas(lista, subs); campo(i, i) }
+                    } header: { cabeza(i, t, lista) }
                 }
                 let generales = conIndice.filter { !validos.contains($0.element.s ?? -1) }
                 if !generales.isEmpty {
-                    Section(L("plan_toda_meta")) { filas(generales, subs); campo(-1, nil) }
+                    Section(L("plan_toda_meta")) {
+                        botonPlan(-1, generales)
+                        if abiertas.contains(-1) { filas(generales, subs); campo(-1, nil) }
+                    }
                 }
+            }
+            if !ref.general, let md = metaDoc() {
+                let k = md.0, d = md.1
+                Section {
+                    CampoMeta(titulo: L("mc_indicador"), valor: d.t("indicador")) { a.cambiar("meta_anio", k, ["indicador": .texto($0)]) }
+                    CampoMeta(titulo: L("proxima_accion"), valor: d.t("proximaAccion")) { a.cambiar("meta_anio", k, ["proximaAccion": .texto($0)]) }
+                    CampoMeta(titulo: L("mc_evidencia"), valor: d.t("observable")) { a.cambiar("meta_anio", k, ["observable": .texto($0)]) }
+                    CampoMeta(titulo: L("obstaculo_principal"), valor: d.t("obstaculo")) { a.cambiar("meta_anio", k, ["obstaculo": .texto($0)]) }
+                } header: { Label(L("mc_tab_seg"), systemImage: "chart.line.uptrend.xyaxis") }
+                Section {
+                    let meses = (a.docs["meta_mes"] ?? [:]).values.filter { $0.i("metaAnualId") == Int(ref.num) }
+                        .sorted { ($0.i("anio") ?? 0, $0.i("mes") ?? 0) < ($1.i("anio") ?? 0, $1.i("mes") ?? 0) }
+                    if meses.isEmpty { Text(L("mc_meses_vacio")).font(.subheadline).foregroundStyle(Tema.tintaSuave) }
+                    ForEach(Array(meses.enumerated()), id: \.offset) { _, x in
+                        let dias = x.t("dias").split(separator: ",").filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }.count
+                        HStack {
+                            Text(Fecha.nombreMes(x.i("mes") ?? 1) + " " + String(x.i("anio") ?? Fecha.anio))
+                            Spacer()
+                            Text(L("mc_mes_dias", dias, x.i("objetivoDias") ?? 20)).font(.caption.monospacedDigit()).foregroundStyle(Tema.tintaSuave)
+                        }
+                    }
+                } header: { Label(L("mc_meses"), systemImage: "calendar") }
             }
         }
         .scrollContentBackground(.hidden)
@@ -53,6 +99,33 @@ struct PlanAccionLista: View {
         }
     }
     private struct SubSel: Identifiable { let n: Int; var id: Int { n } }
+
+    /// El documento de la meta del año (clave y datos).
+    @MainActor private func metaDoc() -> (String, Doc)? {
+        (a.docs["meta_anio"] ?? [:]).first { $0.value.i("id") == Int(ref.num) }.map { ($0.key, $0.value) }
+    }
+
+    /// «Plan de acción · 1 de 3»: al tocarlo se abren (o cierran) los pasos de esa sub-meta.
+    @MainActor private func botonPlan(_ i: Int, _ lista: [EnumeratedSequence<[PasoPlan]>.Element]) -> some View {
+        let h = lista.filter(\.element.h).count, abierto = abiertas.contains(i)
+        return Button {
+            withAnimation(.snappy) { if abierto { abiertas.remove(i) } else { abiertas.insert(i) } }
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 10) {
+                    Image(systemName: "list.bullet").foregroundStyle(color)
+                    Text(L("plan_accion")).font(.subheadline.weight(.semibold)).foregroundStyle(Tema.tinta)
+                    Spacer()
+                    Text(lista.isEmpty ? L("plan_sin_pasos") : L("plan_hechos", h, lista.count)).font(.caption.monospacedDigit()).foregroundStyle(Tema.tintaSuave)
+                    Image(systemName: abierto ? "chevron.up" : "chevron.down").font(.caption.weight(.semibold)).foregroundStyle(Tema.tintaSuave)
+                }
+                if !lista.isEmpty { Avance(valor: Double(h) / Double(lista.count), color: color, alto: 3) }
+            }
+            .frame(minHeight: 44).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(abierto ? .isSelected : [])
+    }
 
     /// Lo que se propone para una sub-meta sin fechas: las fechas de su meta o, si no tiene, su año.
     @MainActor private func sugerido() -> FechasSub.Rango {
@@ -129,23 +202,15 @@ struct PlanAccionHoja: View {
     }
 }
 
-/// La línea discreta del plan al pie de un campamento: «Plan de acción · 2 de 5» y la tarea que sigue (igual que la web y Android).
+/// Al pie de un campamento solo dice «Plan de acción» (sin mostrar sus tareas); al tocarla se abre la meta en tarjetas.
 struct LineaPlanCamp: View {
-    @Environment(Almacen.self) private var a
     let ref: PlanRef, color: Color, nombre: String
     let abrir: () -> Void
     var body: some View {
-        let ps = PlanAccion.pasos(a, ref), n = ps.count, h = ps.filter(\.h).count, listo = n > 0 && h == n
         Button(action: abrir) {
-            HStack(alignment: .center, spacing: 10) {
-                Image(systemName: listo ? "checkmark" : "list.bullet").font(.subheadline.weight(.semibold)).foregroundStyle(color).frame(width: 20)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(n == 0 ? L("plan_accion") : L("bja_plan", h, n)).font(.caption.weight(.bold).monospacedDigit()).foregroundStyle(color)
-                    Text(n == 0 ? L("bja_plan_vacio") : listo ? L("bja_plan_listo") : L("bja_plan_sig", ps.first { !$0.h }?.t ?? ""))
-                        .font(.subheadline).foregroundStyle(listo ? Tema.tintaSuave : Tema.tinta).lineLimit(2).multilineTextAlignment(.leading)
-                    if n > 0 { Avance(valor: Double(h) / Double(n), color: color, alto: 3).padding(.top, 2) }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack(spacing: 10) {
+                Image(systemName: "list.bullet").font(.subheadline.weight(.semibold)).foregroundStyle(color).frame(width: 20)
+                Text(L("plan_accion")).font(.subheadline.weight(.bold)).foregroundStyle(color).frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(Tema.tintaSuave)
             }
             .padding(.vertical, 10).padding(.horizontal, 4)
@@ -156,5 +221,23 @@ struct LineaPlanCamp: View {
         .overlay(alignment: .top) { Rectangle().fill(color.opacity(0.25)).frame(height: 1) }
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text(L("bja_plan_abrir", nombre)))
+    }
+}
+
+/// Un campo de texto de la meta que se guarda al terminar de escribir.
+struct CampoMeta: View {
+    let titulo: String
+    let valor: String
+    let guardar: (String) -> Void
+    @State private var texto = ""
+    @FocusState private var foco: Bool
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(titulo).font(.caption).foregroundStyle(Tema.tintaSuave)
+            TextField(titulo, text: $texto, axis: .vertical).lineLimit(1...4).focused($foco)
+                .onSubmit { if texto != valor { guardar(texto) } }
+        }
+        .onAppear { texto = valor }
+        .onChange(of: foco) { _, f in if !f && texto != valor { guardar(texto) } }
     }
 }
