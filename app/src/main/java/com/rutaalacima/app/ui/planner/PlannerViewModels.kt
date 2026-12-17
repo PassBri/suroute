@@ -55,6 +55,10 @@ class PlannerViewModel(private val c: AppContainer) : ViewModel() {
     internal fun guardarFechasSub(letra: String, id: Long, m: Map<Int, FechasSub.Rango>) = viewModelScope.launch {
         c.respuestas.guardar(FechasSub.WB, FechasSub.clave(letra, id), FechasSub.escribir(m))
     }
+    /** Las sub-metas ganadas que no son pasos de la Brújula (libro "metas", igual que la web). */
+    fun guardarGanadas(id: Long, l: Set<Int>) = viewModelScope.launch {
+        c.respuestas.guardar(PlanMeta.WB, "ganadas:a:$id", l.sorted().joinToString(","))
+    }
     /** La fase de un ámbito (Teoría del Viaje Transformativo): se guarda en el mismo libro "metas" que la web. */
     fun guardarTvt(amb: String, d: com.rutaalacima.app.domain.model.Tvt.Datos) = viewModelScope.launch {
         c.respuestas.guardar(com.rutaalacima.app.domain.model.Tvt.WB, com.rutaalacima.app.domain.model.Tvt.clave(amb), com.rutaalacima.app.domain.model.Tvt.escribir(d))

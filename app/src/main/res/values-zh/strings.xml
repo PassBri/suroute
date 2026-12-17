@@ -4729,4 +4729,5 @@
     <string name="mc_meses">月份</string>
     <string name="mc_meses_vacio">你还没有在任何月份推进它。请在「我的路线」的月份中选择它。</string>
     <string name="mc_mes_dias">%2$d 天中的 %1$d 天</string>
+    <string name="plan_corto">计划</string>
 </resources>

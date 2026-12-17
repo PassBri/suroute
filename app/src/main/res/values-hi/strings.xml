@@ -4729,4 +4729,5 @@
     <string name="mc_meses">महीने</string>
     <string name="mc_meses_vacio">आपने अभी किसी महीने में इस पर काम नहीं किया है। मेरा मार्ग में महीने में इसे चुनें।</string>
     <string name="mc_mes_dias">%2$d में से %1$d दिन</string>
+    <string name="plan_corto">योजना</string>
 </resources>

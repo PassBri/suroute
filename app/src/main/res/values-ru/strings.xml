@@ -4731,4 +4731,5 @@
     <string name="mc_meses">Месяцы</string>
     <string name="mc_meses_vacio">Вы ещё не работали над ней ни в одном месяце. Выберите её в месяце в разделе «Мой путь».</string>
     <string name="mc_mes_dias">%1$d из %2$d дней</string>
+    <string name="plan_corto">План</string>
 </resources>

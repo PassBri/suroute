@@ -4738,4 +4738,5 @@
     <string name="mc_meses">Meses</string>
     <string name="mc_meses_vacio">Aún no la trabajas en ningún mes. Elígela en el mes desde Mi ruta.</string>
     <string name="mc_mes_dias">%1$d de %2$d días</string>
+    <string name="plan_corto">Plan</string>
 </resources>

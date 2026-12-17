@@ -41,6 +41,14 @@ import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import com.rutaalacima.app.R
 import com.rutaalacima.app.data.vision.SincroBrujula
 import com.rutaalacima.app.domain.model.Mandala
@@ -62,8 +70,13 @@ internal fun SubMetasEditor(
     fechas: Map<Int, FechasSub.Rango>? = null,
     sugerido: FechasSub.Rango = FechasSub.Rango(null, null),
     onFecha: (Int, FechasSub.Rango) -> Unit = { _, _ -> },
-    /** Lo que va debajo de cada sub-meta en su tarjeta (su plan de acción). */
+    /** Lo que va debajo de cada sub-meta en su tarjeta (los pasos de su plan, cuando está abierto). */
     debajo: (@Composable (Int) -> Unit)? = null,
+    /** Lo que va en la misma fila, antes de las fechas (el chip «Plan 1/3»). */
+    enFila: (@Composable (Int) -> Unit)? = null,
+    /** Las ganadas que no son pasos de la Brújula (desde la 9, o sin Brújula), para que todas se marquen igual. */
+    ganadasExtra: Set<Int>? = null,
+    onGanadaExtra: (Int) -> Unit = {},
     /** Sin el título de arriba (cuando ya va dentro de su propia tarjeta). */
     conTitulo: Boolean = true,
 ) {
@@ -90,20 +103,27 @@ internal fun SubMetasEditor(
         ls.forEachIndexed { i, t ->
             if (t.isBlank()) return@forEachIndexed
             val paso = enBrujula && i < SincroBrujula.PASOS
-            val ganado = paso && casillaId != null && !mandala[Mandala.claveHecho(casillaId, i)].isNullOrBlank()
+            val ganado = if (paso) casillaId != null && !mandala[Mandala.claveHecho(casillaId, i)].isNullOrBlank() else ganadasExtra?.contains(i) == true
             Surface(shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 color = if (ganado) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface) {
                 val rango = fechas?.get(i) ?: FechasSub.Rango(null, null)
                 Column {
                 Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (paso) FilledIconToggleButton(checked = ganado, onCheckedChange = { onGanado(i) }) {
-                        Icon(Icons.Filled.Check, stringResource(R.string.submeta_ganado), Modifier.size(18.dp))
+                    // Todas iguales: su número, que se vuelve ✓ al ganarla (las 8 primeras son los pasos de la Brújula)
+                    val puede = paso || ganadasExtra != null
+                    Box(Modifier.padding(4.dp).size(40.dp).clip(CircleShape).then(if (puede) Modifier.clickable { if (paso) onGanado(i) else onGanadaExtra(i) } else Modifier)
+                        .semantics { contentDescription = "${i + 1}. $t"; selected = ganado }, contentAlignment = Alignment.Center) {
+                        Box(Modifier.size(30.dp).clip(CircleShape).background(if (ganado) MaterialTheme.colorScheme.primary else Color.Transparent)
+                            .border(1.5.dp, if (ganado) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, CircleShape), contentAlignment = Alignment.Center) {
+                            if (ganado) Icon(Icons.Filled.Check, stringResource(R.string.submeta_ganado), Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onPrimary)
+                            else Text("${i + 1}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                     TextField(t, { poner(i, it) }, Modifier.weight(1f), singleLine = true,
+                        textStyle = MaterialTheme.typography.bodyLarge.copy(textDecoration = if (ganado) androidx.compose.ui.text.style.TextDecoration.LineThrough else null),
                         colors = TextFieldDefaults.colors(focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
                             unfocusedIndicatorColor = Color.Transparent))
-                    Text(if (paso) stringResource(R.string.submeta_paso, i + 1) else if (enBrujula) stringResource(R.string.submeta_solo_metas) else "",
-                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    enFila?.invoke(i)
                     if (fechas != null) BotonFechaSub(t, rango, sugerido) { onFecha(i, it) }
                     IconButton(onClick = { poner(i, "") }) { Icon(Icons.Filled.Close, stringResource(R.string.submeta_quitar), Modifier.size(18.dp)) }
                 }
@@ -257,34 +277,28 @@ private fun NuevoPaso(placeholder: String, onAgregar: (String) -> Unit) {
 }
 
 
-/**
- * El plan de acción de una sub-meta dentro de su tarjeta (igual que la web): una fila «Plan de acción · 1 de 3» que al
- * tocarla muestra sus pasos para marcarlos, editarlos o agregar uno nuevo ahí mismo. [sub] null = los pasos de toda la meta.
- */
+/** El chip del plan en la fila de la sub-meta: «Plan 1/3 ▾»; al tocarlo se abren sus pasos debajo. [sub] null = toda la meta. */
 @Composable
-internal fun PlanDeSubMeta(pasos: List<PasoPlan>, sub: Int?, subMetas: List<String>, onCambio: (List<PasoPlan>) -> Unit, abierto: Boolean, onAbrir: () -> Unit) {
+internal fun ChipPlan(pasos: List<PasoPlan>, sub: Int?, subMetas: List<String>, abierto: Boolean, onAbrir: () -> Unit) {
+    val lista = pasosDe(pasos, sub, subMetas); val h = lista.count { it.value.h }
+    androidx.compose.material3.FilterChip(selected = abierto, onClick = onAbrir,
+        label = { Text(if (lista.isEmpty()) stringResource(R.string.plan_corto) else "${stringResource(R.string.plan_corto)} $h/${lista.size}", maxLines = 1) },
+        leadingIcon = { Icon(Icons.AutoMirrored.Filled.List, null, Modifier.size(16.dp)) },
+        trailingIcon = { Icon(if (abierto) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, Modifier.size(16.dp)) })
+}
+
+private fun pasosDe(pasos: List<PasoPlan>, sub: Int?, subMetas: List<String>): List<IndexedValue<PasoPlan>> {
     val subs = subMetas.withIndex().filter { it.value.isNotBlank() }
     fun valido(s: Int?) = s != null && subs.any { it.index == s }
-    val lista = pasos.withIndex().filter { if (sub == null) !valido(it.value.s) else it.value.s == sub }
-    val hechos = lista.count { it.value.h }
-    Column(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Surface(onClick = onAbrir, shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.AutoMirrored.Filled.List, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
-                    Text(stringResource(R.string.plan_accion), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(start = 8.dp).weight(1f))
-                    Text(if (lista.isEmpty()) stringResource(R.string.plan_sin_pasos) else stringResource(R.string.plan_hechos, hechos, lista.size),
-                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Icon(if (abierto) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, Modifier.padding(start = 4.dp).size(20.dp))
-                }
-                if (lista.isNotEmpty()) androidx.compose.material3.LinearProgressIndicator(progress = { hechos.toFloat() / lista.size },
-                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
-            }
-        }
-        if (abierto) {
-            lista.forEach { (k, p) -> FilaPaso(pasos, k, p, if (sub == null) subs else emptyList(), onCambio) }
-            NuevoPaso(stringResource(R.string.nuevo_paso)) { x -> onCambio(pasos + PasoPlan(x, false, sub)) }
-        }
+    return pasos.withIndex().filter { if (sub == null) !valido(it.value.s) else it.value.s == sub }
+}
+
+/** Los pasos del plan de una sub-meta (abiertos debajo de su fila): marcar, editar, quitar y agregar ahí mismo. */
+@Composable
+internal fun PasosDeSubMeta(pasos: List<PasoPlan>, sub: Int?, subMetas: List<String>, onCambio: (List<PasoPlan>) -> Unit) {
+    val subs = subMetas.withIndex().filter { it.value.isNotBlank() }
+    Column(Modifier.padding(start = 12.dp, end = 8.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        pasosDe(pasos, sub, subMetas).forEach { (k, p) -> FilaPaso(pasos, k, p, if (sub == null) subs else emptyList(), onCambio) }
+        NuevoPaso(stringResource(R.string.nuevo_paso)) { x -> onCambio(pasos + PasoPlan(x, false, sub)) }
     }
 }

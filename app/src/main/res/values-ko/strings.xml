@@ -4729,4 +4729,5 @@
     <string name="mc_meses">월</string>
     <string name="mc_meses_vacio">아직 어느 달에도 진행하지 않았습니다. 내 경로의 달에서 선택하세요.</string>
     <string name="mc_mes_dias">%2$d일 중 %1$d일</string>
+    <string name="plan_corto">계획</string>
 </resources>

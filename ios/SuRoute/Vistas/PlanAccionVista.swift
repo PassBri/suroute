@@ -49,13 +49,14 @@ struct PlanAccionLista: View {
                 Section(L("plan_accion")) { filas(conIndice, subs); campo(-1, nil) }
             } else {
                 // Cada sub-meta es una tarjeta: su plan se abre al tocar «Plan de acción»
-                ForEach(subs, id: \.0) { (i, t) in
-                    let lista = conIndice.filter { $0.element.s == i }
-                    Section {
-                        botonPlan(i, lista)
+                // Cada sub-meta en una fila compacta (igual que la web y Android): su número (✓ al ganarla), el chip del plan y sus fechas
+                Section {
+                    ForEach(subs, id: \.0) { (i, t) in
+                        let lista = conIndice.filter { $0.element.s == i }
+                        filaSub(i, t, lista)
                         if abiertas.contains(i) { filas(lista, subs); campo(i, i) }
-                    } header: { cabeza(i, t, lista) }
-                }
+                    }
+                } header: { Label(L("mc_tab_sub"), systemImage: "safari") }
                 let generales = conIndice.filter { !validos.contains($0.element.s ?? -1) }
                 if !generales.isEmpty {
                     Section(L("plan_toda_meta")) {
@@ -103,6 +104,64 @@ struct PlanAccionLista: View {
     /// El documento de la meta del año (clave y datos).
     @MainActor private func metaDoc() -> (String, Doc)? {
         (a.docs["meta_anio"] ?? [:]).first { $0.value.i("id") == Int(ref.num) }.map { ($0.key, $0.value) }
+    }
+
+    /// La fila de una sub-meta: número que se vuelve ✓ al ganarla, su texto, el chip «Plan 1/3» y su ícono de fechas.
+    @MainActor private func filaSub(_ i: Int, _ t: String, _ lista: [EnumeratedSequence<[PasoPlan]>.Element]) -> some View {
+        let g = ganada(i), h = lista.filter(\.element.h).count, abierto = abiertas.contains(i)
+        let rango = FechasSub.leer(a, "a", ref.num)[i], txt = rango.flatMap { FechasSub.texto($0) }
+        return HStack(spacing: 8) {
+            Button { withAnimation(.snappy) { alternarGanada(i) } } label: {
+                ZStack {
+                    Circle().fill(g ? color : Color.clear)
+                    Circle().strokeBorder(g ? color : Tema.linea, lineWidth: 1.5)
+                    if g { Image(systemName: "checkmark").font(.caption.weight(.bold)).foregroundStyle(Tema.sobreColor) }
+                    else { Text("\(i + 1)").font(.caption.weight(.semibold).monospacedDigit()).foregroundStyle(Tema.tintaSuave) }
+                }
+                .frame(width: 30, height: 30).frame(width: 44, height: 44)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("\(i + 1). \(t)")
+            .accessibilityAddTraits(g ? .isSelected : [])
+            VStack(alignment: .leading, spacing: 1) {
+                Text(t).font(.subheadline.weight(.medium)).strikethrough(g, color: Tema.tintaSuave).foregroundStyle(g ? Tema.tintaSuave : Tema.tinta).lineLimit(2)
+                if let txt { Text(txt).font(.caption2.monospacedDigit()).foregroundStyle(Tema.burdeos) }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Button { withAnimation(.snappy) { if abierto { abiertas.remove(i) } else { abiertas.insert(i) } } } label: {
+                HStack(spacing: 3) {
+                    Image(systemName: "list.bullet")
+                    Text(lista.isEmpty ? L("plan_corto") : "\(h)/\(lista.count)").monospacedDigit()
+                    Image(systemName: abierto ? "chevron.up" : "chevron.down").font(.caption2.weight(.bold))
+                }
+                .font(.caption.weight(.semibold)).foregroundStyle(Tema.tinta)
+                .padding(.horizontal, 8).frame(height: 30)
+                .background(RoundedRectangle(cornerRadius: 8).fill(abierto ? Tema.oroSuave : Tema.hoja2))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(L("plan_accion"))
+            Button { fechaDe = i } label: { Image(systemName: txt == nil ? "calendar" : "calendar.badge.clock").frame(width: 36, height: 44) }
+                .buttonStyle(.plain).foregroundStyle(txt == nil ? Tema.tintaSuave : Tema.burdeos)
+                .accessibilityLabel(L("fechas_de", t))
+        }
+    }
+
+    /// Ganada: las 8 primeras son los pasos de su campamento en la Brújula; las demás (o sin Brújula), «ganadas:a:<id>».
+    @MainActor private func casilla() -> (Brujula, Casilla)? {
+        guard let d = metaDoc()?.1, let k = Campamento.fijos.firstIndex(of: d.t("eje")) else { return nil }
+        let b = Brujula(a, anio: d.i("anio"))
+        guard let c = b.campamentos[k] else { return nil }
+        return (b, c)
+    }
+    @MainActor private func extras() -> Set<Int> { Set(a.respuesta("ganadas:a:\(ref.num)").split(separator: ",").compactMap { Int($0.trimmingCharacters(in: .whitespaces)) }) }
+    @MainActor private func ganada(_ i: Int) -> Bool {
+        if i < 8, let bc = casilla() { return bc.0.hecho(a, bc.1, i) }
+        return extras().contains(i)
+    }
+    @MainActor private func alternarGanada(_ i: Int) {
+        if i < 8, let bc = casilla() { Brujula.alternarHecho(a, bc.1, i, !bc.0.hecho(a, bc.1, i)); return }
+        var e = extras(); if e.contains(i) { e.remove(i) } else { e.insert(i) }
+        a.responder(PlanAccion.wb, "ganadas:a:\(ref.num)", e.sorted().map(String.init).joined(separator: ","))
     }
 
     /// «Plan de acción · 1 de 3»: al tocarlo se abren (o cierran) los pasos de esa sub-meta.

@@ -4733,4 +4733,5 @@
     <string name="mc_meses">الأشهر</string>
     <string name="mc_meses_vacio">لم تعمل عليه في أي شهر بعد. اختره في الشهر من مساري.</string>
     <string name="mc_mes_dias">%1$d من %2$d يومًا</string>
+    <string name="plan_corto">الخطة</string>
 </resources>

@@ -264,6 +264,8 @@ internal fun MetasTab(vm: PlannerViewModel, bottom: androidx.compose.ui.unit.Dp,
                 plan = PlanMeta.leer(planes[PlanMeta.clave(meta.id)]), onPlan = { vm.guardarPlan(meta.id, it) },
                 fechasSub = FechasSub.leer(planes[FechasSub.clave("a", meta.id)]), onFechasSub = { vm.guardarFechasSub("a", meta.id, it) },
                 meses = metasMes,
+                ganadas = planes["ganadas:a:${meta.id}"].orEmpty().split(',').mapNotNull { it.trim().toIntOrNull() }.toSet(),
+                onGanadas = { vm.guardarGanadas(meta.id, it) },
                 inicial = meta, fase = fase,
                 propositos = propositos,
                 vinculo = vm.vinculo, mandala = mandala, onGanado = { cid, i -> vm.alternarGanado(cid, i) },
@@ -342,6 +344,8 @@ private fun MetaEditor(
     fechasSub: Map<Int, FechasSub.Rango> = emptyMap(),
     onFechasSub: (Map<Int, FechasSub.Rango>) -> Unit = {},
     meses: List<com.rutaalacima.app.data.local.MetaMensualEntity> = emptyList(),
+    ganadas: Set<Int> = emptySet(),
+    onGanadas: (Set<Int>) -> Unit = {},
 ) {
     var m by remember(inicial.id) { mutableStateOf(inicial) }
     Column(
@@ -392,20 +396,27 @@ private fun MetaEditor(
         var abierta by remember(inicial.id) { mutableStateOf<Int?>(null) }
         TarjetaMeta(Icons.Outlined.Explore, stringResource(R.string.mc_tab_sub)) {
             SubMetasEditor(m.subMetas, { m = m.copy(subMetas = it) }, casillaId = vinculo?.id, mandala = mandala, onGanado = { i -> vinculo?.let { onGanado(it.id, i) } },
-                onQuitada = { i -> if (inicial.id != 0L) { onPlan(PlanMeta.quitarSub(plan, i)); onFechasSub(FechasSub.quitarSub(fechasSub, i)) } },
+                onQuitada = { i -> if (inicial.id != 0L) { onPlan(PlanMeta.quitarSub(plan, i)); onFechasSub(FechasSub.quitarSub(fechasSub, i))
+                    if (ganadas.isNotEmpty()) onGanadas(ganadas.filter { it != i }.map { if (it > i) it - 1 else it }.toSet()) } },
                 fechas = if (inicial.id != 0L) fechasSub else null,
                 sugerido = if (m.fechaInicio != null || m.fechaFin != null) FechasSub.Rango(m.fechaInicio, m.fechaFin) else FechasSub.anios(m.anio, m.anio),
                 onFecha = { i, r -> onFechasSub(fechasSub + (i to r)) },
                 conTitulo = false,
-                debajo = if (inicial.id == 0L) null else ({ i -> PlanDeSubMeta(plan, i, lineas, onPlan, abierta == i) { abierta = if (abierta == i) null else i } }))
+                enFila = if (inicial.id == 0L) null else ({ i -> ChipPlan(plan, i, lineas, abierta == i) { abierta = if (abierta == i) null else i } }),
+                debajo = if (inicial.id == 0L) null else ({ i -> if (abierta == i) PasosDeSubMeta(plan, i, lineas, onPlan) }),
+                ganadasExtra = if (inicial.id == 0L) null else ganadas,
+                onGanadaExtra = { i -> onGanadas(if (i in ganadas) ganadas - i else ganadas + i) })
             // Los pasos que aún no tienen sub-meta (o todos, si la meta no tiene sub-metas)
             if (inicial.id != 0L) {
                 val sinSub = plan.any { p -> p.s == null || lineas.getOrNull(p.s).isNullOrBlank() }
                 if (sinSub || lineas.none { it.isNotBlank() }) Surface(shape = RoundedCornerShape(12.dp),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), color = MaterialTheme.colorScheme.surface) {
                     Column {
-                        Text(stringResource(R.string.plan_toda_meta), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 4.dp))
-                        PlanDeSubMeta(plan, null, lineas, onPlan, abierta == -1) { abierta = if (abierta == -1) null else -1 }
+                        Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(stringResource(R.string.plan_toda_meta), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                            ChipPlan(plan, null, lineas, abierta == -1) { abierta = if (abierta == -1) null else -1 }
+                        }
+                        if (abierta == -1) PasosDeSubMeta(plan, null, lineas, onPlan)
                     }
                 }
             } else Text(stringResource(R.string.plan_guarda_meta), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
