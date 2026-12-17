@@ -377,6 +377,32 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
         else -> todos.filter { it.f.take(4) == alc }
     }
     fun postsDe(alc: String) = if (!esAnio(alc)) emptyList() else posts.value.filter { it.anio.toString() == alc }
+    /** Las fotos de una publicación (la principal y las demás, sin videos), igual que la web. */
+    fun fotosPost(p: Post): List<String> = (listOfNotNull(p.foto.takeIf { it.isNotBlank() }) + p.media.filter { !it.esVideo && it.url != p.foto }.map { it.url }).distinct()
+    /**
+     * Una publicación como si fuera un recuerdo, para armar sus páginas (igual que la web): sus páginas (pgp), la edición de
+     * sus fotos (edp) y las fotos agregadas solo en el álbum (pfa) viven en la configuración del álbum; la publicación no cambia.
+     */
+    fun recuerdoPost(alc: String, p: Post): Recuerdo {
+        val cf = cfg(alc); val id = "post:${p.id}"
+        val edp = cf["edp"] as? JsonObject
+        fun conEdicion(base: JsonObject): FotoAlb? { val r = base["r"]?.jsonPrimitive?.contentOrNull ?: return null
+            return FotoAlb.de(JsonObject(((edp?.get(r) as? JsonObject) ?: JsonObject(emptyMap())) + base)) }
+        val extra = ((cf["pfa"] as? JsonObject)?.get(id) as? JsonArray)?.mapNotNull { it as? JsonObject }.orEmpty()
+        val fotos = fotosPost(p).mapNotNull { conEdicion(buildJsonObject { put("r", it) }) } + extra.mapNotNull { conEdicion(it) }
+        return Recuerdo(id, Instant.ofEpochMilli(p.creadoEn).atZone(ZoneId.systemDefault()).toLocalDate().toString(), t = p.metaTitulo, n = p.texto, fotos = fotos,
+            pg = PagAlb.de((cf["pgp"] as? JsonObject)?.get(id)))
+    }
+    fun guardarPost(alc: String, p: Post, r: Recuerdo) {
+        val cf = cfg(alc); val id = r.id; val urls = fotosPost(p).toSet()
+        val pgp = ((cf["pgp"] as? JsonObject) ?: JsonObject(emptyMap())).toMutableMap()
+        if (r.pg.isEmpty()) pgp.remove(id) else pgp[id] = PagAlb.json(r.pg)
+        val edp = ((cf["edp"] as? JsonObject) ?: JsonObject(emptyMap())).toMutableMap()
+        r.fotos.forEach { f -> val e = buildJsonObject { f.edicion(this) }; if (e.isEmpty()) edp.remove(f.r) else edp[f.r] = e }
+        val pfa = ((cf["pfa"] as? JsonObject) ?: JsonObject(emptyMap())).toMutableMap()
+        pfa[id] = buildJsonArray { r.fotos.filter { it.r !in urls }.forEach { f -> add(buildJsonObject { put("r", f.r); put("w", f.w); put("h", f.h) }) } }
+        viewModelScope.launch { c.respuestas.guardar(WB, "albcfg#$alc", JsonObject(cf + mapOf("pgp" to JsonObject(pgp), "edp" to JsonObject(edp), "pfa" to JsonObject(pfa))).toString()) }
+    }
     fun nombre(ctx: Context, alc: String) = when {
         alc.startsWith("v:") -> alc.removePrefix("v:")
         alc.startsWith("t:") -> cfg(alc)["nombre"]?.jsonPrimitive?.contentOrNull.orEmpty().ifBlank { ctx.getString(R.string.alb_mis) }
@@ -490,12 +516,19 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
             }
             if (esAnio(alc) && cf["pub"]?.jsonPrimitive?.booleanOrNull != false) postsDe(alc).forEach { p ->
                 val f = Instant.ofEpochMilli(p.creadoEn).atZone(ZoneId.systemDefault()).toLocalDate().toString()
-                if ("post:${p.id}" in ex || !enRango(f) || (p.foto.isBlank() && p.texto.isBlank())) return@forEach
+                val rp = recuerdoPost(alc, p)
+                if ("post:${p.id}" in ex || !enRango(f) || (rp.fotos.isEmpty() && p.texto.isBlank())) return@forEach
                 val propio = (cf["txt"] as? JsonObject)?.get("post:${p.id}") as? JsonObject
+                val urls = fotosPost(p).toSet()
+                val fotosJson = rp.fotos.filter { it.r !in exf }.mapNotNull { f ->
+                    val src = if (f.r in urls) f.r else asegurar(f.r)?.let { Uri.fromFile(it).toString() } ?: return@mapNotNull null
+                    buildJsonObject { put("k", f.r); put("src", src); if (f.w > 0) { put("w", f.w); put("h", f.h) }; f.edicion(this) }
+                }
                 add(buildJsonObject {
                     put("id", "post:${p.id}"); put("fecha", f)
                     put("titulo", propio?.get("t")?.jsonPrimitive?.contentOrNull ?: p.metaTitulo); put("nota", propio?.get("n")?.jsonPrimitive?.contentOrNull ?: p.texto)
-                    put("fotos", buildJsonArray { if (p.foto.isNotBlank() && p.foto !in exf) add(buildJsonObject { put("src", p.foto) }) })
+                    put("fotos", JsonArray(fotosJson))
+                    if (rp.pg.isNotEmpty()) put("pg", PagAlb.json(rp.pg))
                 })
             }
         }

@@ -128,6 +128,31 @@ enum Album {
         return dentro
     }
     static func lista(_ c: [String: Any], _ k: String) -> Set<String> { Set(c[k] as? [String] ?? []) }
+    /// Una publicación como si fuera un recuerdo, para armar sus páginas (igual que la web y Android): sus páginas (pgp), la
+    /// edición de sus fotos (edp) y las fotos agregadas solo en el álbum (pfa) viven en la configuración del álbum.
+    static func recuerdoPost(_ a: Almacen, _ alc: String, _ p: Post) -> Recuerdo {
+        let c = cfg(a, alc), id = "post:\(p.id)", edp = c["edp"] as? [String: [String: Any]] ?? [:]
+        var base: [[String: Any]] = p.imagen.map { [["r": $0.absoluteString]] } ?? []
+        base += ((c["pfa"] as? [String: [[String: Any]]])?[id] ?? [])
+        let fotos = base.compactMap { x -> FotoAlb? in
+            guard let r = x["r"] as? String else { return nil }
+            return FotoAlb.de((edp[r] ?? [:]).merging(x) { _, b in b }, r: r)
+        }
+        var r = Recuerdo(id: id, f: Fecha.iso(p.fecha), t: p.meta_titulo ?? "", n: p.texto, fotos: fotos)
+        r.pg = PagAlb.de((c["pgp"] as? [String: Any])?[id])
+        return r
+    }
+    static func guardarPost(_ a: Almacen, _ alc: String, _ p: Post, _ r: Recuerdo) {
+        var c = cfg(a, alc); let url = p.imagen?.absoluteString
+        var pgp = c["pgp"] as? [String: Any] ?? [:]; pgp[r.id] = r.pg.isEmpty ? nil : PagAlb.json(r.pg); c["pgp"] = pgp
+        var edp = c["edp"] as? [String: Any] ?? [:]
+        for f in r.fotos { var e: [String: Any] = [:]; f.edicion(&e); edp[f.r] = e.isEmpty ? nil : e }
+        c["edp"] = edp
+        var pfa = c["pfa"] as? [String: Any] ?? [:]
+        pfa[r.id] = r.fotos.filter { $0.r != url }.map { ["r": $0.r, "w": $0.w, "h": $0.h] as [String: Any] }
+        c["pfa"] = pfa
+        if let d = try? JSONSerialization.data(withJSONObject: c, options: [.sortedKeys]), let s = String(data: d, encoding: .utf8) { a.responder(wb, "albcfg#\(alc)", s) }
+    }
     static func poner(_ a: Almacen, _ alc: String, _ k: String, _ v: Any) {
         var c = cfg(a, alc); c[k] = v
         if let d = try? JSONSerialization.data(withJSONObject: c, options: [.sortedKeys]), let s = String(data: d, encoding: .utf8) { a.responder(wb, "albcfg#\(alc)", s) }
@@ -204,10 +229,20 @@ enum Album {
             let propios = c["txt"] as? [String: [String: String]] ?? [:]
             for p in posts where (p.anio ?? Fecha.cal.component(.year, from: p.fecha)) == Int(alc) {
                 let f = Fecha.iso(p.fecha)
-                if ex.contains("post:\(p.id)") || !enRango(f) || (p.imagen == nil && p.texto.isEmpty) { continue }
-                var fotos: [[String: Any]] = []; if let u = p.imagen?.absoluteString, !exf.contains(u) { fotos.append(["src": u]) }
+                let rp = recuerdoPost(a, alc, p)
+                if ex.contains("post:\(p.id)") || !enRango(f) || (rp.fotos.isEmpty && p.texto.isEmpty) { continue }
+                var fotos: [[String: Any]] = []
+                for x in rp.fotos where !exf.contains(x.r) {
+                    let src: String
+                    if x.r == p.imagen?.absoluteString { src = x.r } else if let u = await asegurar(x.r) { src = u.absoluteString } else { continue }
+                    var o = x.motor(src); o["k"] = x.r
+                    if x.w == 0 { o["w"] = nil; o["h"] = nil }
+                    fotos.append(o)
+                }
                 let pr = propios["post:\(p.id)"]
-                lista.append(["id": "post:\(p.id)", "fecha": f, "titulo": pr?["t"] ?? p.meta_titulo ?? "", "nota": pr?["n"] ?? p.texto, "fotos": fotos])
+                var po: [String: Any] = ["id": "post:\(p.id)", "fecha": f, "titulo": pr?["t"] ?? p.meta_titulo ?? "", "nota": pr?["n"] ?? p.texto, "fotos": fotos]
+                if !rp.pg.isEmpty { po["pg"] = PagAlb.json(rp.pg) }
+                lista.append(po)
             }
         }
         var tapa: Any = NSNull()

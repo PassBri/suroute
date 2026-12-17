@@ -61,6 +61,8 @@
   /* ---------- Fotos: depósito privado (enlaces firmados) o este navegador ---------- */
   const URLS = new Map();
   async function urlsDe(rutas) {
+    // Las fotos de las publicaciones ya son enlaces: se usan tal cual
+    rutas.forEach(r => { if (r && /^(https?:|data:|blob:)/.test(r) && !URLS.has(r)) URLS.set(r, r); });
     const faltan = [...new Set(rutas)].filter(r => r && !URLS.has(r));
     const locales = faltan.filter(r => r.startsWith("local:")), nube = faltan.filter(r => !r.startsWith("local:"));
     for (const r of locales) { const b = await IDB.leer(r).catch(() => null); URLS.set(r, b ? URL.createObjectURL(b) : ""); }
@@ -516,11 +518,15 @@
       if (!estado.misPosts && typeof cargarMisPosts === "function") await cargarMisPosts();
       for (const x of postsDe(alc)) {
         if (ex.has("post:" + x.id) || !enRango(iso(new Date(x.creadoEn)))) continue;
+        const pid = "post:" + x.id, edp = c.edp || {}, extra = ((c.pfa || {})[pid] || []).filter(f => !exf.has(f.r));
         const srcs = fotosPost(x).filter(u => !exf.has(u));
-        if (!srcs.length && !x.texto) continue;
-        const fotos = await Promise.all(srcs.slice(0, 8).map(src => new Promise(ok => { const i = new Image(); i.onload = () => ok({ src, w: i.naturalWidth, h: i.naturalHeight }); i.onerror = () => ok(null); i.src = src; })));
-        const tx = (c.txt || {})["post:" + x.id] || {};
-        lista.push({ id: "post:" + x.id, fecha: iso(new Date(x.creadoEn)), titulo: tx.t ?? x.metaTitulo ?? "", nota: tx.n ?? x.texto ?? "", fotos: fotos.filter(Boolean) });
+        if (!srcs.length && !extra.length && !x.texto) continue;
+        const fotos = await Promise.all(srcs.slice(0, 12).map(src => new Promise(ok => { const i = new Image(); i.onload = () => ok({ ...edicion(edp[src] || {}), k: src, src, w: i.naturalWidth, h: i.naturalHeight }); i.onerror = () => ok(null); i.src = src; })));
+        // Las fotos agregadas a esta publicación solo en el álbum
+        const ue = extra.length ? await urlsDe(extra.map(f => f.r)) : [];
+        extra.forEach((f, i) => { if (ue[i]) fotos.push({ ...edicion(edp[f.r] || {}), k: f.r, src: ue[i], w: f.w, h: f.h }); });
+        const tx = (c.txt || {})[pid] || {};
+        lista.push({ id: pid, fecha: iso(new Date(x.creadoEn)), titulo: tx.t ?? x.metaTitulo ?? "", nota: tx.n ?? x.texto ?? "", fotos: fotos.filter(Boolean), pg: (c.pgp || {})[pid] });
       }
     }
     const nombre = (c.per || p.nombre || "").split(" ")[0];
@@ -685,6 +691,26 @@
     Object.keys(cambio).forEach(k => { if (n[k] === "" || n[k] == null || (k === "ly" && n[k] === "AUTO")) delete n[k]; });
     responder(WB, "alb#" + id, JSON.stringify(n));
   }
+  /** Lo que se arma a mano en el editor: un recuerdo o una publicación del año. Las publicaciones no se tocan: sus páginas
+   *  (pgp), la edición de sus fotos (edp) y las fotos agregadas en el álbum (pfa) quedan en la configuración del álbum. */
+  function fuente(id, alc = ED.alc) {
+    if (!String(id).startsWith("post:")) return recuerdos().find(x => x.id === id);
+    const c = cfg(alc), x = postsDe(alc).find(p => "post:" + p.id === id); if (!x) return null;
+    const edp = c.edp || {}, extra = (c.pfa || {})[id] || [];
+    return { id, post: true, fotos: [...fotosPost(x).map(u => ({ r: u })), ...extra].map(f => ({ ...f, ...(edp[f.r] || {}) })), pg: (c.pgp || {})[id] };
+  }
+  function ponerFuente(id, cambio) {
+    if (!String(id).startsWith("post:")) return ponerRecuerdo(id, cambio);
+    const c = cfg(ED.alc), x = postsDe(ED.alc).find(p => "post:" + p.id === id), urls = x ? fotosPost(x) : [], out = {};
+    if ("pg" in cambio) { const m = { ...(c.pgp || {}) }; if (cambio.pg && cambio.pg.length) m[id] = cambio.pg; else delete m[id]; out.pgp = m; }
+    if (cambio.fotos) {
+      const edp = { ...(c.edp || {}) };
+      cambio.fotos.forEach(f => { const e = edicion(f); if (Object.keys(e).length) edp[f.r] = e; else delete edp[f.r]; });
+      out.edp = edp;
+      out.pfa = { ...(c.pfa || {}), [id]: cambio.fotos.filter(f => !urls.includes(f.r)).map(f => ({ r: f.r, w: f.w, h: f.h })) };
+    }
+    guardarCfg(ED.alc, out);
+  }
   /* ---------- Las páginas de un recuerdo, armadas a mano: diseño de cada página, qué fotos lleva, en qué orden y de qué tamaño ---------- */
   const DIS_PAG = [["UNA", "Una foto", 1], ["VERTICAL", "Una alta", 1], ["COMPLETA", "Página completa", 1], ["MARCO", "Con marco", 1], ["DOS", "Dos fotos", 2], ["TRES", "Tres fotos", 3], ["CUATRO", "Cuatro fotos", 4], ["SEIS", "Seis fotos", 6]];
   const cupoDe = ly => (DIS_PAG.find(x => x[0] === ly) || DIS_PAG[0])[2];
@@ -714,7 +740,7 @@
           <button type="button" data-ed-enc="${esc(ruta)}" aria-label="Recortar y ajustar">${ic("editar")}</button>
           <button type="button" data-pb="fuera" data-arg="${pi}|${j}" aria-label="Quitar de la página">${ic("cerrar")}</button>
         </div></div>`;
-    return `<p class="alb-sub">Páginas de este recuerdo</p>
+    return `<p class="alb-sub">${r.post ? "Páginas de esta publicación" : "Páginas de este recuerdo"}</p>
       <p class="suave pb-ayuda">Elige el diseño de cada página, qué fotos lleva y de qué tamaño. Con las flechas mueves una foto dentro de la página o a otra; con el lápiz la recortas.</p>
       <div class="pb">${ps.map((p, pi) => { const cupo = cupoDe(p.ly), sobran = p.f.length > cupo;
         return `<section class="pb-pag${k === pi ? " sel" : ""}">
@@ -739,7 +765,7 @@
     fn(ps);
     // Las páginas vacías salen (menos la que se acaba de crear, para llenarla)
     const limpio = ps.filter((p, i) => p.f.length || i === ps.length - 1 || ps.length === 1).map(p => ({ ly: p.ly, f: p.f, ...(p.t && p.t < 100 ? { t: p.t } : {}) }));
-    ponerRecuerdo(r.id, { ...extra, pg: limpio });
+    ponerFuente(r.id, { ...extra, pg: limpio });
   }
   function panelEditor() {
     const alc = ED.alc, c = cfg(alc), s = ED.sel, cd = (k, ph = "", max = 120) => `<input data-ed-cfg="${k}" maxlength="${max}" value="${esc(c[k] || "")}" placeholder="${esc(ph)}">`;
@@ -760,8 +786,11 @@
       <p class="suave" style="font-size:13px">El nombre del viaje y sus lugares salen de tus recuerdos: cámbialos tocando sus páginas.</p>` + pie;
     if (s.r.startsWith("post:")) {
       const x = postsDe(alc).find(p => "post:" + p.id === s.r), tx = (c.txt || {})[s.r] || {};
+      const fp = fuente(s.r);
       return cab("Publicación") + `<div class="form">${campo("Título", `<input data-ed-post="t" maxlength="120" value="${esc(tx.t ?? x?.metaTitulo ?? "")}">`)}${campo("Texto", `<textarea data-ed-post="n" rows="5" maxlength="600">${esc(tx.n ?? x?.texto ?? "")}</textarea>`)}</div>
-        <p class="suave" style="font-size:13px">Solo cambia en este álbum; tu publicación queda igual.</p><button class="btn mini" data-ed-quitar="${esc(s.r)}">${ic("ojoNo")} Sacar del álbum</button>` + pie;
+        <p class="suave" style="font-size:13px">Solo cambia en este álbum; tu publicación queda igual.</p>
+        ${fp ? paginasPanel(fp, new Set(c.exf || [])) : ""}
+        <div class="alb-ed-acc"><button class="btn mini" data-ed-quitar="${esc(s.r)}">${ic("ojoNo")} Sacar del álbum</button></div>` + pie;
     }
     const r = recuerdos().find(x => x.id === s.r);
     if (!r) return cab("Aporte") + `<p class="suave">Esta página es un aporte del álbum compartido: sus textos los cambia quien lo subió.</p><button class="btn mini" data-ed-quitar="${esc(s.r)}">${ic("ojoNo")} Sacar del álbum</button>`;
@@ -811,12 +840,12 @@
       else if (t.dataset.edTapa != null) { guardarCfg(alc, { tapa: t.dataset.edTapa }); pintarEditor(); }
       else if (t.dataset.edDz != null && s) { ponerRecuerdo(s.r, { dz: t.dataset.edDz }); pintarEditor(); }
       else if (t.dataset.edFoto) { guardarCfg(alc, { exf: alternar(cfg(alc).exf || [], t.dataset.edFoto) }); pintarEditor(); }
-      else if (t.dataset.edEnc && s) { const r = recuerdos().find(x => x.id === s.r), i = (r?.fotos || []).findIndex(f => f.r === t.dataset.edEnc); if (i >= 0) encuadre(r.fotos[i], x => { const fotos = r.fotos.slice(); fotos[i] = x; ponerRecuerdo(r.id, { fotos }); toast("Foto editada"); pintarEditor(); }); }
+      else if (t.dataset.edEnc && s) { const r = fuente(s.r), i = (r?.fotos || []).findIndex(f => f.r === t.dataset.edEnc); if (i >= 0) encuadre(r.fotos[i], x => { const fotos = r.fotos.slice(); fotos[i] = x; ponerFuente(r.id, { fotos }); toast("Foto editada"); pintarEditor(); }); }
       else if (t.dataset.pb && s) {
-        const r = recuerdos().find(x => x.id === s.r); if (!r) return;
+        const r = fuente(s.r); if (!r) return;
         const [a1, a2] = String(t.dataset.arg || "").split("|"), pi = Number(a1), j = Number(a2), op = t.dataset.pb;
         if (op === "mas") { ED.pagMas = pi; v.querySelector("[data-pb-archivo]")?.click(); return; }
-        if (op === "auto") { ponerRecuerdo(r.id, { pg: "" }); pintarEditor(); return; }
+        if (op === "auto") { ponerFuente(r.id, { pg: "" }); pintarEditor(); return; }
         cambiarPaginas(r, ps => {
           const p = ps[pi];
           if (op === "ly") p.ly = a2;
@@ -843,16 +872,16 @@
     v.addEventListener("change", e => {
       const t = e.target, s = ED.sel;
       if (t.classList.contains("alb-ed-dis-global")) { guardarCfg(alc, { d: t.value }); pintarEditor(); return; }
-      if (t.dataset.pbTam != null && s) { const r = recuerdos().find(x => x.id === s.r); if (r) { cambiarPaginas(r, ps => { ps[Number(t.dataset.pbTam)].t = Number(t.value); }); edLuego(); } return; }
+      if (t.dataset.pbTam != null && s) { const r = fuente(s.r); if (r) { cambiarPaginas(r, ps => { ps[Number(t.dataset.pbTam)].t = Number(t.value); }); edLuego(); } return; }
       if (t.hasAttribute("data-pb-archivo") && s) {
-        const r = recuerdos().find(x => x.id === s.r), archivos = [...(t.files || [])]; t.value = ""; if (!r || !archivos.length) return;
+        const r = fuente(s.r), archivos = [...(t.files || [])]; t.value = ""; if (!r || !archivos.length) return;
         toast(archivos.length > 1 ? `Subiendo ${archivos.length} fotos…` : "Subiendo la foto…");
         (async () => {
           const nuevas = [];
           for (const a of archivos) { try { nuevas.push(await subirFoto(a)); } catch { toast("No se pudo leer una de las fotos"); } }
           if (!nuevas.length) return;
           // Las fotos nuevas y su página van en un solo guardado
-          const actual = recuerdos().find(x => x.id === r.id) || r, fotos = [...(actual.fotos || []), ...nuevas], pi = ED.pagMas ?? 0;
+          const actual = fuente(r.id) || r, fotos = [...(actual.fotos || []), ...nuevas], pi = ED.pagMas ?? 0;
           cambiarPaginas({ ...actual, fotos }, ps => { const q = ps[pi] || ps[ps.length - 1]; nuevas.forEach(n => q.f.push(n.r)); if (q.f.length > cupoDe(q.ly)) q.ly = ["UNA", "DOS", "TRES", "CUATRO", "SEIS", "SEIS"][Math.min(5, q.f.length - 1)]; }, { fotos });
           toast(nuevas.length > 1 ? "Fotos agregadas" : "Foto agregada"); pintarEditor();
         })();

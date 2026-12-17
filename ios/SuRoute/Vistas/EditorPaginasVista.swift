@@ -82,10 +82,14 @@ struct EditorPaginasVista: View {
                 case "contra":
                     CampoCfg(alc: alc, k: "lema", titulo: L("alb_lema"), valor: Album.texto(c, "lema")) { version += 1 }
                 default:
-                    if let r = Album.todos(a).first(where: { $0.id == s.r }) {
+                    if s.r.hasPrefix("post:"), let p = posts.first(where: { "post:\($0.id)" == s.r }) {
+                        // Una publicación: sus páginas se arman igual (quedan solo en este álbum; la publicación no cambia)
+                        PaginasRecuerdoVista(r: Album.recuerdoPost(a, alc, p), exf: Album.lista(c, "exf"), pagSel: s.k, listo: { version += 1 }, onAgregar: nil,
+                                             guardarCon: { x in Album.guardarPost(a, alc, p, x) })
+                    } else if let r = Album.todos(a).first(where: { $0.id == s.r }) {
                         EditarRecuerdoPagina(r: r) { version += 1 } onMas: { masDe = r }
                         // Cada página a mano: su diseño, qué fotos lleva, en qué orden y de qué tamaño (igual que la web y Android)
-                        PaginasRecuerdoVista(r: r, exf: Album.lista(c, "exf"), pagSel: s.k) { version += 1 } onAgregar: { masDe = r }
+                        PaginasRecuerdoVista(r: r, exf: Album.lista(c, "exf"), pagSel: s.k, listo: { version += 1 }, onAgregar: { masDe = r })
                     } else {
                         Text(L("alb_ed_otro")).font(.subheadline).foregroundStyle(Tema.tintaSuave)
                     }
@@ -203,8 +207,11 @@ private struct PaginasRecuerdoVista: View {
     let exf: Set<String>
     let pagSel: Int?
     let listo: () -> Void
-    let onAgregar: () -> Void
+    let onAgregar: (() -> Void)?
+    /// Cómo se guarda: el recuerdo (por omisión) o la publicación en la configuración del álbum.
+    var guardarCon: ((Recuerdo) -> Void)? = nil
     @State private var editar: FotoSel?
+    private func grabar(_ x: Recuerdo) { if let guardarCon { guardarCon(x) } else { Album.guardar(a, x, antes: r) } }
     private struct FotoSel: Identifiable { let f: FotoAlb; var id: String { f.r } }
     private static let nombres = ["UNA": "alb_pg_una", "VERTICAL": "alb_pg_vertical", "COMPLETA": "alb_pg_completa", "MARCO": "alb_pg_marco",
                                   "DOS": "alb_pg_dos", "TRES": "alb_pg_tres", "CUATRO": "alb_pg_cuatro", "SEIS": "alb_pg_seis"]
@@ -223,7 +230,7 @@ private struct PaginasRecuerdoVista: View {
         for i in ps.indices where ps[i].f.count > PagAlb.cupo(ps[i].ly) { ps[i].ly = PagAlb.paraN(ps[i].f.count) }
         let ultima = ps.count - 1
         var x = r; x.pg = ps.enumerated().filter { !$0.element.f.isEmpty || $0.offset == ultima }.map(\.element)
-        Album.guardar(a, x, antes: r); listo()
+        grabar(x); listo()
     }
 
     var body: some View {
@@ -235,7 +242,7 @@ private struct PaginasRecuerdoVista: View {
             ForEach(Array(ps.enumerated()), id: \.offset) { pi, p in pagina(pi, p, total: ps.count) }
             HStack {
                 Button { guardar { $0.append(PagAlb()) } } label: { Label(L("alb_pg_nueva"), systemImage: "plus") }.buttonStyle(.bordered)
-                if !r.pg.isEmpty { Button(L("alb_pg_auto")) { var x = r; x.pg = []; Album.guardar(a, x, antes: r); listo() }.buttonStyle(.bordered) }
+                if !r.pg.isEmpty { Button(L("alb_pg_auto")) { var x = r; x.pg = []; grabar(x); listo() }.buttonStyle(.bordered) }
             }
             if !sueltas.isEmpty {
                 let destino = min(max(pagSel ?? ps.count - 1, 0), ps.count - 1)
@@ -252,7 +259,7 @@ private struct PaginasRecuerdoVista: View {
         }
         .sheet(item: $editar) { sel in
             let f = sel.f
-            HojaEncuadre(foto: f) { x in var n = r; n.fotos = r.fotos.map { $0.r == f.r ? x : $0 }; Album.guardar(a, n, antes: r); listo() }
+            HojaEncuadre(foto: f) { x in var n = r; n.fotos = r.fotos.map { $0.r == f.r ? x : $0 }; grabar(n); listo() }
         }
     }
 
@@ -301,7 +308,7 @@ private struct PaginasRecuerdoVista: View {
                         .overlay(RoundedRectangle(cornerRadius: 10).stroke(Tema.linea))
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                     }
-                    if p.f.count < cupo {
+                    if p.f.count < cupo, let onAgregar {
                         Button(action: onAgregar) {
                             VStack(spacing: 4) { Image(systemName: "plus"); Text(L("alb_pg_agregar")).font(.caption) }
                                 .frame(width: 132, height: 156)

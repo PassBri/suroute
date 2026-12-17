@@ -66,7 +66,9 @@ internal fun paginasDe(r: Recuerdo, exf: Set<String>): List<PagAlb> {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun PaginasRecuerdo(vm: AlbumViewModel, r: Recuerdo, exf: Set<String>, pagSel: Int?, onCambio: () -> Unit, onAgregar: () -> Unit) {
+internal fun PaginasRecuerdo(vm: AlbumViewModel, r: Recuerdo, exf: Set<String>, pagSel: Int?, onCambio: () -> Unit, onAgregar: (() -> Unit)?,
+                             /** Cómo se guarda: el recuerdo, o la publicación en la configuración del álbum. */
+                             onGuardar: (Recuerdo) -> Unit = { vm.guardar(it, r) }) {
     val ps = paginasDe(r, exf)
     var editar by remember { mutableStateOf<FotoAlb?>(null) }
     fun guardar(cambio: (MutableList<MutableList<String>>, MutableList<String>, MutableList<Int>) -> Unit) {
@@ -74,7 +76,7 @@ internal fun PaginasRecuerdo(vm: AlbumViewModel, r: Recuerdo, exf: Set<String>, 
         cambio(fs, ls, ts)
         val nuevas = fs.indices.map { i -> PagAlb(ls[i].let { ly -> if (fs[i].size > PagAlb.cupo(ly)) PagAlb.paraN(fs[i].size) else ly }, fs[i], ts[i]) }
             .filterIndexed { i, p -> p.f.isNotEmpty() || i == fs.size - 1 }
-        vm.guardar(r.copy(pg = nuevas), r); onCambio()
+        onGuardar(r.copy(pg = nuevas)); onCambio()
     }
     val puestas = ps.flatMap { it.f }.toSet()
     val sueltas = r.fotos.filter { it.r !in exf && it.r !in puestas }
@@ -114,7 +116,7 @@ internal fun PaginasRecuerdo(vm: AlbumViewModel, r: Recuerdo, exf: Set<String>, 
                                 }
                             }
                         }
-                        if (p.f.size < cupo) Surface(onClick = onAgregar, shape = RoundedCornerShape(10.dp), border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        if (p.f.size < cupo && onAgregar != null) Surface(onClick = onAgregar, shape = RoundedCornerShape(10.dp), border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                             modifier = Modifier.size(132.dp, 156.dp)) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                                 Icon(Icons.Filled.Add, null); Text(stringResource(R.string.alb_pg_agregar), style = MaterialTheme.typography.labelMedium)
@@ -137,7 +139,7 @@ internal fun PaginasRecuerdo(vm: AlbumViewModel, r: Recuerdo, exf: Set<String>, 
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { guardar { f, l, t -> f.add(mutableListOf()); l.add("UNA"); t.add(100) } }) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Text(stringResource(R.string.alb_pg_nueva), Modifier.padding(start = 6.dp)) }
-            if (r.pg.isNotEmpty()) OutlinedButton(onClick = { vm.guardar(r.copy(pg = emptyList()), r); onCambio() }) { Text(stringResource(R.string.alb_pg_auto)) }
+            if (r.pg.isNotEmpty()) OutlinedButton(onClick = { onGuardar(r.copy(pg = emptyList())); onCambio() }) { Text(stringResource(R.string.alb_pg_auto)) }
         }
         // Las fotos que quedaron sin página: tocarlas las pone en la página elegida (o en la última)
         if (sueltas.isNotEmpty()) {
@@ -149,7 +151,7 @@ internal fun PaginasRecuerdo(vm: AlbumViewModel, r: Recuerdo, exf: Set<String>, 
         }
     }
     editar?.let { f ->
-        DialogoEncuadre(vm, f, onListo = { x -> vm.guardar(r.copy(fotos = r.fotos.map { if (it.r == f.r) x else it }), r); editar = null; onCambio() }, onCancelar = { editar = null })
+        DialogoEncuadre(vm, f, onListo = { x -> onGuardar(r.copy(fotos = r.fotos.map { if (it.r == f.r) x else it })); editar = null; onCambio() }, onCancelar = { editar = null })
     }
 }
 

@@ -154,7 +154,11 @@ fun EditorPaginas(vm: AlbumViewModel, alc: String, onHojear: (String) -> Unit, o
                         s.tipo == "contra" -> campoCfg("lema", R.string.alb_lema)
                         else -> {
                             val r = recuerdos.firstOrNull { it.id == s.r }
-                            if (r == null) Text(stringResource(R.string.alb_ed_otro), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            val post = if (s.r.startsWith("post:")) vm.postsDe(alc).firstOrNull { "post:${it.id}" == s.r } else null
+                            val exfP = (cf["exf"] as? kotlinx.serialization.json.JsonArray)?.mapNotNull { it.jsonPrimitive.contentOrNull }?.toSet().orEmpty()
+                            // Una publicación: sus páginas se arman igual (quedan solo en este álbum; la publicación no cambia)
+                            if (post != null) PaginasRecuerdo(vm, vm.recuerdoPost(alc, post), exfP, s.k, onCambio = { cambio() }, onAgregar = null) { x -> vm.guardarPost(alc, post, x) }
+                            else if (r == null) Text(stringResource(R.string.alb_ed_otro), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             else {
                                 var t by remember(r) { mutableStateOf(r.t) }; var l by remember(r) { mutableStateOf(r.l) }; var n by remember(r) { mutableStateOf(r.n) }
                                 OutlinedTextField(t, { t = it.take(120) }, label = { Text(stringResource(R.string.alb_titulo)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
