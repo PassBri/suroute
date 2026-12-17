@@ -4699,4 +4699,11 @@
     <string name="fechas_inicio_fin">Inizio e fine</string>
     <string name="fechas_quitar">Rimuovi le date</string>
     <string name="fechas_de">Date di: %1$s</string>
+    <string name="widget_dia_nombre">Segna la giornata</string>
+    <string name="widget_dia_desc">Segna le tue abitudini senza aprire l\'app e guarda cosa scade presto</string>
+    <string name="widget_dia_completo">Giornata completa: %1$d su %1$d</string>
+    <string name="widget_vence_hoy">scade oggi</string>
+    <string name="widget_vence_manana">scade domani</string>
+    <string name="widget_vence_en">tra %1$d giorni</string>
+    <string name="widget_abrir">Apri SuRoute per vedere le tue abitudini</string>
 </resources>

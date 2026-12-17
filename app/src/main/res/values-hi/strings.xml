@@ -4699,4 +4699,11 @@
     <string name="fechas_inicio_fin">शुरुआत और अंत</string>
     <string name="fechas_quitar">तारीखें हटाएँ</string>
     <string name="fechas_de">तारीखें: %1$s</string>
+    <string name="widget_dia_nombre">आज का दिन चिह्नित करें</string>
+    <string name="widget_dia_desc">ऐप खोले बिना आदतें चिह्नित करें और देखें कि जल्द क्या पूरा होना है</string>
+    <string name="widget_dia_completo">दिन पूरा: %1$d में से %1$d</string>
+    <string name="widget_vence_hoy">आज अंतिम दिन</string>
+    <string name="widget_vence_manana">कल अंतिम दिन</string>
+    <string name="widget_vence_en">%1$d दिन बाद</string>
+    <string name="widget_abrir">अपनी आदतें देखने के लिए SuRoute खोलें</string>
 </resources>

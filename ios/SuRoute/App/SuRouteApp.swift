@@ -11,6 +11,7 @@ struct SuRouteApp: App {
                 .tint(Tema.burdeos)
                 .task { await almacen.arrancar() }
                 .onChange(of: almacen.version) { _, _ in PuenteWidget.actualizar() }
+                .onChange(of: almacen.sincronizado) { _, _ in PuenteWidget.actualizar() }
         }
     }
 }
@@ -37,7 +38,7 @@ struct Raiz: View {
             else { Pestanas() }
         }
         .task(id: a.sincronizado) { if a.sincronizado { await Recordatorios.programar(); await AvisosAlbum.programar(a) } }
-        .onChange(of: fase) { _, f in if f == .active { Task { await a.traerDeLaNube() } } }
+        .onChange(of: fase) { _, f in if f == .active { PuenteWidget.actualizar(); Task { await a.traerDeLaNube() } } }
         .onOpenURL { u in if u.scheme == "rutacima", let c = Vinculo.codigo(u.absoluteString) { vinculo = c } }
         .sheet(item: Binding(get: { vinculo.map(AnioCodigo.init) }, set: { vinculo = $0?.id })) { x in NavigationStack { WebVista(codigoEntrante: x.id) } }
     }
@@ -89,16 +90,56 @@ struct BotonPerfil: View {
     }
 }
 
-/// Le deja al widget «Tu paso de hoy» los hábitos de hoy y el siguiente que falta.
+/// Le deja a los widgets («Tu paso de hoy» y «Marcar el día») los hábitos de hoy, el siguiente que falta y lo que vence
+/// más pronto; y aplica lo que se marcó desde el widget con la app cerrada.
 @MainActor
 enum PuenteWidget {
     private static var ultimo = ""
     static func actualizar() {
-        let a = Almacen.shared, h = Habitos.lista(a), m = Habitos.marcados(a)
-        let r = ResumenWidget(hechos: h.filter { m.contains($0.id) }.count, total: h.count, cumbre: Perfil(a).cumbre,
-                              siguiente: h.first { !m.contains($0.id) }?.texto ?? "", fecha: Fecha.iso())
-        let firma = "\(r.hechos)|\(r.total)|\(r.cumbre)|\(r.siguiente)|\(r.fecha)"
+        let a = Almacen.shared
+        aplicarPendientes(a)
+        let h = Habitos.lista(a), m = Habitos.marcados(a)
+        let lista = h.map { HabitoWidget(id: $0.id, t: $0.texto, h: m.contains($0.id)) }
+        let v = proximoVencimiento(a)
+        let r = ResumenWidget(hechos: lista.filter(\.h).count, total: h.count, cumbre: Perfil(a).cumbre,
+                              siguiente: lista.first { !$0.h }?.t ?? "", fecha: Fecha.iso(),
+                              habitos: lista, vence: v?.0, venceFecha: v?.1)
+        let firma = "\(r.hechos)|\(r.total)|\(r.cumbre)|\(r.fecha)|\(lista.map { $0.id + ($0.h ? "+" : "-") + $0.t }.joined())|\(r.vence ?? "")|\(r.venceFecha ?? "")"
         guard firma != ultimo else { return }
         ultimo = firma; r.guardar(); WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    /// Lo marcado en el widget con la app cerrada queda como en el widget (y de ahí viaja a la web y Android).
+    private static func aplicarPendientes(_ a: Almacen) {
+        guard a.uid != nil, a.sincronizado || Config.demo else { return }
+        let p = PendientesWidget.leer(); guard !p.isEmpty else { return }
+        PendientesWidget.limpiar()
+        for (k, marcado) in p {
+            let partes = k.split(separator: "|", maxSplits: 1).map(String.init); guard partes.count == 2 else { continue }
+            if Habitos.marcados(a, partes[0]).contains(partes[1]) != marcado { Habitos.alternar(a, partes[1], partes[0]) }
+        }
+    }
+
+    /// Lo que vence más pronto desde hoy: la cumbre, una meta del año o una sub-meta (nombre y aaaa-mm-dd), igual que Android.
+    static func proximoVencimiento(_ a: Almacen) -> (String, String)? {
+        let hoy = Fecha.iso()
+        var mejor: (String, String)?
+        func ver(_ nombre: String, _ fin: Date?) {
+            guard let fin, !nombre.isEmpty else { return }
+            let f = FechasSub.iso(fin)
+            if f >= hoy, mejor == nil || f < mejor!.1 { mejor = (nombre, f) }
+        }
+        func lineas(_ t: String) -> [(Int, String)] {
+            t.components(separatedBy: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.enumerated().filter { !$0.element.isEmpty }.map { ($0.offset, $0.element) }
+        }
+        for (letra, tipo, campo) in [("p", "proposito", "metasEspecificas"), ("a", "meta_anio", "subMetas")] {
+            for d in (a.docs[tipo] ?? [:]).values {
+                ver(d.t("titulo"), FechasSub.deMs(d.i("fechaFin")))
+                guard let id = d.i("id") else { continue }
+                let fx = FechasSub.leer(a, letra, Int64(id))
+                for (n, t) in lineas(d.t(campo)) { ver(t, fx[n]?.f) }
+            }
+        }
+        return mejor
     }
 }

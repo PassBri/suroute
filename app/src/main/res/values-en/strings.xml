@@ -4699,4 +4699,11 @@
     <string name="fechas_inicio_fin">Start and end</string>
     <string name="fechas_quitar">Remove dates</string>
     <string name="fechas_de">Dates for: %1$s</string>
+    <string name="widget_dia_nombre">Mark your day</string>
+    <string name="widget_dia_desc">Check off your habits without opening the app and see what\'s due soon</string>
+    <string name="widget_dia_completo">Day complete: %1$d of %1$d</string>
+    <string name="widget_vence_hoy">due today</string>
+    <string name="widget_vence_manana">due tomorrow</string>
+    <string name="widget_vence_en">in %1$d days</string>
+    <string name="widget_abrir">Open SuRoute to see your habits</string>
 </resources>

@@ -4699,4 +4699,11 @@
     <string name="fechas_inicio_fin">Début et fin</string>
     <string name="fechas_quitar">Retirer les dates</string>
     <string name="fechas_de">Dates de : %1$s</string>
+    <string name="widget_dia_nombre">Cocher la journée</string>
+    <string name="widget_dia_desc">Cochez vos habitudes sans ouvrir l\'app et voyez ce qui arrive à échéance</string>
+    <string name="widget_dia_completo">Journée complète : %1$d sur %1$d</string>
+    <string name="widget_vence_hoy">échéance aujourd\'hui</string>
+    <string name="widget_vence_manana">échéance demain</string>
+    <string name="widget_vence_en">dans %1$d jours</string>
+    <string name="widget_abrir">Ouvrez SuRoute pour voir vos habitudes</string>
 </resources>

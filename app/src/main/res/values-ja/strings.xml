@@ -4699,4 +4699,11 @@
     <string name="fechas_inicio_fin">開始と終了</string>
     <string name="fechas_quitar">日付を削除</string>
     <string name="fechas_de">日付：%1$s</string>
+    <string name="widget_dia_nombre">今日をチェック</string>
+    <string name="widget_dia_desc">アプリを開かずに習慣をチェックし、もうすぐ期限のものを確認</string>
+    <string name="widget_dia_completo">今日は完了：%1$d / %1$d</string>
+    <string name="widget_vence_hoy">今日が期限</string>
+    <string name="widget_vence_manana">明日が期限</string>
+    <string name="widget_vence_en">あと %1$d 日</string>
+    <string name="widget_abrir">SuRoute を開いて習慣を確認</string>
 </resources>

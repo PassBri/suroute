@@ -73,6 +73,19 @@
                 android:resource="@xml/widget_ruta_info" />
         </receiver>
 
+        <!-- Widget «Marcar el día»: marcar los hábitos sin abrir la app y lo que vence pronto -->
+        <receiver
+            android:name=".widget.WidgetDiaReceiver"
+            android:exported="true"
+            android:label="@string/widget_dia_nombre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_dia_info" />
+        </receiver>
+
         <!-- Audiolibro sonando en segundo plano, con su notificación para pausar o cerrar -->
         <service
             android:name=".data.audio.AudiolibroService"

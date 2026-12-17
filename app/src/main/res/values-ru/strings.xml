@@ -4701,4 +4701,11 @@
     <string name="fechas_inicio_fin">Начало и конец</string>
     <string name="fechas_quitar">Убрать даты</string>
     <string name="fechas_de">Даты: %1$s</string>
+    <string name="widget_dia_nombre">Отметить день</string>
+    <string name="widget_dia_desc">Отмечайте привычки, не открывая приложение, и смотрите ближайшие сроки</string>
+    <string name="widget_dia_completo">День выполнен: %1$d из %1$d</string>
+    <string name="widget_vence_hoy">срок сегодня</string>
+    <string name="widget_vence_manana">срок завтра</string>
+    <string name="widget_vence_en">через %1$d дн.</string>
+    <string name="widget_abrir">Откройте SuRoute, чтобы увидеть привычки</string>
 </resources>

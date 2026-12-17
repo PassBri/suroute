@@ -4699,4 +4699,11 @@
     <string name="fechas_inicio_fin">Beginn und Ende</string>
     <string name="fechas_quitar">Daten entfernen</string>
     <string name="fechas_de">Daten für: %1$s</string>
+    <string name="widget_dia_nombre">Tag abhaken</string>
+    <string name="widget_dia_desc">Gewohnheiten abhaken, ohne die App zu öffnen, und sehen, was bald fällig ist</string>
+    <string name="widget_dia_completo">Tag geschafft: %1$d von %1$d</string>
+    <string name="widget_vence_hoy">heute fällig</string>
+    <string name="widget_vence_manana">morgen fällig</string>
+    <string name="widget_vence_en">in %1$d Tagen</string>
+    <string name="widget_abrir">Öffne SuRoute, um deine Gewohnheiten zu sehen</string>
 </resources>

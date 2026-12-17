@@ -4703,4 +4703,11 @@
     <string name="fechas_inicio_fin">البداية والنهاية</string>
     <string name="fechas_quitar">إزالة التواريخ</string>
     <string name="fechas_de">تواريخ: %1$s</string>
+    <string name="widget_dia_nombre">سجّل يومك</string>
+    <string name="widget_dia_desc">علّم عاداتك دون فتح التطبيق وشاهد ما يقترب موعده</string>
+    <string name="widget_dia_completo">يوم مكتمل: %1$d من %1$d</string>
+    <string name="widget_vence_hoy">ينتهي اليوم</string>
+    <string name="widget_vence_manana">ينتهي غدًا</string>
+    <string name="widget_vence_en">بعد %1$d أيام</string>
+    <string name="widget_abrir">افتح SuRoute لترى عاداتك</string>
 </resources>

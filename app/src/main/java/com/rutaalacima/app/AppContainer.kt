@@ -103,11 +103,21 @@ class AppContainer(context: Context) {
                 if (previas != null) (cumplidas.keys - previas).firstOrNull()?.let { celebracion.value = cumplidas.getValue(it) }
             }
         }
+        // «Marcar el día» también cambia con las metas, sus fechas y la lista de hábitos
+        appScope.launch {
+            kotlinx.coroutines.flow.combine(planificador.todasLasMetas, planificador.propositos, respuestas.observar("metas"),
+                respuestas.observar(com.rutaalacima.app.domain.model.ChecklistDiario.WORKBOOK)) { _, _, _, _ -> }
+                .debounce(2_000)
+                .collect { com.rutaalacima.app.widget.WidgetDia.actualizar(context.applicationContext) }
+        }
         // El widget se actualiza cuando marcas un hábito o abres la frase del día
         appScope.launch {
             kotlinx.coroutines.flow.combine(checklist.desde(java.time.LocalDate.now().minusDays(1)), frases.desbloqueadas) { a, b -> a to b }
                 .debounce(1_500)
-                .collect { com.rutaalacima.app.widget.WidgetRuta.actualizar(context.applicationContext) }
+                .collect {
+                    com.rutaalacima.app.widget.WidgetRuta.actualizar(context.applicationContext)
+                    com.rutaalacima.app.widget.WidgetDia.actualizar(context.applicationContext)
+                }
         }
     }
 }

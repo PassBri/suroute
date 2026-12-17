@@ -4699,4 +4699,11 @@
     <string name="fechas_inicio_fin">시작과 끝</string>
     <string name="fechas_quitar">날짜 지우기</string>
     <string name="fechas_de">날짜: %1$s</string>
+    <string name="widget_dia_nombre">오늘 체크</string>
+    <string name="widget_dia_desc">앱을 열지 않고 습관을 체크하고 곧 마감되는 것을 확인하세요</string>
+    <string name="widget_dia_completo">오늘 완료: %1$d / %1$d</string>
+    <string name="widget_vence_hoy">오늘 마감</string>
+    <string name="widget_vence_manana">내일 마감</string>
+    <string name="widget_vence_en">%1$d일 남음</string>
+    <string name="widget_abrir">SuRoute를 열어 습관을 확인하세요</string>
 </resources>

@@ -4699,4 +4699,11 @@
     <string name="fechas_inicio_fin">Início e fim</string>
     <string name="fechas_quitar">Remover datas</string>
     <string name="fechas_de">Datas de: %1$s</string>
+    <string name="widget_dia_nombre">Marcar o dia</string>
+    <string name="widget_dia_desc">Marque seus hábitos sem abrir o app e veja o que vence em breve</string>
+    <string name="widget_dia_completo">Dia completo: %1$d de %1$d</string>
+    <string name="widget_vence_hoy">vence hoje</string>
+    <string name="widget_vence_manana">vence amanhã</string>
+    <string name="widget_vence_en">em %1$d dias</string>
+    <string name="widget_abrir">Abra o SuRoute para ver seus hábitos</string>
 </resources>

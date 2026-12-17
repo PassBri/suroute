@@ -53,7 +53,6 @@ struct VistaPaso: View {
     }
 }
 
-@main
 struct PasoDeHoy: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "PasoDeHoy", provider: Proveedor()) { e in
