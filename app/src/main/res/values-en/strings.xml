@@ -4706,4 +4706,19 @@
     <string name="widget_vence_manana">due tomorrow</string>
     <string name="widget_vence_en">in %1$d days</string>
     <string name="widget_abrir">Open SuRoute to see your habits</string>
+    <string name="widget_br_nombre">My Compass</string>
+    <string name="widget_br_desc">Your goals and sub-goals: add today\'s session with one tap</string>
+    <string name="widget_br_vacia">Write your sub-goals in the Compass to see them here</string>
+    <string name="widget_br_ganada">won</string>
+    <string name="widget_br_hoy">today</string>
+    <string name="widget_br_sumar">Add today\'s session</string>
+    <string name="widget_anterior">Previous goal</string>
+    <string name="widget_siguiente">Next goal</string>
+    <string name="widget_fin_nombre">Financial ascent</string>
+    <string name="widget_fin_desc">This month\'s income, spending, savings, investing and giving; log with one tap</string>
+    <string name="widget_fin_libre">Left this month</string>
+    <string name="widget_fin_ver">Show</string>
+    <string name="widget_fin_ocultar">Hide</string>
+    <string name="widget_fin_protegido">Your finances have a PIN: amounts show in the app</string>
+    <string name="widget_fin_anotar">Log</string>
 </resources>

@@ -4706,4 +4706,19 @@
     <string name="widget_vence_manana">明天到期</string>
     <string name="widget_vence_en">%1$d 天后</string>
     <string name="widget_abrir">打开 SuRoute 查看你的习惯</string>
+    <string name="widget_br_nombre">我的指南针</string>
+    <string name="widget_br_desc">你的目标和子目标：轻点一下记录今天的进展</string>
+    <string name="widget_br_vacia">在指南针中写下子目标即可在此看到</string>
+    <string name="widget_br_ganada">已达成</string>
+    <string name="widget_br_hoy">今天</string>
+    <string name="widget_br_sumar">记录今天的进展</string>
+    <string name="widget_anterior">上一个目标</string>
+    <string name="widget_siguiente">下一个目标</string>
+    <string name="widget_fin_nombre">财务攀登</string>
+    <string name="widget_fin_desc">本月收入、支出、储蓄、投资和捐赠；轻点即可记录</string>
+    <string name="widget_fin_libre">本月结余</string>
+    <string name="widget_fin_ver">显示</string>
+    <string name="widget_fin_ocultar">隐藏</string>
+    <string name="widget_fin_protegido">你的财务设有 PIN：金额请在应用中查看</string>
+    <string name="widget_fin_anotar">记录</string>
 </resources>

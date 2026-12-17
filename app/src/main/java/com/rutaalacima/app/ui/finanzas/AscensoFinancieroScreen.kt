@@ -122,6 +122,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.focus.focusRequester
 import androidx.lifecycle.viewModelScope
 import com.rutaalacima.app.AppContainer
 import com.rutaalacima.app.R
@@ -815,6 +816,10 @@ fun AscensoFinancieroScreen(inicial: String?, onBack: () -> Unit, onAprende: () 
     val vm = rutaViewModel { CuentasViewModel(it) }
     val libro by vm.libro.collectAsStateWithLifecycle()
     var codigo by rememberSaveable { mutableStateOf(inicial ?: "b") }
+    // Desde el widget: «+ Gasto», «+ Ingreso»… abren el día de hoy para anotar
+    val contenedorW = (androidx.compose.ui.platform.LocalContext.current.applicationContext as com.rutaalacima.app.RutaApp).container
+    val anotarW by contenedorW.anotarPendiente.collectAsStateWithLifecycle()
+    androidx.compose.runtime.LaunchedEffect(anotarW) { if (anotarW != null) codigo = "d:" + hoy() }
     val nivel = NivelCuentas.de(codigo)
     val ir: (NivelCuentas) -> Unit = { codigo = it.codigo() }
     val avisos = remember { SnackbarHostState() }
@@ -1636,6 +1641,15 @@ private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo,
     var nota by rememberSaveable { mutableStateOf("") }
     var error by remember { mutableStateOf(false) }
     val ctx = LocalContext.current
+    // Desde el widget: el tipo ya elegido y el teclado en el monto
+    val contW = (ctx.applicationContext as com.rutaalacima.app.RutaApp).container
+    val anotarW by contW.anotarPendiente.collectAsStateWithLifecycle()
+    val focoMonto = remember { androidx.compose.ui.focus.FocusRequester() }
+    androidx.compose.runtime.LaunchedEffect(anotarW) {
+        val t = anotarW ?: return@LaunchedEffect
+        tipo = Tipo.de(t); contW.anotarPendiente.value = null
+        kotlinx.coroutines.delay(350); runCatching { focoMonto.requestFocus() }
+    }
     val agregar = {
         val v = kotlin.math.abs(Finanzas.monto(monto))
         if (v == 0.0) error = true
@@ -1665,7 +1679,7 @@ private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo,
                 supportingText = if (error) { { Text(stringResource(R.string.cu_escribe_monto)) } } else null,
                 placeholder = { Text(plata(0.0)) }, textStyle = MaterialTheme.typography.titleMedium,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { agregar() }),
-                modifier = Modifier.weight(1f))
+                modifier = Modifier.weight(1f).focusRequester(focoMonto))
             SelectorCategoria(tipo, cat, Modifier.weight(1.2f)) { cat = it }
         }
         // Concepto · Cada mes · Agregar, en una sola fila

@@ -4706,4 +4706,19 @@
     <string name="widget_vence_manana">vence amanhã</string>
     <string name="widget_vence_en">em %1$d dias</string>
     <string name="widget_abrir">Abra o SuRoute para ver seus hábitos</string>
+    <string name="widget_br_nombre">Minha Bússola</string>
+    <string name="widget_br_desc">Suas metas e submetas: some a jornada de hoje com um toque</string>
+    <string name="widget_br_vacia">Escreva suas submetas na Bússola para vê-las aqui</string>
+    <string name="widget_br_ganada">conquistada</string>
+    <string name="widget_br_hoy">hoje</string>
+    <string name="widget_br_sumar">Somar a jornada de hoje</string>
+    <string name="widget_anterior">Meta anterior</string>
+    <string name="widget_siguiente">Próxima meta</string>
+    <string name="widget_fin_nombre">Ascensão financeira</string>
+    <string name="widget_fin_desc">O mês em receitas, gastos, poupança, investimento e Doar; anote com um toque</string>
+    <string name="widget_fin_libre">Livre no mês</string>
+    <string name="widget_fin_ver">Ver</string>
+    <string name="widget_fin_ocultar">Ocultar</string>
+    <string name="widget_fin_protegido">Suas finanças têm PIN: os valores aparecem no app</string>
+    <string name="widget_fin_anotar">Anotar</string>
 </resources>

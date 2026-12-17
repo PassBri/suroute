@@ -4710,4 +4710,19 @@
     <string name="widget_vence_manana">ينتهي غدًا</string>
     <string name="widget_vence_en">بعد %1$d أيام</string>
     <string name="widget_abrir">افتح SuRoute لترى عاداتك</string>
+    <string name="widget_br_nombre">بوصلتي</string>
+    <string name="widget_br_desc">أهدافك وأهدافك الفرعية: سجّل جلسة اليوم بلمسة</string>
+    <string name="widget_br_vacia">اكتب أهدافك الفرعية في البوصلة لتراها هنا</string>
+    <string name="widget_br_ganada">تحقق</string>
+    <string name="widget_br_hoy">اليوم</string>
+    <string name="widget_br_sumar">سجّل جلسة اليوم</string>
+    <string name="widget_anterior">الهدف السابق</string>
+    <string name="widget_siguiente">الهدف التالي</string>
+    <string name="widget_fin_nombre">الصعود المالي</string>
+    <string name="widget_fin_desc">الدخل والمصروف والادخار والاستثمار والعطاء هذا الشهر؛ سجّل بلمسة</string>
+    <string name="widget_fin_libre">المتبقي هذا الشهر</string>
+    <string name="widget_fin_ver">إظهار</string>
+    <string name="widget_fin_ocultar">إخفاء</string>
+    <string name="widget_fin_protegido">لماليتك رمز PIN: تظهر المبالغ داخل التطبيق</string>
+    <string name="widget_fin_anotar">سجّل</string>
 </resources>

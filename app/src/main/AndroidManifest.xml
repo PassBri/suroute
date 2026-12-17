@@ -86,6 +86,32 @@
                 android:resource="@xml/widget_dia_info" />
         </receiver>
 
+        <!-- Widget «Mi Brújula»: sumar la jornada de hoy en cada sub-meta -->
+        <receiver
+            android:name=".widget.WidgetBrujulaReceiver"
+            android:exported="true"
+            android:label="@string/widget_br_nombre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_brujula_info" />
+        </receiver>
+
+        <!-- Widget «Ascenso financiero»: lo del mes (oculto hasta tocar el ojo) y anotar con un toque -->
+        <receiver
+            android:name=".widget.WidgetFinanzasReceiver"
+            android:exported="true"
+            android:label="@string/widget_fin_nombre">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_finanzas_info" />
+        </receiver>
+
         <!-- Audiolibro sonando en segundo plano, con su notificación para pausar o cerrar -->
         <service
             android:name=".data.audio.AudiolibroService"

@@ -70,6 +70,12 @@ class MainActivity : AppCompatActivity() {
             (application as RutaApp).container.navegacionPendiente.value = it
             intent.removeExtra(com.rutaalacima.app.notificaciones.AvisosMensajes.EXTRA_IR_A)
         }
+        // Widget «Ascenso financiero»: anotar un tipo en el día de hoy
+        intent?.getStringExtra(com.rutaalacima.app.widget.WidgetFinanzas.EXTRA_ANOTAR)?.let {
+            (application as RutaApp).container.anotarPendiente.value = it
+            intent.removeExtra(com.rutaalacima.app.widget.WidgetFinanzas.EXTRA_ANOTAR)
+            return
+        }
         val datos = intent?.data ?: return
         com.rutaalacima.app.seguridad.FinAprobacion.desdeEnlace(datos)?.let { com.rutaalacima.app.seguridad.FinAprobacion.pendiente.value = it; return }
         if (datos.scheme != "rutacima" || datos.host != "vincular") return

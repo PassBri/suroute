@@ -4706,4 +4706,19 @@
     <string name="widget_vence_manana">明日が期限</string>
     <string name="widget_vence_en">あと %1$d 日</string>
     <string name="widget_abrir">SuRoute を開いて習慣を確認</string>
+    <string name="widget_br_nombre">マイコンパス</string>
+    <string name="widget_br_desc">目標とサブ目標：ワンタップで今日の取り組みを記録</string>
+    <string name="widget_br_vacia">コンパスにサブ目標を書くとここに表示されます</string>
+    <string name="widget_br_ganada">達成</string>
+    <string name="widget_br_hoy">今日</string>
+    <string name="widget_br_sumar">今日の取り組みを記録</string>
+    <string name="widget_anterior">前の目標</string>
+    <string name="widget_siguiente">次の目標</string>
+    <string name="widget_fin_nombre">ファイナンスの登頂</string>
+    <string name="widget_fin_desc">今月の収入・支出・貯蓄・投資・寄付。ワンタップで記録</string>
+    <string name="widget_fin_libre">今月の残り</string>
+    <string name="widget_fin_ver">表示</string>
+    <string name="widget_fin_ocultar">隠す</string>
+    <string name="widget_fin_protegido">家計に PIN があります。金額はアプリで確認できます</string>
+    <string name="widget_fin_anotar">記録</string>
 </resources>

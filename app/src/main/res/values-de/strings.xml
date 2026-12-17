@@ -4706,4 +4706,19 @@
     <string name="widget_vence_manana">morgen fällig</string>
     <string name="widget_vence_en">in %1$d Tagen</string>
     <string name="widget_abrir">Öffne SuRoute, um deine Gewohnheiten zu sehen</string>
+    <string name="widget_br_nombre">Mein Kompass</string>
+    <string name="widget_br_desc">Deine Ziele und Teilziele: den heutigen Tag mit einem Tipp eintragen</string>
+    <string name="widget_br_vacia">Schreibe deine Teilziele in den Kompass, um sie hier zu sehen</string>
+    <string name="widget_br_ganada">erreicht</string>
+    <string name="widget_br_hoy">heute</string>
+    <string name="widget_br_sumar">Heutigen Tag eintragen</string>
+    <string name="widget_anterior">Vorheriges Ziel</string>
+    <string name="widget_siguiente">Nächstes Ziel</string>
+    <string name="widget_fin_nombre">Finanzaufstieg</string>
+    <string name="widget_fin_desc">Der Monat in Einnahmen, Ausgaben, Sparen, Investieren und Geben; mit einem Tipp eintragen</string>
+    <string name="widget_fin_libre">Frei im Monat</string>
+    <string name="widget_fin_ver">Zeigen</string>
+    <string name="widget_fin_ocultar">Verbergen</string>
+    <string name="widget_fin_protegido">Deine Finanzen haben eine PIN: Beträge siehst du in der App</string>
+    <string name="widget_fin_anotar">Eintragen</string>
 </resources>

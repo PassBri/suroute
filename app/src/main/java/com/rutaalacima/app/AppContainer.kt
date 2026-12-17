@@ -86,6 +86,8 @@ class AppContainer(context: Context) {
 
     /** Pantalla a abrir al tocar una notificación (por ejemplo "chat/…"). */
     val navegacionPendiente = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
+    /** Desde el widget «Ascenso financiero»: anotar este tipo (ing, gas, aho, inv, gen) en el día de hoy. */
+    val anotarPendiente = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
 
     init {
         web.iniciarAutomatica(appScope)
@@ -109,6 +111,15 @@ class AppContainer(context: Context) {
                 respuestas.observar(com.rutaalacima.app.domain.model.ChecklistDiario.WORKBOOK)) { _, _, _, _ -> }
                 .debounce(2_000)
                 .collect { com.rutaalacima.app.widget.WidgetDia.actualizar(context.applicationContext) }
+        }
+        // «Mi Brújula» y «Ascenso financiero»: cambian con las sub-metas, sus jornadas y lo anotado
+        appScope.launch {
+            kotlinx.coroutines.flow.combine(respuestas.observar(com.rutaalacima.app.domain.model.Mandala.WORKBOOK), db.visionDao().observe()) { _, _ -> }
+                .debounce(2_000).collect { com.rutaalacima.app.widget.WidgetBrujula.actualizar(context.applicationContext) }
+        }
+        appScope.launch {
+            kotlinx.coroutines.flow.combine(respuestas.observar(com.rutaalacima.app.domain.model.Cuentas.WB), agenda.conFinanzas) { _, _ -> }
+                .debounce(2_000).collect { com.rutaalacima.app.widget.WidgetFinanzas.actualizar(context.applicationContext) }
         }
         // El widget se actualiza cuando marcas un hábito o abres la frase del día
         appScope.launch {

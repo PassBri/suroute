@@ -4706,4 +4706,19 @@
     <string name="widget_vence_manana">échéance demain</string>
     <string name="widget_vence_en">dans %1$d jours</string>
     <string name="widget_abrir">Ouvrez SuRoute pour voir vos habitudes</string>
+    <string name="widget_br_nombre">Ma Boussole</string>
+    <string name="widget_br_desc">Vos objectifs et sous-objectifs : ajoutez la journée d\'aujourd\'hui d\'un toucher</string>
+    <string name="widget_br_vacia">Écrivez vos sous-objectifs dans la Boussole pour les voir ici</string>
+    <string name="widget_br_ganada">atteint</string>
+    <string name="widget_br_hoy">aujourd\'hui</string>
+    <string name="widget_br_sumar">Ajouter la journée d\'aujourd\'hui</string>
+    <string name="widget_anterior">Objectif précédent</string>
+    <string name="widget_siguiente">Objectif suivant</string>
+    <string name="widget_fin_nombre">Ascension financière</string>
+    <string name="widget_fin_desc">Le mois en revenus, dépenses, épargne, investissement et dons ; notez d\'un toucher</string>
+    <string name="widget_fin_libre">Reste du mois</string>
+    <string name="widget_fin_ver">Voir</string>
+    <string name="widget_fin_ocultar">Masquer</string>
+    <string name="widget_fin_protegido">Vos finances ont un code : les montants s\'affichent dans l\'app</string>
+    <string name="widget_fin_anotar">Noter</string>
 </resources>

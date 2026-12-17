@@ -4708,4 +4708,19 @@
     <string name="widget_vence_manana">срок завтра</string>
     <string name="widget_vence_en">через %1$d дн.</string>
     <string name="widget_abrir">Откройте SuRoute, чтобы увидеть привычки</string>
+    <string name="widget_br_nombre">Мой компас</string>
+    <string name="widget_br_desc">Ваши цели и подцели: отметьте сегодняшний день одним касанием</string>
+    <string name="widget_br_vacia">Запишите подцели в Компасе, чтобы видеть их здесь</string>
+    <string name="widget_br_ganada">достигнута</string>
+    <string name="widget_br_hoy">сегодня</string>
+    <string name="widget_br_sumar">Отметить сегодняшний день</string>
+    <string name="widget_anterior">Предыдущая цель</string>
+    <string name="widget_siguiente">Следующая цель</string>
+    <string name="widget_fin_nombre">Финансовое восхождение</string>
+    <string name="widget_fin_desc">Доходы, расходы, сбережения, инвестиции и помощь за месяц; записывайте одним касанием</string>
+    <string name="widget_fin_libre">Свободно в месяце</string>
+    <string name="widget_fin_ver">Показать</string>
+    <string name="widget_fin_ocultar">Скрыть</string>
+    <string name="widget_fin_protegido">У ваших финансов есть PIN: суммы видны в приложении</string>
+    <string name="widget_fin_anotar">Записать</string>
 </resources>

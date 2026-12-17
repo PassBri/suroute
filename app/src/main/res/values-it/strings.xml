@@ -4706,4 +4706,19 @@
     <string name="widget_vence_manana">scade domani</string>
     <string name="widget_vence_en">tra %1$d giorni</string>
     <string name="widget_abrir">Apri SuRoute per vedere le tue abitudini</string>
+    <string name="widget_br_nombre">La mia Bussola</string>
+    <string name="widget_br_desc">I tuoi obiettivi e sotto-obiettivi: aggiungi la giornata di oggi con un tocco</string>
+    <string name="widget_br_vacia">Scrivi i sotto-obiettivi nella Bussola per vederli qui</string>
+    <string name="widget_br_ganada">raggiunto</string>
+    <string name="widget_br_hoy">oggi</string>
+    <string name="widget_br_sumar">Aggiungi la giornata di oggi</string>
+    <string name="widget_anterior">Obiettivo precedente</string>
+    <string name="widget_siguiente">Obiettivo successivo</string>
+    <string name="widget_fin_nombre">Ascesa finanziaria</string>
+    <string name="widget_fin_desc">Il mese in entrate, spese, risparmio, investimento e Dare; annota con un tocco</string>
+    <string name="widget_fin_libre">Libero nel mese</string>
+    <string name="widget_fin_ver">Mostra</string>
+    <string name="widget_fin_ocultar">Nascondi</string>
+    <string name="widget_fin_protegido">Le tue finanze hanno un PIN: gli importi si vedono nell\'app</string>
+    <string name="widget_fin_anotar">Annota</string>
 </resources>

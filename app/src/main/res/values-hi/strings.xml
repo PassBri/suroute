@@ -4706,4 +4706,19 @@
     <string name="widget_vence_manana">कल अंतिम दिन</string>
     <string name="widget_vence_en">%1$d दिन बाद</string>
     <string name="widget_abrir">अपनी आदतें देखने के लिए SuRoute खोलें</string>
+    <string name="widget_br_nombre">मेरा कंपास</string>
+    <string name="widget_br_desc">आपके लक्ष्य और उप-लक्ष्य: एक टैप में आज का प्रयास जोड़ें</string>
+    <string name="widget_br_vacia">उन्हें यहाँ देखने के लिए कंपास में उप-लक्ष्य लिखें</string>
+    <string name="widget_br_ganada">पूरा</string>
+    <string name="widget_br_hoy">आज</string>
+    <string name="widget_br_sumar">आज का प्रयास जोड़ें</string>
+    <string name="widget_anterior">पिछला लक्ष्य</string>
+    <string name="widget_siguiente">अगला लक्ष्य</string>
+    <string name="widget_fin_nombre">वित्तीय चढ़ाई</string>
+    <string name="widget_fin_desc">इस महीने की आय, खर्च, बचत, निवेश और दान; एक टैप में दर्ज करें</string>
+    <string name="widget_fin_libre">महीने में बचा</string>
+    <string name="widget_fin_ver">दिखाएँ</string>
+    <string name="widget_fin_ocultar">छिपाएँ</string>
+    <string name="widget_fin_protegido">आपके वित्त पर PIN है: राशियाँ ऐप में दिखती हैं</string>
+    <string name="widget_fin_anotar">दर्ज करें</string>
 </resources>
