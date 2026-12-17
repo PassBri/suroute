@@ -198,6 +198,7 @@ struct EditarMetaAnio: View {
     @State private var indicador = ""
     @State private var obstaculo = ""
     @State private var proxima = ""
+    @State private var fechas = FechasSub.Rango(i: nil, f: nil)
     @State private var borrar = false
     var body: some View {
         let props = Cascada(a).propositos
@@ -216,6 +217,8 @@ struct EditarMetaAnio: View {
                 }
                 Section {
                     TextField(L("nueva_meta"), text: $titulo, axis: .vertical).lineLimit(1...3)
+                    // Inicio y fin de la meta: un ícono con su rango (igual que la web y Android)
+                    BotonFechas(titulo: titulo, actual: fechas, sugerido: FechasSub.anios(anio, anio)) { fechas = $0 }
                     Stepper(L("nivel_anio") + " \(String(anio))", value: $anio, in: (Fecha.anio - 5)...(Fecha.anio + 30))
                     Picker(L("ios_proposito"), selection: $proposito) {
                         Text("—").tag(String?.none)
@@ -265,7 +268,8 @@ struct EditarMetaAnio: View {
                             "titulo": .texto(titulo.trimmingCharacters(in: .whitespacesAndNewlines)), "anio": .entero(Int64(anio)),
                             "propositoId": proposito.flatMap { Int64($0) }.map { .entero($0) } ?? .nulo, "eje": eje.map { .texto($0) } ?? .nulo,
                             "prioridad": .texto(prioridad), "estado": .texto(estado), "avance": .entero(Int64(avance)),
-                            "indicador": .texto(indicador), "obstaculo": .texto(obstaculo), "proximaAccion": .texto(proxima)])
+                            "indicador": .texto(indicador), "obstaculo": .texto(obstaculo), "proximaAccion": .texto(proxima),
+                            "fechaInicio": FechasSub.aMs(fechas.i), "fechaFin": FechasSub.aMs(fechas.f)])
                         cerrar()
                     }
                     .disabled(titulo.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -280,6 +284,7 @@ struct EditarMetaAnio: View {
                 titulo = m.titulo; anio = m.anio; proposito = m.propositoId; eje = m.eje?.rawValue
                 prioridad = m.d.t("prioridad").isEmpty ? "B" : m.d.t("prioridad"); estado = m.d.t("estado").isEmpty ? "NO_INICIADA" : m.d.t("estado")
                 avance = Double(m.d.i("avance") ?? 0); indicador = m.d.t("indicador"); obstaculo = m.d.t("obstaculo"); proxima = m.d.t("proximaAccion")
+                fechas = FechasSub.Rango(i: FechasSub.deMs(m.d.i("fechaInicio")), f: FechasSub.deMs(m.d.i("fechaFin")))
             }
         }
     }
@@ -294,6 +299,7 @@ struct EditarProposito: View {
     @State private var eje: String?
     @State private var horizonte = 5
     @State private var descripcion = ""
+    @State private var fechas = FechasSub.Rango(i: nil, f: nil)
     @State private var borrar = false
     var body: some View {
         NavigationStack {
@@ -305,6 +311,8 @@ struct EditarProposito: View {
                 }
                 Section {
                     Stepper(L("horizonte") + ": \(horizonte)", value: $horizonte, in: 1...30)
+                    // Inicio y fin de la cumbre (sin fechas, propone los años del horizonte)
+                    BotonFechas(titulo: titulo, actual: fechas, sugerido: FechasSub.anios(Fecha.anio, Fecha.anio + horizonte - 1)) { fechas = $0 }
                 } footer: { Text(L("horizonte_ayuda", Fecha.anio + horizonte)) }
                 TextField(L("ios_descripcion"), text: $descripcion, axis: .vertical).lineLimit(2...6)
                 if p != nil { Button(L("eliminar"), role: .destructive) { borrar = true } }
@@ -315,7 +323,8 @@ struct EditarProposito: View {
                 ToolbarItem(placement: .cancellationAction) { Button(L("cancelar")) { cerrar() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L("guardar")) {
-                        Plan.guardarProposito(a, clave: p?.clave, titulo: titulo.trimmingCharacters(in: .whitespacesAndNewlines), eje: eje, horizonte: horizonte, descripcion: descripcion)
+                        let k = Plan.guardarProposito(a, clave: p?.clave, titulo: titulo.trimmingCharacters(in: .whitespacesAndNewlines), eje: eje, horizonte: horizonte, descripcion: descripcion)
+                        a.cambiar("proposito", k, ["fechaInicio": FechasSub.aMs(fechas.i), "fechaFin": FechasSub.aMs(fechas.f)])
                         cerrar()
                     }
                     .disabled(titulo.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -324,7 +333,11 @@ struct EditarProposito: View {
             .confirmationDialog(L("eliminar"), isPresented: $borrar) {
                 Button(L("eliminar"), role: .destructive) { if let p { a.borrar("proposito", p.clave) }; cerrar() }
             }
-            .onAppear { if let p { titulo = p.titulo; eje = p.eje?.rawValue; horizonte = p.horizonte; descripcion = p.d.t("descripcion") } }
+            .onAppear {
+                guard let p else { return }
+                titulo = p.titulo; eje = p.eje?.rawValue; horizonte = p.horizonte; descripcion = p.d.t("descripcion")
+                fechas = FechasSub.Rango(i: FechasSub.deMs(p.d.i("fechaInicio")), f: FechasSub.deMs(p.d.i("fechaFin")))
+            }
         }
     }
 }

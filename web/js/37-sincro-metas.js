@@ -131,7 +131,8 @@ function subMetasHtml(tipo, o) {
       ${enBrujula ? `<button class="sm-check" data-acc="mdGanado" data-arg="${c.id}|${i}" aria-pressed="${ganado}" aria-label="${ganado ? "Quitar ganado" : "Marcar ganado"}: ${esc(t)}" title="${ganado ? "Ganado · toca para quitarlo" : "Marcar como ganado"}">${ic("check")}</button>` : `<span class="sm-punto" aria-hidden="true"></span>`}
       <input class="sm-texto" value="${esc(t)}" data-acc-change="subMetaEditar" data-arg="${tipo}|${o.id}|${i}" aria-label="Sub-meta ${i + 1}" maxlength="160">
       <small class="sm-donde">${enBrujula ? `Paso ${i + 1}` : c ? "Solo en Metas" : ""}</small>
-      <button class="sm-quitar" data-acc="subMetaQuitar" data-arg="${tipo}|${o.id}|${i}" aria-label="Quitar: ${esc(t)}" title="Quitar">${ic("cerrar")}</button></div>`;
+      ${window.fechaSubBtn ? fechaSubBtn(tipo, o, i, t) : ""}
+      <button class="sm-quitar" data-acc="subMetaQuitar" data-arg="${tipo}|${o.id}|${i}" aria-label="Quitar: ${esc(t)}" title="Quitar">${ic("cerrar")}</button></div>${window.fechaSubPanel ? fechaSubPanel(tipo, o, i) : ""}`;
   }).join("");
   const llenas = ls.filter(Boolean).length;
   return `<div class="sm">

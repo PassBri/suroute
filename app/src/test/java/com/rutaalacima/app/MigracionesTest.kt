@@ -27,7 +27,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34], application = Application::class)
 class MigracionesTest {
     private val ctx: Context = ApplicationProvider.getApplicationContext()
-    private val VERSION_ACTUAL = 8
+    private val VERSION_ACTUAL = 9
     private val MARCA = "marca-de-prueba"
 
     /** Lo que agregó cada versión: tablas nuevas y columnas nuevas (tabla → columnas). */
@@ -38,6 +38,7 @@ class MigracionesTest {
         6 to Cambios(columnas = mapOf("publicaciones" to setOf("brujula"))),
         7 to Cambios(columnas = mapOf("perfil" to setOf("quienSoy", "fotoPerfil", "fotoPerfilUrl", "fotoPortada", "fotoPortadaUrl"))),
         8 to Cambios(columnas = mapOf("publicaciones" to setOf("media"))),
+        9 to Cambios(columnas = mapOf("propositos" to setOf("fechaInicio", "fechaFin"))),
     )
 
     private lateinit var esquemaActual: List<Pair<String, String>> // (nombre de tabla, CREATE TABLE …)
@@ -112,6 +113,7 @@ class MigracionesTest {
         db.close()
     }
 
+    @Test fun desdeLaVersion8() = migrarYRevisar(8)
     @Test fun desdeLaVersion7() = migrarYRevisar(7)
     @Test fun desdeLaVersion5() = migrarYRevisar(5)
     @Test fun desdeLaVersion4() = migrarYRevisar(4)

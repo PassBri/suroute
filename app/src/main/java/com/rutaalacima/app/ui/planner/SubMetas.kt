@@ -54,6 +54,10 @@ internal fun SubMetasEditor(
     onGanado: (Int) -> Unit,
     /** Una sub-meta salió de la lista (y las de abajo subieron un número): su plan de acción se acomoda. */
     onQuitada: (Int) -> Unit = {},
+    /** Fechas de inicio y fin de cada sub-meta (por su línea); null = sin ícono de fechas (por ejemplo, una meta aún sin guardar). */
+    fechas: Map<Int, FechasSub.Rango>? = null,
+    sugerido: FechasSub.Rango = FechasSub.Rango(null, null),
+    onFecha: (Int, FechasSub.Rango) -> Unit = { _, _ -> },
 ) {
     val ls = SincroBrujula.lineas(valor)
     val enBrujula = casillaId != null
@@ -81,6 +85,8 @@ internal fun SubMetasEditor(
             val ganado = paso && casillaId != null && !mandala[Mandala.claveHecho(casillaId, i)].isNullOrBlank()
             Surface(shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 color = if (ganado) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface) {
+                val rango = fechas?.get(i) ?: FechasSub.Rango(null, null)
+                Column {
                 Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (paso) FilledIconToggleButton(checked = ganado, onCheckedChange = { onGanado(i) }) {
                         Icon(Icons.Filled.Check, stringResource(R.string.submeta_ganado), Modifier.size(18.dp))
@@ -90,7 +96,13 @@ internal fun SubMetasEditor(
                             unfocusedIndicatorColor = Color.Transparent))
                     Text(if (paso) stringResource(R.string.submeta_paso, i + 1) else if (enBrujula) stringResource(R.string.submeta_solo_metas) else "",
                         style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (fechas != null) BotonFechaSub(t, rango, sugerido) { onFecha(i, it) }
                     IconButton(onClick = { poner(i, "") }) { Icon(Icons.Filled.Close, stringResource(R.string.submeta_quitar), Modifier.size(18.dp)) }
+                }
+                FechasSub.texto(rango)?.let {
+                    Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(start = if (paso) 52.dp else 16.dp, bottom = 8.dp))
+                }
                 }
             }
         }

@@ -4696,4 +4696,7 @@
     <string name="plan_por_submeta">Chaque sous-objectif a son propre plan. Écris les étapes qui le réalisent.</string>
     <string name="plan_toda_meta">Pour tout l’objectif</string>
     <string name="plan_sin_pasos">Aucune étape</string>
+    <string name="fechas_inicio_fin">Début et fin</string>
+    <string name="fechas_quitar">Retirer les dates</string>
+    <string name="fechas_de">Dates de : %1$s</string>
 </resources>

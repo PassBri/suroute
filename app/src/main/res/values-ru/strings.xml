@@ -4698,4 +4698,7 @@
     <string name="plan_por_submeta">У каждой подцели свой план. Запишите шаги, которые к ней ведут.</string>
     <string name="plan_toda_meta">Для всей цели</string>
     <string name="plan_sin_pasos">Нет шагов</string>
+    <string name="fechas_inicio_fin">Начало и конец</string>
+    <string name="fechas_quitar">Убрать даты</string>
+    <string name="fechas_de">Даты: %1$s</string>
 </resources>

@@ -111,6 +111,10 @@ fun PropositoScreen(propositoId: Long, onBack: () -> Unit, onAnio: (Int) -> Unit
                         color = MaterialTheme.colorScheme.primary)
                 }
                 SelectorHorizonte(p.horizonte, { sel -> vm.editar { it.copy(horizonte = sel) } })
+                // Inicio y fin de la cumbre: un ícono con su rango (sin fechas, propone los años del período)
+                ChipFechas(FechasSub.Rango(p.fechaInicio, p.fechaFin), FechasSub.anios(desde, desde + p.horizonte - 1)) { r ->
+                    vm.editar { it.copy(fechaInicio = r.i, fechaFin = r.f) }
+                }
             }
             // La cinta de años de esta cumbre personal, con las metas de cada año (igual que en la web)
             if (vm.id != 0L) item {
@@ -133,8 +137,15 @@ fun PropositoScreen(propositoId: Long, onBack: () -> Unit, onAnio: (Int) -> Unit
             item {
                 androidx.compose.runtime.LaunchedEffect(p.id, p.eje) { vm.cargarVinculo() }
                 val mandala by vm.mandala.collectAsState()
+                val libro by vm.libroMetas.collectAsState()
+                val fx = FechasSub.leer(libro[FechasSub.clave("p", p.id)])
                 SubMetasEditor(p.metasEspecificas, { v -> vm.editar { it.copy(metasEspecificas = v) } }, casillaId = vm.vinculo?.id, mandala = mandala,
-                    onGanado = { i -> vm.vinculo?.let { vm.alternarGanado(it.id, i) } })
+                    onGanado = { i -> vm.vinculo?.let { vm.alternarGanado(it.id, i) } },
+                    onQuitada = { i -> vm.guardarFechasSub(FechasSub.quitarSub(fx, i)) },
+                    fechas = if (p.id != 0L) fx else null,
+                    sugerido = if (p.fechaInicio != null || p.fechaFin != null) FechasSub.Rango(p.fechaInicio, p.fechaFin)
+                        else FechasSub.anios(vm.desde, vm.desde + p.horizonte - 1),
+                    onFecha = { i, r -> vm.guardarFechasSub(fx + (i to r)) })
             }
             item { Campo(stringResource(R.string.impacto), p.impacto) { v -> vm.editar { it.copy(impacto = v) } } }
             item { Campo(stringResource(R.string.reflexion_final), p.reflexionFinal) { v -> vm.editar { it.copy(reflexionFinal = v) } } }

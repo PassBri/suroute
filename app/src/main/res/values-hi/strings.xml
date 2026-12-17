@@ -4696,4 +4696,7 @@
     <string name="plan_por_submeta">हर उप-लक्ष्य की अपनी योजना है। उसे पूरा करने वाले कदम लिखें।</string>
     <string name="plan_toda_meta">पूरे लक्ष्य के लिए</string>
     <string name="plan_sin_pasos">कोई कदम नहीं</string>
+    <string name="fechas_inicio_fin">शुरुआत और अंत</string>
+    <string name="fechas_quitar">तारीखें हटाएँ</string>
+    <string name="fechas_de">तारीखें: %1$s</string>
 </resources>

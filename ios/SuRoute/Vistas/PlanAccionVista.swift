@@ -8,6 +8,7 @@ struct PlanAccionLista: View {
     var color: Color = Tema.burdeos
     @State private var nuevo = ""
     @State private var nuevos: [Int: String] = [:]   // lo que se escribe para agregar, por grupo (sub-meta o -1)
+    @State private var fechaDe: Int?                  // la sub-meta cuyas fechas se están eligiendo
     @FocusState private var escribiendo: Bool
     var body: some View {
         let _ = a.version
@@ -32,9 +33,7 @@ struct PlanAccionLista: View {
                 Section { Text(L("plan_por_submeta")).font(.footnote).foregroundStyle(Tema.tintaSuave) }
                 ForEach(subs, id: \.0) { (i, t) in
                     let lista = conIndice.filter { $0.element.s == i }
-                    Section { filas(lista, subs); campo(i, i) } header: {
-                        HStack { Text("\(i + 1). \(t)"); Spacer(); Text(lista.isEmpty ? L("plan_sin_pasos") : L("plan_hechos", lista.filter(\.element.h).count, lista.count)).monospacedDigit() }
-                    }
+                    Section { filas(lista, subs); campo(i, i) } header: { cabeza(i, t, lista) }
                 }
                 let generales = conIndice.filter { !validos.contains($0.element.s ?? -1) }
                 if !generales.isEmpty {
@@ -47,6 +46,42 @@ struct PlanAccionLista: View {
         .navigationTitle(L("plan_accion"))
         .navigationBarTitleDisplayMode(.inline)
         .sensoryFeedback(.selection, trigger: hechos)
+        .sheet(item: Binding(get: { fechaDe.map { SubSel(n: $0) } }, set: { fechaDe = $0?.n })) { sel in
+            let txt = PlanAccion.subMetas(a, ref).first { $0.0 == sel.n }?.1 ?? ""
+            EditorFechas(titulo: txt, actual: FechasSub.leer(a, "a", ref.num)[sel.n] ?? FechasSub.Rango(i: nil, f: nil), sugerido: sugerido(),
+                         listo: { FechasSub.poner(a, "a", ref.num, sel.n, $0) })
+        }
+    }
+    private struct SubSel: Identifiable { let n: Int; var id: Int { n } }
+
+    /// Lo que se propone para una sub-meta sin fechas: las fechas de su meta o, si no tiene, su año.
+    @MainActor private func sugerido() -> FechasSub.Rango {
+        let d = (a.docs["meta_anio"] ?? [:]).values.first { $0.i("id") == Int(ref.num) }
+        let r = FechasSub.Rango(i: FechasSub.deMs(d?.i("fechaInicio")), f: FechasSub.deMs(d?.i("fechaFin")))
+        if !r.vacio { return r }
+        let anio = d?.i("anio") ?? Fecha.anio
+        return FechasSub.anios(anio, anio)
+    }
+
+    /// El encabezado de una sub-meta: su número y texto, su ícono de fechas (con su rango) y cuántos pasos lleva.
+    @MainActor private func cabeza(_ i: Int, _ t: String, _ lista: [EnumeratedSequence<[PasoPlan]>.Element]) -> some View {
+        let rango = FechasSub.leer(a, "a", ref.num)[i]
+        let txt = rango.flatMap { FechasSub.texto($0) }
+        let hechos = lista.filter(\.element.h).count
+        let cuenta = lista.isEmpty ? L("plan_sin_pasos") : L("plan_hechos", hechos, lista.count)
+        return VStack(alignment: .leading, spacing: 2) {
+            HStack {
+                Text("\(i + 1). \(t)")
+                Spacer()
+                Text(cuenta).monospacedDigit()
+                Button { fechaDe = i } label: {
+                    Image(systemName: txt == nil ? "calendar" : "calendar.badge.clock").frame(minWidth: 44, minHeight: 44)
+                }
+                .foregroundStyle(txt == nil ? Tema.tintaSuave : Tema.burdeos)
+                .accessibilityLabel(L("fechas_de", t))
+            }
+            if let txt { Text(txt).font(.caption.monospacedDigit()).foregroundStyle(Tema.burdeos) }
+        }
     }
     private func agregar() { PlanAccion.agregar(a, ref, nuevo); nuevo = ""; escribiendo = true }
 

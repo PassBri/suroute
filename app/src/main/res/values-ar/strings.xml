@@ -4700,4 +4700,7 @@
     <string name="plan_por_submeta">لكل هدف فرعي خطته الخاصة. اكتب الخطوات التي تحققه.</string>
     <string name="plan_toda_meta">للهدف كله</string>
     <string name="plan_sin_pasos">لا خطوات</string>
+    <string name="fechas_inicio_fin">البداية والنهاية</string>
+    <string name="fechas_quitar">إزالة التواريخ</string>
+    <string name="fechas_de">تواريخ: %1$s</string>
 </resources>

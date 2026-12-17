@@ -253,6 +253,7 @@ internal fun MetasTab(vm: PlannerViewModel, bottom: androidx.compose.ui.unit.Dp,
             } }
             MetaEditor(
                 plan = PlanMeta.leer(planes[PlanMeta.clave(meta.id)]), onPlan = { vm.guardarPlan(meta.id, it) },
+                fechasSub = FechasSub.leer(planes[FechasSub.clave("a", meta.id)]), onFechasSub = { vm.guardarFechasSub("a", meta.id, it) },
                 inicial = meta, fase = fase,
                 propositos = propositos,
                 vinculo = vm.vinculo, mandala = mandala, onGanado = { cid, i -> vm.alternarGanado(cid, i) },
@@ -328,6 +329,8 @@ private fun MetaEditor(
     onGanado: (Long, Int) -> Unit = { _, _ -> },
     plan: List<PasoPlan> = emptyList(),
     onPlan: (List<PasoPlan>) -> Unit = {},
+    fechasSub: Map<Int, FechasSub.Rango> = emptyMap(),
+    onFechasSub: (Map<Int, FechasSub.Rango>) -> Unit = {},
 ) {
     var m by remember(inicial.id) { mutableStateOf(inicial) }
     Column(
@@ -338,6 +341,8 @@ private fun MetaEditor(
         if (m.id != 0L) com.rutaalacima.app.ui.components.ApodoField("a", m.id)
         fase()
         OutlinedTextField(m.titulo, { m = m.copy(titulo = it) }, label = { Text(stringResource(R.string.actividad_meta)) }, modifier = Modifier.fillMaxWidth())
+        // Inicio y fin de la meta: un ícono a la vista (antes estaban al fondo de «Seguimiento»)
+        ChipFechas(FechasSub.Rango(m.fechaInicio, m.fechaFin), FechasSub.anios(m.anio, m.anio)) { r -> m = m.copy(fechaInicio = r.i, fechaFin = r.f) }
         // Lo esencial arriba (nombre y avance); el resto en pestañas para verlo todo sin bajar tanto (igual que la web)
         Text(stringResource(R.string.avance_pct, m.avance), style = MaterialTheme.typography.labelLarge)
         Slider(
@@ -357,7 +362,10 @@ private fun MetaEditor(
         }
         when (pestana) {
             0 -> SubMetasEditor(m.subMetas, { m = m.copy(subMetas = it) }, casillaId = vinculo?.id, mandala = mandala, onGanado = { i -> vinculo?.let { onGanado(it.id, i) } },
-                onQuitada = { i -> if (inicial.id != 0L) onPlan(PlanMeta.quitarSub(plan, i)) })
+                onQuitada = { i -> if (inicial.id != 0L) { onPlan(PlanMeta.quitarSub(plan, i)); onFechasSub(FechasSub.quitarSub(fechasSub, i)) } },
+                fechas = if (inicial.id != 0L) fechasSub else null,
+                sugerido = if (m.fechaInicio != null || m.fechaFin != null) FechasSub.Rango(m.fechaInicio, m.fechaFin) else FechasSub.anios(m.anio, m.anio),
+                onFecha = { i, r -> onFechasSub(fechasSub + (i to r)) })
             // Plan de acción: uno por cada sub-meta; se guarda al instante (una meta nueva lo tiene cuando se guarda)
             1 -> if (inicial.id != 0L) PlanMetaEditor(plan, onPlan, SincroBrujula.lineas(m.subMetas))
                 else Text(stringResource(R.string.plan_guarda_meta), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -378,10 +386,6 @@ private fun MetaEditor(
                 ChipSelector(stringResource(R.string.matriz_decision), Decision.entries, Decision.from(m.decision), { it.texto() }, { m = m.copy(decision = it.name) })
                 OutlinedTextField(m.obstaculo, { m = m.copy(obstaculo = it) }, label = { Text(stringResource(R.string.obstaculo_principal)) }, modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(m.proximaAccion, { m = m.copy(proximaAccion = it) }, label = { Text(stringResource(R.string.proxima_accion)) }, modifier = Modifier.fillMaxWidth())
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Box(Modifier.weight(1f)) { FechaField(stringResource(R.string.inicio), m.fechaInicio, { m = m.copy(fechaInicio = it) }) }
-                    Box(Modifier.weight(1f)) { FechaField(stringResource(R.string.fin), m.fechaFin, { m = m.copy(fechaFin = it) }) }
-                }
                 FechaField(stringResource(R.string.fecha_revision), m.fechaRevision, { m = m.copy(fechaRevision = it) })
             }
         }

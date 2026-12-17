@@ -539,6 +539,7 @@ const DET = {
       hoja(`<h3 style="margin:0 0 4px">Los años de esta cumbre</h3><p class="suave" style="margin:0 0 8px">${aniosDeCumbre(p).ini}–${aniosDeCumbre(p).fin}: toca un año para ver sus metas, meses y días.</p>${cintaCumbre(p)}`) +
       hoja(`<div class="form">${campo("Propósito", txt("proposito", k, "titulo", p.titulo))}
         ${selectorHorizonte("proposito", k, p.horizonte || 5)}
+        ${window.fechasHtml ? fechasHtml("proposito", p) : ""}
         <div class="form-2">          ${campo("Eje · campamento de tu Brújula", sel("proposito", k, "eje", p.eje || "", opcionesEje, "nulo"))}
           ${campo("Prioridad", sel("proposito", k, "prioridad", p.prioridad || "B", PRIORIDADES.map(x => [x, PRIORIDAD_NOMBRE[x]])))}</div>
         ${auto ? `<p class="suave" style="margin:0">Avance automático: ${pctTxt(c.nodoProp(p))}, el promedio de sus metas anuales.</p>`
@@ -564,6 +565,7 @@ const DET = {
       `<button class="btn mini peligro" data-acc="borrar" data-arg="meta_anio|${k}">${ic("borrar")} Borrar</button>`) + cuerpo(
       (window.deTuMochila ? deTuMochila() : "") +
       enlace + hoja(`<div class="form">${campo("Meta", txt("meta_anio", k, "titulo", m.titulo))}
+        ${window.fechasHtml ? fechasHtml("meta_anio", m) : ""}
         <div class="form-2">${campo("Año", `<input type="number" min="1900" max="2200" ${bind("meta_anio", k, "anio", "num")} value="${m.anio}">`)}
           ${campo("Propósito", sel("meta_anio", k, "propositoId", m.propositoId ?? "", [["", "Sin propósito"], ...c.props.map(p => [p.id, p.titulo])], "numNulo"))}
           ${campo("Eje · campamento de tu Brújula", sel("meta_anio", k, "eje", m.eje || "", opcionesEje, "nulo"))}

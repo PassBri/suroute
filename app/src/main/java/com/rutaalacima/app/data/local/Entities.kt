@@ -96,6 +96,9 @@ data class PropositoEntity(
     /** Horizonte del propósito en años, el que elija la persona (de Vida.HORIZONTE_MIN a Vida.HORIZONTE_MAX). */
     val horizonte: Int = 5,
     val creadoEn: Long = System.currentTimeMillis(),
+    /** Inicio y fin de la cumbre (milisegundos UTC, igual que la meta del año), opcionales. */
+    val fechaInicio: Long? = null,
+    val fechaFin: Long? = null,
 )
 
 /** Paso del plan de acción de un propósito (hasta 10 por propósito). */

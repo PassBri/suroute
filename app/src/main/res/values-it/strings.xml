@@ -4696,4 +4696,7 @@
     <string name="plan_por_submeta">Ogni sotto-obiettivo ha il suo piano. Scrivi i passi che lo realizzano.</string>
     <string name="plan_toda_meta">Per tutto l’obiettivo</string>
     <string name="plan_sin_pasos">Nessun passo</string>
+    <string name="fechas_inicio_fin">Inizio e fine</string>
+    <string name="fechas_quitar">Rimuovi le date</string>
+    <string name="fechas_de">Date di: %1$s</string>
 </resources>

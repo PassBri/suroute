@@ -8009,3 +8009,30 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
   .pm-grupo .sm-nueva, .pm-suelto .sm-nueva { min-width: 0; }
   .pm-grupo .sm-nueva input, .pm-suelto .sm-nueva input { min-width: 0; flex: 1 1 0; }
 }
+
+/* ---------- Fechas de inicio y fin: cumbre, meta y cada sub-meta (85-fechas.js) ---------- */
+.fx { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.mc-fechas { grid-column: 1 / -1; }
+.fx-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px 6px 10px; border-radius: 999px; border: 1px solid var(--linea); background: var(--hoja); color: var(--tinta-suave); font: inherit; font-size: 14px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.fx-chip svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.fx-chip.con { color: var(--tinta); border-color: color-mix(in srgb, var(--oro) 55%, var(--linea)); background: color-mix(in srgb, var(--oro-suave) 45%, var(--hoja)); }
+.fx-chip.con svg { color: var(--burdeos); }
+.fx-chip[aria-expanded="true"] { border-color: var(--burdeos); }
+@media (hover: hover) and (pointer: fine) { .fx-chip:hover, .sm-fecha:hover { border-color: var(--burdeos); color: var(--tinta); } }
+.fx-panel { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; padding: 12px; border-radius: 14px; border: 1px solid var(--linea); background: var(--hoja-2, var(--hoja)); width: 100%; box-sizing: border-box; }
+.fx-campo { display: flex; flex-direction: column; gap: 2px; min-width: 150px; flex: 1 1 150px; }
+.fx-campo span { font-size: 12px; color: var(--tinta-suave); }
+.fx-campo input { min-height: 40px; font-size: 16px; }
+.fx-acc { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.sm-fecha { flex: none; display: inline-flex; align-items: center; gap: 4px; min-width: 36px; height: 36px; padding: 0 8px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--tinta-suave); cursor: pointer; font: inherit; }
+.sm-fecha svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.sm-fecha small { font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sm-fecha.con { color: var(--burdeos); background: color-mix(in srgb, var(--oro-suave) 45%, transparent); }
+.sm-fecha.con small { color: var(--tinta); }
+.sm-fecha[aria-expanded="true"] { border-color: var(--burdeos); }
+.sm-fx { margin: -2px 0 4px 34px; }
+@media (max-width: 600px) {
+  .sm-fecha small { display: none; }
+  .sm-fx { margin-left: 0; }
+  .fx-acc { margin-left: 0; }
+}

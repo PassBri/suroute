@@ -4696,4 +4696,7 @@
     <string name="plan_por_submeta">Each sub-goal has its own plan. Write the steps that achieve it.</string>
     <string name="plan_toda_meta">For the whole goal</string>
     <string name="plan_sin_pasos">No steps</string>
+    <string name="fechas_inicio_fin">Start and end</string>
+    <string name="fechas_quitar">Remove dates</string>
+    <string name="fechas_de">Dates for: %1$s</string>
 </resources>

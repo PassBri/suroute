@@ -4705,4 +4705,7 @@
     <string name="plan_por_submeta">Cada sub-meta tiene su propio plan. Escribe los pasos que la cumplen.</string>
     <string name="plan_toda_meta">Para toda la meta</string>
     <string name="plan_sin_pasos">Sin pasos</string>
+    <string name="fechas_inicio_fin">Inicio y fin</string>
+    <string name="fechas_quitar">Quitar fechas</string>
+    <string name="fechas_de">Fechas de: %1$s</string>
 </resources>

@@ -4696,4 +4696,7 @@
     <string name="plan_por_submeta">Jedes Teilziel hat seinen eigenen Plan. Schreib die Schritte auf, die es erfüllen.</string>
     <string name="plan_toda_meta">Für das ganze Ziel</string>
     <string name="plan_sin_pasos">Keine Schritte</string>
+    <string name="fechas_inicio_fin">Beginn und Ende</string>
+    <string name="fechas_quitar">Daten entfernen</string>
+    <string name="fechas_de">Daten für: %1$s</string>
 </resources>

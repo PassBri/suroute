@@ -4696,4 +4696,7 @@
     <string name="plan_por_submeta">Cada submeta tem seu próprio plano. Escreva os passos que a cumprem.</string>
     <string name="plan_toda_meta">Para toda a meta</string>
     <string name="plan_sin_pasos">Sem passos</string>
+    <string name="fechas_inicio_fin">Início e fim</string>
+    <string name="fechas_quitar">Remover datas</string>
+    <string name="fechas_de">Datas de: %1$s</string>
 </resources>

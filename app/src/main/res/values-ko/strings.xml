@@ -4696,4 +4696,7 @@
     <string name="plan_por_submeta">하위 목표마다 자기 계획이 있어요. 그것을 이루는 단계를 적어 보세요.</string>
     <string name="plan_toda_meta">목표 전체</string>
     <string name="plan_sin_pasos">단계 없음</string>
+    <string name="fechas_inicio_fin">시작과 끝</string>
+    <string name="fechas_quitar">날짜 지우기</string>
+    <string name="fechas_de">날짜: %1$s</string>
 </resources>

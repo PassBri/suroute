@@ -48,6 +48,10 @@ class PlannerViewModel(private val c: AppContainer) : ViewModel() {
     internal fun guardarPlan(metaId: Long, pasos: List<PasoPlan>) = viewModelScope.launch {
         c.respuestas.guardar(PlanMeta.WB, PlanMeta.clave(metaId), PlanMeta.escribir(pasos.filter { it.t.isNotBlank() }))
     }
+    /** Fechas de las sub-metas (libro "metas"), igual que la web. */
+    internal fun guardarFechasSub(letra: String, id: Long, m: Map<Int, FechasSub.Rango>) = viewModelScope.launch {
+        c.respuestas.guardar(FechasSub.WB, FechasSub.clave(letra, id), FechasSub.escribir(m))
+    }
     /** La fase de un ámbito (Teoría del Viaje Transformativo): se guarda en el mismo libro "metas" que la web. */
     fun guardarTvt(amb: String, d: com.rutaalacima.app.domain.model.Tvt.Datos) = viewModelScope.launch {
         c.respuestas.guardar(com.rutaalacima.app.domain.model.Tvt.WB, com.rutaalacima.app.domain.model.Tvt.clave(amb), com.rutaalacima.app.domain.model.Tvt.escribir(d))
@@ -108,6 +112,12 @@ class PropositoViewModel(private val c: AppContainer, idInicial: Long) : ViewMod
     val mandala: StateFlow<Map<String, String>> =
         c.respuestas.observar(com.rutaalacima.app.domain.model.Mandala.WORKBOOK).stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
     fun alternarGanado(casillaId: Long, paso: Int) = viewModelScope.launch { alternarGanadoPaso(c, casillaId, paso) }
+    /** Libro "metas": aquí viven las fechas de las sub-metas de la cumbre (igual que la web). */
+    val libroMetas: StateFlow<Map<String, String>> =
+        c.respuestas.observar(FechasSub.WB).stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
+    internal fun guardarFechasSub(m: Map<Int, FechasSub.Rango>) {
+        if (proposito.id != 0L) viewModelScope.launch { c.respuestas.guardar(FechasSub.WB, FechasSub.clave("p", proposito.id), FechasSub.escribir(m)) }
+    }
 
     fun editar(transform: (PropositoEntity) -> PropositoEntity) {
         proposito = transform(proposito)

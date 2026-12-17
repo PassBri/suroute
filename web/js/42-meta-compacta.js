@@ -28,6 +28,7 @@
       hoja(`<div class="mc-grid">
           <div class="mc-meta">${campo("Meta", txt("meta_anio", k, "titulo", m.titulo))}</div>
           <div class="mc-apodo">${typeof campoApodo === "function" ? campoApodo("a", k).replace(/placeholder="[^"]*"/, 'placeholder="Ej. Operación Fénix"') : ""}</div>
+          <div class="mc-fechas">${window.fechasHtml ? fechasHtml("meta_anio", m) : ""}</div>
           ${campo("Año", `<input type="number" min="1900" max="2200" ${bind("meta_anio", k, "anio", "num")} value="${m.anio}">`)}
           ${campo("Propósito", sel("meta_anio", k, "propositoId", m.propositoId ?? "", [["", "Sin propósito"], ...c.props.map(p => [p.id, p.titulo])], "numNulo"))}
           ${campo("Campamento", sel("meta_anio", k, "eje", m.eje || "", opcionesEje.map(([v, n]) => [v, corto(n)]), "nulo"))}
