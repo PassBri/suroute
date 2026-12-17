@@ -50,30 +50,32 @@
     const ls = Sincro.lineas(m.subMetas), c = Sincro.casillaDe("meta_anio", m), abierta = estado.smAbierta;
     const conIndice = ps.map((x, k) => [x, k]);
     const subs = ls.map((t, i) => [i, t]).filter(([, t]) => t), valido = s => Number.isInteger(s) && subs.some(([i]) => i === s);
-    const ganadas = subs.filter(([i]) => c && i < Sincro.PASOS && MetodoCima.leer(c.id, i).cumplido).length;
+    const ganadas = subs.filter(([i]) => SubGanadas.es(m, c, i)).length;
     const paso = (x, k) => `<div class="sm-fila${x.h ? " ganada" : ""}">
         <button class="sm-check" data-acc="planMetaHecho" data-arg="${m.id}|${k}" aria-pressed="${x.h}" aria-label="${x.h ? "Desmarcar" : "Marcar hecho"}: ${esc(x.t)}">${ic("check")}</button>
         <input class="sm-texto" value="${esc(x.t)}" data-acc-change="planMetaEditar" data-arg="${m.id}|${k}" aria-label="Paso del plan" maxlength="200">
         <button class="sm-quitar" data-acc="planMetaQuitar" data-arg="${m.id}|${k}" aria-label="Quitar: ${esc(x.t)}" title="Quitar">${ic("cerrar")}</button></div>`;
     const nuevoPaso = (s, ph) => `<form class="sm-nueva" data-form="planMetaNuevo" data-arg="${m.id}|${s ?? ""}"><input name="texto" placeholder="${esc(ph)}" aria-label="${esc(ph)}" autocomplete="off" maxlength="200">
         <button class="btn mini" aria-label="Agregar paso">${ic("mas")} Agregar</button></form>`;
-    const botonPlan = (clave, lista) => {
+    // El plan en un chip a la derecha de la fila: «Plan 1/3 ▾» (al tocarlo se abren sus pasos debajo)
+    const chipPlan = (clave, lista) => {
       const h = lista.filter(([x]) => x.h).length, n = lista.length, abierto = abierta === clave;
-      return `<button class="smc-plan${abierto ? " abierto" : ""}" data-acc="smAbrir" data-arg="${clave}" aria-expanded="${abierto}">
-          ${ic("lista")}<b>Plan de acción</b><small>${n ? `${h} de ${n}` : "Sin pasos"}</small>${n ? `<i class="smc-barra" aria-hidden="true"><b style="width:${Math.round(h * 100 / n)}%"></b></i>` : ""}${ic(abierto ? "arriba" : "abajo")}</button>`;
+      return `<button class="smc-chip${abierto ? " abierto" : ""}${n && h === n ? " listo" : ""}" data-acc="smAbrir" data-arg="${clave}" aria-expanded="${abierto}" aria-label="Plan de acción: ${n ? `${h} de ${n} pasos hechos` : "sin pasos"}">
+          ${ic("lista")}<span>Plan</span>${n ? `<b>${h}/${n}</b>` : ""}${ic(abierto ? "arriba" : "abajo")}</button>`;
     };
     const tarjeta = ([i, t]) => {
-      const enBrujula = c && i < Sincro.PASOS, x = enBrujula ? MetodoCima.leer(c.id, i) : null, ganado = !!x?.cumplido;
-      const lista = conIndice.filter(([p]) => p.s === i), abierto = abierta === String(i);
+      const ganado = SubGanadas.es(m, c, i), lista = conIndice.filter(([p]) => p.s === i), abierto = abierta === String(i);
+      const x = c && i < Sincro.PASOS ? MetodoCima.leer(c.id, i) : null, js = x && !ganado && x.jornadas.length ? `${x.jornadas.length}/${x.req || MetodoCima.INICIAL}` : "";
       return `<article class="smc${ganado ? " ganada" : ""}${abierto ? " abierta" : ""}">
         <div class="smc-cab">
-          ${enBrujula ? `<button class="sm-check" data-acc="mdGanado" data-arg="${c.id}|${i}" aria-pressed="${ganado}" aria-label="${ganado ? "Quitar ganado" : "Marcar ganado"}: ${esc(t)}">${ic("check")}</button>` : `<span class="pm-num">${i + 1}</span>`}
+          <button class="smc-num" data-acc="smGanada" data-arg="${m.id}|${i}" aria-pressed="${ganado}" aria-label="${ganado ? "Quitar ganada" : "Marcar ganada"}: ${esc(t)}" title="${ganado ? "Ganada · toca para quitarla" : "Toca para marcarla ganada"}">${ganado ? ic("check") : i + 1}</button>
           <input class="sm-texto smc-texto" value="${esc(t)}" data-acc-change="subMetaEditar" data-arg="meta_anio|${m.id}|${i}" aria-label="Sub-meta ${i + 1}" maxlength="160">
+          ${js ? `<small class="smc-js" title="Jornadas de la Brújula">${js}</small>` : ""}
+          ${chipPlan(String(i), lista)}
           ${window.fechaSubBtn ? fechaSubBtn("meta_anio", m, i, t) : ""}
           <button class="sm-quitar" data-acc="subMetaQuitar" data-arg="meta_anio|${m.id}|${i}" aria-label="Quitar: ${esc(t)}" title="Quitar sub-meta">${ic("cerrar")}</button>
         </div>
         ${window.fechaSubPanel ? fechaSubPanel("meta_anio", m, i) : ""}
-        ${botonPlan(String(i), lista)}
         ${abierto ? `<div class="smc-pasos sm">${lista.map(([p, k]) => paso(p, k)).join("")}${nuevoPaso(i, `Nuevo paso para «${t.length > 40 ? t.slice(0, 39) + "…" : t}»`)}</div>` : ""}
       </article>`;
     };
@@ -83,11 +85,34 @@
       <form class="sm-nueva smc-nueva" data-form="subMetaNueva" data-arg="meta_anio|${m.id}"><input name="texto" placeholder="Nueva sub-meta" aria-label="Nueva sub-meta" autocomplete="off" maxlength="160">
         <button class="btn mini oro" aria-label="Agregar sub-meta">${ic("mas")} Agregar sub-meta</button></form>
       ${generales.length || !subs.length ? `<article class="smc smc-general${abiertoG ? " abierta" : ""}">
-        <div class="smc-cab"><span class="pm-num">·</span><b class="smc-texto">Para toda la meta</b></div>
-        ${botonPlan("g", generales)}
+        <div class="smc-cab"><span class="smc-num vacio" aria-hidden="true">·</span><b class="smc-texto">Para toda la meta</b>${chipPlan("g", generales)}</div>
         ${abiertoG ? `<div class="smc-pasos sm">${generales.map(([p, k]) => paso(p, k).replace('</div>', "") + (subs.length ? `<select class="pm-mover" data-acc-change="planMetaMover" data-arg="${m.id}|${k}" aria-label="Pasar a una sub-meta"><option value="">Toda la meta</option>${subs.map(([i, t]) => `<option value="${i}">${i + 1}. ${esc(t.length > 38 ? t.slice(0, 37) + "…" : t)}</option>`).join("")}</select>` : "") + "</div>").join("")}${nuevoPaso(null, "Nuevo paso para toda la meta")}</div>` : ""}
       </article>` : ""}
       ${c ? `<p class="suave sm-nota">${ic("brujula")} Sincronizadas con ${esc(Mandala.nombre(m.eje || "CON"))} en tu Brújula de ${m.anio}.</p>` : ""}`;
+  }
+  /** Ganada: las 8 primeras son los pasos de la Brújula (#hecho); las que pasan de 8, o sin Brújula, se guardan aparte
+   *  en «ganadas:a:<id>» del libro metas. Así todas se marcan igual: el número se vuelve ✓. */
+  const SubGanadas = window.SubGanadas = {
+    clave: id => `ganadas:a:${id}`,
+    lista(id) { return String(respuesta(this.clave(id)) || "").split(",").filter(Boolean).map(Number); },
+    es(m, c, i) { return c && i < Sincro.PASOS ? MetodoCima.leer(c.id, i).cumplido : this.lista(m.id).includes(i); },
+    async poner(id, l) { await responder("metas", this.clave(id), [...new Set(l)].sort((a, b) => a - b).join(",")); },
+  };
+  ACC.smGanada = async (el, arg) => {
+    const [id, i] = arg.split("|").map(Number), m = Store.get("meta_anio", id); if (!m) return;
+    const c = Sincro.casillaDe("meta_anio", m);
+    if (c && i < Sincro.PASOS) return ACC.mdGanado(el, `${c.id}|${i}`);
+    const l = SubGanadas.lista(id); await SubGanadas.poner(id, l.includes(i) ? l.filter(x => x !== i) : [...l, i]); pintarDetalle();
+  };
+  // Al quitar una sub-meta, las ganadas de abajo suben un número (igual que su plan y sus fechas)
+  if (window.Sincro) {
+    const base = Sincro.ponerLinea.bind(Sincro);
+    Sincro.ponerLinea = async function (tipo, id, i, texto) {
+      const antes = Sincro.lineas(Store.get(tipo, id)?.subMetas).length;
+      await base(tipo, id, i, texto);
+      if (tipo !== "meta_anio" || Sincro.lineas(Store.get(tipo, id)?.subMetas).length >= antes) return;
+      const l = SubGanadas.lista(id); if (l.length) await SubGanadas.poner(id, l.filter(x => x !== i).map(x => x > i ? x - 1 : x));
+    };
   }
   ACC.smAbrir = (_, k) => { estado.smAbierta = estado.smAbierta === k ? null : k; pintarDetalle(); };
   ACC.mcDetalles = () => { estado.mcDetalles = !estado.mcDetalles; pintarDetalle(); };

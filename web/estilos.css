@@ -8085,3 +8085,36 @@ i.dx-solida { background: var(--dx-solida); } i.dx-estable { background: var(--d
   .mt-elegir:hover i { border-color: var(--burdeos); }
   .dx-etapa-btn:hover { background: color-mix(in srgb, var(--oro-suave) 40%, transparent); }
 }
+
+/* ---------- Sub-metas compactas (Material 3): una fila por sub-meta, número que se vuelve ✓ y el plan en un chip ---------- */
+.smc-lista { gap: 6px; }
+.smc { padding: 4px 6px 4px 6px; border-radius: 12px; }
+.smc-cab { gap: 4px; min-height: 48px; }
+.smc-cab .smc-texto { font-weight: 500; font-size: 15px; padding-block: 6px; }
+.smc-num { flex: none; width: 32px; height: 32px; margin: 0 4px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--linea); background: var(--hoja); color: var(--tinta-suave); font: 600 13px/1 inherit; font-variant-numeric: tabular-nums; cursor: pointer; padding: 0; }
+.smc-num svg { width: 18px; height: 18px; fill: currentColor; }
+.smc-num.vacio { cursor: default; border-style: dashed; }
+.smc.ganada .smc-num { background: var(--burdeos); border-color: var(--burdeos); color: var(--sobre-burdeos, #fff); }
+.smc.ganada .smc-texto { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--tinta-suave) 50%, transparent); }
+.smc-js { flex: none; font-size: 12px; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.smc-chip { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 8px 0 10px; border: 1px solid var(--linea); border-radius: 8px; background: var(--hoja); color: var(--tinta); font: 500 13px/1 inherit; cursor: pointer; }
+.smc-chip svg { width: 16px; height: 16px; fill: var(--tinta-suave); }
+.smc-chip b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--tinta-suave); }
+.smc-chip.abierto { background: color-mix(in srgb, var(--oro-suave) 60%, var(--hoja)); border-color: color-mix(in srgb, var(--oro) 50%, var(--linea)); }
+.smc-chip.listo b { color: var(--st-ok); }
+.smc-pasos { padding: 4px 4px 6px 44px; }
+.smc.abierta { box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 6px 16px -10px rgba(0, 0, 0, .22); }
+.smc-general { margin-top: 8px; }
+@media (hover: hover) and (pointer: fine) { .smc-num:not(.vacio):hover { border-color: var(--burdeos); color: var(--burdeos); } .smc-chip:hover { border-color: var(--burdeos); } }
+@media (max-width: 600px) {
+  .smc-chip span { display: none; }
+  .smc-pasos { padding-left: 4px; }
+  .smc .sm-fecha small { display: none; }
+}
+.smc-cab .smc-texto { width: 0; min-width: 0; }
+@media (max-width: 600px) {
+  .smc-cab { gap: 2px; }
+  .smc-num { margin: 0 2px; width: 30px; height: 30px; }
+  .smc-chip { padding: 0 6px; gap: 2px; }
+  .smc .sm-fecha, .smc .sm-quitar { min-width: 32px; width: 32px; padding: 0; }
+}
