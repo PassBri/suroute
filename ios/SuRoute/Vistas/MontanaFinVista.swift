@@ -39,7 +39,11 @@ enum MontanaFin {
             8: [("c8a", isf >= 90), ("c8b", cob >= 6), ("c8c", aut >= 1), ("c8d", declarado("legado"))],
         ]
     }
-    struct Nivel { let n, calc: Int; let confirmado: Bool; let sig: Int; let criterios: [(String, Bool?)] }
+    struct Nivel { let n, calc: Int; let confirmado: Bool; let sig: Int; let criterios: [(String, Bool?)]; var sugerido = 0; var elegido: Int? = nil }
+    /// El nivel que eligió la persona (1 a 8): manda sobre el calculado (igual que la web y Android).
+    static let claveElegido = "fin#nivel-elegido"
+    static func elegido() -> Int? { Int(Fin.shared.valor(claveElegido).trimmingCharacters(in: .whitespaces)).flatMap { (1...8).contains($0) ? $0 : nil } }
+    static func elegir(_ k: Int?) { Fin.shared.guardar(claveElegido, k.map(String.init) ?? "") }
     static func calcular(_ r: SaludFin.Resultado) -> Nivel? {
         guard r.isf != nil, !r.indLibro.isEmpty else { return nil }
         let c = criterios(r); func ok(_ n: Int) -> Bool { (c[n] ?? []).allSatisfy { $0.1 != false } }
@@ -53,8 +57,10 @@ enum MontanaFin {
             if seguidos >= 7 { calc = 8 }
         }
         let prev = historia()[anterior(trimestre())]
-        let n = prev.map { min(calc, $0) } ?? calc, sig = min(8, n + 1)
-        return Nivel(n: n, calc: calc, confirmado: calc == 1 || (prev.map { $0 >= calc } ?? false), sig: sig, criterios: n < 8 ? (c[sig] ?? []) : [])
+        let sugerido = prev.map { min(calc, $0) } ?? calc, eleg = elegido()
+        let n = eleg ?? sugerido, sig = min(8, n + 1)
+        return Nivel(n: n, calc: calc, confirmado: eleg != nil || calc == 1 || (prev.map { $0 >= calc } ?? false), sig: sig, criterios: n < 8 ? (c[sig] ?? []) : [],
+                     sugerido: sugerido, elegido: eleg)
     }
     /// Guarda el nivel de este trimestre (para la regla de los dos trimestres).
     static func registrar(_ calc: Int) {
@@ -77,7 +83,7 @@ enum MontanaFin {
         guard let m = calcular(r) else { return "" }
         let t = IndLibro.t, esc = TapasInforme.esc
         var h = "<h3 class=\"sub-h\">\(esc(t("mtInfT").replacingOccurrences(of: "{n}", with: "\(m.n)").replacingOccurrences(of: "{x}", with: t("n\(m.n)"))))</h3>"
-        h += "<p class=\"isf-f\">\(esc(t("l\(m.n)"))) · \(esc(t("s\(m.n)"))). \(esc(t(m.confirmado ? "mtInfConf" : "mtInfProv"))) "
+        h += "<p class=\"isf-f\">\(esc(t("l\(m.n)"))) · \(esc(t("s\(m.n)"))). \(esc(t(m.elegido != nil ? "mtInfElegido" : m.confirmado ? "mtInfConf" : "mtInfProv"))) "
         h += esc(t("mtRoles").replacingOccurrences(of: "{x}", with: roles(r).map { t($0) }.joined(separator: " + "))) + "</p>"
         if m.n < 8 {
             h += "<p class=\"isf-f\"><b>\(esc(t("mtPara").replacingOccurrences(of: "{n}", with: "\(m.sig)").replacingOccurrences(of: "{x}", with: t("n\(m.sig)")).replacingOccurrences(of: "{l}", with: t("l\(m.sig)").lowercased()))):</b> "
@@ -189,7 +195,7 @@ struct MontanaVista: View {
                             .font(.caption).foregroundStyle(Tema.tintaSuave)
                     }
                     Spacer()
-                    Text(t(m.confirmado ? "mtConf" : "mtProv")).font(.caption.weight(.semibold)).padding(.horizontal, 10).padding(.vertical, 4)
+                    Text(t(m.elegido != nil ? "mtElegido" : m.confirmado ? "mtConf" : "mtProv")).font(.caption.weight(.semibold)).padding(.horizontal, 10).padding(.vertical, 4)
                         .background(m.confirmado ? verdeS.opacity(0.15) : Tema.oroSuave, in: Capsule()).foregroundStyle(m.confirmado ? verdeS : Tema.tinta)
                 }
                 // Escalón tipo «stepper» de Material: número, lugar en la montaña y, debajo, el rol con que el libro ilustra cada nivel
@@ -217,14 +223,27 @@ struct MontanaVista: View {
                                     .foregroundStyle(aqui ? Tema.sobreColor : Tema.tintaSuave)
                             }
                             .frame(width: 88)
+                            .contentShape(Rectangle())
+                            // Cada nivel se toca para decir «aquí estoy yo»: el que elija la persona manda
+                            .onTapGesture { MontanaFin.elegir(k) }
                             .accessibilityElement(children: .combine)
+                            .accessibilityAction { MontanaFin.elegir(k) }
                             .accessibilityLabel("\(t("n\(k)")) · \(t("l\(k)")) · \(t("r\(k)"))")
                             .accessibilityAddTraits(aqui ? .isSelected : [])
                         }
                     }
                 }
                 Text(t("mtRoles").replacingOccurrences(of: "{x}", with: MontanaFin.roles(r).map { t($0) }.joined(separator: " + "))).font(.subheadline)
-                if m.calc > m.n { Text(t("mtNotaSube").replacingOccurrences(of: "{n}", with: "\(m.calc)").replacingOccurrences(of: "{x}", with: t("n\(m.calc)"))).font(.caption).foregroundStyle(Tema.tintaSuave) }
+                if m.elegido != nil {
+                    HStack {
+                        Text(t("mtEligio").replacingOccurrences(of: "{n}", with: "\(m.n)").replacingOccurrences(of: "{m}", with: "\(m.sugerido)").replacingOccurrences(of: "{x}", with: t("n\(m.sugerido)")))
+                            .font(.caption).foregroundStyle(Tema.tintaSuave)
+                        Spacer(minLength: 4)
+                        Button(t("mtUsarDatos")) { MontanaFin.elegir(nil) }.font(.caption.weight(.semibold)).buttonStyle(.bordered)
+                    }
+                } else { Text(t("mtToca")).font(.caption).foregroundStyle(Tema.tintaSuave) }
+                if m.elegido != nil { EmptyView() }
+                else if m.calc > m.n { Text(t("mtNotaSube").replacingOccurrences(of: "{n}", with: "\(m.calc)").replacingOccurrences(of: "{x}", with: t("n\(m.calc)"))).font(.caption).foregroundStyle(Tema.tintaSuave) }
                 else if !m.confirmado { Text(t("mtNotaProv")).font(.caption).foregroundStyle(Tema.tintaSuave) }
                 if m.n < 8 {
                     Text(t("mtPara").replacingOccurrences(of: "{n}", with: "\(m.sig)").replacingOccurrences(of: "{x}", with: t("n\(m.sig)")).replacingOccurrences(of: "{l}", with: t("l\(m.sig)").lowercased()))

@@ -135,9 +135,24 @@ struct DiagnosticoSecciones: View {
                 VStack(alignment: .leading) { Text(e.t).font(.subheadline.weight(.medium)); Text(e.a).font(.caption).foregroundStyle(Tema.tintaSuave) }
                 Spacer()
                 if e.ahora { Text(D.ui("estasAqui")).font(.caption2.weight(.semibold)).foregroundStyle(Tema.burdeos) }
+                else if e.sugerida { Text(D.ui("etapaSegun")).font(.caption2).foregroundStyle(Tema.tintaSuave) }
             }
+            .contentShape(Rectangle())
+            // Cada campamento se toca para decir «aquí voy yo»: la que elija la persona manda
+            .onTapGesture { Fin.shared.guardar(DiagnosticoFin.claveEtapa, String(e.n)) }
+            .accessibilityAddTraits(e.ahora ? [.isButton, .isSelected] : .isButton)
             .listRowBackground(e.ahora ? Tema.oroSuave : nil)
-        } } header: { Text(D.ui("hEtapa")) } footer: { Text(D.ui("ayudaEtapa")) }
+        }
+            if let el = DiagnosticoFin.etapaElegida() {
+                let sug = d.etapas.first(where: \.sugerida)?.n ?? el
+                HStack {
+                    Text(D.ui("etapaEligio").replacingOccurrences(of: "{n}", with: "\(el + 1)").replacingOccurrences(of: "{x}", with: D.ui("etapaCampN").replacingOccurrences(of: "{n}", with: "\(sug + 1)")))
+                        .font(.caption).foregroundStyle(Tema.tintaSuave)
+                    Spacer(minLength: 4)
+                    Button(D.ui("etapaUsar")) { Fin.shared.guardar(DiagnosticoFin.claveEtapa, "") }.font(.caption.weight(.semibold)).buttonStyle(.bordered)
+                }
+            }
+        } header: { Text(D.ui("hEtapa")) } footer: { Text(D.ui("ayudaEtapa") + " " + D.ui("etapaToca")) }
 
         Section(D.ui("hPorDim")) {
             ForEach(Array(d.porDim.enumerated()), id: \.offset) { _, x in (Text(x.0 + " ").bold() + Text(x.1)).font(.subheadline) }

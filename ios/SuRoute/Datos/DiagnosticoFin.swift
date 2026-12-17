@@ -23,7 +23,10 @@ enum DiagnosticoFin {
     static func ficha(_ clave: String) -> [String: Any]? { (textos["fichas"] as? [String: Any])?[clave] as? [String: Any] }
 
     struct Dim: Identifiable { let k, t, q: String; let desc: [String]; let p, idx: Int; var id: String { k } }
-    struct Etapa: Identifiable { let t, a: String; let hecha, ahora: Bool; let n: Int; var id: Int { n } }
+    struct Etapa: Identifiable { let t, a: String; let hecha, ahora: Bool; let n: Int; var sugerida = false; var id: Int { n } }
+    /// La etapa que eligió la persona (0 a 7): manda sobre la calculada (igual que la web y Android).
+    static let claveEtapa = "fin#etapa-elegida"
+    @MainActor static func etapaElegida() -> Int? { Int(Fin.shared.valor(claveEtapa).trimmingCharacters(in: .whitespaces)).flatMap { (0...7).contains($0) ? $0 : nil } }
     struct Moch: Identifiable { let k, nombre: String; let v, ideal: Double; let ok: Bool; let txt: String; var id: String { k } }
     struct Cat: Identifiable { let nombre: String; let mes, pctIng: Double; let tope: Double?; let alto: Bool; let txt: String; var id: String { nombre } }
     struct Tend: Identifiable { let nombre: String; let v: Double?; let subeBien: Bool; var id: String { nombre } }
@@ -181,9 +184,10 @@ enum DiagnosticoFin {
         let fl = flujo ?? 0, gi = gastoIng ?? 1, fo = fondo ?? 0
         let en: Double = endeuda.map { $0.isFinite ? $0 : 2 } ?? 0
         let cumple = [flujo != nil && fl >= 0, fo >= 1, malas.isEmpty, fo >= 3, cons >= 0.2, (netoIng ?? 0) >= 1 && en <= 0.3, pasivos >= 0.2, (libertad ?? 0) >= 1]
-        let etapa = cumple.firstIndex(of: false) ?? -1
+        let etapaSug = cumple.firstIndex(of: false) ?? -1, eleg = etapaElegida()
+        let etapa = eleg ?? etapaSug
         let etapasTx = textos["etapas"] as? [[String]] ?? []
-        let etapas = etapasTx.enumerated().map { Etapa(t: $1.first ?? "", a: $1.last ?? "", hecha: cumple[$0], ahora: $0 == etapa, n: $0) }
+        let etapas = etapasTx.enumerated().map { Etapa(t: $1.first ?? "", a: $1.last ?? "", hecha: cumple[$0], ahora: $0 == etapa, n: $0, sugerida: eleg != nil && $0 == etapaSug && $0 != etapa) }
 
         let faltaConstr = max(0, 0.2 * ingM - construyeM), deficitM = max(0, -(ingM - gasM - ahoM - invM - genM))
         let falta1 = max(0, fijosM - emergencia), falta3 = max(0, 3 * fijosM - emergencia)
