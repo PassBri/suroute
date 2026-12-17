@@ -2325,10 +2325,41 @@
     if (r.diseno && DISENOS.indexOf(r.diseno) >= 0 && r.diseno !== d.diseno)
       out = out.map(function (p) { return { tipo: p.tipo, html: p.html.replace('<section class="pg ', '<section class="pg ' + r.diseno + " ") }; });
     // Cada página sabe de qué recuerdo es: así el editor de la vista previa abre lo que la persona toca
-    return out.map(function (p) { return { tipo: p.tipo, html: p.html.replace("<section ", '<section data-r="' + esc(r.id || "") + '" ') }; });
+    return out.map(function (p, k) { return { tipo: p.tipo, html: p.html.replace("<section ", '<section data-r="' + esc(r.id || "") + '" data-k="' + k + '" ') }; });
+  }
+  /**
+   * Páginas armadas a mano (r.pg): cada página con su diseño (ly), sus fotos (f: las claves k de las fotos, en orden) y el
+   * tamaño de las fotos (t: 60 a 100 %). Las fotos que no quedaron en ninguna página van al final, armadas solas.
+   * Diseños: UNA, VERTICAL, COMPLETA, MARCO, DOS, TRES, CUATRO, SEIS (el máximo de fotos de cada uno es su número).
+   */
+  var CUPO = { UNA: 1, VERTICAL: 1, COMPLETA: 1, MARCO: 1, DOS: 2, TRES: 3, CUATRO: 4, SEIS: 6 };
+  function paginasManuales(d, r, n, fs) {
+    var out = [], usadas = {}, porK = {};
+    fs.forEach(function (f) { if (f.k != null) porK[f.k] = f; });
+    r.pg.forEach(function (p, j) {
+      var ly = CUPO[p.ly] ? p.ly : "UNA", gs = (p.f || []).map(function (k) { return porK[k]; }).filter(Boolean).slice(0, CUPO[ly]);
+      gs.forEach(function (f) { usadas[f.k] = 1; });
+      var con = out.length === 0, fi = con ? ficha(d, r, true) : "", t = num(p.t, 60, 100, 100), pg0;
+      if (!gs.length) { if (con && (r.titulo || r.nota)) out.push(pag("cita", '<div class="cita-c"><p class="cita-t">' + esc(r.nota || r.titulo) + '</p><p class="meta">' + pie(d, r) + "</p></div>")); return; }
+      if (ly === "COMPLETA") pg0 = pag("completa", foto(gs[0], "sangre") + (con ? '<div class="pie-sobre">' + pie(d, r) + "</div>" : ""));
+      else if (ly === "VERTICAL") pg0 = pag("una-v", foto(gs[0], "alto") + fi, (n + j) % 2 ? "der" : "izq");
+      else if (ly === "MARCO") pg0 = pag("marco", foto(gs[0], "enmarcada") + (con ? ficha(d, r, true, "centro") : ""));
+      else if (gs.length === 1) pg0 = pag("una", foto(gs[0], "ancha") + fi);
+      else if (gs.length === 2) pg0 = pag("dos", foto(gs[0], "a") + foto(gs[1], "b") + fi);
+      else if (gs.length === 3) pg0 = pag("tres", (con ? ficha(d, r, true, "arriba") : "") + foto(gs[0], "a") + foto(gs[1], "b") + foto(gs[2], "c"), con ? "" : "sin-ficha");
+      else if (gs.length === 4) pg0 = pag("cuatro", (con ? ficha(d, r, true, "arriba") : "") + gs.map(function (f, k) { return foto(f, "c" + k); }).join(""), con ? "" : "sin-ficha");
+      else pg0 = pag("seis", (con ? ficha(d, r, true, "arriba") : "") + gs.map(function (f, k) { return foto(f, "s" + k + (gs.length === 5 && k === 4 ? " ult" : "")); }).join(""), con ? "" : "sin-ficha");
+      // Fotos más pequeñas: se encogen dentro de su lugar, sin moverse
+      if (t < 100) pg0.html = pg0.html.replace(/^<section class="([^"]*)"/, '<section class="$1 tam" style="--t:' + (t / 100) + '"');
+      out.push(pg0);
+    });
+    var resto = fs.filter(function (f) { return !usadas[f.k]; });
+    if (resto.length) out = out.concat(paginasRecuerdoBase(d, { fotos: resto, fecha: r.fecha, ly: "MOSAICO" }, n + out.length).map(function (p) { return { tipo: p.tipo, html: p.html.replace('class="ficha', 'class="ficha oculta') }; }));
+    return out;
   }
   function paginasRecuerdoBase(d, r, n) {
     var fs = r.fotos || [], out = [], cab = '<p class="pie">' + pie(d, r) + "</p>";
+    if (r.pg && r.pg.length) return paginasManuales(d, r, n, fs);
     if (!fs.length) { if (r.titulo || r.nota) out.push(pag("cita", '<div class="cita-c"><p class="cita-t">' + esc(r.nota || r.titulo) + '</p><p class="meta">' + pie(d, r) + "</p></div>")); return out; }
     var buena = function (f) { return Math.max(f.w || 0, f.h || 0) >= 1650; };
     var vertical = function (f) { return (f.h || 0) > (f.w || 0) * 1.05; };
@@ -2518,6 +2549,12 @@
     ".alb.VERTICAL .pg-cuatro.sin-ficha .c0,.alb.VERTICAL .pg-cuatro.sin-ficha .c1{top:14mm;height:124.5mm}.alb.VERTICAL .pg-cuatro.sin-ficha .c2,.alb.VERTICAL .pg-cuatro.sin-ficha .c3{top:141.5mm;height:124.5mm}",
     ".alb.EXPEDICION .pg-dos .b,.alb.EXPEDICION .pg-tres .ft,.alb.EXPEDICION .pg-cuatro .ft{box-shadow:0 .6mm 1.6mm rgba(60,40,20,.25)}.alb.EXPEDICION .pg-dos .b{transform:rotate(1.6deg)}.alb.EXPEDICION .pg-tres .b{transform:rotate(-1.2deg)}.alb.EXPEDICION .pg-tres .c{transform:rotate(1.4deg)}",
     ".alb .sangre,.alb .ancha,.alb .alto,.alb .pg-dos .a{--marco:0}",
+    ".alb .pg.tam .ft{scale:var(--t,1)}.alb .ficha.oculta{display:none}",
+    ".alb .pg-seis .s0,.alb .pg-seis .s1{top:44mm}.alb .pg-seis .s2,.alb .pg-seis .s3{top:95mm}.alb .pg-seis .s4,.alb .pg-seis .s5{top:146mm}",
+    ".alb .pg-seis .ft{width:89.5mm;height:48mm}.alb .pg-seis .s0,.alb .pg-seis .s2,.alb .pg-seis .s4{left:14mm}.alb .pg-seis .s1,.alb .pg-seis .s3,.alb .pg-seis .s5{left:106.5mm}.alb .pg-seis .s4.ult{width:182mm}",
+    ".alb .pg-seis.sin-ficha .s0,.alb .pg-seis.sin-ficha .s1{top:14mm;height:59mm}.alb .pg-seis.sin-ficha .s2,.alb .pg-seis.sin-ficha .s3{top:76mm;height:59mm}.alb .pg-seis.sin-ficha .s4,.alb .pg-seis.sin-ficha .s5{top:138mm;height:59mm}",
+    ".alb.VERTICAL .pg-seis .ft{height:71mm}.alb.VERTICAL .pg-seis .s2,.alb.VERTICAL .pg-seis .s3{top:118mm}.alb.VERTICAL .pg-seis .s4,.alb.VERTICAL .pg-seis .s5{top:192mm}",
+    ".alb.VERTICAL .pg-seis.sin-ficha .ft{height:81mm}.alb.VERTICAL .pg-seis.sin-ficha .s2,.alb.VERTICAL .pg-seis.sin-ficha .s3{top:98mm}.alb.VERTICAL .pg-seis.sin-ficha .s4,.alb.VERTICAL .pg-seis.sin-ficha .s5{top:182mm}",
     ".alb .qr-sello.en-ficha{position:static;display:inline-flex;margin-top:5mm;box-shadow:none;border:.3mm solid var(--filete);background:#fff}",
     ".alb .ficha.arriba{grid-template-columns:1fr minmax(0,78mm) auto}.alb .ficha.arriba .qr-sello{grid-column:3;grid-row:1/span 2;margin:0;align-self:end}.alb .ficha.arriba .qr-sello svg{width:14mm;height:14mm}",
     ".alb .pg-carta{display:flex;flex-direction:column;justify-content:center;padding:0 30mm}.alb .carta-t{font-style:normal;font-size:5mm;line-height:1.75;text-wrap:pretty}.alb .firma{font-style:italic;text-align:right;font-size:4.8mm;margin:9mm 0 0}.alb .firma::before{content:'';display:inline-block;width:10mm;height:.35mm;background:var(--oro);vertical-align:middle;margin-right:3mm}",
@@ -2563,7 +2600,7 @@
     return "(function(){var cs=[].slice.call(document.querySelectorAll('.ed-c'));" +
       "function avisar(m){try{parent.postMessage(m,'*')}catch(e){}try{window.AlbumApp&&AlbumApp.pagina(JSON.stringify(m))}catch(e){}try{webkit.messageHandlers.album.postMessage(m)}catch(e){}}" +
       "function elegir(i,ver){cs.forEach(function(c,k){c.classList.toggle('sel',k===i)});if(ver&&cs[i])cs[i].scrollIntoView({block:'center'})}" +
-      "cs.forEach(function(c,i){c.addEventListener('click',function(){elegir(i);var p=c.querySelector('.pg'),t=(p.className.match(/pg-([a-z-]+)/)||[])[1]||'';avisar({alb:'pagina',i:i,r:p.getAttribute('data-r')||'',tipo:t})})});" +
+      "cs.forEach(function(c,i){c.addEventListener('click',function(){elegir(i);var p=c.querySelector('.pg'),t=(p.className.match(/pg-([a-z-]+)/)||[])[1]||'';avisar({alb:'pagina',i:i,r:p.getAttribute('data-r')||'',k:+(p.getAttribute('data-k')||0),tipo:t})})});" +
       "window.elegirPagina=function(i){elegir(i,true)};window.addEventListener('message',function(e){if(e.data&&e.data.alb==='elegir')elegir(e.data.i,true)});" +
       "function z(){var w=window.innerWidth,n=w<520?2:w<900?3:4,mm=3.7795;var pw=210*mm;document.documentElement.style.setProperty('--z',Math.min(.5,(w-16*2-16*(n-1)-2)/n/pw))}z();window.addEventListener('resize',z)})();";
   }

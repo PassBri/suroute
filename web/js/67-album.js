@@ -504,8 +504,8 @@
     if (c.per) rs = rs.filter(r => String(r.p || "").split(",").map(s => s.trim()).includes(c.per));
     const rutas = rs.flatMap(r => (r.fotos || []).map(f => f.r)).concat(c.tapa ? [c.tapa] : []), us = await urlsDe(rutas), u = {};
     rutas.forEach((r, i) => { u[r] = us[i]; });
-    const lista = rs.map(r => ({ id: r.id, fecha: r.f, fin: r.h, ocasion: r.o, titulo: r.t, nota: r.n, lugar: r.l, viaje: esViaje ? null : r.v, ly: r.ly, media: r.m, diseno: r.dz,
-      fotos: (r.fotos || []).filter(f => u[f.r] && !exf.has(f.r)).map(f => ({ ...edicion(f), src: u[f.r], w: f.w, h: f.h })) }));
+    const lista = rs.map(r => ({ id: r.id, fecha: r.f, fin: r.h, ocasion: r.o, titulo: r.t, nota: r.n, lugar: r.l, viaje: esViaje ? null : r.v, ly: r.ly, media: r.m, diseno: r.dz, pg: r.pg,
+      fotos: (r.fotos || []).filter(f => u[f.r] && !exf.has(f.r)).map(f => ({ ...edicion(f), k: f.r, src: u[f.r], w: f.w, h: f.h })) }));
     const aps = aportesDe(alc).filter(x => !ex.has(x.id) && enRango(x.f));
     if (aps.length) {
       const ru = aps.flatMap(x => x.fotos.map(f => f.r)), uu = await urlsDe(ru);
@@ -685,6 +685,62 @@
     Object.keys(cambio).forEach(k => { if (n[k] === "" || n[k] == null || (k === "ly" && n[k] === "AUTO")) delete n[k]; });
     responder(WB, "alb#" + id, JSON.stringify(n));
   }
+  /* ---------- Las páginas de un recuerdo, armadas a mano: diseño de cada página, qué fotos lleva, en qué orden y de qué tamaño ---------- */
+  const DIS_PAG = [["UNA", "Una foto", 1], ["VERTICAL", "Una alta", 1], ["COMPLETA", "Página completa", 1], ["MARCO", "Con marco", 1], ["DOS", "Dos fotos", 2], ["TRES", "Tres fotos", 3], ["CUATRO", "Cuatro fotos", 4], ["SEIS", "Seis fotos", 6]];
+  const cupoDe = ly => (DIS_PAG.find(x => x[0] === ly) || DIS_PAG[0])[2];
+  /** El dibujo de cada diseño (cuadritos), para elegirlo de un vistazo. */
+  const MINI = { UNA: [[0, 0, 24, 15]], VERTICAL: [[0, 0, 14, 24]], COMPLETA: [[0, 0, 24, 24]], MARCO: [[4, 3, 16, 14]], DOS: [[0, 0, 24, 13], [13, 15, 11, 9]],
+    TRES: [[2, 6, 20, 9], [2, 16, 9.5, 7], [12.5, 16, 9.5, 7]], CUATRO: [[2, 6, 9.5, 8], [12.5, 6, 9.5, 8], [2, 15.5, 9.5, 8], [12.5, 15.5, 9.5, 8]],
+    SEIS: [[2, 3, 9.5, 6], [12.5, 3, 9.5, 6], [2, 10, 9.5, 6], [12.5, 10, 9.5, 6], [2, 17, 9.5, 6], [12.5, 17, 9.5, 6]] };
+  const mini = ly => `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="2" class="mp"/>${MINI[ly].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1"/>`).join("")}</svg>`;
+  /** Las páginas como están ahora: las armadas a mano o, si no, una propuesta a partir de cómo las arma el álbum solo. */
+  function paginasDe(r, exf = new Set()) {
+    const fs = (r.fotos || []).filter(f => !exf.has(f.r)).map(f => f.r);
+    if (r.pg?.length) return r.pg.map(p => ({ ly: p.ly || "UNA", f: (p.f || []).filter(k => fs.includes(k)), t: p.t || 100 }));
+    const una = { COMPLETA: "COMPLETA", UNA: "UNA", MARCO: "MARCO", LADO: "VERTICAL" }[r.ly];
+    if (una) return fs.map(k => ({ ly: una, f: [k], t: 100 }));
+    const out = []; for (let i = 0; i < fs.length; i += 4) { const g = fs.slice(i, i + 4); out.push({ ly: ["UNA", "DOS", "TRES", "CUATRO"][g.length - 1], f: g, t: 100 }); }
+    return out.length ? out : [{ ly: "UNA", f: [], t: 100 }];
+  }
+  function paginasPanel(r, exf) {
+    const ps = paginasDe(r, exf), puestas = new Set(ps.flatMap(p => p.f)), sueltas = (r.fotos || []).filter(f => !exf.has(f.r) && !puestas.has(f.r));
+    const k = ED.sel?.r === r.id ? ED.sel.k ?? null : null;
+    const foto = (ruta, j, pi, p) => `<div class="pb-ft"><img data-alb-ruta="${esc(ruta)}" alt="">
+        <div class="pb-ft-acc">
+          <button type="button" data-pb="izq" data-arg="${pi}|${j}" ${j ? "" : "disabled"} aria-label="Mover antes">${ic("izquierda")}</button>
+          <button type="button" data-pb="der" data-arg="${pi}|${j}" ${j < p.f.length - 1 ? "" : "disabled"} aria-label="Mover después">${ic("derecha")}</button>
+          <button type="button" data-pb="arr" data-arg="${pi}|${j}" ${pi ? "" : "disabled"} aria-label="Pasar a la página anterior">${ic("arriba")}</button>
+          <button type="button" data-pb="aba" data-arg="${pi}|${j}" aria-label="Pasar a la página siguiente">${ic("abajo")}</button>
+          <button type="button" data-ed-enc="${esc(ruta)}" aria-label="Recortar y ajustar">${ic("editar")}</button>
+          <button type="button" data-pb="fuera" data-arg="${pi}|${j}" aria-label="Quitar de la página">${ic("cerrar")}</button>
+        </div></div>`;
+    return `<p class="alb-sub">Páginas de este recuerdo</p>
+      <p class="suave pb-ayuda">Elige el diseño de cada página, qué fotos lleva y de qué tamaño. Con las flechas mueves una foto dentro de la página o a otra; con el lápiz la recortas.</p>
+      <div class="pb">${ps.map((p, pi) => { const cupo = cupoDe(p.ly), sobran = p.f.length > cupo;
+        return `<section class="pb-pag${k === pi ? " sel" : ""}">
+          <header><b>Página ${pi + 1}</b><small>${p.f.length} de ${cupo} ${cupo === 1 ? "foto" : "fotos"}</small>
+            <span class="pb-pag-acc"><button type="button" data-pb="psube" data-arg="${pi}" ${pi ? "" : "disabled"} aria-label="Subir esta página">${ic("arriba")}</button><button type="button" data-pb="pbaja" data-arg="${pi}" ${pi < ps.length - 1 ? "" : "disabled"} aria-label="Bajar esta página">${ic("abajo")}</button><button type="button" data-pb="pquita" data-arg="${pi}" aria-label="Quitar esta página (sus fotos quedan sueltas)">${ic("borrar")}</button></span></header>
+          <div class="pb-dis" role="radiogroup" aria-label="Diseño de la página ${pi + 1}">${DIS_PAG.map(([ly, n]) => `<button type="button" role="radio" aria-checked="${p.ly === ly}" data-pb="ly" data-arg="${pi}|${ly}" title="${n}" aria-label="${n}">${mini(ly)}</button>`).join("")}</div>
+          <div class="pb-fts">${p.f.map((ruta, j) => foto(ruta, j, pi, p)).join("")}
+            ${p.f.length < cupo ? `<button type="button" class="pb-mas" data-pb="mas" data-arg="${pi}">${ic("mas")}<span>Agregar foto</span></button>` : ""}</div>
+          ${sobran ? `<p class="pb-aviso">Este diseño lleva ${cupo}: las demás no salen. Cambia a uno con más fotos o pásalas a otra página.</p>` : ""}
+          ${p.f.length ? `<label class="pb-tam"><span>Tamaño de las fotos</span><input type="range" min="60" max="100" step="5" value="${p.t}" data-pb-tam="${pi}"><output>${p.t} %</output></label>` : ""}
+        </section>`; }).join("")}</div>
+      <button type="button" class="btn mini" data-pb="pnueva">${ic("mas")} Página nueva</button>
+      ${sueltas.length ? `<p class="alb-sub">Fotos sin página · tócala para ponerla en la página ${k != null && k < ps.length ? k + 1 : ps.length}</p>
+        <div class="pb-sueltas">${sueltas.map(f => `<button type="button" data-pb="poner" data-arg="${esc(f.r)}" aria-label="Poner esta foto en una página"><img data-alb-ruta="${esc(f.r)}" alt=""></button>`).join("")}</div>` : ""}
+      ${r.pg?.length ? `<button type="button" class="btn mini pb-auto" data-pb="auto">${ic("repetir")} Que el álbum las arme solo</button>` : ""}
+      <input type="file" accept="image/*" multiple hidden data-pb-archivo>
+      ${(r.fotos || []).some(f => exf.has(f.r)) ? `<p class="alb-sub">Fotos fuera del álbum</p><div class="alb-item-fotos">${r.fotos.filter(f => exf.has(f.r)).map(f => `<button class="alb-ft fuera" data-ed-foto="${esc(f.r)}" aria-pressed="false" aria-label="Volver a meter esta foto"><img data-alb-ruta="${esc(f.r)}" alt="">${ic("ojoNo")}</button>`).join("")}</div>` : ""}`;
+  }
+  /** Cambia las páginas del recuerdo seleccionado y guarda. */
+  function cambiarPaginas(r, fn, extra = {}) {
+    const exf = new Set(cfg(ED.alc).exf || []), ps = paginasDe(r, exf).map(p => ({ ...p, f: [...p.f] }));
+    fn(ps);
+    // Las páginas vacías salen (menos la que se acaba de crear, para llenarla)
+    const limpio = ps.filter((p, i) => p.f.length || i === ps.length - 1 || ps.length === 1).map(p => ({ ly: p.ly, f: p.f, ...(p.t && p.t < 100 ? { t: p.t } : {}) }));
+    ponerRecuerdo(r.id, { ...extra, pg: limpio });
+  }
   function panelEditor() {
     const alc = ED.alc, c = cfg(alc), s = ED.sel, cd = (k, ph = "", max = 120) => `<input data-ed-cfg="${k}" maxlength="${max}" value="${esc(c[k] || "")}" placeholder="${esc(ph)}">`;
     const dis = c.d || (alc.startsWith("v:") ? "EXPEDICION" : "ANTIGUO");
@@ -715,10 +771,10 @@
       <div class="form-2">${campo("Ubicación", `<input data-ed-r="l" list="albEdLug" maxlength="120" value="${esc(r.l || "")}" placeholder="Barichara, Santander">`)}${campo("Fecha", `<input type="date" data-ed-r="f" value="${esc(r.f || "")}">`)}</div>
       <datalist id="albEdLug">${lugares.map(x => `<option value="${esc(x)}">`).join("")}</datalist>
       ${campo("Texto", `<textarea data-ed-r="n" rows="4" maxlength="1500" placeholder="Lo que quieres recordar">${esc(r.n || "")}</textarea>`)}
-      ${campo("Cómo van las fotos", `<select data-ed-r="ly">${LAYOUTS.map(([k, n]) => `<option value="${k}" ${(r.ly || "AUTO") === k ? "selected" : ""}>${n}</option>`).join("")}</select>`)}</div>
+      ${r.pg?.length ? "" : campo("Cómo van las fotos", `<select data-ed-r="ly">${LAYOUTS.map(([k, n]) => `<option value="${k}" ${(r.ly || "AUTO") === k ? "selected" : ""}>${n}</option>`).join("")}</select>`)}</div>
+      ${paginasPanel(r, exf)}
       <p class="alb-sub">Diseño de estas páginas</p>
       <div class="alb-ed-dis" role="radiogroup" aria-label="Diseño de estas páginas"><button role="radio" aria-checked="${!r.dz}" class="alb-ed-d" data-ed-dz="">Igual que el álbum</button>${DISENOS.map(([k, n]) => `<button role="radio" aria-checked="${r.dz === k}" class="alb-ed-d alb-dis-${k}" data-ed-dz="${k}"><i aria-hidden="true"></i>${n}</button>`).join("")}</div>
-      ${(r.fotos || []).length ? `<p class="alb-sub">Fotos · toca para sacarla o volver a meterla</p><div class="alb-item-fotos">${r.fotos.map(f => `<span class="alb-ft-caja"><button class="alb-ft${exf.has(f.r) ? " fuera" : ""}" data-ed-foto="${esc(f.r)}" aria-pressed="${!exf.has(f.r)}" aria-label="${exf.has(f.r) ? "Volver a meter esta foto" : "Sacar esta foto del álbum"}"><img data-alb-ruta="${esc(f.r)}" alt="">${exf.has(f.r) ? ic("ojoNo") : ""}</button>${exf.has(f.r) ? "" : `<button type="button" class="alb-ft-ed" data-ed-enc="${esc(f.r)}">${ic("editar")}<span>Editar foto</span></button>`}</span>`).join("")}</div>` : ""}
       <div class="alb-ed-acc"><button class="btn mini" data-ed-quitar="${esc(r.id)}">${ic("ojoNo")} Sacar del álbum</button><button class="btn mini" data-ed-todo="${esc(r.id)}">${ic("editar")} Más (personas, fotos, enlace)</button></div>` + pie;
   }
   async function pintarEditor(conservar = true) {
@@ -756,12 +812,52 @@
       else if (t.dataset.edDz != null && s) { ponerRecuerdo(s.r, { dz: t.dataset.edDz }); pintarEditor(); }
       else if (t.dataset.edFoto) { guardarCfg(alc, { exf: alternar(cfg(alc).exf || [], t.dataset.edFoto) }); pintarEditor(); }
       else if (t.dataset.edEnc && s) { const r = recuerdos().find(x => x.id === s.r), i = (r?.fotos || []).findIndex(f => f.r === t.dataset.edEnc); if (i >= 0) encuadre(r.fotos[i], x => { const fotos = r.fotos.slice(); fotos[i] = x; ponerRecuerdo(r.id, { fotos }); toast("Foto editada"); pintarEditor(); }); }
+      else if (t.dataset.pb && s) {
+        const r = recuerdos().find(x => x.id === s.r); if (!r) return;
+        const [a1, a2] = String(t.dataset.arg || "").split("|"), pi = Number(a1), j = Number(a2), op = t.dataset.pb;
+        if (op === "mas") { ED.pagMas = pi; v.querySelector("[data-pb-archivo]")?.click(); return; }
+        if (op === "auto") { ponerRecuerdo(r.id, { pg: "" }); pintarEditor(); return; }
+        cambiarPaginas(r, ps => {
+          const p = ps[pi];
+          if (op === "ly") p.ly = a2;
+          else if (op === "izq" && j > 0) [p.f[j - 1], p.f[j]] = [p.f[j], p.f[j - 1]];
+          else if (op === "der" && j < p.f.length - 1) [p.f[j + 1], p.f[j]] = [p.f[j], p.f[j + 1]];
+          else if (op === "arr" && pi > 0) { const [x] = p.f.splice(j, 1); ps[pi - 1].f.push(x); }
+          else if (op === "aba") { const [x] = p.f.splice(j, 1); if (!ps[pi + 1]) ps.push({ ly: "UNA", f: [], t: 100 }); ps[pi + 1].f.unshift(x); if (ps[pi + 1].f.length > cupoDe(ps[pi + 1].ly)) ps[pi + 1].ly = ["UNA", "DOS", "TRES", "CUATRO", "SEIS", "SEIS"][Math.min(5, ps[pi + 1].f.length - 1)]; }
+          else if (op === "fuera") p.f.splice(j, 1);
+          else if (op === "psube" && pi > 0) [ps[pi - 1], ps[pi]] = [ps[pi], ps[pi - 1]];
+          else if (op === "pbaja" && pi < ps.length - 1) [ps[pi + 1], ps[pi]] = [ps[pi], ps[pi + 1]];
+          else if (op === "pquita") ps.splice(pi, 1);
+          else if (op === "pnueva") ps.push({ ly: "UNA", f: [], t: 100 });
+          else if (op === "poner") {
+            const destino = s.k != null && s.k < ps.length ? s.k : ps.length - 1, q = ps[destino] || (ps[0] = { ly: "UNA", f: [], t: 100 });
+            q.f.push(t.dataset.arg); if (q.f.length > cupoDe(q.ly)) q.ly = ["UNA", "DOS", "TRES", "CUATRO", "SEIS", "SEIS"][Math.min(5, q.f.length - 1)];
+          }
+        });
+        v.querySelector(".alb-ed-lado").innerHTML = panelEditor(); hidratar(v.querySelector(".alb-ed-lado")); edLuego();
+      }
       else if (t.dataset.edQuitar) { const id = t.dataset.edQuitar; guardarCfg(alc, { ex: alternar(cfg(alc).ex || [], id) }); ED.sel = null; v.classList.remove("con-sel"); toast("Lo sacaste del álbum", { accion: "Deshacer", alHacer: () => { guardarCfg(alc, { ex: (cfg(alc).ex || []).filter(x => x !== id) }); pintarEditor(); } }); pintarEditor(); }
       else if (t.dataset.edTodo) { const r = recuerdos().find(x => x.id === t.dataset.edTodo); if (r) { dialogoRecuerdo(r); const mo = new MutationObserver(() => { if (!document.querySelector("dialog.dlg-alb:not(.alb-ed)")) { mo.disconnect(); pintarEditor(); } }); setTimeout(() => mo.observe(document.body, { childList: true }), 50); } }
     });
+    v.addEventListener("input", e => { const t = e.target; if (t.dataset.pbTam != null) { const o = t.parentElement.querySelector("output"); if (o) o.textContent = t.value + " %"; } });
     v.addEventListener("change", e => {
       const t = e.target, s = ED.sel;
       if (t.classList.contains("alb-ed-dis-global")) { guardarCfg(alc, { d: t.value }); pintarEditor(); return; }
+      if (t.dataset.pbTam != null && s) { const r = recuerdos().find(x => x.id === s.r); if (r) { cambiarPaginas(r, ps => { ps[Number(t.dataset.pbTam)].t = Number(t.value); }); edLuego(); } return; }
+      if (t.hasAttribute("data-pb-archivo") && s) {
+        const r = recuerdos().find(x => x.id === s.r), archivos = [...(t.files || [])]; t.value = ""; if (!r || !archivos.length) return;
+        toast(archivos.length > 1 ? `Subiendo ${archivos.length} fotos…` : "Subiendo la foto…");
+        (async () => {
+          const nuevas = [];
+          for (const a of archivos) { try { nuevas.push(await subirFoto(a)); } catch { toast("No se pudo leer una de las fotos"); } }
+          if (!nuevas.length) return;
+          // Las fotos nuevas y su página van en un solo guardado
+          const actual = recuerdos().find(x => x.id === r.id) || r, fotos = [...(actual.fotos || []), ...nuevas], pi = ED.pagMas ?? 0;
+          cambiarPaginas({ ...actual, fotos }, ps => { const q = ps[pi] || ps[ps.length - 1]; nuevas.forEach(n => q.f.push(n.r)); if (q.f.length > cupoDe(q.ly)) q.ly = ["UNA", "DOS", "TRES", "CUATRO", "SEIS", "SEIS"][Math.min(5, q.f.length - 1)]; }, { fotos });
+          toast(nuevas.length > 1 ? "Fotos agregadas" : "Foto agregada"); pintarEditor();
+        })();
+        return;
+      }
       if (t.dataset.edCfg) { guardarCfg(alc, { [t.dataset.edCfg]: t.value.trim() }); edLuego(); }
       else if (t.dataset.edR && s) { const k = t.dataset.edR, val = t.value.trim(); if (k === "f" && !/^\d{4}-\d\d-\d\d$/.test(val)) return; ponerRecuerdo(s.r, { [k]: val }); edLuego(); }
       else if (t.dataset.edPost && s) { const txt = { ...(cfg(alc).txt || {}) }, x = postsDe(alc).find(p => "post:" + p.id === s.r); txt[s.r] = { t: (txt[s.r]?.t ?? x?.metaTitulo ?? ""), n: (txt[s.r]?.n ?? x?.texto ?? ""), [t.dataset.edPost]: t.value.trim() }; guardarCfg(alc, { txt }); edLuego(); }

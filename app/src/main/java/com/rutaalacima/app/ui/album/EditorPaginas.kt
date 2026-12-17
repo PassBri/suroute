@@ -72,7 +72,7 @@ import kotlinx.serialization.json.jsonPrimitive
  * todas las páginas del álbum a la vista con el motor compartido (modo «editor»); tocar una abre abajo sus textos,
  * la ubicación, cómo van las fotos y su diseño. Cada cambio se guarda y la página se vuelve a armar.
  */
-private data class PaginaSel(val i: Int, val r: String, val tipo: String)
+private data class PaginaSel(val i: Int, val r: String, val tipo: String, val k: Int = 0)
 
 @OptIn(ExperimentalLayoutApi::class)
 @SuppressLint("SetJavaScriptEnabled", "JavascriptInterface")
@@ -125,7 +125,7 @@ fun EditorPaginas(vm: AlbumViewModel, alc: String, onHojear: (String) -> Unit, o
                             addJavascriptInterface(object {
                                 @JavascriptInterface fun pagina(json: String) {
                                     val o = runCatching { Json.parseToJsonElement(json).jsonObject }.getOrNull() ?: return
-                                    post { sel = PaginaSel(o["i"]?.jsonPrimitive?.intOrNull ?: 0, o["r"]?.jsonPrimitive?.contentOrNull.orEmpty(), o["tipo"]?.jsonPrimitive?.contentOrNull.orEmpty()) }
+                                    post { sel = PaginaSel(o["i"]?.jsonPrimitive?.intOrNull ?: 0, o["r"]?.jsonPrimitive?.contentOrNull.orEmpty(), o["tipo"]?.jsonPrimitive?.contentOrNull.orEmpty(), o["k"]?.jsonPrimitive?.intOrNull ?: 0) }
                                 }
                             }, "AlbumApp")
                             webViewClient = object : WebViewClient() {
@@ -161,8 +161,13 @@ fun EditorPaginas(vm: AlbumViewModel, alc: String, onHojear: (String) -> Unit, o
                                 OutlinedTextField(l, { l = it.take(120) }, label = { Text(stringResource(R.string.alb_ed_ubicacion)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                                 OutlinedTextField(n, { n = it.take(1500) }, label = { Text(stringResource(R.string.alb_nota)) }, minLines = 2, modifier = Modifier.fillMaxWidth())
                                 if (t != r.t || l != r.l || n != r.n) Button(onClick = { vm.guardar(r.copy(t = t.trim(), l = l.trim(), n = n.trim()), r); cambio() }) { Text(stringResource(R.string.guardar)) }
-                                Text(stringResource(R.string.alb_combinacion), style = MaterialTheme.typography.labelLarge)
-                                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { LAYOUTS.forEach { (k, nn) -> FilterChip(r.ly.ifBlank { "AUTO" } == k, { vm.guardar(r.copy(ly = k), r); cambio() }, { Text(stringResource(nn)) }) } }
+                                if (r.pg.isEmpty()) {
+                                    Text(stringResource(R.string.alb_combinacion), style = MaterialTheme.typography.labelLarge)
+                                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { LAYOUTS.forEach { (k, nn) -> FilterChip(r.ly.ifBlank { "AUTO" } == k, { vm.guardar(r.copy(ly = k), r); cambio() }, { Text(stringResource(nn)) }) } }
+                                }
+                                // Cada página a mano: su diseño, qué fotos lleva, en qué orden y de qué tamaño (igual que la web)
+                                val exf = (cf["exf"] as? kotlinx.serialization.json.JsonArray)?.mapNotNull { it.jsonPrimitive.contentOrNull }?.toSet().orEmpty()
+                                PaginasRecuerdo(vm, r, exf, s.k, onCambio = { cambio() }, onAgregar = { masDe = r })
                                 Text(stringResource(R.string.alb_dz), style = MaterialTheme.typography.labelLarge)
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     FilterChip(r.dz.isBlank(), { vm.guardar(r.copy(dz = ""), r); cambio() }, { Text(stringResource(R.string.alb_ed_igual)) })

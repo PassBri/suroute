@@ -217,6 +217,21 @@ data class FotoAlb(val r: String, val w: Int, val h: Int, val fx: Int? = null, v
         }
     }
 }
+/** Una página armada a mano: su diseño (UNA, VERTICAL, COMPLETA, MARCO, DOS, TRES, CUATRO, SEIS), sus fotos y su tamaño (60–100 %). */
+data class PagAlb(val ly: String = "UNA", val f: List<String> = emptyList(), val t: Int = 100) {
+    companion object {
+        val CUPO = linkedMapOf("UNA" to 1, "VERTICAL" to 1, "COMPLETA" to 1, "MARCO" to 1, "DOS" to 2, "TRES" to 3, "CUATRO" to 4, "SEIS" to 6)
+        fun cupo(ly: String) = CUPO[ly] ?: 1
+        /** El diseño que alcanza para [n] fotos. */
+        fun paraN(n: Int) = when { n <= 1 -> "UNA"; n == 2 -> "DOS"; n == 3 -> "TRES"; n == 4 -> "CUATRO"; else -> "SEIS" }
+        fun de(e: kotlinx.serialization.json.JsonElement?): List<PagAlb> = (e as? JsonArray)?.mapNotNull { x ->
+            (x as? JsonObject)?.let { o -> PagAlb(o["ly"]?.jsonPrimitive?.contentOrNull ?: "UNA",
+                (o["f"] as? JsonArray)?.mapNotNull { it.jsonPrimitive.contentOrNull } ?: emptyList(), o["t"]?.jsonPrimitive?.intOrNull ?: 100) }
+        } ?: emptyList()
+        fun json(l: List<PagAlb>) = buildJsonArray { l.forEach { p -> add(buildJsonObject { put("ly", p.ly); put("f", buildJsonArray { p.f.forEach { add(kotlinx.serialization.json.JsonPrimitive(it)) } }); if (p.t < 100) put("t", p.t) }) } }
+    }
+}
+
 data class Recuerdo(
     val id: String, val f: String, val h: String = "", val o: String = "", val t: String = "", val l: String = "",
     val v: String = "", val p: String = "", val n: String = "", val ly: String = "", val c: Long = 0, val fotos: List<FotoAlb> = emptyList(),
@@ -224,11 +239,14 @@ data class Recuerdo(
     val m: String = "",
     /** Diseño propio de las páginas de este recuerdo (vacío: el del álbum) */
     val dz: String = "",
+    /** Páginas armadas a mano (igual que la web): diseño, fotos (sus rutas, en orden) y tamaño de las fotos. Vacío: el álbum las arma. */
+    val pg: List<PagAlb> = emptyList(),
 ) {
     fun json(): String = buildJsonObject {
         put("f", f); put("c", c)
         listOf("h" to h, "o" to o, "t" to t, "l" to l, "v" to v, "p" to p, "n" to n, "ly" to ly, "m" to m, "dz" to dz).forEach { (k, x) -> if (x.isNotBlank() && !(k == "ly" && x == "AUTO")) put(k, x.trim()) }
         put("fotos", buildJsonArray { fotos.forEach { add(buildJsonObject { put("r", it.r); put("w", it.w); put("h", it.h); it.edicion(this) }) } })
+        if (pg.isNotEmpty()) put("pg", PagAlb.json(pg))
     }.toString()
     val personas get() = p.split(',').map { it.trim() }.filter { it.isNotEmpty() }
     companion object {
@@ -236,7 +254,7 @@ data class Recuerdo(
             val o = Json.parseToJsonElement(valor).jsonObject
             fun s(k: String) = o[k]?.jsonPrimitive?.contentOrNull.orEmpty()
             val fotos = (o["fotos"] as? JsonArray)?.mapNotNull { e -> (e as? JsonObject)?.let { FotoAlb.de(it) } } ?: emptyList()
-            Recuerdo(id, s("f"), s("h"), s("o"), s("t"), s("l"), s("v"), s("p"), s("n"), s("ly"), o["c"]?.jsonPrimitive?.longOrNull ?: 0, fotos, s("m"), s("dz"))
+            Recuerdo(id, s("f"), s("h"), s("o"), s("t"), s("l"), s("v"), s("p"), s("n"), s("ly"), o["c"]?.jsonPrimitive?.longOrNull ?: 0, fotos, s("m"), s("dz"), PagAlb.de(o["pg"]))
         }.getOrNull()?.takeIf { it.f.isNotBlank() }
     }
 }
@@ -460,7 +478,8 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
                 add(buildJsonObject {
                     put("id", r.id); put("fecha", r.f); if (r.h.isNotBlank()) put("fin", r.h); put("ocasion", r.o); put("titulo", r.t); put("nota", r.n); put("lugar", r.l)
                     if (!esViaje && r.v.isNotBlank()) put("viaje", r.v); if (r.ly.isNotBlank()) put("ly", r.ly); if (r.m.isNotBlank()) put("media", r.m); if (r.dz.isNotBlank()) put("diseno", r.dz)
-                    put("fotos", buildJsonArray { r.fotos.filter { it.r !in exf }.forEach { f -> todosLosArchivos[f.r]?.let { add(buildJsonObject { put("src", Uri.fromFile(it).toString()); put("w", f.w); put("h", f.h); f.edicion(this) }) } } })
+                    if (r.pg.isNotEmpty()) put("pg", PagAlb.json(r.pg))
+                    put("fotos", buildJsonArray { r.fotos.filter { it.r !in exf }.forEach { f -> todosLosArchivos[f.r]?.let { add(buildJsonObject { put("k", f.r); put("src", Uri.fromFile(it).toString()); put("w", f.w); put("h", f.h); f.edicion(this) }) } } })
                 })
             }
             aportesDe(alc).filter { it.id !in ex && enRango(it.f) }.forEach { r ->
