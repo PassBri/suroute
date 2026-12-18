@@ -8180,3 +8180,24 @@ label.alb-ed span { display: grid; gap: 2px; } label.alb-ed small { font-size: 1
 .pb-texto input { font-size: 16px; padding: 8px 10px; border: 1px solid var(--linea); border-radius: 8px; background: var(--hoja); color: var(--tinta); }
 .pb-extra > .btn { margin-top: 12px; }
 .pb-deshacer { margin-bottom: 8px; }
+/* Reserva del año: lo que ya sabes que viene */
+.bol-anu .res-lista { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
+.bol-anu .res-it { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: start; padding: 12px; border: 1px solid var(--linea); border-radius: 12px; background: var(--hoja); }
+.res-it .bl-ic { margin-top: 2px; }
+.bol-anu .res-txt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
+.bol-anu .res-txt > * { grid-area: auto; grid-column: 1; }
+.res-txt small { color: var(--tinta-suave); font-size: 13px; font-variant-numeric: tabular-nums; }
+.res-txt .bl-barra { margin: 4px 0 0; }
+.res-it.listo .bl-barra i { background: #4C7A5A; }
+.res-acc { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+.res-et { margin: 14px 0 6px; font-size: 13px; color: var(--tinta-suave); }
+.res-cats, .res-conceptos { display: flex; flex-wrap: wrap; gap: 6px; }
+.res-cats .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; }
+.res-cats .chip .msr { font-size: 18px; }
+.res-cats .chip.sel { background: var(--oro-suave); border-color: var(--oro); }
+.res-form { display: grid; gap: 10px; margin-top: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--linea); background: var(--hoja); }
+.res-form label { display: grid; gap: 4px; font-size: 13px; color: var(--tinta-suave); }
+.res-form input, .res-form select { font-size: 16px; padding: 9px 10px; border: 1px solid var(--linea); border-radius: 8px; background: var(--hoja); color: var(--tinta); }
+.res-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .res-dos { grid-template-columns: 1fr; } }
+.res-form .botones { display: flex; justify-content: flex-end; gap: 8px; }

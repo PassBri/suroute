@@ -226,62 +226,153 @@ fun meAlcanza(ctx: android.content.Context, libro: Libro, ym: String, c: String,
     }
 }
 
-/** Gastos de una vez al año (SOAT, matrícula, predial…): divididos en 12, dicen cuánto apartar cada mes en la Reserva del año. */
+/**
+ * Reserva del año: lo que ya sabes que viene (igual que anualesHtml en la web y ReservaVista en iPhone). SOAT, predial,
+ * matrícula, imprevistos…, por categoría, con lo que lleva apartado y la cuota de este mes para tenerlo completo cuando llegue.
+ */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun GastosDelAnio(libro: Libro, plata: (Double) -> String, vm: CuentasViewModel) {
     val ctx = LocalContext.current
-    val mesHoy = java.time.LocalDate.now().monthValue
-    fun falta(mes: Int) = (mes - mesHoy + 12) % 12
+    val R_ = com.rutaalacima.app.domain.model.Reserva
+    fun txt(nombre: String) = ctx.resources.getIdentifier(nombre, "string", ctx.packageName).takeIf { it != 0 }?.let { ctx.getString(it) } ?: nombre
     fun nombreMes(mes: Int) = java.time.Month.of(mes).getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, java.util.Locale.getDefault())
-    var nombre by rememberSaveable { mutableStateOf("") }
-    var valor by rememberSaveable { mutableStateOf("") }
-    var mes by rememberSaveable { mutableStateOf(mesHoy) }
-    var menuMes by remember { mutableStateOf(false) }
+    fun entero(v: Double) = plata(kotlin.math.ceil(v))
+    var abierta by rememberSaveable { mutableStateOf("") }
+    var mover by remember { mutableStateOf<Pair<Cuentas.Anual, Boolean>?>(null) }
     val forma = RoundedCornerShape(12.dp)
-    Column(Modifier.padding(top = 4.dp).fillMaxWidth().clip(forma).background(MaterialTheme.colorScheme.surfaceContainer).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(stringResource(R.string.bo_anu_tit), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-        Text(stringResource(R.string.bo_anu_intro), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        libro.anuales.sortedBy { falta(it.mes) }.forEach { x ->
-            val f = falta(x.mes)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(x.n, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                    Text(when (f) { 0 -> stringResource(R.string.bo_anu_este_mes); 1 -> stringResource(R.string.bo_anu_falta1, nombreMes(x.mes)); else -> stringResource(R.string.bo_anu_falta, nombreMes(x.mes), f) },
-                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val cs = MaterialTheme.colorScheme
+    Column(Modifier.padding(top = 4.dp).fillMaxWidth().clip(forma).background(cs.surfaceContainer).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.pv_tit), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.pv_intro), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+        libro.anuales.sortedBy { R_.falta(it) ?: 99 }.forEach { x ->
+            val c = R_.cat(x.ca); val f = R_.falta(x); val mens = R_.mensual(x); val listo = x.ah >= x.m; val ya = R_.esteMes(x)
+            androidx.compose.material3.OutlinedCard(Modifier.fillMaxWidth(), shape = forma) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Box(Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)).background(cs.secondaryContainer), contentAlignment = Alignment.Center) {
+                            Icon(EstiloBol.ICONOS[c.icono] ?: Icons.Filled.Add, null, Modifier.size(20.dp), tint = cs.onSecondaryContainer)
+                        }
+                        Column(Modifier.weight(1f)) {
+                            Text(x.n, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                            val cuando = when { f == null -> stringResource(R.string.pv_sin_fecha); f == 0 -> stringResource(R.string.pv_este_mes)
+                                f == 1 -> stringResource(R.string.pv_falta1, nombreMes(R_.mesPago(x)!!)); else -> stringResource(R.string.pv_falta, nombreMes(R_.mesPago(x)!!), f) }
+                            Text(txt("pv_cat_${c.k}") + " · " + cuando, style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+                        }
+                        IconButton(onClick = {
+                            vm.quitarAnual(x.id)
+                            com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(ctx.getString(R.string.bo_anu_quitado, x.n), ctx.getString(R.string.cu_deshacer)) { vm.volverAnual(x) }
+                        }) { Icon(Icons.Filled.DeleteOutline, stringResource(R.string.bo_anu_quitar)) }
+                    }
+                    androidx.compose.material3.LinearProgressIndicator(progress = { (x.ah / x.m).toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth(),
+                        color = if (listo) androidx.compose.ui.graphics.Color(0xFF4C7A5A) else cs.primary, trackColor = cs.surfaceVariant, drawStopIndicator = {})
+                    Text(buildString {
+                        append(stringResource(R.string.pv_lleva, plata(x.ah), plata(x.m)))
+                        if (listo) append(" " + stringResource(R.string.pv_completo)) else if (mens > 0) append(" " + stringResource(R.string.pv_aparta, entero(mens)))
+                        if (!listo && ya > 0) append(" " + stringResource(R.string.pv_ya_mes, plata(ya)))
+                    }, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+                        androidx.compose.material3.OutlinedButton(onClick = { mover = x to true }) { Text(stringResource(R.string.pv_pague)) }
+                        androidx.compose.material3.Button(onClick = { mover = x to false }) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text(stringResource(R.string.pv_apartar)) }
+                    }
                 }
-                Column(horizontalAlignment = Alignment.End) {
-                    Text(plata(x.m), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                    Text(stringResource(R.string.bo_anu_cuota, plata(x.m / 12)), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                IconButton(onClick = {
-                    vm.quitarAnual(x.id)
-                    com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(ctx.getString(R.string.bo_anu_quitado, x.n), ctx.getString(R.string.cu_deshacer)) { vm.volverAnual(x) }
-                }) { Icon(Icons.Filled.DeleteOutline, stringResource(R.string.bo_anu_quitar)) }
             }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .6f))
         }
         if (libro.anuales.isNotEmpty()) {
-            val total = libro.anuales.sumOf { it.m }
-            Text(stringResource(R.string.bo_anu_total, plata(total), plata(total / 12)), style = MaterialTheme.typography.bodyMedium)
+            val ya = libro.anuales.sumOf { R_.esteMes(it) }
+            Text(stringResource(R.string.pv_total, entero(libro.cuotaReserva)) + (if (ya > 0) " " + stringResource(R.string.pv_total_ya, plata(ya)) else ""), style = MaterialTheme.typography.bodyMedium)
         }
-        OutlinedTextField(nombre, { nombre = it.take(40) }, singleLine = true, placeholder = { Text(stringResource(R.string.bo_anu_nombre)) }, modifier = Modifier.fillMaxWidth())
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            OutlinedTextField(valor, { valor = it.take(16) }, singleLine = true, placeholder = { Text(stringResource(R.string.bo_anu_valor)) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.weight(1f))
-            Box {
-                androidx.compose.material3.OutlinedButton(onClick = { menuMes = true }, modifier = Modifier.heightIn(min = 48.dp)) { Text(nombreMes(mes), maxLines = 1) }
+        Text(stringResource(R.string.pv_por_cat), style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            R_.CATS.forEach { c ->
+                androidx.compose.material3.FilterChip(abierta == c.k, { abierta = if (abierta == c.k) "" else c.k }, { Text(txt("pv_cat_${c.k}")) },
+                    leadingIcon = { Icon(EstiloBol.ICONOS[c.icono] ?: Icons.Filled.Add, null, Modifier.size(18.dp)) })
+            }
+        }
+        if (abierta.isNotEmpty()) FormReserva(R_.cat(abierta), ::txt, ::nombreMes, plata, onCancelar = { abierta = "" }) { n, m, cada, mes, ah, ap ->
+            val x = vm.agregarAnual(n, m, mes, abierta, cada, ah, ap); val mens = R_.mensual(x)
+            com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(if (mens > 0) ctx.getString(R.string.pv_nuevo, x.n, entero(mens)) else ctx.getString(R.string.pv_ok_listo, x.n))
+            abierta = ""
+        }
+    }
+    mover?.let { (x, pagar) -> DialogoReserva(x, pagar, plata, onCerrar = { mover = null }) { monto ->
+        vm.moverReserva(x, monto, pagar, if (pagar) ctx.getString(R.string.pv_mov_pg, x.n) else ctx.getString(R.string.pv_mov_ap, x.n))
+        com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(when { pagar -> ctx.getString(R.string.pv_ok_pg, x.n); x.ah + monto >= x.m -> ctx.getString(R.string.pv_ok_listo, x.n)
+            else -> ctx.getString(R.string.pv_ok_ap, plata(monto), x.n) })
+        mover = null
+    } }
+}
+
+/** El formulario de un gasto previsto: los conceptos comunes de la categoría a un toque, cuánto, cada cuánto, el mes y lo que ya hay. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun FormReserva(c: com.rutaalacima.app.domain.model.Reserva.Cat, txt: (String) -> String, nombreMes: (Int) -> String, plata: (Double) -> String,
+                        onCancelar: () -> Unit, onListo: (String, Double, Int, Int, Double, Double) -> Unit) {
+    val mesHoy = java.time.LocalDate.now().monthValue
+    var nombre by rememberSaveable(c.k) { mutableStateOf("") }
+    var valor by rememberSaveable(c.k) { mutableStateOf("") }
+    var cada by rememberSaveable(c.k) { mutableStateOf(c.cadas.first()) }
+    var mes by rememberSaveable(c.k) { mutableStateOf(mesHoy) }
+    var llevo by rememberSaveable(c.k) { mutableStateOf("") }
+    var ap by rememberSaveable(c.k) { mutableStateOf("") }
+    var menuMes by remember { mutableStateOf(false) }
+    var menuCada by remember { mutableStateOf(false) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            c.cadas.forEachIndexed { i, k -> val n = txt("pv_c_${c.k}_$i")
+                androidx.compose.material3.AssistChip({ nombre = n; cada = k }, { Text(n) }) }
+        }
+        OutlinedTextField(nombre, { nombre = it.take(40) }, singleLine = true, label = { Text(stringResource(R.string.pv_que)) }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(valor, { valor = it.take(16) }, singleLine = true, label = { Text(stringResource(if (c.k == "imprevistos") R.string.pv_valor_meta else R.string.pv_valor)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth())
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.weight(1f)) {
+                androidx.compose.material3.OutlinedButton(onClick = { menuCada = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(txt("pv_cada_$cada"), maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                androidx.compose.material3.DropdownMenu(menuCada, { menuCada = false }) {
+                    com.rutaalacima.app.domain.model.Reserva.CADAS.forEach { k -> androidx.compose.material3.DropdownMenuItem(text = { Text(txt("pv_cada_$k")) }, onClick = { cada = k; menuCada = false }) }
+                }
+            }
+            if (cada != 0) Box(Modifier.weight(1f)) {
+                androidx.compose.material3.OutlinedButton(onClick = { menuMes = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(nombreMes(mes), maxLines = 1) }
                 androidx.compose.material3.DropdownMenu(menuMes, { menuMes = false }) {
                     (1..12).forEach { m -> androidx.compose.material3.DropdownMenuItem(text = { Text(nombreMes(m)) }, onClick = { mes = m; menuMes = false }) }
                 }
             }
         }
+        if (cada != 0) Text(stringResource(R.string.pv_mes), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(llevo, { llevo = it.take(16) }, singleLine = true, label = { Text(stringResource(R.string.pv_llevo)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.weight(1f))
+            OutlinedTextField(ap, { ap = it.take(16) }, singleLine = true, label = { Text(stringResource(R.string.pv_ap), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                placeholder = { Text(stringResource(R.string.pv_ap_ph)) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.weight(1f))
+        }
         val monto = kotlin.math.abs(Finanzas.monto(valor))
-        androidx.compose.material3.Button(enabled = nombre.isNotBlank() && monto > 0, onClick = {
-            vm.agregarAnual(nombre, monto, mes)
-            com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(ctx.getString(R.string.bo_anu_listo, nombre.trim(), plata(monto / 12)))
-            nombre = ""; valor = ""
-        }, modifier = Modifier.fillMaxWidth()) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.bo_anu_agregar)) }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+            TextButton(onClick = onCancelar) { Text(stringResource(R.string.pv_cancelar)) }
+            androidx.compose.material3.Button(enabled = nombre.isNotBlank() && monto > 0, onClick = {
+                onListo(nombre, monto, cada, mes, kotlin.math.abs(Finanzas.monto(llevo)), kotlin.math.abs(Finanzas.monto(ap)))
+            }) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.pv_agregar)) }
+        }
     }
+}
+
+/** Apartar para un gasto de la reserva o anotar que ya se pagó. */
+@Composable
+private fun DialogoReserva(x: Cuentas.Anual, pagar: Boolean, plata: (Double) -> String, onCerrar: () -> Unit, onListo: (Double) -> Unit) {
+    val R_ = com.rutaalacima.app.domain.model.Reserva
+    val sug = if (pagar) x.m else kotlin.math.ceil(maxOf(0.0, R_.mensual(x) - R_.esteMes(x)))
+    var valor by rememberSaveable { mutableStateOf(if (sug > 0) (if (sug % 1.0 == 0.0) sug.toLong().toString() else sug.toString()) else "") }
+    val monto = kotlin.math.abs(Finanzas.monto(valor))
+    androidx.compose.material3.AlertDialog(onDismissRequest = onCerrar,
+        title = { Text(if (pagar) stringResource(R.string.pv_dlg_pague, x.n) else stringResource(R.string.pv_dlg_apartar, x.n)) },
+        text = { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.pv_lleva, plata(x.ah), plata(x.m)), style = MaterialTheme.typography.bodyMedium)
+            OutlinedTextField(valor, { valor = it.take(16) }, singleLine = true, label = { Text(stringResource(if (pagar) R.string.pv_cuanto_pg else R.string.pv_cuanto_ap)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth())
+            Text(stringResource(if (pagar) R.string.pv_nota_pg else R.string.pv_nota_ap), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } },
+        confirmButton = { androidx.compose.material3.Button(enabled = monto > 0, onClick = { onListo(monto) }) { Text(stringResource(if (pagar) R.string.pv_pague else R.string.pv_apartar)) } },
+        dismissButton = { TextButton(onClick = onCerrar) { Text(stringResource(R.string.pv_cancelar)) } })
 }
 
 /** La montaña en el PDF del análisis (igual que window.montanaInforme en la web): el dibujo de la montaña con lo de cada bolso
@@ -324,8 +415,11 @@ fun montanaInformeHtml(ctx: android.content.Context, libro: Libro, meses: List<S
     }
     val tablaBolsos = if (bloques.isEmpty()) "" else "<table class=\"mt-tabla\"><thead><tr><th>${esc(ctx.getString(R.string.bo_pdf_c_bolso))}</th><th class=\"n\">${esc(ctx.getString(R.string.bo_pdf_c_monto))}</th><th class=\"n\">${esc(ctx.getString(R.string.bo_pdf_c_pct))}</th><th class=\"n\">${esc(ctx.getString(R.string.bo_pdf_c_tope))}</th><th>${esc(ctx.getString(R.string.bo_pdf_c_avance))}</th></tr></thead>$bloques</table>"
     val an = libro.anuales
-    val anuales = if (an.isEmpty()) "" else "<div class=\"mt-anu\"><h4>${esc(ctx.getString(R.string.bo_anu_tit))}</h4><p>${esc(ctx.getString(R.string.bo_pdf_anu, plata(an.sumOf { it.m }), plata(libro.cuotaReserva)))}</p><table class=\"mt-t\"><tbody>" +
-        an.joinToString("") { "<tr><td>${esc(it.n)}</td><td class=\"suave\">${esc(java.time.Month.of(it.mes).getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, java.util.Locale.getDefault()))}</td><td class=\"n\">${esc(plata(it.m))}</td><td class=\"n\">${esc(ctx.getString(R.string.bo_anu_cuota, plata(it.m / 12)))}</td></tr>" } +
+    val anuales = if (an.isEmpty()) "" else "<div class=\"mt-anu\"><h4>${esc(ctx.getString(R.string.pv_tit))}</h4><p>${esc(ctx.getString(R.string.bo_pdf_anu, plata(an.sumOf { it.m }), plata(libro.cuotaReserva)))}</p><table class=\"mt-t\"><tbody>" +
+        an.joinToString("") { x -> val pago = com.rutaalacima.app.domain.model.Reserva.mesPago(x)
+            val cat = ctx.resources.getIdentifier("pv_cat_" + com.rutaalacima.app.domain.model.Reserva.cat(x.ca).k, "string", ctx.packageName).takeIf { it != 0 }?.let { ctx.getString(it) } ?: ""
+            val cuando = pago?.let { java.time.Month.of(it).getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, java.util.Locale.getDefault()) } ?: ctx.getString(R.string.pv_sin_fecha)
+            "<tr><td>${esc(x.n)}</td><td class=\"suave\">${esc("$cat · $cuando")}</td><td class=\"n\">${esc(ctx.getString(R.string.pv_lleva, plata(x.ah), plata(x.m)))}</td><td class=\"n\">${esc(ctx.getString(R.string.bo_anu_cuota, plata(kotlin.math.ceil(com.rutaalacima.app.domain.model.Reserva.mensual(x)))))}</td></tr>" } +
         "</tbody></table></div>"
     val pp = libro.pctPagate; val ppMeta = s.ing * pp / 100; val ppHecho = s.aho + s.inv
     val pagate = "<div class=\"bol-pagate\"><div class=\"bp-cab\"><span>${esc(ctx.getString(R.string.pp_tit))}</span><span>$pp %</span></div><p>${esc(ctx.getString(R.string.pp_txt))}</p>" +

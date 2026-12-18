@@ -168,7 +168,7 @@ data class Libro(val dias: Map<String, List<Mov>> = emptyMap(), val moneda: Stri
     val pctPagate: Int by lazy { respuestas["fin#pagate"]?.toIntOrNull()?.takeIf { it in 1..50 } ?: 10 }
     val anuales: List<Cuentas.Anual> by lazy { Cuentas.leerAnuales(respuestas["fin#anuales"]) }
     /** Lo que hay que apartar cada mes para los gastos del año: la meta sugerida de la Reserva del año. */
-    val cuotaReserva: Double by lazy { Math.round(anuales.sumOf { it.m } / 12 * 100) / 100.0 }
+    val cuotaReserva: Double by lazy { com.rutaalacima.app.domain.model.Reserva.cuota(anuales) }
     val deudasDatos: com.rutaalacima.app.domain.model.Deudas.Datos by lazy { com.rutaalacima.app.domain.model.Deudas.leer(respuestas[com.rutaalacima.app.domain.model.Deudas.CLAVE]) }
     val deudas: List<com.rutaalacima.app.domain.model.Deudas.Hoy> by lazy { com.rutaalacima.app.domain.model.Deudas.hoy(deudasDatos, dias, hoy().toString()) }
     val metasDatos: List<com.rutaalacima.app.domain.model.MetasFin.Meta> by lazy { com.rutaalacima.app.domain.model.MetasFin.leer(respuestas[com.rutaalacima.app.domain.model.MetasFin.CLAVE]) }
@@ -536,9 +536,16 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
         ic?.let { e["ic"] = it }; co?.let { e["co"] = it }; m[k] = e; guardarEstilos(m)
     }
     fun quitarEstilo(k: String) = guardarEstilos(libro.value.estilos - k)
-    fun agregarAnual(n: String, m: Double, mes: Int) {
-        val x = Cuentas.Anual("a" + System.currentTimeMillis(), n.trim().take(40), Math.round(m * 100) / 100.0, mes.coerceIn(1, 12))
-        poner("fin#anuales", Cuentas.escribirAnuales(libro.value.anuales + x))
+    fun agregarAnual(n: String, m: Double, mes: Int, ca: String = "imprevistos", cada: Int = 12, ah: Double = 0.0, ap: Double = 0.0): Cuentas.Anual {
+        val x = Cuentas.Anual("a" + System.currentTimeMillis(), n.trim().take(40), Math.round(m * 100) / 100.0, mes.coerceIn(1, 12), ca, cada, minOf(m, maxOf(0.0, ah)), maxOf(0.0, ap))
+        poner("fin#anuales", Cuentas.escribirAnuales(libro.value.anuales + x)); return x
+    }
+    /** Apartar para un gasto de la reserva (ahorro de hoy) o anotar que ya se pagó (gasto de hoy en su bolsillo, sale de lo apartado). */
+    fun moverReserva(x: Cuentas.Anual, monto: Double, pagar: Boolean, nota: String) = viewModelScope.launch {
+        val f = hoy().toString(); val c = com.rutaalacima.app.domain.model.Reserva.cat(x.ca)
+        guardar(f, guardados(f) + Mov("m" + System.currentTimeMillis(), if (pagar) "gas" else "aho", monto, if (pagar) c.gasto else "reserva", nota, pv = x.id))
+        val y = com.rutaalacima.app.domain.model.Reserva.mover(x, monto, pagar)
+        poner("fin#anuales", Cuentas.escribirAnuales(libro.value.anuales.map { if (it.id == x.id) y else it }))
     }
     fun quitarAnual(id: String) = poner("fin#anuales", Cuentas.escribirAnuales(libro.value.anuales.filter { it.id != id }))
     fun volverAnual(x: Cuentas.Anual) = poner("fin#anuales", Cuentas.escribirAnuales(libro.value.anuales + x))

@@ -34,7 +34,9 @@ object Cuentas {
                    /** La meta financiera a la que va este ahorro (MetasFin). */
                    val meta: String? = null,
                    /** De quién es (cuentas en pareja o en familia, ver Ambito): "yo", el id de una persona o null = de todos. */
-                   val q: String? = null) {
+                   val q: String? = null,
+                   /** El gasto de la Reserva del año al que va este ahorro o este pago (Reserva). */
+                   val pv: String? = null) {
         /** Si viene del control financiero de antes: el campo de la agenda ("ingresos"…). */
         @kotlinx.serialization.Transient var agenda: String? = null
         /** Si es un fijo del mes que aún no se ha cambiado a mano (fx = el fijo; ver Fijos). */
@@ -74,9 +76,15 @@ object Cuentas {
 
     /** fin#anuales: gastos de una vez al año (SOAT, matrícula…). Divididos en 12 dan la meta sugerida de la Reserva del año. */
     @Serializable
-    data class Anual(val id: String, val n: String, val m: Double, val mes: Int)
+    data class Anual(val id: String, val n: String, val m: Double, val mes: Int,
+                     /** Categoría (Reserva.CATS), cada cuántos meses se paga (12, 6, 3, 1; 0 = sin fecha), lo apartado, el aporte fijo al mes,
+                      *  el mes del último pago y lo apartado este mes (mm, mv): igual que la web (fin#anuales en 63-bolsos.js). */
+                     val ca: String = "", val cada: Int = 12, val ah: Double = 0.0, val ap: Double = 0.0, val pg: String = "", val mm: String = "", val mv: Double = 0.0)
     fun leerAnuales(v: String?): List<Anual> = if (v.isNullOrBlank()) emptyList() else runCatching { json.decodeFromString(ListSerializer(Anual.serializer()), v) }
-        .getOrDefault(emptyList()).filter { it.n.isNotBlank() && it.m > 0 && it.mes in 1..12 }
+        .getOrDefault(emptyList()).filter { it.n.isNotBlank() && it.m > 0 }
+        .map { x -> x.copy(mes = x.mes.coerceIn(1, 12), cada = if (x.cada in listOf(12, 6, 3, 1, 0)) x.cada else 12,
+            ca = if (Reserva.CATS.any { it.k == x.ca }) x.ca else Reserva.catPorNombre(x.n), ah = maxOf(0.0, x.ah), ap = maxOf(0.0, x.ap),
+            pg = x.pg.takeIf { Regex("""\d{4}-\d\d""").matches(it) } ?: "", mm = x.mm.takeIf { Regex("""\d{4}-\d\d""").matches(it) } ?: "", mv = maxOf(0.0, x.mv)) }
     fun escribirAnuales(l: List<Anual>): String = if (l.isEmpty()) "" else json.encodeToString(ListSerializer(Anual.serializer()), l)
 
     /** Categoría creada por la persona (fin#cats): código "u_…", nombre y, si es gasto, su mochila. */

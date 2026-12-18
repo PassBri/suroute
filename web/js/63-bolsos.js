@@ -34,26 +34,104 @@ function ponerTope(k, v) {
   const tp = topesFin(); if (v > 0) tp[k] = Math.round(v * 100) / 100; else delete tp[k];
   responder(ASC.WB, "fin#topes", Object.keys(tp).length ? JSON.stringify(tp) : "");
 }
-/* Gastos de una vez al año (fin#anuales: [{ id, n, m, mes }]): SOAT, tecnomecánica, matrícula, predial…
- * Se dividen en 12: esa cuota es la meta sugerida del bolsillo «Reserva del año» (si la persona no puso otra). */
-function anualesFin() { try { const l = JSON.parse(respuesta("fin#anuales") || "[]"); return Array.isArray(l) ? l.filter(x => x && x.n && Number(x.m) > 0) : []; } catch { return []; } }
-const guardarAnuales = l => responder(ASC.WB, "fin#anuales", l.length ? JSON.stringify(l) : "");
-const cuotaReserva = () => Math.round(anualesFin().reduce((a, x) => a + Number(x.m), 0) / 12 * 100) / 100;
+/* ---------- Reserva del año: lo que ya sabes que viene (igual que Reserva.kt en Android y Reserva.swift en iPhone) ----------
+ * fin#anuales: [{ id, n, m, mes, ca, cada, ah, ap, pg }]
+ *   n: qué es · m: cuánto cuesta cada vez (o cuánto quieres tener, si es sin fecha) · mes: mes de un pago (1–12)
+ *   ca: categoría (RESERVA_CATS) · cada: cada cuántos meses se paga (12, 6, 3, 1; 0 = sin fecha, como los imprevistos)
+ *   ah: lo que ya lleva apartado · ap: aporte fijo al mes (opcional) · pg: "aaaa-mm" del último pago
+ *   mm, mv: el mes ("aaaa-mm") y lo apartado en ese mes, para que la cuota del mes no cambie al ir apartando
+ * Al pagar, el próximo pago queda contado desde ese mes (el SOAT se renueva desde el día en que se paga).
+ * Cuánto apartar al mes: lo que falta dividido entre los meses que quedan hasta el pago (contando este). Así, aunque se
+ * empiece tarde, la plata está completa cuando llega; y si se va al día, la cuota queda igual mes a mes.
+ * «Apartar» anota hoy un ahorro en el bolsillo Reserva del año; «Ya lo pagué» anota el gasto en su bolsillo y lo descuenta
+ * de lo apartado. Todo con reglas, sin IA. La suma de las cuotas es la meta sugerida del bolsillo Reserva del año. */
+const RESERVA_CATS = [
+  // [clave, nombre, ícono, bolsillo de gasto donde se anota el pago, [conceptos comunes: nombre, cada]]
+  ["vehiculo", "Vehículo", "directions_car", "transporte", [["SOAT", 12], ["Revisión técnico-mecánica", 12], ["Impuesto vehicular", 12], ["Seguro del vehículo", 12], ["Mantenimiento y llantas", 6]]],
+  ["casa", "Casa", "home", "hogar", [["Impuesto predial", 12], ["Seguro de hogar", 12], ["Reparaciones de la casa", 12], ["Cuota extra de administración", 12]]],
+  ["educacion", "Educación", "school", "educacion", [["Matrícula", 6], ["Útiles y uniformes", 12], ["Libros y cursos", 12]]],
+  ["salud", "Salud", "medical_services", "salud", [["Odontología", 6], ["Lentes y exámenes", 12], ["Medicina prepagada o póliza", 12], ["Vacunas", 12]]],
+  ["impuestos", "Impuestos y trámites", "account_balance", "otro", [["Declaración de renta", 12], ["Pasaporte y documentos", 12], ["Licencia de conducción", 12], ["Cámara de comercio", 12]]],
+  ["fechas", "Fechas especiales", "celebration", "familia", [["Navidad y regalos", 12], ["Cumpleaños", 12], ["Día de la madre y del padre", 12], ["Amor y amistad", 12]]],
+  ["vacaciones", "Vacaciones", "flight", "diversion", [["Vacaciones de mitad de año", 12], ["Vacaciones de fin de año", 12]]],
+  ["mascotas", "Mascotas", "pets", "familia", [["Vacunas y veterinario", 12], ["Peluquería y cuidado", 3]]],
+  ["tecnologia", "Tecnología y electrodomésticos", "phone_iphone", "compras", [["Cambio de celular", 12], ["Electrodomésticos", 12], ["Computador", 12]]],
+  ["suscripciones", "Suscripciones y membresías", "subscriptions", "suscripciones", [["Membresía anual", 12], ["Gimnasio", 12], ["Plataformas de un pago al año", 12]]],
+  ["imprevistos", "Imprevistos", "savings", "otro", [["Imprevistos", 0], ["Arreglos urgentes", 0]]],
+];
+const CADAS_RESERVA = [[12, "Cada año"], [6, "Cada 6 meses"], [3, "Cada 3 meses"], [1, "Cada mes"], [0, "Sin fecha (imprevistos)"]];
+const catReserva = k => RESERVA_CATS.find(x => x[0] === k) || RESERVA_CATS.find(x => x[0] === "imprevistos");
+/** La categoría de un gasto viejo (sin categoría), por su nombre. */
+function catPorNombre(n) {
+  const t = String(n || "").toLowerCase();
+  for (const c of RESERVA_CATS) if (c[4].some(([x]) => t.includes(x.toLowerCase().split(" ")[0]))) return c[0];
+  if (/soat|tecno|carro|moto|veh/.test(t)) return "vehiculo";
+  if (/predial|casa|hogar|arriendo/.test(t)) return "casa";
+  if (/matr|colegio|universidad|semestre/.test(t)) return "educacion";
+  return "imprevistos";
+}
+function anualesFin() {
+  try {
+    const l = JSON.parse(respuesta("fin#anuales") || "[]");
+    return Array.isArray(l) ? l.filter(x => x && x.n && Number(x.m) > 0).map(x => ({ ...x, m: Number(x.m), mes: Math.min(12, Math.max(1, Number(x.mes) || 1)),
+      cada: [12, 6, 3, 1, 0].includes(Number(x.cada)) ? Number(x.cada) : 12, ca: RESERVA_CATS.some(c => c[0] === x.ca) ? x.ca : catPorNombre(x.n),
+      ah: Math.max(0, Number(x.ah) || 0), ap: Math.max(0, Number(x.ap) || 0), pg: /^\d{4}-\d\d$/.test(x.pg || "") ? x.pg : "",
+      mm: /^\d{4}-\d\d$/.test(x.mm || "") ? x.mm : "", mv: Math.max(0, Number(x.mv) || 0) })) : [];
+  } catch { return []; }
+}
+const guardarAnuales = l => responder(ASC.WB, "fin#anuales", l.length ? JSON.stringify(l.map(x => {
+  const o = { id: x.id, n: x.n, m: x.m, mes: x.mes, ca: x.ca, cada: x.cada };
+  if (x.ah > 0) o.ah = Math.round(x.ah * 100) / 100; if (x.ap > 0) o.ap = x.ap; if (x.pg) o.pg = x.pg;
+  if (x.mm && x.mv > 0) { o.mm = x.mm; o.mv = Math.round(x.mv * 100) / 100; } return o;
+})) : "");
+/** Cuántos meses faltan para el próximo pago (0 = este mes); null si es sin fecha. */
+function faltaReserva(x, hoy = hoyFecha()) {
+  if (!x.cada) return null;
+  const mesHoy = hoy.getMonth() + 1, ym = `${hoy.getFullYear()}-${String(mesHoy).padStart(2, "0")}`, pagado = x.pg === ym;
+  for (let k = pagado ? 1 : 0; k <= 12; k++) { const mm = (mesHoy - 1 + k) % 12 + 1; if (((mm - x.mes) % x.cada + x.cada) % x.cada === 0) return k; }
+  return 12;
+}
+const ymReserva = (hoy = hoyFecha()) => `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}`;
+/** Lo ya apartado este mes. */
+const esteMesReserva = (x, hoy = hoyFecha()) => x.mm === ymReserva(hoy) ? x.mv : 0;
+/** La cuota de este mes para tenerlo completo cuando llegue (contada con lo que había al empezar el mes). */
+function mensualReserva(x, hoy = hoyFecha()) {
+  const falta = Math.max(0, x.m - (x.ah - esteMesReserva(x, hoy))); if (!falta) return 0;
+  if (x.ap) return Math.min(x.ap, falta);
+  if (!x.cada) return Math.min(falta, x.m / 12);
+  const ym = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}`, f = faltaReserva(x, hoy), meses = Math.max(1, x.pg === ym ? f : f + 1);
+  return falta / meses;
+}
+const cuotaReserva = () => Math.round(anualesFin().reduce((a, x) => a + mensualReserva(x), 0) * 100) / 100;
+window.cuotaReserva = cuotaReserva;
 function anualesHtml() {
-  const l = anualesFin(), mesHoy = hoyFecha().getMonth() + 1, total = l.reduce((a, x) => a + Number(x.m), 0);
-  const falta = mes => (mes - mesHoy + 12) % 12;
-  const filas = [...l].sort((a, b) => falta(a.mes) - falta(b.mes)).map(x => { const f = falta(x.mes);
-    return `<li><div><b>${esc(x.n)}</b><small>${f === 0 ? "Se paga este mes" : `Se paga en ${MESES[x.mes - 1].toLowerCase()} · faltan ${f} ${f === 1 ? "mes" : "meses"}`}</small></div>
-      <div class="bl-cifra"><b>${plata(Number(x.m))}</b><small>aparta ${plata(Number(x.m) / 12)} al mes</small></div>
-      <button type="button" class="rb" data-acc="bolAnualQuitar" data-arg="${esc(x.id)}" aria-label="Quitar ${esc(x.n)}" title="Quitar">${ic("borrar")}</button></li>`; }).join("");
-  return `<div class="bol-anu"><h4>Gastos de una vez al año</h4>
-    <p class="suave">SOAT, tecnomecánica, matrícula, predial… La app los divide en 12 y te dice cuánto apartar cada mes en la Reserva del año. Así, cuando llegan, la plata ya está.</p>
-    ${l.length ? `<ul>${filas}</ul><p class="bol-anu-tot">Al año: <b>${plata(total)}</b> · aparta <b>${plata(total / 12)}</b> cada mes en la Reserva del año</p>` : ""}
-    <form class="bol-anu-form" data-form="bolAnual">
-      <label><span class="oculto">¿Qué es?</span><input name="n" maxlength="40" required placeholder="SOAT, matrícula, predial…"></label>
-      <label><span class="oculto">Cuánto cuesta al año</span><input name="m" inputmode="decimal" autocomplete="off" required placeholder="Valor al año"></label>
-      <label><span class="oculto">Mes en que se paga</span><select name="mes">${MESES.map((n, i) => `<option value="${i + 1}"${i + 1 === mesHoy ? " selected" : ""}>${n}</option>`).join("")}</select></label>
-      <button class="btn mini lleno" type="submit">${ic("mas")} Agregar gasto del año</button></form></div>`;
+  const l = anualesFin(), total = cuotaReserva(), abierto = estado.resForm || "";
+  const orden = x => { const f = faltaReserva(x); return f == null ? 99 : f; };
+  const filas = [...l].sort((a, b) => orden(a) - orden(b)).map(x => {
+    const c = catReserva(x.ca), f = faltaReserva(x), mens = mensualReserva(x), pct = Math.min(100, x.ah / x.m * 100), listo = x.ah >= x.m;
+    const cuando = f == null ? "Sin fecha: para cuando haga falta" : f === 0 ? "Se paga este mes" : `Se paga en ${MESES[(hoyFecha().getMonth() + f) % 12].toLowerCase()} · ${f === 1 ? "falta 1 mes" : `faltan ${f} meses`}`;
+    return `<li class="res-it${listo ? " listo" : ""}"><span class="bl-ic" style="--c:${COLOR_TIPO.aho}" aria-hidden="true"><span class="msr">${c[2]}</span></span>
+      <div class="res-txt"><b>${esc(x.n)}</b><small>${esc(c[1])} · ${cuando}</small>
+        <span class="bl-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}" aria-label="Apartado de ${esc(x.n)}"><i style="width:${pct.toFixed(1)}%"></i></span>
+        <small>Llevas <b>${plata(x.ah)}</b> de ${plata(x.m)}${listo ? " · ¡completo!" : mens ? ` · aparta <b>${plata(Math.ceil(mens))}</b> al mes` : ""}${!listo && esteMesReserva(x) ? ` · este mes ya apartaste ${plata(esteMesReserva(x))}` : ""}</small></div>
+      <div class="res-acc"><button type="button" class="btn mini lleno" data-acc="resApartar" data-arg="${esc(x.id)}">${ic("mas")} Apartar</button>
+        <button type="button" class="btn mini" data-acc="resPague" data-arg="${esc(x.id)}">${ic("check")} Ya lo pagué</button>
+        <button type="button" class="rb" data-acc="bolAnualQuitar" data-arg="${esc(x.id)}" aria-label="Quitar ${esc(x.n)}" title="Quitar">${ic("borrar")}</button></div></li>`; }).join("");
+  const rapidos = RESERVA_CATS.map(c => `<button type="button" class="chip${abierto === c[0] ? " sel" : ""}" data-acc="resCat" data-arg="${c[0]}" aria-pressed="${abierto === c[0]}"><span class="msr" aria-hidden="true">${c[2]}</span>${esc(c[1])}</button>`).join("");
+  const cat = abierto ? catReserva(abierto) : null;
+  const form = cat ? `<form class="res-form" data-form="bolAnual"><input type="hidden" name="ca" value="${cat[0]}">
+      <div class="res-conceptos">${cat[4].map(([n, k]) => `<button type="button" class="chip" data-acc="resConcepto" data-arg="${esc(n)}|${k}">${esc(n)}</button>`).join("")}</div>
+      <label><span>¿Qué es?</span><input name="n" maxlength="40" required placeholder="${esc(cat[4][0][0])}"></label>
+      <div class="res-dos"><label><span>${cat[0] === "imprevistos" ? "Cuánto quieres tener guardado" : "Cuánto cuesta cada vez"}</span><input name="m" inputmode="decimal" autocomplete="off" required></label>
+        <label><span>Cada cuánto</span><select name="cada">${CADAS_RESERVA.map(([k, n]) => `<option value="${k}"${k === cat[4][0][1] ? " selected" : ""}>${n}</option>`).join("")}</select></label></div>
+      <div class="res-dos"><label><span>Mes del próximo pago</span><select name="mes">${MESES.map((n, i) => `<option value="${i + 1}"${i === hoyFecha().getMonth() ? " selected" : ""}>${n[0].toUpperCase() + n.slice(1)}</option>`).join("")}</select></label>
+        <label><span>Ya tengo apartado</span><input name="ah" inputmode="decimal" autocomplete="off" placeholder="0"></label></div>
+      <label><span>Aporte fijo al mes (opcional)</span><input name="ap" inputmode="decimal" autocomplete="off" placeholder="La app lo calcula"></label>
+      <div class="botones"><button type="button" class="btn texto" data-acc="resCat" data-arg="">Cancelar</button><button class="btn lleno" type="submit">${ic("mas")} Agregar a la reserva</button></div></form>` : "";
+  return `<div class="bol-anu"><h4>Reserva del año: lo que ya sabes que viene</h4>
+    <p class="suave">SOAT, predial, matrícula, regalos de diciembre, imprevistos… Aparta un poco cada mes y, cuando llegue, la plata ya está. Sin sacarla de un solo golpe.</p>
+    ${l.length ? `<ul class="res-lista">${filas}</ul><p class="bol-anu-tot">Este mes aparta <b>${plata(Math.ceil(total))}</b> en la Reserva del año${(() => { const ya = l.reduce((a, x) => a + esteMesReserva(x), 0); return ya ? ` · ya apartaste <b>${plata(ya)}</b>` : ""; })()}</p>` : ""}
+    <p class="res-et">Agrega por categoría</p><div class="res-cats">${rapidos}</div>${form}</div>`;
 }
 
 /* ---------- Color e ícono de cada bolsillo (fin#estilos: { "gas:hogar": { ic, co } }) ----------
@@ -111,6 +189,31 @@ window.conceptosDe = function (t, c) {
   diasConMovs().slice(-400).forEach(f => movsDe(f).forEach(x => { if (x.t === t && x.c === c) { const n = String(x.n || "").trim(); if (n && n !== "Registro del día") cuenta[n] = (cuenta[n] || 0) + 1; } }));
   return Object.entries(cuenta).sort((a, b) => b[1] - a[1]).slice(0, 12).map(x => x[0]);
 };
+
+/** Apartar para un gasto de la reserva (ahorro de hoy) o anotar que ya se pagó (gasto de hoy, sale de lo apartado). */
+function moverReserva(id, pagar) {
+  const l = anualesFin(), x = l.find(y => y.id === id); if (!x) return;
+  const c = catReserva(x.ca), sug = pagar ? x.m : Math.ceil(Math.max(0, mensualReserva(x) - esteMesReserva(x)));
+  const v = ventanaCuenta(`<h3 style="margin-top:0">${pagar ? "Ya pagué" : "Apartar para"} ${esc(x.n)}</h3>
+    <p class="suave" style="margin-top:0">Llevas ${plata(x.ah)} de ${plata(x.m)}.${!pagar && sug ? ` Este mes aparta ${plata(sug)}.` : ""}</p>
+    <form class="form" id="resMov">${campo(pagar ? "Cuánto pagaste" : "Cuánto apartas", `<input name="monto" inputmode="decimal" value="${sug ? esc(numAsc(sug)) : ""}" required>`)}
+    <p class="suave" style="font-size:12.5px">${pagar ? `Se anota hoy como gasto en ${esc(catDe("gas", c[3])?.[1] || "Otros")} y se descuenta de lo apartado.${x.cada ? " El próximo pago queda con este valor." : ""}` : "Se anota hoy en tu libro como ahorro en la Reserva del año."}</p>
+    <div class="botones"><button class="btn" type="button" data-cerrar>Cancelar</button><button class="btn lleno" type="submit">${pagar ? "Anotar el pago" : "Apartar"}</button></div></form>`, w => {
+    w.querySelector("[data-cerrar]").onclick = () => w.remove();
+    w.querySelector("#resMov").onsubmit = e => {
+      e.preventDefault(); const m = Math.abs(montoFin(new FormData(e.target).get("monto"))); if (!m) return;
+      const f = iso(hoyFecha()), hoy = hoyFecha(), ym = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}`;
+      const mov = pagar ? { id: "m" + nuevoId(), t: "gas", c: c[3], m, n: `${x.n} (de la reserva)`, pv: x.id } : { id: "m" + nuevoId(), t: "aho", c: "reserva", m, n: `Reserva: ${x.n}`, pv: x.id };
+      guardarMovs(f, [...movsGuardados(f), mov]);
+      const y = { ...x, ah: pagar ? Math.max(0, x.ah - m) : x.ah + m };
+      if (pagar) { y.pg = ym; y.mm = ""; y.mv = 0; if (x.cada) { y.m = Math.round(m * 100) / 100; y.mes = hoy.getMonth() + 1; } }
+      else { y.mv = esteMesReserva(x) + m; y.mm = ym; }
+      guardarAnuales(l.map(z => z.id === id ? y : z)); w.remove();
+      toast(pagar ? `Anotado el pago de ${x.n}` : y.ah >= y.m ? `¡${x.n} ya está completo!` : `Apartaste ${plata(m)} para ${x.n}`);
+      pintarDetalle(); pintarLista();
+    };
+  });
+}
 
 window.bolsillosQuitados = bolsillosQuitados; window.guardarQuitados = guardarQuitados;
 
@@ -294,6 +397,13 @@ Object.assign(ACC, {
     guardarQuitados(t, [...l, c]);
     toast(`Eliminaste “${n}”. Lo que ya anotaste sigue guardado.`, { accion: "Deshacer", alHacer: () => guardarQuitados(t, bolsillosQuitados(t).filter(y => y !== c)) });
   },
+  resCat(_, k) { estado.resForm = estado.resForm === k ? "" : k; pintarDetalle(); if (k) setTimeout(() => document.querySelector('.res-form [name="n"]')?.focus(), 60); },
+  resConcepto(_, arg) {
+    const [n, k] = arg.split("|"), f = document.querySelector(".res-form"); if (!f) return;
+    f.querySelector('[name="n"]').value = n; f.querySelector('[name="cada"]').value = k; f.querySelector('[name="m"]').focus();
+  },
+  resApartar(_, id) { moverReserva(id, false); },
+  resPague(_, id) { moverReserva(id, true); },
   bolAnualQuitar(_, id) {
     const l = anualesFin(), x = l.find(y => y.id === id); if (!x) return;
     guardarAnuales(l.filter(y => y.id !== id));
@@ -309,9 +419,12 @@ window.FORMULARIOS = Object.assign(window.FORMULARIOS || {}, {
   bolAnual(form, datos) {
     const n = String(datos.get("n") || "").trim().slice(0, 40), m = Math.abs(montoFin(datos.get("m"))), mes = Math.min(12, Math.max(1, Number(datos.get("mes")) || 1));
     if (!n) { form.querySelector('[name="n"]').focus(); return; }
-    if (!m) { toast("Escribe cuánto cuesta al año"); form.querySelector('[name="m"]').focus(); return; }
-    guardarAnuales([...anualesFin(), { id: "a" + nuevoId(), n, m: Math.round(m * 100) / 100, mes }]);
-    toast(`${n}: aparta ${plata(m / 12)} cada mes en la Reserva del año`);
+    if (!m) { toast("Escribe cuánto cuesta"); form.querySelector('[name="m"]').focus(); return; }
+    const cada = [12, 6, 3, 1, 0].includes(Number(datos.get("cada"))) ? Number(datos.get("cada")) : 12, ca = RESERVA_CATS.some(c => c[0] === datos.get("ca")) ? datos.get("ca") : "imprevistos";
+    const x = { id: "a" + nuevoId(), n, m: Math.round(m * 100) / 100, mes, ca, cada, ah: Math.min(m, Math.abs(montoFin(datos.get("ah"))) || 0), ap: Math.abs(montoFin(datos.get("ap"))) || 0, pg: "" };
+    guardarAnuales([...anualesFin(), x]); estado.resForm = "";
+    const mens = mensualReserva(x);
+    toast(mens ? `${n}: aparta ${plata(Math.ceil(mens))} este mes` : `${n} ya está completo`); pintarDetalle();
   },
 });
 
@@ -363,8 +476,8 @@ window.montanaInforme = function (meses) {
   }).join("");
   const tablaBolsos = bloques ? `<table class="mt-tabla"><thead><tr><th>Bolso y bolsillo</th><th class="n">Monto</th><th class="n">De lo que entra</th><th class="n">Tope o meta</th><th>Avance</th></tr></thead>${bloques}</table>` : "";
   const an = anualesFin();
-  const anuales = an.length ? `<div class="mt-anu"><h4>Gastos de una vez al año</h4><p>Al año suman <b>${plata(an.reduce((a, z) => a + z.m, 0))}</b>: apartar <b>${plata(reserva)}</b> cada mes en la Reserva del año.</p>
-    <table class="mt-t"><tbody>${an.map(z => `<tr><td>${esc(z.n)}</td><td class="suave">${MESES[z.mes - 1]}</td><td class="n">${plata(z.m)}</td><td class="n">${plata(z.m / 12)} al mes</td></tr>`).join("")}</tbody></table></div>` : "";
+  const anuales = an.length ? `<div class="mt-anu"><h4>Reserva del año: lo que ya sabes que viene</h4><p>Llevas apartado <b>${plata(an.reduce((a, z) => a + z.ah, 0))}</b> de <b>${plata(an.reduce((a, z) => a + z.m, 0))}</b>. Este mes: apartar <b>${plata(reserva)}</b> en la Reserva del año.</p>
+    <table class="mt-t"><tbody>${an.map(z => `<tr><td>${esc(z.n)}</td><td class="suave">${esc(catReserva(z.ca)[1])} · ${z.cada ? MESES[z.mes - 1] : "sin fecha"}</td><td class="n">${plata(z.ah)} de ${plata(z.m)}</td><td class="n">${plata(Math.ceil(mensualReserva(z)))} al mes</td></tr>`).join("")}</tbody></table></div>` : "";
   return `<p>Tu dinero sube por etapas: <b>Ingresos</b> es la base, <b>Gastos</b> te sostiene, el <b>Ahorro</b> te protege, la <b>Inversión</b> te hace crecer y <b>Dar</b> es la cumbre: compartir lo logrado. Cada bolsillo se compara con su tope (gastos) o su meta${n > 1 ? `, por ${n} meses` : ""}.</p>
     ${pagateHtml(s, true)}${svg}${tablaBolsos || `<p class="vacio">Aún no hay movimientos en este periodo.</p>`}${anuales}`;
 };

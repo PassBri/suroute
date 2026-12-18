@@ -35,11 +35,27 @@ enum Bolsos {
         if let tope = topes()["\(t.rawValue):\(c)"] { ponerTope("\(t.rawValue):\(nuevo)", tope) }
         return n
     }
-    /// Gastos de una vez al año ("fin#anuales": [{id, n, m, mes}]); divididos en 12 dan la meta sugerida de la Reserva del año.
-    struct Anual: Codable, Hashable, Identifiable { var id: String; var n: String; var m: Double; var mes: Int }
-    static func anuales() -> [Anual] { (Fin.shared.json("fin#anuales", [Anual].self) ?? []).filter { !$0.n.isEmpty && $0.m > 0 && (1...12).contains($0.mes) } }
-    static func guardarAnuales(_ l: [Anual]) { Fin.shared.guardarJSON("fin#anuales", l.isEmpty ? nil : l) }
-    static var cuotaReserva: Double { (anuales().reduce(0) { $0 + $1.m } / 12 * 100).rounded() / 100 }
+    /// Reserva del año ("fin#anuales", igual que la web y Android): qué es, cuánto cuesta cada vez, el mes de un pago, la categoría,
+    /// cada cuántos meses se paga (12, 6, 3, 1; 0 = sin fecha), lo apartado, el aporte fijo, el último pago y lo apartado este mes.
+    struct Anual: Codable, Hashable, Identifiable {
+        var id: String; var n: String; var m: Double; var mes: Int
+        var ca: String? = nil; var cada: Int? = nil; var ah: Double? = nil; var ap: Double? = nil; var pg: String? = nil; var mm: String? = nil; var mv: Double? = nil
+        var cadaM: Int { [12, 6, 3, 1, 0].contains(cada ?? 12) ? (cada ?? 12) : 12 }
+        var apartado: Double { max(0, ah ?? 0) }
+    }
+    static func anuales() -> [Anual] {
+        (Fin.shared.json("fin#anuales", [Anual].self) ?? []).filter { !$0.n.isEmpty && $0.m > 0 }.map { x in
+            var y = x; y.mes = min(12, max(1, x.mes)); y.cada = x.cadaM
+            if !Reserva.cats.contains(where: { $0.k == x.ca }) { y.ca = Reserva.catPorNombre(x.n) }
+            return y
+        }
+    }
+    static func guardarAnuales(_ l: [Anual]) {
+        Fin.shared.guardarJSON("fin#anuales", l.isEmpty ? nil : l.map { x in
+            var y = x; if (y.ah ?? 0) <= 0 { y.ah = nil }; if (y.ap ?? 0) <= 0 { y.ap = nil }; if y.pg?.isEmpty == true { y.pg = nil }
+            if (y.mv ?? 0) <= 0 || y.mm?.isEmpty != false { y.mm = nil; y.mv = nil }; return y })
+    }
+    static var cuotaReserva: Double { Reserva.cuota(anuales()) }
     /// El tope o la meta de un bolsillo: el que puso la persona o, en la Reserva del año, la cuota de los gastos del año.
     static func topeDe(_ t: TipoMov, _ c: String) -> Double { topes()["\(t.rawValue):\(c)"] ?? (t == .aho && c == "reserva" ? cuotaReserva : 0) }
     /// «Págate primero»: el porcentaje de lo que entra que va primero a ahorro e inversión ("fin#pagate"; 10 si no se eligió).
@@ -235,54 +251,164 @@ private struct BolsilloFila: View {
     }
 }
 
-/// Gastos de una vez al año (SOAT, matrícula, predial…): divididos en 12, dicen cuánto apartar cada mes en la Reserva del año.
+/// Reserva del año: lo que ya sabes que viene (igual que anualesHtml en la web y GastosDelAnio en Android). SOAT, predial,
+/// matrícula, imprevistos…, por categoría, con lo apartado y la cuota de este mes para tenerlo completo cuando llegue.
 private struct GastosDelAnio: View {
-    @State private var nombre = ""
-    @State private var valor = ""
-    @State private var mes = Fecha.cal.component(.month, from: Date())
+    @State private var abierta = ""
+    @State private var mover: Mover?
+    @State private var version = 0
+    struct Mover: Identifiable { let x: Bolsos.Anual; let pagar: Bool; var id: String { x.id + (pagar ? "p" : "a") } }
+    private func entero(_ v: Double) -> String { Plata.texto(v.rounded(.up)) }
+
     var body: some View {
-        let l = Bolsos.anuales(), mesHoy = Fecha.cal.component(.month, from: Date())
-        let falta: (Int) -> Int = { ($0 - mesHoy + 12) % 12 }
-        VStack(alignment: .leading, spacing: 8) {
-            Text(L("bo_anu_tit")).font(Tema.serif(.subheadline, .semibold)).foregroundStyle(Tema.tinta)
-            Text(L("bo_anu_intro")).font(.footnote).foregroundStyle(Tema.tintaSuave)
-            ForEach(l.sorted { falta($0.mes) < falta($1.mes) }) { x in
-                let f = falta(x.mes), nm = Fecha.nombreMes(x.mes).lowercased()
-                HStack(alignment: .center, spacing: 8) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(x.n).font(.subheadline.weight(.semibold)).foregroundStyle(Tema.tinta)
-                        Text(f == 0 ? L("bo_anu_este_mes") : f == 1 ? L("bo_anu_falta1", nm) : L("bo_anu_falta", nm, f)).font(.caption).foregroundStyle(Tema.tintaSuave)
-                    }
-                    Spacer()
-                    VStack(alignment: .trailing, spacing: 2) {
-                        Text(Plata.texto(x.m)).font(.subheadline.weight(.semibold).monospacedDigit()).foregroundStyle(Tema.tinta)
-                        Text(L("bo_anu_cuota", Plata.texto(x.m / 12))).font(.caption).foregroundStyle(Tema.tintaSuave)
-                    }
-                    Button { withAnimation { Bolsos.guardarAnuales(l.filter { $0.id != x.id }) } } label: { Image(systemName: "trash").frame(width: 44, height: 44) }
-                        .buttonStyle(.plain).foregroundStyle(Tema.tintaSuave).accessibilityLabel(L("bo_anu_quitar"))
-                }
-                Divider()
-            }
+        let l = Bolsos.anuales()
+        VStack(alignment: .leading, spacing: 10) {
+            Text(L("pv_tit")).font(Tema.serif(.subheadline, .semibold)).foregroundStyle(Tema.tinta)
+            Text(L("pv_intro")).font(.footnote).foregroundStyle(Tema.tintaSuave)
+            ForEach(l.sorted { (Reserva.falta($0) ?? 99) < (Reserva.falta($1) ?? 99) }) { x in tarjeta(x, l) }
             if !l.isEmpty {
-                let total = l.reduce(0) { $0 + $1.m }
-                Text(L("bo_anu_total", Plata.texto(total), Plata.texto(total / 12))).font(.subheadline.monospacedDigit()).foregroundStyle(Tema.tinta)
+                let ya = l.reduce(0) { $0 + Reserva.esteMes($1) }
+                Text(L("pv_total", entero(Bolsos.cuotaReserva)) + (ya > 0 ? " " + L("pv_total_ya", Plata.texto(ya)) : "")).font(.subheadline.monospacedDigit()).foregroundStyle(Tema.tinta)
             }
-            TextField(L("bo_anu_nombre"), text: $nombre).textFieldStyle(.roundedBorder)
-            HStack {
-                TextField(L("bo_anu_valor"), text: $valor).keyboardType(.decimalPad).textFieldStyle(.roundedBorder)
-                Picker(L("bo_anu_mes"), selection: $mes) { ForEach(1...12, id: \.self) { Text(Fecha.nombreMes($0)).tag($0) } }.pickerStyle(.menu)
+            Text(L("pv_por_cat")).font(.caption).foregroundStyle(Tema.tintaSuave)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(Reserva.cats, id: \.k) { c in
+                        Button { withAnimation(.easeOut(duration: 0.2)) { abierta = abierta == c.k ? "" : c.k } } label: {
+                            Label(L("pv_cat_" + c.k), systemImage: EstiloBol.simbolo(c.icono)).font(.caption.weight(abierta == c.k ? .semibold : .regular))
+                                .padding(.horizontal, 10).frame(height: 34)
+                                .background(abierta == c.k ? Tema.burdeosSuave : Color.clear, in: Capsule())
+                                .overlay(Capsule().stroke(abierta == c.k ? Tema.burdeos : Tema.linea, lineWidth: 1))
+                        }
+                        .buttonStyle(.plain).foregroundStyle(Tema.tinta).accessibilityAddTraits(abierta == c.k ? .isSelected : [])
+                    }
+                }
             }
-            Button {
-                let n = nombre.trimmingCharacters(in: .whitespaces), m = Plata.leer(valor)
-                guard !n.isEmpty, m > 0 else { return }
-                Bolsos.guardarAnuales(l + [Bolsos.Anual(id: "a" + String(Int(Date().timeIntervalSince1970 * 1000)), n: String(n.prefix(40)), m: (m * 100).rounded() / 100, mes: mes)])
-                nombre = ""; valor = ""
-            } label: { Label(L("bo_anu_agregar"), systemImage: "plus").frame(maxWidth: .infinity) }
-                .buttonStyle(.borderedProminent).foregroundStyle(Tema.sobreColor)
-                .disabled(nombre.trimmingCharacters(in: .whitespaces).isEmpty || Plata.leer(valor) <= 0)
+            if !abierta.isEmpty {
+                FormReserva(c: Reserva.cat(abierta), cancelar: { abierta = "" }) { x in
+                    Bolsos.guardarAnuales(Bolsos.anuales() + [x]); abierta = ""; version += 1
+                }
+                .id(abierta)
+            }
         }
+        .id(version)
         .padding(12)
         .background(Tema.oro.opacity(0.07), in: RoundedRectangle(cornerRadius: 12))
+        .sheet(item: $mover) { m in
+            DialogoReserva(x: m.x, pagar: m.pagar) { monto in Reserva.anotar(m.x, monto, pagar: m.pagar); mover = nil; version += 1 }
+                .presentationDetents([.medium])
+        }
+    }
+
+    @ViewBuilder private func tarjeta(_ x: Bolsos.Anual, _ l: [Bolsos.Anual]) -> some View {
+        let c = Reserva.cat(x.ca ?? ""), f = Reserva.falta(x), mens = Reserva.mensual(x), listo = x.apartado >= x.m, ya = Reserva.esteMes(x)
+        let nm = Reserva.mesPago(x).map { Fecha.nombreMes($0).lowercased() } ?? ""
+        let cuando = f == nil ? L("pv_sin_fecha") : f == 0 ? L("pv_este_mes") : f == 1 ? L("pv_falta1", nm) : L("pv_falta", nm, f ?? 0)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .top, spacing: 10) {
+                Image(systemName: EstiloBol.simbolo(c.icono)).font(.body).foregroundStyle(Tema.burdeos)
+                    .frame(width: 36, height: 36).background(Tema.burdeosSuave, in: RoundedRectangle(cornerRadius: 10))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(x.n).font(.subheadline.weight(.semibold)).foregroundStyle(Tema.tinta)
+                    Text(L("pv_cat_" + c.k) + " · " + cuando).font(.caption).foregroundStyle(Tema.tintaSuave)
+                }
+                Spacer()
+                Button { withAnimation { Bolsos.guardarAnuales(l.filter { $0.id != x.id }); version += 1 } } label: { Image(systemName: "trash").frame(width: 44, height: 44) }
+                    .buttonStyle(.plain).foregroundStyle(Tema.tintaSuave).accessibilityLabel(L("bo_anu_quitar"))
+            }
+            ProgressView(value: min(1, x.apartado / x.m)).tint(listo ? Color(red: 0.30, green: 0.48, blue: 0.35) : Tema.burdeos)
+            Text(L("pv_lleva", Plata.texto(x.apartado), Plata.texto(x.m)) + (listo ? " " + L("pv_completo") : mens > 0 ? " " + L("pv_aparta", entero(mens)) : "")
+                 + (!listo && ya > 0 ? " " + L("pv_ya_mes", Plata.texto(ya)) : ""))
+                .font(.caption.monospacedDigit()).foregroundStyle(Tema.tintaSuave)
+            HStack {
+                Spacer()
+                Button(L("pv_pague")) { mover = Mover(x: x, pagar: true) }.buttonStyle(.bordered)
+                Button { mover = Mover(x: x, pagar: false) } label: { Label(L("pv_apartar"), systemImage: "plus") }.buttonStyle(.borderedProminent).foregroundStyle(Tema.sobreColor)
+            }
+        }
+        .padding(12)
+        .background(Tema.hoja, in: RoundedRectangle(cornerRadius: 12))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Tema.linea))
+    }
+}
+
+/// El formulario de un gasto previsto: los conceptos comunes de la categoría a un toque, cuánto, cada cuánto, el mes y lo que ya hay.
+private struct FormReserva: View {
+    let c: Reserva.Cat
+    let cancelar: () -> Void
+    let listo: (Bolsos.Anual) -> Void
+    @State private var nombre = ""
+    @State private var valor = ""
+    @State private var cada = 12
+    @State private var mes = Fecha.cal.component(.month, from: Date())
+    @State private var llevo = ""
+    @State private var ap = ""
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(Array(c.cadas.enumerated()), id: \.offset) { i, k in
+                        let n = L("pv_c_\(c.k)_\(i)")
+                        Button(n) { nombre = n; cada = k }.buttonStyle(.bordered).font(.caption)
+                    }
+                }
+            }
+            TextField(L("pv_que"), text: $nombre).textFieldStyle(.roundedBorder)
+            TextField(L(c.k == "imprevistos" ? "pv_valor_meta" : "pv_valor"), text: $valor).keyboardType(.decimalPad).textFieldStyle(.roundedBorder)
+            HStack {
+                Picker(L("pv_cada"), selection: $cada) { ForEach(Reserva.cadas, id: \.self) { Text(L("pv_cada_\($0)")).tag($0) } }.pickerStyle(.menu)
+                if cada != 0 {
+                    Picker(L("pv_mes"), selection: $mes) { ForEach(1...12, id: \.self) { Text(Fecha.nombreMes($0)).tag($0) } }.pickerStyle(.menu)
+                }
+            }
+            if cada != 0 { Text(L("pv_mes")).font(.caption2).foregroundStyle(Tema.tintaSuave) }
+            HStack {
+                TextField(L("pv_llevo"), text: $llevo).keyboardType(.decimalPad).textFieldStyle(.roundedBorder)
+                TextField(L("pv_ap"), text: $ap).keyboardType(.decimalPad).textFieldStyle(.roundedBorder)
+            }
+            HStack {
+                Spacer()
+                Button(L("pv_cancelar"), action: cancelar).buttonStyle(.bordered)
+                Button {
+                    let n = nombre.trimmingCharacters(in: .whitespaces), m = Plata.leer(valor)
+                    guard !n.isEmpty, m > 0 else { return }
+                    listo(Bolsos.Anual(id: "a" + String(Int(Date().timeIntervalSince1970 * 1000)), n: String(n.prefix(40)), m: (m * 100).rounded() / 100, mes: mes,
+                                       ca: c.k, cada: cada, ah: min(m, abs(Plata.leer(llevo))), ap: abs(Plata.leer(ap))))
+                } label: { Label(L("pv_agregar"), systemImage: "plus") }
+                    .buttonStyle(.borderedProminent).foregroundStyle(Tema.sobreColor)
+                    .disabled(nombre.trimmingCharacters(in: .whitespaces).isEmpty || Plata.leer(valor) <= 0)
+            }
+        }
+        .padding(10)
+        .background(Tema.hoja, in: RoundedRectangle(cornerRadius: 12))
+        .onAppear { cada = c.cadas.first ?? 12 }
+    }
+}
+
+/// Apartar para un gasto de la reserva o anotar que ya se pagó.
+private struct DialogoReserva: View {
+    let x: Bolsos.Anual
+    let pagar: Bool
+    let listo: (Double) -> Void
+    @Environment(\.dismiss) private var cerrar
+    @State private var valor = ""
+    var body: some View {
+        NavigationStack {
+            Form {
+                Text(L("pv_lleva", Plata.texto(x.apartado), Plata.texto(x.m)))
+                TextField(L(pagar ? "pv_cuanto_pg" : "pv_cuanto_ap"), text: $valor).keyboardType(.decimalPad)
+                Text(L(pagar ? "pv_nota_pg" : "pv_nota_ap")).font(.footnote).foregroundStyle(Tema.tintaSuave)
+            }
+            .navigationTitle(L(pagar ? "pv_dlg_pague" : "pv_dlg_apartar", x.n)).navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(L("pv_cancelar")) { cerrar() } }
+                ToolbarItem(placement: .confirmationAction) { Button(L(pagar ? "pv_pague" : "pv_apartar")) { let m = abs(Plata.leer(valor)); if m > 0 { listo(m) } }.disabled(abs(Plata.leer(valor)) <= 0) }
+            }
+        }
+        .onAppear {
+            let sug = pagar ? x.m : max(0, Reserva.mensual(x) - Reserva.esteMes(x)).rounded(.up)
+            if sug > 0 { valor = sug.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(sug)) : String(sug) }
+        }
     }
 }
 
@@ -324,8 +450,10 @@ extension Bolsos {
         }
         let tablaBolsos = bloques.isEmpty ? "" : "<table class=\"mt-tabla\"><thead><tr><th>\(esc(L("bo_pdf_c_bolso")))</th><th class=\"n\">\(esc(L("bo_pdf_c_monto")))</th><th class=\"n\">\(esc(L("bo_pdf_c_pct")))</th><th class=\"n\">\(esc(L("bo_pdf_c_tope")))</th><th>\(esc(L("bo_pdf_c_avance")))</th></tr></thead>\(bloques)</table>"
         let an = anuales()
-        let anu = an.isEmpty ? "" : "<div class=\"mt-anu\"><h4>\(esc(L("bo_anu_tit")))</h4><p>\(esc(L("bo_pdf_anu", Plata.texto(an.reduce(0) { $0 + $1.m }), Plata.texto(cuotaReserva))))</p><table class=\"mt-t\"><tbody>"
-            + an.map { "<tr><td>\(esc($0.n))</td><td class=\"suave\">\(esc(Fecha.nombreMes($0.mes)))</td><td class=\"n\">\(esc(Plata.texto($0.m)))</td><td class=\"n\">\(esc(L("bo_anu_cuota", Plata.texto($0.m / 12))))</td></tr>" }.joined() + "</tbody></table></div>"
+        let anu = an.isEmpty ? "" : "<div class=\"mt-anu\"><h4>\(esc(L("pv_tit")))</h4><p>\(esc(L("bo_pdf_anu", Plata.texto(an.reduce(0) { $0 + $1.m }), Plata.texto(cuotaReserva))))</p><table class=\"mt-t\"><tbody>"
+            + an.map { x in
+                let cuando = Reserva.mesPago(x).map { Fecha.nombreMes($0) } ?? L("pv_sin_fecha")
+                return "<tr><td>\(esc(x.n))</td><td class=\"suave\">\(esc(L("pv_cat_" + Reserva.cat(x.ca ?? "").k) + " · " + cuando))</td><td class=\"n\">\(esc(L("pv_lleva", Plata.texto(x.apartado), Plata.texto(x.m))))</td><td class=\"n\">\(esc(L("bo_anu_cuota", Plata.texto(Reserva.mensual(x).rounded(.up)))))</td></tr>" }.joined() + "</tbody></table></div>"
         let pp = pctPagate, ppMeta = (tot["ing"] ?? 0) * Double(pp) / 100, ppHecho = (tot["aho"] ?? 0) + (tot["inv"] ?? 0)
         let pagate = "<div class=\"bol-pagate\"><div class=\"bp-cab\"><span>\(esc(L("pp_tit")))</span><span>\(pp) %</span></div><p>\(esc(L("pp_txt")))</p>"
             + (ppMeta > 0 ? "<span class=\"bl-barra\"><i style=\"width:\(f(min(1, ppHecho / ppMeta) * 100))%\"></i></span><small>\(esc(L("pp_dato", Plata.texto((tot["ing"] ?? 0).rounded()), Plata.texto(ppHecho.rounded()), String(format: "%.1f", ppHecho / max(1, tot["ing"] ?? 1) * 100)))) \(esc(ppHecho >= ppMeta ? L("pp_meta_ok", pp, Plata.texto(ppMeta.rounded())) : L("pp_meta_falta", pp, Plata.texto(ppMeta.rounded()), Plata.texto((ppMeta - ppHecho).rounded()))))</small>" : "") + "</div>"
