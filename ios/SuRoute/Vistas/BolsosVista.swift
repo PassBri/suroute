@@ -256,6 +256,7 @@ private struct BolsilloFila: View {
 private struct GastosDelAnio: View {
     @State private var abierta = ""
     @State private var mover: Mover?
+    @State private var editando: Bolsos.Anual?
     @State private var version = 0
     struct Mover: Identifiable { let x: Bolsos.Anual; let pagar: Bool; var id: String { x.id + (pagar ? "p" : "a") } }
     private func entero(_ v: Double) -> String { Plata.texto(v.rounded(.up)) }
@@ -295,6 +296,7 @@ private struct GastosDelAnio: View {
         .id(version)
         .padding(12)
         .background(Tema.oro.opacity(0.07), in: RoundedRectangle(cornerRadius: 12))
+        .sheet(item: $editando) { x in EditarReservaVista(x: x) { editando = nil; version += 1 } }
         .sheet(item: $mover) { m in
             DialogoReserva(x: m.x, pagar: m.pagar) { monto in Reserva.anotar(m.x, monto, pagar: m.pagar); mover = nil; version += 1 }
                 .presentationDetents([.medium])
@@ -327,6 +329,8 @@ private struct GastosDelAnio: View {
                     Text(L("pv_cat_" + c.k) + " · " + cuando).font(.caption).foregroundStyle(Tema.tintaSuave)
                 }
                 Spacer()
+                Button { editando = x } label: { Image(systemName: "pencil").frame(width: 44, height: 44) }
+                    .buttonStyle(.plain).foregroundStyle(Tema.tintaSuave).accessibilityLabel(L("pv_editar_t", x.n))
                 Button { withAnimation { Bolsos.guardarAnuales(l.filter { $0.id != x.id }); version += 1 } } label: { Image(systemName: "trash").frame(width: 44, height: 44) }
                     .buttonStyle(.plain).foregroundStyle(Tema.tintaSuave).accessibilityLabel(L("bo_anu_quitar"))
             }
@@ -359,6 +363,8 @@ struct ReservaOpciones: View {
                     let n = L("pv_c_\(c.k)_\(i)")
                     if !l.contains(where: { $0.n.lowercased() == n.lowercased() }) { Label(n, systemImage: "plus").tag("pvn:\(c.k)|\(i)") }
                 }
+                // Otro de la misma categoría (por ejemplo, el SOAT de un segundo carro o de la moto)
+                Label(L("pv_otro", L("pv_cat_" + c.k).lowercased()), systemImage: "plus").tag("pvn:\(c.k)|-1")
             }
         }
     }
@@ -369,7 +375,8 @@ struct ReservaNuevaVista: View {
     let kn: String
     let listo: (Bolsos.Anual?) -> Void
     var body: some View {
-        let k = String(kn.split(separator: "|").first ?? ""), i = Int(kn.split(separator: "|").last ?? "") ?? 0, c = Reserva.cat(k), n = L("pv_c_\(c.k)_\(i)")
+        let k = String(kn.split(separator: "|").first ?? ""), i = Int(kn.split(separator: "|").last ?? "") ?? 0, c = Reserva.cat(k)
+        let n = i >= 0 ? L("pv_c_\(c.k)_\(i)") : ""
         NavigationStack {
             ScrollView {
                 FormReserva(c: c, cancelar: { listo(nil) }, nombre0: n, cada0: c.cadas.indices.contains(i) ? c.cadas[i] : nil) { x in
@@ -377,9 +384,29 @@ struct ReservaNuevaVista: View {
                 }
                 .padding()
             }
-            .navigationTitle(n).navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(n.isEmpty ? L("pv_cat_" + c.k) : n).navigationBarTitleDisplayMode(.inline)
         }
         .presentationDetents([.medium, .large])
+    }
+}
+
+/// Una línea que explica la cuota del gasto de la reserva elegido al anotar, con «Editar» a la mano (igual que la web y Android).
+struct InfoReservaVista: View {
+    let x: Bolsos.Anual
+    let editar: () -> Void
+    var body: some View {
+        HStack(alignment: .center, spacing: 8) {
+            Image(systemName: "info.circle").foregroundStyle(Tema.burdeos)
+            Text(texto).font(.footnote).foregroundStyle(Tema.tinta).frame(maxWidth: .infinity, alignment: .leading)
+            Button(L("pv_editar"), action: editar).buttonStyle(.borderless).font(.footnote.weight(.semibold))
+        }
+    }
+    private var texto: String {
+        let a = Plata.texto(x.m), b = Plata.texto(x.apartado)
+        guard let f = Reserva.falta(x) else { return L("pv_info_sin", x.n, a, b) }
+        if f == 0 { return L("pv_info_mes", x.n, a, b) }
+        let nm = Fecha.nombreMes(Reserva.mesPago(x) ?? x.mes).lowercased()
+        return L("pv_info", x.n, a, b, nm, Plata.texto(Reserva.mensual(x).rounded(.up)), f + 1)
     }
 }
 
@@ -389,6 +416,7 @@ private struct FormReserva: View {
     let cancelar: () -> Void
     var nombre0: String = ""
     var cada0: Int? = nil
+    var x0: Bolsos.Anual? = nil   // si viene, se edita ese gasto
     let listo: (Bolsos.Anual) -> Void
     @State private var nombre = ""
     @State private var valor = ""
@@ -398,7 +426,7 @@ private struct FormReserva: View {
     @State private var ap = ""
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if nombre0.isEmpty { ScrollView(.horizontal, showsIndicators: false) {
+            if nombre0.isEmpty && x0 == nil { ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
                     ForEach(Array(c.cadas.enumerated()), id: \.offset) { i, k in
                         let n = L("pv_c_\(c.k)_\(i)")
@@ -406,7 +434,7 @@ private struct FormReserva: View {
                     }
                 }
             } }
-            TextField(L("pv_que"), text: $nombre).textFieldStyle(.roundedBorder)
+            TextField(L("pv_que"), text: $nombre, prompt: Text(L("pv_ej"))).textFieldStyle(.roundedBorder)
             TextField(L(c.k == "imprevistos" ? "pv_valor_meta" : "pv_valor"), text: $valor).keyboardType(.decimalPad).textFieldStyle(.roundedBorder)
             HStack {
                 Picker(L("pv_cada"), selection: $cada) { ForEach(Reserva.cadas, id: \.self) { Text(L("pv_cada_\($0)")).tag($0) } }.pickerStyle(.menu)
@@ -419,22 +447,67 @@ private struct FormReserva: View {
                 TextField(L("pv_llevo"), text: $llevo).keyboardType(.decimalPad).textFieldStyle(.roundedBorder)
                 TextField(L("pv_ap"), text: $ap).keyboardType(.decimalPad).textFieldStyle(.roundedBorder)
             }
+            if let b = borrador {
+                // Cuánto toca apartar, en vivo: si el pago es este mes toca todo; cambiando el mes queda repartido
+                Text(vista(b)).font(.subheadline).foregroundStyle(Tema.tinta).padding(10).frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Tema.oro.opacity(0.16), in: RoundedRectangle(cornerRadius: 10))
+            }
             HStack {
                 Spacer()
                 Button(L("pv_cancelar"), action: cancelar).buttonStyle(.bordered)
                 Button {
-                    let n = nombre.trimmingCharacters(in: .whitespaces), m = Plata.leer(valor)
-                    guard !n.isEmpty, m > 0 else { return }
-                    listo(Bolsos.Anual(id: "a" + String(Int(Date().timeIntervalSince1970 * 1000)), n: String(n.prefix(40)), m: (m * 100).rounded() / 100, mes: mes,
-                                       ca: c.k, cada: cada, ah: min(m, abs(Plata.leer(llevo))), ap: abs(Plata.leer(ap))))
-                } label: { Label(L("pv_agregar"), systemImage: "plus") }
+                    guard let b = borrador, !b.n.isEmpty else { return }
+                    listo(b)
+                } label: { Label(L(x0 == nil ? "pv_agregar" : "pv_guardar"), systemImage: x0 == nil ? "plus" : "checkmark") }
                     .buttonStyle(.borderedProminent).foregroundStyle(Tema.sobreColor)
                     .disabled(nombre.trimmingCharacters(in: .whitespaces).isEmpty || Plata.leer(valor) <= 0)
             }
         }
         .padding(10)
         .background(Tema.hoja, in: RoundedRectangle(cornerRadius: 12))
-        .onAppear { cada = cada0 ?? c.cadas.first ?? 12; if !nombre0.isEmpty { nombre = nombre0 } }
+        .onAppear {
+            cada = cada0 ?? c.cadas.first ?? 12; if !nombre0.isEmpty { nombre = nombre0 }
+            if let x = x0 {
+                func num(_ v: Double) -> String { v <= 0 ? "" : (v.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(v)) : String(v)) }
+                nombre = x.n; valor = num(x.m); cada = x.cadaM; mes = x.mes; llevo = num(x.apartado); ap = num(x.ap ?? 0)
+            }
+        }
+    }
+
+    /// El gasto como quedaría con lo escrito (nil si falta el valor).
+    private var borrador: Bolsos.Anual? {
+        let m = Plata.leer(valor); guard m > 0 else { return nil }
+        let ah = min(m, abs(Plata.leer(llevo)))
+        var b = x0 ?? Bolsos.Anual(id: "a" + String(Int(Date().timeIntervalSince1970 * 1000)), n: "", m: 0, mes: mes)
+        b.n = String(nombre.trimmingCharacters(in: .whitespaces).prefix(40)); b.m = (m * 100).rounded() / 100; b.mes = mes; b.ca = c.k; b.cada = cada
+        if x0 != nil && x0?.apartado != ah { b.mm = nil; b.mv = nil }
+        b.ah = ah; b.ap = abs(Plata.leer(ap))
+        return b
+    }
+    private func vista(_ b: Bolsos.Anual) -> String {
+        let mens = Plata.texto(Reserva.mensual(b).rounded(.up))
+        if b.apartado >= b.m { return L("pv_v_ok") }
+        guard let f = Reserva.falta(b) else { return L("pv_v_sin", mens, Plata.texto(b.m)) }
+        if f == 0 { return L("pv_v_mes", Plata.texto(max(0, b.m - b.apartado))) }
+        return L("pv_v_rep", mens, f + 1, Fecha.nombreMes(Reserva.mesPago(b) ?? b.mes).lowercased())
+    }
+}
+
+/// Editar un gasto de la Reserva del año (valor, cada cuánto, mes del próximo pago, lo apartado y el aporte fijo), con la cuota en vivo.
+struct EditarReservaVista: View {
+    let x: Bolsos.Anual
+    let listo: () -> Void
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                FormReserva(c: Reserva.cat(x.ca ?? ""), cancelar: listo, x0: x) { y in
+                    Bolsos.guardarAnuales(Bolsos.anuales().map { $0.id == y.id ? y : $0 }); listo()
+                }
+                .padding()
+            }
+            .navigationTitle(L("pv_editar_t", x.n)).navigationBarTitleDisplayMode(.inline)
+        }
+        .presentationDetents([.medium, .large])
     }
 }
 

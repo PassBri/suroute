@@ -4894,4 +4894,17 @@
     <string name="pa_no">Ahora no</string>
     <string name="pa_ok">Te pagaste primero: %1$s. No se trata de cuánto ganas, sino de cuánto te quedas.</string>
     <string name="pa_mov">Págate primero</string>
+    <string name="pv_editar">Editar</string>
+    <string name="pv_editar_t">Editar %1$s</string>
+    <string name="pv_guardar">Guardar</string>
+    <string name="pv_otro">Otro (%1$s)…</string>
+    <string name="pv_ej">Por ejemplo: SOAT del carro</string>
+    <string name="pv_info_mes">%1$s: cuesta %2$s, llevas %3$s · se paga este mes: por eso toca todo ahora.</string>
+    <string name="pv_info">%1$s: cuesta %2$s, llevas %3$s · se paga en %4$s · %5$s al mes durante %6$d meses.</string>
+    <string name="pv_info_sin">%1$s: cuesta %2$s, llevas %3$s · sin fecha.</string>
+    <string name="pv_v_mes">Se paga este mes: toca tener %1$s ya. Si lo pagas más adelante, cambia el mes del próximo pago y queda repartido.</string>
+    <string name="pv_v_rep">Aparta %1$s al mes durante %2$d meses (hasta %3$s).</string>
+    <string name="pv_v_sin">Aparta %1$s al mes hasta tener %2$s.</string>
+    <string name="pv_v_ok">Ya está completo.</string>
+    <string name="pv_guardado">%1$s: guardado · aparta %2$s este mes</string>
 </resources>

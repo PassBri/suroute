@@ -4885,4 +4885,17 @@
     <string name="pa_no">Not now</string>
     <string name="pa_ok">You paid yourself first: %1$s. It\'s not about how much you earn, it\'s about how much you keep.</string>
     <string name="pa_mov">Pay yourself first</string>
+    <string name="pv_editar">Edit</string>
+    <string name="pv_editar_t">Edit %1$s</string>
+    <string name="pv_guardar">Save</string>
+    <string name="pv_otro">Other (%1$s)…</string>
+    <string name="pv_ej">For example: car insurance</string>
+    <string name="pv_info_mes">%1$s: costs %2$s, you have %3$s · due this month, so it\'s all needed now.</string>
+    <string name="pv_info">%1$s: costs %2$s, you have %3$s · due in %4$s · %5$s a month for %6$d months.</string>
+    <string name="pv_info_sin">%1$s: costs %2$s, you have %3$s · no date.</string>
+    <string name="pv_v_mes">Due this month: you need %1$s now. If you\'ll pay it later, change the month of the next payment and it gets spread out.</string>
+    <string name="pv_v_rep">Set aside %1$s a month for %2$d months (until %3$s).</string>
+    <string name="pv_v_sin">Set aside %1$s a month until you have %2$s.</string>
+    <string name="pv_v_ok">It\'s complete.</string>
+    <string name="pv_guardado">%1$s: saved · set aside %2$s this month</string>
 </resources>

@@ -4885,4 +4885,17 @@
     <string name="pa_no">अभी नहीं</string>
     <string name="pa_ok">आपने पहले खुद को भुगतान किया: %1$s। बात यह नहीं कि कितना कमाते हैं, बल्कि कितना बचाते हैं।</string>
     <string name="pa_mov">पहले खुद को भुगतान करें</string>
+    <string name="pv_editar">संपादित करें</string>
+    <string name="pv_editar_t">%1$s संपादित करें</string>
+    <string name="pv_guardar">सहेजें</string>
+    <string name="pv_otro">अन्य (%1$s)…</string>
+    <string name="pv_ej">उदाहरण: कार का बीमा</string>
+    <string name="pv_info_mes">%1$s: लागत %2$s, आपके पास %3$s · इस महीने भुगतान, इसलिए अभी पूरा चाहिए।</string>
+    <string name="pv_info">%1$s: लागत %2$s, आपके पास %3$s · %4$s में भुगतान · %6$d महीने तक हर महीने %5$s।</string>
+    <string name="pv_info_sin">%1$s: लागत %2$s, आपके पास %3$s · बिना तारीख।</string>
+    <string name="pv_v_mes">इस महीने भुगतान: अभी %1$s चाहिए। बाद में चुकाएँगे तो अगले भुगतान का महीना बदलें, राशि बँट जाएगी।</string>
+    <string name="pv_v_rep">%2$d महीने तक हर महीने %1$s अलग रखें (%3$s तक)।</string>
+    <string name="pv_v_sin">%2$s होने तक हर महीने %1$s अलग रखें।</string>
+    <string name="pv_v_ok">पूरा हो गया।</string>
+    <string name="pv_guardado">%1$s: सहेजा गया · इस महीने %2$s अलग रखें</string>
 </resources>

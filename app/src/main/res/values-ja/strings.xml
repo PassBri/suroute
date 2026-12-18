@@ -4885,4 +4885,17 @@
     <string name="pa_no">今はしない</string>
     <string name="pa_ok">まず自分に払いました：%1$s。大事なのは稼ぐ額ではなく、残す額です。</string>
     <string name="pa_mov">まず自分に払う</string>
+    <string name="pv_editar">編集</string>
+    <string name="pv_editar_t">%1$sを編集</string>
+    <string name="pv_guardar">保存</string>
+    <string name="pv_otro">その他（%1$s）…</string>
+    <string name="pv_ej">例：自動車保険</string>
+    <string name="pv_info_mes">%1$s：%2$s、取り分け済み %3$s · 今月支払いなので今すべて必要です。</string>
+    <string name="pv_info">%1$s：%2$s、取り分け済み %3$s · %4$sに支払い · 毎月 %5$s を %6$dか月。</string>
+    <string name="pv_info_sin">%1$s：%2$s、取り分け済み %3$s · 日付なし。</string>
+    <string name="pv_v_mes">今月支払い：今すぐ %1$s 必要です。後で払うなら次の支払い月を変えると分割されます。</string>
+    <string name="pv_v_rep">毎月 %1$s を %2$dか月取り分け（%3$sまで）。</string>
+    <string name="pv_v_sin">%2$s になるまで毎月 %1$s 取り分け。</string>
+    <string name="pv_v_ok">完了しています。</string>
+    <string name="pv_guardado">%1$s：保存しました · 今月 %2$s 取り分け</string>
 </resources>

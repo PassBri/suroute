@@ -196,7 +196,8 @@ struct DiaFin: View {
     @State private var anotado = 0
     @State private var repite = false
     @State private var meta = ""
-    @State private var nuevoPv = ""   // un gasto común de la Reserva del año por prever ("categoría|n")
+    @State private var nuevoPv = ""
+    @State private var editandoPv: Bolsos.Anual?   // un gasto común de la Reserva del año por prever ("categoría|n")
     @State private var deuda = ""
     @State private var creandoCat = false
     @State private var nuevaCat = ""
@@ -243,6 +244,9 @@ struct DiaFin: View {
                     if n == "__nueva" { cat = o; nuevaCat = "" ; creandoCat = true }
                     else if n.hasPrefix("pvn:") { cat = o; nuevoPv = String(n.dropFirst(4)) }
                     else if n.hasPrefix("pv:"), let x = Bolsos.anuales().first(where: { $0.id == n.dropFirst(3) }) { llenarReserva(x) }
+                }
+                if tipo == .aho, cat.hasPrefix("pv:"), let x = Bolsos.anuales().first(where: { $0.id == cat.dropFirst(3) }) {
+                    InfoReservaVista(x: x) { editandoPv = x }
                 }
                 // Los conceptos que ya se usaron en este bolsillo, en un menú junto al campo (sin botones que carguen la pantalla)
                 let sug = Bolsos.conceptos(tipo, cat)
@@ -344,6 +348,9 @@ struct DiaFin: View {
         .navigationTitle(Fecha.de(fecha).map { $0.formatted(.dateTime.weekday(.abbreviated).day().month(.wide)) } ?? fecha)
         .navigationBarTitleDisplayMode(.inline)
         .sensoryFeedback(.success, trigger: anotado)
+        .sheet(item: $editandoPv) { x in
+            EditarReservaVista(x: x) { editandoPv = nil; if let y = Bolsos.anuales().first(where: { $0.id == x.id }) { monto = ""; llenarReserva(y) } }
+        }
         .sheet(isPresented: Binding(get: { !nuevoPv.isEmpty }, set: { if !$0 { nuevoPv = "" } })) {
             ReservaNuevaVista(kn: nuevoPv) { x in
                 nuevoPv = ""

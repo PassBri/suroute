@@ -91,6 +91,8 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -560,6 +562,7 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
         val y = com.rutaalacima.app.domain.model.Reserva.mover(x, monto, pagar)
         poner("fin#anuales", Cuentas.escribirAnuales(libro.value.anuales.map { if (it.id == x.id) y else it }))
     }
+    fun editarAnual(x: Cuentas.Anual) = poner("fin#anuales", Cuentas.escribirAnuales(libro.value.anuales.map { if (it.id == x.id) x else it }))
     fun quitarAnual(id: String) = poner("fin#anuales", Cuentas.escribirAnuales(libro.value.anuales.filter { it.id != id }))
     fun volverAnual(x: Cuentas.Anual) = poner("fin#anuales", Cuentas.escribirAnuales(libro.value.anuales + x))
     fun recuperarBolsillos(t: Tipo, solo: String? = null) {
@@ -1560,6 +1563,20 @@ private fun LazyListScope.mes(ym: YearMonth, libro: Libro, plata: (Double) -> St
     item(key = "cats") { CategoriasCard(t, plata, EscalaReg.MES, ym.atDay(1), ir) }
 }
 
+/** Una línea que explica la cuota del gasto de la reserva elegido, con «Editar» a la mano (igual que la web). */
+@Composable
+private fun InfoReserva(x: Cuentas.Anual, plata: (Double) -> String, onEditar: () -> Unit) {
+    val R_ = com.rutaalacima.app.domain.model.Reserva; val f = R_.falta(x)
+    val nm = R_.mesPago(x)?.let { java.time.Month.of(it).getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, java.util.Locale.getDefault()) } ?: ""
+    val t = when (f) { null -> stringResource(R.string.pv_info_sin, x.n, plata(x.m), plata(x.ah)); 0 -> stringResource(R.string.pv_info_mes, x.n, plata(x.m), plata(x.ah))
+        else -> stringResource(R.string.pv_info, x.n, plata(x.m), plata(x.ah), nm, plata(kotlin.math.ceil(R_.mensual(x))), f + 1) }
+    Row(Modifier.fillMaxWidth().padding(top = 10.dp).clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.tertiaryContainer).padding(start = 10.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Text(t, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onTertiaryContainer, modifier = Modifier.weight(1f).padding(vertical = 8.dp))
+        TextButton(onClick = onEditar) { Icon(Icons.Filled.Edit, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text(stringResource(R.string.pv_editar)) }
+    }
+}
+
 /**
  * «Págate primero» en el momento en que entra la plata (George S. Clason, «El hombre más rico de Babilonia»): de cada diez
  * monedas, una es tuya. Cuánto apartar (tu %), en qué bolsillo de ahorro, y con un toque queda anotado ese mismo día.
@@ -1705,7 +1722,8 @@ private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo,
     var cat by rememberSaveable(tipo) { mutableStateOf(Cuentas.CATEGORIAS.getValue(tipo).first().first) }
     var nota by rememberSaveable { mutableStateOf("") }
     var nuevoPv by rememberSaveable { mutableStateOf("") }
-    var pendientePv by remember { mutableStateOf("") }   // el gasto recién previsto: se elige cuando ya está en el libro
+    var pendientePv by remember { mutableStateOf("") }
+    var editandoPv by remember { mutableStateOf<Cuentas.Anual?>(null) }   // el gasto recién previsto: se elige cuando ya está en el libro
     var error by remember { mutableStateOf(false) }
     val ctx = LocalContext.current
     // Desde el widget: el tipo ya elegido y el teclado en el monto
@@ -1788,6 +1806,11 @@ private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo,
         if (repite) Text(stringResource(R.string.cu_repite_dia, dia) + " · " + stringResource(R.string.cu_repite_ej),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp, start = 4.dp))
         val vmN = LocalCuentas.current
+        if (tipo == Tipo.AHO && cat.startsWith("pv:") && vmN != null) {
+            val libroI by vmN.libro.collectAsState()
+            libroI.anuales.firstOrNull { it.id == cat.removePrefix("pv:") }?.let { x -> InfoReserva(x, plata) { editandoPv = x } }
+        }
+        editandoPv?.let { x -> if (vmN != null) EditarReservaDialogo(x, plata, vmN) { editandoPv = null } }
         androidx.compose.runtime.LaunchedEffect(pendientePv) {
             if (pendientePv.isEmpty() || vmN == null) return@LaunchedEffect
             // Espera a que el gasto recién previsto esté en el libro y llena el monto que toca este mes
@@ -1843,6 +1866,9 @@ private fun SelectorCategoria(tipo: Tipo, actual: String, modifier: Modifier = M
                         if (libroC.anuales.none { it.n.equals(n, ignoreCase = true) }) DropdownMenuItem(text = { Text(n) }, onClick = { onElegir("pvn:${c.k}|$i"); abierto = false },
                             leadingIcon = { Icon(Icons.Filled.Add, null, Modifier.size(20.dp)) })
                     }
+                    // Otro de la misma categoría (por ejemplo, el SOAT de un segundo carro o de la moto)
+                    DropdownMenuItem(text = { Text(stringResource(R.string.pv_otro, txt("pv_cat_${c.k}").lowercase())) }, onClick = { onElegir("pvn:${c.k}|-1"); abierto = false },
+                        leadingIcon = { Icon(Icons.Filled.Add, null, Modifier.size(20.dp)) })
                 }
             }
         }

@@ -4885,4 +4885,17 @@
     <string name="pa_no">Agora não</string>
     <string name="pa_ok">Você se pagou primeiro: %1$s. Não é quanto você ganha, é quanto você guarda.</string>
     <string name="pa_mov">Pague-se primeiro</string>
+    <string name="pv_editar">Editar</string>
+    <string name="pv_editar_t">Editar %1$s</string>
+    <string name="pv_guardar">Salvar</string>
+    <string name="pv_otro">Outro (%1$s)…</string>
+    <string name="pv_ej">Por exemplo: seguro do carro</string>
+    <string name="pv_info_mes">%1$s: custa %2$s, você tem %3$s · vence este mês: por isso precisa de tudo agora.</string>
+    <string name="pv_info">%1$s: custa %2$s, você tem %3$s · vence em %4$s · %5$s por mês durante %6$d meses.</string>
+    <string name="pv_info_sin">%1$s: custa %2$s, você tem %3$s · sem data.</string>
+    <string name="pv_v_mes">Vence este mês: precisa ter %1$s já. Se for pagar depois, mude o mês do próximo pagamento e fica dividido.</string>
+    <string name="pv_v_rep">Separe %1$s por mês durante %2$d meses (até %3$s).</string>
+    <string name="pv_v_sin">Separe %1$s por mês até ter %2$s.</string>
+    <string name="pv_v_ok">Já está completo.</string>
+    <string name="pv_guardado">%1$s: salvo · separe %2$s este mês</string>
 </resources>

@@ -4887,4 +4887,17 @@
     <string name="pa_no">Не сейчас</string>
     <string name="pa_ok">Вы заплатили себе первым: %1$s. Важно не сколько вы зарабатываете, а сколько оставляете.</string>
     <string name="pa_mov">Заплати себе первым</string>
+    <string name="pv_editar">Изменить</string>
+    <string name="pv_editar_t">Изменить %1$s</string>
+    <string name="pv_guardar">Сохранить</string>
+    <string name="pv_otro">Другое (%1$s)…</string>
+    <string name="pv_ej">Например: страховка машины</string>
+    <string name="pv_info_mes">%1$s: стоит %2$s, отложено %3$s · оплата в этом месяце, поэтому нужна вся сумма сейчас.</string>
+    <string name="pv_info">%1$s: стоит %2$s, отложено %3$s · оплата в %4$s · по %5$s в месяц, месяцев: %6$d.</string>
+    <string name="pv_info_sin">%1$s: стоит %2$s, отложено %3$s · без даты.</string>
+    <string name="pv_v_mes">Оплата в этом месяце: нужно %1$s уже сейчас. Если заплатите позже, измените месяц следующей оплаты — и сумма распределится.</string>
+    <string name="pv_v_rep">Откладывайте %1$s в месяц, месяцев: %2$d (до: %3$s).</string>
+    <string name="pv_v_sin">Откладывайте %1$s в месяц, пока не будет %2$s.</string>
+    <string name="pv_v_ok">Собрано.</string>
+    <string name="pv_guardado">%1$s: сохранено · отложите %2$s в этом месяце</string>
 </resources>

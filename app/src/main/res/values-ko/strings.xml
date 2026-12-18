@@ -4885,4 +4885,17 @@
     <string name="pa_no">나중에</string>
     <string name="pa_ok">먼저 나에게 지불했어요: %1$s. 얼마 버는지가 아니라 얼마 남기는지가 중요해요.</string>
     <string name="pa_mov">나에게 먼저 지불하기</string>
+    <string name="pv_editar">수정</string>
+    <string name="pv_editar_t">%1$s 수정</string>
+    <string name="pv_guardar">저장</string>
+    <string name="pv_otro">기타(%1$s)…</string>
+    <string name="pv_ej">예: 자동차 보험</string>
+    <string name="pv_info_mes">%1$s: 비용 %2$s, 모은 금액 %3$s · 이번 달 납부라서 지금 전부 필요해요.</string>
+    <string name="pv_info">%1$s: 비용 %2$s, 모은 금액 %3$s · %4$s 납부 · 매달 %5$s씩 %6$d개월.</string>
+    <string name="pv_info_sin">%1$s: 비용 %2$s, 모은 금액 %3$s · 날짜 없음.</string>
+    <string name="pv_v_mes">이번 달 납부: 지금 %1$s 필요해요. 나중에 낼 거라면 다음 납부 월을 바꾸면 나눠져요.</string>
+    <string name="pv_v_rep">매달 %1$s씩 %2$d개월 떼어 두기(%3$s까지).</string>
+    <string name="pv_v_sin">%2$s 될 때까지 매달 %1$s 떼어 두기.</string>
+    <string name="pv_v_ok">완료됐어요.</string>
+    <string name="pv_guardado">%1$s: 저장됨 · 이번 달 %2$s 떼어 두기</string>
 </resources>

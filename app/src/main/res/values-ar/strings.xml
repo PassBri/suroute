@@ -4889,4 +4889,17 @@
     <string name="pa_no">ليس الآن</string>
     <string name="pa_ok">دفعت لنفسك أولاً: %1$s. ليست المسألة كم تكسب، بل كم تحتفظ.</string>
     <string name="pa_mov">ادفع لنفسك أولاً</string>
+    <string name="pv_editar">تعديل</string>
+    <string name="pv_editar_t">تعديل %1$s</string>
+    <string name="pv_guardar">حفظ</string>
+    <string name="pv_otro">آخر (%1$s)…</string>
+    <string name="pv_ej">مثلاً: تأمين السيارة</string>
+    <string name="pv_info_mes">%1$s: يكلّف %2$s، لديك %3$s · يُدفع هذا الشهر، لذلك يلزم المبلغ كله الآن.</string>
+    <string name="pv_info">%1$s: يكلّف %2$s، لديك %3$s · يُدفع في %4$s · %5$s شهرياً لمدة %6$d أشهر.</string>
+    <string name="pv_info_sin">%1$s: يكلّف %2$s، لديك %3$s · بلا تاريخ.</string>
+    <string name="pv_v_mes">يُدفع هذا الشهر: تحتاج %1$s الآن. إن كنت ستدفعه لاحقاً فغيّر شهر الدفعة القادمة ليتوزّع.</string>
+    <string name="pv_v_rep">ادّخر %1$s شهرياً لمدة %2$d أشهر (حتى %3$s).</string>
+    <string name="pv_v_sin">ادّخر %1$s شهرياً حتى يصبح لديك %2$s.</string>
+    <string name="pv_v_ok">مكتمل.</string>
+    <string name="pv_guardado">%1$s: حُفظ · ادّخر %2$s هذا الشهر</string>
 </resources>

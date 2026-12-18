@@ -4885,4 +4885,17 @@
     <string name="pa_no">暂不</string>
     <string name="pa_ok">你先付给了自己：%1$s。重要的不是赚多少，而是留下多少。</string>
     <string name="pa_mov">先付给自己</string>
+    <string name="pv_editar">编辑</string>
+    <string name="pv_editar_t">编辑 %1$s</string>
+    <string name="pv_guardar">保存</string>
+    <string name="pv_otro">其他（%1$s）…</string>
+    <string name="pv_ej">例如：汽车保险</string>
+    <string name="pv_info_mes">%1$s：费用 %2$s，已存 %3$s · 本月到期，所以现在就需要全部。</string>
+    <string name="pv_info">%1$s：费用 %2$s，已存 %3$s · %4$s到期 · 每月 %5$s，共 %6$d 个月。</string>
+    <string name="pv_info_sin">%1$s：费用 %2$s，已存 %3$s · 无日期。</string>
+    <string name="pv_v_mes">本月到期：现在就需要 %1$s。如果以后才付，改一下下次付款月份就能分摊。</string>
+    <string name="pv_v_rep">每月存 %1$s，共 %2$d 个月（到%3$s）。</string>
+    <string name="pv_v_sin">每月存 %1$s，直到存够 %2$s。</string>
+    <string name="pv_v_ok">已存满。</string>
+    <string name="pv_guardado">%1$s：已保存 · 本月存 %2$s</string>
 </resources>

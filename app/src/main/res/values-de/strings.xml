@@ -4885,4 +4885,17 @@
     <string name="pa_no">Jetzt nicht</string>
     <string name="pa_ok">Du hast dich zuerst bezahlt: %1$s. Es zählt nicht, wie viel du verdienst, sondern wie viel du behältst.</string>
     <string name="pa_mov">Bezahl dich zuerst</string>
+    <string name="pv_editar">Bearbeiten</string>
+    <string name="pv_editar_t">%1$s bearbeiten</string>
+    <string name="pv_guardar">Speichern</string>
+    <string name="pv_otro">Andere (%1$s)…</string>
+    <string name="pv_ej">Zum Beispiel: Kfz-Versicherung</string>
+    <string name="pv_info_mes">%1$s: kostet %2$s, du hast %3$s · diesen Monat fällig, darum wird jetzt alles gebraucht.</string>
+    <string name="pv_info">%1$s: kostet %2$s, du hast %3$s · fällig im %4$s · %5$s im Monat für %6$d Monate.</string>
+    <string name="pv_info_sin">%1$s: kostet %2$s, du hast %3$s · ohne Datum.</string>
+    <string name="pv_v_mes">Diesen Monat fällig: du brauchst %1$s jetzt. Zahlst du später, ändere den Monat der nächsten Zahlung, dann wird es verteilt.</string>
+    <string name="pv_v_rep">Leg %1$s im Monat für %2$d Monate zurück (bis %3$s).</string>
+    <string name="pv_v_sin">Leg %1$s im Monat zurück, bis du %2$s hast.</string>
+    <string name="pv_v_ok">Vollständig.</string>
+    <string name="pv_guardado">%1$s: gespeichert · leg diesen Monat %2$s zurück</string>
 </resources>
