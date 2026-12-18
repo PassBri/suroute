@@ -539,6 +539,8 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
         poner("fin#quitados", Cuentas.escribirQuitados(m))
     }
     fun ponerPagate(p: Int) = poner("fin#pagate", p.toString())
+    /** El bolsillo de ahorro donde va «Págate primero» al entrar la plata (el mismo que la web y el iPhone). */
+    fun ponerPagateDestino(c: String) = poner("fin#pagate-destino", c)
     fun alternarFijo(k: String, fijo: Boolean) { val l = libro.value.fijosBol; poner("fin#fijosbol", kotlinx.serialization.json.Json.encodeToString(kotlinx.serialization.serializer<List<String>>(), (if (fijo) l + k else l - k).toList())) }
     private fun guardarEstilos(m: Map<String, Map<String, String>>) = poner("fin#estilos", if (m.isEmpty()) "" else
         kotlinx.serialization.json.Json.encodeToString(kotlinx.serialization.serializer<Map<String, Map<String, String>>>(), m))
@@ -1558,6 +1560,38 @@ private fun LazyListScope.mes(ym: YearMonth, libro: Libro, plata: (Double) -> St
     item(key = "cats") { CategoriasCard(t, plata, EscalaReg.MES, ym.atDay(1), ir) }
 }
 
+/**
+ * «Págate primero» en el momento en que entra la plata (George S. Clason, «El hombre más rico de Babilonia»): de cada diez
+ * monedas, una es tuya. Cuánto apartar (tu %), en qué bolsillo de ahorro, y con un toque queda anotado ese mismo día.
+ */
+@Composable
+private fun PagateAhora(ingreso: Double, libro: Libro, plata: (Double) -> String, onApartar: (Double, String) -> Unit, onNo: () -> Unit) {
+    val p = libro.pctPagate; val aparta = Math.round(ingreso * p / 100.0).toDouble(); if (aparta <= 0) return
+    val cats = Cuentas.categorias(Tipo.AHO).map { it.first }.ifEmpty { listOf("emergencia") }
+    val guardado = libro.respuestas["fin#pagate-destino"]
+    var dest by rememberSaveable { mutableStateOf(guardado?.takeIf { it in cats } ?: cats.first()) }
+    val cs = MaterialTheme.colorScheme
+    Row(Modifier.fillMaxWidth().padding(bottom = 12.dp).clip(RoundedCornerShape(14.dp)).background(cs.tertiaryContainer).padding(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Box(Modifier.size(52.dp).clip(androidx.compose.foundation.shape.CircleShape)
+            .background(androidx.compose.ui.graphics.Brush.radialGradient(listOf(androidx.compose.ui.graphics.Color(0xFFF6DE93), androidx.compose.ui.graphics.Color(0xFFC9973B)))),
+            contentAlignment = Alignment.Center) { Text("$p %", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = androidx.compose.ui.graphics.Color(0xFF3A2A08)) }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(R.string.pa_mov), style = MaterialTheme.typography.titleMedium, color = cs.onTertiaryContainer)
+            Text(stringResource(R.string.pa_txt, plata(ingreso), plata(aparta), p), style = MaterialTheme.typography.bodyMedium, color = cs.onTertiaryContainer)
+            Text(stringResource(R.string.pa_anio, plata(aparta * 12)), style = MaterialTheme.typography.bodySmall, color = cs.onTertiaryContainer.copy(alpha = .8f))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.pa_en), style = MaterialTheme.typography.labelMedium, color = cs.onTertiaryContainer)
+                SelectorCategoria(Tipo.AHO, dest, Modifier.padding(start = 8.dp).weight(1f)) { dest = it }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { onApartar(aparta, dest) }) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text(stringResource(R.string.pa_apartar, plata(aparta))) }
+                TextButton(onClick = onNo) { Text(stringResource(R.string.pa_no)) }
+            }
+        }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 private fun LazyListScope.dia(f: LocalDate, libro: Libro, plata: (Double) -> String, ir: (NivelCuentas) -> Unit, vm: CuentasViewModel, avisos: SnackbarHostState) {
     val fs = f.toString(); val movs = libro.movs(fs); val s = Cuentas.sumar(movs); val ym = YearMonth.from(f); val mesS = libro.suma("$ym-")
@@ -1565,6 +1599,12 @@ private fun LazyListScope.dia(f: LocalDate, libro: Libro, plata: (Double) -> Str
         val ctx = LocalContext.current; val alcance = androidx.compose.runtime.rememberCoroutineScope()
         val personas = Ambito.personas(ctx, libro.respuestas)
         var quien by rememberSaveable { mutableStateOf("") }
+        // Págate primero: el día que entra la plata, antes de gastar, se ofrece apartar tu parte (igual que la web e iPhone)
+        var pagate by rememberSaveable(fs) { mutableStateOf(0.0) }
+        if (pagate > 0) PagateAhora(pagate, libro, plata, onApartar = { v, dest ->
+            vm.agregar(fs, Tipo.AHO, v, dest, ctx.getString(R.string.pa_mov)); vm.ponerPagateDestino(dest); pagate = 0.0
+            alcance.launch { avisos.currentSnackbarData?.dismiss(); avisos.showSnackbar(ctx.getString(R.string.pa_ok, plata(v)), withDismissAction = true) }
+        }, onNo = { pagate = 0.0 })
         NuevoMovimiento(plata, f.dayOfMonth, sugerir = { t, c -> libro.conceptos(t, c) },
             extra = { if (personas.isNotEmpty()) QuienChips(personas, quien, Modifier.padding(top = 8.dp)) { quien = it } },
             reserva = { kn, listo -> ReservaNuevaDialogo(kn, plata, vm, listo) }) { t, m, c, n, rep, pv ->
@@ -1572,6 +1612,7 @@ private fun LazyListScope.dia(f: LocalDate, libro: Libro, plata: (Double) -> Str
             val aviso = if (t == Tipo.GAS && !rep) meAlcanza(ctx, libro, fs.take(7), c, m, libro.propias[t.codigo]?.firstOrNull { it.c == c }?.n
                 ?: ctx.resources.getIdentifier("cu_cat_gas_$c", "string", ctx.packageName).let { if (it != 0) ctx.getString(it) else c }, plata) else null
             vm.agregar(fs, t, m, c, n, rep, quien.takeIf { personas.isNotEmpty() }, pv)
+            if (t == Tipo.ING && !rep) pagate = m
             if (aviso != null) alcance.launch { avisos.currentSnackbarData?.dismiss(); avisos.showSnackbar(aviso, withDismissAction = true) }
         }
     }

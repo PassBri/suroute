@@ -4878,4 +4878,11 @@
     <string name="pv_c_imprevistos_1">Riparazioni urgenti</string>
     <string name="pv_para_cual">Per cosa è questo risparmio?</string>
     <string name="pv_comunes">Spese più comuni: toccane una per prevederla</string>
+    <string name="pa_txt">Sono entrati %1$s. Prima di spendere, metti da parte %2$s (il tuo %3$d %%) per te.</string>
+    <string name="pa_anio">Se lo fai ogni mese, in un anno avrai %1$s che se ne andavano senza accorgertene.</string>
+    <string name="pa_en">In</string>
+    <string name="pa_apartar">Metti da parte %1$s</string>
+    <string name="pa_no">Non ora</string>
+    <string name="pa_ok">Ti sei pagato per primo: %1$s. Non conta quanto guadagni, ma quanto ti tieni.</string>
+    <string name="pa_mov">Pagati per primo</string>
 </resources>

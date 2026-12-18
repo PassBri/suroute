@@ -292386,6 +292386,545 @@
     }
    }
   },
+  "pa_anio": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "إن فعلت ذلك كل شهر، سيكون لديك بعد عام %1$@ كانت تضيع دون أن تشعر."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Machst du das jeden Monat, hast du in einem Jahr %1$@, die sonst unbemerkt verschwunden wären."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Do it every month and in a year you'll have %1$@ that used to slip away unnoticed."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si lo haces cada mes, en un año tendrás %1$@ que se iban sin darte cuenta."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Faites-le chaque mois et dans un an vous aurez %1$@ qui filaient sans que vous le voyiez."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "हर महीने ऐसा करेंगे तो एक साल में %1$@ होंगे, जो बिना पता चले निकल जाते थे।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se lo fai ogni mese, in un anno avrai %1$@ che se ne andavano senza accorgertene."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "毎月続ければ、1年で気づかず消えていた %1$@ が残ります。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "매달 하면 1년 뒤 모르게 새어 나가던 %1$@가 남아요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se fizer isso todo mês, em um ano terá %1$@ que iam embora sem você perceber."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Делайте так каждый месяц — и через год у вас будет %1$@, которые раньше уходили незаметно."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "每月坚持，一年后你会多出 %1$@，原本它们会悄悄溜走。"
+     }
+    }
+   }
+  },
+  "pa_apartar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ادّخر %1$@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ zurücklegen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Set aside %1$@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apartar %1$@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mettre %1$@ de côté"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ अलग रखें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Metti da parte %1$@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ を取り分ける"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 떼어 두기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Separar %1$@"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Отложить %1$@"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "存下 %1$@"
+     }
+    }
+   }
+  },
+  "pa_en": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "في"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dans"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "में"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "入れ先"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "보관"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Em"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "В"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "存入"
+     }
+    }
+   }
+  },
+  "pa_mov": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ادفع لنفسك أولاً"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bezahl dich zuerst"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pay yourself first"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Págate primero"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Payez-vous d'abord"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "पहले खुद को भुगतान करें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pagati per primo"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "まず自分に払う"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "나에게 먼저 지불하기"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pague-se primeiro"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Заплати себе первым"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "先付给自己"
+     }
+    }
+   }
+  },
+  "pa_no": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ليس الآن"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jetzt nicht"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Not now"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ahora no"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pas maintenant"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "अभी नहीं"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Non ora"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今はしない"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "나중에"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Agora não"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Не сейчас"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "暂不"
+     }
+    }
+   }
+  },
+  "pa_ok": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "دفعت لنفسك أولاً: %1$@. ليست المسألة كم تكسب، بل كم تحتفظ."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Du hast dich zuerst bezahlt: %1$@. Es zählt nicht, wie viel du verdienst, sondern wie viel du behältst."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You paid yourself first: %1$@. It's not about how much you earn, it's about how much you keep."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Te pagaste primero: %1$@. No se trata de cuánto ganas, sino de cuánto te quedas."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vous vous êtes payé en premier : %1$@. Ce n'est pas ce que vous gagnez, c'est ce que vous gardez."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "आपने पहले खुद को भुगतान किया: %1$@। बात यह नहीं कि कितना कमाते हैं, बल्कि कितना बचाते हैं।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ti sei pagato per primo: %1$@. Non conta quanto guadagni, ma quanto ti tieni."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "まず自分に払いました：%1$@。大事なのは稼ぐ額ではなく、残す額です。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "먼저 나에게 지불했어요: %1$@. 얼마 버는지가 아니라 얼마 남기는지가 중요해요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Você se pagou primeiro: %1$@. Não é quanto você ganha, é quanto você guarda."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Вы заплатили себе первым: %1$@. Важно не сколько вы зарабатываете, а сколько оставляете."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "你先付给了自己：%1$@。重要的不是赚多少，而是留下多少。"
+     }
+    }
+   }
+  },
+  "pa_txt": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "دخل %1$@. قبل أن تنفق، ادّخر %2$@ (نسبتك %3$ld %%) لنفسك."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ sind eingegangen. Leg vor dem Ausgeben %2$@ (deine %3$ld %%) für dich zurück."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ came in. Before spending, set aside %2$@ (your %3$ld %%) for yourself."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Te entraron %1$@. Antes de gastar, aparta %2$@ (tu %3$ld %%) para ti."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ sont entrés. Avant de dépenser, mettez %2$@ de côté (vos %3$ld %%) pour vous."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ आए। खर्च करने से पहले अपने लिए %2$@ (आपका %3$ld %%) अलग रखें।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sono entrati %1$@. Prima di spendere, metti da parte %2$@ (il tuo %3$ld %%) per te."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ が入りました。使う前に %2$@（あなたの %3$ld %%）を自分のために取り分けましょう。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$@ 들어왔어요. 쓰기 전에 나를 위해 %2$@(내 %3$ld %%)를 떼어 두세요."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Entraram %1$@. Antes de gastar, separe %2$@ (seus %3$ld %%) para você."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Поступило %1$@. Прежде чем тратить, отложите %2$@ (ваши %3$ld %%) для себя."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "收入 %1$@。花钱之前，先为自己存下 %2$@（你的 %3$ld %%）。"
+     }
+    }
+   }
+  },
   "pap_agregar": {
    "extractionState": "manual",
    "localizations": {

@@ -4880,4 +4880,11 @@
     <string name="pv_c_imprevistos_1">Срочный ремонт</string>
     <string name="pv_para_cual">На что эти накопления?</string>
     <string name="pv_comunes">Самые частые расходы: нажмите, чтобы предусмотреть</string>
+    <string name="pa_txt">Поступило %1$s. Прежде чем тратить, отложите %2$s (ваши %3$d %%) для себя.</string>
+    <string name="pa_anio">Делайте так каждый месяц — и через год у вас будет %1$s, которые раньше уходили незаметно.</string>
+    <string name="pa_en">В</string>
+    <string name="pa_apartar">Отложить %1$s</string>
+    <string name="pa_no">Не сейчас</string>
+    <string name="pa_ok">Вы заплатили себе первым: %1$s. Важно не сколько вы зарабатываете, а сколько оставляете.</string>
+    <string name="pa_mov">Заплати себе первым</string>
 </resources>

@@ -4882,4 +4882,11 @@
     <string name="pv_c_imprevistos_1">إصلاحات عاجلة</string>
     <string name="pv_para_cual">لأي شيء هذا الادخار؟</string>
     <string name="pv_comunes">أكثر المصاريف شيوعاً: اضغط على واحد للتخطيط له</string>
+    <string name="pa_txt">دخل %1$s. قبل أن تنفق، ادّخر %2$s (نسبتك %3$d %%) لنفسك.</string>
+    <string name="pa_anio">إن فعلت ذلك كل شهر، سيكون لديك بعد عام %1$s كانت تضيع دون أن تشعر.</string>
+    <string name="pa_en">في</string>
+    <string name="pa_apartar">ادّخر %1$s</string>
+    <string name="pa_no">ليس الآن</string>
+    <string name="pa_ok">دفعت لنفسك أولاً: %1$s. ليست المسألة كم تكسب، بل كم تحتفظ.</string>
+    <string name="pa_mov">ادفع لنفسك أولاً</string>
 </resources>

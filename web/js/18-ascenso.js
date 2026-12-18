@@ -457,7 +457,7 @@ DET["finanzas.d"] = f => {
   const sugeridos = window.conceptosDe ? conceptosDe(tipo, estado.ascCatNueva && categorias(tipo).some(x => x[0] === estado.ascCatNueva) ? estado.ascCatNueva : categorias(tipo)[0]?.[0]) : [];
   return cab(avAsc(), `${d.getDate()} de ${MESES[m - 1]}`, mayus(d.toLocaleDateString("es", { weekday: "long" })) + ` · ${a}`, navPeriodo("d:" + sumarDias(f, -1), "d:" + sumarDias(f, 1), `${d.getDate()} ${MES_C[m - 1]} ${a}`) + ojoAsc()) + cuerpo(
     migasAsc([["Balance general", "b"], [String(a), "a:" + a], [mayus(MESES[m - 1]), "m:" + ym], [String(d.getDate()), ""]]) +
-    hoja(`<form class="asc-nuevo asc-compacto" data-form="ascMov" data-arg="${f}">
+    hoja(`${window.pagateAhoraHtml?.(f) || ""}<form class="asc-nuevo asc-compacto" data-form="ascMov" data-arg="${f}">
         <div class="seg" role="radiogroup" aria-label="Tipo de movimiento">${ASC.TIPOS.map(([k, , u]) => `<button type="button" role="radio" aria-checked="${tipo === k}" class="seg-b t-${k}" data-acc="ascTipo" data-arg="${k}"><i class="pt" aria-hidden="true"></i>${u}</button>`).join("")}</div>
         <div class="asc-fila-nueva">
           <label class="campo"><span>Monto</span><input name="monto" inputmode="decimal" autocomplete="off" placeholder="${plata(0)}" required aria-label="Monto"></label>
@@ -647,6 +647,8 @@ window.FORMULARIOS = Object.assign(window.FORMULARIOS || {}, {
     } else {
       guardarMovs(f, [...movsGuardados(f), { id: "m" + nuevoId(), t, m, c: datos.get("cat") || "otro", n: texto, ...(q ? { q } : {}), ...(pv ? { pv } : {}) }]);
       if (pv) window.reservaAbono?.(pv, m, f);
+      // Págate primero: el día que entra la plata, antes de gastar, se ofrece apartar tu parte con un toque
+      if (t === "ing" && window.pagateAhoraHtml) { estado.pagateAhora = { f, m }; setTimeout(() => { pintarDetalle(); document.querySelector('[data-acc="pagateApartar"]')?.focus(); }, 0); }
       form.reset(); toast(window.meAlcanza?.(f.slice(0, 7), t, datos.get("cat") || "otro") || `${ASC.TIPOS.find(y => y[0] === t)[2]} de ${plata(m)} anotado`); }
     setTimeout(() => document.querySelector('.asc-nuevo [name="monto"]')?.focus(), 50);
   },

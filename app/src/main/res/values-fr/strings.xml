@@ -4878,4 +4878,11 @@
     <string name="pv_c_imprevistos_1">Réparations urgentes</string>
     <string name="pv_para_cual">Pour quoi est cette épargne ?</string>
     <string name="pv_comunes">Dépenses les plus courantes : touchez-en une pour la prévoir</string>
+    <string name="pa_txt">%1$s sont entrés. Avant de dépenser, mettez %2$s de côté (vos %3$d %%) pour vous.</string>
+    <string name="pa_anio">Faites-le chaque mois et dans un an vous aurez %1$s qui filaient sans que vous le voyiez.</string>
+    <string name="pa_en">Dans</string>
+    <string name="pa_apartar">Mettre %1$s de côté</string>
+    <string name="pa_no">Pas maintenant</string>
+    <string name="pa_ok">Vous vous êtes payé en premier : %1$s. Ce n\'est pas ce que vous gagnez, c\'est ce que vous gardez.</string>
+    <string name="pa_mov">Payez-vous d\'abord</string>
 </resources>

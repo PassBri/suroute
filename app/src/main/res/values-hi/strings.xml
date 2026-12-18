@@ -4878,4 +4878,11 @@
     <string name="pv_c_imprevistos_1">ज़रूरी मरम्मत</string>
     <string name="pv_para_cual">यह बचत किसके लिए है?</string>
     <string name="pv_comunes">सबसे आम खर्च: पहले से तैयारी के लिए एक चुनें</string>
+    <string name="pa_txt">%1$s आए। खर्च करने से पहले अपने लिए %2$s (आपका %3$d %%) अलग रखें।</string>
+    <string name="pa_anio">हर महीने ऐसा करेंगे तो एक साल में %1$s होंगे, जो बिना पता चले निकल जाते थे।</string>
+    <string name="pa_en">में</string>
+    <string name="pa_apartar">%1$s अलग रखें</string>
+    <string name="pa_no">अभी नहीं</string>
+    <string name="pa_ok">आपने पहले खुद को भुगतान किया: %1$s। बात यह नहीं कि कितना कमाते हैं, बल्कि कितना बचाते हैं।</string>
+    <string name="pa_mov">पहले खुद को भुगतान करें</string>
 </resources>

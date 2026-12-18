@@ -4878,4 +4878,11 @@
     <string name="pv_c_imprevistos_1">紧急维修</string>
     <string name="pv_para_cual">这笔储蓄用于哪一项？</string>
     <string name="pv_comunes">最常见的开销：点一个提前规划</string>
+    <string name="pa_txt">收入 %1$s。花钱之前，先为自己存下 %2$s（你的 %3$d %%）。</string>
+    <string name="pa_anio">每月坚持，一年后你会多出 %1$s，原本它们会悄悄溜走。</string>
+    <string name="pa_en">存入</string>
+    <string name="pa_apartar">存下 %1$s</string>
+    <string name="pa_no">暂不</string>
+    <string name="pa_ok">你先付给了自己：%1$s。重要的不是赚多少，而是留下多少。</string>
+    <string name="pa_mov">先付给自己</string>
 </resources>

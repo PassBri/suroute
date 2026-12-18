@@ -4878,4 +4878,11 @@
     <string name="pv_c_imprevistos_1">Consertos urgentes</string>
     <string name="pv_para_cual">Para qual é esta poupança?</string>
     <string name="pv_comunes">Gastos mais comuns: toque em um para prever</string>
+    <string name="pa_txt">Entraram %1$s. Antes de gastar, separe %2$s (seus %3$d %%) para você.</string>
+    <string name="pa_anio">Se fizer isso todo mês, em um ano terá %1$s que iam embora sem você perceber.</string>
+    <string name="pa_en">Em</string>
+    <string name="pa_apartar">Separar %1$s</string>
+    <string name="pa_no">Agora não</string>
+    <string name="pa_ok">Você se pagou primeiro: %1$s. Não é quanto você ganha, é quanto você guarda.</string>
+    <string name="pa_mov">Pague-se primeiro</string>
 </resources>

@@ -203,6 +203,7 @@ struct DiaFin: View {
     @State private var esencial = true
     @State private var alcance: String?
     @State private var quien = ""   // en pareja o en familia: de quién es
+    @State private var pagate: Double = 0   // el ingreso recién anotado: Págate primero
     @FocusState private var enMonto: Bool
 
     var body: some View {
@@ -210,6 +211,10 @@ struct DiaFin: View {
         let movs = Movs.del(fecha), t = Movs.totales(fecha)
         List {
             Section { CintaFasesVista(fase: 2) }
+            if pagate > 0 {
+                // Págate primero: el día que entra la plata, antes de gastar, se ofrece apartar tu parte (igual que la web y Android)
+                Section { PagateAhoraVista(fecha: fecha, ingreso: pagate) { pagate = 0 } }
+            }
             Section {
                 Picker("", selection: $tipo) { ForEach(TipoMov.allCases) { Text($0.nombre).tag($0) } }
                     .pickerStyle(.segmented)
@@ -279,6 +284,7 @@ struct DiaFin: View {
                         let pvOk = tipo == .aho && cat.hasPrefix("pv:") ? String(cat.dropFirst(3)) : ""
                         if !pvOk.isEmpty { extra["pv"] = .texto(pvOk) }
                         Movs.agregar(fecha, t: tipo, m: m, c: cat.hasPrefix("pv") ? "reserva" : cat, n: n, extra: extra)
+                        if tipo == .ing { withAnimation(.easeOut(duration: 0.25)) { pagate = m } }
                         if !pvOk.isEmpty { Reserva.abono(pvOk, m, fecha: fecha) }
                         alcance = tipo == .gas ? Bolsos.meAlcanza(String(fecha.prefix(7)), cat) : nil   // «¿Me alcanza?»
                     }
@@ -438,6 +444,55 @@ private struct Teclado: View {
                     }
                 }
             }
+        }
+    }
+}
+
+
+/// «Págate primero» en el momento en que entra la plata (George S. Clason, «El hombre más rico de Babilonia»): de cada diez
+/// monedas, una es tuya. Cuánto apartar (tu %), en qué bolsillo de ahorro, y con un toque queda anotado ese mismo día.
+struct PagateAhoraVista: View {
+    let fecha: String
+    let ingreso: Double
+    let listo: () -> Void
+    @State private var dest = ""
+    @State private var hecho = false
+    var body: some View {
+        let p = Bolsos.pctPagate, aparta = (ingreso * Double(p) / 100).rounded()
+        let cats = TipoMov.aho.todasCategorias
+        if hecho {
+            Label(L("pa_ok", Plata.texto(aparta)), systemImage: "checkmark.circle.fill").font(.subheadline).foregroundStyle(Tema.tinta)
+                .listRowBackground(Tema.oro.opacity(0.14))
+                .task { try? await Task.sleep(nanoseconds: 4_000_000_000); listo() }
+        } else {
+        HStack(alignment: .top, spacing: 14) {
+            Text("\(p) %").font(.subheadline.weight(.bold).monospacedDigit()).foregroundStyle(Color(red: 0.23, green: 0.16, blue: 0.03))
+                .frame(width: 52, height: 52)
+                .background(RadialGradient(colors: [Color(red: 0.96, green: 0.87, blue: 0.58), Color(red: 0.79, green: 0.59, blue: 0.23)], center: .init(x: 0.35, y: 0.3), startRadius: 2, endRadius: 34), in: Circle())
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(L("pa_mov")).font(Tema.serif(.headline, .semibold)).foregroundStyle(Tema.tinta)
+                Text(L("pa_txt", Plata.texto(ingreso), Plata.texto(aparta), p)).font(.subheadline).foregroundStyle(Tema.tinta)
+                Text(L("pa_anio", Plata.texto(aparta * 12))).font(.caption).foregroundStyle(Tema.tintaSuave)
+                Picker(L("pa_en"), selection: $dest) { ForEach(cats, id: \.self) { Text(TipoMov.aho.nombreCat($0)).tag($0) } }.pickerStyle(.menu)
+                HStack {
+                    Button {
+                        let d = dest.isEmpty ? (cats.first ?? "emergencia") : dest
+                        Movs.agregar(fecha, t: .aho, m: aparta, c: d, n: L("pa_mov"), extra: [:])
+                        Fin.shared.guardar("fin#pagate-destino", d)
+                        withAnimation { hecho = true }
+                    } label: { Label(L("pa_apartar", Plata.texto(aparta)), systemImage: "plus") }
+                        .buttonStyle(.borderedProminent).foregroundStyle(Tema.sobreColor)
+                    Button(L("pa_no"), action: listo).buttonStyle(.borderless)
+                }
+            }
+        }
+        .padding(.vertical, 6)
+        .listRowBackground(Tema.oro.opacity(0.14))
+        .onAppear {
+            let g = Almacen.shared.respuesta("fin#pagate-destino")
+            dest = cats.contains(g) ? g : (cats.first ?? "emergencia")
+        }
         }
     }
 }

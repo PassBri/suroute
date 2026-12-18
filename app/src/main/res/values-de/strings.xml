@@ -4878,4 +4878,11 @@
     <string name="pv_c_imprevistos_1">Dringende Reparaturen</string>
     <string name="pv_para_cual">Wofür ist diese Ersparnis?</string>
     <string name="pv_comunes">Häufigste Ausgaben: tippe eine an, um sie einzuplanen</string>
+    <string name="pa_txt">%1$s sind eingegangen. Leg vor dem Ausgeben %2$s (deine %3$d %%) für dich zurück.</string>
+    <string name="pa_anio">Machst du das jeden Monat, hast du in einem Jahr %1$s, die sonst unbemerkt verschwunden wären.</string>
+    <string name="pa_en">In</string>
+    <string name="pa_apartar">%1$s zurücklegen</string>
+    <string name="pa_no">Jetzt nicht</string>
+    <string name="pa_ok">Du hast dich zuerst bezahlt: %1$s. Es zählt nicht, wie viel du verdienst, sondern wie viel du behältst.</string>
+    <string name="pa_mov">Bezahl dich zuerst</string>
 </resources>

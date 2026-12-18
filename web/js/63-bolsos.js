@@ -252,6 +252,21 @@ window.bolsillosQuitados = bolsillosQuitados; window.guardarQuitados = guardarQu
 
 /** «Págate primero»: la parte de lo que entra que va primero a ahorro e inversión (fin#pagate, del 5 % al 30 %; 10 % si no se elige). */
 const pctPagate = () => { const v = Number(respuesta("fin#pagate")); return v >= 1 && v <= 50 ? v : 10; };
+/* «Págate primero» en el momento en que entra la plata (George S. Clason, «El hombre más rico de Babilonia»: de cada diez
+ * monedas que entran a tu bolsa, una es tuya y te la guardas). Al anotar un ingreso aparece, encima del formulario del día,
+ * cuánto apartar (tu %) y en qué bolsillo; con un toque queda anotado como ahorro ese mismo día. Igual en Android e iPhone. */
+const destinoPagate = () => { const v = respuesta("fin#pagate-destino") || "emergencia"; return categorias("aho").some(x => x[0] === v) ? v : (categorias("aho")[0]?.[0] || "emergencia"); };
+window.pagateAhoraHtml = function (f) {
+  const pa = estado.pagateAhora; if (!pa || pa.f !== f) return "";
+  const p = pctPagate(), aparta = Math.round(pa.m * p / 100); if (!aparta) return "";
+  const dest = destinoPagate();
+  return `<div class="pagate-ahora" role="status"><span class="pa-moneda" aria-hidden="true">${p} %</span>
+    <div class="pa-txt"><b>Págate primero</b><p>Te entraron ${plata(pa.m)}. Antes de gastar, aparta <b>${plata(aparta)}</b> (tu ${p} %) para ti.</p>
+      <small>Si lo haces cada mes, en un año tendrás ${plata(aparta * 12)} que se iban sin darte cuenta.</small>
+      <div class="pa-acc"><label class="pa-dest"><span>En</span><select data-acc-change="pagateDestino" aria-label="Bolsillo de ahorro">${categorias("aho").map(([c, n]) => `<option value="${c}"${c === dest ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
+        <button type="button" class="btn lleno" data-acc="pagateApartar" data-arg="${aparta}">${ic("mas")} Apartar ${plata(aparta)}</button>
+        <button type="button" class="btn texto" data-acc="pagateNo">Ahora no</button></div></div></div>`;
+};
 function pagateHtml(s, anual) {
   const p = pctPagate(), ing = s.ing || 0, hecho = (s.aho || 0) + (s.inv || 0), R = v => Math.round(v);
   const meta = R(ing * p / 100), lleva = ing ? hecho / ing * 100 : 0;
@@ -351,6 +366,15 @@ window.bolsosHoja = function (ym, s, meses = 1, enAnio = false) {
 };
 
 Object.assign(ACC, {
+  pagateDestino(el) { responder(ASC.WB, "fin#pagate-destino", el.value); },
+  pagateApartar(_, m) {
+    const pa = estado.pagateAhora; if (!pa) return; const v = Number(m) || 0; if (!v) return;
+    guardarMovs(pa.f, [...movsGuardados(pa.f), { id: "m" + nuevoId(), t: "aho", m: v, c: destinoPagate(), n: "Págate primero" }]);
+    estado.pagateAhora = null;
+    toast(`Te pagaste primero: ${plata(v)}. No se trata de cuánto ganas, sino de cuánto te quedas.`);
+    pintarDetalle(); pintarLista();
+  },
+  pagateNo() { estado.pagateAhora = null; pintarDetalle(); },
   bolPagate(el) { responder(ASC.WB, "fin#pagate", String(Number(el.value) || 10)); toast(`Te pagas primero el ${el.value} % de lo que entra`); },
   bolEstilo(_, k) { elegirEstiloBol(k); },
   /* Ajustar mis gastos: la misma división del informe («Cómo dividir tus gastos») convertida en topes del mes.

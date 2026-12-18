@@ -4887,4 +4887,11 @@
     <string name="pv_c_imprevistos_1">Arreglos urgentes</string>
     <string name="pv_para_cual">¿Para cuál es este ahorro?</string>
     <string name="pv_comunes">Gastos más comunes: toca uno para preverlo</string>
+    <string name="pa_txt">Te entraron %1$s. Antes de gastar, aparta %2$s (tu %3$d %%) para ti.</string>
+    <string name="pa_anio">Si lo haces cada mes, en un año tendrás %1$s que se iban sin darte cuenta.</string>
+    <string name="pa_en">En</string>
+    <string name="pa_apartar">Apartar %1$s</string>
+    <string name="pa_no">Ahora no</string>
+    <string name="pa_ok">Te pagaste primero: %1$s. No se trata de cuánto ganas, sino de cuánto te quedas.</string>
+    <string name="pa_mov">Págate primero</string>
 </resources>

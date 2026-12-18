@@ -4878,4 +4878,11 @@
     <string name="pv_c_imprevistos_1">긴급 수리</string>
     <string name="pv_para_cual">이 저축은 어디에 쓰나요?</string>
     <string name="pv_comunes">가장 흔한 지출: 눌러서 미리 대비하세요</string>
+    <string name="pa_txt">%1$s 들어왔어요. 쓰기 전에 나를 위해 %2$s(내 %3$d %%)를 떼어 두세요.</string>
+    <string name="pa_anio">매달 하면 1년 뒤 모르게 새어 나가던 %1$s가 남아요.</string>
+    <string name="pa_en">보관</string>
+    <string name="pa_apartar">%1$s 떼어 두기</string>
+    <string name="pa_no">나중에</string>
+    <string name="pa_ok">먼저 나에게 지불했어요: %1$s. 얼마 버는지가 아니라 얼마 남기는지가 중요해요.</string>
+    <string name="pa_mov">나에게 먼저 지불하기</string>
 </resources>

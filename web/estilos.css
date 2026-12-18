@@ -8209,3 +8209,13 @@ label.alb-ed span { display: grid; gap: 2px; } label.alb-ed small { font-size: 1
 .res-dia .chip small { color: var(--tinta-suave); font-weight: 400; }
 .res-dia .res-conceptos { margin-top: 8px; }
 .res-dia .res-conceptos .chip .i { width: 16px; height: 16px; }
+/* Págate primero: en el momento en que entra la plata */
+.pagate-ahora { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; margin: 0 0 14px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--oro); background: var(--oro-suave); color: var(--tinta); }
+.pa-moneda { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; color: #3A2A08; background: radial-gradient(circle at 35% 30%, #F6DE93, #C9973B 70%); box-shadow: inset 0 0 0 3px rgba(255,255,255,.35), 0 2px 6px rgba(0,0,0,.18); }
+.pa-txt b { font-family: var(--font-titulo); font-size: 17px; }
+.pa-txt p { margin: 4px 0 2px; }
+.pa-txt small { color: var(--tinta-suave); display: block; }
+.pa-acc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.pa-dest { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--tinta-suave); }
+.pa-dest select { font-size: 16px; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--linea); background: var(--hoja); color: var(--tinta); }
+@media (prefers-reduced-motion: no-preference) { .pagate-ahora { animation: paEntra .32s cubic-bezier(.2,0,0,1); } @keyframes paEntra { from { opacity: 0; transform: translateY(-6px); } } }

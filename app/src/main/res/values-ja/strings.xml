@@ -4878,4 +4878,11 @@
     <string name="pv_c_imprevistos_1">緊急の修理</string>
     <string name="pv_para_cual">この貯蓄は何のため？</string>
     <string name="pv_comunes">よくある出費：タップして備える</string>
+    <string name="pa_txt">%1$s が入りました。使う前に %2$s（あなたの %3$d %%）を自分のために取り分けましょう。</string>
+    <string name="pa_anio">毎月続ければ、1年で気づかず消えていた %1$s が残ります。</string>
+    <string name="pa_en">入れ先</string>
+    <string name="pa_apartar">%1$s を取り分ける</string>
+    <string name="pa_no">今はしない</string>
+    <string name="pa_ok">まず自分に払いました：%1$s。大事なのは稼ぐ額ではなく、残す額です。</string>
+    <string name="pa_mov">まず自分に払う</string>
 </resources>

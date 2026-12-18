@@ -4878,4 +4878,11 @@
     <string name="pv_c_imprevistos_1">Urgent repairs</string>
     <string name="pv_para_cual">What is this saving for?</string>
     <string name="pv_comunes">Most common expenses: tap one to plan for it</string>
+    <string name="pa_txt">%1$s came in. Before spending, set aside %2$s (your %3$d %%) for yourself.</string>
+    <string name="pa_anio">Do it every month and in a year you\'ll have %1$s that used to slip away unnoticed.</string>
+    <string name="pa_en">In</string>
+    <string name="pa_apartar">Set aside %1$s</string>
+    <string name="pa_no">Not now</string>
+    <string name="pa_ok">You paid yourself first: %1$s. It\'s not about how much you earn, it\'s about how much you keep.</string>
+    <string name="pa_mov">Pay yourself first</string>
 </resources>
