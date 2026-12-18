@@ -22,7 +22,7 @@ class ReservaTest {
         val soat = Reserva.mover(Cuentas.Anual("a1", "SOAT", 1_200_000.0, 3), 300_000.0, pagar = false, hoy = dic)
         assertEquals(300_000.0, soat.ah, 0.01)
         assertEquals(300_000.0, Reserva.mensual(soat, dic), 0.01)
-        assertEquals(225_000.0, Reserva.mensual(soat, dic.plusMonths(1)), 0.01)
+        assertEquals(300_000.0, Reserva.mensual(soat, dic.plusMonths(1)), 0.01)          // enero: 900.000 en 3 meses, la cuota no cambia
     }
 
     @Test fun alPagarSeCuentaDesdeEseMes() {
