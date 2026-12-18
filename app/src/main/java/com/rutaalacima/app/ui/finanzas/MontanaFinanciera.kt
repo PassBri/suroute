@@ -3,6 +3,7 @@ package com.rutaalacima.app.ui.finanzas
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -303,55 +304,22 @@ private fun GastosDelAnio(libro: Libro, plata: (Double) -> String, vm: CuentasVi
     } }
 }
 
-/**
- * Al anotar un ahorro en la Reserva del año (en el día): para cuál gasto previsto es y los gastos más comunes por categoría,
- * para preverlos ahí mismo (igual que reservaDia en la web y ReservaDiaVista en iPhone).
- */
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+/** Prever en la Reserva del año un gasto común elegido en el selector de Bolsillo al anotar el día ("categoría|n"). */
 @Composable
-internal fun ReservaDia(libro: Libro, plata: (Double) -> String, vm: CuentasViewModel, elegido: String, onElegir: (String, Double, String) -> Unit) {
+internal fun ReservaNuevaDialogo(kn: String, plata: (Double) -> String, vm: CuentasViewModel, listo: (String?) -> Unit) {
     val ctx = LocalContext.current
     val R_ = com.rutaalacima.app.domain.model.Reserva
     fun txt(nombre: String) = ctx.resources.getIdentifier(nombre, "string", ctx.packageName).takeIf { it != 0 }?.let { ctx.getString(it) } ?: nombre
     fun nombreMes(mes: Int) = java.time.Month.of(mes).getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, java.util.Locale.getDefault())
-    var abierta by rememberSaveable { mutableStateOf("") }
-    var nuevo by remember { mutableStateOf<Pair<String, Int>?>(null) }
-    val cs = MaterialTheme.colorScheme
-    fun elegir(x: Cuentas.Anual) = onElegir(x.id, kotlin.math.ceil(maxOf(0.0, R_.mensual(x) - R_.esteMes(x))), ctx.getString(R.string.pv_mov_ap, x.n))
-    Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        if (libro.anuales.isNotEmpty()) {
-            Text(stringResource(R.string.pv_para_cual), style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                libro.anuales.forEach { x -> val c = R_.cat(x.ca); val sug = kotlin.math.ceil(maxOf(0.0, R_.mensual(x) - R_.esteMes(x)))
-                    androidx.compose.material3.FilterChip(elegido == x.id, { elegir(x) },
-                        { Text(x.n + if (sug > 0) " · " + plata(sug) else if (x.ah >= x.m) " · " + stringResource(R.string.pv_completo).trimStart('·', ' ') else "", maxLines = 1) },
-                        leadingIcon = { Icon(EstiloBol.ICONOS[c.icono] ?: Icons.Filled.Add, null, Modifier.size(18.dp)) })
-                }
-            }
-        }
-        Text(stringResource(R.string.pv_comunes), style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            R_.CATS.forEach { c ->
-                androidx.compose.material3.FilterChip(abierta == c.k, { abierta = if (abierta == c.k) "" else c.k }, { Text(txt("pv_cat_${c.k}")) },
-                    leadingIcon = { Icon(EstiloBol.ICONOS[c.icono] ?: Icons.Filled.Add, null, Modifier.size(18.dp)) })
-            }
-        }
-        if (abierta.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            val c = R_.cat(abierta)
-            c.cadas.forEachIndexed { i, _ -> val n = txt("pv_c_${c.k}_$i"); val ya = libro.anuales.firstOrNull { it.n.equals(n, ignoreCase = true) }
-                androidx.compose.material3.AssistChip({ if (ya != null) elegir(ya) else nuevo = c.k to i }, { Text(n) },
-                    leadingIcon = if (ya == null) ({ Icon(Icons.Filled.Add, null, Modifier.size(16.dp)) }) else null)
-            }
-        }
-    }
-    nuevo?.let { (k, i) -> val c = R_.cat(k)
-        androidx.compose.material3.AlertDialog(onDismissRequest = { nuevo = null }, confirmButton = {}, title = { Text(txt("pv_c_${k}_$i")) },
-            text = { FormReserva(c, ::txt, ::nombreMes, plata, onCancelar = { nuevo = null }, nombre0 = txt("pv_c_${k}_$i"), cada0 = c.cadas.getOrNull(i)) { n, m, cada, mes, ah, ap ->
-                val x = vm.agregarAnual(n, m, mes, k, cada, ah, ap); nuevo = null
+    val k = kn.substringBefore('|'); val i = kn.substringAfter('|').toIntOrNull() ?: 0; val c = R_.cat(k); val n = txt("pv_c_${c.k}_$i")
+    androidx.compose.material3.AlertDialog(onDismissRequest = { listo(null) }, confirmButton = {}, title = { Text(n) },
+        text = { Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) {
+            FormReserva(c, ::txt, ::nombreMes, plata, onCancelar = { listo(null) }, nombre0 = n, cada0 = c.cadas.getOrNull(i)) { nn, m, cada, mes, ah, ap ->
+                val x = vm.agregarAnual(nn, m, mes, k, cada, ah, ap)
                 com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(ctx.getString(R.string.pv_nuevo, x.n, plata(kotlin.math.ceil(R_.mensual(x)))))
-                elegir(x)
-            } })
-    }
+                listo(x.id)
+            }
+        } })
 }
 
 /** El formulario de un gasto previsto: los conceptos comunes de la categoría a un toque, cuánto, cada cuánto, el mes y lo que ya hay. */

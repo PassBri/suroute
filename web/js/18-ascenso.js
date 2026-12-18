@@ -96,8 +96,8 @@ function guardarOrdenDia(f, ids) {
   responder(ASC.WB, claveOrden(f), JSON.stringify(ids.map(id => por.get(id)).filter(Boolean).map(llaveOrden)));
 }
 function guardarMovs(f, xs) {
-  const l = xs.filter(x => !x.ag && !x.virtual).map(({ id, t, m, c, n, r, d, fx, cap, ab, meta, q }) => ({ id, t, m: Math.round(Number(m) * 100) / 100, c, n: String(n || "").slice(0, 120), ...(r?.length ? { r } : {}), ...(d ? { d } : {}), ...(fx ? { fx } : {}),
-    ...(cap != null ? { cap: Math.round(Number(cap) * 100) / 100 } : {}), ...(ab ? { ab } : {}), ...(meta ? { meta } : {}), ...(q ? { q } : {}) }));   // q: de quién es (Solo yo, en pareja o en familia); meta: la meta financiera a la que va; cap: lo que bajó la deuda; ab: abono a capital
+  const l = xs.filter(x => !x.ag && !x.virtual).map(({ id, t, m, c, n, r, d, fx, cap, ab, meta, q, pv }) => ({ id, t, m: Math.round(Number(m) * 100) / 100, c, n: String(n || "").slice(0, 120), ...(r?.length ? { r } : {}), ...(d ? { d } : {}), ...(fx ? { fx } : {}),
+    ...(cap != null ? { cap: Math.round(Number(cap) * 100) / 100 } : {}), ...(ab ? { ab } : {}), ...(meta ? { meta } : {}), ...(q ? { q } : {}), ...(pv ? { pv } : {}) }));   // pv: el gasto previsto de la Reserva del año   // q: de quién es (Solo yo, en pareja o en familia); meta: la meta financiera a la que va; cap: lo que bajó la deuda; ab: abono a capital
   return responder(ASC.WB, claveMov(f), l.length ? JSON.stringify(l) : "");
 }
 const catDe = (t, c) => (window.categorias ? categorias(t, true) : ASC.CAT[t] || []).find(x => x[0] === normCat(t, c)) || ASC.CAT[t]?.at(-1);
@@ -453,7 +453,7 @@ DET["finanzas.d"] = f => {
   // Las metas a las que puede ir un movimiento: ahorro → ahorrar, inversión → invertir, Dar → dar, un gasto en Deudas → pagar una deuda
   const claseMov = x => x.t === "aho" ? "aho" : x.t === "inv" ? "inv" : x.t === "gen" ? "gen" : x.t === "ing" ? "gan" : x.t === "gas" && (x.c === "deudas" || x.d) ? "deu" : "";
   const metasDe = x => { const c = claseMov(x); return c ? metasLista.filter(m => (typeof claseMeta === "function" ? claseMeta(m.tipo) : "aho") === c || m.id === x.meta) : []; };
-  const opc = t => window.opcionesBolsillo ? opcionesBolsillo(t, estado.ascCatNueva) : categorias(t).map(([c, n]) => `<option value="${c}" ${c === estado.ascCatNueva ? "selected" : ""}>${esc(n)}</option>`).join("");
+  const opc = t => window.opcionesBolsillo ? opcionesBolsillo(t, estado.ascCatNueva, true) : categorias(t).map(([c, n]) => `<option value="${c}" ${c === estado.ascCatNueva ? "selected" : ""}>${esc(n)}</option>`).join("");
   const sugeridos = window.conceptosDe ? conceptosDe(tipo, estado.ascCatNueva && categorias(tipo).some(x => x[0] === estado.ascCatNueva) ? estado.ascCatNueva : categorias(tipo)[0]?.[0]) : [];
   return cab(avAsc(), `${d.getDate()} de ${MESES[m - 1]}`, mayus(d.toLocaleDateString("es", { weekday: "long" })) + ` · ${a}`, navPeriodo("d:" + sumarDias(f, -1), "d:" + sumarDias(f, 1), `${d.getDate()} ${MES_C[m - 1]} ${a}`) + ojoAsc()) + cuerpo(
     migasAsc([["Balance general", "b"], [String(a), "a:" + a], [mayus(MESES[m - 1]), "m:" + ym], [String(d.getDate()), ""]]) +
@@ -466,7 +466,7 @@ DET["finanzas.d"] = f => {
           ${quienes.length ? `<label class="campo asc-quien"><span>${esc(window.AMBITO?.quien || "¿De quién?")}</span><select name="quien" data-acc-change="ascQuienNuevo">${ambitoOpciones(estado.ascQuien)}</select></label>` : ""}
           <label class="asc-repite rep-tog" title="Se repite cada mes el día ${d.getDate()} (arriendo, salario, internet…)"><input type="checkbox" name="repite" aria-label="Se repite cada mes el día ${d.getDate()}">${ic("repetir")}<span class="rep-txt">Cada mes</span></label>
           <button class="btn lleno asc-agregar" type="submit" aria-label="Agregar">${ic("mas")}<span>Agregar</span></button>
-        </div><input type="hidden" name="pv">${tipo === "aho" ? `<div class="res-dia" id="resDia">${window.reservaDia?.(estado.ascCatNueva) || ""}</div>` : ""}<datalist id="conceptosBol">${sugeridos.map(x => `<option value="${esc(x)}"></option>`).join("")}</datalist></form>
+        </div><datalist id="conceptosBol">${sugeridos.map(x => `<option value="${esc(x)}"></option>`).join("")}</datalist></form>
       <div class="asc-tabla"><table class="asc-movs"><thead><tr><th class="asa-col"><span class="oculto">Ordenar</span></th><th>Bolso</th><th>Bolsillo</th><th>Concepto</th><th class="num">Monto</th><th class="cada-mes" title="Se repite cada mes">${ic("repetir")}<span class="oculto">Se repite cada mes</span></th><th><span class="oculto">Recibos y quitar</span></th></tr></thead><tbody>
         ${movs.length ? movs.map(x => `<tr class="t-${x.t}${x.prog ? " prog" : ""}" data-mov="${esc(x.id)}"><td class="asa-col">${movs.length > 1 ? `<button type="button" class="asc-asa" data-mover-mov="${esc(x.id)}" data-dia="${f}" aria-label="Arrastrar para cambiar el orden (o usa las flechas)" title="Arrastrar para cambiar el orden">${ic("arrastrar")}</button>` : ""}</td><td><span class="pildora t-${x.t}">${ASC.TIPOS.find(y => y[0] === x.t)[2]}</span></td>
           <td><select data-acc-change="ascCat" data-arg="${f}|${x.id}" aria-label="Bolsillo">${[...categorias(x.t), ...(categorias(x.t).some(y => y[0] === x.c) ? [] : [catDe(x.t, x.c)])].map(([c, n]) => `<option value="${c}" ${c === x.c ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></td>
@@ -581,10 +581,11 @@ Object.assign(ACC, {
   aprendeFinanzas() { ir("aprende"); estado.filtro = "finanzas"; pintarLista(); },
   /** Al elegir el bolsillo, el campo Concepto sugiere al escribir lo que ya se usó en él (lista del navegador, sin botones que carguen la página). */
   ascCatElegida(el) {
+    // Reserva del año: un gasto previsto (pv:) llena el monto que toca este mes; uno común que aún no está (pvn:) se prevé ahí mismo
+    if (el.value.startsWith("pvn:")) { const antes = estado.ascCatNueva; ACC.resDiaNuevo(el, el.value.slice(4), antes); return; }
+    if (el.value.startsWith("pv:")) { window.elegirReservaDia?.(el.value.slice(3)); return; }
     estado.ascCatNueva = el.value; const f = el.form, l = window.conceptosDe ? conceptosDe(estado.ascTipo || "gas", el.value) : [];
     const dl = f.querySelector("#conceptosBol"); if (dl) dl.innerHTML = l.map(x => `<option value="${esc(x)}"></option>`).join("");
-    // Reserva del año: aparecen ahí mismo los gastos que ya sabes que vienen (SOAT, predial…) y los más comunes
-    const rd = f.querySelector("#resDia"); if (rd) { rd.innerHTML = window.reservaDia?.(el.value) || ""; f.querySelector('[name="pv"]').value = ""; }
   },
   ascConcepto(el, txt) { const i = el.closest("form")?.querySelector('[name="texto"]'); if (i) { i.value = txt; i.focus(); } },
   ascTipo(_, t) { estado.ascTipo = t; pintarDetalle(); document.querySelector('.asc-nuevo [name="monto"]')?.focus(); },
@@ -637,10 +638,13 @@ window.FORMULARIOS = Object.assign(window.FORMULARIOS || {}, {
     const f = form.dataset.arg, m = Math.abs(montoFin(datos.get("monto")));
     if (!m) { toast("Escribe el monto"); form.querySelector('[name="monto"]').focus(); return; }
     const t = estado.ascTipo || "gas", q = window.ambitoPersonal?.() === false ? String(datos.get("quien") || "") : "";
+    // Un gasto de la Reserva del año elegido en el selector: el bolsillo es la Reserva y el ahorro suma a lo apartado
+    const catSel = String(datos.get("cat") || ""), pv = t === "aho" && catSel.startsWith("pv:") ? catSel.slice(3) : "";
+    if (pv || catSel.startsWith("pvn:")) datos.set("cat", "reserva");
     if (datos.get("repite")) {                          // fijo: aparece solo cada mes en este día
       const l = fijosDatos(); l.push({ id: "f" + nuevoId(), t, m, c: datos.get("cat") || "otro", n: texto, dia: Number(f.slice(8)), desde: f.slice(0, 7), hasta: "", saltar: [], ...(q ? { q } : {}) });
       guardarFijos(l); form.reset(); toast(`Quedó fijo: ${plata(m)} cada mes el día ${Number(f.slice(8))}`);
-    } else { const pv = t === "aho" && datos.get("cat") === "reserva" ? String(datos.get("pv") || "") : "";
+    } else {
       guardarMovs(f, [...movsGuardados(f), { id: "m" + nuevoId(), t, m, c: datos.get("cat") || "otro", n: texto, ...(q ? { q } : {}), ...(pv ? { pv } : {}) }]);
       if (pv) window.reservaAbono?.(pv, m, f);
       form.reset(); toast(window.meAlcanza?.(f.slice(0, 7), t, datos.get("cat") || "otro") || `${ASC.TIPOS.find(y => y[0] === t)[2]} de ${plata(m)} anotado`); }

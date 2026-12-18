@@ -176,8 +176,20 @@ function elegirEstiloBol(k) {
 }
 
 /** Las opciones del selector de bolsillos: los gastos agrupados por mochila (lo esencial y lo variable). */
-window.opcionesBolsillo = function (t, sel) {
+window.opcionesBolsillo = function (t, sel, conReserva) {
   const op = ([c, n]) => `<option value="${c}" ${c === sel ? "selected" : ""}>${esc(n)}</option>`, cats = categorias(t);
+  if (t === "aho" && conReserva) {
+    // Todo en un solo lugar: los bolsillos de ahorro y, dentro de la Reserva del año, cada categoría con sus gastos
+    // (los que ya tienes, con lo que toca apartar este mes, y los más comunes para preverlos con un toque)
+    const l = anualesFin();
+    const grupos = RESERVA_CATS.map(c => {
+      const mios = l.filter(x => x.ca === c[0]).map(x => { const sug = Math.ceil(Math.max(0, mensualReserva(x) - esteMesReserva(x)));
+        return [`pv:${x.id}`, `${x.n}${sug ? ` · aparta ${plata(sug)}` : x.ah >= x.m ? " · completo" : ""}`]; });
+      const comunes = c[4].map(([n], i) => [`pvn:${c[0]}|${i}`, `＋ ${n}`]).filter(([, n]) => !l.some(x => x.n.toLowerCase() === n.slice(2).toLowerCase()));
+      return `<optgroup label="Reserva del año · ${esc(c[1])}">${[...mios, ...comunes].map(op).join("")}</optgroup>`;
+    }).join("");
+    return `<optgroup label="Ahorro">${cats.map(op).join("")}</optgroup>${grupos}`;
+  }
   if (t !== "gas") return cats.map(op).join("");
   const otro = cats.filter(x => x[0] === "otro"), resto = cats.filter(x => x[0] !== "otro");
   return `<optgroup label="Lo esencial · mochila verde">${resto.filter(x => x[2] === "verde").map(op).join("")}</optgroup>
@@ -215,19 +227,8 @@ function moverReserva(id, pagar) {
   });
 }
 
-/* Al anotar un ahorro en la Reserva del año (en el día): para cuál de tus gastos previstos es, y los gastos más comunes
- * por categoría para agregarlos ahí mismo (igual que Android e iPhone). */
-window.reservaDia = function (cat) {
-  if (cat !== "reserva") return "";
-  const l = anualesFin(), abierta = estado.resDiaCat || "";
-  const mios = l.length ? `<p class="res-et">¿Para cuál es este ahorro?</p><div class="res-cats">${l.map(x => { const c = catReserva(x.ca), sug = Math.ceil(Math.max(0, mensualReserva(x) - esteMesReserva(x)));
-      return `<button type="button" class="chip" data-acc="resDiaElegir" data-arg="${esc(x.id)}" aria-pressed="false"><span class="msr" aria-hidden="true">${c[2]}</span>${esc(x.n)}${sug ? ` <small>· ${plata(sug)}</small>` : x.ah >= x.m ? " <small>· completo</small>" : esteMesReserva(x) ? " <small>· al día este mes</small>" : ""}</button>`; }).join("")}</div>` : "";
-  const cat0 = abierta ? catReserva(abierta) : null;
-  return `${mios}<p class="res-et">Gastos más comunes: toca uno para preverlo</p>
-    <div class="res-cats">${RESERVA_CATS.map(c => `<button type="button" class="chip${abierta === c[0] ? " sel" : ""}" data-acc="resDiaCat" data-arg="${c[0]}" aria-pressed="${abierta === c[0]}"><span class="msr" aria-hidden="true">${c[2]}</span>${esc(c[1])}</button>`).join("")}</div>
-    ${cat0 ? `<div class="res-conceptos">${cat0[4].map(([n], i) => { const ya = l.find(x => x.n.toLowerCase() === n.toLowerCase());
-      return `<button type="button" class="chip" data-acc="${ya ? "resDiaElegir" : "resDiaNuevo"}" data-arg="${ya ? esc(ya.id) : `${cat0[0]}|${i}`}"${ya ? ` aria-pressed="false"` : ""}>${ya ? "" : ic("mas") + " "}${esc(n)}</button>`; }).join("")}</div>` : ""}`;
-};
+/* Al anotar un ahorro (en el día), el selector de Bolsillo trae la Reserva del año por categorías: "pv:<id>" es un gasto
+ * previsto que ya tienes y "pvn:<categoría>|<n>" uno de los más comunes que aún no está (se prevé ahí mismo). Igual que las apps. */
 /** Suma un ahorro del día a lo apartado de un gasto previsto. */
 window.reservaAbono = function (id, m, f) {
   const l = anualesFin(), x = l.find(y => y.id === id); if (!x) return;
@@ -235,15 +236,17 @@ window.reservaAbono = function (id, m, f) {
   const y = { ...x, ah: x.ah + m, ...(esMes ? { mm: ym, mv: esteMesReserva(x) + m } : {}) };
   guardarAnuales(l.map(z => z.id === id ? y : z));
 };
-function elegirReservaDia(id) {
+window.elegirReservaDia = function (id) {
   const x = anualesFin().find(y => y.id === id), f = document.querySelector(".asc-nuevo"); if (!x || !f) return;
-  f.querySelector('[name="pv"]').value = id;
+  const sel = f.querySelector('[name="cat"]');
+  if (!sel.querySelector(`option[value="pv:${CSS.escape(id)}"]`)) sel.innerHTML = opcionesBolsillo("aho", `pv:${id}`, true);
+  sel.value = `pv:${id}`; estado.ascCatNueva = `pv:${id}`;
   const sug = Math.ceil(Math.max(0, mensualReserva(x) - esteMesReserva(x))), mo = f.querySelector('[name="monto"]');
   if (sug && !montoFin(mo.value)) mo.value = numAsc(sug);
   f.querySelector('[name="texto"]').value = `Reserva: ${x.n}`;
-  f.querySelectorAll('[data-acc="resDiaElegir"]').forEach(b => b.setAttribute("aria-pressed", String(b.dataset.arg === id)));
   mo.focus();
-}
+};
+const elegirReservaDia = id => window.elegirReservaDia(id);
 
 window.bolsillosQuitados = bolsillosQuitados; window.guardarQuitados = guardarQuitados;
 
@@ -433,26 +436,20 @@ Object.assign(ACC, {
     f.querySelector('[name="n"]').value = n; f.querySelector('[name="cada"]').value = k; f.querySelector('[name="m"]').focus();
   },
   resApartar(_, id) { moverReserva(id, false); },
-  resDiaElegir(_, id) { elegirReservaDia(id); },
-  resDiaCat(el, k) {
-    estado.resDiaCat = estado.resDiaCat === k ? "" : k;
-    const rd = document.getElementById("resDia"); if (rd) rd.innerHTML = window.reservaDia("reserva");
-  },
   /** Un gasto común que aún no está: se dice cuánto cuesta y cuándo, y queda elegido para este ahorro. */
-  resDiaNuevo(_, arg) {
+  resDiaNuevo(_, arg, antes) {
     const [k, i] = arg.split("|"), c = catReserva(k), [n, cada0] = c[4][Number(i)] || c[4][0], mesHoy = hoyFecha().getMonth() + 1;
     const v = ventanaCuenta(`<h3 style="margin-top:0">${esc(n)}</h3><p class="suave" style="margin-top:0">${esc(c[1])}. Aparta un poco cada mes y, cuando llegue, la plata ya está.</p>
       <form class="form" id="resNuevoDia">${campo(k === "imprevistos" ? "Cuánto quieres tener guardado" : "Cuánto cuesta cada vez", `<input name="m" inputmode="decimal" required autocomplete="off">`)}
       ${campo("Cada cuánto", `<select name="cada">${CADAS_RESERVA.map(([x, t]) => `<option value="${x}"${x === cada0 ? " selected" : ""}>${t}</option>`).join("")}</select>`)}
       ${k === "imprevistos" ? "" : campo("Mes del próximo pago", `<select name="mes">${MESES.map((t, j) => `<option value="${j + 1}"${j + 1 === mesHoy ? " selected" : ""}>${t[0].toUpperCase() + t.slice(1)}</option>`).join("")}</select>`)}
       <div class="botones"><button class="btn" type="button" data-cerrar>Cancelar</button><button class="btn lleno" type="submit">${ic("mas")} Agregar a la reserva</button></div></form>`, w => {
-      w.querySelector("[data-cerrar]").onclick = () => w.remove();
+      w.querySelector("[data-cerrar]").onclick = () => { w.remove(); const sel = document.querySelector('.asc-nuevo [name="cat"]'); if (sel) { sel.value = antes || "reserva"; estado.ascCatNueva = sel.value; } };
       w.querySelector("#resNuevoDia").onsubmit = e => {
         e.preventDefault(); const d = new FormData(e.target), m = Math.abs(montoFin(d.get("m"))); if (!m) return;
         const cada = [12, 6, 3, 1, 0].includes(Number(d.get("cada"))) ? Number(d.get("cada")) : 12;
         const x = { id: "a" + nuevoId(), n, m: Math.round(m * 100) / 100, mes: Number(d.get("mes")) || mesHoy, ca: k, cada, ah: 0, ap: 0, pg: "", mm: "", mv: 0 };
         guardarAnuales([...anualesFin(), x]); w.remove();
-        const rd = document.getElementById("resDia"); if (rd) rd.innerHTML = window.reservaDia("reserva");
         elegirReservaDia(x.id); toast(`${n}: aparta ${plata(Math.ceil(mensualReserva(x)))} este mes`);
       };
       setTimeout(() => w.querySelector('[name="m"]').focus(), 50);

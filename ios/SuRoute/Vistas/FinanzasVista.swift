@@ -196,7 +196,7 @@ struct DiaFin: View {
     @State private var anotado = 0
     @State private var repite = false
     @State private var meta = ""
-    @State private var pv = ""   // el gasto previsto de la Reserva del año al que va este ahorro
+    @State private var nuevoPv = ""   // un gasto común de la Reserva del año por prever ("categoría|n")
     @State private var deuda = ""
     @State private var creandoCat = false
     @State private var nuevaCat = ""
@@ -230,8 +230,15 @@ struct DiaFin: View {
                         Section(L("grp_variable")) { ForEach(l.filter { Mochilas.de($0) != "verde" } + ["otro"], id: \.self) { Label(tipo.nombreCat($0), systemImage: EstiloBol.simbolo(EstiloBol.de(tipo, $0).ic)).tag($0) } }
                     } else { ForEach(tipo.todasCategorias, id: \.self) { Label(tipo.nombreCat($0), systemImage: EstiloBol.simbolo(EstiloBol.de(tipo, $0).ic)).tag($0) } }
                     Text("+ " + L("cu_nueva_categoria")).tag("__nueva")
+                    // Todo en un solo lugar: dentro de la Reserva del año, cada categoría con sus gastos (los que ya tienes y los más
+                    // comunes para preverlos). "pv:<id>" o "pvn:<categoría>|<n>", igual que la web y Android.
+                    if tipo == .aho { ReservaOpciones() }
                 }
-                .onChange(of: cat) { o, n in if n == "__nueva" { cat = o; nuevaCat = "" ; creandoCat = true } }
+                .onChange(of: cat) { o, n in
+                    if n == "__nueva" { cat = o; nuevaCat = "" ; creandoCat = true }
+                    else if n.hasPrefix("pvn:") { cat = o; nuevoPv = String(n.dropFirst(4)) }
+                    else if n.hasPrefix("pv:"), let x = Bolsos.anuales().first(where: { $0.id == n.dropFirst(3) }) { llenarReserva(x) }
+                }
                 // Los conceptos que ya se usaron en este bolsillo, en un menú junto al campo (sin botones que carguen la pantalla)
                 let sug = Bolsos.conceptos(tipo, cat)
                 HStack {
@@ -256,13 +263,6 @@ struct DiaFin: View {
                         ForEach(Deudas.lista()) { x in Text(x.nombre).tag(x.id) }
                     }
                 }
-                if tipo == .aho, cat == "reserva" {
-                    // Para cuál gasto previsto es este ahorro, y los gastos más comunes para preverlos ahí mismo (igual que la web y Android)
-                    ReservaDiaVista(elegido: pv) { id, sug, n in
-                        pv = id; concepto = n
-                        if sug > 0 && Plata.leer(monto) <= 0 { monto = sug.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(sug)) : String(sug) }
-                    }
-                }
                 let personas = Ambito.personas()
                 if !personas.isEmpty { QuienPicker(q: $quien, personas: personas) }
                 Toggle(L("cu_repite_dia", Int(fecha.suffix(2)) ?? 1), isOn: $repite).tint(Tema.ok)
@@ -270,19 +270,19 @@ struct DiaFin: View {
                     let m = Plata.leer(monto); guard m > 0 else { return }
                     let n = concepto.trimmingCharacters(in: .whitespaces)
                     if repite {
-                        Fijos.nuevo(t: tipo.rawValue, m: m, c: cat, n: n, fecha: fecha, q: Ambito.personas().isEmpty ? "" : quien)
+                        Fijos.nuevo(t: tipo.rawValue, m: m, c: cat.hasPrefix("pv") ? "reserva" : cat, n: n, fecha: fecha, q: Ambito.personas().isEmpty ? "" : quien)
                     } else {
                         var extra: Doc = [:]
                         if !meta.isEmpty, let mm = MetasFin.lista().first(where: { $0.id == meta }), mm.clase == claseMov { extra["meta"] = .texto(meta); if mm.clase == "deu" && deuda.isEmpty && !mm.deuda.isEmpty { extra["d"] = .texto(mm.deuda) } }
                         if tipo == .gas && cat == "deudas" && !deuda.isEmpty { extra["d"] = .texto(deuda) }
                         if !quien.isEmpty && !Ambito.personas().isEmpty { extra["q"] = .texto(quien) }
-                        let pvOk = tipo == .aho && cat == "reserva" ? pv : ""
+                        let pvOk = tipo == .aho && cat.hasPrefix("pv:") ? String(cat.dropFirst(3)) : ""
                         if !pvOk.isEmpty { extra["pv"] = .texto(pvOk) }
-                        Movs.agregar(fecha, t: tipo, m: m, c: cat, n: n, extra: extra)
+                        Movs.agregar(fecha, t: tipo, m: m, c: cat.hasPrefix("pv") ? "reserva" : cat, n: n, extra: extra)
                         if !pvOk.isEmpty { Reserva.abono(pvOk, m, fecha: fecha) }
                         alcance = tipo == .gas ? Bolsos.meAlcanza(String(fecha.prefix(7)), cat) : nil   // «¿Me alcanza?»
                     }
-                    monto = ""; concepto = ""; repite = false; pv = ""; anotado += 1; enMonto = true
+                    monto = ""; concepto = ""; repite = false; anotado += 1; enMonto = true
                 } label: { Label(L("cu_agregar"), systemImage: "plus").frame(maxWidth: .infinity) }
                     .buttonStyle(.borderedProminent).foregroundStyle(Tema.sobreColor).disabled(Plata.leer(monto) <= 0)
                     .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
@@ -338,6 +338,12 @@ struct DiaFin: View {
         .navigationTitle(Fecha.de(fecha).map { $0.formatted(.dateTime.weekday(.abbreviated).day().month(.wide)) } ?? fecha)
         .navigationBarTitleDisplayMode(.inline)
         .sensoryFeedback(.success, trigger: anotado)
+        .sheet(isPresented: Binding(get: { !nuevoPv.isEmpty }, set: { if !$0 { nuevoPv = "" } })) {
+            ReservaNuevaVista(kn: nuevoPv) { x in
+                nuevoPv = ""
+                if let x { cat = "pv:" + x.id; llenarReserva(x) }
+            }
+        }
         .alert(L("cu_crear_categoria"), isPresented: $creandoCat) {
             TextField(L("cu_cat_ej"), text: $nuevaCat)
             if tipo == .gas { Button(L("cu_es_esencial")) { crear(true) } ; Button(L("cu_crear")) { crear(false) } }
@@ -346,6 +352,12 @@ struct DiaFin: View {
         } message: { Text(tipo == .gas ? L("cu_mochilas") : L("cu_nueva_categoria")) }
     }
     /// La línea pequeña de cada movimiento: tipo · bolsillo · fijo · de quién (en pareja o en familia).
+    /// Un gasto previsto elegido en el selector: el monto que toca apartar este mes y el concepto.
+    private func llenarReserva(_ x: Bolsos.Anual) {
+        let sug = max(0, Reserva.mensual(x) - Reserva.esteMes(x)).rounded(.up)
+        if sug > 0 && Plata.leer(monto) <= 0 { monto = String(Int(sug)) }
+        concepto = L("pv_mov_ap", x.n); enMonto = true
+    }
     static func detalle(_ m: Mov, _ tt: TipoMov) -> String {
         var partes: [String] = [tt.nombre]
         if !m.n.isEmpty { partes.append(tt.nombreCat(m.c)) }

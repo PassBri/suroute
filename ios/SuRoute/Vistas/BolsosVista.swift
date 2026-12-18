@@ -345,78 +345,41 @@ private struct GastosDelAnio: View {
     }
 }
 
-/// Al anotar un ahorro en la Reserva del año (en el día): para cuál gasto previsto es y los gastos más comunes por categoría,
-/// para preverlos ahí mismo (igual que reservaDia en la web y ReservaDia en Android).
-struct ReservaDiaVista: View {
-    let elegido: String
-    let elegir: (String, Double, String) -> Void
-    @State private var abierta = ""
-    @State private var nuevo: Nuevo?
-    @State private var version = 0
-    struct Nuevo: Identifiable { let k: String; let i: Int; var id: String { "\(k)\(i)" } }
-    private func sugerido(_ x: Bolsos.Anual) -> Double { max(0, Reserva.mensual(x) - Reserva.esteMes(x)).rounded(.up) }
-    private func tomar(_ x: Bolsos.Anual) { elegir(x.id, sugerido(x), L("pv_mov_ap", x.n)) }
-
+/// Dentro del selector de Bolsillo (ahorro): la Reserva del año por categorías, con los gastos que ya tienes y los más comunes.
+struct ReservaOpciones: View {
     var body: some View {
         let l = Bolsos.anuales()
-        VStack(alignment: .leading, spacing: 8) {
-            if !l.isEmpty {
-                Text(L("pv_para_cual")).font(.caption).foregroundStyle(Tema.tintaSuave)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 6) { ForEach(l) { x in chip(etiqueta(x), Reserva.cat(x.ca ?? "").icono, sel: elegido == x.id) { tomar(x) } } }
+        ForEach(Reserva.cats, id: \.k) { c in
+            Section(TipoMov.aho.nombreCat("reserva") + " · " + L("pv_cat_" + c.k)) {
+                ForEach(l.filter { $0.ca == c.k }) { x in
+                    let sug = max(0, Reserva.mensual(x) - Reserva.esteMes(x)).rounded(.up)
+                    Label(x.n + (sug > 0 ? " · " + Plata.texto(sug) : ""), systemImage: EstiloBol.simbolo(c.icono)).tag("pv:" + x.id)
+                }
+                ForEach(Array(c.cadas.indices), id: \.self) { i in
+                    let n = L("pv_c_\(c.k)_\(i)")
+                    if !l.contains(where: { $0.n.lowercased() == n.lowercased() }) { Label(n, systemImage: "plus").tag("pvn:\(c.k)|\(i)") }
                 }
             }
-            Text(L("pv_comunes")).font(.caption).foregroundStyle(Tema.tintaSuave)
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 6) {
-                    ForEach(Reserva.cats, id: \.k) { c in chip(L("pv_cat_" + c.k), c.icono, sel: abierta == c.k) { abierta = abierta == c.k ? "" : c.k } }
-                }
-            }
-            if !abierta.isEmpty {
-                let c = Reserva.cat(abierta)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 6) {
-                        ForEach(Array(c.cadas.indices), id: \.self) { i in
-                            let n = L("pv_c_\(c.k)_\(i)")
-                            let ya = l.first { $0.n.lowercased() == n.lowercased() }
-                            Button { if let ya { tomar(ya) } else { nuevo = Nuevo(k: c.k, i: i) } } label: {
-                                Label(n, systemImage: ya == nil ? "plus" : "checkmark").font(.caption)
-                            }
-                            .buttonStyle(.bordered)
-                        }
-                    }
-                }
-            }
-        }
-        .id(version)
-        .sheet(item: $nuevo) { nv in
-            let c = Reserva.cat(nv.k)
-            NavigationStack {
-                ScrollView {
-                    FormReserva(c: c, cancelar: { nuevo = nil }, nombre0: L("pv_c_\(nv.k)_\(nv.i)"), cada0: c.cadas.indices.contains(nv.i) ? c.cadas[nv.i] : nil) { x in
-                        Bolsos.guardarAnuales(Bolsos.anuales() + [x]); nuevo = nil; version += 1; tomar(x)
-                    }
-                    .padding()
-                }
-                .navigationTitle(L("pv_tit")).navigationBarTitleDisplayMode(.inline)
-            }
-            .presentationDetents([.medium, .large])
         }
     }
+}
 
-    private func etiqueta(_ x: Bolsos.Anual) -> String {
-        let s = sugerido(x)
-        if s > 0 { return x.n + " · " + Plata.texto(s) }
-        return x.apartado >= x.m ? x.n + " ✓" : x.n
-    }
-    private func chip(_ t: String, _ icono: String, sel: Bool, _ accion: @escaping () -> Void) -> some View {
-        Button(action: accion) {
-            Label(t, systemImage: EstiloBol.simbolo(icono)).font(.caption.weight(sel ? .semibold : .regular))
-                .padding(.horizontal, 10).frame(height: 34)
-                .background(sel ? Tema.burdeosSuave : Color.clear, in: Capsule())
-                .overlay(Capsule().stroke(sel ? Tema.burdeos : Tema.linea, lineWidth: 1))
+/// Prever en la Reserva del año un gasto común elegido en el selector de Bolsillo ("categoría|n").
+struct ReservaNuevaVista: View {
+    let kn: String
+    let listo: (Bolsos.Anual?) -> Void
+    var body: some View {
+        let k = String(kn.split(separator: "|").first ?? ""), i = Int(kn.split(separator: "|").last ?? "") ?? 0, c = Reserva.cat(k), n = L("pv_c_\(c.k)_\(i)")
+        NavigationStack {
+            ScrollView {
+                FormReserva(c: c, cancelar: { listo(nil) }, nombre0: n, cada0: c.cadas.indices.contains(i) ? c.cadas[i] : nil) { x in
+                    Bolsos.guardarAnuales(Bolsos.anuales() + [x]); listo(x)
+                }
+                .padding()
+            }
+            .navigationTitle(n).navigationBarTitleDisplayMode(.inline)
         }
-        .buttonStyle(.plain).foregroundStyle(Tema.tinta).accessibilityAddTraits(sel ? .isSelected : [])
+        .presentationDetents([.medium, .large])
     }
 }
 

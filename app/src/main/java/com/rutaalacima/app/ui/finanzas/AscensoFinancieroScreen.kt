@@ -1,5 +1,7 @@
 package com.rutaalacima.app.ui.finanzas
 
+import kotlinx.coroutines.flow.first
+
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -812,6 +814,8 @@ val LocalCuentas = androidx.compose.runtime.staticCompositionLocalOf<CuentasView
 
 @Composable
 fun nombreCategoria(t: Tipo, c: String): String {
+    // Un gasto previsto de la Reserva del año elegido al anotar (pv:<id>): su nombre
+    if (c.startsWith("pv:")) LocalCuentas.current?.libro?.value?.anuales?.firstOrNull { it.id == c.removePrefix("pv:") }?.let { return it.n }
     if (c.startsWith("u_")) LocalPropias.current[t.codigo]?.firstOrNull { it.c == c }?.let { return it.n }
     val ctx = LocalContext.current
     val id = ctx.resources.getIdentifier("cu_cat_${t.codigo}_$c", "string", ctx.packageName)
@@ -1563,7 +1567,7 @@ private fun LazyListScope.dia(f: LocalDate, libro: Libro, plata: (Double) -> Str
         var quien by rememberSaveable { mutableStateOf("") }
         NuevoMovimiento(plata, f.dayOfMonth, sugerir = { t, c -> libro.conceptos(t, c) },
             extra = { if (personas.isNotEmpty()) QuienChips(personas, quien, Modifier.padding(top = 8.dp)) { quien = it } },
-            reserva = { pv, elegir -> ReservaDia(libro, plata, vm, pv, elegir) }) { t, m, c, n, rep, pv ->
+            reserva = { kn, listo -> ReservaNuevaDialogo(kn, plata, vm, listo) }) { t, m, c, n, rep, pv ->
             // «¿Me alcanza?»: si el bolsillo tiene tope, el aviso dice cuánto queda (igual que la web)
             val aviso = if (t == Tipo.GAS && !rep) meAlcanza(ctx, libro, fs.take(7), c, m, libro.propias[t.codigo]?.firstOrNull { it.c == c }?.n
                 ?: ctx.resources.getIdentifier("cu_cat_gas_$c", "string", ctx.packageName).let { if (it != 0) ctx.getString(it) else c }, plata) else null
@@ -1651,15 +1655,16 @@ private fun AvisoFijosAntes(ym: YearMonth, libro: Libro, vm: CuentasViewModel) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo, String) -> List<String> = { _, _ -> emptyList() }, extra: @Composable () -> Unit = {},
-                            /** Al ahorrar en la Reserva del año: para cuál gasto previsto es y los gastos más comunes (elegir: id, monto sugerido, concepto). */
-                            reserva: @Composable (String, (String, Double, String) -> Unit) -> Unit = { _, _ -> },
+                            /** Prever en la Reserva del año un gasto común ("categoría|n") elegido en el selector; devuelve el id del gasto nuevo. */
+                            reserva: @Composable (String, (String?) -> Unit) -> Unit = { _, _ -> },
                             onAgregar: (Tipo, Double, String, String, Boolean, String) -> Unit) {
     var repite by rememberSaveable { mutableStateOf(false) }
     var tipo by rememberSaveable { mutableStateOf(Tipo.GAS) }
     var monto by rememberSaveable { mutableStateOf("") }
     var cat by rememberSaveable(tipo) { mutableStateOf(Cuentas.CATEGORIAS.getValue(tipo).first().first) }
     var nota by rememberSaveable { mutableStateOf("") }
-    var pv by rememberSaveable(tipo, cat) { mutableStateOf("") }
+    var nuevoPv by rememberSaveable { mutableStateOf("") }
+    var pendientePv by remember { mutableStateOf("") }   // el gasto recién previsto: se elige cuando ya está en el libro
     var error by remember { mutableStateOf(false) }
     val ctx = LocalContext.current
     // Desde el widget: el tipo ya elegido y el teclado en el monto
@@ -1675,10 +1680,12 @@ private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo,
         val v = kotlin.math.abs(Finanzas.monto(monto))
         if (v == 0.0) error = true
         else {
-            onAgregar(tipo, v, cat, nota, repite, pv)
+            // Un gasto de la Reserva del año elegido en el selector: el bolsillo es la Reserva y el ahorro suma a lo apartado
+            val pv = if (tipo == Tipo.AHO && cat.startsWith("pv:")) cat.removePrefix("pv:") else ""
+            onAgregar(tipo, v, if (cat.startsWith("pv")) "reserva" else cat, nota, repite, pv)
             com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(if (repite) ctx.getString(R.string.cu_fijo_quedo, plata(v), dia) else ctx.getString(R.string.cu_anotado, ctx.getString(when (tipo) {
                 Tipo.ING -> R.string.cu_ing1; Tipo.GAS -> R.string.cu_gas1; Tipo.AHO -> R.string.cu_aho1; Tipo.INV -> R.string.cu_inv1; Tipo.GEN -> R.string.cu_gen }), plata(v)))
-            monto = ""; nota = ""; error = false; repite = false; pv = ""
+            monto = ""; nota = ""; error = false; repite = false
         }
     }
     RutaCard {
@@ -1701,7 +1708,18 @@ private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo,
                 placeholder = { Text(plata(0.0)) }, textStyle = MaterialTheme.typography.titleMedium,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { agregar() }),
                 modifier = Modifier.weight(1f).focusRequester(focoMonto))
-            SelectorCategoria(tipo, cat, Modifier.weight(1.2f)) { cat = it }
+            val libroN = LocalCuentas.current?.libro?.value
+            fun elegirPv(id: String) {
+                val x = libroN?.anuales?.firstOrNull { it.id == id }; cat = "pv:$id"
+                if (x != null) { val R_ = com.rutaalacima.app.domain.model.Reserva
+                    val sug = kotlin.math.ceil(maxOf(0.0, R_.mensual(x) - R_.esteMes(x)))
+                    if (sug > 0 && Finanzas.monto(monto) == 0.0) monto = sug.toLong().toString()
+                    nota = ctx.getString(R.string.pv_mov_ap, x.n) }
+            }
+            SelectorCategoria(tipo, cat, Modifier.weight(1.2f), conReserva = tipo == Tipo.AHO) { c ->
+                when { c.startsWith("pvn:") -> nuevoPv = c.removePrefix("pvn:"); c.startsWith("pv:") -> elegirPv(c.removePrefix("pv:")); else -> cat = c }
+            }
+            if (nuevoPv.isNotEmpty()) reserva(nuevoPv) { id -> nuevoPv = ""; if (id != null) { cat = "pv:$id"; pendientePv = id } }
         }
         // Concepto · Cada mes · Agregar, en una sola fila
         val repiteDesc = stringResource(R.string.cu_repite_dia, dia)
@@ -1728,10 +1746,14 @@ private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo,
         }
         if (repite) Text(stringResource(R.string.cu_repite_dia, dia) + " · " + stringResource(R.string.cu_repite_ej),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp, start = 4.dp))
-        if (tipo == Tipo.AHO && cat == "reserva") reserva(pv) { id, sug, n ->
-            pv = id; nota = n
-            if (sug > 0 && Finanzas.monto(monto) == 0.0) monto = if (sug % 1.0 == 0.0) sug.toLong().toString() else sug.toString()
-            runCatching { focoMonto.requestFocus() }
+        val vmN = LocalCuentas.current
+        androidx.compose.runtime.LaunchedEffect(pendientePv) {
+            if (pendientePv.isEmpty() || vmN == null) return@LaunchedEffect
+            // Espera a que el gasto recién previsto esté en el libro y llena el monto que toca este mes
+            val x = kotlinx.coroutines.withTimeoutOrNull(3000) { vmN.libro.first { l -> l.anuales.any { it.id == pendientePv } } }?.anuales?.firstOrNull { it.id == pendientePv } ?: return@LaunchedEffect
+            val R_ = com.rutaalacima.app.domain.model.Reserva; val sug = kotlin.math.ceil(maxOf(0.0, R_.mensual(x) - R_.esteMes(x)))
+            if (sug > 0 && Finanzas.monto(monto) == 0.0) monto = sug.toLong().toString()
+            nota = ctx.getString(R.string.pv_mov_ap, x.n); pendientePv = ""; runCatching { focoMonto.requestFocus() }
         }
         extra()   // en pareja o en familia: ¿de quién es?
     }
@@ -1739,7 +1761,7 @@ private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo,
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SelectorCategoria(tipo: Tipo, actual: String, modifier: Modifier = Modifier, onElegir: (String) -> Unit) {
+private fun SelectorCategoria(tipo: Tipo, actual: String, modifier: Modifier = Modifier, conReserva: Boolean = false, onElegir: (String) -> Unit) {
     var abierto by remember { mutableStateOf(false) }
     var creando by remember { mutableStateOf(false) }
     if (creando) NuevaCategoriaDialogo(tipo, onCerrar = { creando = false }) { onElegir(it); creando = false }
@@ -1763,6 +1785,25 @@ private fun SelectorCategoria(tipo: Tipo, actual: String, modifier: Modifier = M
             val vmC = LocalCuentas.current
             if (vmC != null) DropdownMenuItem(text = { Text(stringResource(R.string.cu_nueva_categoria)) }, onClick = { abierto = false; creando = true },
                 leadingIcon = { Icon(Icons.Filled.Add, null) })
+            // Todo en un solo lugar: dentro de la Reserva del año, cada categoría con sus gastos (los que ya tienes, con lo que toca
+            // apartar este mes, y los más comunes para preverlos). "pv:<id>" o "pvn:<categoría>|<n>", igual que la web y el iPhone.
+            if (conReserva && libroC != null) {
+                val ctx = LocalContext.current; val R_ = com.rutaalacima.app.domain.model.Reserva
+                fun txt(n: String) = ctx.resources.getIdentifier(n, "string", ctx.packageName).takeIf { it != 0 }?.let { ctx.getString(it) } ?: n
+                R_.CATS.forEach { c ->
+                    Text(nombreCategoria(Tipo.AHO, "reserva") + " · " + txt("pv_cat_${c.k}"), style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 16.dp, top = 10.dp, bottom = 4.dp))
+                    libroC.anuales.filter { it.ca == c.k }.forEach { x -> val sug = kotlin.math.ceil(maxOf(0.0, R_.mensual(x) - R_.esteMes(x)))
+                        DropdownMenuItem(text = { Text(x.n + if (sug > 0) " · " + Cuentas.formato(sug, libroC.moneda) else "") },
+                            onClick = { onElegir("pv:${x.id}"); abierto = false },
+                            leadingIcon = { Icon(EstiloBol.ICONOS[c.icono] ?: Icons.Filled.Add, null, Modifier.size(20.dp)) })
+                    }
+                    c.cadas.indices.forEach { i -> val n = txt("pv_c_${c.k}_$i")
+                        if (libroC.anuales.none { it.n.equals(n, ignoreCase = true) }) DropdownMenuItem(text = { Text(n) }, onClick = { onElegir("pvn:${c.k}|$i"); abierto = false },
+                            leadingIcon = { Icon(Icons.Filled.Add, null, Modifier.size(20.dp)) })
+                    }
+                }
+            }
         }
     }
 }
