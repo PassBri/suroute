@@ -268,7 +268,8 @@ private struct GastosDelAnio: View {
             ForEach(l.sorted { (Reserva.falta($0) ?? 99) < (Reserva.falta($1) ?? 99) }) { x in tarjeta(x, l) }
             if !l.isEmpty {
                 let ya = l.reduce(0) { $0 + Reserva.esteMes($1) }
-                Text(L("pv_total", entero(Bolsos.cuotaReserva)) + (ya > 0 ? " " + L("pv_total_ya", Plata.texto(ya)) : "")).font(.subheadline.monospacedDigit()).foregroundStyle(Tema.tinta)
+                let total: String = L("pv_total", entero(Bolsos.cuotaReserva)) + (ya > 0 ? " " + L("pv_total_ya", Plata.texto(ya)) : "")
+                Text(total).font(.subheadline.monospacedDigit()).foregroundStyle(Tema.tinta)
             }
             Text(L("pv_por_cat")).font(.caption).foregroundStyle(Tema.tintaSuave)
             ScrollView(.horizontal, showsIndicators: false) {
@@ -300,10 +301,23 @@ private struct GastosDelAnio: View {
         }
     }
 
+    /// «Llevas X de Y · aparta Z al mes · este mes ya apartaste W».
+    private func lineaLleva(_ x: Bolsos.Anual, listo: Bool, mens: Double, ya: Double) -> String {
+        var t: String = L("pv_lleva", Plata.texto(x.apartado), Plata.texto(x.m))
+        if listo { t += " " + L("pv_completo") } else if mens > 0 { t += " " + L("pv_aparta", entero(mens)) }
+        if !listo && ya > 0 { t += " " + L("pv_ya_mes", Plata.texto(ya)) }
+        return t
+    }
+    /// Cuándo se paga: sin fecha, este mes o en cuántos meses.
+    private func cuandoTxt(_ x: Bolsos.Anual) -> String {
+        guard let f = Reserva.falta(x) else { return L("pv_sin_fecha") }
+        let nm: String = Reserva.mesPago(x).map { Fecha.nombreMes($0).lowercased() } ?? ""
+        if f == 0 { return L("pv_este_mes") }
+        return f == 1 ? L("pv_falta1", nm) : L("pv_falta", nm, f)
+    }
     @ViewBuilder private func tarjeta(_ x: Bolsos.Anual, _ l: [Bolsos.Anual]) -> some View {
-        let c = Reserva.cat(x.ca ?? ""), f = Reserva.falta(x), mens = Reserva.mensual(x), listo = x.apartado >= x.m, ya = Reserva.esteMes(x)
-        let nm = Reserva.mesPago(x).map { Fecha.nombreMes($0).lowercased() } ?? ""
-        let cuando = f == nil ? L("pv_sin_fecha") : f == 0 ? L("pv_este_mes") : f == 1 ? L("pv_falta1", nm) : L("pv_falta", nm, f ?? 0)
+        let c = Reserva.cat(x.ca ?? ""), mens = Reserva.mensual(x), listo = x.apartado >= x.m, ya = Reserva.esteMes(x)
+        let cuando = cuandoTxt(x)
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top, spacing: 10) {
                 Image(systemName: EstiloBol.simbolo(c.icono)).font(.body).foregroundStyle(Tema.burdeos)
@@ -317,8 +331,7 @@ private struct GastosDelAnio: View {
                     .buttonStyle(.plain).foregroundStyle(Tema.tintaSuave).accessibilityLabel(L("bo_anu_quitar"))
             }
             ProgressView(value: min(1, x.apartado / x.m)).tint(listo ? Color(red: 0.30, green: 0.48, blue: 0.35) : Tema.burdeos)
-            Text(L("pv_lleva", Plata.texto(x.apartado), Plata.texto(x.m)) + (listo ? " " + L("pv_completo") : mens > 0 ? " " + L("pv_aparta", entero(mens)) : "")
-                 + (!listo && ya > 0 ? " " + L("pv_ya_mes", Plata.texto(ya)) : ""))
+            Text(lineaLleva(x, listo: listo, mens: mens, ya: ya))
                 .font(.caption.monospacedDigit()).foregroundStyle(Tema.tintaSuave)
             HStack {
                 Spacer()
@@ -453,7 +466,10 @@ extension Bolsos {
         let anu = an.isEmpty ? "" : "<div class=\"mt-anu\"><h4>\(esc(L("pv_tit")))</h4><p>\(esc(L("bo_pdf_anu", Plata.texto(an.reduce(0) { $0 + $1.m }), Plata.texto(cuotaReserva))))</p><table class=\"mt-t\"><tbody>"
             + an.map { x in
                 let cuando = Reserva.mesPago(x).map { Fecha.nombreMes($0) } ?? L("pv_sin_fecha")
-                return "<tr><td>\(esc(x.n))</td><td class=\"suave\">\(esc(L("pv_cat_" + Reserva.cat(x.ca ?? "").k) + " · " + cuando))</td><td class=\"n\">\(esc(L("pv_lleva", Plata.texto(x.apartado), Plata.texto(x.m))))</td><td class=\"n\">\(esc(L("bo_anu_cuota", Plata.texto(Reserva.mensual(x).rounded(.up)))))</td></tr>" }.joined() + "</tbody></table></div>"
+                let cat: String = L("pv_cat_" + Reserva.cat(x.ca ?? "").k) + " · " + cuando
+                let lleva: String = L("pv_lleva", Plata.texto(x.apartado), Plata.texto(x.m))
+                let cuota: String = L("bo_anu_cuota", Plata.texto(Reserva.mensual(x).rounded(.up)))
+                return "<tr><td>\(esc(x.n))</td><td class=\"suave\">\(esc(cat))</td><td class=\"n\">\(esc(lleva))</td><td class=\"n\">\(esc(cuota))</td></tr>" }.joined() + "</tbody></table></div>"
         let pp = pctPagate, ppMeta = (tot["ing"] ?? 0) * Double(pp) / 100, ppHecho = (tot["aho"] ?? 0) + (tot["inv"] ?? 0)
         let pagate = "<div class=\"bol-pagate\"><div class=\"bp-cab\"><span>\(esc(L("pp_tit")))</span><span>\(pp) %</span></div><p>\(esc(L("pp_txt")))</p>"
             + (ppMeta > 0 ? "<span class=\"bl-barra\"><i style=\"width:\(f(min(1, ppHecho / ppMeta) * 100))%\"></i></span><small>\(esc(L("pp_dato", Plata.texto((tot["ing"] ?? 0).rounded()), Plata.texto(ppHecho.rounded()), String(format: "%.1f", ppHecho / max(1, tot["ing"] ?? 1) * 100)))) \(esc(ppHecho >= ppMeta ? L("pp_meta_ok", pp, Plata.texto(ppMeta.rounded())) : L("pp_meta_falta", pp, Plata.texto(ppMeta.rounded()), Plata.texto((ppMeta - ppHecho).rounded()))))</small>" : "") + "</div>"
