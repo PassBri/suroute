@@ -4876,4 +4876,6 @@
     <string name="pv_c_suscripciones_2">Plataformas pagas por ano</string>
     <string name="pv_c_imprevistos_0">Imprevistos</string>
     <string name="pv_c_imprevistos_1">Consertos urgentes</string>
+    <string name="pv_para_cual">Para qual é esta poupança?</string>
+    <string name="pv_comunes">Gastos mais comuns: toque em um para prever</string>
 </resources>

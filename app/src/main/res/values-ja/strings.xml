@@ -4876,4 +4876,6 @@
     <string name="pv_c_suscripciones_2">年払いのサービス</string>
     <string name="pv_c_imprevistos_0">急な出費</string>
     <string name="pv_c_imprevistos_1">緊急の修理</string>
+    <string name="pv_para_cual">この貯蓄は何のため？</string>
+    <string name="pv_comunes">よくある出費：タップして備える</string>
 </resources>

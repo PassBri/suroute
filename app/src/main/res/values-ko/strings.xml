@@ -4876,4 +4876,6 @@
     <string name="pv_c_suscripciones_2">연간 결제 서비스</string>
     <string name="pv_c_imprevistos_0">비상금</string>
     <string name="pv_c_imprevistos_1">긴급 수리</string>
+    <string name="pv_para_cual">이 저축은 어디에 쓰나요?</string>
+    <string name="pv_comunes">가장 흔한 지출: 눌러서 미리 대비하세요</string>
 </resources>

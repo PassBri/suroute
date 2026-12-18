@@ -70,6 +70,13 @@ enum Reserva {
         } else { y.ah = x.apartado + monto; y.mm = ym(hoy); y.mv = esteMes(x, hoy) + monto }
         return y
     }
+    /// Un ahorro anotado en el día para un gasto previsto suma a lo apartado (igual que reservaAbono en la web).
+    static func abono(_ id: String, _ m: Double, fecha: String) {
+        let l = Bolsos.anuales(); guard let x = l.first(where: { $0.id == id }) else { return }
+        var y = x
+        if String(fecha.prefix(7)) == ym() { y = mover(x, m, pagar: false) } else { y.ah = x.apartado + m }
+        Bolsos.guardarAnuales(l.map { $0.id == id ? y : $0 })
+    }
     /// Anota hoy el ahorro (apartar) o el gasto (pagar) en el libro y guarda el gasto previsto.
     static func anotar(_ x: Bolsos.Anual, _ monto: Double, pagar: Bool) {
         let f = Fecha.iso(), c = cat(x.ca ?? "")

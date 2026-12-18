@@ -303,22 +303,73 @@ private fun GastosDelAnio(libro: Libro, plata: (Double) -> String, vm: CuentasVi
     } }
 }
 
+/**
+ * Al anotar un ahorro en la Reserva del año (en el día): para cuál gasto previsto es y los gastos más comunes por categoría,
+ * para preverlos ahí mismo (igual que reservaDia en la web y ReservaDiaVista en iPhone).
+ */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+internal fun ReservaDia(libro: Libro, plata: (Double) -> String, vm: CuentasViewModel, elegido: String, onElegir: (String, Double, String) -> Unit) {
+    val ctx = LocalContext.current
+    val R_ = com.rutaalacima.app.domain.model.Reserva
+    fun txt(nombre: String) = ctx.resources.getIdentifier(nombre, "string", ctx.packageName).takeIf { it != 0 }?.let { ctx.getString(it) } ?: nombre
+    fun nombreMes(mes: Int) = java.time.Month.of(mes).getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, java.util.Locale.getDefault())
+    var abierta by rememberSaveable { mutableStateOf("") }
+    var nuevo by remember { mutableStateOf<Pair<String, Int>?>(null) }
+    val cs = MaterialTheme.colorScheme
+    fun elegir(x: Cuentas.Anual) = onElegir(x.id, kotlin.math.ceil(maxOf(0.0, R_.mensual(x) - R_.esteMes(x))), ctx.getString(R.string.pv_mov_ap, x.n))
+    Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (libro.anuales.isNotEmpty()) {
+            Text(stringResource(R.string.pv_para_cual), style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                libro.anuales.forEach { x -> val c = R_.cat(x.ca); val sug = kotlin.math.ceil(maxOf(0.0, R_.mensual(x) - R_.esteMes(x)))
+                    androidx.compose.material3.FilterChip(elegido == x.id, { elegir(x) },
+                        { Text(x.n + if (sug > 0) " · " + plata(sug) else if (x.ah >= x.m) " · " + stringResource(R.string.pv_completo).trimStart('·', ' ') else "", maxLines = 1) },
+                        leadingIcon = { Icon(EstiloBol.ICONOS[c.icono] ?: Icons.Filled.Add, null, Modifier.size(18.dp)) })
+                }
+            }
+        }
+        Text(stringResource(R.string.pv_comunes), style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            R_.CATS.forEach { c ->
+                androidx.compose.material3.FilterChip(abierta == c.k, { abierta = if (abierta == c.k) "" else c.k }, { Text(txt("pv_cat_${c.k}")) },
+                    leadingIcon = { Icon(EstiloBol.ICONOS[c.icono] ?: Icons.Filled.Add, null, Modifier.size(18.dp)) })
+            }
+        }
+        if (abierta.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            val c = R_.cat(abierta)
+            c.cadas.forEachIndexed { i, _ -> val n = txt("pv_c_${c.k}_$i"); val ya = libro.anuales.firstOrNull { it.n.equals(n, ignoreCase = true) }
+                androidx.compose.material3.AssistChip({ if (ya != null) elegir(ya) else nuevo = c.k to i }, { Text(n) },
+                    leadingIcon = if (ya == null) ({ Icon(Icons.Filled.Add, null, Modifier.size(16.dp)) }) else null)
+            }
+        }
+    }
+    nuevo?.let { (k, i) -> val c = R_.cat(k)
+        androidx.compose.material3.AlertDialog(onDismissRequest = { nuevo = null }, confirmButton = {}, title = { Text(txt("pv_c_${k}_$i")) },
+            text = { FormReserva(c, ::txt, ::nombreMes, plata, onCancelar = { nuevo = null }, nombre0 = txt("pv_c_${k}_$i"), cada0 = c.cadas.getOrNull(i)) { n, m, cada, mes, ah, ap ->
+                val x = vm.agregarAnual(n, m, mes, k, cada, ah, ap); nuevo = null
+                com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(ctx.getString(R.string.pv_nuevo, x.n, plata(kotlin.math.ceil(R_.mensual(x)))))
+                elegir(x)
+            } })
+    }
+}
+
 /** El formulario de un gasto previsto: los conceptos comunes de la categoría a un toque, cuánto, cada cuánto, el mes y lo que ya hay. */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun FormReserva(c: com.rutaalacima.app.domain.model.Reserva.Cat, txt: (String) -> String, nombreMes: (Int) -> String, plata: (Double) -> String,
-                        onCancelar: () -> Unit, onListo: (String, Double, Int, Int, Double, Double) -> Unit) {
+                        onCancelar: () -> Unit, nombre0: String = "", cada0: Int? = null, onListo: (String, Double, Int, Int, Double, Double) -> Unit) {
     val mesHoy = java.time.LocalDate.now().monthValue
-    var nombre by rememberSaveable(c.k) { mutableStateOf("") }
+    var nombre by rememberSaveable(c.k, nombre0) { mutableStateOf(nombre0) }
     var valor by rememberSaveable(c.k) { mutableStateOf("") }
-    var cada by rememberSaveable(c.k) { mutableStateOf(c.cadas.first()) }
+    var cada by rememberSaveable(c.k, nombre0) { mutableStateOf(cada0 ?: c.cadas.first()) }
     var mes by rememberSaveable(c.k) { mutableStateOf(mesHoy) }
     var llevo by rememberSaveable(c.k) { mutableStateOf("") }
     var ap by rememberSaveable(c.k) { mutableStateOf("") }
     var menuMes by remember { mutableStateOf(false) }
     var menuCada by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (nombre0.isEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             c.cadas.forEachIndexed { i, k -> val n = txt("pv_c_${c.k}_$i")
                 androidx.compose.material3.AssistChip({ nombre = n; cada = k }, { Text(n) }) }
         }

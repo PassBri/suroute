@@ -345,10 +345,87 @@ private struct GastosDelAnio: View {
     }
 }
 
+/// Al anotar un ahorro en la Reserva del año (en el día): para cuál gasto previsto es y los gastos más comunes por categoría,
+/// para preverlos ahí mismo (igual que reservaDia en la web y ReservaDia en Android).
+struct ReservaDiaVista: View {
+    let elegido: String
+    let elegir: (String, Double, String) -> Void
+    @State private var abierta = ""
+    @State private var nuevo: Nuevo?
+    @State private var version = 0
+    struct Nuevo: Identifiable { let k: String; let i: Int; var id: String { "\(k)\(i)" } }
+    private func sugerido(_ x: Bolsos.Anual) -> Double { max(0, Reserva.mensual(x) - Reserva.esteMes(x)).rounded(.up) }
+    private func tomar(_ x: Bolsos.Anual) { elegir(x.id, sugerido(x), L("pv_mov_ap", x.n)) }
+
+    var body: some View {
+        let l = Bolsos.anuales()
+        VStack(alignment: .leading, spacing: 8) {
+            if !l.isEmpty {
+                Text(L("pv_para_cual")).font(.caption).foregroundStyle(Tema.tintaSuave)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) { ForEach(l) { x in chip(etiqueta(x), Reserva.cat(x.ca ?? "").icono, sel: elegido == x.id) { tomar(x) } } }
+                }
+            }
+            Text(L("pv_comunes")).font(.caption).foregroundStyle(Tema.tintaSuave)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(Reserva.cats, id: \.k) { c in chip(L("pv_cat_" + c.k), c.icono, sel: abierta == c.k) { abierta = abierta == c.k ? "" : c.k } }
+                }
+            }
+            if !abierta.isEmpty {
+                let c = Reserva.cat(abierta)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(Array(c.cadas.indices), id: \.self) { i in
+                            let n = L("pv_c_\(c.k)_\(i)")
+                            let ya = l.first { $0.n.lowercased() == n.lowercased() }
+                            Button { if let ya { tomar(ya) } else { nuevo = Nuevo(k: c.k, i: i) } } label: {
+                                Label(n, systemImage: ya == nil ? "plus" : "checkmark").font(.caption)
+                            }
+                            .buttonStyle(.bordered)
+                        }
+                    }
+                }
+            }
+        }
+        .id(version)
+        .sheet(item: $nuevo) { nv in
+            let c = Reserva.cat(nv.k)
+            NavigationStack {
+                ScrollView {
+                    FormReserva(c: c, cancelar: { nuevo = nil }, nombre0: L("pv_c_\(nv.k)_\(nv.i)"), cada0: c.cadas.indices.contains(nv.i) ? c.cadas[nv.i] : nil) { x in
+                        Bolsos.guardarAnuales(Bolsos.anuales() + [x]); nuevo = nil; version += 1; tomar(x)
+                    }
+                    .padding()
+                }
+                .navigationTitle(L("pv_tit")).navigationBarTitleDisplayMode(.inline)
+            }
+            .presentationDetents([.medium, .large])
+        }
+    }
+
+    private func etiqueta(_ x: Bolsos.Anual) -> String {
+        let s = sugerido(x)
+        if s > 0 { return x.n + " · " + Plata.texto(s) }
+        return x.apartado >= x.m ? x.n + " ✓" : x.n
+    }
+    private func chip(_ t: String, _ icono: String, sel: Bool, _ accion: @escaping () -> Void) -> some View {
+        Button(action: accion) {
+            Label(t, systemImage: EstiloBol.simbolo(icono)).font(.caption.weight(sel ? .semibold : .regular))
+                .padding(.horizontal, 10).frame(height: 34)
+                .background(sel ? Tema.burdeosSuave : Color.clear, in: Capsule())
+                .overlay(Capsule().stroke(sel ? Tema.burdeos : Tema.linea, lineWidth: 1))
+        }
+        .buttonStyle(.plain).foregroundStyle(Tema.tinta).accessibilityAddTraits(sel ? .isSelected : [])
+    }
+}
+
 /// El formulario de un gasto previsto: los conceptos comunes de la categoría a un toque, cuánto, cada cuánto, el mes y lo que ya hay.
 private struct FormReserva: View {
     let c: Reserva.Cat
     let cancelar: () -> Void
+    var nombre0: String = ""
+    var cada0: Int? = nil
     let listo: (Bolsos.Anual) -> Void
     @State private var nombre = ""
     @State private var valor = ""
@@ -358,14 +435,14 @@ private struct FormReserva: View {
     @State private var ap = ""
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            ScrollView(.horizontal, showsIndicators: false) {
+            if nombre0.isEmpty { ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
                     ForEach(Array(c.cadas.enumerated()), id: \.offset) { i, k in
                         let n = L("pv_c_\(c.k)_\(i)")
                         Button(n) { nombre = n; cada = k }.buttonStyle(.bordered).font(.caption)
                     }
                 }
-            }
+            } }
             TextField(L("pv_que"), text: $nombre).textFieldStyle(.roundedBorder)
             TextField(L(c.k == "imprevistos" ? "pv_valor_meta" : "pv_valor"), text: $valor).keyboardType(.decimalPad).textFieldStyle(.roundedBorder)
             HStack {
@@ -394,7 +471,7 @@ private struct FormReserva: View {
         }
         .padding(10)
         .background(Tema.hoja, in: RoundedRectangle(cornerRadius: 12))
-        .onAppear { cada = c.cadas.first ?? 12 }
+        .onAppear { cada = cada0 ?? c.cadas.first ?? 12; if !nombre0.isEmpty { nombre = nombre0 } }
     }
 }
 

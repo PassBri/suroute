@@ -196,6 +196,7 @@ struct DiaFin: View {
     @State private var anotado = 0
     @State private var repite = false
     @State private var meta = ""
+    @State private var pv = ""   // el gasto previsto de la Reserva del año al que va este ahorro
     @State private var deuda = ""
     @State private var creandoCat = false
     @State private var nuevaCat = ""
@@ -255,6 +256,13 @@ struct DiaFin: View {
                         ForEach(Deudas.lista()) { x in Text(x.nombre).tag(x.id) }
                     }
                 }
+                if tipo == .aho, cat == "reserva" {
+                    // Para cuál gasto previsto es este ahorro, y los gastos más comunes para preverlos ahí mismo (igual que la web y Android)
+                    ReservaDiaVista(elegido: pv) { id, sug, n in
+                        pv = id; concepto = n
+                        if sug > 0 && Plata.leer(monto) <= 0 { monto = sug.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(sug)) : String(sug) }
+                    }
+                }
                 let personas = Ambito.personas()
                 if !personas.isEmpty { QuienPicker(q: $quien, personas: personas) }
                 Toggle(L("cu_repite_dia", Int(fecha.suffix(2)) ?? 1), isOn: $repite).tint(Tema.ok)
@@ -268,10 +276,13 @@ struct DiaFin: View {
                         if !meta.isEmpty, let mm = MetasFin.lista().first(where: { $0.id == meta }), mm.clase == claseMov { extra["meta"] = .texto(meta); if mm.clase == "deu" && deuda.isEmpty && !mm.deuda.isEmpty { extra["d"] = .texto(mm.deuda) } }
                         if tipo == .gas && cat == "deudas" && !deuda.isEmpty { extra["d"] = .texto(deuda) }
                         if !quien.isEmpty && !Ambito.personas().isEmpty { extra["q"] = .texto(quien) }
+                        let pvOk = tipo == .aho && cat == "reserva" ? pv : ""
+                        if !pvOk.isEmpty { extra["pv"] = .texto(pvOk) }
                         Movs.agregar(fecha, t: tipo, m: m, c: cat, n: n, extra: extra)
+                        if !pvOk.isEmpty { Reserva.abono(pvOk, m, fecha: fecha) }
                         alcance = tipo == .gas ? Bolsos.meAlcanza(String(fecha.prefix(7)), cat) : nil   // «¿Me alcanza?»
                     }
-                    monto = ""; concepto = ""; repite = false; anotado += 1; enMonto = true
+                    monto = ""; concepto = ""; repite = false; pv = ""; anotado += 1; enMonto = true
                 } label: { Label(L("cu_agregar"), systemImage: "plus").frame(maxWidth: .infinity) }
                     .buttonStyle(.borderedProminent).foregroundStyle(Tema.sobreColor).disabled(Plata.leer(monto) <= 0)
                     .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))

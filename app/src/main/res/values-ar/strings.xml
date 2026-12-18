@@ -4880,4 +4880,6 @@
     <string name="pv_c_suscripciones_2">منصات تُدفع سنوياً</string>
     <string name="pv_c_imprevistos_0">الطوارئ</string>
     <string name="pv_c_imprevistos_1">إصلاحات عاجلة</string>
+    <string name="pv_para_cual">لأي شيء هذا الادخار؟</string>
+    <string name="pv_comunes">أكثر المصاريف شيوعاً: اضغط على واحد للتخطيط له</string>
 </resources>

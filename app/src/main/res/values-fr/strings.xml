@@ -4876,4 +4876,6 @@
     <string name="pv_c_suscripciones_2">Abonnements payés à l\'année</string>
     <string name="pv_c_imprevistos_0">Imprévus</string>
     <string name="pv_c_imprevistos_1">Réparations urgentes</string>
+    <string name="pv_para_cual">Pour quoi est cette épargne ?</string>
+    <string name="pv_comunes">Dépenses les plus courantes : touchez-en une pour la prévoir</string>
 </resources>

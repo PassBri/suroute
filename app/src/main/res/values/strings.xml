@@ -4885,4 +4885,6 @@
     <string name="pv_c_suscripciones_2">Plataformas de un pago al año</string>
     <string name="pv_c_imprevistos_0">Imprevistos</string>
     <string name="pv_c_imprevistos_1">Arreglos urgentes</string>
+    <string name="pv_para_cual">¿Para cuál es este ahorro?</string>
+    <string name="pv_comunes">Gastos más comunes: toca uno para preverlo</string>
 </resources>

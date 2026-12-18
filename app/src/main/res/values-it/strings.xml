@@ -4876,4 +4876,6 @@
     <string name="pv_c_suscripciones_2">Piattaforme pagate all\'anno</string>
     <string name="pv_c_imprevistos_0">Imprevisti</string>
     <string name="pv_c_imprevistos_1">Riparazioni urgenti</string>
+    <string name="pv_para_cual">Per cosa è questo risparmio?</string>
+    <string name="pv_comunes">Spese più comuni: toccane una per prevederla</string>
 </resources>

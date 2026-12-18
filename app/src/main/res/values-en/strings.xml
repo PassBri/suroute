@@ -4876,4 +4876,6 @@
     <string name="pv_c_suscripciones_2">Yearly subscriptions</string>
     <string name="pv_c_imprevistos_0">Emergencies</string>
     <string name="pv_c_imprevistos_1">Urgent repairs</string>
+    <string name="pv_para_cual">What is this saving for?</string>
+    <string name="pv_comunes">Most common expenses: tap one to plan for it</string>
 </resources>

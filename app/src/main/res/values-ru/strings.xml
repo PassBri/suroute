@@ -4878,4 +4878,6 @@
     <string name="pv_c_suscripciones_2">Сервисы с оплатой за год</string>
     <string name="pv_c_imprevistos_0">Непредвиденное</string>
     <string name="pv_c_imprevistos_1">Срочный ремонт</string>
+    <string name="pv_para_cual">На что эти накопления?</string>
+    <string name="pv_comunes">Самые частые расходы: нажмите, чтобы предусмотреть</string>
 </resources>

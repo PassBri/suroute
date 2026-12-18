@@ -4876,4 +4876,6 @@
     <string name="pv_c_suscripciones_2">सालाना भुगतान वाली सेवाएँ</string>
     <string name="pv_c_imprevistos_0">अचानक खर्च</string>
     <string name="pv_c_imprevistos_1">ज़रूरी मरम्मत</string>
+    <string name="pv_para_cual">यह बचत किसके लिए है?</string>
+    <string name="pv_comunes">सबसे आम खर्च: पहले से तैयारी के लिए एक चुनें</string>
 </resources>

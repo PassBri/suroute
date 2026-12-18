@@ -314003,6 +314003,83 @@
     }
    }
   },
+  "pv_comunes": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "أكثر المصاريف شيوعاً: اضغط على واحد للتخطيط له"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Häufigste Ausgaben: tippe eine an, um sie einzuplanen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Most common expenses: tap one to plan for it"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gastos más comunes: toca uno para preverlo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dépenses les plus courantes : touchez-en une pour la prévoir"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "सबसे आम खर्च: पहले से तैयारी के लिए एक चुनें"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spese più comuni: toccane una per prevederla"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "よくある出費：タップして備える"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "가장 흔한 지출: 눌러서 미리 대비하세요"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gastos mais comuns: toque em um para prever"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Самые частые расходы: нажмите, чтобы предусмотреть"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "最常见的开销：点一个提前规划"
+     }
+    }
+   }
+  },
   "pv_cuanto_ap": {
    "extractionState": "manual",
    "localizations": {
@@ -315539,6 +315616,83 @@
      "stringUnit": {
       "state": "translated",
       "value": "已付款"
+     }
+    }
+   }
+  },
+  "pv_para_cual": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "لأي شيء هذا الادخار؟"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wofür ist diese Ersparnis?"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "What is this saving for?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Para cuál es este ahorro?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pour quoi est cette épargne ?"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "यह बचत किसके लिए है?"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Per cosa è questo risparmio?"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "この貯蓄は何のため？"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이 저축은 어디에 쓰나요?"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Para qual é esta poupança?"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "На что эти накопления?"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "这笔储蓄用于哪一项？"
      }
     }
    }

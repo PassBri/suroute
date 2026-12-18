@@ -255,9 +255,18 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
     private suspend fun guardados(f: String) = Cuentas.leer(c.respuestas.cargar(Cuentas.WB)[Cuentas.claveDia(f)])
     private suspend fun guardar(f: String, xs: List<Mov>) = escribir(Cuentas.claveDia(f), Cuentas.escribir(xs))
 
-    fun agregar(f: String, t: Tipo, monto: Double, cat: String, nota: String, repite: Boolean = false, q: String? = null) = viewModelScope.launch {
+    fun agregar(f: String, t: Tipo, monto: Double, cat: String, nota: String, repite: Boolean = false, q: String? = null, pv: String = "") = viewModelScope.launch {
         if (repite) fijos { it + com.rutaalacima.app.domain.model.Fijos.Fijo("f" + System.currentTimeMillis(), t.codigo, monto, cat, nota.trim(), f.takeLast(2).toInt(), f.take(7), q = q?.ifEmpty { null }) }
-        else guardar(f, guardados(f) + Mov("m" + System.currentTimeMillis(), t.codigo, monto, cat, nota.trim(), q = q?.ifEmpty { null }))
+        else {
+            val pvOk = pv.takeIf { t == Tipo.AHO && cat == "reserva" && it.isNotEmpty() }
+            guardar(f, guardados(f) + Mov("m" + System.currentTimeMillis(), t.codigo, monto, cat, nota.trim(), q = q?.ifEmpty { null }, pv = pvOk))
+            // Un ahorro para un gasto previsto de la Reserva del año suma a lo apartado (igual que reservaAbono en la web)
+            libro.value.anuales.firstOrNull { it.id == pvOk }?.let { x ->
+                val R_ = com.rutaalacima.app.domain.model.Reserva
+                val y = if (f.take(7) == R_.ym()) R_.mover(x, monto, pagar = false) else x.copy(ah = x.ah + monto)
+                poner("fin#anuales", Cuentas.escribirAnuales(libro.value.anuales.map { if (it.id == x.id) y else it }))
+            }
+        }
     }
 
     /** Anota un movimiento frecuente en el día [f] con su mismo monto (y la deuda o meta que paga). Devuelve su id para deshacer. */
@@ -1553,11 +1562,12 @@ private fun LazyListScope.dia(f: LocalDate, libro: Libro, plata: (Double) -> Str
         val personas = Ambito.personas(ctx, libro.respuestas)
         var quien by rememberSaveable { mutableStateOf("") }
         NuevoMovimiento(plata, f.dayOfMonth, sugerir = { t, c -> libro.conceptos(t, c) },
-            extra = { if (personas.isNotEmpty()) QuienChips(personas, quien, Modifier.padding(top = 8.dp)) { quien = it } }) { t, m, c, n, rep ->
+            extra = { if (personas.isNotEmpty()) QuienChips(personas, quien, Modifier.padding(top = 8.dp)) { quien = it } },
+            reserva = { pv, elegir -> ReservaDia(libro, plata, vm, pv, elegir) }) { t, m, c, n, rep, pv ->
             // «¿Me alcanza?»: si el bolsillo tiene tope, el aviso dice cuánto queda (igual que la web)
             val aviso = if (t == Tipo.GAS && !rep) meAlcanza(ctx, libro, fs.take(7), c, m, libro.propias[t.codigo]?.firstOrNull { it.c == c }?.n
                 ?: ctx.resources.getIdentifier("cu_cat_gas_$c", "string", ctx.packageName).let { if (it != 0) ctx.getString(it) else c }, plata) else null
-            vm.agregar(fs, t, m, c, n, rep, quien.takeIf { personas.isNotEmpty() })
+            vm.agregar(fs, t, m, c, n, rep, quien.takeIf { personas.isNotEmpty() }, pv)
             if (aviso != null) alcance.launch { avisos.currentSnackbarData?.dismiss(); avisos.showSnackbar(aviso, withDismissAction = true) }
         }
     }
@@ -1640,12 +1650,16 @@ private fun AvisoFijosAntes(ym: YearMonth, libro: Libro, vm: CuentasViewModel) {
 /** Anotar un movimiento: tipo, monto, categoría y concepto. El monto y la categoría bastan. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo, String) -> List<String> = { _, _ -> emptyList() }, extra: @Composable () -> Unit = {}, onAgregar: (Tipo, Double, String, String, Boolean) -> Unit) {
+private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo, String) -> List<String> = { _, _ -> emptyList() }, extra: @Composable () -> Unit = {},
+                            /** Al ahorrar en la Reserva del año: para cuál gasto previsto es y los gastos más comunes (elegir: id, monto sugerido, concepto). */
+                            reserva: @Composable (String, (String, Double, String) -> Unit) -> Unit = { _, _ -> },
+                            onAgregar: (Tipo, Double, String, String, Boolean, String) -> Unit) {
     var repite by rememberSaveable { mutableStateOf(false) }
     var tipo by rememberSaveable { mutableStateOf(Tipo.GAS) }
     var monto by rememberSaveable { mutableStateOf("") }
     var cat by rememberSaveable(tipo) { mutableStateOf(Cuentas.CATEGORIAS.getValue(tipo).first().first) }
     var nota by rememberSaveable { mutableStateOf("") }
+    var pv by rememberSaveable(tipo, cat) { mutableStateOf("") }
     var error by remember { mutableStateOf(false) }
     val ctx = LocalContext.current
     // Desde el widget: el tipo ya elegido y el teclado en el monto
@@ -1661,10 +1675,10 @@ private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo,
         val v = kotlin.math.abs(Finanzas.monto(monto))
         if (v == 0.0) error = true
         else {
-            onAgregar(tipo, v, cat, nota, repite)
+            onAgregar(tipo, v, cat, nota, repite, pv)
             com.rutaalacima.app.ui.theme.AvisoGlobal.mostrar(if (repite) ctx.getString(R.string.cu_fijo_quedo, plata(v), dia) else ctx.getString(R.string.cu_anotado, ctx.getString(when (tipo) {
                 Tipo.ING -> R.string.cu_ing1; Tipo.GAS -> R.string.cu_gas1; Tipo.AHO -> R.string.cu_aho1; Tipo.INV -> R.string.cu_inv1; Tipo.GEN -> R.string.cu_gen }), plata(v)))
-            monto = ""; nota = ""; error = false; repite = false
+            monto = ""; nota = ""; error = false; repite = false; pv = ""
         }
     }
     RutaCard {
@@ -1714,6 +1728,11 @@ private fun NuevoMovimiento(plata: (Double) -> String, dia: Int, sugerir: (Tipo,
         }
         if (repite) Text(stringResource(R.string.cu_repite_dia, dia) + " · " + stringResource(R.string.cu_repite_ej),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp, start = 4.dp))
+        if (tipo == Tipo.AHO && cat == "reserva") reserva(pv) { id, sug, n ->
+            pv = id; nota = n
+            if (sug > 0 && Finanzas.monto(monto) == 0.0) monto = if (sug % 1.0 == 0.0) sug.toLong().toString() else sug.toString()
+            runCatching { focoMonto.requestFocus() }
+        }
         extra()   // en pareja o en familia: ¿de quién es?
     }
 }

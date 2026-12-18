@@ -8201,3 +8201,11 @@ label.alb-ed span { display: grid; gap: 2px; } label.alb-ed small { font-size: 1
 .res-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 520px) { .res-dos { grid-template-columns: 1fr; } }
 .res-form .botones { display: flex; justify-content: flex-end; gap: 8px; }
+/* Reserva del año al anotar el día */
+.res-dia:empty { display: none; }
+.res-dia { margin-top: 10px; padding-top: 4px; border-top: 1px dashed var(--linea); }
+.res-dia .res-et:first-child { margin-top: 8px; }
+.res-dia .chip[aria-pressed="true"] { background: var(--oro-suave); border-color: var(--oro); font-weight: 600; }
+.res-dia .chip small { color: var(--tinta-suave); font-weight: 400; }
+.res-dia .res-conceptos { margin-top: 8px; }
+.res-dia .res-conceptos .chip .i { width: 16px; height: 16px; }

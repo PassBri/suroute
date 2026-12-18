@@ -4876,4 +4876,6 @@
     <string name="pv_c_suscripciones_2">按年付费的平台</string>
     <string name="pv_c_imprevistos_0">意外</string>
     <string name="pv_c_imprevistos_1">紧急维修</string>
+    <string name="pv_para_cual">这笔储蓄用于哪一项？</string>
+    <string name="pv_comunes">最常见的开销：点一个提前规划</string>
 </resources>
