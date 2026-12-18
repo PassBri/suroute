@@ -36,13 +36,30 @@ struct FotoAlb: Hashable {
 /// Una página armada a mano: su diseño (UNA, VERTICAL, COMPLETA, MARCO, DOS, TRES, CUATRO, SEIS), sus fotos y su tamaño (60–100 %).
 struct PagAlb: Hashable {
     var ly = "UNA"; var f: [String] = []; var t = 100
+    /// Fondo, estilo de las fotos, inclinadas, texto y adorno de la página (las mismas claves que la web y Android: fo, es, in, tx, ad).
+    var fo = ""; var es = ""; var inc = false; var tx = ""; var ad = ""
+    static let fondos: [(String, UInt32)] = [("", 0xF5EFE3), ("blanco", 0xFFFFFF), ("crema", 0xF6EEDC), ("kraft", 0xCDB38E), ("salvia", 0xDCE3D3),
+                                             ("cielo", 0xDCE7EE), ("rosa", 0xF4E1DC), ("noche", 0x22201E), ("lacre", 0x7A2A1C)]
+    static let estilos = ["", "borde", "polaroid", "redonda", "sombra", "esquinas", "cinta"]
+    static let adornos = ["", "sello", "montana", "brujula", "ramita", "sol", "corazon"]
     static let disenos: [(String, Int)] = [("UNA", 1), ("VERTICAL", 1), ("COMPLETA", 1), ("MARCO", 1), ("DOS", 2), ("TRES", 3), ("CUATRO", 4), ("SEIS", 6)]
     static func cupo(_ ly: String) -> Int { disenos.first { $0.0 == ly }?.1 ?? 1 }
     static func paraN(_ n: Int) -> String { n <= 1 ? "UNA" : n == 2 ? "DOS" : n == 3 ? "TRES" : n == 4 ? "CUATRO" : "SEIS" }
     static func de(_ x: Any?) -> [PagAlb] {
-        (x as? [[String: Any]] ?? []).map { o in PagAlb(ly: o["ly"] as? String ?? "UNA", f: o["f"] as? [String] ?? [], t: (o["t"] as? NSNumber)?.intValue ?? 100) }
+        (x as? [[String: Any]] ?? []).map { o in
+            PagAlb(ly: o["ly"] as? String ?? "UNA", f: o["f"] as? [String] ?? [], t: (o["t"] as? NSNumber)?.intValue ?? 100,
+                   fo: o["fo"] as? String ?? "", es: o["es"] as? String ?? "", inc: ((o["in"] as? NSNumber)?.intValue ?? 0) != 0,
+                   tx: o["tx"] as? String ?? "", ad: o["ad"] as? String ?? "")
+        }
     }
-    static func json(_ l: [PagAlb]) -> [[String: Any]] { l.map { p in var o: [String: Any] = ["ly": p.ly, "f": p.f]; if p.t < 100 { o["t"] = p.t }; return o } }
+    static func json(_ l: [PagAlb]) -> [[String: Any]] {
+        l.map { p in
+            var o: [String: Any] = ["ly": p.ly, "f": p.f]; if p.t < 100 { o["t"] = p.t }
+            if !p.fo.isEmpty { o["fo"] = p.fo }; if !p.es.isEmpty { o["es"] = p.es }; if p.inc { o["in"] = 1 }
+            if !p.tx.isEmpty { o["tx"] = p.tx }; if !p.ad.isEmpty { o["ad"] = p.ad }
+            return o
+        }
+    }
 }
 struct Recuerdo: Identifiable, Hashable {
     var id: String; var f: String; var h = ""; var o = ""; var t = ""; var l = ""; var v = ""; var p = ""; var n = ""; var ly = ""; var m = ""; var dz = ""; var c: Int64 = 0
@@ -1088,7 +1105,11 @@ struct HojaEncuadre: View {
                             Text(L("alb_ed_acercar") + " \(e.z) %").font(.subheadline).frame(width: 120, alignment: .leading)
                             Slider(value: Binding(get: { Double(e.z) }, set: { e.z = Int(($0 / 5).rounded() * 5) }), in: 100...300)
                         }
-                        Toggle(isOn: $e.vo) { Label(L("alb_ed_voltear"), systemImage: "arrow.left.and.right.righttriangle.left.righttriangle.right") }.toggleStyle(.button).tint(Tema.burdeos)
+                        HStack {
+                            Toggle(isOn: $e.vo) { Label(L("alb_ed_voltear"), systemImage: "arrow.left.and.right.righttriangle.left.righttriangle.right") }.toggleStyle(.button).tint(Tema.burdeos)
+                            // Mejorar: el mismo ajuste que la web y Android (un poco más de luz, contraste, color y calidez)
+                            Button { e.br = 6; e.ct = 12; e.sa = 14; e.ca = 4 } label: { Label(L("alb_ed_mejorar"), systemImage: "wand.and.stars") }.buttonStyle(.bordered).tint(Tema.burdeos)
+                        }
                         Text(L("alb_ed_filtro")).font(.headline)
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 10) {

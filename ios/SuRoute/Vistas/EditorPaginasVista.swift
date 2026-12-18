@@ -211,6 +211,9 @@ private struct PaginasRecuerdoVista: View {
     /// Cómo se guarda: el recuerdo (por omisión) o la publicación en la configuración del álbum.
     var guardarCon: ((Recuerdo) -> Void)? = nil
     @State private var editar: FotoSel?
+    /// Deshacer: cómo estaban las páginas antes de cada cambio (mientras el editor está abierto)
+    @State private var hist: [[PagAlb]] = []
+    @State private var abierta: Int?
     private func grabar(_ x: Recuerdo) { if let guardarCon { guardarCon(x) } else { Album.guardar(a, x, antes: r) } }
     private struct FotoSel: Identifiable { let f: FotoAlb; var id: String { f.r } }
     private static let nombres = ["UNA": "alb_pg_una", "VERTICAL": "alb_pg_vertical", "COMPLETA": "alb_pg_completa", "MARCO": "alb_pg_marco",
@@ -230,6 +233,7 @@ private struct PaginasRecuerdoVista: View {
         for i in ps.indices where ps[i].f.count > PagAlb.cupo(ps[i].ly) { ps[i].ly = PagAlb.paraN(ps[i].f.count) }
         let ultima = ps.count - 1
         var x = r; x.pg = ps.enumerated().filter { !$0.element.f.isEmpty || $0.offset == ultima }.map(\.element)
+        hist = Array((hist + [r.pg]).suffix(30))
         grabar(x); listo()
     }
 
@@ -239,10 +243,13 @@ private struct PaginasRecuerdoVista: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(L("alb_pg_titulo")).font(.headline)
             Text(L("alb_pg_ayuda")).font(.caption).foregroundStyle(Tema.tintaSuave)
+            if let antes = hist.last {
+                Button { hist.removeLast(); var x = r; x.pg = antes; grabar(x); listo() } label: { Label(L("alb_pg_deshacer"), systemImage: "arrow.uturn.backward") }.buttonStyle(.bordered)
+            }
             ForEach(Array(ps.enumerated()), id: \.offset) { pi, p in pagina(pi, p, total: ps.count) }
             HStack {
                 Button { guardar { $0.append(PagAlb()) } } label: { Label(L("alb_pg_nueva"), systemImage: "plus") }.buttonStyle(.bordered)
-                if !r.pg.isEmpty { Button(L("alb_pg_auto")) { var x = r; x.pg = []; grabar(x); listo() }.buttonStyle(.bordered) }
+                if !r.pg.isEmpty { Button(L("alb_pg_auto")) { hist = Array((hist + [r.pg]).suffix(30)); var x = r; x.pg = []; grabar(x); listo() }.buttonStyle(.bordered) }
             }
             if !sueltas.isEmpty {
                 let destino = min(max(pagSel ?? ps.count - 1, 0), ps.count - 1)
@@ -318,6 +325,9 @@ private struct PaginasRecuerdoVista: View {
                     }
                 }
             }
+            ExtrasPaginaVista(p: p, abierta: abierta == pi, abrir: { withAnimation(.easeOut(duration: 0.2)) { abierta = abierta == pi ? nil : pi } },
+                              cambio: { c in guardar { c(&$0[pi]) } },
+                              todas: { guardar { ps in for i in ps.indices { ps[i].fo = p.fo; ps[i].es = p.es; ps[i].inc = p.inc } } })
             if p.f.count > cupo { Text(L("alb_pg_sobran", cupo)).font(.caption).foregroundStyle(Tema.burdeos) }
             if !p.f.isEmpty { TamanoPagina(t: p.t) { v in guardar { $0[pi].t = v } } }
         }
@@ -330,6 +340,80 @@ private struct PaginasRecuerdoVista: View {
         Button(action: hacer) { Image(systemName: icono).font(.footnote.weight(.semibold)).frame(width: 44, height: 36) }
             .buttonStyle(.plain).foregroundStyle(activo ? Tema.tinta : Tema.tintaSuave.opacity(0.4)).disabled(!activo)
             .accessibilityLabel(nombre)
+    }
+}
+
+/// Fondo, estilo de las fotos, inclinadas, texto y adorno de una página (igual que la web y Android).
+private struct ExtrasPaginaVista: View {
+    let p: PagAlb
+    let abierta: Bool
+    let abrir: () -> Void
+    let cambio: ((inout PagAlb) -> Void) -> Void
+    let todas: () -> Void
+    @State private var tx = ""
+    @FocusState private var enTexto: Bool
+    private static let fondoTxt = ["": "alb_pg_del_album", "blanco": "alb_fo_blanco", "crema": "alb_fo_crema", "kraft": "alb_fo_kraft", "salvia": "alb_fo_salvia",
+                                   "cielo": "alb_fo_cielo", "rosa": "alb_fo_rosa", "noche": "alb_fo_noche", "lacre": "alb_fo_lacre"]
+    private static let estiloTxt = ["": "alb_pg_del_album", "borde": "alb_es_borde", "polaroid": "alb_es_polaroid", "redonda": "alb_es_redonda",
+                                    "sombra": "alb_es_sombra", "esquinas": "alb_es_esquinas", "cinta": "alb_es_cinta"]
+    private static let adornoTxt = ["": "alb_ad_ninguno", "sello": "alb_ad_sello", "montana": "alb_ad_montana", "brujula": "alb_ad_brujula",
+                                    "ramita": "alb_ad_ramita", "sol": "alb_ad_sol", "corazon": "alb_ad_corazon"]
+    private func color(_ c: UInt32) -> Color { Color(red: Double((c >> 16) & 0xFF) / 255, green: Double((c >> 8) & 0xFF) / 255, blue: Double(c & 0xFF) / 255) }
+    private func guardarTexto() { let v = String(tx.trimmingCharacters(in: .whitespacesAndNewlines).prefix(160)); if v != p.tx { cambio { $0.tx = v } } }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Button(action: abrir) {
+                HStack { Image(systemName: "paintpalette"); Text(L("alb_pg_extra")); Spacer(); Image(systemName: abierta ? "chevron.up" : "chevron.down") }
+                    .font(.subheadline).frame(minHeight: 40).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain).foregroundStyle(abierta ? Tema.burdeos : Tema.tinta)
+            if abierta {
+                Text(L("alb_pg_fondo")).font(.caption).foregroundStyle(Tema.tintaSuave)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(PagAlb.fondos, id: \.0) { k, c in
+                            Button { cambio { $0.fo = k } } label: {
+                                Circle().fill(color(c)).overlay(Circle().stroke(Color.black.opacity(0.18)))
+                                    .overlay { if k.isEmpty { Text("A").font(.caption2.weight(.semibold)).foregroundStyle(Color(red: 0.42, green: 0.37, blue: 0.32)) } }
+                                    .frame(width: 32, height: 32).padding(4)
+                                    .overlay(Circle().stroke(p.fo == k ? Tema.burdeos : .clear, lineWidth: 2))
+                            }
+                            .buttonStyle(.plain).accessibilityLabel(L(Self.fondoTxt[k] ?? "alb_pg_del_album")).accessibilityAddTraits(p.fo == k ? .isSelected : [])
+                        }
+                    }
+                }
+                Text(L("alb_pg_estilo")).font(.caption).foregroundStyle(Tema.tintaSuave)
+                fichas(PagAlb.estilos, Self.estiloTxt, p.es) { k in cambio { $0.es = k } }
+                Toggle(isOn: Binding(get: { p.inc }, set: { v in cambio { $0.inc = v } })) { Text(L("alb_pg_inclinadas")).font(.subheadline) }.tint(Tema.burdeos)
+                TextField(L("alb_pg_texto_ph"), text: $tx)
+                    .textFieldStyle(.roundedBorder).focused($enTexto).submitLabel(.done)
+                    .onSubmit(guardarTexto).onChange(of: enTexto) { _, f in if !f { guardarTexto() } }
+                    .onChange(of: tx) { _, v in if v.count > 160 { tx = String(v.prefix(160)) } }
+                    .accessibilityLabel(L("alb_pg_texto"))
+                Text(L("alb_pg_adorno")).font(.caption).foregroundStyle(Tema.tintaSuave)
+                fichas(PagAlb.adornos, Self.adornoTxt, p.ad) { k in cambio { $0.ad = k } }
+                Button(action: todas) { Label(L("alb_pg_todas"), systemImage: "doc.on.doc") }.buttonStyle(.bordered).font(.subheadline)
+            }
+        }
+        .onAppear { tx = p.tx }
+        .onChange(of: p.tx) { _, v in if !enTexto { tx = v } }
+    }
+
+    private func fichas(_ claves: [String], _ nombres: [String: String], _ actual: String, _ elegir: @escaping (String) -> Void) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 6) {
+                ForEach(claves, id: \.self) { k in
+                    Button { elegir(k) } label: {
+                        Text(L(nombres[k] ?? "")).font(.caption.weight(actual == k ? .semibold : .regular))
+                            .padding(.horizontal, 10).frame(height: 32)
+                            .background(actual == k ? Tema.burdeosSuave : Color.clear, in: Capsule())
+                            .overlay(Capsule().stroke(actual == k ? Tema.burdeos : Tema.linea, lineWidth: 1))
+                    }
+                    .buttonStyle(.plain).accessibilityAddTraits(actual == k ? .isSelected : [])
+                }
+            }
+        }
     }
 }
 

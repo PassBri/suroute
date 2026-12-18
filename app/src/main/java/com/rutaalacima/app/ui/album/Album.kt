@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Flip
 import android.Manifest
 import android.annotation.SuppressLint
@@ -218,17 +219,26 @@ data class FotoAlb(val r: String, val w: Int, val h: Int, val fx: Int? = null, v
     }
 }
 /** Una página armada a mano: su diseño (UNA, VERTICAL, COMPLETA, MARCO, DOS, TRES, CUATRO, SEIS), sus fotos y su tamaño (60–100 %). */
-data class PagAlb(val ly: String = "UNA", val f: List<String> = emptyList(), val t: Int = 100) {
+data class PagAlb(val ly: String = "UNA", val f: List<String> = emptyList(), val t: Int = 100,
+                  /** Fondo, estilo de las fotos, inclinadas, texto y adorno de la página (las mismas claves que la web: fo, es, in, tx, ad). */
+                  val fo: String = "", val es: String = "", val inc: Boolean = false, val tx: String = "", val ad: String = "") {
     companion object {
         val CUPO = linkedMapOf("UNA" to 1, "VERTICAL" to 1, "COMPLETA" to 1, "MARCO" to 1, "DOS" to 2, "TRES" to 3, "CUATRO" to 4, "SEIS" to 6)
+        val FONDOS = listOf("" to 0xFFF5EFE3, "blanco" to 0xFFFFFFFF, "crema" to 0xFFF6EEDC, "kraft" to 0xFFCDB38E, "salvia" to 0xFFDCE3D3,
+            "cielo" to 0xFFDCE7EE, "rosa" to 0xFFF4E1DC, "noche" to 0xFF22201E, "lacre" to 0xFF7A2A1C)
+        val ESTILOS = listOf("", "borde", "polaroid", "redonda", "sombra", "esquinas", "cinta")
+        val ADORNOS = listOf("", "sello", "montana", "brujula", "ramita", "sol", "corazon")
         fun cupo(ly: String) = CUPO[ly] ?: 1
         /** El diseño que alcanza para [n] fotos. */
         fun paraN(n: Int) = when { n <= 1 -> "UNA"; n == 2 -> "DOS"; n == 3 -> "TRES"; n == 4 -> "CUATRO"; else -> "SEIS" }
         fun de(e: kotlinx.serialization.json.JsonElement?): List<PagAlb> = (e as? JsonArray)?.mapNotNull { x ->
-            (x as? JsonObject)?.let { o -> PagAlb(o["ly"]?.jsonPrimitive?.contentOrNull ?: "UNA",
-                (o["f"] as? JsonArray)?.mapNotNull { it.jsonPrimitive.contentOrNull } ?: emptyList(), o["t"]?.jsonPrimitive?.intOrNull ?: 100) }
+            (x as? JsonObject)?.let { o -> fun s(k: String) = o[k]?.jsonPrimitive?.contentOrNull ?: ""
+                PagAlb(o["ly"]?.jsonPrimitive?.contentOrNull ?: "UNA",
+                (o["f"] as? JsonArray)?.mapNotNull { it.jsonPrimitive.contentOrNull } ?: emptyList(), o["t"]?.jsonPrimitive?.intOrNull ?: 100,
+                s("fo"), s("es"), (o["in"]?.jsonPrimitive?.intOrNull ?: 0) != 0 || o["in"]?.jsonPrimitive?.contentOrNull == "true", s("tx"), s("ad")) }
         } ?: emptyList()
-        fun json(l: List<PagAlb>) = buildJsonArray { l.forEach { p -> add(buildJsonObject { put("ly", p.ly); put("f", buildJsonArray { p.f.forEach { add(kotlinx.serialization.json.JsonPrimitive(it)) } }); if (p.t < 100) put("t", p.t) }) } }
+        fun json(l: List<PagAlb>) = buildJsonArray { l.forEach { p -> add(buildJsonObject { put("ly", p.ly); put("f", buildJsonArray { p.f.forEach { add(kotlinx.serialization.json.JsonPrimitive(it)) } }); if (p.t < 100) put("t", p.t)
+            if (p.fo.isNotEmpty()) put("fo", p.fo); if (p.es.isNotEmpty()) put("es", p.es); if (p.inc) put("in", 1); if (p.tx.isNotEmpty()) put("tx", p.tx); if (p.ad.isNotEmpty()) put("ad", p.ad) }) } }
     }
 }
 
@@ -1449,8 +1459,13 @@ fun DialogoEncuadre(vm: AlbumViewModel, f: FotoAlb, onListo: (FotoAlb) -> Unit, 
                     Text(stringResource(R.string.alb_ed_acercar) + " ${e.z} %", style = MaterialTheme.typography.labelLarge, modifier = Modifier.width(110.dp))
                     androidx.compose.material3.Slider(e.z.toFloat(), { e = e.copy(z = (it / 5).roundToInt() * 5) }, valueRange = 100f..300f, modifier = Modifier.weight(1f))
                 }
-                androidx.compose.material3.FilterChip(e.vo, { e = e.copy(vo = !e.vo) }, label = { Text(stringResource(R.string.alb_ed_voltear)) },
-                    leadingIcon = { Icon(Icons.Filled.Flip, null, Modifier.size(18.dp)) })
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    androidx.compose.material3.FilterChip(e.vo, { e = e.copy(vo = !e.vo) }, label = { Text(stringResource(R.string.alb_ed_voltear)) },
+                        leadingIcon = { Icon(Icons.Filled.Flip, null, Modifier.size(18.dp)) })
+                    // Mejorar: el mismo ajuste que la web (un poco más de luz, contraste, color y calidez)
+                    androidx.compose.material3.AssistChip({ e = e.copy(br = 6, ct = 12, sa = 14, ca = 4) }, label = { Text(stringResource(R.string.alb_ed_mejorar)) },
+                        leadingIcon = { Icon(Icons.Filled.AutoAwesome, null, Modifier.size(18.dp)) })
+                }
                 Text(stringResource(R.string.alb_ed_filtro), style = MaterialTheme.typography.titleSmall)
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FILTROS_ALB.forEach { k ->

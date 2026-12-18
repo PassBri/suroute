@@ -186,6 +186,7 @@
    * los ajustes de brillo, contraste, saturación y calidez. Se ve en vivo en los tres recortes del álbum. La foto
    * original no cambia: el motor aplica la edición al armar la vista previa y el PDF.
    */
+  const MEJORAR = { br: 6, ct: 12, sa: 14, ca: 4 };
   function encuadre(f, listo) {
     const e = { fx: f.fx ?? 50, fy: f.fy ?? 50, z: f.z || 100, vo: !!f.vo, fl: f.fl || "", br: f.br || 0, ct: f.ct || 0, sa: f.sa || 0, ca: f.ca || 0 };
     const d = document.createElement("dialog"); d.className = "dlg-inf dlg-alb dlg-enc dlg-ed";
@@ -196,7 +197,8 @@
         <div class="enc-vistas"><span><i class="ven"><img data-alb-ruta="${esc(f.r)}" alt=""></i><small>Cuadrada</small></span><span class="ancha"><i class="ven"><img data-alb-ruta="${esc(f.r)}" alt=""></i><small>Horizontal</small></span><span class="alta"><i class="ven"><img data-alb-ruta="${esc(f.r)}" alt=""></i><small>Vertical</small></span></div>
       </div><div class="ed-panel">
         <div class="ed-fila"><label class="ed-rango"><span>Acercar <output data-o="z"></output></span><input type="range" min="100" max="300" step="5" data-k="z" value="${e.z}"></label>
-          <button type="button" class="btn mini" data-voltear aria-pressed="${e.vo}">${ic("repetir") || ""} Voltear</button></div>
+          <button type="button" class="btn mini" data-voltear aria-pressed="${e.vo}">${ic("repetir") || ""} Voltear</button>
+          <button type="button" class="btn mini" data-mejorar title="Un poco más de luz, contraste y color">${ic("tema")} Mejorar</button></div>
         <h4>Filtro</h4><div class="ed-filtros" role="radiogroup" aria-label="Filtro">${NOMBRES_FILTRO.map(([k, n]) => `<button type="button" role="radio" aria-checked="${e.fl === k}" data-fl="${k}"><img data-alb-ruta="${esc(f.r)}" alt=""><span>${n}</span></button>`).join("")}</div>
         <h4>Ajustes</h4>${AJUSTES.map(([k, n]) => `<label class="ed-rango"><span>${n} <output data-o="${k}"></output></span><input type="range" min="-50" max="50" step="1" data-k="${k}" value="${e[k]}"></label>`).join("")}
       </div></div>
@@ -218,6 +220,8 @@
     d.addEventListener("click", ev => {
       const b = ev.target.closest("[data-fl]"); if (b) { e.fl = b.dataset.fl; pintar(); return; }
       if (ev.target.closest("[data-voltear]")) { e.vo = !e.vo; pintar(); }
+      // Mejorar: el mismo ajuste en la web y en las apps (un poco más de luz, contraste, color y calidez)
+      if (ev.target.closest("[data-mejorar]")) { Object.assign(e, MEJORAR); d.querySelectorAll("[data-k]").forEach(i => { i.value = e[i.dataset.k]; }); pintar(); }
     });
     d.addEventListener("close", () => {
       if (d.returnValue === "ok") { const x = { ...f }; CAMPOS_ED.forEach(k => delete x[k]); Object.assign(x, edicion(e)); if (e.fx === 50 && e.fy === 50) { delete x.fx; delete x.fy; } listo(x); }
@@ -722,11 +726,27 @@
   /** Las páginas como están ahora: las armadas a mano o, si no, una propuesta a partir de cómo las arma el álbum solo. */
   function paginasDe(r, exf = new Set()) {
     const fs = (r.fotos || []).filter(f => !exf.has(f.r)).map(f => f.r);
-    if (r.pg?.length) return r.pg.map(p => ({ ly: p.ly || "UNA", f: (p.f || []).filter(k => fs.includes(k)), t: p.t || 100 }));
+    if (r.pg?.length) return r.pg.map(p => ({ ...extrasPag(p), ly: p.ly || "UNA", f: (p.f || []).filter(k => fs.includes(k)), t: p.t || 100 }));
     const una = { COMPLETA: "COMPLETA", UNA: "UNA", MARCO: "MARCO", LADO: "VERTICAL" }[r.ly];
     if (una) return fs.map(k => ({ ly: una, f: [k], t: 100 }));
     const out = []; for (let i = 0; i < fs.length; i += 4) { const g = fs.slice(i, i + 4); out.push({ ly: ["UNA", "DOS", "TRES", "CUATRO"][g.length - 1], f: g, t: 100 }); }
     return out.length ? out : [{ ly: "UNA", f: [], t: 100 }];
+  }
+  /** Lo que una página lleva además de sus fotos: fondo, estilo de las fotos, inclinadas, texto y adorno (igual que las apps). */
+  const extrasPag = p => { const o = {}; ["fo", "es", "tx", "ad"].forEach(k => { if (p[k]) o[k] = p[k]; }); if (p.in) o.in = 1; return o; };
+  const FONDOS_PAG = [["", "Del álbum", "var(--hoja)"], ["blanco", "Blanco", "#FFFFFF"], ["crema", "Crema", "#F6EEDC"], ["kraft", "Kraft", "#CDB38E"], ["salvia", "Salvia", "#DCE3D3"], ["cielo", "Cielo", "#DCE7EE"], ["rosa", "Rosa", "#F4E1DC"], ["noche", "Noche", "#22201E"], ["lacre", "Lacre", "#7A2A1C"]];
+  const ESTILOS_PAG = [["", "Del álbum"], ["borde", "Borde blanco"], ["polaroid", "Polaroid"], ["redonda", "Redondeadas"], ["sombra", "Con sombra"], ["esquinas", "Esquineros"], ["cinta", "Con cinta"]];
+  const ADORNOS_PAG = [["", "Ninguno"], ["sello", "Sello"], ["montana", "Montaña"], ["brujula", "Brújula"], ["ramita", "Ramita"], ["sol", "Sol"], ["corazon", "Corazón"]];
+  function extrasPanel(p, pi) {
+    const abierto = ED.pbAbierto === pi;
+    return `<details class="pb-extra"${abierto ? " open" : ""} data-pb-det="${pi}"><summary>${ic("editar")} Fondo, estilo, texto y adorno</summary>
+      <p class="pb-et">Fondo</p><div class="pb-fondos" role="radiogroup" aria-label="Fondo de la página ${pi + 1}">${FONDOS_PAG.map(([k, n, c]) => `<button type="button" role="radio" aria-checked="${(p.fo || "") === k}" data-pb="fo" data-arg="${pi}|${k}" title="${n}" aria-label="${n}"><i style="background:${c}"></i></button>`).join("")}</div>
+      <p class="pb-et">Estilo de las fotos</p><div class="pb-chips" role="radiogroup" aria-label="Estilo de las fotos">${ESTILOS_PAG.map(([k, n]) => `<button type="button" role="radio" aria-checked="${(p.es || "") === k}" data-pb="es" data-arg="${pi}|${k}">${n}</button>`).join("")}</div>
+      <label class="pb-inc"><input type="checkbox" data-pb-in="${pi}"${p.in ? " checked" : ""}> Fotos inclinadas, como pegadas a mano</label>
+      <label class="pb-texto"><span>Texto de la página</span><input data-pb-tx="${pi}" maxlength="160" value="${esc(p.tx || "")}" placeholder="Una frase para esta página"></label>
+      <p class="pb-et">Adorno</p><div class="pb-adornos" role="radiogroup" aria-label="Adorno de la página">${ADORNOS_PAG.map(([k, n]) => `<button type="button" role="radio" aria-checked="${(p.ad || "") === k}" data-pb="ad" data-arg="${pi}|${k}" title="${n}" aria-label="${n}">${k && window.AlbumSR?.adornos?.[k] ? `<span class="alb-adorno-mini">${AlbumSR.adornos[k]}</span>` : `<span>${n}</span>`}</button>`).join("")}</div>
+      <button type="button" class="btn mini" data-pb="todas" data-arg="${pi}">${ic("copiar")} Usar este fondo y estilo en todas</button>
+    </details>`;
   }
   function paginasPanel(r, exf) {
     const ps = paginasDe(r, exf), puestas = new Set(ps.flatMap(p => p.f)), sueltas = (r.fotos || []).filter(f => !exf.has(f.r) && !puestas.has(f.r));
@@ -742,6 +762,7 @@
         </div></div>`;
     return `<p class="alb-sub">${r.post ? "Páginas de esta publicación" : "Páginas de este recuerdo"}</p>
       <p class="suave pb-ayuda">Elige el diseño de cada página, qué fotos lleva y de qué tamaño. Con las flechas mueves una foto dentro de la página o a otra; con el lápiz la recortas.</p>
+      ${(ED.hist || []).some(h => h.id === r.id) ? `<button type="button" class="btn mini pb-deshacer" data-pb="deshacer">${ic("deshacer")} Deshacer</button>` : ""}
       <div class="pb">${ps.map((p, pi) => { const cupo = cupoDe(p.ly), sobran = p.f.length > cupo;
         return `<section class="pb-pag${k === pi ? " sel" : ""}">
           <header><b>Página ${pi + 1}</b><small>${p.f.length} de ${cupo} ${cupo === 1 ? "foto" : "fotos"}</small>
@@ -750,6 +771,7 @@
           <div class="pb-fts">${p.f.map((ruta, j) => foto(ruta, j, pi, p)).join("")}
             ${p.f.length < cupo ? `<button type="button" class="pb-mas" data-pb="mas" data-arg="${pi}">${ic("mas")}<span>Agregar foto</span></button>` : ""}</div>
           ${sobran ? `<p class="pb-aviso">Este diseño lleva ${cupo}: las demás no salen. Cambia a uno con más fotos o pásalas a otra página.</p>` : ""}
+          ${extrasPanel(p, pi)}
           ${p.f.length ? `<label class="pb-tam"><span>Tamaño de las fotos</span><input type="range" min="60" max="100" step="5" value="${p.t}" data-pb-tam="${pi}"><output>${p.t} %</output></label>` : ""}
         </section>`; }).join("")}</div>
       <button type="button" class="btn mini" data-pb="pnueva">${ic("mas")} Página nueva</button>
@@ -764,7 +786,9 @@
     const exf = new Set(cfg(ED.alc).exf || []), ps = paginasDe(r, exf).map(p => ({ ...p, f: [...p.f] }));
     fn(ps);
     // Las páginas vacías salen (menos la que se acaba de crear, para llenarla)
-    const limpio = ps.filter((p, i) => p.f.length || i === ps.length - 1 || ps.length === 1).map(p => ({ ly: p.ly, f: p.f, ...(p.t && p.t < 100 ? { t: p.t } : {}) }));
+    const limpio = ps.filter((p, i) => p.f.length || i === ps.length - 1 || ps.length === 1).map(p => ({ ly: p.ly, f: p.f, ...(p.t && p.t < 100 ? { t: p.t } : {}), ...extrasPag(p) }));
+    // Deshacer: se guarda cómo estaban las páginas antes de este cambio
+    ED.hist = [...(ED.hist || []), { id: r.id, pg: r.pg?.length ? JSON.parse(JSON.stringify(r.pg)) : "" }].slice(-30);
     ponerFuente(r.id, { ...extra, pg: limpio });
   }
   function panelEditor() {
@@ -845,7 +869,12 @@
         const r = fuente(s.r); if (!r) return;
         const [a1, a2] = String(t.dataset.arg || "").split("|"), pi = Number(a1), j = Number(a2), op = t.dataset.pb;
         if (op === "mas") { ED.pagMas = pi; v.querySelector("[data-pb-archivo]")?.click(); return; }
-        if (op === "auto") { ponerFuente(r.id, { pg: "" }); pintarEditor(); return; }
+        if (op === "auto") { ED.hist = [...(ED.hist || []), { id: r.id, pg: r.pg?.length ? JSON.parse(JSON.stringify(r.pg)) : "" }].slice(-30); ponerFuente(r.id, { pg: "" }); pintarEditor(); return; }
+        if (op === "deshacer") {
+          const i = (ED.hist || []).map(h => h.id).lastIndexOf(r.id); if (i < 0) return;
+          const [h] = ED.hist.splice(i, 1); ponerFuente(r.id, { pg: h.pg }); toast("Cambio deshecho"); pintarEditor(); return;
+        }
+        if (["fo", "es", "ad", "todas"].includes(op)) ED.pbAbierto = pi;
         cambiarPaginas(r, ps => {
           const p = ps[pi];
           if (op === "ly") p.ly = a2;
@@ -858,6 +887,8 @@
           else if (op === "pbaja" && pi < ps.length - 1) [ps[pi + 1], ps[pi]] = [ps[pi], ps[pi + 1]];
           else if (op === "pquita") ps.splice(pi, 1);
           else if (op === "pnueva") ps.push({ ly: "UNA", f: [], t: 100 });
+          else if (op === "fo" || op === "es" || op === "ad") { if (a2) p[op] = a2; else delete p[op]; }
+          else if (op === "todas") ps.forEach(q => { ["fo", "es", "in"].forEach(k => { if (p[k]) q[k] = p[k]; else delete q[k]; }); });
           else if (op === "poner") {
             const destino = s.k != null && s.k < ps.length ? s.k : ps.length - 1, q = ps[destino] || (ps[0] = { ly: "UNA", f: [], t: 100 });
             q.f.push(t.dataset.arg); if (q.f.length > cupoDe(q.ly)) q.ly = ["UNA", "DOS", "TRES", "CUATRO", "SEIS", "SEIS"][Math.min(5, q.f.length - 1)];
@@ -872,6 +903,11 @@
     v.addEventListener("change", e => {
       const t = e.target, s = ED.sel;
       if (t.classList.contains("alb-ed-dis-global")) { guardarCfg(alc, { d: t.value }); pintarEditor(); return; }
+      if ((t.dataset.pbIn != null || t.dataset.pbTx != null) && s) {
+        const r = fuente(s.r); if (!r) return; const pi = Number(t.dataset.pbIn ?? t.dataset.pbTx); ED.pbAbierto = pi;
+        cambiarPaginas(r, ps => { const p = ps[pi]; if (!p) return; if (t.dataset.pbIn != null) { if (t.checked) p.in = 1; else delete p.in; } else { const v = t.value.trim().slice(0, 160); if (v) p.tx = v; else delete p.tx; } });
+        v.querySelector(".alb-ed-lado").innerHTML = panelEditor(); hidratar(v.querySelector(".alb-ed-lado")); edLuego(); return;
+      }
       if (t.dataset.pbTam != null && s) { const r = fuente(s.r); if (r) { cambiarPaginas(r, ps => { ps[Number(t.dataset.pbTam)].t = Number(t.value); }); edLuego(); } return; }
       if (t.hasAttribute("data-pb-archivo") && s) {
         const r = fuente(s.r), archivos = [...(t.files || [])]; t.value = ""; if (!r || !archivos.length) return;

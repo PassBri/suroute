@@ -2332,6 +2332,35 @@
    * tamaño de las fotos (t: 60 a 100 %). Las fotos que no quedaron en ninguna página van al final, armadas solas.
    * Diseños: UNA, VERTICAL, COMPLETA, MARCO, DOS, TRES, CUATRO, SEIS (el máximo de fotos de cada uno es su número).
    */
+  /*
+   * Lo que cada página armada a mano puede llevar además (igual en la web, Android e iPhone):
+   * fo, el fondo; es, el estilo de las fotos; in, fotos inclinadas como en un álbum pegado a mano;
+   * tx, un texto corto de la página; ad, un adorno en la esquina.
+   */
+  var FONDOS = { blanco: 1, crema: 1, kraft: 1, salvia: 1, cielo: 1, rosa: 1, noche: 1, lacre: 1 };
+  var ESTILOS = { borde: 1, polaroid: 1, redonda: 1, sombra: 1, esquinas: 1, cinta: 1 };
+  var ADORNOS = {
+    sello: MARCA,
+    montana: '<svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 30 L17 9 L24 18 L32 5 L46 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M29 10 L32 5 L35 10" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="40" cy="8" r="2.6" fill="var(--oro)"/></svg>',
+    brujula: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 7 L24 20 L20 33 L16 20Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M20 7 L24 20 L16 20Z" fill="var(--lacre)"/><circle cx="20" cy="20" r="1.6" fill="var(--oro)"/></svg>',
+    ramita: '<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M4 36 C16 28 28 18 44 4" fill="none" stroke="currentColor" stroke-width="1.4"/><g fill="var(--monte)"><ellipse cx="14" cy="27" rx="5" ry="2.2" transform="rotate(-50 14 27)"/><ellipse cx="20" cy="30" rx="5" ry="2.2" transform="rotate(20 20 30)"/><ellipse cx="24" cy="18" rx="5" ry="2.2" transform="rotate(-55 24 18)"/><ellipse cx="30" cy="21" rx="5" ry="2.2" transform="rotate(15 30 21)"/><ellipse cx="34" cy="10" rx="5" ry="2.2" transform="rotate(-60 34 10)"/><ellipse cx="40" cy="12" rx="4.5" ry="2" transform="rotate(10 40 12)"/></g></svg>',
+    sol: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="8" fill="var(--sol)" stroke="var(--oro)" stroke-width="1.2"/><g stroke="var(--oro)" stroke-width="1.4" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g></svg>',
+    corazon: '<svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33 C6 23 2 16 2 10 A8.5 8.5 0 0 1 20 7 A8.5 8.5 0 0 1 38 10 C38 16 34 23 20 33Z" fill="none" stroke="var(--lacre)" stroke-width="1.6"/></svg>'
+  };
+  function adornarPagina(pg0, p) {
+    var cl = [];
+    if (FONDOS[p.fo]) cl.push("fo-" + p.fo);
+    if (ESTILOS[p.es]) cl.push("es-" + p.es);
+    if (p.in) cl.push("inc");
+    var extra = "";
+    if (p.tx) extra += '<p class="pg-tx">' + esc(String(p.tx).slice(0, 160)) + "</p>";
+    if (ADORNOS[p.ad]) extra += '<i class="adorno ad-' + p.ad + '">' + ADORNOS[p.ad] + "</i>";
+    if (!cl.length && !extra) return pg0;
+    var h = pg0.html;
+    if (cl.length) h = h.replace(/^<section class="([^"]*)"/, '<section class="$1 ' + cl.join(" ") + '"');
+    if (extra) h = h.replace(/<\/section>$/, extra + "</section>");
+    return { tipo: pg0.tipo, html: h };
+  }
   var CUPO = { UNA: 1, VERTICAL: 1, COMPLETA: 1, MARCO: 1, DOS: 2, TRES: 3, CUATRO: 4, SEIS: 6 };
   function paginasManuales(d, r, n, fs) {
     var out = [], usadas = {}, porK = {};
@@ -2351,7 +2380,7 @@
       else pg0 = pag("seis", (con ? ficha(d, r, true, "arriba") : "") + gs.map(function (f, k) { return foto(f, "s" + k + (gs.length === 5 && k === 4 ? " ult" : "")); }).join(""), con ? "" : "sin-ficha");
       // Fotos más pequeñas: se encogen dentro de su lugar, sin moverse
       if (t < 100) pg0.html = pg0.html.replace(/^<section class="([^"]*)"/, '<section class="$1 tam" style="--t:' + (t / 100) + '"');
-      out.push(pg0);
+      out.push(adornarPagina(pg0, p));
     });
     var resto = fs.filter(function (f) { return !usadas[f.k]; });
     if (resto.length) out = out.concat(paginasRecuerdoBase(d, { fotos: resto, fecha: r.fecha, ly: "MOSAICO" }, n + out.length).map(function (p) { return { tipo: p.tipo, html: p.html.replace('class="ficha', 'class="ficha oculta') }; }));
@@ -2549,6 +2578,20 @@
     ".alb.VERTICAL .pg-cuatro.sin-ficha .c0,.alb.VERTICAL .pg-cuatro.sin-ficha .c1{top:14mm;height:124.5mm}.alb.VERTICAL .pg-cuatro.sin-ficha .c2,.alb.VERTICAL .pg-cuatro.sin-ficha .c3{top:141.5mm;height:124.5mm}",
     ".alb.EXPEDICION .pg-dos .b,.alb.EXPEDICION .pg-tres .ft,.alb.EXPEDICION .pg-cuatro .ft{box-shadow:0 .6mm 1.6mm rgba(60,40,20,.25)}.alb.EXPEDICION .pg-dos .b{transform:rotate(1.6deg)}.alb.EXPEDICION .pg-tres .b{transform:rotate(-1.2deg)}.alb.EXPEDICION .pg-tres .c{transform:rotate(1.4deg)}",
     ".alb .sangre,.alb .ancha,.alb .alto,.alb .pg-dos .a{--marco:0}",
+    // Fondos, estilos de foto, fotos inclinadas, texto y adornos de las páginas armadas a mano
+    ".alb .pg.fo-blanco{--papel:#FFFFFF}.alb .pg.fo-crema{--papel:#F6EEDC}.alb .pg.fo-kraft{--papel:#CDB38E;--suave:#5A4632;--tinta:#2E2116}.alb .pg.fo-salvia{--papel:#DCE3D3}.alb .pg.fo-cielo{--papel:#DCE7EE}.alb .pg.fo-rosa{--papel:#F4E1DC}",
+    ".alb .pg.fo-noche{--papel:#22201E;--tinta:#F3ECDF;--suave:#C9BFAF;--ftbg:#3A3632}.alb .pg.fo-lacre{--papel:#7A2A1C;--tinta:#FBF3E6;--suave:#EBD6C8;--ftbg:#5E2015;--lacre:#F1D9A8}",
+    ".alb .pg[class*=' fo-']{background:var(--papel);color:var(--tinta)}",
+    ".alb .pg.es-borde .ft{border:2.6mm solid #FFFDF8;box-shadow:0 .4mm 1.6mm rgba(0,0,0,.16)}",
+    ".alb .pg.es-polaroid .ft{border:2.8mm solid #FFFDF8;border-bottom-width:10mm;border-radius:.6mm;box-shadow:0 .6mm 2.2mm rgba(0,0,0,.2)}",
+    ".alb .pg.es-redonda .ft{border-radius:6mm;border:0}",
+    ".alb .pg.es-sombra .ft{border:0;box-shadow:0 1.2mm 3.6mm rgba(0,0,0,.28)}",
+    ".alb .pg.es-esquinas .ft{border:1.6mm solid transparent}.alb .pg.es-esquinas .ft::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,var(--tinta) 0 50%,transparent 50%) 0 0/7mm 7mm no-repeat,linear-gradient(225deg,var(--tinta) 0 50%,transparent 50%) 100% 0/7mm 7mm no-repeat,linear-gradient(45deg,var(--tinta) 0 50%,transparent 50%) 0 100%/7mm 7mm no-repeat,linear-gradient(315deg,var(--tinta) 0 50%,transparent 50%) 100% 100%/7mm 7mm no-repeat;opacity:.86}",
+    ".alb .pg.es-cinta .ft{overflow:visible;border:0}.alb .pg.es-cinta .ft img{border-radius:inherit}.alb .pg.es-cinta .ft::after{content:'';position:absolute;left:50%;top:-3mm;width:26mm;height:7.5mm;margin-left:-13mm;background:rgba(222,199,140,.78);rotate:-3deg;box-shadow:0 .2mm .6mm rgba(0,0,0,.12);z-index:2}",
+    ".alb .pg.inc .ft:nth-of-type(odd){rotate:-1.8deg}.alb .pg.inc .ft:nth-of-type(even){rotate:1.5deg}.alb .pg.inc .ft.sangre{rotate:0deg}",
+    ".alb .pg-tx{position:absolute;left:0;right:0;bottom:11mm;z-index:3;width:fit-content;max-width:150mm;margin:0 auto;padding:2.2mm 5mm;box-sizing:border-box;background:var(--papel);border-radius:1mm;box-shadow:0 .3mm 1.2mm rgba(0,0,0,.14);text-align:center;font-family:var(--serif);font-style:italic;font-size:4.3mm;line-height:1.45;color:var(--tinta);text-wrap:balance}",
+    ".alb .pg-completa .pg-tx{top:14mm;bottom:auto}",
+    ".alb .adorno{position:absolute;right:10mm;top:9mm;width:17mm;height:17mm;z-index:3;color:var(--tinta);opacity:.9;display:block}.alb .adorno svg{width:100%;height:100%;display:block}.alb .adorno .marca-sr{width:100%;height:100%}",
     ".alb .pg.tam .ft{scale:var(--t,1)}.alb .ficha.oculta{display:none}",
     ".alb .pg-seis .s0,.alb .pg-seis .s1{top:44mm}.alb .pg-seis .s2,.alb .pg-seis .s3{top:95mm}.alb .pg-seis .s4,.alb .pg-seis .s5{top:146mm}",
     ".alb .pg-seis .ft{width:89.5mm;height:48mm}.alb .pg-seis .s0,.alb .pg-seis .s2,.alb .pg-seis .s4{left:14mm}.alb .pg-seis .s1,.alb .pg-seis .s3,.alb .pg-seis .s5{left:106.5mm}.alb .pg-seis .s4.ult{width:182mm}",
@@ -2652,5 +2695,5 @@
       "</body></html>";
   }
 
-  raiz.AlbumSR = { DISENOS: DISENOS, FORMATOS: FORMATOS, FILTROS: FILTROS, estiloFoto: estiloFoto, filtroFoto: filtroFoto, paginas: paginas, ordenar: ordenar, calidad: calidad, documento: documento, css: CSS, version: 2 };
+  raiz.AlbumSR = { DISENOS: DISENOS, FORMATOS: FORMATOS, FILTROS: FILTROS, estiloFoto: estiloFoto, adornos: ADORNOS, filtroFoto: filtroFoto, paginas: paginas, ordenar: ordenar, calidad: calidad, documento: documento, css: CSS, version: 2 };
 })(typeof window !== "undefined" ? window : this);
