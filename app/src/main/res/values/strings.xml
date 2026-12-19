@@ -4912,4 +4912,24 @@
     <string name="mo_sello_t">Día completo</string>
     <string name="mo_sello_s">Un paso más hacia tu cumbre</string>
     <string name="mo_cumbre_t">¡Cumbre!</string>
+    <string name="rc_titulo">¿Dónde recortar?</string>
+    <string name="rc_sub">Tus gastos de %1$s, mes a mes</string>
+    <string name="rc_vacio">Cuando anotes gastos de varios meses verás aquí en qué categorías se te está yendo más plata y dónde puedes recortar.</string>
+    <string name="rc_frente_1">%1$s frente a tu promedio del mes anterior.</string>
+    <string name="rc_frente_n">%1$s frente a tu promedio de los %2$d meses anteriores.</string>
+    <string name="rc_solo">Gastos de %1$s.</string>
+    <string name="rc_toca">Toca una categoría para ver sus movimientos.</string>
+    <string name="rc_sin_previos">Con un mes más de gastos anotados podrás comparar %1$s con tu promedio.</string>
+    <string name="rc_mas">En %1$s gastaste más de lo normal en %2$s.</string>
+    <string name="rc_vuelve">Si el próximo mes vuelves a tu promedio en esas categorías, te quedan %1$s para ahorrar o invertir.</string>
+    <string name="rc_vuelve_1">Si el próximo mes vuelves a tu promedio en esa categoría, te quedan %1$s para ahorrar o invertir.</string>
+    <string name="rc_bien">En %1$s ninguna categoría se pasó de tu promedio. Vas bien: lo que sobre, págalo primero a tu ahorro.</string>
+    <string name="rc_anio">%1$s en el año</string>
+    <string name="rc_igual">igual que tu promedio</string>
+    <string name="rc_lista_y">%1$s y %2$s</string>
+    <string name="rc_mas_cats">Y %1$d categorías más pequeñas.</string>
+    <string name="rc_franja">El año en una franja</string>
+    <string name="rc_franja_ayuda">Cada barra es un mes: su largo es lo que gastaste y sus colores, en qué. Toca un mes para abrirlo.</string>
+    <string name="rc_otras">Otras</string>
+    <string name="rc_sin_gastos">sin gastos</string>
 </resources>

@@ -4905,4 +4905,24 @@
     <string name="mo_sello_t">День выполнен</string>
     <string name="mo_sello_s">Ещё шаг к вашей вершине</string>
     <string name="mo_cumbre_t">Вершина!</string>
+    <string name="rc_titulo">Где сократить?</string>
+    <string name="rc_sub">Ваши расходы за %1$s, по месяцам</string>
+    <string name="rc_vacio">Когда вы запишете расходы за несколько месяцев, здесь будет видно, на какие категории уходит больше всего денег и где можно сократить.</string>
+    <string name="rc_frente_1">%1$s в сравнении с вашим средним за прошлый месяц.</string>
+    <string name="rc_frente_n">%1$s в сравнении с вашим средним за %2$d предыдущих месяца.</string>
+    <string name="rc_solo">Расходы за %1$s.</string>
+    <string name="rc_toca">Нажмите на категорию, чтобы увидеть её записи.</string>
+    <string name="rc_sin_previos">Запишите расходы ещё за месяц — и сможете сравнить %1$s со своим средним.</string>
+    <string name="rc_mas">В %1$s вы потратили больше обычного на %2$s.</string>
+    <string name="rc_vuelve">Если в следующем месяце вернётесь к своему среднему в этих категориях, у вас останется %1$s на сбережения или инвестиции.</string>
+    <string name="rc_vuelve_1">Если в следующем месяце вернётесь к своему среднему в этой категории, у вас останется %1$s на сбережения или инвестиции.</string>
+    <string name="rc_bien">В %1$s ни одна категория не превысила ваше среднее. Хороший темп: остаток сначала заплатите себе в сбережения.</string>
+    <string name="rc_anio">%1$s за год</string>
+    <string name="rc_igual">как ваше среднее</string>
+    <string name="rc_lista_y">%1$s и %2$s</string>
+    <string name="rc_mas_cats">И ещё %1$d небольших категорий.</string>
+    <string name="rc_franja">Год одной полосой</string>
+    <string name="rc_franja_ayuda">Каждая полоса — месяц: её длина — сколько вы потратили, цвета — на что. Нажмите на месяц, чтобы открыть его.</string>
+    <string name="rc_otras">Другие</string>
+    <string name="rc_sin_gastos">нет расходов</string>
 </resources>

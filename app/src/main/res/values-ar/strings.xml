@@ -4907,4 +4907,24 @@
     <string name="mo_sello_t">يوم مكتمل</string>
     <string name="mo_sello_s">خطوة أخرى نحو قمّتك</string>
     <string name="mo_cumbre_t">القمّة!</string>
+    <string name="rc_titulo">أين تقتصد؟</string>
+    <string name="rc_sub">مصروفاتك في %1$s، شهرًا بشهر</string>
+    <string name="rc_vacio">عندما تسجّل مصروفات عدة أشهر سترى هنا أي الفئات تأخذ أكثر مالك وأين يمكنك الاقتصاد.</string>
+    <string name="rc_frente_1">%1$s مقارنةً بمتوسط الشهر السابق.</string>
+    <string name="rc_frente_n">%1$s مقارنةً بمتوسط الأشهر الـ%2$d السابقة.</string>
+    <string name="rc_solo">مصروفات %1$s.</string>
+    <string name="rc_toca">اضغط على فئة لرؤية حركاتها.</string>
+    <string name="rc_sin_previos">بتسجيل شهر آخر من المصروفات ستتمكن من مقارنة %1$s بمتوسطك.</string>
+    <string name="rc_mas">في %1$s أنفقت أكثر من المعتاد على %2$s.</string>
+    <string name="rc_vuelve">إذا عدت الشهر القادم إلى متوسطك في هذه الفئات، يبقى لك %1$s للادخار أو الاستثمار.</string>
+    <string name="rc_vuelve_1">إذا عدت الشهر القادم إلى متوسطك في هذه الفئة، يبقى لك %1$s للادخار أو الاستثمار.</string>
+    <string name="rc_bien">في %1$s لم تتجاوز أي فئة متوسطك. أحسنت: ما يتبقى ادفعه أولاً لادخارك.</string>
+    <string name="rc_anio">%1$s في السنة</string>
+    <string name="rc_igual">مثل متوسطك</string>
+    <string name="rc_lista_y">%1$s و%2$s</string>
+    <string name="rc_mas_cats">و%1$d فئات أصغر.</string>
+    <string name="rc_franja">السنة في شريط واحد</string>
+    <string name="rc_franja_ayuda">كل شريط شهر: طوله ما أنفقته وألوانه فيمَ أنفقته. اضغط على شهر لفتحه.</string>
+    <string name="rc_otras">أخرى</string>
+    <string name="rc_sin_gastos">لا مصروفات</string>
 </resources>

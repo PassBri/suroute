@@ -4903,4 +4903,24 @@
     <string name="mo_sello_t">오늘 완료</string>
     <string name="mo_sello_s">정상에 한 걸음 더</string>
     <string name="mo_cumbre_t">정상!</string>
+    <string name="rc_titulo">어디서 줄일까?</string>
+    <string name="rc_sub">%1$s년 지출, 월별로</string>
+    <string name="rc_vacio">몇 달치 지출을 기록하면 어떤 항목에 돈이 가장 많이 나가고 어디서 줄일 수 있는지 여기서 보여요.</string>
+    <string name="rc_frente_1">%1$s을(를) 지난달 평균과 비교했어요.</string>
+    <string name="rc_frente_n">%1$s을(를) 지난 %2$d개월 평균과 비교했어요.</string>
+    <string name="rc_solo">%1$s 지출.</string>
+    <string name="rc_toca">항목을 누르면 내역을 볼 수 있어요.</string>
+    <string name="rc_sin_previos">한 달치 지출을 더 기록하면 %1$s을(를) 평균과 비교할 수 있어요.</string>
+    <string name="rc_mas">%1$s에 %2$s에서 평소보다 더 썼어요.</string>
+    <string name="rc_vuelve">다음 달 이 항목들을 평균으로 되돌리면 %1$s을(를) 저축하거나 투자할 수 있어요.</string>
+    <string name="rc_vuelve_1">다음 달 이 항목을 평균으로 되돌리면 %1$s을(를) 저축하거나 투자할 수 있어요.</string>
+    <string name="rc_bien">%1$s에는 평균을 넘은 항목이 없어요. 잘하고 있어요: 남는 돈은 먼저 저축에 지불하세요.</string>
+    <string name="rc_anio">연간 %1$s</string>
+    <string name="rc_igual">평균과 같음</string>
+    <string name="rc_lista_y">%1$s, %2$s</string>
+    <string name="rc_mas_cats">그 밖의 작은 항목 %1$d개.</string>
+    <string name="rc_franja">한 줄로 보는 한 해</string>
+    <string name="rc_franja_ayuda">막대 하나가 한 달이에요. 길이는 쓴 금액, 색은 어디에 썼는지예요. 달을 누르면 열려요.</string>
+    <string name="rc_otras">기타</string>
+    <string name="rc_sin_gastos">지출 없음</string>
 </resources>

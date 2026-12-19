@@ -4903,4 +4903,24 @@
     <string name="mo_sello_t">Tag geschafft</string>
     <string name="mo_sello_s">Ein Schritt näher an deinem Gipfel</string>
     <string name="mo_cumbre_t">Gipfel!</string>
+    <string name="rc_titulo">Wo sparen?</string>
+    <string name="rc_sub">Deine Ausgaben %1$s, Monat für Monat</string>
+    <string name="rc_vacio">Sobald du Ausgaben mehrerer Monate einträgst, siehst du hier, welche Kategorien am meisten kosten und wo du sparen kannst.</string>
+    <string name="rc_frente_1">%1$s im Vergleich zu deinem Durchschnitt des Vormonats.</string>
+    <string name="rc_frente_n">%1$s im Vergleich zu deinem Durchschnitt der letzten %2$d Monate.</string>
+    <string name="rc_solo">Ausgaben im %1$s.</string>
+    <string name="rc_toca">Tippe auf eine Kategorie, um ihre Buchungen zu sehen.</string>
+    <string name="rc_sin_previos">Mit einem weiteren Monat Ausgaben kannst du %1$s mit deinem Durchschnitt vergleichen.</string>
+    <string name="rc_mas">Im %1$s hast du mehr als üblich für %2$s ausgegeben.</string>
+    <string name="rc_vuelve">Kehrst du nächsten Monat in diesen Kategorien zu deinem Durchschnitt zurück, bleiben dir %1$s zum Sparen oder Investieren.</string>
+    <string name="rc_vuelve_1">Kehrst du nächsten Monat in dieser Kategorie zu deinem Durchschnitt zurück, bleiben dir %1$s zum Sparen oder Investieren.</string>
+    <string name="rc_bien">Im %1$s lag keine Kategorie über deinem Durchschnitt. Gut unterwegs: Was übrig bleibt, zahl zuerst dir selbst aufs Sparkonto.</string>
+    <string name="rc_anio">%1$s im Jahr</string>
+    <string name="rc_igual">wie dein Durchschnitt</string>
+    <string name="rc_lista_y">%1$s und %2$s</string>
+    <string name="rc_mas_cats">Und %1$d kleinere Kategorien.</string>
+    <string name="rc_franja">Das Jahr in einem Streifen</string>
+    <string name="rc_franja_ayuda">Jeder Balken ist ein Monat: seine Länge zeigt, was du ausgegeben hast, seine Farben, wofür. Tippe auf einen Monat, um ihn zu öffnen.</string>
+    <string name="rc_otras">Andere</string>
+    <string name="rc_sin_gastos">keine Ausgaben</string>
 </resources>

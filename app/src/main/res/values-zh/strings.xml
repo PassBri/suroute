@@ -4903,4 +4903,24 @@
     <string name="mo_sello_t">今天完成了</string>
     <string name="mo_sello_s">离你的巅峰又近了一步</string>
     <string name="mo_cumbre_t">登顶！</string>
+    <string name="rc_titulo">哪里可以削减？</string>
+    <string name="rc_sub">你 %1$s 年的支出，逐月查看</string>
+    <string name="rc_vacio">记录几个月的支出后，你会在这里看到哪些类别花钱最多、可以在哪里削减。</string>
+    <string name="rc_frente_1">%1$s 与你上个月的平均相比。</string>
+    <string name="rc_frente_n">%1$s 与你前 %2$d 个月的平均相比。</string>
+    <string name="rc_solo">%1$s 的支出。</string>
+    <string name="rc_toca">点按一个类别查看其明细。</string>
+    <string name="rc_sin_previos">再记录一个月的支出，就能把 %1$s 与你的平均相比。</string>
+    <string name="rc_mas">%1$s 你在 %2$s 上花得比平常多。</string>
+    <string name="rc_vuelve">如果下个月这些类别回到你的平均水平，你就能多出 %1$s 用来储蓄或投资。</string>
+    <string name="rc_vuelve_1">如果下个月这个类别回到你的平均水平，你就能多出 %1$s 用来储蓄或投资。</string>
+    <string name="rc_bien">%1$s 没有任何类别超过你的平均。做得好：剩下的钱，先付给你的储蓄。</string>
+    <string name="rc_anio">全年 %1$s</string>
+    <string name="rc_igual">与平均持平</string>
+    <string name="rc_lista_y">%1$s 和 %2$s</string>
+    <string name="rc_mas_cats">还有 %1$d 个较小的类别。</string>
+    <string name="rc_franja">一条看全年</string>
+    <string name="rc_franja_ayuda">每条是一个月：长度是你花了多少，颜色是花在哪里。点按某个月即可打开。</string>
+    <string name="rc_otras">其他</string>
+    <string name="rc_sin_gastos">无支出</string>
 </resources>

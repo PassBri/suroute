@@ -4903,4 +4903,24 @@
     <string name="mo_sello_t">Journée complète</string>
     <string name="mo_sello_s">Un pas de plus vers votre sommet</string>
     <string name="mo_cumbre_t">Sommet !</string>
+    <string name="rc_titulo">Où réduire ?</string>
+    <string name="rc_sub">Vos dépenses de %1$s, mois par mois</string>
+    <string name="rc_vacio">Quand vous aurez noté plusieurs mois de dépenses, vous verrez ici quelles catégories coûtent le plus et où réduire.</string>
+    <string name="rc_frente_1">%1$s comparé à votre moyenne du mois précédent.</string>
+    <string name="rc_frente_n">%1$s comparé à votre moyenne des %2$d mois précédents.</string>
+    <string name="rc_solo">Dépenses de %1$s.</string>
+    <string name="rc_toca">Touchez une catégorie pour voir ses opérations.</string>
+    <string name="rc_sin_previos">Avec un mois de dépenses de plus, vous pourrez comparer %1$s à votre moyenne.</string>
+    <string name="rc_mas">En %1$s vous avez dépensé plus que d’habitude en %2$s.</string>
+    <string name="rc_vuelve">Si le mois prochain vous revenez à votre moyenne dans ces catégories, il vous reste %1$s à épargner ou investir.</string>
+    <string name="rc_vuelve_1">Si le mois prochain vous revenez à votre moyenne dans cette catégorie, il vous reste %1$s à épargner ou investir.</string>
+    <string name="rc_bien">En %1$s aucune catégorie n’a dépassé votre moyenne. Bonne route : ce qui reste, payez-le d’abord à votre épargne.</string>
+    <string name="rc_anio">%1$s sur l’année</string>
+    <string name="rc_igual">comme votre moyenne</string>
+    <string name="rc_lista_y">%1$s et %2$s</string>
+    <string name="rc_mas_cats">Et %1$d catégories plus petites.</string>
+    <string name="rc_franja">L’année en une bande</string>
+    <string name="rc_franja_ayuda">Chaque barre est un mois : sa longueur est ce que vous avez dépensé et ses couleurs, en quoi. Touchez un mois pour l’ouvrir.</string>
+    <string name="rc_otras">Autres</string>
+    <string name="rc_sin_gastos">aucune dépense</string>
 </resources>

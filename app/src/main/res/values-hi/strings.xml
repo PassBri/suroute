@@ -4903,4 +4903,24 @@
     <string name="mo_sello_t">दिन पूरा</string>
     <string name="mo_sello_s">आपकी चोटी की ओर एक और कदम</string>
     <string name="mo_cumbre_t">चोटी!</string>
+    <string name="rc_titulo">कहाँ कटौती करें?</string>
+    <string name="rc_sub">%1$s का आपका खर्च, महीने-दर-महीने</string>
+    <string name="rc_vacio">कुछ महीनों का खर्च दर्ज करने पर यहाँ दिखेगा कि किन श्रेणियों में सबसे ज़्यादा पैसा जा रहा है और कहाँ कटौती हो सकती है।</string>
+    <string name="rc_frente_1">%1$s की तुलना पिछले महीने के आपके औसत से।</string>
+    <string name="rc_frente_n">%1$s की तुलना पिछले %2$d महीनों के आपके औसत से।</string>
+    <string name="rc_solo">%1$s का खर्च।</string>
+    <string name="rc_toca">किसी श्रेणी पर टैप करके उसकी प्रविष्टियाँ देखें।</string>
+    <string name="rc_sin_previos">एक और महीने का खर्च दर्ज करने पर आप %1$s की तुलना अपने औसत से कर पाएँगे।</string>
+    <string name="rc_mas">%1$s में आपने %2$s पर सामान्य से ज़्यादा खर्च किया।</string>
+    <string name="rc_vuelve">अगर अगले महीने आप इन श्रेणियों में अपने औसत पर लौटें, तो %1$s बचत या निवेश के लिए बचेंगे।</string>
+    <string name="rc_vuelve_1">अगर अगले महीने आप इस श्रेणी में अपने औसत पर लौटें, तो %1$s बचत या निवेश के लिए बचेंगे।</string>
+    <string name="rc_bien">%1$s में कोई श्रेणी आपके औसत से ऊपर नहीं गई। आप सही राह पर हैं: जो बचे, पहले अपनी बचत को दें।</string>
+    <string name="rc_anio">साल में %1$s</string>
+    <string name="rc_igual">आपके औसत जितना</string>
+    <string name="rc_lista_y">%1$s और %2$s</string>
+    <string name="rc_mas_cats">और %1$d छोटी श्रेणियाँ।</string>
+    <string name="rc_franja">एक पट्टी में पूरा साल</string>
+    <string name="rc_franja_ayuda">हर पट्टी एक महीना है: उसकी लंबाई आपका खर्च है और उसके रंग बताते हैं किस पर। खोलने के लिए किसी महीने पर टैप करें।</string>
+    <string name="rc_otras">अन्य</string>
+    <string name="rc_sin_gastos">कोई खर्च नहीं</string>
 </resources>

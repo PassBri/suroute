@@ -4903,4 +4903,24 @@
     <string name="mo_sello_t">Day complete</string>
     <string name="mo_sello_s">One more step toward your summit</string>
     <string name="mo_cumbre_t">Summit!</string>
+    <string name="rc_titulo">Where to cut back?</string>
+    <string name="rc_sub">Your %1$s spending, month by month</string>
+    <string name="rc_vacio">Once you log spending for a few months, you\'ll see here which categories take the most money and where you can cut back.</string>
+    <string name="rc_frente_1">%1$s compared with your average for the previous month.</string>
+    <string name="rc_frente_n">%1$s compared with your average for the previous %2$d months.</string>
+    <string name="rc_solo">%1$s spending.</string>
+    <string name="rc_toca">Tap a category to see its entries.</string>
+    <string name="rc_sin_previos">With one more month of spending logged you\'ll be able to compare %1$s with your average.</string>
+    <string name="rc_mas">In %1$s you spent more than usual on %2$s.</string>
+    <string name="rc_vuelve">If next month you go back to your average in those categories, you\'ll have %1$s left to save or invest.</string>
+    <string name="rc_vuelve_1">If next month you go back to your average in that category, you\'ll have %1$s left to save or invest.</string>
+    <string name="rc_bien">In %1$s no category went over your average. You\'re on track: pay yourself first with whatever is left.</string>
+    <string name="rc_anio">%1$s this year</string>
+    <string name="rc_igual">same as your average</string>
+    <string name="rc_lista_y">%1$s and %2$s</string>
+    <string name="rc_mas_cats">And %1$d smaller categories.</string>
+    <string name="rc_franja">The year in one strip</string>
+    <string name="rc_franja_ayuda">Each bar is a month: its length is what you spent and its colors show on what. Tap a month to open it.</string>
+    <string name="rc_otras">Other</string>
+    <string name="rc_sin_gastos">no spending</string>
 </resources>

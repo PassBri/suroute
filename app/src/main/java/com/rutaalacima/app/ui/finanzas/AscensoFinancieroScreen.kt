@@ -1430,6 +1430,7 @@ private fun LazyListScope.balance(libro: Libro, plata: (Double) -> String, ir: (
     sec("fijos") { FijosResumen(libro, plata) { ir(NivelCuentas.FijosN) } }
     sec("mochilas") { MochilasCard(t, plata) }
     sec("categorias") { CategoriasCard(t, plata, EscalaReg.TODO, hoy(), ir) }
+    sec("recortes") { RecortesCard(libro, hoy().year, null, plata, ir) }
     sec("privacidad") { PrivacidadCard(libro, vm) }
     sec("moneda") { MonedaCard(libro.moneda) { vm.elegirMoneda(it) } }
     val orden = libro.ordenBalance
@@ -1473,6 +1474,7 @@ private fun LazyListScope.anio(a: Int, libro: Libro, plata: (Double) -> String, 
     item(key = "bolsos-anio") { val h = hoy(); MontanaFinancieraCard(t, libro, plata, vm, meses = if (a == h.year) h.monthValue else 12, anual = true) }
     item(key = "mochilas") { MochilasCard(t, plata) }
     item(key = "cats") { CategoriasCard(t, plata, EscalaReg.ANIO, LocalDate.of(a, 1, 1), ir) }
+    item(key = "recortes-$a") { RecortesCard(libro, a, null, plata, ir) }
 }
 
 private fun LazyListScope.mes(ym: YearMonth, libro: Libro, plata: (Double) -> String, ir: (NivelCuentas) -> Unit, vm: CuentasViewModel) {
@@ -1562,6 +1564,7 @@ private fun LazyListScope.mes(ym: YearMonth, libro: Libro, plata: (Double) -> St
     item(key = "bolsos") { MontanaFinancieraCard(t, libro, plata, vm) }
     item(key = "mochilas") { MochilasCard(t, plata) }
     item(key = "cats") { CategoriasCard(t, plata, EscalaReg.MES, ym.atDay(1), ir) }
+    item(key = "recortes-$ym") { RecortesCard(libro, ym.year, ym.monthValue, plata, ir) }
 }
 
 /** Una línea que explica la cuota del gasto de la reserva elegido, con «Editar» a la mano (igual que la web). */

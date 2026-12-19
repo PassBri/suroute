@@ -4903,4 +4903,24 @@
     <string name="mo_sello_t">今日を達成</string>
     <string name="mo_sello_s">頂上へまた一歩</string>
     <string name="mo_cumbre_t">登頂！</string>
+    <string name="rc_titulo">どこを削る？</string>
+    <string name="rc_sub">%1$s年の支出を月ごとに</string>
+    <string name="rc_vacio">数か月分の支出を記録すると、どのカテゴリーにお金が多く出ているか、どこを削れるかがここに表示されます。</string>
+    <string name="rc_frente_1">%1$sを前月の平均と比べています。</string>
+    <string name="rc_frente_n">%1$sを過去%2$dか月の平均と比べています。</string>
+    <string name="rc_solo">%1$sの支出。</string>
+    <string name="rc_toca">カテゴリーをタップすると明細が見られます。</string>
+    <string name="rc_sin_previos">もう1か月分の支出を記録すると、%1$sを平均と比べられます。</string>
+    <string name="rc_mas">%1$sは%2$sでいつもより多く使いました。</string>
+    <string name="rc_vuelve">来月それらのカテゴリーを平均に戻せば、%1$sを貯蓄や投資に回せます。</string>
+    <string name="rc_vuelve_1">来月そのカテゴリーを平均に戻せば、%1$sを貯蓄や投資に回せます。</string>
+    <string name="rc_bien">%1$sは平均を超えたカテゴリーはありません。順調です。残りはまず自分の貯蓄に払いましょう。</string>
+    <string name="rc_anio">年間 %1$s</string>
+    <string name="rc_igual">平均と同じ</string>
+    <string name="rc_lista_y">%1$sと%2$s</string>
+    <string name="rc_mas_cats">ほかに小さなカテゴリーが%1$d件。</string>
+    <string name="rc_franja">1年を1本の帯で</string>
+    <string name="rc_franja_ayuda">各バーは1か月です。長さは使った金額、色は使い道。月をタップすると開きます。</string>
+    <string name="rc_otras">その他</string>
+    <string name="rc_sin_gastos">支出なし</string>
 </resources>

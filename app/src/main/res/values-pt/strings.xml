@@ -4903,4 +4903,24 @@
     <string name="mo_sello_t">Dia completo</string>
     <string name="mo_sello_s">Mais um passo rumo ao seu cume</string>
     <string name="mo_cumbre_t">Cume!</string>
+    <string name="rc_titulo">Onde cortar?</string>
+    <string name="rc_sub">Seus gastos de %1$s, mês a mês</string>
+    <string name="rc_vacio">Quando você anotar gastos de vários meses, verá aqui em quais categorias vai mais dinheiro e onde pode cortar.</string>
+    <string name="rc_frente_1">%1$s comparado à sua média do mês anterior.</string>
+    <string name="rc_frente_n">%1$s comparado à sua média dos %2$d meses anteriores.</string>
+    <string name="rc_solo">Gastos de %1$s.</string>
+    <string name="rc_toca">Toque numa categoria para ver seus lançamentos.</string>
+    <string name="rc_sin_previos">Com mais um mês de gastos anotados você poderá comparar %1$s com a sua média.</string>
+    <string name="rc_mas">Em %1$s você gastou mais que o normal em %2$s.</string>
+    <string name="rc_vuelve">Se no próximo mês você voltar à sua média nessas categorias, sobram %1$s para poupar ou investir.</string>
+    <string name="rc_vuelve_1">Se no próximo mês você voltar à sua média nessa categoria, sobram %1$s para poupar ou investir.</string>
+    <string name="rc_bien">Em %1$s nenhuma categoria passou da sua média. Você vai bem: o que sobrar, pague primeiro à sua poupança.</string>
+    <string name="rc_anio">%1$s no ano</string>
+    <string name="rc_igual">igual à sua média</string>
+    <string name="rc_lista_y">%1$s e %2$s</string>
+    <string name="rc_mas_cats">E mais %1$d categorias menores.</string>
+    <string name="rc_franja">O ano numa faixa</string>
+    <string name="rc_franja_ayuda">Cada barra é um mês: o comprimento é o que você gastou e as cores, em quê. Toque num mês para abri-lo.</string>
+    <string name="rc_otras">Outras</string>
+    <string name="rc_sin_gastos">sem gastos</string>
 </resources>

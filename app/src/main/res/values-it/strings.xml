@@ -4903,4 +4903,24 @@
     <string name="mo_sello_t">Giornata completa</string>
     <string name="mo_sello_s">Un passo in più verso la tua vetta</string>
     <string name="mo_cumbre_t">Vetta!</string>
+    <string name="rc_titulo">Dove tagliare?</string>
+    <string name="rc_sub">Le tue spese del %1$s, mese per mese</string>
+    <string name="rc_vacio">Quando avrai annotato spese di vari mesi, vedrai qui in quali categorie se ne va più denaro e dove puoi tagliare.</string>
+    <string name="rc_frente_1">%1$s rispetto alla tua media del mese precedente.</string>
+    <string name="rc_frente_n">%1$s rispetto alla tua media dei %2$d mesi precedenti.</string>
+    <string name="rc_solo">Spese di %1$s.</string>
+    <string name="rc_toca">Tocca una categoria per vedere i suoi movimenti.</string>
+    <string name="rc_sin_previos">Con un altro mese di spese annotate potrai confrontare %1$s con la tua media.</string>
+    <string name="rc_mas">A %1$s hai speso più del solito in %2$s.</string>
+    <string name="rc_vuelve">Se il mese prossimo torni alla tua media in quelle categorie, ti restano %1$s da risparmiare o investire.</string>
+    <string name="rc_vuelve_1">Se il mese prossimo torni alla tua media in quella categoria, ti restano %1$s da risparmiare o investire.</string>
+    <string name="rc_bien">A %1$s nessuna categoria ha superato la tua media. Vai bene: quello che avanza, pagalo prima al tuo risparmio.</string>
+    <string name="rc_anio">%1$s nell’anno</string>
+    <string name="rc_igual">come la tua media</string>
+    <string name="rc_lista_y">%1$s e %2$s</string>
+    <string name="rc_mas_cats">E altre %1$d categorie più piccole.</string>
+    <string name="rc_franja">L’anno in una striscia</string>
+    <string name="rc_franja_ayuda">Ogni barra è un mese: la sua lunghezza è quanto hai speso e i suoi colori, in cosa. Tocca un mese per aprirlo.</string>
+    <string name="rc_otras">Altre</string>
+    <string name="rc_sin_gastos">nessuna spesa</string>
 </resources>

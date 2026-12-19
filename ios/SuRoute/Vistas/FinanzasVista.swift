@@ -74,6 +74,7 @@ struct FinanzasVista: View {
                             // Las tres mochilas y a dónde fue el dinero, de todo el libro (igual que el balance de la web y Android)
                             MochilasHoja(prefijo: "")
                             CategoriasHoja(prefijo: "", escala: .todo, fecha: Fecha.iso())
+                            RecortesHoja(anio: Calendar.current.component(.year, from: Date()))
                             EntradasFinanzas()
                         }
                         .padding(.horizontal, 16).padding(.bottom, 24)
@@ -167,6 +168,7 @@ private struct MesFin: View {
             Section { MontanaFinancieraHoja(ym: ym).listRowInsets(EdgeInsets()).listRowBackground(Color.clear) }
             Section { MochilasHoja(prefijo: ym).listRowInsets(EdgeInsets()).listRowBackground(Color.clear) }
             Section { CategoriasHoja(prefijo: ym, escala: .mes, fecha: ym + "-01").listRowInsets(EdgeInsets()).listRowBackground(Color.clear) }
+            Section { RecortesHoja(anio: Int(ym.prefix(4)) ?? 2026, foco: Int(ym.suffix(2))).listRowInsets(EdgeInsets()).listRowBackground(Color.clear) }
             Section(L("cu_dia_a_dia")) {
                 ForEach(dias, id: \.self) { f in
                     let x = Movs.totales(f)
