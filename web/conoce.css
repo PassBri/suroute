@@ -336,3 +336,66 @@ section { padding: clamp(64px, 9vw, 120px) max(20px, calc((100% - var(--ancho)) 
 .mi-lema { margin: 0; font: 600 clamp(1.05rem, 2vw, 1.35rem)/1.35 var(--font-titulo); color: var(--burdeos); }
 .mi-lema span { display: block; font: italic 400 .85em/1.4 var(--font-titulo); color: var(--tinta-suave); }
 .mi-2 { margin-top: 8px; }
+
+/* ---------- Lo nuevo ---------- */
+.novedad { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 7px 12px 7px 10px; border-radius: 999px; background: var(--hoja); border: 1px solid color-mix(in srgb, var(--oro) 55%, var(--linea)); color: var(--tinta); font-size: 14px; line-height: 1.3; text-decoration: none; box-shadow: 0 1px 2px rgb(var(--sombra) / .08); max-width: 100%; }
+.novedad b { color: var(--burdeos); font-weight: 600; }
+.novedad svg { width: 18px; height: 18px; fill: var(--tinta-suave); flex: none; }
+.novedad-punto { width: 8px; height: 8px; border-radius: 50%; background: var(--oro); flex: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--oro) 22%, transparent); }
+@media (prefers-reduced-motion: no-preference) { .novedad-punto { animation: latido 2.4s var(--curva) infinite; } @keyframes latido { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--oro) 0%, transparent); } } }
+@media (hover: hover) and (pointer: fine) { .novedad:hover { border-color: var(--oro); } }
+.nav .nav-nuevo { color: var(--burdeos); font-weight: 600; }
+
+.nuevo { display: grid; gap: clamp(56px, 8vw, 104px); }
+.nuevo-cab { max-width: 720px; }
+.nuevo h3 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 700; margin-bottom: .45em; }
+.nuevo-texto p, .dinero-texto > p { color: var(--tinta-suave); font-size: 1.08rem; }
+
+/* Tu dinero: la pieza fuerte de la sección, sobre la franja de noche */
+.dinero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(28px, 5vw, 56px); border-radius: 28px; background: var(--franja); color: #EEF1F2; overflow: hidden; position: relative; }
+.dinero::before { content: ""; position: absolute; inset: auto -10% -1px -10%; height: 46%; background: linear-gradient(transparent, rgba(201, 151, 59, .14)); clip-path: polygon(0 100%, 0 62%, 12% 40%, 22% 55%, 36% 18%, 48% 44%, 58% 30%, 70% 58%, 82% 26%, 100% 52%, 100% 100%); pointer-events: none; }
+.dinero h3 { color: #FFFFFF; }
+.dinero-texto { position: relative; }
+.dinero-texto > p { color: #C9D2D6; }
+.dinero-texto em { color: #F1D9A8; font-style: normal; font-weight: 600; }
+.dinero-lista { list-style: none; margin: 22px 0; padding: 0; display: grid; gap: 16px; }
+.dinero-lista li { padding-left: 18px; border-left: 2px solid #C9973B; color: #D8DFE2; line-height: 1.55; }
+.dinero-lista b { color: #FFFFFF; display: block; font-family: var(--font-titulo); font-size: 1.1rem; margin-bottom: 2px; }
+.dinero-nota { font-size: .95rem !important; color: #A9B5BA !important; margin: 0; }
+.dinero-telefonos { position: relative; height: clamp(460px, 50vw, 600px); }
+.dinero-telefonos .telefono { position: absolute; width: clamp(190px, 19vw, 250px); box-shadow: 0 30px 60px -18px rgba(0, 0, 0, .6); }
+.dinero-telefonos .d-1 { left: 0; top: 12%; rotate: -6deg; }
+.dinero-telefonos .d-2 { left: 50%; translate: -50% 0; top: 0; z-index: 2; }
+.dinero-telefonos .d-3 { right: 0; top: 14%; rotate: 6deg; }
+
+.nuevo-fila { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(32px, 7vw, 96px); align-items: center; }
+.nuevo-fila .telefono { width: 300px; }
+.nuevo-texto { max-width: 540px; }
+
+.album { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.ventana { margin: 0; border-radius: 16px; overflow: hidden; background: var(--hoja); border: 1px solid var(--linea); box-shadow: 0 1px 2px rgb(var(--sombra) / .14), 0 28px 56px -20px rgb(var(--sombra) / .38); }
+.ventana-barra { display: flex; gap: 6px; padding: 10px 14px; background: var(--hoja-2); border-bottom: 1px solid var(--linea); }
+.ventana-barra i { width: 10px; height: 10px; border-radius: 50%; background: var(--linea); }
+.ventana img { width: 100%; height: auto; }
+
+.widgets { text-align: center; }
+.widgets .lead { margin-inline: auto; }
+.widgets-lista { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; text-align: left; }
+.widgets-lista li { padding: 22px; border-radius: 22px; background: var(--hoja); border: 1px solid var(--linea); }
+.widgets-lista b { display: block; font-family: var(--font-titulo); font-size: 1.15rem; margin: 12px 0 4px; }
+.widgets-lista p { margin: 0; color: var(--tinta-suave); font-size: .98rem; }
+.w-ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--burdeos-suave); }
+.w-ico svg { width: 26px; height: 26px; fill: var(--burdeos); }
+
+@media (max-width: 900px) {
+  .dinero, .album, .nuevo-fila { grid-template-columns: 1fr; }
+  .nuevo-fila .telefono { order: 1; justify-self: center; width: min(300px, 100%); }
+  .dinero-telefonos { height: clamp(380px, 92vw, 520px); }
+  .dinero-telefonos .telefono { width: clamp(150px, 36vw, 220px); }
+  .widgets-lista { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .dinero { border-radius: 22px; margin-inline: -8px; }
+  .dinero-telefonos .d-1 { left: -6%; } .dinero-telefonos .d-3 { right: -6%; }
+}
+.nav a { white-space: nowrap; }

@@ -8228,3 +8228,23 @@ label.alb-ed span { display: grid; gap: 2px; } label.alb-ed small { font-size: 1
 .res-vista:empty { display: none; }
 .res-editor .res-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 520px) { .res-editor .res-dos { grid-template-columns: 1fr; } }
+/* Sub-metas: el texto largo pasa a la línea siguiente en vez de cortarse */
+textarea.smc-texto { resize: none; overflow: hidden; field-sizing: content; min-height: 0; line-height: 1.35; font: inherit; font-weight: 500; font-size: 15px; border: 0; background: transparent; color: inherit; padding: 6px 4px; border-radius: 8px; display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+textarea.smc-texto:focus { background: var(--hoja); outline: 2px solid color-mix(in srgb, var(--oro) 60%, transparent); }
+.smc-cab { align-items: center; }
+/* Págate primero (en la montaña): una sola columna también en el teléfono */
+.bol-pagate { grid-template-columns: minmax(0, 1fr); }
+.bol-pagate > * { grid-area: auto; grid-column: 1; }
+@media (pointer: coarse) { textarea.smc-texto { font-size: 16px; } }
+/* Reserva del año: editar y quitar junto al nombre; los dos botones en una fila; menos relleno en el teléfono */
+.bol-anu .res-it { grid-template-columns: auto minmax(0, 1fr); position: relative; }
+.res-ico { position: absolute; top: 4px; right: 4px; display: flex; gap: 0; }
+.bol-anu .res-txt > b { padding-right: 78px; }
+.res-acc .btn { white-space: nowrap; }
+.res-ico .rb { width: 40px; height: 40px; }
+.res-acc { grid-column: 1 / -1; justify-content: flex-end; }
+@media (max-width: 520px) {
+  .bol-anu { padding: 12px 10px; }
+  .bol-anu .res-it { padding: 10px; gap: 6px 10px; }
+  .res-acc .btn { flex: 1 1 0; }
+}

@@ -69,7 +69,7 @@
       return `<article class="smc${ganado ? " ganada" : ""}${abierto ? " abierta" : ""}">
         <div class="smc-cab">
           <button class="smc-num" data-acc="smGanada" data-arg="${m.id}|${i}" aria-pressed="${ganado}" aria-label="${ganado ? "Quitar ganada" : "Marcar ganada"}: ${esc(t)}" title="${ganado ? "Ganada · toca para quitarla" : "Toca para marcarla ganada"}">${ganado ? ic("check") : i + 1}</button>
-          <input class="sm-texto smc-texto" value="${esc(t)}" data-acc-change="subMetaEditar" data-arg="meta_anio|${m.id}|${i}" aria-label="Sub-meta ${i + 1}" maxlength="160">
+          <textarea class="sm-texto smc-texto" rows="1" data-acc-change="subMetaEditar" data-arg="meta_anio|${m.id}|${i}" aria-label="Sub-meta ${i + 1}" maxlength="160">${esc(t)}</textarea>
           ${js ? `<small class="smc-js" title="Jornadas de la Brújula">${js}</small>` : ""}
           ${chipPlan(String(i), lista)}
           ${window.fechaSubBtn ? fechaSubBtn("meta_anio", m, i, t) : ""}
@@ -117,4 +117,15 @@
   ACC.smAbrir = (_, k) => { estado.smAbierta = estado.smAbierta === k ? null : k; pintarDetalle(); };
   ACC.mcDetalles = () => { estado.mcDetalles = !estado.mcDetalles; pintarDetalle(); };
   ACC.metaTab = (_, id) => { estado.metaTab = id; pintarDetalle(); };
+})();
+
+/* Las sub-metas largas se leen completas: el texto pasa a la línea siguiente en vez de cortarse (sobre todo en el teléfono).
+ * Enter guarda (no agrega un salto de línea) y el alto se ajusta al texto. */
+(() => {
+  const ajustar = t => { t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; };
+  document.addEventListener("input", e => { if (e.target.matches?.("textarea.smc-texto")) ajustar(e.target); });
+  document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches?.("textarea.smc-texto")) { e.preventDefault(); e.target.blur(); } });
+  const todos = () => document.querySelectorAll("textarea.smc-texto").forEach(ajustar);
+  new MutationObserver(() => requestAnimationFrame(todos)).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener("resize", todos);
 })();

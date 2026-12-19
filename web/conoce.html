@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>SuRoute · Planea tu vida y cúmplela, un paso cada día</title>
-<meta name="description" content="SuRoute es el método Ruta a la Cima para planear tu vida y cumplirla, un paso cada día: tu cumbre, tus metas del año, del mes y de hoy, y una comunidad que te impulsa. Sin publicidad y sin vender tus datos.">
+<meta name="description" content="SuRoute es el método Ruta a la Cima para planear tu vida y cumplirla, un paso cada día: tu cumbre, tus metas del año, del mes y de hoy, tu dinero como una montaña, el álbum de tu año y una comunidad que te impulsa. Sin publicidad y sin vender tus datos.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SuRoute">
 <meta property="og:title" content="SuRoute · Planea tu vida y cúmplela, un paso cada día">
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,500;8..144,600;8..144,700&family=Roboto:wght@400;500;700&family=Montserrat:wght@500;600&display=swap">
-<link rel="stylesheet" href="conoce.css?v=20261206">
+<link rel="stylesheet" href="conoce.css?v=20261219">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -33,7 +33,7 @@
     <span>SuRoute</span>
   </a>
   <nav class="nav" aria-label="Secciones">
-    <a href="#como">Cómo funciona</a><a href="#video">Video</a><a href="#funciones">Funciones</a><a href="#comunidad">Comunidad</a><a href="#privacidad">Privacidad</a><a href="#conocimiento">El conocimiento</a><a href="#simbolo">Nuestro símbolo</a>
+    <a class="nav-nuevo" href="#nuevo">Lo nuevo</a><a href="#como">Cómo funciona</a><a href="#video">Video</a><a href="#funciones">Funciones</a><a href="#comunidad">Comunidad</a><a href="#privacidad">Privacidad</a><a href="#conocimiento">El conocimiento</a>
   </nav>
   <div class="barra-acciones">
     <a class="btn texto" href="./?entrar">Entrar</a>
@@ -45,6 +45,7 @@
   <!-- Portada -->
   <section class="portada" id="inicio">
     <div class="portada-texto">
+      <a class="novedad" href="#nuevo"><span class="novedad-punto" aria-hidden="true"></span><b>Nuevo</b> Tu dinero como una montaña, el álbum de tu año y widgets<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg></a>
       <p class="lema-cumbre">No te pongas solo metas. Elige tu cumbre.</p>
       <h1>Planea tu vida<br>y cúmplela, un paso cada día.</h1>
       <p class="lead">SuRoute es el método Ruta a la Cima en tu teléfono y tu computador: escribes tu cumbre, la conviertes en metas del año, del mes y de hoy, y la subes paso a paso, con personas que te impulsan.</p>
@@ -65,6 +66,60 @@
   <section class="proposito" aria-label="Para qué la cumbre">
     <blockquote><p>No se trata simplemente de alcanzar una cumbre, sino de comprender <em>para qué</em> alcanzarla, <em>en quién</em> debemos convertirnos durante el camino y <em>qué podemos aportar</em> al mundo después de conquistarla.</p>
       <footer>Método Ruta a la Cima</footer></blockquote>
+  </section>
+
+  <!-- Lo nuevo: Ascenso financiero, metas en tarjetas, el álbum del año y los widgets -->
+  <section class="nuevo" id="nuevo" aria-labelledby="nuevo-t">
+    <div class="nuevo-cab">
+      <h2 id="nuevo-t">Lo nuevo en SuRoute</h2>
+      <p class="lead">Tu cumbre ahora también tiene en cuenta tu dinero, tus recuerdos y tu pantalla de inicio. Todo con el mismo método, en Android, iPhone y la web.</p>
+    </div>
+
+    <article class="dinero" aria-labelledby="dinero-t">
+      <div class="dinero-texto">
+        <h3 id="dinero-t">Tu dinero, como una montaña</h3>
+        <p>Ascenso financiero ordena lo que entra y lo que sale en cinco bolsos, de la base a la cumbre. Sabes si te alcanza <em>antes</em> de gastar.</p>
+        <ul class="dinero-lista">
+          <li><b>Págate primero.</b> El día que te pagan, antes del arriendo y del mercado, la app te propone apartar tu parte con un toque. No se trata de cuánto ganas, sino de cuánto te quedas.</li>
+          <li><b>La Reserva del año.</b> SOAT, predial, matrícula, los regalos de diciembre, los imprevistos: la app reparte cada gasto en los meses que faltan, para que no tengas que sacarlo de un solo golpe.</li>
+          <li><b>Tu nivel en la montaña.</b> Cuánto llevas en ahorro e inversión, tus tres mochilas y un informe en PDF para revisar el mes.</li>
+        </ul>
+        <p class="dinero-nota">Funciona sin inteligencia artificial y tus cifras se quedan contigo.</p>
+      </div>
+      <div class="dinero-telefonos" aria-label="Capturas de Ascenso financiero">
+        <figure class="telefono d-1"><img src="presentacion/reserva.jpg" alt="La Reserva del año: Navidad y regalos completo, con los botones Ya lo pagué y Apartar" width="585" height="996" loading="lazy"></figure>
+        <figure class="telefono d-2"><img src="presentacion/pagate.jpg" alt="Págate primero: te entraron 3.500.000, aparta 350.000 (tu 10 %) antes de gastar" width="585" height="996" loading="lazy"></figure>
+        <figure class="telefono d-3"><img src="presentacion/montana.jpg" alt="Tu montaña financiera con la meta de pagarte primero y la escala del 5 al 20 %" width="585" height="996" loading="lazy"></figure>
+      </div>
+    </article>
+
+    <article class="nuevo-fila" aria-labelledby="metas-t">
+      <figure class="telefono"><img src="presentacion/metas.jpg" alt="Una meta del año en tarjetas: sub-metas numeradas, ganadas con un visto, plan de acción y fechas" width="585" height="996" loading="lazy"></figure>
+      <div class="nuevo-texto">
+        <h3 id="metas-t">Tus metas, en tarjetas</h3>
+        <p>Cada meta del año se arma por partes: la meta, sus sub-metas, el plan de acción de cada una, el seguimiento y los meses. Más fácil de llenar y de leer.</p>
+        <ul class="lista-check"><li>Sub-metas con número que se vuelve ✓ cuando la ganas</li><li>Un plan de acción para cada sub-meta</li><li>Fechas de inicio y fin para tu cumbre, tus metas y sub-metas</li><li>Tú eliges en qué nivel de la montaña y en qué etapa del ascenso vas</li></ul>
+      </div>
+    </article>
+
+    <article class="album" aria-labelledby="album-t">
+      <div class="nuevo-texto">
+        <h3 id="album-t">El álbum de tu año</h3>
+        <p>Tus recuerdos y publicaciones se vuelven un álbum para hojear o imprimir. Arma cada página a tu gusto, como en un estudio de diseño.</p>
+        <ul class="lista-check"><li>Una, dos, tres, cuatro o seis fotos por página</li><li>Fondos kraft, crema, salvia o noche; fotos Polaroid, con cinta o con esquineros</li><li>Fotos inclinadas, una frase en cada página y adornos como la brújula o la montaña</li><li>Recortar, mover, cambiar de tamaño y deshacer</li></ul>
+      </div>
+      <figure class="ventana"><div class="ventana-barra" aria-hidden="true"><i></i><i></i><i></i></div><img src="presentacion/album.jpg" alt="El editor del álbum 2026: una página con fondo kraft, tres fotos Polaroid inclinadas y el panel de fondo, estilo, texto y adorno" width="1600" height="1000" loading="lazy"></figure>
+    </article>
+
+    <article class="widgets" aria-labelledby="widgets-t">
+      <h3 id="widgets-t">Tu ruta, desde la pantalla de inicio</h3>
+      <p class="lead">Tres widgets para Android y iPhone. Anotas sin abrir la app.</p>
+      <ul class="widgets-lista">
+        <li><span class="w-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span><b>Marcar el día</b><p>Marca tus hábitos y mira lo que vence primero: tu cumbre, una meta o una sub-meta.</p></li>
+        <li><span class="w-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm-5.5-2.5 7.5-3.5 3.5-7.5-7.5 3.5zm5.5-6.6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/></svg></span><b>Mi Brújula</b><p>Suma la jornada de hoy a una sub-meta y pasa de una meta a otra.</p></li>
+        <li><span class="w-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20 9.5 9l4 6 2.5-4 5 9z"/></svg></span><b>Ascenso financiero</b><p>Anota ingresos, gastos, ahorro, inversión y lo que das. Las cifras quedan ocultas hasta que tocas el ojo.</p></li>
+      </ul>
+    </article>
   </section>
 
   <!-- Cómo funciona: el método de la cumbre al paso de hoy -->
@@ -189,6 +244,7 @@
       <li><b>Hay un método detrás.</b> Ruta a la Cima: cumbre, ejes, Brújula 1·9·81 y el ritmo de 52 semanas. No es otra lista de tareas: es un camino de la cumbre al paso de hoy.</li>
       <li><b>Aplaudimos el progreso, no la apariencia.</b> Cada publicación nace de un paso real de tu ruta: una meta, una evidencia, un recuerdo.</li>
       <li><b>Tu muro tiene final.</b> No buscamos que te quedes; buscamos que vuelvas a tu montaña.</li>
+      <li><b>Tu dinero entra en la ruta.</b> Ascenso financiero usa reglas claras, no inteligencia artificial: págate primero, prevé lo que viene y sube tu montaña financiera.</li>
       <li><b>Tus datos no son el producto.</b> Sin anuncios, sin venta de datos y con tu cuenta eliminable cuando quieras.</li>
     </ol>
   </section>

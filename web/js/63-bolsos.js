@@ -114,10 +114,10 @@ function anualesHtml() {
       <div class="res-txt"><b>${esc(x.n)}</b><small>${esc(c[1])} · ${cuando}</small>
         <span class="bl-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}" aria-label="Apartado de ${esc(x.n)}"><i style="width:${pct.toFixed(1)}%"></i></span>
         <small>Llevas <b>${plata(x.ah)}</b> de ${plata(x.m)}${listo ? " · ¡completo!" : mens ? ` · aparta <b>${plata(Math.ceil(mens))}</b> al mes` : ""}${!listo && esteMesReserva(x) ? ` · este mes ya apartaste ${plata(esteMesReserva(x))}` : ""}</small></div>
-      <div class="res-acc"><button type="button" class="btn mini lleno" data-acc="resApartar" data-arg="${esc(x.id)}">${ic("mas")} Apartar</button>
-        <button type="button" class="btn mini" data-acc="resPague" data-arg="${esc(x.id)}">${ic("check")} Ya lo pagué</button>
-        <button type="button" class="rb" data-acc="resEditar" data-arg="${esc(x.id)}" aria-label="Editar ${esc(x.n)}" title="Editar">${ic("editar")}</button>
-        <button type="button" class="rb" data-acc="bolAnualQuitar" data-arg="${esc(x.id)}" aria-label="Quitar ${esc(x.n)}" title="Quitar">${ic("borrar")}</button></div></li>`; }).join("");
+      <div class="res-ico"><button type="button" class="rb" data-acc="resEditar" data-arg="${esc(x.id)}" aria-label="Editar ${esc(x.n)}" title="Editar">${ic("editar")}</button>
+        <button type="button" class="rb" data-acc="bolAnualQuitar" data-arg="${esc(x.id)}" aria-label="Quitar ${esc(x.n)}" title="Quitar">${ic("borrar")}</button></div>
+      <div class="res-acc"><button type="button" class="btn mini" data-acc="resPague" data-arg="${esc(x.id)}">${ic("check")} Ya lo pagué</button>
+        <button type="button" class="btn mini lleno" data-acc="resApartar" data-arg="${esc(x.id)}">${ic("mas")} Apartar</button></div></li>`; }).join("");
   const rapidos = RESERVA_CATS.map(c => `<button type="button" class="chip${abierto === c[0] ? " sel" : ""}" data-acc="resCat" data-arg="${c[0]}" aria-pressed="${abierto === c[0]}"><span class="msr" aria-hidden="true">${c[2]}</span>${esc(c[1])}</button>`).join("");
   const cat = abierto ? catReserva(abierto) : null;
   const form = cat ? `<form class="res-form" data-form="bolAnual"><input type="hidden" name="ca" value="${cat[0]}">
