@@ -75,6 +75,10 @@
 "ejecutivo": [
 "Sintesi",
 "Una pagina: il tuo indice, le tue cifre e le tue tre priorità"
+],
+"recortes": [
+"Dove tagliare?",
+"Ogni categoria di spesa mese per mese rispetto alla tua media, quanto liberi e l’anno in una striscia"
 ]
 },
 "titulo": "Analisi finanziaria",
@@ -706,5 +710,28 @@
 "mtEligio": "Hai scelto il livello {n}. Secondo i tuoi dati saresti al livello {m} ({x}).",
 "mtUsarDatos": "Usa quello dei miei dati",
 "mtToca": "Il tuo livello viene dai tuoi dati. Se senti di essere altrove, tocca quel livello: vale la tua scelta.",
-"mtInfElegido": "Livello scelto da te."
+"mtInfElegido": "Livello scelto da te.",
+"rc": {
+"titulo": "Dove tagliare?",
+"intro0": "{m}.",
+"intro1": "{m} rispetto alla tua media del mese precedente.",
+"introN": "{m} rispetto alla tua media dei {n} mesi precedenti.",
+"barras": "Le barre mostrano ogni categoria nei mesi di questo rapporto.",
+"mas": "{m}: hai speso più del solito in {c}.",
+"vuelve": "Se il mese prossimo torni alla tua media in quelle categorie, ti restano {v} da risparmiare o investire.",
+"vuelve1": "Se il mese prossimo torni alla tua media in quella categoria, ti restano {v} da risparmiare o investire.",
+"bien": "{m}: nessuna categoria ha superato la tua media. Vai bene: quello che avanza, pagalo prima al tuo risparmio.",
+"sinPrev": "{m} è il primo mese con spese annotate; con un altro mese potrai confrontarlo con la tua media.",
+"periodo": "{v} nel periodo",
+"igual": "come la tua media",
+"y": "{a} e {b}",
+"cCat": "Categoria",
+"cProm": "Media",
+"cCambio": "Variazione",
+"cMeses": "Mese per mese",
+"masCats": "E altre {n} categorie più piccole.",
+"franja": "L’anno in una striscia",
+"franjaAyuda": "Ogni barra è un mese: la sua lunghezza è quanto hai speso e i suoi colori, in cosa.",
+"otras": "Altre"
+}
 }

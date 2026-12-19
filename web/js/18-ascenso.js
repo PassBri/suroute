@@ -272,6 +272,42 @@ function recortesHoja(a, mFoco) {
     <ul class="rc-franja">${franja}</ul><p class="rc-ley">${ley}</p>`);
 }
 window.recortesHoja = recortesHoja;
+/* «¿Dónde recortar?» en el informe (igual en Android e iPhone): las categorías de gasto en los meses del informe,
+ * el último mes con gastos frente al promedio de los 3 meses anteriores con gastos, y el año en una franja. */
+const RC_COLORES = ["#7A2E1F", "#2F5D7C", "#B07D2B", "#3E7A5A", "#6A4A7E", "#C0663A", "#4F6D7A", "#9AA0A6"];
+function gastosCatDe(ym) {
+  const c = {};
+  Object.entries(totalesDe(ym + "-").cat).forEach(([k, v]) => { const [t, cc] = k.split(":"); if (t !== "gas" || !(v > 0)) return; const kk = catDe(t, cc)?.[0] || cc; c[kk] = (c[kk] || 0) + v; });
+  return c;
+}
+window.recortesInforme = function (meses, { plata, esc, corto }) {
+  const mm = meses.map(ym => { const c = gastosCatDe(ym); return { ym, c, total: Object.values(c).reduce((x, y) => x + y, 0) }; });
+  const focoM = [...mm].reverse().find(x => x.total > 0);
+  if (!focoM) return "";
+  const nomMes = ym => `${mayus(MESES[Number(ym.slice(5, 7)) - 1])} ${ym.slice(0, 4)}`;
+  // los 3 meses anteriores con gastos (aunque no estén en el informe), hasta un año atrás
+  const previos = []; for (let i = 1; i <= 12 && previos.length < 3; i++) { const d = new Date(Number(focoM.ym.slice(0, 4)), Number(focoM.ym.slice(5, 7)) - 1 - i, 1), ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`, c = gastosCatDe(ym);
+    if (Object.keys(c).length) previos.push(c); }
+  const tot = {}; mm.forEach(x => Object.entries(x.c).forEach(([k, v]) => { tot[k] = (tot[k] || 0) + v; }));
+  const cats = Object.entries(tot).sort((a, b) => b[1] - a[1]).map(([k, v]) => { const prom = previos.length ? previos.reduce((a, c) => a + (c[k] || 0), 0) / previos.length : null, este = focoM.c[k] || 0;
+    return { k, n: catDe("gas", k)?.[1] || k, v, este, prom, dif: prom == null ? null : este - prom, serie: mm.map(x => x.c[k] || 0) }; });
+  const sub = cats.filter(c => c.dif != null && c.dif > 0 && c.dif >= Math.max(1, c.prom * 0.1)).sort((a, b) => b.dif - a.dif).slice(0, 3);
+  const m = nomMes(focoM.ym), unir = xs => xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} y ${xs.at(-1)}`;
+  const intro = (previos.length === 0 ? `${m}.` : previos.length === 1 ? `${m} frente a tu promedio del mes anterior.` : `${m} frente a tu promedio de los ${previos.length} meses anteriores.`) + " Las barras muestran cada categoría en los meses de este informe.";
+  const consejo = previos.length && sub.length ? `<div class="rc-c"><p><b>${esc(m)}: gastaste más de lo normal en ${esc(unir(sub.map(c => c.n)))}.</b></p><p>Si el próximo mes vuelves a tu promedio en ${sub.length > 1 ? "esas categorías" : "esa categoría"}, te quedan ${plata(Math.round(sub.reduce((a, c) => a + c.dif, 0)))} para ahorrar o invertir.</p></div>`
+    : `<p class="rc-n">${esc(previos.length ? `${m}: ninguna categoría se pasó de tu promedio. Vas bien: lo que sobre, págalo primero a tu ahorro.` : `${m} es el primer mes con gastos anotados; con un mes más podrás compararlo con tu promedio.`)}</p>`;
+  const cambio = c => { if (c.dif == null) return "—"; if (Math.abs(c.dif) < Math.max(1, c.prom * 0.05)) return `<small>igual que tu promedio</small>`;
+    return `<span class="${c.dif > 0 ? "rc-sube" : "rc-baja"}">${c.dif > 0 ? "▲" : "▼"} ${plata(Math.abs(c.dif))}${c.prom > 0 ? ` (${c.dif > 0 ? "+" : "−"}${Math.round(Math.abs(c.dif) / c.prom * 100)} %)` : ""}</span>`; };
+  const mini = c => { const mx = Math.max(1, ...c.serie); return `<span class="rc-mini">${c.serie.map((v, i) => `<i class="${mm[i].ym === focoM.ym ? "f" : ""}" style="height:${v ? Math.max(8, v / mx * 100).toFixed(0) : 0}%"></i>`).join("")}</span>`; };
+  const filas = cats.slice(0, 12).map(c => `<tr><th>${esc(c.n)}<br><small>${plata(c.v)} en el periodo</small></th><td class="n">${plata(c.este)}</td><td class="n">${c.prom == null ? "—" : plata(Math.round(c.prom))}</td><td class="n">${cambio(c)}</td><td class="rc-mm">${mini(c)}</td></tr>`).join("");
+  const tabla = `<table class="rc-t"><thead><tr><th>Categoría</th><th class="n">${esc(m)}</th><th class="n">Promedio</th><th class="n">Cambio</th><th class="rc-mm">Mes a mes</th></tr></thead><tbody>${filas}</tbody></table>` +
+    (cats.length > 12 ? `<p class="rc-ayuda">Y ${cats.length - 12} categorías más pequeñas.</p>` : "");
+  const top = cats.slice(0, 7).map(c => c.k), idx = k => { const i = top.indexOf(k); return i < 0 ? 7 : i; }, maxMes = Math.max(1, ...mm.map(x => x.total));
+  const franja = `<div class="rc-fr">${mm.map(x => `<div class="rc-m${x.ym === focoM.ym ? " f" : ""}"><span>${MES_C[Number(x.ym.slice(5, 7)) - 1]}${meses.some(y => y.slice(0, 4) !== x.ym.slice(0, 4)) ? " " + x.ym.slice(2, 4) : ""}</span><span class="rc-b">${x.total ? `<span style="width:${Math.max(4, x.total / maxMes * 100).toFixed(1)}%">${Object.entries(x.c).sort((a, b) => idx(a[0]) - idx(b[0])).map(([k, v]) => `<i style="flex:${v.toFixed(0)};background:${RC_COLORES[idx(k)]}"></i>`).join("")}</span>` : ""}</span><b>${x.total ? corto(x.total) : "—"}</b></div>`).join("")}</div>`;
+  const ley = `<div class="leyenda rc-ley">${cats.slice(0, 7).map((c, i) => `<span><i style="background:${RC_COLORES[i]}"></i>${esc(c.n)}</span>`).join("")}${cats.length > 7 ? `<span><i style="background:${RC_COLORES[7]}"></i>Otras</span>` : ""}</div>`;
+  return `<p class="rc-i">${esc(intro)}</p>${consejo}${tabla}<h3 class="sub-h">El año en una franja</h3><p class="rc-ayuda">Cada barra es un mes: su largo es lo que gastaste y sus colores, en qué.</p>${franja}${ley}`;
+};
+window.cssRecortesInforme = `.rc-i{margin:0 0 10px;color:#5A666B;font-size:12.5px}.rc-c{padding:12px 16px;border-radius:10px;background:#FBF1DC;margin:0 0 10px;break-inside:avoid}.rc-c p{margin:2px 0}.rc-n{padding:10px 14px;border-radius:10px;background:#F5F7F8;margin:0 0 10px;font-size:12.5px}table.rc-t th,table.rc-t td{padding:6px 6px;font-size:12px;vertical-align:middle}table.rc-t td.rc-mm,table.rc-t th.rc-mm{width:132px}.rc-sube{color:#A3361F;font-weight:700}.rc-baja{color:#1E7B4A}.rc-mini{display:flex;align-items:flex-end;gap:2px;height:22px;width:124px}.rc-mini i{flex:1;min-width:3px;background:#C9CED1;border-radius:2px 2px 0 0}.rc-mini i.f{background:#6B2A1A}.rc-fr{display:grid;gap:3px;margin:6px 0 8px}.rc-m{display:grid;grid-template-columns:52px 1fr 70px;gap:8px;align-items:center;padding:3px 6px;border-radius:6px;font-size:12px;break-inside:avoid}.rc-m.f{background:#FBF1DC;font-weight:700}.rc-m b{text-align:right;font-variant-numeric:tabular-nums}.rc-b>span{display:flex;gap:2px;height:14px;border-radius:4px;overflow:hidden}.rc-b i{display:block;height:100%}.rc-ayuda{font-size:12px;color:#5A666B;margin:0 0 6px}.rc-ley{flex-wrap:wrap;gap:6px 16px}`;
 /** La dona (SVG): porciones [clase, nombre, valor] sobre [total], con el texto del centro. Abre .dona-caja; quien la usa pone la leyenda y cierra. */
 /** El porcentaje de cada porción escrito sobre el anillo (solo si cabe: 7 % o más). */
 function donaRotulos(partes, total, R) {

@@ -75,6 +75,10 @@
 "ejecutivo": [
 "Executive summary",
 "One page: your index, your numbers and your three priorities"
+],
+"recortes": [
+"Where to cut back?",
+"Each spending category month by month against your average, how much you free up, and the year in one strip"
 ]
 },
 "titulo": "Financial analysis",
@@ -706,5 +710,28 @@
 "mtEligio": "You chose level {n}. Based on your data you'd be at level {m} ({x}).",
 "mtUsarDatos": "Use my data's level",
 "mtToca": "Your level comes from your data. If you feel you're somewhere else, tap that level: your choice wins.",
-"mtInfElegido": "Level chosen by you."
+"mtInfElegido": "Level chosen by you.",
+"rc": {
+"titulo": "Where to cut back?",
+"intro0": "{m}.",
+"intro1": "{m} compared with your average for the previous month.",
+"introN": "{m} compared with your average for the previous {n} months.",
+"barras": "The bars show each category across the months in this report.",
+"mas": "{m}: you spent more than usual on {c}.",
+"vuelve": "If next month you go back to your average in those categories, you'll have {v} left to save or invest.",
+"vuelve1": "If next month you go back to your average in that category, you'll have {v} left to save or invest.",
+"bien": "{m}: no category went over your average. You're on track: pay yourself first with whatever is left.",
+"sinPrev": "{m} is the first month with spending logged; with one more month you'll be able to compare it with your average.",
+"periodo": "{v} in the period",
+"igual": "same as your average",
+"y": "{a} and {b}",
+"cCat": "Category",
+"cProm": "Average",
+"cCambio": "Change",
+"cMeses": "Month by month",
+"masCats": "And {n} smaller categories.",
+"franja": "The year in one strip",
+"franjaAyuda": "Each bar is a month: its length is what you spent and its colors show on what.",
+"otras": "Other"
+}
 }

@@ -75,6 +75,10 @@
 "ejecutivo": [
 "Resumen ejecutivo",
 "Una página: tu índice, tus cifras y tus tres prioridades"
+],
+"recortes": [
+"¿Dónde recortar?",
+"Cada categoría de gasto mes a mes frente a tu promedio, cuánto liberas y el año en una franja"
 ]
 },
 "titulo": "Análisis financiero",
@@ -706,5 +710,28 @@
 "mtEligio": "Tú elegiste el nivel {n}. Según tus datos serías el nivel {m} ({x}).",
 "mtUsarDatos": "Usar el de mis datos",
 "mtToca": "Tu nivel sale de tus datos. Si sientes que estás en otro, toca ese nivel: el que elijas manda.",
-"mtInfElegido": "Nivel elegido por ti."
+"mtInfElegido": "Nivel elegido por ti.",
+"rc": {
+"titulo": "¿Dónde recortar?",
+"intro0": "{m}.",
+"intro1": "{m} frente a tu promedio del mes anterior.",
+"introN": "{m} frente a tu promedio de los {n} meses anteriores.",
+"barras": "Las barras muestran cada categoría en los meses de este informe.",
+"mas": "{m}: gastaste más de lo normal en {c}.",
+"vuelve": "Si el próximo mes vuelves a tu promedio en esas categorías, te quedan {v} para ahorrar o invertir.",
+"vuelve1": "Si el próximo mes vuelves a tu promedio en esa categoría, te quedan {v} para ahorrar o invertir.",
+"bien": "{m}: ninguna categoría se pasó de tu promedio. Vas bien: lo que sobre, págalo primero a tu ahorro.",
+"sinPrev": "{m} es el primer mes con gastos anotados; con un mes más podrás compararlo con tu promedio.",
+"periodo": "{v} en el periodo",
+"igual": "igual que tu promedio",
+"y": "{a} y {b}",
+"cCat": "Categoría",
+"cProm": "Promedio",
+"cCambio": "Cambio",
+"cMeses": "Mes a mes",
+"masCats": "Y {n} categorías más pequeñas.",
+"franja": "El año en una franja",
+"franjaAyuda": "Cada barra es un mes: su largo es lo que gastaste y sus colores, en qué.",
+"otras": "Otras"
+}
 }

@@ -1328,6 +1328,7 @@ const SECCIONES_INFORME = [
   ["balance", "Balance general del periodo", "Estado de cuentas y en qué se va tu dinero"],
   ["meses", "Mes a mes", "Ingresos, gastos, ahorro, inversión y saldo de cada mes"],
   ["grafica", "Gráfica del balance general", "Entró, salió y tu saldo acumulado"],
+  ["recortes", "¿Dónde recortar?", "Cada categoría de gasto mes a mes frente a tu promedio, cuánto liberas y el año en una franja"],
   ["dias", "Día a día y cada movimiento", "Al elegir meses: el presupuesto, cada día con sus sumas y cada movimiento"],
   ["montana", "Tu montaña financiera", "Los cinco bolsos y cada bolsillo frente a su tope o su meta"],
   ["salud", "Tarjetas de salud financiera", "Cada indicador con su meta, su estado y qué hacer"],
@@ -1347,7 +1348,7 @@ const SECCIONES_INFORME = [
  *   4. Hacia dónde vas: costo de vida y hábitos, tu plan de acción con tus compromisos, metas e hitos.
  *   Al final, el anexo (glosario y cómo se calcula) y las firmas.
  * Primero el dato, luego el juicio, después la estructura y al final el plan. */
-const PARTES_INFORME = [["Dónde estás", ["resumen", "balance", "meses", "grafica", "dias", "montana"]], ["Qué tan sano estás", ["salud", "diagnostico"]],
+const PARTES_INFORME = [["Dónde estás", ["resumen", "balance", "meses", "grafica", "recortes", "dias", "montana"]], ["Qué tan sano estás", ["salud", "diagnostico"]],
   ["Lo que tienes y lo que debes", ["patrimonio", "deudas", "fijos", "negocio"]], ["Hacia dónde vas", ["habitos", "plan", "metas", "hitos"]]];
 /* Paginación dinámica (también la usan los informes de las apps): un bloque que pide «no partir» pero mide más de
  * media página deja la hoja anterior medio vacía; a esos se les deja partir, y el título de cada capítulo sigue pegado
@@ -1566,6 +1567,7 @@ function informeFinanciero(opc = {}) {
         const movs = `<table class="movs-dia"><thead><tr><th>Día</th><th>Tipo</th><th>Bolsillo</th><th>Concepto</th><th class="n">Monto</th></tr></thead><tbody>${dias.flatMap(f => movsDe(f).map(x => `<tr><th>${Number(f.slice(8))}</th><td>${nT(x.t)}</td><td>${esc(catDe(x.t, x.c)?.[1] || "")}</td><td>${esc(x.n || "")}${x.fx ? ' <small class="sub">· fijo</small>' : ""}${window.ambitoPersonal?.() === false ? ` <small class="sub">· ${esc(ambitoNombre(x.q))}</small>` : ""}</td><td class="n">${sig(x.t)}${plata(Number(x.m))}</td></tr>`)).join("")}</tbody></table>`;
         return h2(`Día a día de ${nom}`) + presTxt + porDia + `<h3 class="sub-h">Cada movimiento</h3>` + movs;
       }).join(""); };
+    bloque.recortes = () => { if (!si("recortes") || !window.recortesInforme) return ""; const x = recortesInforme(meses, { plata, esc, corto }); return x ? h2("¿Dónde recortar?") + x : ""; };
     bloque.montana = () => `${si("montana") && window.montanaInforme ? `${h2("Tu montaña financiera")}${montanaInforme(meses)}` : ""}`;
     bloque.habitos = () => `${si("habitos") && window.habitosInforme ? `${h2("Costo de vida y hábitos")}${habitosInforme(meses)}` : ""}`;
     // Tu dinero a la mano: tres cosas distintas que antes se sumaban
@@ -1642,7 +1644,7 @@ function informeFinanciero(opc = {}) {
         <script>${paginacionDinamica}</script></body></html>`;
     }
     const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-      <title>Análisis financiero · SuRoute · ${iso(hoyD)}</title><style>${css}${window.cssMontanaInforme || ""}${window.cssHabitosInforme || ""}${window.cssTopesMes || ""}</style></head><body>
+      <title>Análisis financiero · SuRoute · ${iso(hoyD)}</title><style>${css}${window.cssMontanaInforme || ""}${window.cssHabitosInforme || ""}${window.cssTopesMes || ""}${window.cssRecortesInforme || ""}</style></head><body>
       <div class="barra-acc"><button onclick="print()">Guardar como PDF o imprimir</button><button class="sec" onclick="close()">Cerrar</button></div>
       <div class="doc">
       ${window.htmlTapa ? htmlTapa({ logo, lado: "Ascenso financiero", sobre: "Informe de Ascenso financiero", titulo: "Análisis<br>financiero", anio: periodo,

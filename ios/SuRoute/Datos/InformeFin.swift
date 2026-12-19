@@ -7,7 +7,7 @@ import WebKit
 @MainActor
 enum InformeFin {
     /// Las partes del informe y sus capítulos, en el orden en que se leen (igual que la web y Android).
-    static let partes = [["resumen", "balance", "meses", "grafica", "dias", "montana"], ["salud", "diagnostico"], ["patrimonio", "deudas", "fijos", "negocio"], ["habitos", "plan", "metas", "hitos"]]
+    static let partes = [["resumen", "balance", "meses", "grafica", "recortes", "dias", "montana"], ["salud", "diagnostico"], ["patrimonio", "deudas", "fijos", "negocio"], ["habitos", "plan", "metas", "hitos"]]
     /// El resumen ejecutivo va antes de las partes; el plan sale del análisis (se elige con «diagnostico»).
     static let secciones = partes.flatMap { $0 }.filter { $0 != "plan" }   // el resumen ejecutivo es un PDF aparte
     private static let claveSecs = "informe_fin_secs", claveVistas = "informe_fin_vistas"
@@ -247,6 +247,10 @@ enum InformeFin {
             g += "</svg><div class=\"leyenda\"><span><i style=\"background:#3E5868\"></i>\(esc(t("legEntro")))</span><span><i style=\"background:#C9AE84\"></i>\(esc(t("legSalio")))</span><span><i style=\"background:#6B2A1A\"></i>\(esc(t("saldoAcum")))</span></div>"
             s += g
         }
+
+        // ¿Dónde recortar? (igual que recortesInforme en la web y en Android)
+        siguiente("recortes")
+        if si("recortes") { let x = recortesHtml(meses, nomCat); if !x.isEmpty { s += h2(rc("titulo")) + x } }
 
         // Día a día (al elegir meses): el presupuesto, cada día con sus sumas y cada movimiento (igual que la web)
         siguiente("dias")
@@ -727,5 +731,93 @@ struct InformeVista: View {
         .onChange(of: anio) { url = nil }
         .fondoPapel()
         .navigationTitle(InformeFin.t("dlgTitulo")).navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+// MARK: - ¿Dónde recortar? (el mismo HTML que recortesInforme en la web y recortesHtml en Android)
+@MainActor extension InformeFin {
+    static func rc(_ k: String, _ v: [String: Any] = [:]) -> String {
+        var s = (textos["rc"] as? [String: Any])?[k] as? String ?? k
+        for (a, b) in v { s = s.replacingOccurrences(of: "{\(a)}", with: "\(b)") }
+        return s
+    }
+    private static let rcColores = ["#7A2E1F", "#2F5D7C", "#B07D2B", "#3E7A5A", "#6A4A7E", "#C0663A", "#4F6D7A", "#9AA0A6"]
+    private struct RcCat { let k: String, n: String, v: Double, este: Double, prom: Double?, serie: [Double]; var dif: Double? { prom.map { este - $0 } } }
+    private static func ymMenos(_ ym: String, _ n: Int) -> String {
+        let a = Int(ym.prefix(4)) ?? 2000, m = Int(ym.suffix(2)) ?? 1, t = a * 12 + (m - 1) - n
+        return String(format: "%04d-%02d", t / 12, t % 12 + 1)
+    }
+    private static func rcCambio(_ c: RcCat) -> String {
+        guard let d = c.dif else { return "—" }
+        let p = c.prom ?? 0
+        if abs(d) < max(1, p * 0.05) { return "<small>\(esc(rc("igual")))</small>" }
+        let pct = p > 0 ? " (\(d > 0 ? "+" : "−")\(Int((abs(d) / p * 100).rounded())) %)" : ""
+        return "<span class=\"\(d > 0 ? "rc-sube" : "rc-baja")\">\(d > 0 ? "▲" : "▼") \(Plata.texto(abs(d)))\(pct)</span>"
+    }
+    private static func rcMini(_ c: RcCat, _ yms: [String], _ foco: String) -> String {
+        let mx = max(1, c.serie.max() ?? 0)
+        var h = "<span class=\"rc-mini\">"
+        for (i, v) in c.serie.enumerated() {
+            let alto = v > 0 ? Int(max(8, v / mx * 100).rounded()) : 0
+            h += "<i class=\"\(yms[i] == foco ? "f" : "")\" style=\"height:\(alto)%\"></i>"
+        }
+        return h + "</span>"
+    }
+    static func recortesHtml(_ meses: [String], _ nomCat: (String, String) -> String) -> String {
+        let gastos = meses.map { Recortes.gastos($0) }
+        let totales = gastos.map { $0.values.reduce(0, +) }
+        guard let fi = totales.lastIndex(where: { $0 > 0 }) else { return "" }
+        let foco = meses[fi], fc = gastos[fi]
+        var previos: [[String: Double]] = []
+        for i in 1...12 where previos.count < 3 { let c = Recortes.gastos(ymMenos(foco, i)); if !c.isEmpty { previos.append(c) } }
+        var tot: [String: Double] = [:]
+        for c in gastos { for (k, v) in c { tot[k, default: 0] += v } }
+        let cats: [RcCat] = tot.sorted { $0.value > $1.value }.map { kv in
+            let prom: Double? = previos.isEmpty ? nil : previos.reduce(0) { $0 + ($1[kv.key] ?? 0) } / Double(previos.count)
+            return RcCat(k: kv.key, n: nomCat("gas", kv.key), v: kv.value, este: fc[kv.key] ?? 0, prom: prom, serie: gastos.map { $0[kv.key] ?? 0 })
+        }
+        let sub = Array(cats.filter { c in guard let d = c.dif else { return false }; return d > 0 && d >= max(1, (c.prom ?? 0) * 0.1) }.sorted { ($0.dif ?? 0) > ($1.dif ?? 0) }.prefix(3))
+        let m = nomMes(foco)
+        let nombres = sub.map(\.n)
+        let unidos = nombres.count <= 1 ? nombres.joined() : rc("y", ["a": nombres.dropLast().joined(separator: ", "), "b": nombres.last ?? ""])
+        let intro: String
+        switch previos.count {
+        case 0: intro = rc("intro0", ["m": m])
+        case 1: intro = rc("intro1", ["m": m])
+        default: intro = rc("introN", ["m": m, "n": previos.count])
+        }
+        var h = "<p class=\"rc-i\">\(esc(intro + " " + rc("barras")))</p>"
+        if !previos.isEmpty && !sub.isEmpty {
+            let ahorro = sub.reduce(0) { $0 + ($1.dif ?? 0) }.rounded()
+            h += "<div class=\"rc-c\"><p><b>\(esc(rc("mas", ["m": m, "c": unidos])))</b></p><p>\(esc(rc(sub.count > 1 ? "vuelve" : "vuelve1", ["v": Plata.texto(ahorro)])))</p></div>"
+        } else {
+            h += "<p class=\"rc-n\">\(esc(previos.isEmpty ? rc("sinPrev", ["m": m]) : rc("bien", ["m": m])))</p>"
+        }
+        h += "<table class=\"rc-t\"><thead><tr><th>\(esc(rc("cCat")))</th><th class=\"n\">\(esc(m))</th><th class=\"n\">\(esc(rc("cProm")))</th><th class=\"n\">\(esc(rc("cCambio")))</th><th class=\"rc-mm\">\(esc(rc("cMeses")))</th></tr></thead><tbody>"
+        for c in cats.prefix(12) {
+            let prom = c.prom.map { Plata.texto($0.rounded()) } ?? "—"
+            h += "<tr><th>\(esc(c.n))<br><small>\(esc(rc("periodo", ["v": Plata.texto(c.v)])))</small></th><td class=\"n\">\(Plata.texto(c.este))</td><td class=\"n\">\(prom)</td><td class=\"n\">\(rcCambio(c))</td><td class=\"rc-mm\">\(rcMini(c, meses, foco))</td></tr>"
+        }
+        h += "</tbody></table>"
+        if cats.count > 12 { h += "<p class=\"rc-ayuda\">\(esc(rc("masCats", ["n": cats.count - 12])))</p>" }
+        let top = cats.prefix(7).map(\.k)
+        func idx(_ k: String) -> Int { top.firstIndex(of: k) ?? 7 }
+        let maxMes = max(1, totales.max() ?? 0), variosAnios = Set(meses.map { $0.prefix(4) }).count > 1
+        h += "<h3 class=\"sub-h\">\(esc(rc("franja")))</h3><p class=\"rc-ayuda\">\(esc(rc("franjaAyuda")))</p><div class=\"rc-fr\">"
+        for (i, ym) in meses.enumerated() {
+            let t = totales[i], etiqueta = mesCorto(ym) + (variosAnios ? " " + String(ym.dropFirst(2).prefix(2)) : "")
+            h += "<div class=\"rc-m\(ym == foco ? " f" : "")\"><span>\(esc(etiqueta))</span><span class=\"rc-b\">"
+            if t > 0 {
+                let ancho = String(format: "%.1f", locale: Locale(identifier: "en_US_POSIX"), max(4, t / maxMes * 100))
+                h += "<span style=\"width:\(ancho)%\">"
+                for (k, v) in gastos[i].sorted(by: { idx($0.key) < idx($1.key) }) { h += "<i style=\"flex:\(Int(v.rounded()));background:\(rcColores[idx(k)])\"></i>" }
+                h += "</span>"
+            }
+            h += "</span><b>\(t > 0 ? corto(t) : "—")</b></div>"
+        }
+        h += "</div><div class=\"leyenda rc-ley\">"
+        for (i, c) in cats.prefix(7).enumerated() { h += "<span><i style=\"background:\(rcColores[i])\"></i>\(esc(c.n))</span>" }
+        if cats.count > 7 { h += "<span><i style=\"background:\(rcColores[7])\"></i>\(esc(rc("otras")))</span>" }
+        return h + "</div>"
     }
 }

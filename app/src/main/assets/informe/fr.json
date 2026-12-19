@@ -75,6 +75,10 @@
 "ejecutivo": [
 "Résumé",
 "Une page : ton indice, tes chiffres et tes trois priorités"
+],
+"recortes": [
+"Où réduire ?",
+"Chaque catégorie de dépense mois par mois face à votre moyenne, ce que vous libérez et l’année en une bande"
 ]
 },
 "titulo": "Analyse financière",
@@ -706,5 +710,28 @@
 "mtEligio": "Vous avez choisi le niveau {n}. D'après vos données, vous seriez au niveau {m} ({x}).",
 "mtUsarDatos": "Utiliser celui de mes données",
 "mtToca": "Votre niveau vient de vos données. Si vous sentez que vous êtes ailleurs, touchez ce niveau : votre choix l'emporte.",
-"mtInfElegido": "Niveau choisi par vous."
+"mtInfElegido": "Niveau choisi par vous.",
+"rc": {
+"titulo": "Où réduire ?",
+"intro0": "{m}.",
+"intro1": "{m} comparé à votre moyenne du mois précédent.",
+"introN": "{m} comparé à votre moyenne des {n} mois précédents.",
+"barras": "Les barres montrent chaque catégorie sur les mois de ce rapport.",
+"mas": "{m} : vous avez dépensé plus que d’habitude en {c}.",
+"vuelve": "Si le mois prochain vous revenez à votre moyenne dans ces catégories, il vous reste {v} à épargner ou investir.",
+"vuelve1": "Si le mois prochain vous revenez à votre moyenne dans cette catégorie, il vous reste {v} à épargner ou investir.",
+"bien": "{m} : aucune catégorie n’a dépassé votre moyenne. Bonne route : ce qui reste, payez-le d’abord à votre épargne.",
+"sinPrev": "{m} est le premier mois avec des dépenses notées ; avec un mois de plus, vous pourrez le comparer à votre moyenne.",
+"periodo": "{v} sur la période",
+"igual": "comme votre moyenne",
+"y": "{a} et {b}",
+"cCat": "Catégorie",
+"cProm": "Moyenne",
+"cCambio": "Écart",
+"cMeses": "Mois par mois",
+"masCats": "Et {n} catégories plus petites.",
+"franja": "L’année en une bande",
+"franjaAyuda": "Chaque barre est un mois : sa longueur est ce que vous avez dépensé et ses couleurs, en quoi.",
+"otras": "Autres"
+}
 }

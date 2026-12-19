@@ -75,6 +75,10 @@
 "ejecutivo": [
 "Kurzfassung",
 "Eine Seite: dein Index, deine Zahlen und deine drei Prioritäten"
+],
+"recortes": [
+"Wo sparen?",
+"Jede Ausgabenkategorie Monat für Monat gegenüber deinem Durchschnitt, was du freisetzt, und das Jahr in einem Streifen"
 ]
 },
 "titulo": "Finanzanalyse",
@@ -706,5 +710,28 @@
 "mtEligio": "Du hast Stufe {n} gewählt. Nach deinen Daten wärst du auf Stufe {m} ({x}).",
 "mtUsarDatos": "Stufe aus meinen Daten nutzen",
 "mtToca": "Deine Stufe ergibt sich aus deinen Daten. Wenn du dich woanders siehst, tippe diese Stufe an: deine Wahl gilt.",
-"mtInfElegido": "Von dir gewählte Stufe."
+"mtInfElegido": "Von dir gewählte Stufe.",
+"rc": {
+"titulo": "Wo sparen?",
+"intro0": "{m}.",
+"intro1": "{m} im Vergleich zu deinem Durchschnitt des Vormonats.",
+"introN": "{m} im Vergleich zu deinem Durchschnitt der letzten {n} Monate.",
+"barras": "Die Balken zeigen jede Kategorie in den Monaten dieses Berichts.",
+"mas": "{m}: Du hast mehr als üblich für {c} ausgegeben.",
+"vuelve": "Kehrst du nächsten Monat in diesen Kategorien zu deinem Durchschnitt zurück, bleiben dir {v} zum Sparen oder Investieren.",
+"vuelve1": "Kehrst du nächsten Monat in dieser Kategorie zu deinem Durchschnitt zurück, bleiben dir {v} zum Sparen oder Investieren.",
+"bien": "{m}: Keine Kategorie lag über deinem Durchschnitt. Gut unterwegs: Was übrig bleibt, zahl zuerst dir selbst aufs Sparkonto.",
+"sinPrev": "{m} ist der erste Monat mit eingetragenen Ausgaben; mit einem weiteren Monat kannst du ihn mit deinem Durchschnitt vergleichen.",
+"periodo": "{v} im Zeitraum",
+"igual": "wie dein Durchschnitt",
+"y": "{a} und {b}",
+"cCat": "Kategorie",
+"cProm": "Durchschnitt",
+"cCambio": "Änderung",
+"cMeses": "Monat für Monat",
+"masCats": "Und {n} kleinere Kategorien.",
+"franja": "Das Jahr in einem Streifen",
+"franjaAyuda": "Jeder Balken ist ein Monat: seine Länge zeigt, was du ausgegeben hast, seine Farben, wofür.",
+"otras": "Andere"
+}
 }

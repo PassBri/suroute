@@ -74,7 +74,7 @@ import kotlin.math.min
  */
 object InformeFinanciero {
     /** Las partes del informe y sus capítulos, en el orden en que se leen (igual que la web y el iPhone). */
-    val PARTES = listOf(listOf("resumen", "balance", "meses", "grafica", "dias", "montana"), listOf("salud", "diagnostico"),
+    val PARTES = listOf(listOf("resumen", "balance", "meses", "grafica", "recortes", "dias", "montana"), listOf("salud", "diagnostico"),
         listOf("patrimonio", "deudas", "fijos", "negocio"), listOf("habitos", "plan", "metas", "hitos"))
     val SECCIONES = PARTES.flatten() - "plan"   // el plan sale del análisis (se elige con «diagnostico»); el resumen ejecutivo es un PDF aparte
     private val IDIOMAS = setOf("es", "en", "pt", "fr", "de", "it", "zh", "ja", "ko", "ar", "hi", "ru")
@@ -111,6 +111,8 @@ object InformeFinanciero {
         fun fir(k: String, vararg v: Pair<String, Any>) = de("fir", k, v)
         /** Textos del resumen ejecutivo, el dinero a la mano, la fórmula del ISF y las recomendaciones con cifras. */
         fun ej(k: String, vararg v: Pair<String, Any>) = de("ej", k, v)
+        /** Textos de «¿Dónde recortar?». */
+        fun rc(k: String, vararg v: Pair<String, Any>) = de("rc", k, v)
         fun sec(k: String): Pair<String, String> = o["secs"]?.jsonObject?.get(k)?.jsonArray?.let { it[0].jsonPrimitive.content to it[1].jsonPrimitive.content } ?: (k to "")
     }
     fun textos(ctx: Context): Tx {
@@ -137,6 +139,52 @@ object InformeFinanciero {
     private fun mesCorto(ym: String) = runCatching { mayus(YearMonth.parse(ym).month.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.getDefault()).trimEnd('.')) }.getOrDefault(ym)
     private fun mesesDespues(n: Int): String = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.getDefault()).format(YearMonth.now().plusMonths(n.toLong()))
     private fun fechaLarga(f: String) = runCatching { LocalDate.parse(f).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)) }.getOrDefault(f)
+    private val RC_COLORES = listOf("#7A2E1F", "#2F5D7C", "#B07D2B", "#3E7A5A", "#6A4A7E", "#C0663A", "#4F6D7A", "#9AA0A6")
+    private fun gastosCat(libro: Libro, ym: String): Map<String, Double> =
+        libro.suma("$ym-").categorias.filter { it.key.first == Cuentas.Tipo.GAS && it.value > 0 }.mapKeys { it.key.second }
+
+    /** «¿Dónde recortar?» del informe: el mismo HTML que recortesInforme en la web y en el iPhone. */
+    internal fun recortesHtml(tx: Tx, libro: Libro, meses: List<String>, plata: (Double) -> String, nomCat: (Cuentas.Tipo, String) -> String, esc: (String) -> String): String {
+        class M(val ym: String, val c: Map<String, Double>) { val total = c.values.sum() }
+        val mm = meses.map { M(it, gastosCat(libro, it)) }
+        val foco = mm.lastOrNull { it.total > 0 } ?: return ""
+        val previos = (1..12).asSequence().map { YearMonth.parse(foco.ym).minusMonths(it.toLong()).toString() }.map { gastosCat(libro, it) }.filter { it.isNotEmpty() }.take(3).toList()
+        val tot = mutableMapOf<String, Double>(); mm.forEach { x -> x.c.forEach { (k, v) -> tot[k] = (tot[k] ?: 0.0) + v } }
+        data class C(val k: String, val n: String, val v: Double, val este: Double, val prom: Double?, val serie: List<Double>) { val dif get() = prom?.let { este - it } }
+        val cats = tot.entries.sortedByDescending { it.value }.map { (k, v) ->
+            C(k, nomCat(Cuentas.Tipo.GAS, k), v, foco.c[k] ?: 0.0, if (previos.isEmpty()) null else previos.sumOf { it[k] ?: 0.0 } / previos.size, mm.map { it.c[k] ?: 0.0 }) }
+        val sub = cats.filter { c -> val d = c.dif; d != null && d > 0 && d >= max(1.0, (c.prom ?: 0.0) * 0.1) }.sortedByDescending { it.dif }.take(3)
+        val m = nomMes(foco.ym)
+        fun unir(xs: List<String>) = if (xs.size <= 1) xs.joinToString("") else tx.rc("y", "a" to xs.dropLast(1).joinToString(", "), "b" to xs.last())
+        val h = StringBuilder()
+        h.append("<p class=\"rc-i\">${esc(when (previos.size) { 0 -> tx.rc("intro0", "m" to m); 1 -> tx.rc("intro1", "m" to m); else -> tx.rc("introN", "m" to m, "n" to previos.size) } + " " + tx.rc("barras"))}</p>")
+        if (previos.isNotEmpty() && sub.isNotEmpty())
+            h.append("<div class=\"rc-c\"><p><b>${esc(tx.rc("mas", "m" to m, "c" to unir(sub.map { it.n })))}</b></p><p>${esc(tx.rc(if (sub.size > 1) "vuelve" else "vuelve1", "v" to plata(Math.round(sub.sumOf { it.dif ?: 0.0 }).toDouble())))}</p></div>")
+        else h.append("<p class=\"rc-n\">${esc(if (previos.isNotEmpty()) tx.rc("bien", "m" to m) else tx.rc("sinPrev", "m" to m))}</p>")
+        fun cambio(c: C): String { val d = c.dif ?: return "—"; val p = c.prom ?: 0.0
+            if (abs(d) < max(1.0, p * 0.05)) return "<small>${esc(tx.rc("igual"))}</small>"
+            return "<span class=\"${if (d > 0) "rc-sube" else "rc-baja"}\">${if (d > 0) "▲" else "▼"} ${plata(abs(d))}${if (p > 0) " (${if (d > 0) "+" else "−"}${Math.round(abs(d) / p * 100)} %)" else ""}</span>" }
+        fun mini(c: C): String { val mx = max(1.0, c.serie.max())
+            return "<span class=\"rc-mini\">" + c.serie.mapIndexed { i, v -> "<i class=\"${if (mm[i].ym == foco.ym) "f" else ""}\" style=\"height:${if (v > 0) Math.round(max(8.0, v / mx * 100)) else 0}%\"></i>" }.joinToString("") + "</span>" }
+        h.append("<table class=\"rc-t\"><thead><tr><th>${esc(tx.rc("cCat"))}</th><th class=\"n\">${esc(m)}</th><th class=\"n\">${esc(tx.rc("cProm"))}</th><th class=\"n\">${esc(tx.rc("cCambio"))}</th><th class=\"rc-mm\">${esc(tx.rc("cMeses"))}</th></tr></thead><tbody>")
+        cats.take(12).forEach { c -> h.append("<tr><th>${esc(c.n)}<br><small>${esc(tx.rc("periodo", "v" to plata(c.v)))}</small></th><td class=\"n\">${plata(c.este)}</td><td class=\"n\">${c.prom?.let { plata(Math.round(it).toDouble()) } ?: "—"}</td><td class=\"n\">${cambio(c)}</td><td class=\"rc-mm\">${mini(c)}</td></tr>") }
+        h.append("</tbody></table>")
+        if (cats.size > 12) h.append("<p class=\"rc-ayuda\">${esc(tx.rc("masCats", "n" to cats.size - 12))}</p>")
+        val top = cats.take(7).map { it.k }; fun idx(k: String) = top.indexOf(k).let { if (it < 0) 7 else it }
+        val maxMes = max(1.0, mm.maxOf { it.total }); val variosAnios = meses.map { it.take(4) }.distinct().size > 1
+        h.append("<h3 class=\"sub-h\">${esc(tx.rc("franja"))}</h3><p class=\"rc-ayuda\">${esc(tx.rc("franjaAyuda"))}</p><div class=\"rc-fr\">")
+        mm.forEach { x ->
+            h.append("<div class=\"rc-m${if (x.ym == foco.ym) " f" else ""}\"><span>${esc(mesCorto(x.ym))}${if (variosAnios) " " + x.ym.substring(2, 4) else ""}</span><span class=\"rc-b\">")
+            if (x.total > 0) h.append("<span style=\"width:${"%.1f".format(Locale.US, max(4.0, x.total / maxMes * 100))}%\">" +
+                x.c.entries.sortedBy { idx(it.key) }.joinToString("") { "<i style=\"flex:${Math.round(it.value)};background:${RC_COLORES[idx(it.key)]}\"></i>" } + "</span>")
+            h.append("</span><b>${if (x.total > 0) corto(x.total) else "—"}</b></div>")
+        }
+        h.append("</div><div class=\"leyenda rc-ley\">")
+        cats.take(7).forEachIndexed { i, c -> h.append("<span><i style=\"background:${RC_COLORES[i]}\"></i>${esc(c.n)}</span>") }
+        if (cats.size > 7) h.append("<span><i style=\"background:${RC_COLORES[7]}\"></i>${esc(tx.rc("otras"))}</span>")
+        return h.append("</div>").toString()
+    }
+
     private fun corto(v: Double): String {
         val a = abs(v); val nf = { x: Double, d: Int -> NumberFormat.getNumberInstance(Locale.getDefault()).apply { maximumFractionDigits = d }.format(x) }
         return (if (v < 0) "−" else "") + when { a >= 1e6 -> nf(a / 1e6, 1) + " M"; a >= 1e3 -> nf(a / 1e3, 0) + " k"; else -> nf(a, 0) }
@@ -395,6 +443,10 @@ object InformeFinanciero {
 
         // La montaña financiera: los cinco bolsos y sus bolsillos frente a topes y metas
         // Día a día (al elegir meses): el presupuesto, cada día con sus sumas y cada movimiento (igual que la web)
+        // ¿Dónde recortar? (igual que recortesInforme en la web): las categorías de gasto en los meses del informe,
+        // el último mes con gastos frente al promedio de los 3 meses anteriores con gastos y el año en una franja
+        sb = StringBuilder().also { trozos["recortes"] = it }
+        if (si("recortes")) recortesHtml(tx, libro, meses, plata, ::nomCat, esc = ::esc).takeIf { it.isNotEmpty() }?.let { sb.append(h2(tx.rc("titulo"))).append(it) }
         sb = StringBuilder().also { trozos["dias"] = it }
         if (si("dias") && sel != null && sel.size <= 3) sel.forEach { ym ->
             val nom = nomMes(ym); val ds = conMovs.filter { it.startsWith(ym) }
