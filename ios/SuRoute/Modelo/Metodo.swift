@@ -84,7 +84,11 @@ enum Habitos {
     }
     static func alternar(_ a: Almacen, _ id: String, _ fecha: String = Fecha.iso()) {
         var m = marcados(a, fecha)
+        let marca = !m.contains(id)
         if m.contains(id) { m.remove(id) } else { m.insert(id) }
+        // Día completo: con el último hábito del día se estampa el sello de lacre
+        let hs = lista(a)
+        if marca && !hs.isEmpty && hs.allSatisfy({ m.contains($0.id) }) { Momentos.shared.sello() }
         a.cambiar("checklist", fecha, base: ["fecha": .texto(fecha), "marcados": .texto("")], ["marcados": .texto(m.sorted().joined(separator: ","))])
     }
     static func lectura(_ n: Int) -> String {

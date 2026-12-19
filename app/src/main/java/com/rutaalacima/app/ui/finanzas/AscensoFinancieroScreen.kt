@@ -1,6 +1,7 @@
 package com.rutaalacima.app.ui.finanzas
 
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.delay
 
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.activity.compose.BackHandler
@@ -1620,7 +1621,9 @@ private fun LazyListScope.dia(f: LocalDate, libro: Libro, plata: (Double) -> Str
         var pagate by rememberSaveable(fs) { mutableStateOf(0.0) }
         if (pagate > 0) PagateAhora(pagate, libro, plata, onApartar = { v, dest ->
             vm.agregar(fs, Tipo.AHO, v, dest, ctx.getString(R.string.pa_mov)); vm.ponerPagateDestino(dest); pagate = 0.0
-            alcance.launch { avisos.currentSnackbarData?.dismiss(); avisos.showSnackbar(ctx.getString(R.string.pa_ok, plata(v)), withDismissAction = true) }
+            // La moneda dorada cae al bolsillo; el aviso llega después
+            com.rutaalacima.app.ui.components.Momentos.moneda(plata(v))
+            alcance.launch { delay(1600); avisos.currentSnackbarData?.dismiss(); avisos.showSnackbar(ctx.getString(R.string.pa_ok, plata(v)), withDismissAction = true) }
         }, onNo = { pagate = 0.0 })
         NuevoMovimiento(plata, f.dayOfMonth, sugerir = { t, c -> libro.conceptos(t, c) },
             extra = { if (personas.isNotEmpty()) QuienChips(personas, quien, Modifier.padding(top = 8.dp)) { quien = it } },

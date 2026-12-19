@@ -4907,4 +4907,9 @@
     <string name="pv_v_sin">Aparta %1$s al mes hasta tener %2$s.</string>
     <string name="pv_v_ok">Ya está completo.</string>
     <string name="pv_guardado">%1$s: guardado · aparta %2$s este mes</string>
+    <string name="mo_moneda_t">Te pagaste primero</string>
+    <string name="mo_moneda_s">%1$s a tu bolsillo</string>
+    <string name="mo_sello_t">Día completo</string>
+    <string name="mo_sello_s">Un paso más hacia tu cumbre</string>
+    <string name="mo_cumbre_t">¡Cumbre!</string>
 </resources>

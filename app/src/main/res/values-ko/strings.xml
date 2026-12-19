@@ -4898,4 +4898,9 @@
     <string name="pv_v_sin">%2$s 될 때까지 매달 %1$s 떼어 두기.</string>
     <string name="pv_v_ok">완료됐어요.</string>
     <string name="pv_guardado">%1$s: 저장됨 · 이번 달 %2$s 떼어 두기</string>
+    <string name="mo_moneda_t">나에게 먼저 지불했어요</string>
+    <string name="mo_moneda_s">%1$s 주머니로</string>
+    <string name="mo_sello_t">오늘 완료</string>
+    <string name="mo_sello_s">정상에 한 걸음 더</string>
+    <string name="mo_cumbre_t">정상!</string>
 </resources>

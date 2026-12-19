@@ -63,6 +63,10 @@ final class Almacen {
     // MARK: escribir
 
     func guardar(_ tipo: String, _ clave: String, _ datos: Doc) {
+        // Bandera en la cumbre: una meta del año o del mes que pasa a cumplida (igual que la web y Android)
+        if tipo == "meta_anio" || tipo == "meta_mes", let antes = docs[tipo]?[clave], !Momentos.cumplida(antes), Momentos.cumplida(datos) {
+            Momentos.shared.bandera(datos.t("titulo").isEmpty ? datos.t("texto") : datos.t("titulo"))
+        }
         docs[tipo, default: [:]][clave] = datos; version += 1
         escribirArchivo()
         subir(tipo, clave)

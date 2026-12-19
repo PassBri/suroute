@@ -4898,4 +4898,9 @@
     <string name="pv_v_sin">%2$s होने तक हर महीने %1$s अलग रखें।</string>
     <string name="pv_v_ok">पूरा हो गया।</string>
     <string name="pv_guardado">%1$s: सहेजा गया · इस महीने %2$s अलग रखें</string>
+    <string name="mo_moneda_t">आपने पहले खुद को भुगतान किया</string>
+    <string name="mo_moneda_s">%1$s आपकी जेब में</string>
+    <string name="mo_sello_t">दिन पूरा</string>
+    <string name="mo_sello_s">आपकी चोटी की ओर एक और कदम</string>
+    <string name="mo_cumbre_t">चोटी!</string>
 </resources>

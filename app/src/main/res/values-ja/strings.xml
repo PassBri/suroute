@@ -4898,4 +4898,9 @@
     <string name="pv_v_sin">%2$s になるまで毎月 %1$s 取り分け。</string>
     <string name="pv_v_ok">完了しています。</string>
     <string name="pv_guardado">%1$s：保存しました · 今月 %2$s 取り分け</string>
+    <string name="mo_moneda_t">まず自分に払いました</string>
+    <string name="mo_moneda_s">%1$s をポケットへ</string>
+    <string name="mo_sello_t">今日を達成</string>
+    <string name="mo_sello_s">頂上へまた一歩</string>
+    <string name="mo_cumbre_t">登頂！</string>
 </resources>

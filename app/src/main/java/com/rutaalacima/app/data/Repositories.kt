@@ -111,6 +111,9 @@ class ChecklistRepository(private val db: RutaDatabase) {
         val actual = db.checklistDao().get(fecha.toString()).ids()
         val nuevo = if (habitoId in actual) actual - habitoId else actual + habitoId
         db.checklistDao().upsert(ChecklistDiarioEntity(fecha.toString(), nuevo.sorted().joinToString(",")))
+        // Día completo: con el último hábito del día se estampa el sello de lacre
+        val hs = com.rutaalacima.app.domain.model.ChecklistDiario.habitos
+        if (habitoId !in actual && hs.isNotEmpty() && hs.all { it.id in nuevo }) com.rutaalacima.app.ui.components.Momentos.sello()
     }
 }
 

@@ -4898,4 +4898,9 @@
     <string name="pv_v_sin">Set aside %1$s a month until you have %2$s.</string>
     <string name="pv_v_ok">It\'s complete.</string>
     <string name="pv_guardado">%1$s: saved · set aside %2$s this month</string>
+    <string name="mo_moneda_t">You paid yourself first</string>
+    <string name="mo_moneda_s">%1$s into your pocket</string>
+    <string name="mo_sello_t">Day complete</string>
+    <string name="mo_sello_s">One more step toward your summit</string>
+    <string name="mo_cumbre_t">Summit!</string>
 </resources>

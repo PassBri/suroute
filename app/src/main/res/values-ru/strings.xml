@@ -4900,4 +4900,9 @@
     <string name="pv_v_sin">Откладывайте %1$s в месяц, пока не будет %2$s.</string>
     <string name="pv_v_ok">Собрано.</string>
     <string name="pv_guardado">%1$s: сохранено · отложите %2$s в этом месяце</string>
+    <string name="mo_moneda_t">Вы заплатили себе первым</string>
+    <string name="mo_moneda_s">%1$s в ваш карман</string>
+    <string name="mo_sello_t">День выполнен</string>
+    <string name="mo_sello_s">Ещё шаг к вашей вершине</string>
+    <string name="mo_cumbre_t">Вершина!</string>
 </resources>

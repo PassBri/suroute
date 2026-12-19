@@ -7,6 +7,7 @@ struct SuRouteApp: App {
     var body: some Scene {
         WindowGroup {
             Raiz()
+                .overlay { CapaMomentos() }   // bandera, moneda y sello de lacre
                 .environment(almacen)
                 .tint(Tema.burdeos)
                 .task { await almacen.arrancar() }

@@ -4902,4 +4902,9 @@
     <string name="pv_v_sin">ادّخر %1$s شهرياً حتى يصبح لديك %2$s.</string>
     <string name="pv_v_ok">مكتمل.</string>
     <string name="pv_guardado">%1$s: حُفظ · ادّخر %2$s هذا الشهر</string>
+    <string name="mo_moneda_t">دفعت لنفسك أولاً</string>
+    <string name="mo_moneda_s">%1$s إلى جيبك</string>
+    <string name="mo_sello_t">يوم مكتمل</string>
+    <string name="mo_sello_s">خطوة أخرى نحو قمّتك</string>
+    <string name="mo_cumbre_t">القمّة!</string>
 </resources>

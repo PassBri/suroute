@@ -4898,4 +4898,9 @@
     <string name="pv_v_sin">每月存 %1$s，直到存够 %2$s。</string>
     <string name="pv_v_ok">已存满。</string>
     <string name="pv_guardado">%1$s：已保存 · 本月存 %2$s</string>
+    <string name="mo_moneda_t">你先付给了自己</string>
+    <string name="mo_moneda_s">%1$s 放进你的口袋</string>
+    <string name="mo_sello_t">今天完成了</string>
+    <string name="mo_sello_s">离你的巅峰又近了一步</string>
+    <string name="mo_cumbre_t">登顶！</string>
 </resources>

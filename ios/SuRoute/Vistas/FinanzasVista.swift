@@ -487,6 +487,7 @@ struct PagateAhoraVista: View {
                         let d = dest.isEmpty ? (cats.first ?? "emergencia") : dest
                         Movs.agregar(fecha, t: .aho, m: aparta, c: d, n: L("pa_mov"), extra: [:])
                         Fin.shared.guardar("fin#pagate-destino", d)
+                        Momentos.shared.moneda(Plata.texto(aparta))   // la moneda dorada cae al bolsillo
                         withAnimation { hecho = true }
                     } label: { Label(L("pa_apartar", Plata.texto(aparta)), systemImage: "plus") }
                         .buttonStyle(.borderedProminent).foregroundStyle(Tema.sobreColor)

@@ -747,6 +747,8 @@ private fun AppPrincipal(inicio: String = Rutas.RUTA) {
     // Meta cumplida: la bandera se clava en la cumbre
     if (hojaSecciones) HojaSecciones(actual = rutaActual, nombre = perfilYo.nombre, foto = perfilYo.fotoPerfilUrl.ifBlank { perfilYo.fotoPerfil },
         onIr = irSeccion, onAjustes = { nav.navigate(Rutas.AJUSTES) }, onCerrar = { hojaSecciones = false })
+    // Momentos de la ruta: la moneda al bolsillo (Págate primero) y el sello de lacre (día completo)
+    com.rutaalacima.app.ui.components.CapaMomentos()
     celebracion?.let { c ->
         com.rutaalacima.app.ui.components.CelebracionCumbre(c, onFin = { contenedor.celebracion.value = null }, onCompartir = {
             // Como en Strava: el logro se puede compartir al instante, ya con la meta vinculada
