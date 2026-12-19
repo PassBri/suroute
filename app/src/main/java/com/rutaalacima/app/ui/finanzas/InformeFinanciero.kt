@@ -280,8 +280,10 @@ object InformeFinanciero {
         t.bloque(ctx, ctx.getString(com.rutaalacima.app.R.string.tvt_inf_fin, f.ciclo), t.que(ctx, "fin"), f.ev.map { it.ok to "" }, f.actual, false)
     }.getOrDefault("")
 
-    fun html(ctx: Context, libro: Libro, anio: Int?, secs: Set<String>, titular: String = "", elegidos: List<String>? = null, resumen: Boolean = false): String {
-        val tx = textos(ctx); val si = { k: String -> k in secs }
+    /** La versión esencial (unas 8 páginas): lo que se lee y se usa, sin repetir lo mismo en varias secciones (igual que la web y el iPhone). */
+    val SEC_ESENCIAL = setOf("resumen", "meses", "recortes", "patrimonio", "deudas", "plan")
+    fun html(ctx: Context, libro: Libro, anio: Int?, secs: Set<String>, titular: String = "", elegidos: List<String>? = null, resumen: Boolean = false, esencial: Boolean = false): String {
+        val tx = textos(ctx); val si = { k: String -> if (esencial) k in SEC_ESENCIAL else k in secs }
         val plata: (Double) -> String = { Cuentas.formato(it, libro.moneda) }
         val sel = elegidos?.distinct()?.sorted()?.takeIf { it.isNotEmpty() }   // los meses que la persona eligió
         val r = libro.salud(anio, sel?.toSet())
@@ -383,7 +385,7 @@ object InformeFinanciero {
                 "<b>${esc(tx.t("deudasLbl"))}</b> " + esc(if (vivas.isEmpty()) tx.t("deudasSin") else plan.meses?.let { tx.t("deudasLibre", "v" to plata(r.pasivos), "f" to mesesDespues(it)) } ?: tx.t("deudasNoBaja")),
             )
             sb.append("<div class=\"claves\">${claves.joinToString("") { "<p>$it</p>" }}</div>")
-            sb.append(faseFinHtml(ctx, libro))
+            if (!esencial) sb.append(faseFinHtml(ctx, libro))
         }
 
         // Balance general y en qué se va el dinero
@@ -605,6 +607,13 @@ object InformeFinanciero {
                 diagnosticoHtml(ctx, dtx, dx, r, plata, listOf("glosario")).takeIf { it.isNotBlank() }?.let { trozos["anexo"] = StringBuilder(h2(tx.t("anexo"))).append(it) }
             }
         }
+        // Esencial: un solo plan. Las tres prioridades, en orden, y los compromisos para firmar
+        if (esencial) trozos["plan"] = StringBuilder(h2(tx.t("planCorto"))).apply {
+            if (malos.isEmpty()) append("<p>${esc(tx.t("todosMeta"))}</p>")
+            else append("<p class=\"dx-ayuda\">${esc(tx.t("planIntro"))}</p><ol class=\"acciones-lista\">" + malos.take(3).joinToString("") { x -> "<li><div><b>${esc(nomInd(x.clave))}</b> · ${esc(valor(ctx, x))} ${pill(x.estado)}<br>${recomienda(ctx, tx, x, r, plata, ::nomCat, mochDe)}</div></li>" } + "</ol>")
+            val dtx = textosDx(ctx); val dx = dtx?.let { diagnosticoDe(ctx, it, r, libro, anio, plata) }
+            if (dtx != null && dx != null) append(diagnosticoHtml(ctx, dtx, dx, r, plata, listOf("compromisos")))
+        }
         // Resumen ejecutivo: una página para ver en menos de un minuto dónde estás y tus tres prioridades (igual que la web)
         val ejecutivo = if (!resumen || r.isf == null || nivel == null) "" else buildString {
             val niv = dtx0?.lista("niveles").orEmpty(); val prios = mutableListOf<Prio>(); val isfV = r.isf ?: 0
@@ -825,8 +834,11 @@ object InformeFinanciero {
         TapasInforme.imprimir(ctx, "SuRoute-registro-$f") { p -> registroHtml(ctx, libro, e, f, cat, p.nombre) }
 
     /** Abre el diálogo de impresión del sistema con el análisis (ahí se elige «Guardar como PDF»). */
-    fun imprimir(ctx: Context, libro: Libro, anio: Int? = null, secs: Set<String> = SECCIONES.toSet(), meses: List<String>? = null, resumen: Boolean = false) =
-        TapasInforme.imprimir(ctx, if (resumen) "SuRoute-resumen-financiero-${LocalDate.now()}" else "SuRoute-analisis-${LocalDate.now()}") { p -> html(ctx, libro, anio, secs, p.nombre, meses, resumen) }
+    fun imprimir(ctx: Context, libro: Libro, anio: Int? = null, secs: Set<String> = SECCIONES.toSet(), meses: List<String>? = null, resumen: Boolean = false, esencial: Boolean = false) =
+        TapasInforme.imprimir(ctx, if (resumen) "SuRoute-resumen-financiero-${LocalDate.now()}" else "SuRoute-analisis-${LocalDate.now()}") { p -> html(ctx, libro, anio, secs, p.nombre, meses, resumen, esencial) }
+    /** La versión elegida la última vez: la esencial por defecto. */
+    fun esencialElegida(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("ver", "esencial") != "completo"
+    fun recordarVersion(ctx: Context, esencial: Boolean) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("ver", if (esencial) "esencial" else "completo").apply()
 }
 
 /** Tarjeta flotante al descargar: el periodo y qué secciones lleva el análisis (se recuerda la última elección). */
@@ -842,12 +854,19 @@ fun DialogoInforme(libro: Libro, onCerrar: () -> Unit, onListo: () -> Unit, mesI
     val ymHoy = remember { YearMonth.now().toString() }
     val conDatos = remember(libro) { libro.dias.filterValues { it.isNotEmpty() }.keys.map { it.take(7) }.toSet() }
     var secs by remember { mutableStateOf(InformeFinanciero.elegidas(ctx)) }
+    var esencial by remember { mutableStateOf(InformeFinanciero.esencialElegida(ctx)) }
     val anios = remember(libro) { libro.anios.sortedDescending() }
     AlertDialog(onDismissRequest = onCerrar,
         title = { Text(tx.t("dlgTitulo")) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(tx.t("dlgAyuda"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(tx.t("verTit"), Modifier.padding(top = 12.dp, bottom = 4.dp), style = MaterialTheme.typography.labelLarge)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(esencial, { esencial = true; InformeFinanciero.recordarVersion(ctx, true) }, { Text(tx.t("verEsencial")) })
+                    FilterChip(!esencial, { esencial = false; InformeFinanciero.recordarVersion(ctx, false) }, { Text(tx.t("verCompleto")) })
+                }
+                if (esencial) Text(tx.t("verNota"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(tx.t("periodo"), Modifier.padding(top = 12.dp, bottom = 4.dp), style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(anio == null && !porMeses, { anio = null; porMeses = false }, { Text(tx.t("ultimos12")) })
@@ -870,7 +889,7 @@ fun DialogoInforme(libro: Libro, onCerrar: () -> Unit, onListo: () -> Unit, mesI
                     }
                     Text(ctx.getString(R.string.inf_meses_nota), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (!esencial) Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(tx.t("contenido"), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
                     TextButton({ secs = InformeFinanciero.SECCIONES.toSet() }) { Text(tx.t("todo")) }
                     TextButton({ secs = emptySet() }) { Text(tx.t("nada")) }
@@ -880,7 +899,7 @@ fun DialogoInforme(libro: Libro, onCerrar: () -> Unit, onListo: () -> Unit, mesI
                     enabled = !porMeses || elegidos.isNotEmpty(), modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
                     Icon(Icons.Filled.Download, null, Modifier.size(18.dp)); Text(" " + tx.ej("resumen2")) }
                 // Agrupadas por las cuatro partes del informe, en el orden en que se imprimen
-                InformeFinanciero.PARTES.forEachIndexed { i, ks -> Text(ctx.getString(R.string.inf_parte, i + 1) + " · " + ctx.getString(listOf(R.string.inf_parte_1, R.string.inf_parte_2, R.string.inf_parte_3, R.string.inf_parte_4)[i]),
+                if (!esencial) InformeFinanciero.PARTES.forEachIndexed { i, ks -> Text(ctx.getString(R.string.inf_parte, i + 1) + " · " + ctx.getString(listOf(R.string.inf_parte_1, R.string.inf_parte_2, R.string.inf_parte_3, R.string.inf_parte_4)[i]),
                     Modifier.padding(top = 10.dp, bottom = 2.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                 ks.filter { it in InformeFinanciero.SECCIONES }.forEach { k ->
                     val (t, ay) = tx.sec(k); val on = k in secs
@@ -892,7 +911,8 @@ fun DialogoInforme(libro: Libro, onCerrar: () -> Unit, onListo: () -> Unit, mesI
                         }
                     }
                 } }
-                if (secs.isEmpty() && porMeses && elegidos.isNotEmpty()) Text(ctx.getString(R.string.inf_solo_mes), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (esencial) Unit
+                else if (secs.isEmpty() && porMeses && elegidos.isNotEmpty()) Text(ctx.getString(R.string.inf_solo_mes), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 else if (secs.isEmpty()) Text(tx.t("eligeUna"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 Spacer(Modifier.height(8.dp))
                 com.rutaalacima.app.ui.components.BotonFirmas("fin", conTexto = true)
@@ -901,10 +921,10 @@ fun DialogoInforme(libro: Libro, onCerrar: () -> Unit, onListo: () -> Unit, mesI
         confirmButton = {
             // Con meses elegidos y nada marcado, se descarga lo esencial del mes: resumen, balance y el día a día
             val efectivas = if (secs.isEmpty() && porMeses && elegidos.isNotEmpty()) setOf("resumen", "balance", "dias") else secs
-            Button(enabled = efectivas.isNotEmpty() && (!porMeses || elegidos.isNotEmpty()), onClick = {
-                if (secs.isNotEmpty()) InformeFinanciero.recordar(ctx, secs)
-                InformeFinanciero.imprimir(ctx, libro, anio, efectivas, if (porMeses) elegidos.sorted() else null); onListo(); onCerrar()
-            }) { Icon(Icons.Filled.Download, null, Modifier.size(18.dp)); Text(" " + tx.t("descargar") + " (" + tx.t("nDeM", "n" to secs.size, "m" to InformeFinanciero.SECCIONES.size) + ")") }
+            Button(enabled = (esencial || efectivas.isNotEmpty()) && (!porMeses || elegidos.isNotEmpty()), onClick = {
+                if (!esencial && secs.isNotEmpty()) InformeFinanciero.recordar(ctx, secs)
+                InformeFinanciero.imprimir(ctx, libro, anio, efectivas, if (porMeses) elegidos.sorted() else null, esencial = esencial); onListo(); onCerrar()
+            }) { Icon(Icons.Filled.Download, null, Modifier.size(18.dp)); Text(" " + tx.t("descargar") + if (esencial) "" else " (" + tx.t("nDeM", "n" to secs.size, "m" to InformeFinanciero.SECCIONES.size) + ")") }
         },
         dismissButton = { TextButton(onCerrar) { Text(tx.t("cancelar")) } })
 }

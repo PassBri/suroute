@@ -734,5 +734,11 @@
 "franjaAyuda": "Chaque barre est un mois : sa longueur est ce que vous avez dépensé et ses couleurs, en quoi.",
 "otras": "Autres"
 },
-"negSinMovs": "Aucun mouvement pour cette activité sur la période. Notez ses ventes et ses coûts dans Mon entreprise pour voir ici son bénéfice et sa trésorerie."
+"negSinMovs": "Aucun mouvement pour cette activité sur la période. Notez ses ventes et ses coûts dans Mon entreprise pour voir ici son bénéfice et sa trésorerie.",
+"planCorto": "Votre plan",
+"planIntro": "L’essentiel d’abord, dans l’ordre. Quand vous en terminez une, passez à la suivante.",
+"verTit": "Version",
+"verEsencial": "Essentielle · environ 8 pages",
+"verCompleto": "Complète · chaque indicateur et l’analyse",
+"verNota": "L’essentielle contient votre indice, mois par mois, où réduire, ce que vous avez et ce que vous devez, vos dettes et votre plan avec vos engagements."
 }

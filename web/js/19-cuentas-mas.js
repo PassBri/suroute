@@ -1378,7 +1378,9 @@ function informeFinanciero(opc = {}) {
   // opc.meses: los meses que la persona eligió ("aaaa-mm"); todo el informe se calcula solo con ellos
   window.mesesInforme = opc.meses?.length ? [...new Set(opc.meses)].sort() : null;
   try {
-    const pref = opc.pref || "", si = k => !opc.sec || opc.sec.includes(k);
+    // La versión esencial (unas 8 páginas): lo que se lee y se usa, sin repetir lo mismo en varias secciones
+    const esencial = !!opc.esencial, SEC_ESENCIAL = ["resumen", "meses", "recortes", "patrimonio", "deudas", "plan"];
+    const pref = opc.pref || "", si = k => esencial ? SEC_ESENCIAL.includes(k) : !opc.sec || opc.sec.includes(k);
     const r = saludDe(pref), dd = deudasDatos(), lista = deudasHoy(), plan = planDeudas(lista, dd.metodo, dd.extra), act = activosDatos();
     const led = sumar(diasConMovs().flatMap(movsDe)).construido, hoyD = hoyFecha(), ymHoy = iso(hoyD).slice(0, 7);
     // Los meses del informe: los últimos 12 con movimientos, o los del año elegido (hasta el mes actual)
@@ -1548,7 +1550,7 @@ function informeFinanciero(opc = {}) {
     bloque.resumen = () => `${si("resumen") ? `<div class="resumen">${anillo}<div>${r.nivel ? `<span class="nivel" style="background:${nivelColor}">${r.nivel[0]}</span><p style="margin:8px 0 0">${r.nivel[1]}</p>` : `<p class="sub">Anota tus ingresos para calcular el índice.</p>`}
           <div class="kpis"><div class="kpi"><span>Ingresos</span><b>${plata(r.s.ing)}</b></div><div class="kpi"><span>Egresos</span><b>${plata(egresos)}</b></div>
             <div class="kpi"><span>Flujo neto</span><b class="${flujo < 0 ? "neg" : ""}">${plata(flujo)}</b></div><div class="kpi"><span>Patrimonio neto</span><b class="${r.neto < 0 ? "neg" : ""}">${plata(r.neto)}</b></div></div></div></div>
-        <div class="claves">${claves.map(c => `<p>${c}</p>`).join("")}</div>${faseFinInf()}` : ""}`;
+        <div class="claves">${claves.map(c => `<p>${c}</p>`).join("")}</div>${esencial ? "" : faseFinInf()}` : ""}`;
     bloque.balance = () => `${si("balance") ? `${h2("Balance general" + (pref ? " de " + pref.slice(0, 4) : ""))}` + `${tabla(["Concepto", `Promedio mensual`, `Total (${r.nMeses} ${r.nMeses === 1 ? "mes" : "meses"})`], [...r.filas.map(([n, v, f]) => tr([n, plata(Math.round(v / (r.nMeses || 1))), plata(v)], f ? "total" : "")), tr(["Cuotas de deuda al mes", plata(Math.round(r.deudaMes)), ""])])}` + `${cats.length ? h2("En qué se va tu dinero") + tabla(["Categoría", "Total", "% del gasto", ""], cats.slice(0, 12).map(([k, v]) => { const [t, c] = k.split(":"), p = v / totGas * 100;
           return tr([esc(catDe(t, c)?.[1] || c), plata(v), Math.round(p) + " %", `<div class="barra"><i style="width:${Math.max(2, p)}%"></i></div>`]); })) : ""}` : ""}`;
     bloque.meses = () => `${si("meses") && mm.length && !(window.mesesInforme && meses.length === 1 && si("dias")) ? h2("Mes a mes") + tabla(["Mes", "Ingresos", "Gastos", "Ahorro", "Inversión", "Dar", "Libre", "Saldo acumulado"], [...mm.map(x => tr([mayus(nomMes(x.ym)), plata(x.ing), plata(x.gas), plata(x.aho), plata(x.inv), plata(x.gen), `<span class="${x.disp < 0 ? "neg" : ""}">${plata(x.disp)}</span>`, `<span class="${x.saldo < 0 ? "neg" : ""}">${plata(x.saldo)}</span>`])),
@@ -1632,7 +1634,10 @@ function informeFinanciero(opc = {}) {
     bloque.diagnostico = () => si("diagnostico") ? (x => x ? `<div class="dx-salto"></div>${h2("Análisis de tu salud financiera")}${x}` : "")(dxT(["salud", "salud2"])) : "";
     const deudasBase = bloque.deudas;
     bloque.deudas = () => { const b = deudasBase(); return b.trim() && si("diagnostico") ? b + dxT(["deudas"]) : b; };
-    bloque.plan = () => si("diagnostico") ? (x => x ? `${h2("Tu plan y tus compromisos")}${x}` : "")(dxT(["plan", "compromisos"])) : "";
+    bloque.plan = () => esencial
+      // Esencial: un solo plan. Las tres prioridades, en orden, y los compromisos para firmar
+      ? h2("Tu plan") + (malos.length ? `<p class="dx-ayuda">Lo primero, en orden. Cuando cumplas una, pasa a la siguiente.</p><ol class="acciones-lista">${malos.slice(0, 3).map(x => `<li><div><b>${x.nombre}</b> · ${x.valor} ${pill(x.estado)}<br>${recomienda(x, r)}</div></li>`).join("")}</ol>` : `<p>Todos tus indicadores están en su meta: sigue así y sube tu inversión.</p>`) + dxT(["compromisos"])
+      : si("diagnostico") ? (x => x ? `${h2("Tu plan y tus compromisos")}${x}` : "")(dxT(["plan", "compromisos"])) : "";
     if (opc.resumen) {
       const tot = k => mm.reduce((a, x) => a + x[k], 0), lib = x => x.ing - x.gas - x.aho - x.inv - x.gen;
       const tablaMeses = mm.length ? `<h2 class="ej-tit" style="margin-top:0">Tus finanzas mes a mes<small>${esc(periodo)} · lo que entró y a dónde fue cada mes</small></h2>`
@@ -1669,6 +1674,9 @@ function informeFinanciero(opc = {}) {
 }
 /* Tarjeta flotante al descargar: el periodo y qué secciones lleva el informe (se recuerda la última elección) */
 const CLAVE_INF_SEC = "suroute-informe-fin";
+/* La versión del informe: la esencial por defecto; se recuerda la última elegida */
+const CLAVE_INF_VER = "suroute-informe-ver";
+const verInforme = () => { try { return localStorage.getItem(CLAVE_INF_VER) === "completo" ? "completo" : "esencial"; } catch { return "esencial"; } };
 /* Lo elegido se recuerda; una sección nueva (que la persona aún no ha visto en la lista) llega marcada */
 const secInforme = () => { try { const v = JSON.parse(localStorage.getItem(CLAVE_INF_SEC) || "null"), todas = SECCIONES_INFORME.map(x => x[0]);
   if (v && Array.isArray(v.sec) && v.sec.length) return [...v.sec, ...todas.filter(k => !(v.vistas || []).includes(k))];
@@ -1698,6 +1706,8 @@ Object.assign(ACC, {
     const d = document.createElement("dialog"); d.id = "dlgInfFin"; d.className = "dlg-inf dlg-inf-fin";
     d.innerHTML = `<form method="dialog"><div class="dif-cab"><h3>Descargar el análisis financiero</h3><button type="button" class="rb" data-cerrar aria-label="Cerrar">${ic("cerrar")}</button></div>
       <p class="suave">Elige el periodo y lo que quieres que lleve. Se abre listo para «Guardar como PDF».</p>
+      <fieldset class="dif-periodo dif-version"><legend>Versión</legend>${[["esencial", "Esencial · unas 8 páginas"], ["completo", "Completo · con cada indicador y el análisis"]].map(([v, t]) => `<label class="dif-chip"><input type="radio" name="ver" value="${v}" ${verInforme() === v ? "checked" : ""}><span>${t}</span></label>`).join("")}
+        <p class="suave dif-nota-ver">La esencial trae tu índice, mes a mes, dónde recortar, lo que tienes y lo que debes, tus deudas y tu plan con tus compromisos.</p></fieldset>
       <fieldset class="dif-periodo"><legend>Periodo</legend>${[["", "Últimos 12 meses"], ...anios.map(a => [a + "-", "Año " + a]), ["meses", "Elegir meses"]].map(([v, t], i) => `<label class="dif-chip"><input type="radio" name="pref" value="${v}" ${(opc?.meses ? v === "meses" : !i) ? "checked" : ""}><span>${v === "meses" ? ic("calendario") : ""}${t}</span></label>`).join("")}</fieldset>
       <fieldset class="dif-meses" ${opc?.meses ? "" : "hidden"}><legend>Meses <span><button type="button" class="enlace" data-mes-hoy>Este mes</button> · <button type="button" class="enlace" data-mes-nada>Ninguno</button></span></legend>
         ${anios.map(a => `<p class="dif-anio">${a}</p><div class="dif-mes-grid">${MESES.map((m, k) => { const ym = `${a}-${String(k + 1).padStart(2, "0")}`, hay = conDatos.has(ym), fut = ym > ymHoyD;
@@ -1710,7 +1720,7 @@ Object.assign(ACC, {
     document.body.append(d); d.showModal();
     const cajas = [...d.querySelectorAll("[name=sec]")], n = d.querySelector(".dif-n"), aviso = d.querySelector(".dif-aviso");
     // El botón se apaga y dice por qué cuando falta algo: una sección de contenido o, al elegir meses, un mes
-    const btnOk = d.querySelector("button[value=ok]");
+    const btnOk = d.querySelector("button[value=ok]"), esVer = () => d.querySelector("[name=ver]:checked")?.value === "esencial", fsSecs = d.querySelector(".dif-secs");
     const contar = () => {
       const k = cajas.filter(c => c.checked).length, porMes = d.querySelector("[name=pref]:checked")?.value === "meses", nm = d.querySelectorAll("[name=mes]:checked").length;
       n.textContent = `(${k} de ${cajas.length})`;
@@ -1722,8 +1732,11 @@ Object.assign(ACC, {
       const infoMes = soloMes ? "Sin secciones marcadas: llevará el resumen, el balance y el día a día con cada movimiento de los meses elegidos." : "";
       aviso.textContent = falta || infoMes || pocas; aviso.hidden = !(falta || infoMes || pocas); aviso.classList.toggle("info", !falta); btnOk.disabled = !!falta;
       n.textContent = soloMes ? "(el mes)" : `(${k} de ${cajas.length})`;
+      // En la esencial las secciones ya están elegidas: la lista se esconde y solo cuenta el periodo
+      fsSecs.hidden = esVer(); if (esVer()) { n.textContent = ""; const f2 = porMes && !nm ? "Elige al menos un mes." : ""; aviso.textContent = f2; aviso.hidden = !f2; aviso.classList.remove("info"); btnOk.disabled = !!f2; }
     };
     cajas.forEach(c => c.addEventListener("change", contar));
+    d.querySelectorAll("[name=ver]").forEach(r => r.addEventListener("change", () => { try { localStorage.setItem(CLAVE_INF_VER, r.value); } catch { /* sin almacenamiento */ } contar(); }));
     // Elegir meses: se muestran al escoger esa opción; «Este mes» marca el actual
     const fsMeses = d.querySelector(".dif-meses"), meses = [...d.querySelectorAll("[name=mes]")];
     d.querySelectorAll("[name=pref]").forEach(r => r.addEventListener("change", () => { fsMeses.hidden = r.value !== "meses" || !r.checked;
@@ -1743,6 +1756,9 @@ Object.assign(ACC, {
         abrirInformeFin(pr === "meses" ? { meses: ms, resumen: true } : { pref: pr, resumen: true }); return;
       }
       if (e.submitter?.value !== "ok") return;
+      if (esVer()) { const pr = d.querySelector("[name=pref]:checked")?.value || "", ms = meses.filter(c => c.checked).map(c => c.value);
+        if (pr === "meses" && !ms.length) { e.preventDefault(); toast("Elige al menos un mes"); return; }
+        abrirInformeFin(pr === "meses" ? { meses: ms, esencial: true } : { pref: pr, esencial: true }); return; }
       const marcadas = cajas.filter(c => c.checked).map(c => c.value), porMesE = d.querySelector("[name=pref]:checked")?.value === "meses";
       const sec = marcadas.length ? marcadas : porMesE ? ["resumen", "balance", "dias"] : [];
       if (!sec.length) { e.preventDefault(); aviso.hidden = false; return; }

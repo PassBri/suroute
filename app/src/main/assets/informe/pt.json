@@ -734,5 +734,11 @@
 "franjaAyuda": "Cada barra é um mês: o comprimento é o que você gastou e as cores, em quê.",
 "otras": "Outras"
 },
-"negSinMovs": "Sem movimentos deste negócio no período. Anote as vendas e os custos em Meu negócio para ver aqui o lucro e o fluxo de caixa."
+"negSinMovs": "Sem movimentos deste negócio no período. Anote as vendas e os custos em Meu negócio para ver aqui o lucro e o fluxo de caixa.",
+"planCorto": "Seu plano",
+"planIntro": "O mais importante, em ordem. Quando cumprir uma, passe para a seguinte.",
+"verTit": "Versão",
+"verEsencial": "Essencial · umas 8 páginas",
+"verCompleto": "Completo · com cada indicador e a análise",
+"verNota": "A essencial traz seu índice, mês a mês, onde cortar, o que você tem e o que deve, suas dívidas e seu plano com seus compromissos."
 }

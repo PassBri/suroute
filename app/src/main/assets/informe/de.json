@@ -734,5 +734,11 @@
 "franjaAyuda": "Jeder Balken ist ein Monat: seine Länge zeigt, was du ausgegeben hast, seine Farben, wofür.",
 "otras": "Andere"
 },
-"negSinMovs": "Keine Buchungen für dieses Geschäft im Zeitraum. Trage Umsätze und Kosten unter Mein Geschäft ein, um hier Gewinn und Cashflow zu sehen."
+"negSinMovs": "Keine Buchungen für dieses Geschäft im Zeitraum. Trage Umsätze und Kosten unter Mein Geschäft ein, um hier Gewinn und Cashflow zu sehen.",
+"planCorto": "Dein Plan",
+"planIntro": "Das Wichtigste zuerst, der Reihe nach. Wenn du eins erfüllt hast, nimm das nächste.",
+"verTit": "Version",
+"verEsencial": "Kompakt · etwa 8 Seiten",
+"verCompleto": "Vollständig · jeder Indikator und die Analyse",
+"verNota": "Die kompakte Version enthält deinen Index, Monat für Monat, wo sparen, was du hast und was du schuldest, deine Schulden und deinen Plan mit deinen Zusagen."
 }

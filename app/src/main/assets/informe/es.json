@@ -734,5 +734,11 @@
 "franjaAyuda": "Cada barra es un mes: su largo es lo que gastaste y sus colores, en qué.",
 "otras": "Otras"
 },
-"negSinMovs": "Sin movimientos de este negocio en el periodo. Anota sus ventas y costos en Mi negocio para ver aquí su utilidad y su flujo de caja."
+"negSinMovs": "Sin movimientos de este negocio en el periodo. Anota sus ventas y costos en Mi negocio para ver aquí su utilidad y su flujo de caja.",
+"planCorto": "Tu plan",
+"planIntro": "Lo primero, en orden. Cuando cumplas una, pasa a la siguiente.",
+"verTit": "Versión",
+"verEsencial": "Esencial · unas 8 páginas",
+"verCompleto": "Completo · con cada indicador y el análisis",
+"verNota": "La esencial trae tu índice, mes a mes, dónde recortar, lo que tienes y lo que debes, tus deudas y tu plan con tus compromisos."
 }

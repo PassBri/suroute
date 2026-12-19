@@ -734,5 +734,11 @@
 "franjaAyuda": "Ogni barra è un mese: la sua lunghezza è quanto hai speso e i suoi colori, in cosa.",
 "otras": "Altre"
 },
-"negSinMovs": "Nessun movimento di questa attività nel periodo. Annota vendite e costi in La mia attività per vedere qui l’utile e il flusso di cassa."
+"negSinMovs": "Nessun movimento di questa attività nel periodo. Annota vendite e costi in La mia attività per vedere qui l’utile e il flusso di cassa.",
+"planCorto": "Il tuo piano",
+"planIntro": "Prima le cose importanti, in ordine. Quando ne completi una, passa alla successiva.",
+"verTit": "Versione",
+"verEsencial": "Essenziale · circa 8 pagine",
+"verCompleto": "Completa · ogni indicatore e l’analisi",
+"verNota": "L’essenziale contiene il tuo indice, mese per mese, dove tagliare, ciò che hai e ciò che devi, i tuoi debiti e il tuo piano con i tuoi impegni."
 }

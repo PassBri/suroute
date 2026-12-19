@@ -734,5 +734,11 @@
 "franjaAyuda": "Each bar is a month: its length is what you spent and its colors show on what.",
 "otras": "Other"
 },
-"negSinMovs": "No activity for this business in the period. Log its sales and costs in My business to see its profit and cash flow here."
+"negSinMovs": "No activity for this business in the period. Log its sales and costs in My business to see its profit and cash flow here.",
+"planCorto": "Your plan",
+"planIntro": "First things first, in order. When you finish one, move to the next.",
+"verTit": "Version",
+"verEsencial": "Essential · about 8 pages",
+"verCompleto": "Complete · every indicator and the analysis",
+"verNota": "The essential version has your index, month by month, where to cut back, what you own and owe, your debts and your plan with your commitments."
 }
