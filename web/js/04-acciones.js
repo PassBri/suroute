@@ -44,13 +44,14 @@ const ACC = {
     responder("vision", `vision:estado:${id}`, sig);
     if (sig === "CAMINO") { if (!(Number(respuesta(`vision:pct:${id}`)) > 0)) responder("vision", `vision:pct:${id}`, "25"); estado.pctCasilla = String(id); }
     if (sig === "ABIERTA") { responder("vision", `vision:pct:${id}`, ""); estado.pctCasilla = null; }
-    if (sig === "LOGRADA") estado.pctCasilla = null;
+    if (sig === "LOGRADA") { estado.pctCasilla = null; window.Momentos?.bandera(c.titulo || c.texto || ""); }
     pintarDetalle();
   },
   pctCasilla(_, id) { estado.pctCasilla = estado.pctCasilla === String(id) ? null : String(id); pintarDetalle(); },
   pctCasillaVer(el) { const v = el.value; el.nextElementSibling.textContent = v + "%"; const a = el.closest(".casilla-v")?.querySelector(".pct-m3"); if (a) { a.style.setProperty("--p", v); a.lastChild.textContent = v + "%"; } },
   pctCasillaGuardar(el, id) {
-    const v = Number(el.value);
+    const v = Number(el.value), antes = respuesta(`vision:estado:${id}`);
+    if (v >= 100 && antes !== "LOGRADA") { const c = Store.get("vision", Number(id)) || Store.get("vision", id); window.Momentos?.bandera(c?.titulo || c?.texto || ""); }
     responder("vision", `vision:pct:${id}`, v ? String(v) : "");
     responder("vision", `vision:estado:${id}`, v >= 100 ? "LOGRADA" : v > 0 ? "CAMINO" : "ABIERTA");
     pintarDetalle();
@@ -183,6 +184,8 @@ const ACC = {
     // Al completar el eje abierto, se vuelve a seguir al siguiente que falta
     const hs = habitos(), eje = hs.find(h => h[0] === id)?.[1];
     if (el.checked && eje && hs.filter(h => h[1] === eje).every(h => nuevo.includes(h[0]))) { estado.ejeAbierto = null; navigator.vibrate?.(8); }
+    // Día completo: con el último hábito del día se estampa el sello de lacre
+    if (el.checked && hs.length && hs.every(h => nuevo.includes(h[0]))) window.Momentos?.sello();
     Store.cambiar("checklist", fecha, { marcados: nuevo.sort().join(",") }, BASES.checklist(fecha));
   },
   energia(el, arg) {

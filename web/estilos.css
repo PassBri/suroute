@@ -8248,3 +8248,68 @@ textarea.smc-texto:focus { background: var(--hoja); outline: 2px solid color-mix
   .bol-anu .res-it { padding: 10px; gap: 6px 10px; }
   .res-acc .btn { flex: 1 1 0; }
 }
+
+/* ---------- Momentos de la ruta: bandera en la cumbre, moneda al bolsillo y sello de lacre ---------- */
+.momento { position: fixed; inset: 0; z-index: 9000; pointer-events: none; display: grid; place-items: center; align-content: center; gap: 14px;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--hoja) 97%, transparent) 0 30%, color-mix(in srgb, var(--hoja) 80%, transparent) 46%, color-mix(in srgb, var(--hoja) 0%, transparent) 78%);
+  animation: moEntra .28s cubic-bezier(.2, 0, 0, 1) both; }
+.momento.sale { animation: moSale .38s cubic-bezier(.2, 0, 0, 1) both; }
+@keyframes moEntra { from { opacity: 0; } }
+@keyframes moSale { to { opacity: 0; } }
+.mo-escena { position: relative; width: 220px; height: 170px; }
+.mo-texto { margin: 0; text-align: center; display: grid; gap: 2px; color: var(--tinta); text-shadow: 0 1px 0 var(--hoja); }
+.mo-texto b { font-family: var(--font-titulo); font-size: 24px; color: var(--burdeos); }
+.mo-texto span { font-size: 15px; color: var(--tinta-suave); max-width: 300px; }
+
+/* Bandera */
+.mo-monte { position: absolute; inset: auto 0 0 0; width: 220px; height: 154px; }
+.mo-lejos { fill: color-mix(in srgb, var(--tinta) 14%, var(--hoja)); }
+.mo-cerro { fill: color-mix(in srgb, var(--tinta) 70%, var(--hoja)); }
+.mo-nieve { fill: var(--hoja); }
+.mo-senda { fill: none; stroke: var(--oro); stroke-width: 2.4; stroke-dasharray: .04 .03; stroke-linecap: round; stroke-dashoffset: 0; }
+.mo-bandera { position: absolute; left: calc(50% - 4px); top: -6px; width: 40px; height: 60px; overflow: visible; }
+.mo-asta { stroke: var(--tinta); stroke-width: 2.6; stroke-linecap: round; }
+.mo-tela { fill: var(--burdeos); transform-origin: 7px 13px; }
+.mo-cumbre:not(.quieto) .mo-monte { animation: moSube .6s cubic-bezier(.2, 0, 0, 1) both; }
+.mo-cumbre:not(.quieto) .mo-senda { stroke-dasharray: 1; stroke-dashoffset: 1; animation: moSenda .7s .35s cubic-bezier(.2, 0, 0, 1) forwards; }
+.mo-cumbre:not(.quieto) .mo-bandera { animation: moPlanta .42s 1s cubic-bezier(.3, 0, .1, 1) both; }
+.mo-cumbre:not(.quieto) .mo-tela { animation: moOndea .5s 1.38s cubic-bezier(.2, 0, 0, 1) both; }
+.mo-cumbre:not(.quieto) .mo-texto { animation: moTexto .45s 1.25s cubic-bezier(.2, 0, 0, 1) both; }
+@keyframes moSube { from { opacity: 0; transform: translateY(22px); } }
+@keyframes moSenda { to { stroke-dashoffset: 0; } }
+@keyframes moPlanta { from { opacity: 0; transform: translateY(-70px); } 80% { opacity: 1; transform: translateY(2px); } }
+@keyframes moOndea { from { transform: scaleX(.05); } }
+@keyframes moTexto { from { opacity: 0; transform: translateY(8px); } }
+
+/* Moneda al bolsillo */
+.mo-ahorro .mo-escena { width: 100vw; height: 170px; }
+.mo-bolsillo { z-index: 1; position: absolute; left: calc(50% - 60px); bottom: 0; width: 120px; height: 110px; }
+.mo-bol-fondo { fill: color-mix(in srgb, var(--oro) 26%, var(--hoja)); stroke: var(--oro); stroke-width: 2.5; }
+.mo-bol-boca { stroke: color-mix(in srgb, var(--oro) 70%, var(--tinta)); stroke-width: 5; stroke-linecap: round; }
+.mo-bol-costura { fill: none; stroke: var(--oro); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.mo-moneda { z-index: 2; position: fixed; left: 0; top: 0; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 24px/1 var(--font-titulo); color: #3A2A08; background: radial-gradient(circle at 35% 30%, #F8E3A0, #C9973B 70%); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .4), 0 4px 10px rgba(0, 0, 0, .22);
+  transform: translate(50vw, calc(50vh + 8px)) scale(.6); opacity: 0; }
+.mo-ahorro:not(.quieto) .mo-moneda { animation: moCae 1.05s .1s cubic-bezier(.45, 0, .55, 1) both; }
+.mo-ahorro:not(.quieto) .mo-bolsillo { animation: moSube .4s cubic-bezier(.2, 0, 0, 1) both, moRecibe .26s 1.12s cubic-bezier(.2, 0, 0, 1); }
+.mo-ahorro:not(.quieto) .mo-texto { animation: moTexto .4s 1.1s cubic-bezier(.2, 0, 0, 1) both; }
+@keyframes moCae {
+  0% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.7) rotate(0deg); }
+  12% { opacity: 1; transform: translate(var(--x), calc(var(--y) - 40px)) scale(1) rotate(-40deg); }
+  52% { opacity: 1; transform: translate(var(--tx, 50vw), calc(var(--ty, 50vh) - 120px)) scale(1) rotate(160deg); }
+  86% { opacity: 1; transform: translate(var(--tx, 50vw), calc(var(--ty, 50vh) - 30px)) scale(.92) rotate(300deg); }
+  100% { opacity: 0; transform: translate(var(--tx, 50vw), calc(var(--ty, 50vh) + 18px)) scale(.55) rotate(360deg); }
+}
+@keyframes moRecibe { 50% { transform: scale(1.06, .95); } }
+.mo-ahorro.quieto .mo-moneda { display: none; }
+
+/* Sello de lacre */
+.mo-sello .mo-escena { width: 170px; height: 170px; }
+.mo-lacre { position: absolute; inset: 15px; width: 140px; height: 140px; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(60, 10, 0, .3)); }
+.mo-mancha { position: absolute; inset: 30px; border-radius: 50%; background: radial-gradient(circle, rgba(122, 42, 28, .28), rgba(122, 42, 28, 0) 70%); transform: scale(0); }
+.mo-sello:not(.quieto) .mo-lacre { animation: moEstampa .5s .05s cubic-bezier(.5, 0, .2, 1) both; }
+.mo-sello:not(.quieto) .mo-mancha { animation: moMancha .5s .48s cubic-bezier(.2, 0, 0, 1) both; }
+.mo-sello:not(.quieto) .mo-texto { animation: moTexto .4s .6s cubic-bezier(.2, 0, 0, 1) both; }
+@keyframes moEstampa { 0% { opacity: 0; transform: scale(1.9) rotate(-14deg); } 70% { opacity: 1; transform: scale(.96) rotate(0deg); } 100% { transform: scale(1); } }
+@keyframes moMancha { to { transform: scale(1.5); opacity: 0; } }
+.mo-sello.quieto .mo-mancha { display: none; }

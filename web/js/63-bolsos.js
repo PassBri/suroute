@@ -425,7 +425,9 @@ Object.assign(ACC, {
     const pa = estado.pagateAhora; if (!pa) return; const v = Number(m) || 0; if (!v) return;
     guardarMovs(pa.f, [...movsGuardados(pa.f), { id: "m" + nuevoId(), t: "aho", m: v, c: destinoPagate(), n: "Págate primero" }]);
     estado.pagateAhora = null;
-    toast(`Te pagaste primero: ${plata(v)}. No se trata de cuánto ganas, sino de cuánto te quedas.`);
+    // La moneda dorada cae al bolsillo, desde el botón que se tocó
+    window.Momentos?.moneda(v, document.querySelector('[data-acc="pagateApartar"]'));
+    setTimeout(() => toast(`Te pagaste primero: ${plata(v)}. No se trata de cuánto ganas, sino de cuánto te quedas.`), 1500);
     pintarDetalle(); pintarLista();
   },
   pagateNo() { estado.pagateAhora = null; pintarDetalle(); },
