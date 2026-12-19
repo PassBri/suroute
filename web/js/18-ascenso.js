@@ -206,6 +206,72 @@ function porCategoria(s) {
     ${pieVacias}</div>`);
 }
 ACC.ascCatOtras = () => { estado.catOtrasAbierta = !estado.catOtrasAbierta; pintarDetalle(); };
+
+/*
+ * ¿Dónde recortar? Los gastos de todos los meses del año, para decidir dónde gastar menos y ahorrar más
+ * (igual que Recortes.kt en Android y RecortesVista.swift en iPhone). Solo gastos: el ahorro, la inversión y lo que das no se recortan.
+ *  1. Cómo cambió: cada categoría con sus 12 meses en barras, el mes elegido frente al promedio de los tres anteriores
+ *     y cuánto ahorrarías al mes volviendo a ese promedio en las que más subieron.
+ *  2. El año en una franja: una barra por mes partida por categorías (los mismos colores en todo el año).
+ * Todo con reglas, sin IA, con lo que la persona anota.
+ */
+function datosRecortes(a, mFoco) {
+  const hoy = hoyFecha(), ultimo = a < hoy.getFullYear() ? 12 : a > hoy.getFullYear() ? 0 : hoy.getMonth() + 1;
+  const meses = [...Array(12).keys()].map(i => { const s = totalesDe(ymDe(a, i + 1) + "-"), c = {};
+    Object.entries(s.cat).forEach(([k, v]) => { const [t, cc] = k.split(":"); if (t !== "gas" || !(v > 0)) return; const kk = catDe(t, cc)?.[0] || cc; c[kk] = (c[kk] || 0) + v; });
+    return { m: i + 1, c, total: Object.values(c).reduce((x, y) => x + y, 0) }; });
+  const conDatos = meses.filter(x => x.total > 0 && x.m <= Math.max(ultimo, 1));
+  if (!conDatos.length) return null;
+  const foco = mFoco && meses[mFoco - 1].total > 0 ? mFoco : (mFoco || conDatos.at(-1).m);
+  const previos = meses.filter(x => x.m < foco && x.total > 0).slice(-3);
+  const anual = {}; meses.forEach(x => Object.entries(x.c).forEach(([k, v]) => { anual[k] = (anual[k] || 0) + v; }));
+  const orden = Object.entries(anual).sort((x, y) => y[1] - x[1]).map(([k]) => k);
+  const cats = orden.map(k => {
+    const prom = previos.length ? previos.reduce((x, y) => x + (y.c[k] || 0), 0) / previos.length : null, este = meses[foco - 1].c[k] || 0;
+    return { k, nombre: catDe("gas", k)?.[1] || k, serie: meses.map(x => x.c[k] || 0), anual: anual[k], este, prom, dif: prom == null ? null : este - prom };
+  });
+  return { a, foco, ultimo, meses, previos, cats };
+}
+function recortesHoja(a, mFoco) {
+  const d = datosRecortes(a, mFoco);
+  const titulo = `<div class="cab-lista-btn"><h3 style="margin:0">¿Dónde recortar?</h3><span class="suave" style="font-size:13px">Tus gastos de ${a}, mes a mes</span></div>`;
+  if (!d) return hoja(`${titulo}<p class="suave" style="margin:8px 0 0">Cuando anotes gastos de varios meses verás aquí en qué categorías se te está yendo más plata y dónde puedes recortar.</p>`);
+  const nm = MESES[d.foco - 1];
+  // Las que más subieron frente al promedio: lo que ahorrarías al mes volviendo a ese promedio
+  const subieron = d.cats.filter(c => c.dif != null && c.dif > 0 && c.dif >= Math.max(1, c.prom * 0.1)).sort((x, y) => y.dif - x.dif).slice(0, 3);
+  const ahorro = subieron.reduce((x, c) => x + c.dif, 0);
+  const consejo = !d.previos.length ? `<p class="rc-nota">${ic("info")}<span>Con un mes más de gastos anotados podrás comparar ${nm} con tu promedio.</span></p>`
+    : subieron.length ? `<div class="rc-consejo"><b>En ${nm} gastaste más de lo normal en ${subieron.map(c => esc(c.nombre)).join(", ").replace(/, ([^,]*)$/, " y $1")}.</b>
+        <span>Si el próximo mes vuelves a tu promedio en ${subieron.length > 1 ? "esas categorías" : "esa categoría"}, te quedan <b>${plata(Math.round(ahorro))}</b> para ahorrar o invertir.</span></div>`
+    : `<p class="rc-nota rc-bien">${ic("check")}<span>En ${nm} ninguna categoría se pasó de tu promedio. Vas bien: lo que sobre, págalo primero a tu ahorro.</span></p>`;
+  // Cada categoría en su propia escala: se ve si sube o baja mes a mes, aunque sea pequeña
+  const barras = c => { const mx = Math.max(...c.serie, 1);
+    return `<span class="rc-mini" aria-hidden="true">${c.serie.map((v, i) => `<i class="${i + 1 === d.foco ? "rc-f" : i + 1 > Math.max(d.ultimo, d.foco) ? "rc-x" : ""}" style="height:${v ? Math.max(8, v / mx * 100) : 0}%" title="${mayus(MESES[i])}: ${plata(v)}"></i>`).join("")}</span>`; };
+  const cambio = c => c.dif == null ? `<small class="rc-dif">—</small>` : Math.abs(c.dif) < Math.max(1, (c.prom || 0) * 0.05) ? `<small class="rc-dif igual">igual que tu promedio</small>`
+    : `<small class="rc-dif ${c.dif > 0 ? "sube" : "baja"}">${c.dif > 0 ? "▲" : "▼"} ${plata(Math.abs(c.dif))}${c.prom ? ` (${c.dif > 0 ? "+" : "−"}${Math.round(Math.abs(c.dif) / c.prom * 100)} %)` : ""}</small>`;
+  const filas = d.cats.slice(0, 12).map(c => `<li><button type="button" class="rc-fila" data-sel="r:mes,${ymDe(a, d.foco)}-01,gas:${esc(c.k)}" title="Ver los gastos de ${esc(c.nombre)} en ${nm}">
+      <span class="rc-n">${esc(c.nombre)}<small>${plata(c.anual)} en el año</small></span>${barras(c)}<span class="rc-v"><b>${plata(c.este)}</b>${cambio(c)}</span></button></li>`).join("");
+  // El año en una franja: los mismos colores para cada categoría en todos los meses (7 con color, el resto en «Otras»)
+  const top = d.cats.slice(0, 7).map(c => c.k), color = k => top.includes(k) ? `c${top.indexOf(k) + 1}` : "c8";
+  const maxMes = Math.max(...d.meses.map(x => x.total), 1);
+  const franja = d.meses.map(x => {
+    const partes = Object.entries(x.c).sort((p, q) => color(p[0]).localeCompare(color(q[0]))), etq = mayus(MESES[x.m - 1]);
+    return `<li class="${x.m === d.foco ? "rc-act" : ""}"><button type="button" class="rc-mes" data-sel="m:${ymDe(a, x.m)}" ${x.total ? "" : "disabled"} title="${x.total ? `Ver ${etq}` : `Sin gastos en ${etq}`}">
+      <span class="rc-mes-n">${MES_C[x.m - 1]}</span>
+      <span class="rc-barra" style="width:${x.total ? Math.max(4, x.total / maxMes * 100) : 0}%" role="img" aria-label="${esc(etq)}: ${x.total ? partes.map(([k, v]) => `${catDe("gas", k)?.[1] || k} ${Math.round(v / x.total * 100)} %`).join(", ") : "sin gastos"}">
+        ${partes.map(([k, v]) => `<i class="d-${color(k)}" style="flex:${v}" title="${esc(catDe("gas", k)?.[1] || k)}: ${plata(v)} (${Math.round(v / x.total * 100)} %)"></i>`).join("")}</span>
+      <b class="rc-mes-t">${x.total ? plataCorta(x.total) : "—"}</b></button></li>`; }).join("");
+  const ley = d.cats.slice(0, 7).map((c, i) => `<span><i class="d-c${i + 1}"></i>${esc(c.nombre)}</span>`).join("") + (d.cats.length > 7 ? `<span><i class="d-c8"></i>Otras</span>` : "");
+  return hoja(`${titulo}
+    <p class="suave" style="margin:4px 0 0;font-size:13px">${d.previos.length ? `${mayus(nm)} frente a tu promedio de ${d.previos.length === 1 ? "el mes anterior" : `los ${d.previos.length} meses anteriores`}.` : `Gastos de ${nm}.`} Toca una categoría para ver sus movimientos.</p>
+    ${consejo}
+    <ul class="rc-lista">${filas}</ul>
+    ${d.cats.length > 12 ? `<p class="suave" style="font-size:12.5px;margin:6px 0 0">Y ${d.cats.length - 12} categorías más pequeñas.</p>` : ""}
+    <h4 class="rc-sub">El año en una franja</h4>
+    <p class="suave" style="margin:0 0 8px;font-size:13px">Cada barra es un mes: su largo es lo que gastaste y sus colores, en qué. Toca un mes para abrirlo.</p>
+    <ul class="rc-franja">${franja}</ul><p class="rc-ley">${ley}</p>`);
+}
+window.recortesHoja = recortesHoja;
 /** La dona (SVG): porciones [clase, nombre, valor] sobre [total], con el texto del centro. Abre .dona-caja; quien la usa pone la leyenda y cierra. */
 /** El porcentaje de cada porción escrito sobre el anillo (solo si cabe: 7 % o más). */
 function donaRotulos(partes, total, R) {
@@ -411,6 +477,7 @@ DET["finanzas.b"] = () => {
       ["fijos", "Fijos de cada mes", fijosResumen()],
       ["mochilas", "Tus tres mochilas", mochilas(t)],
       ["categorias", "¿A dónde fue tu dinero?", porCategoria(t)],
+      ["recortes", "¿Dónde recortar?", recortesHoja(hoyFecha().getFullYear())],
       ["privacidad", "Privacidad", privacidadHoja()],
       ["moneda", "Moneda", monedaHoja()],
     ]), "max-width:980px");
@@ -424,7 +491,7 @@ DET["finanzas.a"] = arg => {
     migasAsc([["Balance general", "b"], [String(a), ""]]) + cifras(t) +
     hoja(`<div class="cab-lista-btn"><h3 style="margin:0">Mes a mes</h3><span class="suave" style="font-size:13px">Toca un mes para ver sus días</span></div>${grafica(filas)}${tablaPeriodos(filas, "Mes", t)}`) +
     (window.topesMesHoja?.(filas.map(f => f.sel.slice(2)), "Tus topes mes a mes") || "") +
-    (window.hitosHoja?.(String(a), `Hitos de ${a}`) || "") + saludResumen(a + "-") + (window.bolsosHoja?.(String(a), t, a < hoy.getFullYear() ? 12 : a > hoy.getFullYear() ? 12 : hoy.getMonth() + 1, true) || "") + mochilas(t) + porCategoria(t), "max-width:980px");
+    (window.hitosHoja?.(String(a), `Hitos de ${a}`) || "") + saludResumen(a + "-") + (window.bolsosHoja?.(String(a), t, a < hoy.getFullYear() ? 12 : a > hoy.getFullYear() ? 12 : hoy.getMonth() + 1, true) || "") + mochilas(t) + porCategoria(t) + recortesHoja(a), "max-width:980px");
 };
 DET["finanzas.m"] = arg => {
   if (window.finBloqueado?.()) return pantallaBloqueo();
@@ -441,7 +508,7 @@ DET["finanzas.m"] = arg => {
     `<button class="hoja asc-sube reg-entrada" data-sel="r:mes,${ym}-01"><span>Registro de ${MESES[m - 1]}</span><b>Ver cada movimiento, día por día</b><small>Entró ${plata(t.ing)} · gastos ${plata(t.gas)} · ahorro ${plata(t.aho)} · inversión ${plata(t.inv)}</small>${ic("der")}</button>` +
     hoja(`<div class="cab-lista-btn"><h3 style="margin:0">Día a día</h3><span class="botones-mini">${movsPropiosMes(ant).length ? `<button class="btn mini" data-acc="ascTraerMes" data-arg="${ym}" title="Copia los movimientos de ${MESES[(m + 10) % 12]} al mismo día de ${MESES[m - 1]}; los fijos ya se repiten solos">${ic("copiar")} Traer de ${MESES[(m + 10) % 12]}</button>` : ""}${movsPropiosMes(ym).length ? `<button class="btn mini" data-acc="ascDuplicarMes" data-arg="${ym}" title="Copia los movimientos de ${MESES[m - 1]} al mismo día de ${MESES[m % 12]}; los fijos ya se repiten solos">${ic("copiar")} Duplicar al mes siguiente</button>` : ""}<button class="btn mini lleno" data-sel="d:${hoyI.startsWith(ym) ? hoyI : ym + "-01"}">${ic("mas")} Registrar</button></span></div>
       ${filas.length ? grafica(filas) + tablaPeriodos(filas, "Día", t) : `<p class="suave">Aún no hay movimientos en ${MESES[m - 1]}.</p>`}`) +
-    (window.hitosHoja?.(ym, `Hitos de ${MESES[m - 1]}`) || "") + fijosHoja(ym) + (window.bolsosHoja?.(ym, t) || "") + mochilas(t) + porCategoria(t), "max-width:980px");
+    (window.hitosHoja?.(ym, `Hitos de ${MESES[m - 1]}`) || "") + fijosHoja(ym) + (window.bolsosHoja?.(ym, t) || "") + mochilas(t) + porCategoria(t) + recortesHoja(a, m), "max-width:980px");
 };
 /** Lo disponible del mes hasta ese día (lo que entró en el mes menos lo que salió hasta ese día): un gasto del día no se mira solo. */
 const dispHasta = f => sumar(diasConMovs().filter(d => d.startsWith(f.slice(0, 7)) && d <= f).flatMap(movsDe));

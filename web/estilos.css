@@ -8313,3 +8313,42 @@ textarea.smc-texto:focus { background: var(--hoja); outline: 2px solid color-mix
 @keyframes moEstampa { 0% { opacity: 0; transform: scale(1.9) rotate(-14deg); } 70% { opacity: 1; transform: scale(.96) rotate(0deg); } 100% { transform: scale(1); } }
 @keyframes moMancha { to { transform: scale(1.5); opacity: 0; } }
 .mo-sello.quieto .mo-mancha { display: none; }
+
+/* ---------- ¿Dónde recortar? Los gastos de todos los meses del año ---------- */
+.rc-consejo { margin: 12px 0 4px; padding: 12px 14px; border-radius: 12px; background: var(--oro-suave); border: 1px solid color-mix(in srgb, var(--oro) 50%, transparent); display: grid; gap: 4px; color: var(--tinta); font-size: 14.5px; line-height: 1.45; }
+.rc-nota { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 4px; font-size: 14px; color: var(--tinta-suave); }
+.rc-nota .i { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+.rc-bien .i { color: #3F7A55; }
+.rc-lista { list-style: none; margin: 10px 0 0; padding: 0; display: grid; }
+.rc-lista li + li { border-top: 1px solid var(--linea); }
+.rc-fila { width: 100%; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(96px, 1.3fr) minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 8px; min-height: 52px; }
+@media (hover: hover) and (pointer: fine) { .rc-fila:hover { background: var(--hoja-2); } }
+.rc-n { display: grid; font-weight: 500; overflow-wrap: anywhere; }
+.rc-n small { font-weight: 400; color: var(--tinta-suave); font-size: 12px; font-variant-numeric: tabular-nums; }
+.rc-mini { display: flex; align-items: flex-end; gap: 2px; height: 30px; }
+.rc-mini i { flex: 1; min-width: 3px; border-radius: 2px 2px 0 0; background: color-mix(in srgb, var(--tinta) 22%, transparent); }
+.rc-mini i { height: 0; }
+.rc-mini i.rc-f { background: var(--burdeos); }
+.rc-mini i.rc-x { background: transparent; }
+.rc-v { display: grid; justify-items: end; text-align: right; font-variant-numeric: tabular-nums; }
+.rc-dif { font-size: 12.5px; color: var(--tinta-suave); white-space: nowrap; }
+.rc-dif.sube { color: #A3361F; font-weight: 600; }
+.rc-dif.baja { color: #3F7A55; }
+.rc-sub { margin: 22px 0 4px; font-family: var(--font-titulo); font-size: 16px; }
+.rc-franja { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.rc-mes { width: 100%; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 4px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: 6px; min-height: 30px; }
+.rc-mes:disabled { cursor: default; opacity: .55; }
+@media (hover: hover) and (pointer: fine) { .rc-mes:not(:disabled):hover { background: var(--hoja-2); } }
+.rc-franja li.rc-act .rc-mes { background: var(--oro-suave); }
+.rc-mes-n { font-size: 13px; color: var(--tinta-suave); text-transform: capitalize; }
+.rc-franja li.rc-act .rc-mes-n { color: var(--tinta); font-weight: 600; }
+.rc-barra { display: flex; height: 16px; border-radius: 4px; overflow: hidden; gap: 1.5px; background: transparent; }
+.rc-barra i { display: block; min-width: 2px; }
+.rc-mes-t { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.rc-ley { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0 0; font-size: 12.5px; color: var(--tinta-suave); }
+.rc-ley span { display: inline-flex; align-items: center; gap: 6px; }
+.rc-ley i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+@media (max-width: 520px) {
+  .rc-fila { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n v" "b b"; gap: 4px 10px; }
+  .rc-n { grid-area: n; } .rc-v { grid-area: v; } .rc-mini { grid-area: b; height: 24px; }
+}
