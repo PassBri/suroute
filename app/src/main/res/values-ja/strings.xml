@@ -3653,7 +3653,7 @@
     <string name="pp_meta_falta">%1$d%% の目標は %2$s。あと %3$s。</string>
     <string name="pp_meta_ok">%1$d%% の目標は %2$s：達成しました！</string>
     <string name="pp_tu_meta">あなたの目標</string>
-    <string name="bo_pdf_pct">収入の %1$d%%</string>
+    <string name="bo_pdf_pct">収入の %1$s%%</string>
     <string name="bo_pdf_base">すべての土台</string>
     <string name="bo_pdf_aria">あなたのお金の山：土台の収入から頂上の分かち合いまで</string>
     <string name="inf_parte">第%1$d部</string>
@@ -4918,7 +4918,7 @@
     <string name="rc_anio">年間 %1$s</string>
     <string name="rc_igual">平均と同じ</string>
     <string name="rc_lista_y">%1$sと%2$s</string>
-    <string name="rc_mas_cats">ほかに小さなカテゴリーが%1$d件。</string>
+    <string name="rc_mas_cats">ここに表示されていない小さなカテゴリー：%1$d。</string>
     <string name="rc_franja">1年を1本の帯で</string>
     <string name="rc_franja_ayuda">各バーは1か月です。長さは使った金額、色は使い道。月をタップすると開きます。</string>
     <string name="rc_otras">その他</string>

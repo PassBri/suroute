@@ -159,12 +159,12 @@
 "cuota": "月供",
 "cuotas": "期数",
 "kDeN": "{k}/{n}",
-"libreEn": "还清于",
+"libreEn": "按计划还清于",
 "estado": "状态",
 "pagada": "已还清",
 "sinFecha": "无日期",
 "hasPagado": "您已支付 {t}：本金 {c}，利息 {i}。",
-"faltan": " 还剩 {n} 期（{f} 结束）。",
+"faltan": " 还剩 {n} 期：不额外还款将于 {f} 还清。",
 "patrimonio": "资产、负债与净资产",
 "activos": "资产",
 "pasivos": "负债",
@@ -729,9 +729,10 @@
 "cProm": "平均",
 "cCambio": "变化",
 "cMeses": "逐月",
-"masCats": "还有 {n} 个较小的类别。",
+"masCats": "此处未显示的小类别：{n}。",
 "franja": "一条看全年",
 "franjaAyuda": "每条是一个月：长度是你花了多少，颜色是花在哪里。",
 "otras": "其他"
-}
+},
+"negSinMovs": "本期该生意没有记录。在“我的生意”中记录销售和成本，即可在此看到利润和现金流。"
 }

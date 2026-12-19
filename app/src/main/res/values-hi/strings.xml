@@ -3653,7 +3653,7 @@
     <string name="pp_meta_falta">आपका %1$d%% लक्ष्य %2$s है। %3$s बाकी।</string>
     <string name="pp_meta_ok">आपका %1$d%% लक्ष्य %2$s है: पूरा हो गया!</string>
     <string name="pp_tu_meta">आपका लक्ष्य</string>
-    <string name="bo_pdf_pct">आय का %1$d%%</string>
+    <string name="bo_pdf_pct">आय का %1$s%%</string>
     <string name="bo_pdf_base">सबकी नींव</string>
     <string name="bo_pdf_aria">आपका वित्तीय पर्वत: नींव, आय, से शिखर, देना, तक</string>
     <string name="inf_parte">भाग %1$d</string>
@@ -4918,7 +4918,7 @@
     <string name="rc_anio">साल में %1$s</string>
     <string name="rc_igual">आपके औसत जितना</string>
     <string name="rc_lista_y">%1$s और %2$s</string>
-    <string name="rc_mas_cats">और %1$d छोटी श्रेणियाँ।</string>
+    <string name="rc_mas_cats">छोटी श्रेणियाँ जो यहाँ नहीं दिखतीं: %1$d।</string>
     <string name="rc_franja">एक पट्टी में पूरा साल</string>
     <string name="rc_franja_ayuda">हर पट्टी एक महीना है: उसकी लंबाई आपका खर्च है और उसके रंग बताते हैं किस पर। खोलने के लिए किसी महीने पर टैप करें।</string>
     <string name="rc_otras">अन्य</string>

@@ -297,7 +297,7 @@ enum InformeFin {
             if validos.count < 10 { x += " " + esc(m("isfLibParcial").replacingOccurrences(of: "{n}", with: "\(validos.count)")) }
             x += "</p>"
             x += tabla([ej("colInd"), m("colFormula"), m("colValor"), m("colSem"), ej("colPts")],
-                       r.indLibro.map { i in tr([esc(m("i_\(i.k)")), "<small>\(esc(m("f_\(i.k)")))<br>\(esc(m("c_\(i.k)").replacingOccurrences(of: "{u}", with: n2(IndLibro.usuraEA))))</small>",
+                       r.indLibro.map { i in tr([esc(m("i_\(i.k)")), "<small class=\"fx\">\(esc(m("f_\(i.k)")))<br>\(esc(m("c_\(i.k)").replacingOccurrences(of: "{u}", with: n2(IndLibro.usuraEA))))</small>",
                                                  esc(IndLibro.valor(i)), sem(i.color), i.color != nil ? "\(i.pts)" : "—"]) }
                         + [tr([esc(ej("tuIndice")), "", "", esc(banda), "\(isf)"], "total")])
             // Los diez signos vitales en gráfica (como en la pantalla): cada barra es el camino al verde; la línea, el inicio del amarillo
@@ -429,6 +429,9 @@ enum InformeFin {
             if ns.isEmpty { s = "" }   // sin negocio, el capítulo no sale
             for n in ns {
                 let c = Negocios.cifras(meses.flatMap { Negocios.movs(n.id, $0) }), margen: Double? = c.ven > 0 ? c.util / c.ven : nil
+                if c.ven == 0 && c.cos == 0 && c.gas == 0 && c.inv == 0 && c.pag == 0 {   // sin movimientos: una línea, no una tabla en ceros
+                    s += "<div class=\"neg-c\"><h3>\(esc(n.n))</h3>\((n.g ?? "").isEmpty ? "" : "<small>\(esc(n.g!))</small>")<p class=\"rc-ayuda\" style=\"margin:6px 0 0\">\(esc(t("negSinMovs")))</p></div>"; continue
+                }
                 s += "<div class=\"neg-c\"><h3>\(esc(n.n))</h3>\((n.g ?? "").isEmpty ? "" : "<small>\(esc(n.g!))</small>")<div class=\"kpis\">"
                 s += "<div class=\"kpi\"><span>\(esc(t("ventas")))</span><b>\(Plata.texto(c.ven))</b></div><div class=\"kpi\"><span>\(esc(t("utilBruta")))</span><b>\(Plata.texto(c.bruta))</b></div>"
                 s += "<div class=\"kpi\"><span>\(esc(t("utilOper")))</span><b>\(neg(c.util))</b></div><div class=\"kpi\"><span>\(esc(t("margen")))</span><b>\(margen.map { "\(Int(($0 * 100).rounded())) %" } ?? "—")</b></div></div>"

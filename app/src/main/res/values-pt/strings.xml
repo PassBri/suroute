@@ -3653,7 +3653,7 @@
     <string name="pp_meta_falta">Sua meta de %1$d %% é %2$s. Faltam %3$s.</string>
     <string name="pp_meta_ok">Sua meta de %1$d %% é %2$s: você já cumpriu!</string>
     <string name="pp_tu_meta">Sua meta</string>
-    <string name="bo_pdf_pct">%1$d %% do que entra</string>
+    <string name="bo_pdf_pct">%1$s %% do que entra</string>
     <string name="bo_pdf_base">a base de tudo</string>
     <string name="bo_pdf_aria">Sua montanha financeira: da base, Receitas, ao cume, Doar</string>
     <string name="inf_parte">Parte %1$d</string>
@@ -4918,7 +4918,7 @@
     <string name="rc_anio">%1$s no ano</string>
     <string name="rc_igual">igual à sua média</string>
     <string name="rc_lista_y">%1$s e %2$s</string>
-    <string name="rc_mas_cats">E mais %1$d categorias menores.</string>
+    <string name="rc_mas_cats">Categorias pequenas que não aparecem aqui: %1$d.</string>
     <string name="rc_franja">O ano numa faixa</string>
     <string name="rc_franja_ayuda">Cada barra é um mês: o comprimento é o que você gastou e as cores, em quê. Toque num mês para abri-lo.</string>
     <string name="rc_otras">Outras</string>

@@ -3662,7 +3662,7 @@
     <string name="pp_meta_falta">Tu meta del %1$d %% son %2$s. Te faltan %3$s.</string>
     <string name="pp_meta_ok">Tu meta del %1$d %% son %2$s: ¡ya la cumpliste!</string>
     <string name="pp_tu_meta">Tu meta</string>
-    <string name="bo_pdf_pct">%1$d %% de lo que entra</string>
+    <string name="bo_pdf_pct">%1$s %% de lo que entra</string>
     <string name="bo_pdf_base">la base de todo</string>
     <string name="bo_pdf_aria">Tu montaña financiera: de la base, Ingresos, a la cumbre, Dar</string>
     <string name="inf_parte">Parte %1$d</string>
@@ -4927,7 +4927,7 @@
     <string name="rc_anio">%1$s en el año</string>
     <string name="rc_igual">igual que tu promedio</string>
     <string name="rc_lista_y">%1$s y %2$s</string>
-    <string name="rc_mas_cats">Y %1$d categorías más pequeñas.</string>
+    <string name="rc_mas_cats">Categorías pequeñas que no salen aquí: %1$d.</string>
     <string name="rc_franja">El año en una franja</string>
     <string name="rc_franja_ayuda">Cada barra es un mes: su largo es lo que gastaste y sus colores, en qué. Toca un mes para abrirlo.</string>
     <string name="rc_otras">Otras</string>

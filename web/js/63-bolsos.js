@@ -559,7 +559,7 @@ window.FORMULARIOS = Object.assign(window.FORMULARIOS || {}, {
 function svgMontana(bolsos, ing) {
   // Campamentos de arriba abajo: Dar (cumbre), Inversión, Ahorro, Gastos, Ingresos
   const paradas = [[330, 46], [352, 120], [290, 184], [372, 244], [300, 300]];
-  const fmtP = v => ing > 0 ? Math.round(v / ing * 100) + " % de lo que entra" : "";
+  const fmtP = v => ing > 0 ? pctCorto(v / ing) + " de lo que entra" : "";
   const sendero = "M262 330 " + paradas.slice().reverse().map(([x, y]) => `L${x} ${y}`).join(" ");
   return `<svg viewBox="0 0 720 344" class="mt-svg" role="img" aria-label="Tu montaña financiera: de la base, Ingresos, a la cumbre, Dar">
     <path d="M30 330 L160 176 L206 214 L250 168 L330 330 Z" fill="#E6E8E9"/><path d="M364 330 L450 204 L486 230 L524 172 L566 240 L574 330 Z" fill="#E6E8E9"/>
@@ -586,7 +586,7 @@ window.montanaInforme = function (meses) {
   const svg = svgMontana(BOLSOS.map(([t, nombre]) => ({ t, nombre, v: s[t] || 0, color: COL[t] })), s.ing || 0);
   const pct = (v, t) => t ? Math.round(v / t * 100) : null;
   // Una sola tabla, en el orden de la montaña (de la base a la cumbre): cada bolso con su total y debajo sus bolsillos
-  const ingT = s.ing || 0, deIng = v => ingT ? Math.round(v / ingT * 100) + " %" : "";
+  const ingT = s.ing || 0, deIng = v => ingT ? pctCorto(v / ingT) : "";
   const bloques = BOLSOS.slice().reverse().map(([t, nombre, papel]) => {
     const filas = categorias(t, true).map(([c, nm]) => ({ nm, v: s.cat[t + ":" + c] || 0, tope: topeDe(t, c) })).filter(z => z.v || z.tope).sort((a, b) => b.v - a.v);
     if (!filas.length) return "";

@@ -159,12 +159,12 @@
 "cuota": "Rate",
 "cuotas": "Raten",
 "kDeN": "{k} von {n}",
-"libreEn": "Frei im",
+"libreEn": "Schuldenfrei mit deinem Plan",
 "estado": "Status",
 "pagada": "Getilgt",
 "sinFecha": "Ohne Datum",
 "hasPagado": "Sie haben {t} gezahlt: {c} Tilgung und {i} Zinsen.",
-"faltan": " Noch {n} Raten (Ende im {f}).",
+"faltan": " Noch {n} Raten: ohne Sondertilgung bist du im {f} fertig.",
 "patrimonio": "Vermögen, Verbindlichkeiten und Nettovermögen",
 "activos": "Vermögen",
 "pasivos": "Verbindlichkeiten",
@@ -729,9 +729,10 @@
 "cProm": "Durchschnitt",
 "cCambio": "Änderung",
 "cMeses": "Monat für Monat",
-"masCats": "Und {n} kleinere Kategorien.",
+"masCats": "Kleine Kategorien, die hier fehlen: {n}.",
 "franja": "Das Jahr in einem Streifen",
 "franjaAyuda": "Jeder Balken ist ein Monat: seine Länge zeigt, was du ausgegeben hast, seine Farben, wofür.",
 "otras": "Andere"
-}
+},
+"negSinMovs": "Keine Buchungen für dieses Geschäft im Zeitraum. Trage Umsätze und Kosten unter Mein Geschäft ein, um hier Gewinn und Cashflow zu sehen."
 }

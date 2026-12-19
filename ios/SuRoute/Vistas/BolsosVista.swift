@@ -554,7 +554,7 @@ extension Bolsos {
         svg = svg.replacingOccurrences(of: "{{aria}}", with: esc(L("bo_pdf_aria")))
         let ing = tot["ing"] ?? 0
         for t in [TipoMov.gen, .inv, .aho, .gas, .ing] { let k = t.rawValue, v = tot[k] ?? 0
-            let p = t == .ing ? L("bo_pdf_base") : ing > 0 ? L("bo_pdf_pct", Int((v / ing * 100).rounded())) : ""
+            let p = t == .ing ? L("bo_pdf_base") : ing > 0 ? L("bo_pdf_pct", numPctCorto(v / ing)) : ""
             svg = svg.replacingOccurrences(of: "{{c_\(k)}}", with: col[t]!).replacingOccurrences(of: "{{n_\(k)}}", with: esc(t.nombre))
                 .replacingOccurrences(of: "{{v_\(k)}}", with: esc(Plata.texto(v))).replacingOccurrences(of: "{{p_\(k)}}", with: esc(p)) }
         // Una sola tabla, en el orden de la montaña (de la base a la cumbre): cada bolso con su total y debajo sus bolsillos
@@ -650,4 +650,11 @@ private struct BaseCeroVista: View {
             .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Tema.linea))
         }
     }
+}
+
+/// El número de un porcentaje (sin el signo): bajo el 1 % con un decimal («0,2»), así un monto real no aparece como «0 %».
+func numPctCorto(_ f: Double) -> String {
+    let x = f * 100
+    if x != 0 && abs(x) < 1 { let n = NumberFormatter(); n.numberStyle = .decimal; n.maximumFractionDigits = 1; return n.string(from: NSNumber(value: x)) ?? "0" }
+    return "\(Int(x.rounded()))"
 }

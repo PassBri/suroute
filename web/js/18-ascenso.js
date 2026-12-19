@@ -46,7 +46,8 @@ function ascMoneda() {
 /** "$ 1.250.000", "US$ 12,50", "1.234,50 €"… en el idioma del navegador; sin decimales si el monto es entero. */
 function plata(v, { signo = false } = {}) {
   if (estado.ascOculto) return "•••••";               // montos ocultos (botón del ojo), por ejemplo en un lugar público
-  const entero = Math.abs(v % 1) < 0.005;
+  // Las monedas sin centavos (peso colombiano, chileno, yen…) siempre sin decimales, igual que el iPhone
+  const entero = Math.abs(v % 1) < 0.005 || ["COP", "CLP", "PYG", "JPY", "KRW", "VES"].includes(ascMoneda());
   let s;
   try { s = new Intl.NumberFormat(ascLocale, { style: "currency", currency: ascMoneda(), minimumFractionDigits: entero ? 0 : 2, maximumFractionDigits: entero ? 0 : 2 }).format(v); }
   catch { s = fmtFin(v); }
@@ -266,11 +267,14 @@ function recortesHoja(a, mFoco) {
     <p class="suave" style="margin:4px 0 0;font-size:13px">${d.previos.length ? `${mayus(nm)} frente a tu promedio de ${d.previos.length === 1 ? "el mes anterior" : `los ${d.previos.length} meses anteriores`}.` : `Gastos de ${nm}.`} Toca una categoría para ver sus movimientos.</p>
     ${consejo}
     <ul class="rc-lista">${filas}</ul>
-    ${d.cats.length > 12 ? `<p class="suave" style="font-size:12.5px;margin:6px 0 0">Y ${d.cats.length - 12} categorías más pequeñas.</p>` : ""}
+    ${d.cats.length > 12 ? `<p class="suave" style="font-size:12.5px;margin:6px 0 0">Categorías pequeñas que no salen aquí: ${d.cats.length - 12}.</p>` : ""}
     <h4 class="rc-sub">El año en una franja</h4>
     <p class="suave" style="margin:0 0 8px;font-size:13px">Cada barra es un mes: su largo es lo que gastaste y sus colores, en qué. Toca un mes para abrirlo.</p>
     <ul class="rc-franja">${franja}</ul><p class="rc-ley">${ley}</p>`);
 }
+/** Un porcentaje de una fracción: bajo el 1 % con un decimal («0,2 %»), así un monto real no aparece como «0 %». */
+function pctCorto(f) { const x = (f || 0) * 100; return (x !== 0 && Math.abs(x) < 1 ? x.toLocaleString("es-CO", { maximumFractionDigits: 1 }) : Math.round(x)) + " %"; }
+window.pctCorto = pctCorto;
 window.recortesHoja = recortesHoja;
 /* «¿Dónde recortar?» en el informe (igual en Android e iPhone): las categorías de gasto en los meses del informe,
  * el último mes con gastos frente al promedio de los 3 meses anteriores con gastos, y el año en una franja. */
@@ -301,7 +305,7 @@ window.recortesInforme = function (meses, { plata, esc, corto }) {
   const mini = c => { const mx = Math.max(1, ...c.serie); return `<span class="rc-mini">${c.serie.map((v, i) => `<i class="${mm[i].ym === focoM.ym ? "f" : ""}" style="height:${v ? Math.max(8, v / mx * 100).toFixed(0) : 0}%"></i>`).join("")}</span>`; };
   const filas = cats.slice(0, 12).map(c => `<tr><th>${esc(c.n)}<br><small>${plata(c.v)} en el periodo</small></th><td class="n">${plata(c.este)}</td><td class="n">${c.prom == null ? "—" : plata(Math.round(c.prom))}</td><td class="n">${cambio(c)}</td><td class="rc-mm">${mini(c)}</td></tr>`).join("");
   const tabla = `<table class="rc-t"><thead><tr><th>Categoría</th><th class="n">${esc(m)}</th><th class="n">Promedio</th><th class="n">Cambio</th><th class="rc-mm">Mes a mes</th></tr></thead><tbody>${filas}</tbody></table>` +
-    (cats.length > 12 ? `<p class="rc-ayuda">Y ${cats.length - 12} categorías más pequeñas.</p>` : "");
+    (cats.length > 12 ? `<p class="rc-ayuda">Categorías pequeñas que no salen aquí: ${cats.length - 12}.</p>` : "");
   const top = cats.slice(0, 7).map(c => c.k), idx = k => { const i = top.indexOf(k); return i < 0 ? 7 : i; }, maxMes = Math.max(1, ...mm.map(x => x.total));
   const franja = `<div class="rc-fr">${mm.map(x => `<div class="rc-m${x.ym === focoM.ym ? " f" : ""}"><span>${MES_C[Number(x.ym.slice(5, 7)) - 1]}${meses.some(y => y.slice(0, 4) !== x.ym.slice(0, 4)) ? " " + x.ym.slice(2, 4) : ""}</span><span class="rc-b">${x.total ? `<span style="width:${Math.max(4, x.total / maxMes * 100).toFixed(1)}%">${Object.entries(x.c).sort((a, b) => idx(a[0]) - idx(b[0])).map(([k, v]) => `<i style="flex:${v.toFixed(0)};background:${RC_COLORES[idx(k)]}"></i>`).join("")}</span>` : ""}</span><b>${x.total ? corto(x.total) : "—"}</b></div>`).join("")}</div>`;
   const ley = `<div class="leyenda rc-ley">${cats.slice(0, 7).map((c, i) => `<span><i style="background:${RC_COLORES[i]}"></i>${esc(c.n)}</span>`).join("")}${cats.length > 7 ? `<span><i style="background:${RC_COLORES[7]}"></i>Otras</span>` : ""}</div>`;

@@ -55,7 +55,12 @@ enum DiagnosticoFin {
         return min(1, max(0, (v - malo) / (bueno - malo)))
     }
     private static func prom(_ xs: [Double?]) -> Double? { let l = xs.compactMap { $0 }; return l.isEmpty ? nil : l.reduce(0, +) / Double(l.count) }
-    static func P(_ v: Double?) -> String { "\(Int(((v ?? 0) * 100).rounded())) %" }
+    /// Bajo el 1 % se muestra un decimal (0,2 %): así «das el 0 %» no contradice el monto que sí das.
+    static func P(_ v: Double?) -> String {
+        let x = (v ?? 0) * 100
+        if x != 0 && abs(x) < 1 { let f = NumberFormatter(); f.numberStyle = .decimal; f.maximumFractionDigits = 1; return (f.string(from: NSNumber(value: x)) ?? "0") + " %" }
+        return "\(Int(x.rounded())) %"
+    }
     static func N1(_ v: Double) -> String { abs(v - v.rounded()) < 0.05 ? "\(Int(v.rounded()))" : String(format: "%.1f", locale: .current, v) }
     static func mes(_ k: Int) -> String {
         let f = DateFormatter(); f.locale = .current; f.setLocalizedDateFormatFromTemplate("MMMM yyyy")
@@ -218,7 +223,7 @@ enum DiagnosticoFin {
                 "dti": P(dti), "endeuda": (endeuda?.isFinite ?? false) ? P(endeuda) : "100 %"]) + " " + (plan?.meses.map { llenar(ui("deberPlan"), ["metodo": metodoTx, "fecha": mes($0)]) } ?? ui("deberNoPlan")),
             "crecer": llenar(ui("crecer"), ["neto": Plata.texto(r.neto), "anios": N1(netoIng ?? 0), "pasivos": P(pasivos), "libertad": P(min(1, libertad ?? 0))]) + " " +
                 (metas.isEmpty ? ui("crecerSinMetas") : llenar(ui("crecerMetas"), ["n": "\(metas.count)", "ok": "\(metasBien)"])),
-            "dar": det.gen > 0 ? llenar(ui("dar"), ["p": P(det.gen / r.ing), "m": Plata.texto(genM.rounded())]) + " " + ui((flujo ?? 0) < 0 ? "darDeficit" : "darBien") : ui("darNo"),
+            "dar": det.gen > 0 ? llenar(ui("dar"), ["p": P(det.gen / r.ing), "m": Plata.texto(genM.rounded())]) + " " + ui((flujo ?? 0) < 0 ? "darDeficit" : det.gen / r.ing < 0.01 ? "darPoco" : "darBien") : ui("darNo"),
         ]
         let niveles = lista("niveles"), plural = lista("nivelesPlural")
         let nivelG = isf >= 80 ? 0 : isf >= 60 ? 1 : isf >= 40 ? 2 : 3
@@ -324,7 +329,7 @@ enum DiagnosticoFin {
         let estres = (textos["estres"] as? [[String: Any]] ?? []).filter { activo($0) && (($0["tipo"] as? String) != "sube_tasa" || !vivas.isEmpty) }.map { e -> Estres in
             let x = num(e, "valor"), t = e["titulo"] as? String ?? ""
             switch e["tipo"] as? String ?? "" {
-            case "sin_ingreso": let m = vidaM > 0 ? emergencia / vidaM : 0; return Estres(titulo: t, txt: llenar(ui("esSin"), ["v": Plata.texto(emergencia), "m": N1(m)]), estado: m >= 3 ? .ok : m >= 1 ? .medio : .bajo)
+            case "sin_ingreso": let m = vidaM > 0 ? emergencia / vidaM : 0; let caja = r.libreCaja > 0 && vidaM > 0 ? " " + llenar(ui("esSinCaja"), ["v": Plata.texto(r.libreCaja), "m": N1((emergencia + r.libreCaja) / vidaM)]) : ""; return Estres(titulo: t, txt: llenar(ui("esSin"), ["v": Plata.texto(emergencia), "m": N1(m)]) + caja, estado: m >= 3 ? .ok : m >= 1 ? .medio : .bajo)
             case "baja_ingreso": let f = (1 - x / 100) * ingM - vidaM - construyeM
                 return Estres(titulo: t, txt: f >= 0 ? llenar(ui("esBajaOk"), ["v": Plata.texto(f)]) : llenar(ui("esBajaMal"), ["v": Plata.texto(-f)]), estado: f >= 0 ? .ok : (1 - x / 100) * ingM - vidaM >= 0 ? .medio : .bajo)
             case "sube_gasto": let f = ingM - vidaM * (1 + x / 100) - construyeM

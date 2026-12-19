@@ -332,7 +332,7 @@ object InformeFinanciero {
             var h = "<h3 class=\"sub-h\">${esc(m("isfLibT").replace("{n}", "$isfV").replace("{b}", banda))}</h3>" +
                 "<p class=\"isf-f\">${esc(Ambito.txt(ctx, m("isfLibF")).replace("{p}", plata(Math.round(r.ingPrudente).toDouble())))}${if (validos.size < 10) " " + esc(m("isfLibParcial").replace("{n}", "${validos.size}")) else ""}</p>" +
                 tabla(listOf(tx.ej("colInd"), m("colFormula"), m("colValor"), m("colSem"), tx.ej("colPts")),
-                    r.indLibro.map { x -> tr(listOf(esc(m("i_${x.k}")), "<small>${esc(m("f_${x.k}"))}<br>${esc(m("c_${x.k}").replace("{u}", n2(IndLibro.USURA_EA)))}</small>",
+                    r.indLibro.map { x -> tr(listOf(esc(m("i_${x.k}")), "<small class=\"fx\">${esc(m("f_${x.k}"))}<br>${esc(m("c_${x.k}").replace("{u}", n2(IndLibro.USURA_EA)))}</small>",
                         esc(valorLibro(ctx, x, pct)), sem(x.color), if (x.color != null) "${x.pts}" else "—")) } + tr(listOf(esc(tx.ej("tuIndice")), "", "", esc(banda), "$isfV"), "total"))
             // Los diez signos vitales en gráfica (como en la pantalla): cada barra es el camino al verde; la línea, el inicio del amarillo
             h += "<h3 class=\"sub-h\">${esc(m("grafInfT"))}</h3><p class=\"isf-f\">${esc(m("grafD"))}</p><div class=\"ind-graf\">" +
@@ -580,6 +580,8 @@ object InformeFinanciero {
             ns.forEach { n ->
                 val c = Negocio.cifras(meses.flatMap { Negocio.movs(libro.respuestas, n.id, it) }); val b = Negocio.bal(libro.respuestas, n.id)
                 val act = b.a.sumOf { it.m }; val pas = b.p.sumOf { it.m }; val margen = if (c.ven > 0) c.util / c.ven else null
+                if (c.ven == 0.0 && c.cos == 0.0 && c.gas == 0.0 && c.inv == 0.0 && c.pag == 0.0 && act == 0.0 && pas == 0.0) {   // sin movimientos: una línea, no una tabla en ceros
+                    sb.append("<div class=\"neg-c\"><h3>${esc(n.n)}</h3>${n.g?.takeIf { it.isNotBlank() }?.let { "<small>${esc(it)}</small>" } ?: ""}<p class=\"rc-ayuda\" style=\"margin:6px 0 0\">${esc(tx.t("negSinMovs"))}</p></div>"); return@forEach }
                 sb.append("<div class=\"neg-c\"><h3>${esc(n.n)}</h3>${n.g?.takeIf { it.isNotBlank() }?.let { "<small>${esc(it)}</small>" } ?: ""}<div class=\"kpis\">")
                 sb.append("<div class=\"kpi\"><span>${esc(tx.t("ventas"))}</span><b>${plata(c.ven)}</b></div><div class=\"kpi\"><span>${esc(tx.t("utilBruta"))}</span><b>${plata(c.bruta)}</b></div>")
                 sb.append("<div class=\"kpi\"><span>${esc(tx.t("utilOper"))}</span><b>${neg(c.util)}</b></div><div class=\"kpi\"><span>${esc(tx.t("margen"))}</span><b>${margen?.let { "${Math.round(it * 100)} %" } ?: "—"}</b></div></div>")

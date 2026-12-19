@@ -183,7 +183,8 @@ object Cuentas {
     fun formato(v: Double, moneda: String, locale: Locale = Locale.getDefault()): String {
         val f = java.text.NumberFormat.getCurrencyInstance(locale)
         runCatching { f.currency = Currency.getInstance(moneda) }
-        val entero = kotlin.math.abs(v % 1.0) < 0.005
+        // Las monedas sin centavos (peso colombiano, chileno, yen…) siempre sin decimales, igual que el iPhone
+        val entero = kotlin.math.abs(v % 1.0) < 0.005 || moneda in setOf("COP", "CLP", "PYG", "JPY", "KRW", "VES")
         f.minimumFractionDigits = if (entero) 0 else 2
         f.maximumFractionDigits = if (entero) 0 else 2
         return f.format(v)

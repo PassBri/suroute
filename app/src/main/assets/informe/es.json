@@ -159,12 +159,12 @@
 "cuota": "Cuota",
 "cuotas": "Cuotas",
 "kDeN": "{k} de {n}",
-"libreEn": "Libre en",
+"libreEn": "Libre con tu plan",
 "estado": "Estado",
 "pagada": "Pagada",
 "sinFecha": "Sin fecha",
 "hasPagado": "Has pagado {t}: {c} a capital y {i} a intereses.",
-"faltan": " Faltan {n} cuotas (terminas en {f}).",
+"faltan": " Faltan {n} cuotas: sin abonos extra terminas en {f}.",
 "patrimonio": "Activos, pasivos y patrimonio",
 "activos": "Activos",
 "pasivos": "Pasivos",
@@ -729,9 +729,10 @@
 "cProm": "Promedio",
 "cCambio": "Cambio",
 "cMeses": "Mes a mes",
-"masCats": "Y {n} categorías más pequeñas.",
+"masCats": "Categorías pequeñas que no salen aquí: {n}.",
 "franja": "El año en una franja",
 "franjaAyuda": "Cada barra es un mes: su largo es lo que gastaste y sus colores, en qué.",
 "otras": "Otras"
-}
+},
+"negSinMovs": "Sin movimientos de este negocio en el periodo. Anota sus ventas y costos en Mi negocio para ver aquí su utilidad y su flujo de caja."
 }

@@ -455,7 +455,7 @@ fun montanaInformeHtml(ctx: android.content.Context, libro: Libro, meses: List<S
     svg = svg.replace("{{aria}}", esc(ctx.getString(R.string.bo_pdf_aria)))
     listOf(Tipo.GEN, Tipo.INV, Tipo.AHO, Tipo.GAS, Tipo.ING).forEach { t -> val k = t.codigo
         svg = svg.replace("{{c_$k}}", col[t]!!).replace("{{n_$k}}", esc(nombreTipoTxt(t))).replace("{{v_$k}}", esc(plata(total(t))))
-            .replace("{{p_$k}}", esc(if (t == Tipo.ING) ctx.getString(R.string.bo_pdf_base) else if (s.ing > 0) ctx.getString(R.string.bo_pdf_pct, Math.round(total(t) / s.ing * 100).toInt()) else "")) }
+            .replace("{{p_$k}}", esc(if (t == Tipo.ING) ctx.getString(R.string.bo_pdf_base) else if (s.ing > 0) ctx.getString(R.string.bo_pdf_pct, numPctCorto(total(t) / s.ing)) else "")) }
     // Una sola tabla, en el orden de la montaña (de la base a la cumbre): cada bolso con su total y debajo sus bolsillos
     fun deIng(v: Double) = if (s.ing > 0) "${Math.round(v / s.ing * 100)} %" else ""
     val bloques = StringBuilder()
@@ -560,3 +560,7 @@ private fun BaseCero(s: Cuentas.Suma, libro: Libro, plata: (Double) -> String) {
             style = MaterialTheme.typography.bodyMedium)
     }
 }
+
+/** El número de un porcentaje (sin el signo): bajo el 1 % con un decimal («0,2»), así un monto real no aparece como «0 %». */
+internal fun numPctCorto(f: Double): String { val x = f * 100
+    return if (x != 0.0 && kotlin.math.abs(x) < 1) java.text.NumberFormat.getNumberInstance().apply { maximumFractionDigits = 1 }.format(x) else "${Math.round(x)}" }

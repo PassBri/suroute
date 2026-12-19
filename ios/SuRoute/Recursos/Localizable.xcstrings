@@ -61684,73 +61684,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld%% مما يدخل"
+      "value": "%1$@%% مما يدخل"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld %% der Einnahmen"
+      "value": "%1$@ %% der Einnahmen"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld %% of what comes in"
+      "value": "%1$@ %% of what comes in"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld %% de lo que entra"
+      "value": "%1$@ %% de lo que entra"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld %% de ce qui rentre"
+      "value": "%1$@ %% de ce qui rentre"
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "आय का %1$ld%%"
+      "value": "आय का %1$@%%"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld %% di ciò che entra"
+      "value": "%1$@ %% di ciò che entra"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "収入の %1$ld%%"
+      "value": "収入の %1$@%%"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "들어오는 돈의 %1$ld%%"
+      "value": "들어오는 돈의 %1$@%%"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld %% do que entra"
+      "value": "%1$@ %% do que entra"
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "%1$ld %% от поступлений"
+      "value": "%1$@ %% от поступлений"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "占收入的 %1$ld%%"
+      "value": "占收入的 %1$@%%"
      }
     }
    }
@@ -319784,73 +319784,73 @@
     "ar": {
      "stringUnit": {
       "state": "translated",
-      "value": "و%1$ld فئات أصغر."
+      "value": "فئات صغيرة لا تظهر هنا: %1$ld."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Und %1$ld kleinere Kategorien."
+      "value": "Kleine Kategorien, die hier fehlen: %1$ld."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "And %1$ld smaller categories."
+      "value": "Small categories not shown here: %1$ld."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Y %1$ld categorías más pequeñas."
+      "value": "Categorías pequeñas que no salen aquí: %1$ld."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Et %1$ld catégories plus petites."
+      "value": "Petites catégories non affichées ici : %1$ld."
      }
     },
     "hi": {
      "stringUnit": {
       "state": "translated",
-      "value": "और %1$ld छोटी श्रेणियाँ।"
+      "value": "छोटी श्रेणियाँ जो यहाँ नहीं दिखतीं: %1$ld।"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "E altre %1$ld categorie più piccole."
+      "value": "Categorie piccole non mostrate qui: %1$ld."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "ほかに小さなカテゴリーが%1$ld件。"
+      "value": "ここに表示されていない小さなカテゴリー：%1$ld。"
      }
     },
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "그 밖의 작은 항목 %1$ld개."
+      "value": "여기 표시되지 않은 작은 항목: %1$ld."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "E mais %1$ld categorias menores."
+      "value": "Categorias pequenas que não aparecem aqui: %1$ld."
      }
     },
     "ru": {
      "stringUnit": {
       "state": "translated",
-      "value": "И ещё %1$ld небольших категорий."
+      "value": "Небольшие категории, не показанные здесь: %1$ld."
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "还有 %1$ld 个较小的类别。"
+      "value": "此处未显示的小类别：%1$ld。"
      }
     }
    }

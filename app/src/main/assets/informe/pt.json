@@ -159,12 +159,12 @@
 "cuota": "Parcela",
 "cuotas": "Parcelas",
 "kDeN": "{k} de {n}",
-"libreEn": "Livre em",
+"libreEn": "Livre com o seu plano",
 "estado": "Estado",
 "pagada": "Quitada",
 "sinFecha": "Sem data",
 "hasPagado": "Você já pagou {t}: {c} de capital e {i} de juros.",
-"faltan": " Faltam {n} parcelas (termina em {f}).",
+"faltan": " Faltam {n} parcelas: sem pagamentos extras você termina em {f}.",
 "patrimonio": "Ativos, passivos e patrimônio",
 "activos": "Ativos",
 "pasivos": "Passivos",
@@ -729,9 +729,10 @@
 "cProm": "Média",
 "cCambio": "Mudança",
 "cMeses": "Mês a mês",
-"masCats": "E mais {n} categorias menores.",
+"masCats": "Categorias pequenas que não aparecem aqui: {n}.",
 "franja": "O ano numa faixa",
 "franjaAyuda": "Cada barra é um mês: o comprimento é o que você gastou e as cores, em quê.",
 "otras": "Outras"
-}
+},
+"negSinMovs": "Sem movimentos deste negócio no período. Anote as vendas e os custos em Meu negócio para ver aqui o lucro e o fluxo de caixa."
 }

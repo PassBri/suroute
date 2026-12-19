@@ -3653,7 +3653,7 @@
     <string name="pp_meta_falta">Il tuo obiettivo del %1$d %% è %2$s. Mancano %3$s.</string>
     <string name="pp_meta_ok">Il tuo obiettivo del %1$d %% è %2$s: raggiunto!</string>
     <string name="pp_tu_meta">Il tuo obiettivo</string>
-    <string name="bo_pdf_pct">%1$d %% di ciò che entra</string>
+    <string name="bo_pdf_pct">%1$s %% di ciò che entra</string>
     <string name="bo_pdf_base">la base di tutto</string>
     <string name="bo_pdf_aria">La tua montagna finanziaria: dalla base, Entrate, alla vetta, Donare</string>
     <string name="inf_parte">Parte %1$d</string>
@@ -4918,7 +4918,7 @@
     <string name="rc_anio">%1$s nell’anno</string>
     <string name="rc_igual">come la tua media</string>
     <string name="rc_lista_y">%1$s e %2$s</string>
-    <string name="rc_mas_cats">E altre %1$d categorie più piccole.</string>
+    <string name="rc_mas_cats">Categorie piccole non mostrate qui: %1$d.</string>
     <string name="rc_franja">L’anno in una striscia</string>
     <string name="rc_franja_ayuda">Ogni barra è un mese: la sua lunghezza è quanto hai speso e i suoi colori, in cosa. Tocca un mese per aprirlo.</string>
     <string name="rc_otras">Altre</string>

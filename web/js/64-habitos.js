@@ -173,5 +173,5 @@ function topesMesMapa(meses) {
 }
 window.topesMesHoja = (meses, titulo) => { const t = topesMesMapa(meses); return t ? hoja(`<div class="cab-lista-btn"><h3 style="margin:0">${titulo}</h3><button type="button" class="btn mini" data-acc="bolAjustar">${ic("grafica")} Ajustar mis gastos</button></div>${t}`) : ""; };
 window.cssTopesMes = `.tm-t{width:100%;border-collapse:collapse;font-size:9px;font-variant-numeric:tabular-nums}.tm-t th,.tm-t td{padding:4px 2px;border-bottom:1px solid #EEF1F2;white-space:nowrap}
-  .tm-t thead th{color:#5A666B;font-weight:600;border-bottom:1px solid #DCE2E4}.tm-t th{text-align:left}.tm-t tbody th{font-weight:500}.tm-t .n{text-align:right}.tm-t td.mal{color:#B3261E;font-weight:600}.tm-t td.bien{color:#2E7D52}.tm-t td.suave{color:#8A9498}
+  .tm-t thead th{color:#5A666B;font-weight:600;border-bottom:1px solid #DCE2E4}.tm-t th{text-align:left}.tm-t tbody th{font-weight:500;white-space:normal;min-width:70px;max-width:110px}.tm-t .n{text-align:right}.tm-t td.mal{color:#B3261E;font-weight:600}.tm-t td.bien{color:#2E7D52}.tm-t td.suave{color:#8A9498}
   .tm-t tfoot th,.tm-t tfoot td{border-top:1px solid #CFC6B4;border-bottom:0;font-weight:600;padding-top:6px}.tm-pdf{break-inside:avoid}`;

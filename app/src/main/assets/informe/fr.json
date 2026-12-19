@@ -159,12 +159,12 @@
 "cuota": "Mensualité",
 "cuotas": "Échéances",
 "kDeN": "{k} sur {n}",
-"libreEn": "Libre en",
+"libreEn": "Libéré avec votre plan",
 "estado": "État",
 "pagada": "Soldée",
 "sinFecha": "Sans date",
 "hasPagado": "Vous avez payé {t} : {c} de capital et {i} d'intérêts.",
-"faltan": " Il reste {n} échéances (fin en {f}).",
+"faltan": " Il reste {n} échéances : sans versements supplémentaires, vous terminez en {f}.",
 "patrimonio": "Actifs, passifs et patrimoine",
 "activos": "Actifs",
 "pasivos": "Passifs",
@@ -729,9 +729,10 @@
 "cProm": "Moyenne",
 "cCambio": "Écart",
 "cMeses": "Mois par mois",
-"masCats": "Et {n} catégories plus petites.",
+"masCats": "Petites catégories non affichées ici : {n}.",
 "franja": "L’année en une bande",
 "franjaAyuda": "Chaque barre est un mois : sa longueur est ce que vous avez dépensé et ses couleurs, en quoi.",
 "otras": "Autres"
-}
+},
+"negSinMovs": "Aucun mouvement pour cette activité sur la période. Notez ses ventes et ses coûts dans Mon entreprise pour voir ici son bénéfice et sa trésorerie."
 }

@@ -125,7 +125,9 @@ object DiagnosticoFin {
         // El anillo del diagnóstico es el de la rúbrica (coincide con cada «Estás aquí»); el Índice SuRoute va aparte
         val s = r.suma; val isf = r.rubrica ?: r.isf ?: return null; if (s.n == 0 || s.ing <= 0) return null
         val n = r.meses.coerceAtLeast(1).toDouble(); fun M(v: Double) = v / n
-        fun P(v: Double?) = "${((v ?: 0.0) * 100).roundToInt()} %"
+        // Bajo el 1 % se muestra un decimal (0,2 %): así «das el 0 %» no contradice el monto que sí das
+        fun P(v: Double?): String { val x = (v ?: 0.0) * 100
+            return if (x != 0.0 && kotlin.math.abs(x) < 1) java.text.NumberFormat.getNumberInstance().apply { maximumFractionDigits = 1 }.format(x) + " %" else "${x.roundToInt()} %" }
         fun N1(v: Double) = if (abs(v - v.roundToInt()) < 0.05) "${v.roundToInt()}" else String.format(java.util.Locale.getDefault(), "%.1f", v)
         fun ind(k: String) = r.indicadores.firstOrNull { it.clave == k }?.valor
         val ingM = M(s.ing); val gasM = M(s.gas); val ahoM = M(s.aho); val invM = M(s.inv); val genM = M(s.gen); val construyeM = ahoM + invM
@@ -194,7 +196,7 @@ object DiagnosticoFin {
                 else tx.ui("deberSin"),
             "crecer" to llenar(tx.ui("crecer"), mapOf("neto" to plata(r.neto), "anios" to N1(netoIng ?: 0.0), "pasivos" to P(pasivos), "libertad" to P(minOf(1.0, libertad ?: 0.0)))) + " " +
                 (if (metas.isNotEmpty()) llenar(tx.ui("crecerMetas"), mapOf("n" to "${metas.size}", "ok" to "$metasBien")) else tx.ui("crecerSinMetas")),
-            "dar" to (if (s.gen > 0) llenar(tx.ui("dar"), mapOf("p" to P(s.gen / s.ing), "m" to plata(Math.round(genM).toDouble()))) + " " + tx.ui(if ((flujo ?: 0.0) < 0) "darDeficit" else "darBien")
+            "dar" to (if (s.gen > 0) llenar(tx.ui("dar"), mapOf("p" to P(s.gen / s.ing), "m" to plata(Math.round(genM).toDouble()))) + " " + tx.ui(if ((flujo ?: 0.0) < 0) "darDeficit" else if (s.gen / s.ing < 0.01) "darPoco" else "darBien")
                 else tx.ui("darNo")),
         )
         val niveles = tx.lista("niveles"); val plural = tx.lista("nivelesPlural")
@@ -296,7 +298,7 @@ object DiagnosticoFin {
         val estres = tx.arr("estres").map { it.jsonObject }.filter { it.bool("activo") != false && (it.str("tipo") != "sube_tasa" || vivas.isNotEmpty()) }.map { e ->
             val v = e.num("valor"); val t = e.str("titulo")
             when (e.str("tipo")) {
-                "sin_ingreso" -> { val m = if (vidaM > 0) emergencia / vidaM else 0.0; Estres(t, llenar(tx.ui("esSin"), mapOf("v" to plata(emergencia), "m" to N1(m))), if (m >= 3) Salud.Estado.OK else if (m >= 1) Salud.Estado.MEDIO else Salud.Estado.BAJO) }
+                "sin_ingreso" -> { val m = if (vidaM > 0) emergencia / vidaM else 0.0; Estres(t, llenar(tx.ui("esSin"), mapOf("v" to plata(emergencia), "m" to N1(m))) + (if (r.libreCaja > 0 && vidaM > 0) " " + llenar(tx.ui("esSinCaja"), mapOf("v" to plata(r.libreCaja), "m" to N1((emergencia + r.libreCaja) / vidaM))) else ""), if (m >= 3) Salud.Estado.OK else if (m >= 1) Salud.Estado.MEDIO else Salud.Estado.BAJO) }
                 "baja_ingreso" -> { val f = (1 - v / 100) * ingM - vidaM - construyeM; Estres(t, if (f >= 0) llenar(tx.ui("esBajaOk"), mapOf("v" to plata(f))) else llenar(tx.ui("esBajaMal"), mapOf("v" to plata(-f))),
                     if (f >= 0) Salud.Estado.OK else if ((1 - v / 100) * ingM - vidaM >= 0) Salud.Estado.MEDIO else Salud.Estado.BAJO) }
                 "sube_gasto" -> { val f = ingM - vidaM * (1 + v / 100) - construyeM; Estres(t, if (f >= 0) llenar(tx.ui("esSubeOk"), mapOf("v" to plata(f))) else llenar(tx.ui("esSubeMal"), mapOf("v" to plata(-f))), if (f >= 0) Salud.Estado.OK else Salud.Estado.BAJO) }

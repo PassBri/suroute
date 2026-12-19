@@ -159,12 +159,12 @@
 "cuota": "Payment",
 "cuotas": "Installments",
 "kDeN": "{k} of {n}",
-"libreEn": "Free in",
+"libreEn": "Debt-free with your plan",
 "estado": "Status",
 "pagada": "Paid off",
 "sinFecha": "No date",
 "hasPagado": "You've paid {t}: {c} to principal and {i} to interest.",
-"faltan": " {n} installments left (you finish in {f}).",
+"faltan": " {n} payments left: without extra payments you finish in {f}.",
 "patrimonio": "Assets, liabilities and net worth",
 "activos": "Assets",
 "pasivos": "Liabilities",
@@ -729,9 +729,10 @@
 "cProm": "Average",
 "cCambio": "Change",
 "cMeses": "Month by month",
-"masCats": "And {n} smaller categories.",
+"masCats": "Small categories not shown here: {n}.",
 "franja": "The year in one strip",
 "franjaAyuda": "Each bar is a month: its length is what you spent and its colors show on what.",
 "otras": "Other"
-}
+},
+"negSinMovs": "No activity for this business in the period. Log its sales and costs in My business to see its profit and cash flow here."
 }

@@ -159,12 +159,12 @@
 "cuota": "Rata",
 "cuotas": "Rate",
 "kDeN": "{k} di {n}",
-"libreEn": "Libero a",
+"libreEn": "Libero con il tuo piano",
 "estado": "Stato",
 "pagada": "Estinto",
 "sinFecha": "Senza data",
 "hasPagado": "Hai pagato {t}: {c} di capitale e {i} di interessi.",
-"faltan": " Mancano {n} rate (finisci a {f}).",
+"faltan": " Mancano {n} rate: senza versamenti extra finisci a {f}.",
 "patrimonio": "Attività, passività e patrimonio",
 "activos": "Attività",
 "pasivos": "Passività",
@@ -729,9 +729,10 @@
 "cProm": "Media",
 "cCambio": "Variazione",
 "cMeses": "Mese per mese",
-"masCats": "E altre {n} categorie più piccole.",
+"masCats": "Categorie piccole non mostrate qui: {n}.",
 "franja": "L’anno in una striscia",
 "franjaAyuda": "Ogni barra è un mese: la sua lunghezza è quanto hai speso e i suoi colori, in cosa.",
 "otras": "Altre"
-}
+},
+"negSinMovs": "Nessun movimento di questa attività nel periodo. Annota vendite e costi in La mia attività per vedere qui l’utile e il flusso di cassa."
 }
