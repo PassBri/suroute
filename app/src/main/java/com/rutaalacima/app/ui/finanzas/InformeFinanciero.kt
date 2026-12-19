@@ -74,9 +74,9 @@ import kotlin.math.min
  */
 object InformeFinanciero {
     /** Las partes del informe y sus capítulos, en el orden en que se leen (igual que la web y el iPhone). */
-    val PARTES = listOf(listOf("resumen", "balance", "meses", "grafica", "recortes", "dias", "montana"), listOf("salud", "diagnostico"),
+    val PARTES = listOf(listOf("resumen", "balance", "meses", "grafica", "recortes", "dias", "montana"), listOf("salud", "indicadores", "diagnostico"),
         listOf("patrimonio", "deudas", "fijos", "negocio"), listOf("habitos", "plan", "metas", "hitos"))
-    val SECCIONES = PARTES.flatten() - "plan"   // el plan sale del análisis (se elige con «diagnostico»); el resumen ejecutivo es un PDF aparte
+    val SECCIONES = PARTES.flatten() - "plan" - "indicadores"   // el plan sale del análisis (se elige con «diagnostico»); el resumen ejecutivo es un PDF aparte
     private val IDIOMAS = setOf("es", "en", "pt", "fr", "de", "it", "zh", "ja", "ko", "ar", "hi", "ru")
     private const val PREFS = "informe_fin"
 
@@ -172,7 +172,7 @@ object InformeFinanciero {
         if (cats.size > 12) h.append("<p class=\"rc-ayuda\">${esc(tx.rc("masCats", "n" to cats.size - 12))}</p>")
         val top = cats.take(7).map { it.k }; fun idx(k: String) = top.indexOf(k).let { if (it < 0) 7 else it }
         val maxMes = max(1.0, mm.maxOf { it.total }); val variosAnios = meses.map { it.take(4) }.distinct().size > 1
-        h.append("<h3 class=\"sub-h\">${esc(tx.rc("franja"))}</h3><p class=\"rc-ayuda\">${esc(tx.rc("franjaAyuda"))}</p><div class=\"rc-fr\">")
+        h.append("<div class=\"rc-anio\"><h3 class=\"sub-h\">${esc(tx.rc("franja"))}</h3><p class=\"rc-ayuda\">${esc(tx.rc("franjaAyuda"))}</p><div class=\"rc-fr\">")
         mm.forEach { x ->
             h.append("<div class=\"rc-m${if (x.ym == foco.ym) " f" else ""}\"><span>${esc(mesCorto(x.ym))}${if (variosAnios) " " + x.ym.substring(2, 4) else ""}</span><span class=\"rc-b\">")
             if (x.total > 0) h.append("<span style=\"width:${"%.1f".format(Locale.US, max(4.0, x.total / maxMes * 100))}%\">" +
@@ -182,7 +182,7 @@ object InformeFinanciero {
         h.append("</div><div class=\"leyenda rc-ley\">")
         cats.take(7).forEachIndexed { i, c -> h.append("<span><i style=\"background:${RC_COLORES[i]}\"></i>${esc(c.n)}</span>") }
         if (cats.size > 7) h.append("<span><i style=\"background:${RC_COLORES[7]}\"></i>${esc(tx.rc("otras"))}</span>")
-        return h.append("</div>").toString()
+        return h.append("</div></div>").toString()
     }
 
     private fun corto(v: Double): String {
@@ -281,7 +281,7 @@ object InformeFinanciero {
     }.getOrDefault("")
 
     /** La versión esencial (unas 8 páginas): lo que se lee y se usa, sin repetir lo mismo en varias secciones (igual que la web y el iPhone). */
-    val SEC_ESENCIAL = setOf("resumen", "meses", "recortes", "patrimonio", "deudas", "plan")
+    val SEC_ESENCIAL = setOf("resumen", "meses", "recortes", "indicadores", "patrimonio", "deudas", "plan")
     fun html(ctx: Context, libro: Libro, anio: Int?, secs: Set<String>, titular: String = "", elegidos: List<String>? = null, resumen: Boolean = false, esencial: Boolean = false): String {
         val tx = textos(ctx); val si = { k: String -> if (esencial) k in SEC_ESENCIAL else k in secs }
         val plata: (Double) -> String = { Cuentas.formato(it, libro.moneda) }
@@ -337,6 +337,7 @@ object InformeFinanciero {
                     r.indLibro.map { x -> tr(listOf(esc(m("i_${x.k}")), "<small class=\"fx\">${esc(m("f_${x.k}"))}<br>${esc(m("c_${x.k}").replace("{u}", n2(IndLibro.USURA_EA)))}</small>",
                         esc(valorLibro(ctx, x, pct)), sem(x.color), if (x.color != null) "${x.pts}" else "—")) } + tr(listOf(esc(tx.ej("tuIndice")), "", "", esc(banda), "$isfV"), "total"))
             // Los diez signos vitales en gráfica (como en la pantalla): cada barra es el camino al verde; la línea, el inicio del amarillo
+            h += "<!--isf-fin-->"
             h += "<h3 class=\"sub-h\">${esc(m("grafInfT"))}</h3><p class=\"isf-f\">${esc(m("grafD"))}</p><div class=\"ind-graf\">" +
                 r.indLibro.mapIndexed { i, x ->
                     val camino = Math.round(x.cont * 100)
@@ -601,11 +602,17 @@ object InformeFinanciero {
             val dx = dtx?.let { diagnosticoDe(ctx, it, r, libro, anio, plata) }
             if (dtx != null && dx != null) {
                 // La lectura va aquí; lo que cuestan las deudas, el plan con los compromisos y el glosario van a sus capítulos
-                sb.append("<div class=\"dx-salto\"></div>").append(h2(tx.t("analisis"))).append(diagnosticoHtml(ctx, dtx, dx, r, plata, listOf("salud", "salud2")))
+                sb.append("<div class=\"dx-salto\"></div>").append(h2(tx.t("analisis"))).append(diagnosticoHtml(ctx, dtx, dx, r, plata, listOf("salud", "rubrica", "saludB", "salud2")))
                 trozos["deudas"]?.let { if (it.isNotBlank()) it.append(diagnosticoHtml(ctx, dtx, dx, r, plata, listOf("deudas"))) }
                 diagnosticoHtml(ctx, dtx, dx, r, plata, listOf("plan", "compromisos")).takeIf { it.isNotBlank() }?.let { trozos["plan"] = StringBuilder(h2(tx.t("planComp"))).append(it) }
                 diagnosticoHtml(ctx, dtx, dx, r, plata, listOf("glosario")).takeIf { it.isNotBlank() }?.let { trozos["anexo"] = StringBuilder(h2(tx.t("anexo"))).append(it) }
             }
+        }
+        // Esencial: los diez indicadores en una tabla y la rúbrica de las cinco dimensiones (sin repetirlos en gráficas y tarjetas)
+        if (esencial) {
+            val dtxI = textosDx(ctx); val dxI = dtxI?.let { diagnosticoDe(ctx, it, r, libro, anio, plata) }
+            val x = formulaIsf(dxI?.dims).substringBefore("<!--isf-fin-->") + (if (dtxI != null && dxI != null) diagnosticoHtml(ctx, dtxI, dxI, r, plata, listOf("rubrica")) else "")
+            if (x.isNotBlank()) trozos["indicadores"] = StringBuilder(h2(tx.t("indTit"))).append(x)
         }
         // Esencial: un solo plan. Las tres prioridades, en orden, y los compromisos para firmar
         if (esencial) trozos["plan"] = StringBuilder(h2(tx.t("planCorto"))).apply {
@@ -685,7 +692,7 @@ object InformeFinanciero {
         val frase = r.isf?.let { i -> (if (r.ascenso != null) mtx("isfFrase") else mtx("isfFraseSin")).replace("{i}", "$i").replace("{b}", mtx("b_${r.banda}").lowercase()).replace("{a}", "${r.ascenso ?: 0}") + " " } ?: ""
         sb.append("<div class=\"dx-resumen dx-resumen-sola\"><p>${esc(frase + d.resumen)}</p>" +
             (if (r.isf != null && r.rubrica != null) "<p class=\"dx-ayuda dx-dos-num\"><b>${esc(mtx("dosNumT"))}</b> ${esc(mtx("dosNum").replace("{i}", "${r.isf}").replace("{r}", "${r.rubrica}"))}</p>" else "") + "</div>")
-        sb.append("<$h>${u("hDims")}</$h><div class=\"dx-dims\">")
+        sb.append("⟦rubrica⟧<$h>${u("hDims")}</$h><div class=\"dx-dims\">")
         d.dims.forEach { x -> sb.append("<div class=\"dx-dim\"><div><b>${esc(x.t)}</b><span class=\"dx-nv dx-${niv[x.idx]}\">${esc(niveles[x.idx])}</span></div><div class=\"dx-riel\"><i class=\"dx-${niv[x.idx]}\" style=\"width:${x.p}%\"></i></div><small>${x.p} / 100</small></div>") }
         sb.append("</div><$h>${u("hRubrica")}</$h><p class=\"dx-ayuda\">${u("ayudaRubrica")}</p><div class=\"dx-rub\"><div class=\"dx-rub-f dx-rub-cab\"><span></span>")
         listOf("80–100", "60–79", "40–59", "0–39").forEachIndexed { i, rg -> sb.append("<span>${esc(niveles[i])}<small>$rg</small></span>") }
@@ -693,7 +700,7 @@ object InformeFinanciero {
         d.dims.forEach { x -> sb.append("<div class=\"dx-rub-f\"><span><b>${esc(x.t)}</b><small>${esc(x.q)}</small><em>${x.p} / 100</em></span>")
             x.desc.forEachIndexed { i, t -> sb.append("<span class=\"${if (i == x.idx) "aqui dx-${niv[i]}" else ""}\">${esc(t)}${if (i == x.idx) "<i>${u("estasAqui")}</i>" else ""}</span>") }
             sb.append("</div>") }
-        sb.append("</div><$h>${u("hEtapa")}</$h><p class=\"dx-ayuda\">${u("ayudaEtapa")}</p><ol class=\"dx-etapas\">")
+        sb.append("</div>⟦saludB⟧<$h>${u("hEtapa")}</$h><p class=\"dx-ayuda\">${u("ayudaEtapa")}</p><ol class=\"dx-etapas\">")
         d.etapas.forEachIndexed { i, e -> sb.append("<li class=\"${if (e.hecha) "hecha" else ""}${if (e.ahora) " ahora" else ""}\"><span>${if (e.hecha) "✓" else "${i + 1}"}</span><div><b>${esc(e.t)}</b><small>${esc(e.a)}</small></div>${if (e.ahora) "<em>${u("estasAqui")}</em>" else ""}</li>") }
         sb.append("</ol><$h>${u("hPorDim")}</$h>")
         d.porDim.forEach { (t, x) -> sb.append("<div class=\"dx-par\"><b>${esc(t)}.</b> ${esc(x)}</div>") }

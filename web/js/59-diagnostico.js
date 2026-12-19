@@ -326,7 +326,7 @@
   /* El análisis se arma por tramos: en la pantalla van todos seguidos; en el PDF cada tramo va al capítulo que le toca
    * (salud: lectura del estado · deudas: lo que cuestan · plan y compromisos: hacia dónde vas · glosario: anexo al final).
    * «dinero» y «metas» ya están en sus capítulos del informe, así que el PDF no los repite. */
-  const TRAMOS_DX = ["salud", "dinero", "salud2", "deudas", "metas", "plan", "compromisos", "glosario"];
+  const TRAMOS_DX = ["salud", "rubrica", "saludB", "dinero", "salud2", "deudas", "metas", "plan", "compromisos", "glosario"];
   window.diagnosticoHtml = (pref = "", { pdf = false, tramos = null } = {}) => {
     const d = diagnostico(pref); if (!d) return "";
     const chip = idx => `<span class="dx-nv dx-${NIVELES[idx][0]}">${NIVELES[idx][1]}</span>`;
@@ -344,8 +344,10 @@
     const full = `⟦salud⟧
       <div class="dx-resumen dx-resumen-sola"><p>${d.r.isf != null ? `Tu Índice de Salud Financiera SuRoute es <b>${d.r.isf} de 100 (${esc(d.r.nivel[0].toLowerCase())})</b>${d.r.ascenso != null ? ` y tu Índice de Ascenso, <b>${d.r.ascenso} %</b> del camino al verde` : ""}. ` : ""}${d.resumen}</p>
         ${d.r.isf != null && d.r.rubrica != null ? `<p class="dx-ayuda dx-dos-num"><b>¿Por qué dos números?</b> Tu Índice SuRoute (${d.r.isf}) mide tus diez signos vitales contra las metas del libro Cima financiera. Tu rúbrica (${d.r.rubrica}) ubica cada una de tus cinco dimensiones en un nivel para armar tu plan. Miden cosas distintas; por eso pueden no coincidir.</p>` : ""}</div>
+⟦rubrica⟧
       <${h}>Tus cinco dimensiones</${h}>${barras}
       <${h}>Rúbrica de evaluación</${h}><p class="dx-ayuda">Cada fila es una dimensión de tus finanzas y cada columna un nivel. La casilla marcada es donde estás hoy según tus datos.</p>${rubrica}
+⟦saludB⟧
       <${h}>Tu etapa del ascenso</${h}><p class="dx-ayuda">Ocho campamentos en orden. Se sube uno a la vez: saltarse uno suele hacer resbalar.</p>${etapas}
       <${h}>Diagnóstico por dimensión</${h}>${d.dims.map(x => `<div class="dx-par"><b>${x.t}${x.idx != null ? " · " + NIVELES[x.idx][1] : ""}.</b> ${d.txt[x.k]}</div>`).join("")}
       <div class="dx-dos">${lista("Lo que va bien", d.fortalezas, "ok")}${lista("Alertas", d.alertas, "bajo")}</div>

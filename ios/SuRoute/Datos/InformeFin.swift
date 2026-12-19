@@ -7,9 +7,9 @@ import WebKit
 @MainActor
 enum InformeFin {
     /// Las partes del informe y sus capítulos, en el orden en que se leen (igual que la web y Android).
-    static let partes = [["resumen", "balance", "meses", "grafica", "recortes", "dias", "montana"], ["salud", "diagnostico"], ["patrimonio", "deudas", "fijos", "negocio"], ["habitos", "plan", "metas", "hitos"]]
+    static let partes = [["resumen", "balance", "meses", "grafica", "recortes", "dias", "montana"], ["salud", "indicadores", "diagnostico"], ["patrimonio", "deudas", "fijos", "negocio"], ["habitos", "plan", "metas", "hitos"]]
     /// El resumen ejecutivo va antes de las partes; el plan sale del análisis (se elige con «diagnostico»).
-    static let secciones = partes.flatMap { $0 }.filter { $0 != "plan" }   // el resumen ejecutivo es un PDF aparte
+    static let secciones = partes.flatMap { $0 }.filter { $0 != "plan" && $0 != "indicadores" }   // el resumen ejecutivo es un PDF aparte
     private static let claveSecs = "informe_fin_secs", claveVistas = "informe_fin_vistas"
     static var elegidas: Set<String> {
         get { let v = (UserDefaults.standard.string(forKey: claveSecs) ?? "").split(separator: ",").map(String.init).filter { secciones.contains($0) }
@@ -137,7 +137,7 @@ enum InformeFin {
 
     // MARK: HTML
     /// La versión esencial (unas 8 páginas): lo que se lee y se usa, sin repetir lo mismo en varias secciones (igual que la web y Android).
-    static let secEsencial: Set<String> = ["resumen", "meses", "recortes", "patrimonio", "deudas", "plan"]
+    static let secEsencial: Set<String> = ["resumen", "meses", "recortes", "indicadores", "patrimonio", "deudas", "plan"]
     /// La versión elegida la última vez: la esencial por defecto.
     static var esencialElegida: Bool {
         get { UserDefaults.standard.string(forKey: "informe_fin_ver") != "completo" }
@@ -308,6 +308,7 @@ enum InformeFin {
                                                  esc(IndLibro.valor(i)), sem(i.color), i.color != nil ? "\(i.pts)" : "—"]) }
                         + [tr([esc(ej("tuIndice")), "", "", esc(banda), "\(isf)"], "total")])
             // Los diez signos vitales en gráfica (como en la pantalla): cada barra es el camino al verde; la línea, el inicio del amarillo
+            x += "<!--isf-fin-->"
             x += "<h3 class=\"sub-h\">\(esc(m("grafInfT")))</h3><p class=\"isf-f\">\(esc(m("grafD")))</p><div class=\"ind-graf\">"
             for (n, i) in r.indLibro.enumerated() {
                 let camino = Int((i.cont * 100).rounded())
@@ -452,12 +453,18 @@ enum InformeFin {
         var anexo = ""
         if si("diagnostico"), let d = DiagnosticoFin.de(r) {
             // La lectura va aquí; lo que cuestan las deudas, el plan con los compromisos y el glosario van a sus capítulos
-            s += "<div class=\"dx-salto\"></div>" + h2(t("analisis")) + diagnosticoHtml(d, r, ["salud", "salud2"])
+            s += "<div class=\"dx-salto\"></div>" + h2(t("analisis")) + diagnosticoHtml(d, r, ["salud", "rubrica", "saludB", "salud2"])
             if let dz = trozos["deudas"], !dz.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { trozos["deudas"] = dz + diagnosticoHtml(d, r, ["deudas"]) }
             let pl = diagnosticoHtml(d, r, ["plan", "compromisos"]); if !pl.isEmpty { trozos["plan"] = h2(t("planComp")) + pl }
             let gl = diagnosticoHtml(d, r, ["glosario"]); if !gl.isEmpty { anexo = h2(t("anexo")) + gl }
         }
         siguiente("")
+        // Esencial: los diez indicadores en una tabla y la rúbrica de las cinco dimensiones (sin repetirlos en gráficas y tarjetas)
+        if esencial {
+            var ind = formulaIsf().components(separatedBy: "<!--isf-fin-->").first ?? ""
+            if let d = DiagnosticoFin.de(r) { ind += diagnosticoHtml(d, r, ["rubrica"]) }
+            if !ind.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { trozos["indicadores"] = h2(t("indTit")) + ind }
+        }
         // Esencial: un solo plan. Las tres prioridades, en orden, y los compromisos para firmar
         if esencial {
             var pl = h2(t("planCorto"))
@@ -543,7 +550,7 @@ enum InformeFin {
         let h = "h3"; var s = "⟦salud⟧"   // por tramos, como la web: cada uno va a su capítulo del informe
         // Un solo número grande (el Índice SuRoute, en la portada); aquí se nombra y se explica por qué la rúbrica es otro
         s += "<div class=\"dx-resumen dx-resumen-sola\"><p>\(esc(SaludFin.fraseIsf(r) + d.resumen))</p>" + SaludFin.dosNumerosHtml(r) + "</div>"
-        s += "<\(h)>\(u("hDims"))</\(h)><div class=\"dx-dims\">"
+        s += "⟦rubrica⟧<\(h)>\(u("hDims"))</\(h)><div class=\"dx-dims\">"
         for x in d.dims { s += "<div class=\"dx-dim\"><div><b>\(esc(x.t))</b><span class=\"dx-nv dx-\(niv[x.idx])\">\(esc(nv(x.idx)))</span></div><div class=\"dx-riel\"><i class=\"dx-\(niv[x.idx])\" style=\"width:\(x.p)%\"></i></div><small>\(x.p) / 100</small></div>" }
         s += "</div><\(h)>\(u("hRubrica"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaRubrica"))</p><div class=\"dx-rub\"><div class=\"dx-rub-f dx-rub-cab\"><span></span>"
         for (i, rg) in ["80–100", "60–79", "40–59", "0–39"].enumerated() { s += "<span>\(esc(nv(i)))<small>\(rg)</small></span>" }
@@ -553,7 +560,7 @@ enum InformeFin {
             for (i, tx) in x.desc.enumerated() { s += "<span class=\"\(i == x.idx ? "aqui dx-\(niv[i])" : "")\">\(esc(tx))\(i == x.idx ? "<i>\(u("estasAqui"))</i>" : "")</span>" }
             s += "</div>"
         }
-        s += "</div><\(h)>\(u("hEtapa"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaEtapa"))</p><ol class=\"dx-etapas\">"
+        s += "</div>⟦saludB⟧<\(h)>\(u("hEtapa"))</\(h)><p class=\"dx-ayuda\">\(u("ayudaEtapa"))</p><ol class=\"dx-etapas\">"
         for (i, e) in d.etapas.enumerated() { s += "<li class=\"\(e.hecha ? "hecha" : "")\(e.ahora ? " ahora" : "")\"><span>\(e.hecha ? "✓" : "\(i + 1)")</span><div><b>\(esc(e.t))</b><small>\(esc(e.a))</small></div>\(e.ahora ? "<em>\(u("estasAqui"))</em>" : "")</li>" }
         s += "</ol><\(h)>\(u("hPorDim"))</\(h)>"
         for (t, x) in d.porDim { s += "<div class=\"dx-par\"><b>\(esc(t)).</b> \(esc(x))</div>" }
@@ -836,7 +843,7 @@ struct InformeVista: View {
         let top = cats.prefix(7).map(\.k)
         func idx(_ k: String) -> Int { top.firstIndex(of: k) ?? 7 }
         let maxMes = max(1, totales.max() ?? 0), variosAnios = Set(meses.map { $0.prefix(4) }).count > 1
-        h += "<h3 class=\"sub-h\">\(esc(rc("franja")))</h3><p class=\"rc-ayuda\">\(esc(rc("franjaAyuda")))</p><div class=\"rc-fr\">"
+        h += "<div class=\"rc-anio\"><h3 class=\"sub-h\">\(esc(rc("franja")))</h3><p class=\"rc-ayuda\">\(esc(rc("franjaAyuda")))</p><div class=\"rc-fr\">"
         for (i, ym) in meses.enumerated() {
             let t = totales[i], etiqueta = mesCorto(ym) + (variosAnios ? " " + String(ym.dropFirst(2).prefix(2)) : "")
             h += "<div class=\"rc-m\(ym == foco ? " f" : "")\"><span>\(esc(etiqueta))</span><span class=\"rc-b\">"
@@ -851,6 +858,6 @@ struct InformeVista: View {
         h += "</div><div class=\"leyenda rc-ley\">"
         for (i, c) in cats.prefix(7).enumerated() { h += "<span><i style=\"background:\(rcColores[i])\"></i>\(esc(c.n))</span>" }
         if cats.count > 7 { h += "<span><i style=\"background:\(rcColores[7])\"></i>\(esc(rc("otras")))</span>" }
-        return h + "</div>"
+        return h + "</div></div>"
     }
 }

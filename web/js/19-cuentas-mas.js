@@ -245,6 +245,7 @@ function indicesInforme(r, tabla, tr) {
     <p class="isf-f">Los diez indicadores del libro Cima financiera, con el ingreso prudente (${plata(Math.round(r.ingPrudente))} al mes: el piso de lo que entra). Cada uno en verde vale 10 puntos; en amarillo, 5; en rojo, 0. Bandas: verde de 70 a 100 (${ambT("hogar sano")}), amarillo de 40 a 65 (alerta) y rojo de 0 a 35 (alarma). Regla de las tres alarmas: si el margen, el costo de la deuda o la cobertura de emergencia están en rojo, el Índice no se lee en verde.${ok.length < 10 ? ` En este periodo se pudieron medir ${ok.length} de 10; el total se lleva a 100.` : ""}</p>
     ${tabla(["Indicador", "Fórmula", "Tu valor", "Semáforo", "Puntos"], [...r.indLibro.map(x => tr([x.n, `<small class="fx">${x.formula}<br>${x.cortes}</small>`, valorLibro(x), x.color ? `<span class="sem sem-${x.color}">${SEMAFORO[x.color]}</span>` : "—", x.color ? x.pts : "—"])),
       tr(["Tu Índice", "", "", r.nivel[0], String(r.isf)], "total")])}
+<!--isf-fin-->
     <h3 class="sub-h">Tus diez signos vitales en gráfica</h3>
     <p class="isf-f">Cada barra muestra qué tan cerca está ese indicador del verde. La línea marca dónde empieza el amarillo.</p>${graficaIndicadores(r)}`;
   if (r.ascenso != null) h += `<h3 class="sub-h">Tu Índice de Ascenso: ${r.ascenso} %</h3>
@@ -1351,7 +1352,7 @@ const SECCIONES_INFORME = [
  *   4. Hacia dónde vas: costo de vida y hábitos, tu plan de acción con tus compromisos, metas e hitos.
  *   Al final, el anexo (glosario y cómo se calcula) y las firmas.
  * Primero el dato, luego el juicio, después la estructura y al final el plan. */
-const PARTES_INFORME = [["Dónde estás", ["resumen", "balance", "meses", "grafica", "recortes", "dias", "montana"]], ["Qué tan sano estás", ["salud", "diagnostico"]],
+const PARTES_INFORME = [["Dónde estás", ["resumen", "balance", "meses", "grafica", "recortes", "dias", "montana"]], ["Qué tan sano estás", ["salud", "indicadores", "diagnostico"]],
   ["Lo que tienes y lo que debes", ["patrimonio", "deudas", "fijos", "negocio"]], ["Hacia dónde vas", ["habitos", "plan", "metas", "hitos"]]];
 /* Paginación dinámica (también la usan los informes de las apps): un bloque que pide «no partir» pero mide más de
  * media página deja la hoja anterior medio vacía; a esos se les deja partir, y el título de cada capítulo sigue pegado
@@ -1379,7 +1380,7 @@ function informeFinanciero(opc = {}) {
   window.mesesInforme = opc.meses?.length ? [...new Set(opc.meses)].sort() : null;
   try {
     // La versión esencial (unas 8 páginas): lo que se lee y se usa, sin repetir lo mismo en varias secciones
-    const esencial = !!opc.esencial, SEC_ESENCIAL = ["resumen", "meses", "recortes", "patrimonio", "deudas", "plan"];
+    const esencial = !!opc.esencial, SEC_ESENCIAL = ["resumen", "meses", "recortes", "indicadores", "patrimonio", "deudas", "plan"];
     const pref = opc.pref || "", si = k => esencial ? SEC_ESENCIAL.includes(k) : !opc.sec || opc.sec.includes(k);
     const r = saludDe(pref), dd = deudasDatos(), lista = deudasHoy(), plan = planDeudas(lista, dd.metodo, dd.extra), act = activosDatos();
     const led = sumar(diasConMovs().flatMap(movsDe)).construido, hoyD = hoyFecha(), ymHoy = iso(hoyD).slice(0, 7);
@@ -1631,9 +1632,11 @@ function informeFinanciero(opc = {}) {
                 tr(["Activos del negocio", plata(n.activos)]), tr(["Pasivos del negocio", plata(n.pasivos)]), tr(["Patrimonio del negocio", plata(n.activos - n.pasivos)], "total")])}</div>`; }).join(""); })() : ""}`;
     // El análisis va por tramos: la lectura en «Qué tan sano estás», lo que cuestan las deudas en «Tus deudas», el plan en «Hacia dónde vas» y el glosario al final
     const dxT = tramos => window.diagnosticoHtml?.(pref, { pdf: true, tramos }) || "";
-    bloque.diagnostico = () => si("diagnostico") ? (x => x ? `<div class="dx-salto"></div>${h2("Análisis de tu salud financiera")}${x}` : "")(dxT(["salud", "salud2"])) : "";
+    bloque.diagnostico = () => si("diagnostico") ? (x => x ? `<div class="dx-salto"></div>${h2("Análisis de tu salud financiera")}${x}` : "")(dxT(["salud", "rubrica", "saludB", "salud2"])) : "";
     const deudasBase = bloque.deudas;
     bloque.deudas = () => { const b = deudasBase(); return b.trim() && si("diagnostico") ? b + dxT(["deudas"]) : b; };
+    // Esencial: los diez indicadores en una tabla y la rúbrica de las cinco dimensiones (sin repetirlos en gráficas y tarjetas)
+    bloque.indicadores = () => esencial ? (x => x.trim() ? h2("Tus indicadores y tu rúbrica") + x : "")((r.isf != null ? indicesInforme(r, tabla, tr).split("<!--isf-fin-->")[0] : "") + dxT(["rubrica"])) : "";
     bloque.plan = () => esencial
       // Esencial: un solo plan. Las tres prioridades, en orden, y los compromisos para firmar
       ? h2("Tu plan") + (malos.length ? `<p class="dx-ayuda">Lo primero, en orden. Cuando cumplas una, pasa a la siguiente.</p><ol class="acciones-lista">${malos.slice(0, 3).map(x => `<li><div><b>${x.nombre}</b> · ${x.valor} ${pill(x.estado)}<br>${recomienda(x, r)}</div></li>`).join("")}</ol>` : `<p>Todos tus indicadores están en su meta: sigue así y sube tu inversión.</p>`) + dxT(["compromisos"])
@@ -1707,7 +1710,7 @@ Object.assign(ACC, {
     d.innerHTML = `<form method="dialog"><div class="dif-cab"><h3>Descargar el análisis financiero</h3><button type="button" class="rb" data-cerrar aria-label="Cerrar">${ic("cerrar")}</button></div>
       <p class="suave">Elige el periodo y lo que quieres que lleve. Se abre listo para «Guardar como PDF».</p>
       <fieldset class="dif-periodo dif-version"><legend>Versión</legend>${[["esencial", "Esencial · unas 8 páginas"], ["completo", "Completo · con cada indicador y el análisis"]].map(([v, t]) => `<label class="dif-chip"><input type="radio" name="ver" value="${v}" ${verInforme() === v ? "checked" : ""}><span>${t}</span></label>`).join("")}
-        <p class="suave dif-nota-ver">La esencial trae tu índice, mes a mes, dónde recortar, lo que tienes y lo que debes, tus deudas y tu plan con tus compromisos.</p></fieldset>
+        <p class="suave dif-nota-ver">La esencial trae tu índice, mes a mes, dónde recortar, tus indicadores y tu rúbrica, lo que tienes y lo que debes, tus deudas y tu plan con tus compromisos.</p></fieldset>
       <fieldset class="dif-periodo"><legend>Periodo</legend>${[["", "Últimos 12 meses"], ...anios.map(a => [a + "-", "Año " + a]), ["meses", "Elegir meses"]].map(([v, t], i) => `<label class="dif-chip"><input type="radio" name="pref" value="${v}" ${(opc?.meses ? v === "meses" : !i) ? "checked" : ""}><span>${v === "meses" ? ic("calendario") : ""}${t}</span></label>`).join("")}</fieldset>
       <fieldset class="dif-meses" ${opc?.meses ? "" : "hidden"}><legend>Meses <span><button type="button" class="enlace" data-mes-hoy>Este mes</button> · <button type="button" class="enlace" data-mes-nada>Ninguno</button></span></legend>
         ${anios.map(a => `<p class="dif-anio">${a}</p><div class="dif-mes-grid">${MESES.map((m, k) => { const ym = `${a}-${String(k + 1).padStart(2, "0")}`, hay = conDatos.has(ym), fut = ym > ymHoyD;
