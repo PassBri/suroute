@@ -3,7 +3,7 @@ import SwiftUI
 /// «¿Dónde recortar?» (igual que recortesHoja en la web y RecortesCard en Android): cada categoría de gasto con sus
 /// 12 meses, el mes elegido frente al promedio de los 3 meses anteriores con datos, cuánto queda libre si el próximo
 /// mes vuelve a ese promedio, y el año en una franja (una barra apilada por mes). Solo reglas, sin IA.
-enum Recortes {
+@MainActor enum Recortes {
     struct Mes { let m: Int; let c: [String: Double]; var total: Double { c.values.reduce(0, +) } }
     struct Cat: Identifiable {
         let k: String, serie: [Double], anual: Double, este: Double, prom: Double?

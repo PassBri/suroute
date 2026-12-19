@@ -181,7 +181,7 @@ fun RecortesCard(libro: Libro, a: Int, mFoco: Int?, plata: (Double) -> String, i
         d.meses.forEach { x ->
             val act = x.m == d.foco
             val partes = x.c.entries.sortedBy { idx(it.key) }
-            val desc = nombreMes(x.m) + ": " + if (x.total > 0) partes.joinToString(", ") { "${nombreCategoria(Tipo.GAS, it.key)} ${(it.value / x.total * 100).roundToInt()} %" } else sinGastos
+            val desc = nombreMes(x.m) + ": " + if (x.total > 0) partes.map { "${nombreCategoria(Tipo.GAS, it.key)} ${(it.value / x.total * 100).roundToInt()} %" }.joinToString(", ") else sinGastos
             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(if (act) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
                 .let { m -> if (ir != null && x.total > 0) m.clickable(role = Role.Button) { ir(NivelCuentas.Mes(YearMonth.of(d.a, x.m))) } else m }
                 .heightIn(min = 40.dp).padding(horizontal = 6.dp).semantics(mergeDescendants = true) { contentDescription = desc },
