@@ -2652,34 +2652,83 @@
     "html,body{margin:0;height:100%;background:#2A2623;overflow:hidden;font-family:Roboto,Arial,sans-serif}",
     ".rv{position:fixed;inset:0;display:flex;flex-direction:column}",
     ".rv-escena{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding-top:calc(56px + env(safe-area-inset-top))}",
-    ".rv-libro{display:flex;transform-origin:center;transition:transform .45s cubic-bezier(.2,0,0,1),opacity .3s}",
-    ".rv-libro .pg{box-shadow:0 2px 6px rgba(0,0,0,.35)}",
-    ".rv-libro.doble .pg:first-child{box-shadow:inset -14mm 0 18mm -16mm rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.35)}",
-    ".rv-libro.doble .pg:last-child{box-shadow:inset 14mm 0 18mm -16mm rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.35)}",
-    ".rv-libro.sale{opacity:0}",
+    ".rv-escena{touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}.rv-escena img{-webkit-user-drag:none;pointer-events:none}",
+    ".rv-libro{position:relative;flex:none;transform-origin:center}.rv-libro.una{overflow:hidden}",
+    ".rv-libro .hj{position:absolute;top:0;width:793.7px;height:100%;overflow:hidden}.rv-libro>.hj{box-shadow:0 6px 14px rgba(0,0,0,.35),0 30px 60px rgba(0,0,0,.30)}.rv-libro .hj.nada{box-shadow:none}",
+    ".rv-libro .hj::after{content:'';position:absolute;inset:0;pointer-events:none}.rv-libro .iz::after{background:linear-gradient(270deg,rgba(30,20,12,.34),rgba(30,20,12,.11) 3%,rgba(30,20,12,.03) 9%,rgba(255,255,255,.08) 16%,transparent 32%)}.rv-libro .de::after{background:linear-gradient(90deg,rgba(30,20,12,.36),rgba(30,20,12,.12) 3%,rgba(30,20,12,.03) 9%,rgba(255,255,255,.08) 16%,transparent 32%)}.rv-libro .nada::after{display:none}.rv-libro .reves{background:#F3EDE0}",
+    ".rv-aire,.rv-c{position:absolute;inset:0;pointer-events:none}.rv-aire{display:none}.rv-aire.si{display:block}.rv-vue{transform-origin:0 0}.rv-tira{position:absolute;transform-origin:0 50%}",
+    ".rv-som .rv-tira{background:linear-gradient(90deg,rgba(30,20,10,.42),rgba(30,20,10,.14) 38%,transparent)}.rv-luz .rv-tira{background:linear-gradient(90deg,rgba(40,26,12,.32),rgba(255,255,255,.44) 14%,rgba(255,255,255,.10) 38%,transparent 62%,rgba(50,34,18,.10))}",
     ".rv-barra{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));color:#EFE6D3;font-size:14px}",
     ".rv-barra button{min-width:48px;min-height:48px;border-radius:24px;border:1px solid rgba(239,230,211,.35);background:transparent;color:#EFE6D3;font-size:22px;cursor:pointer}",
     ".rv-barra button:disabled{opacity:.3;cursor:default}",
-    ".rv-cuenta{min-width:150px;text-align:center;font-variant-numeric:tabular-nums}",
-    "@media (prefers-reduced-motion:reduce){.rv-libro{transition:none}}"
+    ".rv-cuenta{min-width:150px;text-align:center;font-variant-numeric:tabular-nums}"
   ].join("\n");
 
   function cuerpo(d) { return paginas(d).map(function (p) { return p.html; }).join(""); }
   function claseDiseno(d) { return (DISENOS.indexOf(d.diseno) >= 0 ? d.diseno : "ANTIGUO") + " " + formato(d); }
 
-  /** El visor de revista: doble página en pantallas anchas, una sola en el teléfono; flechas, teclado y deslizar. */
+  /**
+   * El visor de revista: el álbum se hojea como un libro de verdad. Doble página en pantallas anchas (la portada y la
+   * contraportada, solas) y una sola en el teléfono. La hoja se dobla siguiendo el dedo o el ratón, igual que en «Mi cuaderno»
+   * (assets/cuaderno/cuaderno.js); también con las flechas y el teclado. Esta función viaja escrita dentro del documento.
+   */
+  function hojear(tx, W, H) {
+    var q1 = function (s) { return document.querySelector(s); }, ps = [].slice.call(document.querySelectorAll(".alb .pg")), lib = q1(".rv-libro"), cu = q1(".rv-cuenta"), an = q1(".rv-ant"), si = q1(".rv-sig"), esc = q1(".rv-escena"), quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    var capa = function (c, p) { var e = document.createElement("div"); e.className = c; p.appendChild(e); return e; };
+    ps.forEach(function (p) { p.remove(); });
+    var izq = capa("hj", lib), der = capa("hj", lib), aire = capa("rv-aire", lib), act = capa("rv-c", aire), som = capa("rv-c rv-som", aire), vue = capa("rv-c rv-vue", aire), luz = capa("rv-c rv-luz", aire), actP = capa("hj", act), vueP = capa("hj", vue); capa("rv-tira", som); capa("rv-tira", luz);
+    var i = 0, z = 1, dos, sx, a = null, toma = null;
+    var hay = function (k) { return k >= 0 && k < ps.length ? ps[k] : null; };
+    function meter(caja, p, lado) { caja.replaceChildren(); caja.className = "hj " + lado + (p ? "" : " nada"); if (p) caja.appendChild(p); }
+    function total() { return dos ? Math.floor(ps.length / 2) + 1 : ps.length; }
+    function correr(k) { return !dos ? 0 : k <= 0 ? -W / 2 : 2 * k - 1 >= ps.length - 1 && ps.length % 2 === 0 ? W / 2 : 0; }
+    function poner(x) { lib.style.transform = "scale(" + z + ") translateX(" + x + "px)"; }
+    function pintar() {
+      var d = innerWidth >= 760 && innerWidth > innerHeight * 1.15; if (dos !== undefined && d !== dos) i = d ? Math.floor((i + 1) / 2) : Math.max(0, 2 * i - 1); dos = d; i = Math.max(0, Math.min(i, total() - 1)); sx = dos ? W : 0;
+      var an2 = dos ? 2 * W : W; z = Math.min((esc.clientWidth - (dos ? 40 : 20)) / an2, (esc.clientHeight - 28) / H);
+      lib.style.width = an2 + "px"; lib.style.height = H + "px"; lib.style.margin = -(H - H * z) / 2 + "px " + -(an2 - an2 * z) / 2 + "px"; lib.classList.toggle("una", !dos); poner(correr(i));
+      izq.style.left = "0"; der.style.left = sx + "px"; izq.style.display = dos ? "" : "none";
+      if (dos) { meter(izq, hay(2 * i - 1), "iz"); meter(der, hay(2 * i), "de"); } else meter(der, ps[i], "de");
+      var s = dos ? [2 * i - 1, 2 * i].filter(hay) : [i]; cu.textContent = s.length > 1 ? tx.pags + " " + (s[0] + 1) + "–" + (s[1] + 1) + " " + tx.de + " " + ps.length : tx.pag + " " + (s[0] + 1) + " " + tx.de + " " + ps.length;
+      an.disabled = i === 0; si.disabled = i === total() - 1;
+    }
+    function cortar(pol, n, k, s) { var o = []; pol.forEach(function (p, x) { var b = pol[(x + 1) % pol.length], fa = s * (p[0] * n[0] + p[1] * n[1] - k), fb = s * (b[0] * n[0] + b[1] * n[1] - k); if (fa >= 0) o.push(p); if ((fa >= 0) !== (fb >= 0)) { var t = fa / (fa - fb); o.push([p[0] + (b[0] - p[0]) * t, p[1] + (b[1] - p[1]) * t]); } }); return o; }
+    function css(p) { return p.length < 3 ? "polygon(0 0,0 0,0 0)" : "polygon(" + p.map(function (q) { return q[0].toFixed(1) + "px " + q[1].toFixed(1) + "px"; }).join() + ")"; }
+    /* El doblez es la línea justo en medio de la punta de la hoja (c) y el dedo (p); lo que queda del lado de la punta se refleja y muestra el revés. */
+    function doblar() {
+      var s = a.dir, q = a.q, cv = a.cv;
+      [[cv, W], [H - cv, Math.hypot(W, H)]].forEach(function (y) { var du = q[0], dv = q[1] - y[0], r = Math.hypot(du, dv); if (r > y[1]) { q[0] = du * y[1] / r; q[1] = y[0] + dv * y[1] / r; } });
+      var c = [sx + s * W, cv], p = [sx + s * q[0], q[1]], dx = p[0] - c[0], dy = p[1] - c[1], d = Math.hypot(dx, dy), si2 = d > 1; vue.style.visibility = som.style.visibility = luz.style.visibility = si2 ? "" : "hidden"; if (!si2) { act.style.clipPath = ""; return; }
+      var n = [dx / d, dy / d], m = [(c[0] + p[0]) / 2, (c[1] + p[1]) / 2], k = m[0] * n[0] + m[1] * n[1], x2 = sx + s * W, hoja = [[sx, 0], [x2, 0], [x2, H], [sx, H]], alza = cortar(hoja, n, k, -1), cae = alza.map(function (y) { var e = 2 * (y[0] * n[0] + y[1] * n[1] - k); return [y[0] - e * n[0], y[1] - e * n[1]]; });
+      act.style.clipPath = css(cortar(hoja, n, k, 1)); som.style.clipPath = css(alza); luz.style.clipPath = css(cae); vue.style.clipPath = css(alza.map(function (y) { return [2 * sx - y[0], y[1]]; }));
+      var xx = 1 - 2 * n[0] * n[0], xy = -2 * n[0] * n[1], yy = 1 - 2 * n[1] * n[1]; vue.style.transform = "matrix(" + [-xx, -xy, xy, yy, xx * 2 * sx + 2 * k * n[0], xy * 2 * sx + 2 * k * n[1]].join() + ")";
+      var av = (W - q[0]) / (2 * W), f = Math.min(1, d / (W * .2)) * Math.min(1, (1 - av) / .12), lg = 2 * (W + H), g = Math.atan2(n[1], n[0]), hondo = 1; cae.forEach(function (y) { hondo = Math.max(hondo, y[0] * n[0] + y[1] * n[1] - k); });
+      [[luz, hondo, g], [som, Math.min(W * .4, d * .3 + W * .03), g + Math.PI]].forEach(function (y) { y[0].firstChild.style.cssText = "left:" + m[0] + "px;top:" + (m[1] - lg / 2) + "px;width:" + y[1] + "px;height:" + lg + "px;transform:rotate(" + y[2] + "rad)"; y[0].style.opacity = f; });
+      if (dos) { var e = correr(i), w = correr(a.j); poner(e + (w - e) * av); }
+    }
+    function levantar(dir, cv) {
+      var j = i + dir; if (a || j < 0 || j >= total()) return null; a = { cv: cv, j: j, vuelve: !dos && dir < 0, dir: dos ? dir : 1 };
+      if (dos) { a.q = [W, cv]; if (dir > 0) { meter(actP, hay(2 * i), "de"); meter(vueP, hay(2 * j - 1), "iz"); meter(der, hay(2 * j), "de"); } else { meter(actP, hay(2 * i - 1), "iz"); meter(vueP, hay(2 * j), "de"); meter(izq, hay(2 * j - 1), "iz"); } }
+      else { a.q = [a.vuelve ? -W : W, cv]; if (a.vuelve) { meter(actP, ps[j], "de"); } else { meter(actP, ps[i], "de"); meter(der, ps[j], "de"); } meter(vueP, null, "iz"); vueP.className = "hj iz reves"; }
+      actP.style.left = (a.dir > 0 ? sx : 0) + "px"; vueP.style.left = (a.dir > 0 ? sx - W : sx) + "px"; aire.classList.add("si"); doblar(); return a;
+    }
+    function soltar(pasa, ms, alto) {
+      var de = a.q.slice(), fin = (a.vuelve ? !pasa : pasa) ? -W : W, sg = a.cv ? -1 : 1, t0 = performance.now();
+      (function paso(t) { var e = quieto ? 1 : Math.min(1, Math.max(0, (t - t0) / ms)), s = e < .5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2; a.q = [de[0] + (fin - de[0]) * s, de[1] + (a.cv - de[1]) * s + sg * Math.sin(Math.PI * s) * H * alto]; doblar(); if (e < 1) return requestAnimationFrame(paso); aire.classList.remove("si"); if (pasa) i = a.j; a = null; pintar(); })(t0);
+    }
+    function ir(n) { if (levantar(n, H)) soltar(true, 800, .12); }
+    an.onclick = function () { ir(-1); }; si.onclick = function () { ir(1); }; addEventListener("keydown", function (e) { if (e.key === "ArrowRight") ir(1); if (e.key === "ArrowLeft") ir(-1); });
+    esc.addEventListener("pointerdown", function (e) { if (!a && !e.button) toma = { x: e.clientX, y: e.clientY, id: e.pointerId, t: e.timeStamp }; });
+    esc.addEventListener("pointermove", function (e) {
+      if (!toma || e.pointerId !== toma.id) return; var dx = e.clientX - toma.x, dy = e.clientY - toma.y;
+      if (!toma.a) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return; toma.a = levantar(dx < 0 ? 1 : -1, toma.y - lib.getBoundingClientRect().top > H * z * .4 ? H : 0); if (!toma.a) { toma = null; return; } toma.q = toma.a.q.slice(); try { esc.setPointerCapture(e.pointerId); } catch (x) { /* sin captura también funciona */ } }
+      a.q = [toma.q[0] + a.dir * dx / z * (dos ? 1.25 : 1.7), a.cv + dy / z * .8 - (a.cv ? 1 : -1) * Math.min(H * .1, Math.abs(dx) / z * .25)]; doblar();
+    });
+    function fin(e) { var t = toma; toma = null; if (!t || !t.a) return; var dx = Math.abs(e.clientX - t.x); soltar(e.type === "pointerup" && (dx / Math.max(1, e.timeStamp - t.t) > .45 || Math.abs(a.q[0] - t.q[0]) / (2 * W) > .33), 380, .02); }
+    esc.addEventListener("pointerup", fin); esc.addEventListener("pointercancel", fin); addEventListener("resize", function () { if (a) { aire.classList.remove("si"); a = null; toma = null; } pintar(); }); pintar();
+  }
   function guionRevista(d) {
-    return "(function(){var ps=[].slice.call(document.querySelectorAll('.alb .pg')),lib=document.querySelector('.rv-libro'),cu=document.querySelector('.rv-cuenta'),an=document.querySelector('.rv-ant'),si=document.querySelector('.rv-sig'),esc=document.querySelector('.rv-escena');" +
-      "var tx=" + JSON.stringify({ pag: txt(d, "pagina", "Página"), pags: txt(d, "paginas", "Páginas"), de: txt(d, "de", "de") }) + ";" +
-      "ps.forEach(function(p){p.remove()});var i=0;function doble(){return innerWidth>=760&&innerWidth>innerHeight*1.15}" +
-      "function grupos(){var g=[];if(!doble()){ps.forEach(function(p,k){g.push([k])});return g}g.push([0]);for(var k=1;k<ps.length-1;k+=2)g.push([k,k+1].filter(function(x){return x<ps.length-1}));g.push([ps.length-1]);return g}" +
-      "function pintar(){var g=grupos();if(i>=g.length)i=g.length-1;var s=g[i];lib.innerHTML='';s.forEach(function(k){lib.appendChild(ps[k])});lib.className='rv-libro'+(s.length>1?' doble':'');" +
-      "var w=esc.clientWidth-24,h=esc.clientHeight-24,pw=793.7,ph=" + (FORMATOS[formato(d)].alto / 25.4 * 96).toFixed(1) + ",z=Math.min(w/(pw*s.length),h/ph);lib.style.transform='scale('+z+')';lib.style.margin=(-(ph-ph*z)/2)+'px '+(-(pw*s.length-pw*s.length*z)/2)+'px';" +
-      "cu.textContent=s.length>1?tx.pags+' '+(s[0]+1)+'–'+(s[1]+1)+' '+tx.de+' '+ps.length:tx.pag+' '+(s[0]+1)+' '+tx.de+' '+ps.length;an.disabled=i===0;si.disabled=i===g.length-1}" +
-      "function ir(n){var g=grupos();var j=Math.max(0,Math.min(g.length-1,i+n));if(j===i)return;lib.classList.add('sale');setTimeout(function(){i=j;pintar()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:160)}" +
-      "an.onclick=function(){ir(-1)};si.onclick=function(){ir(1)};addEventListener('keydown',function(e){if(e.key==='ArrowRight')ir(1);if(e.key==='ArrowLeft')ir(-1)});" +
-      "var x0=null;esc.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});esc.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)ir(dx<0?1:-1);x0=null});" +
-      "addEventListener('resize',pintar);pintar()})();";
+    return "(" + hojear.toString() + ")(" + JSON.stringify({ pag: txt(d, "pagina", "Página"), pags: txt(d, "paginas", "Páginas"), de: txt(d, "de", "de") }) + ",793.7," + (FORMATOS[formato(d)].alto / 25.4 * 96).toFixed(1) + ");";
   }
 
   /** El documento completo: "imprimir" (para el PDF) o "revista" (vista previa). */

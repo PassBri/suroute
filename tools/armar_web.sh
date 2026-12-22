@@ -38,6 +38,8 @@ cp -r app/src/main/assets/frases-fin "$DESTINO/assets/frases-fin"
 cp -r app/src/main/assets/mapas-mundo "$DESTINO/assets/mapas-mundo"
 # El motor del álbum (el mismo de Android y el iPhone)
 cp -r app/src/main/assets/album "$DESTINO/assets/album"
+# El motor de «Mi cuaderno» (el mismo de Android y el iPhone)
+cp -r app/src/main/assets/cuaderno "$DESTINO/assets/cuaderno"
 # Grabaciones del autor incluidas en la app (assets/audios/{guía}/{capítulo}.mp3), si las hay
 if [ -d app/src/main/assets/audios ]; then
   cp -r app/src/main/assets/audios "$DESTINO/assets/audios"

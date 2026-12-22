@@ -27,6 +27,7 @@ struct MiRutaVista: View {
                         NavigationLink { EvaluacionVista() } label: { Atajo(icono: "chart.bar.doc.horizontal", texto: L("ev_titulo")) }
                     }
                     .buttonStyle(.plain)
+                    NavigationLink { CuadernoVista() } label: { Atajo(icono: "book.closed", texto: L("cuaderno_titulo")) }.buttonStyle(.plain)
                     Hoja {
                         Text(L("tu_cascada")).font(.headline)
                         Nivel(nombre: L("nivel_5_anios"), valor: c.avanceGlobal, color: Tema.burdeos)

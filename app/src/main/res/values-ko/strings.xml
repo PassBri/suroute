@@ -4923,4 +4923,6 @@
     <string name="rc_franja_ayuda">막대 하나가 한 달이에요. 길이는 쓴 금액, 색은 어디에 썼는지예요. 달을 누르면 열려요.</string>
     <string name="rc_otras">기타</string>
     <string name="rc_sin_gastos">지출 없음</string>
+    <string name="cuaderno_titulo">나의 노트</string>
+    <string name="cuaderno_sub">하루, 한 달, 한 해와 앨범을 넘겨 보세요</string>
 </resources>

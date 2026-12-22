@@ -4923,4 +4923,6 @@
     <string name="rc_franja_ayuda">Cada barra é um mês: o comprimento é o que você gastou e as cores, em quê. Toque num mês para abri-lo.</string>
     <string name="rc_otras">Outras</string>
     <string name="rc_sin_gastos">sem gastos</string>
+    <string name="cuaderno_titulo">Meu caderno</string>
+    <string name="cuaderno_sub">Folheie seu dia, mês, ano e álbum</string>
 </resources>

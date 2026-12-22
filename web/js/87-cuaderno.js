@@ -1,0 +1,63 @@
+"use strict";
+/* =====================================================================================
+ * Mi cuaderno: hojear página por página el día a día, el mes, el año y el Álbum.
+ * El libro lo dibuja el motor compartido (assets/cuaderno/cuaderno.js, el mismo de Android y el iPhone);
+ * aquí solo se reúnen los datos que ya existen, sin copiarlos ni moverlos de lugar:
+ *  · el día: Victorias, Aprendizaje y Gratitud del cierre del día («agenda») y los recuerdos de esa fecha
+ *  · el mes: metas y balance («meta_mes», «mes») · el año: el balance anual («balance») · las fotos: el Álbum
+ * Se puede pegar (Ctrl+V) o arrastrar una imagen sobre el cuaderno: entra al Álbum como recuerdo privado de ese día.
+ * ===================================================================================== */
+(() => {
+  const VERSION = (document.currentScript?.src.match(/\?v=[^&]+/) || [""])[0];
+  let motor = null, libro = null;
+  const poner = (etq, attrs) => new Promise((ok, mal) => { const e = Object.assign(document.createElement(etq), attrs, { onload: ok, onerror: mal }); document.head.append(e); });
+  /** El motor y sus estilos se cargan la primera vez que se abre: no pesan en el arranque de la web. */
+  const cargar = () => motor ||= Promise.all([
+    poner("link", { rel: "stylesheet", href: `assets/cuaderno/cuaderno.css${VERSION}` }),
+    poner("script", { src: `assets/cuaderno/textos.js${VERSION}` }),
+    poner("script", { src: `assets/cuaderno/cuaderno.js${VERSION}` }),
+  ]).catch(e => { motor = null; throw e; });
+
+  function datos() {
+    const dias = {}, meses = {}, anios = {};
+    Store.lista("agenda").forEach(a => { if (a.victorias || a.aprendizaje || a.gratitud) dias[a.fecha] = { v: a.victorias || "", a: a.aprendizaje || "", g: a.gratitud || "" }; });
+    Store.lista("mes").forEach(m => { meses[m.clave] = { logros: m.logros || "", agradecido: m.agradecido || "" }; });
+    Store.lista("meta_mes").sort((x, y) => (x.orden || 0) - (y.orden || 0) || x.id - y.id).forEach(m => {
+      const k = `${m.anio}-${String(m.mes).padStart(2, "0")}`; ((meses[k] ||= {}).metas ||= []).push({ t: m.texto, p: avanceMetaMes(m) });
+    });
+    Store.lista("balance").forEach(b => { anios[b.anio] = { mejor: b.loMejor || "", sigue: b.objetivosProximo || "" }; });
+    return { hoy: iso(hoyFecha()), dias, meses, anios, recuerdos: Album.recuerdos() };
+  }
+  const oscuro = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+
+  ACC.cuaderno = async (_, dia) => {
+    if (libro) return;
+    try { await cargar(); } catch { toast("No se pudo abrir el cuaderno. Revisa tu conexión e inténtalo de nuevo."); return; }
+    if (libro) return;
+    libro = CuadernoSR.abrir({
+      datos: datos(), idioma: "es", noche: oscuro(),
+      foto: async r => (await Album.urlsDe([r]))[0],
+      alGuardar: (f, o) => { Store.cambiar("agenda", f, { victorias: o.v, aprendizaje: o.a, gratitud: o.g }, BASES.agenda(f)); },
+      alFoto: f => { ACC.albNuevo(null, f); document.getElementById("dlgAlb")?.addEventListener("close", () => setTimeout(() => libro?.datos(datos()), 0)); },
+      alArchivos: async (f, archivos) => {
+        const fotos = []; for (const a of archivos) try { fotos.push(await Album.subirFoto(a)); } catch { /* se avisa abajo */ }
+        if (fotos.length) { await responder("album", "alb#" + nuevoId(), JSON.stringify({ c: Date.now(), f, fotos })); libro?.datos(datos()); }
+        toast(fotos.length === archivos.length ? "Foto guardada en tu álbum. Solo tú la ves." : "Alguna imagen no se pudo leer. Prueba con una foto JPG o PNG.");
+      },
+      alAlbum: a => { libro?.cerrar(); ir("ruta", "album:" + a); },
+      alCerrar: () => { libro = null; pintarDetalle(); },
+    });
+    if (/^\d{4}-\d\d-\d\d$/.test(dia || "")) libro.ir("dia", dia);
+  };
+
+  /* Entradas: la primera fila de Mi ruta, y en cada día junto a «Recuerdo» */
+  P.cuaderno = "M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h1.5v16H6V4zm12 16H9V4h9v16zM11 7h5v1.6h-5zm0 3.2h5v1.6h-5z";
+  { const base = LISTAS.ruta; LISTAS.ruta = (...a) => {
+      const h = base(...a); if (estado.filtro !== "todo") return h;
+      return h.replace('<div class="items">', `<div class="items"><button class="item" data-acc="cuaderno">${av(ic("cuaderno"), "var(--burdeos)")}<span class="txt"><span class="t1"><span>Mi cuaderno</span></span><span class="t2"><span>Hojea tu día, tu mes, tu año y tu álbum</span></span></span></button>`);
+    }; }
+  for (const k of ["ruta.d", "hoy.d"]) {
+    const base = DET[k]; if (!base) continue;
+    DET[k] = arg => { const h = base(arg); return arg > iso(hoyFecha()) ? h : h.replace("</nav>", `<button type="button" class="chip" data-acc="cuaderno" data-arg="${esc(arg)}">${ic("cuaderno")}Cuaderno</button></nav>`); };
+  }
+})();

@@ -4923,4 +4923,6 @@
     <string name="rc_franja_ayuda">每条是一个月：长度是你花了多少，颜色是花在哪里。点按某个月即可打开。</string>
     <string name="rc_otras">其他</string>
     <string name="rc_sin_gastos">无支出</string>
+    <string name="cuaderno_titulo">我的笔记本</string>
+    <string name="cuaderno_sub">翻阅你的日、月、年和相册</string>
 </resources>

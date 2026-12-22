@@ -4923,4 +4923,6 @@
     <string name="rc_franja_ayuda">Chaque barre est un mois : sa longueur est ce que vous avez dépensé et ses couleurs, en quoi. Touchez un mois pour l’ouvrir.</string>
     <string name="rc_otras">Autres</string>
     <string name="rc_sin_gastos">aucune dépense</string>
+    <string name="cuaderno_titulo">Mon carnet</string>
+    <string name="cuaderno_sub">Feuillette ton jour, ton mois, ton année et ton album</string>
 </resources>

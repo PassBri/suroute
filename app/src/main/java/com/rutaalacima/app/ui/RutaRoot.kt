@@ -180,6 +180,8 @@ object Rutas {
     const val ALBUM = "album/{anio}"
     const val ALBUM_ARMAR = "albumarmar/{alc}"
     const val ALBUMES = "albumes"
+    /** Mi cuaderno: hojear el día, el mes, el año y el álbum página por página. */
+    const val CUADERNO = "cuaderno"
     const val DIARIO_DE = "diario_de/{id}/{nombre}"
     /** Abrir la frase del día sellada desde dentro de la app. */
     const val SELLO = "sello"
@@ -468,6 +470,7 @@ private fun AppPrincipal(inicio: String = Rutas.RUTA) {
                     onKit = { nav.navigate(Rutas.KIT) },
                     onAjustes = { nav.navigate(Rutas.AJUSTES) },
                     onAlbum = { nav.navigate(Rutas.album(it)) },
+                    onCuaderno = { nav.navigate(Rutas.CUADERNO) },
                     onVision = { nav.navigate(Rutas.VISION) },
                     onCompartirVision = { nav.navigate("vision?compartir=1") },
                     onNuevaMetaCampamento = { eje, anio -> nav.navigate(Rutas.nuevaMeta(com.rutaalacima.app.ui.metas.NivelMeta.ANIO, eje, anio)) },
@@ -707,6 +710,9 @@ private fun AppPrincipal(inicio: String = Rutas.RUTA) {
                     onAbrirPost = { nav.navigate(Rutas.post(it)) }, onRecuerdo = { nav.navigate(Rutas.publicar("LOGRO", anio = it)) },
                     onArmar = { nav.navigate(if (it.isBlank()) Rutas.ALBUMES else Rutas.albumArmar(it)) },
                 )
+            }
+            composable(Rutas.CUADERNO) {
+                com.rutaalacima.app.ui.cuaderno.CuadernoScreen(onBack = { if (nav.currentDestination?.route == Rutas.CUADERNO) nav.popBackStack() }, onArmar = { nav.navigate(Rutas.albumArmar(it)) })
             }
             composable(Rutas.ALBUMES) {
                 com.rutaalacima.app.ui.album.MisAlbumesScreen(onAbrir = { nav.navigate(Rutas.albumArmar(it)) }, onBack = { nav.popBackStack() })

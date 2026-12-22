@@ -4923,4 +4923,6 @@
     <string name="rc_franja_ayuda">हर पट्टी एक महीना है: उसकी लंबाई आपका खर्च है और उसके रंग बताते हैं किस पर। खोलने के लिए किसी महीने पर टैप करें।</string>
     <string name="rc_otras">अन्य</string>
     <string name="rc_sin_gastos">कोई खर्च नहीं</string>
+    <string name="cuaderno_titulo">मेरी डायरी</string>
+    <string name="cuaderno_sub">अपना दिन, महीना, साल और एल्बम पलटें</string>
 </resources>

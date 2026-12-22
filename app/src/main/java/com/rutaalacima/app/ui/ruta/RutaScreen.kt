@@ -279,6 +279,7 @@ fun RutaScreen(
     onAjustes: () -> Unit,
     /** Abre el álbum de un año del diario de vida. */
     onAlbum: (Int) -> Unit = {},
+    onCuaderno: () -> Unit = {},
     /** Abre la Brújula (vision board 9 y 9×9). */
     onVision: () -> Unit = {},
     /** Comparte el vision board en la comunidad (pestaña Visión). */
@@ -342,7 +343,10 @@ fun RutaScreen(
             ) {
                 when (n) {
                     // La raíz de Mi ruta es el mapa de la vida (el tiempo); la visión tiene su propia opción
-                    Nivel.Vida -> nivelMapa(perfil, posts, propositos, ir, onAjustes, onProposito, onLibro) { vm.cambiarMeta(it) }
+                    Nivel.Vida -> {
+                        item(key = "cuaderno") { com.rutaalacima.app.ui.cuaderno.FilaCuaderno(onCuaderno) }
+                        nivelMapa(perfil, posts, propositos, ir, onAjustes, onProposito, onLibro) { vm.cambiarMeta(it) }
+                    }
                     Nivel.Brujula -> item(key = "vision-vida") {
                         VisionVida(casillas, anuales, vm.armando, onArmar = { vm.armarVision() }, onVision = onVision, onCompartir = onCompartirVision,
                             onAnio = { ir(Nivel.Anio(it)) }, onNuevaMeta = onNuevaMetaCampamento)

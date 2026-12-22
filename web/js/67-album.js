@@ -1149,5 +1149,14 @@
     await Store.nube.sb.from("album_aportantes").delete().eq("album_id", id).eq("user_id", Store.nube.dueno);
     COMP.mios = null; toast("Saliste del álbum compartido"); ir("ruta", "albumes");
   };
-  window.Album = { recuerdos, datosAlbum };
+  /* Pegar (Ctrl+V) o arrastrar fotos sobre el Álbum: se abre «Importar varias fotos» con ellas, que propone la fecha de cada una */
+  const traer = (e, lista) => {
+    const fs = [...(lista || [])].filter(f => f.type.startsWith("image/")), sel = String(estado.sel || "");
+    if (!fs.length || document.querySelector("dialog[open],.cu") || e.target.closest?.("input,textarea,[contenteditable]") || estado.sec !== "ruta" || !(sel === "albumes" || sel.startsWith("album:"))) return;
+    e.preventDefault(); dialogoImportar(fs, sel.startsWith("album:") ? sel.slice(6) : "");
+  };
+  addEventListener("paste", e => traer(e, e.clipboardData?.files));
+  addEventListener("dragover", e => { if (estado.sec === "ruta" && /^album/.test(String(estado.sel || "")) && [...(e.dataTransfer?.types || [])].includes("Files")) e.preventDefault(); });
+  addEventListener("drop", e => traer(e, e.dataTransfer?.files));
+  window.Album = { recuerdos, datosAlbum, urlsDe, subirFoto };
 })();
