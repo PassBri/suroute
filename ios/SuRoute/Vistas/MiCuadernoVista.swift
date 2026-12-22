@@ -4,7 +4,7 @@ import WebKit
 /// Mi cuaderno (igual que la web, web/js/87-cuaderno.js, y Android, ui/cuaderno/Cuaderno.kt): hojear página por página
 /// el día a día, el mes, el año y el Álbum. El libro lo dibuja el motor compartido (assets/cuaderno/cuaderno.js); aquí se
 /// le pasan los datos que ya existen y se guarda lo que se escribe en el mismo lugar de siempre (el cierre del día).
-struct CuadernoVista: View {
+struct MiCuadernoVista: View {
     @Environment(Almacen.self) private var a
     @Environment(\.dismiss) private var cerrar
     @Environment(\.colorScheme) private var esquema
@@ -14,7 +14,7 @@ struct CuadernoVista: View {
         let _ = a.version
         ZStack {
             (esquema == .dark ? Color(red: 0.078, green: 0.098, blue: 0.114) : Color(red: 0.827, green: 0.851, blue: 0.851)).ignoresSafeArea()
-            CuadernoWeb(datos: Cuaderno.datos(a), noche: esquema == .dark) { o in
+            MiCuadernoWeb(datos: MiCuaderno.datos(a), noche: esquema == .dark) { o in
                 func s(_ k: String) -> String { o[k] as? String ?? "" }
                 switch s("que") {
                 case "guardar":
@@ -37,7 +37,7 @@ struct CuadernoVista: View {
 }
 
 @MainActor
-enum Cuaderno {
+enum MiCuaderno {
     /// Los datos del cuaderno, con las mismas claves de la web
     static func datos(_ a: Almacen) -> [String: Any] {
         var dias: [String: Any] = [:], meses: [String: [String: Any]] = [:], anios: [String: Any] = [:]
@@ -67,7 +67,7 @@ enum Cuaderno {
     }
 }
 
-private struct CuadernoWeb: UIViewRepresentable {
+private struct MiCuadernoWeb: UIViewRepresentable {
     let datos: [String: Any]
     let noche: Bool
     let alMensaje: ([String: Any]) -> Void
@@ -76,7 +76,7 @@ private struct CuadernoWeb: UIViewRepresentable {
         let cfg = WKWebViewConfiguration(); cfg.userContentController.add(context.coordinator, name: "suroute")
         let w = WKWebView(frame: .zero, configuration: cfg); w.isOpaque = false; w.backgroundColor = .clear
         w.scrollView.isScrollEnabled = false; w.navigationDelegate = context.coordinator
-        if let u = Cuaderno.preparar() { w.loadFileURL(u, allowingReadAccessTo: Album.biblioteca) }
+        if let u = MiCuaderno.preparar() { w.loadFileURL(u, allowingReadAccessTo: Album.biblioteca) }
         return w
     }
     func updateUIView(_ w: WKWebView, context: Context) {
@@ -87,9 +87,9 @@ private struct CuadernoWeb: UIViewRepresentable {
 
     @MainActor
     final class Coord: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
-        var padre: CuadernoWeb
+        var padre: MiCuadernoWeb
         private var firma: String?
-        init(_ p: CuadernoWeb) { padre = p }
+        init(_ p: MiCuadernoWeb) { padre = p }
         private func firmaDe(_ d: [String: Any]) -> String {
             (d["recuerdos"] as? [[String: Any]] ?? []).map { r in "\(r["id"] ?? "")\(r["f"] ?? "")\(r["t"] ?? "")\(r["n"] ?? "")\((r["fotos"] as? [Any])?.count ?? 0)" }.joined(separator: "|")
         }

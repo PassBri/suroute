@@ -66,7 +66,7 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 
 /*
- * Mi cuaderno (igual que la web, web/js/87-cuaderno.js, y el iPhone, CuadernoVista.swift): hojear página por página el
+ * Mi cuaderno (igual que la web, web/js/87-cuaderno.js, y el iPhone, MiCuadernoVista.swift): hojear página por página el
  * día a día, el mes, el año y el Álbum. El libro lo dibuja el motor compartido (assets/cuaderno/cuaderno.js) en un WebView;
  * aquí se le pasan los datos que ya existen y se guarda lo que se escribe en el mismo lugar de siempre (el cierre del día).
  */

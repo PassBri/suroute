@@ -1,6 +1,6 @@
 /* =====================================================================================
  * Mi cuaderno: el día a día, el mes, el año y el Álbum como un cuaderno que se hojea página por página.
- * Un solo motor para la web (web/js/87-cuaderno.js), Android (ui/cuaderno) y el iPhone (CuadernoVista).
+ * Un solo motor para la web (web/js/87-cuaderno.js), Android (ui/cuaderno) y el iPhone (MiCuadernoVista).
  * No guarda nada: muestra lo que ya está en SuRoute y avisa a quien lo abrió cuando se escribe o se agrega una foto.
  *
  *   const c = CuadernoSR.abrir({ datos, idioma, noche, foto, alGuardar, alFoto, alArchivos, alCerrar });
