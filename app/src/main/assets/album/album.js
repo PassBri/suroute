@@ -2373,13 +2373,13 @@
       var con = out.length === 0, fi = con ? ficha(d, r, true) : "", t = num(p.t, 60, 100, 100), pg0;
       if (!gs.length) { if (con && (r.titulo || r.nota)) out.push(pag("cita", '<div class="cita-c"><p class="cita-t' + aMano(r.nota || r.titulo) + '">' + esc(r.nota || r.titulo) + '</p><p class="meta">' + pie(d, r) + "</p></div>")); return; }
       if (ly === "COMPLETA") pg0 = pag("completa", foto(gs[0], "sangre") + (con ? '<div class="pie-sobre">' + pie(d, r) + "</div>" : ""));
-      else if (ly === "VERTICAL") pg0 = pag("una-v", foto(gs[0], "alto") + fi, (n + j) % 2 ? "der" : "izq");
-      else if (ly === "MARCO") pg0 = pag("marco", foto(gs[0], "enmarcada") + (con ? ficha(d, r, true, "centro") : ""));
-      else if (gs.length === 1) pg0 = pag("una", foto(gs[0], "ancha") + fi);
-      else if (gs.length === 2) pg0 = pag("dos", foto(gs[0], "a") + foto(gs[1], "b") + fi);
-      else if (gs.length === 3) pg0 = pag("tres", (con ? ficha(d, r, true, "arriba") : "") + foto(gs[0], "a") + foto(gs[1], "b") + foto(gs[2], "c"), con ? "" : "sin-ficha");
-      else if (gs.length === 4) pg0 = pag("cuatro", (con ? ficha(d, r, true, "arriba") : "") + gs.map(function (f, k) { return foto(f, "c" + k); }).join(""), con ? "" : "sin-ficha");
-      else pg0 = pag("seis", (con ? ficha(d, r, true, "arriba") : "") + gs.map(function (f, k) { return foto(f, "s" + k + (gs.length === 5 && k === 4 ? " ult" : "")); }).join(""), con ? "" : "sin-ficha");
+      else if (ly === "VERTICAL") pg0 = sola(d, r, gs[0], "una-v", con, n + j);
+      else if (ly === "MARCO") pg0 = sola(d, r, gs[0], "marco", con, n + j);
+      else if (gs.length === 1) pg0 = sola(d, r, gs[0], "una", con, n + j);
+      else if (gs.length === 2) pg0 = pag("dos", enLugar(d, gs[0], "a", "dos") + enLugar(d, gs[1], "b", "dos") + fi);
+      else if (gs.length === 3) pg0 = pag("tres", (con ? ficha(d, r, true, "arriba") : "") + enLugar(d, gs[0], "a", "tres") + enLugar(d, gs[1], "b", "tres") + enLugar(d, gs[2], "c", "tres"), con ? "" : "sin-ficha");
+      else if (gs.length === 4) pg0 = pag("cuatro", (con ? ficha(d, r, true, "arriba") : "") + gs.map(function (f, k) { return enLugar(d, f, "c" + k, con ? "cuatro" : "cuatro-s"); }).join(""), con ? "" : "sin-ficha");
+      else pg0 = pag("seis", (con ? ficha(d, r, true, "arriba") : "") + gs.map(function (f, k) { return gs.length === 5 && k === 4 ? foto(f, "s4 ult") : enLugar(d, f, "s" + k, con ? "seis" : "seis-s"); }).join(""), con ? "" : "sin-ficha");
       // Fotos más pequeñas: se encogen dentro de su lugar, sin moverse
       if (t < 100) pg0.html = pg0.html.replace(/^<section class="([^"]*)"/, '<section class="$1 tam" style="--t:' + (t / 100) + '"');
       out.push(adornarPagina(pg0, p));
@@ -2388,21 +2388,56 @@
     if (resto.length) out = out.concat(paginasRecuerdoBase(d, { fotos: resto, fecha: r.fecha, ly: "MOSAICO" }, n + out.length).map(function (p) { return { tipo: p.tipo, html: p.html.replace('class="ficha', 'class="ficha oculta') }; }));
     return out;
   }
+  /* ---------- Fotos enteras ----------
+   * Una foto sola nunca se recorta; en las páginas de varias se acepta una
+   * pizca, y si perdería más (un afiche, una captura, la Brújula, una panorámica) va completa y con su propia proporción, montada sobre el papel. Si la persona ya
+   * la encuadró o la acercó, se respeta lo que hizo. Las medidas en milímetros son las de las plantillas del estilo. */
+  function altoPag(d) { return formato(d) === "VERTICAL" ? 280 : 210; }
+  function corte(f, w, h) { if (!f.w || !f.h || f.fx != null || f.fy != null || (f.z || 100) > 100) return 0; var a = f.w / f.h, b = w / h; return 1 - Math.min(a / b, b / a); }
+  function lugar(d, t, c) {
+    var v = formato(d) === "VERTICAL";
+    return { una: [210, v ? 184 : 136], "una-v": [v ? 132 : 120, v ? 280 : 210], marco: [162, v ? 196 : 132], dos: c === "a" ? [210, v ? 160 : 118] : [84, v ? 100 : 72], tres: c === "a" ? [182, v ? 128 : 89] : [89.5, v ? 91 : 60],
+      cuatro: [89.5, v ? 109.5 : 74.5], "cuatro-s": [89.5, v ? 124.5 : 89.5], seis: [89.5, v ? 71 : 48], "seis-s": [89.5, v ? 81 : 59] }[t];
+  }
+  function encajar(f, w, h) { var a = f.w / f.h; return a > w / h ? [w, w / a] : [h * a, h]; }
+  function montada(f, clase, est) { return foto(f, clase + " entera").replace('<div class="', '<div style="' + est + '" class="'); }
+  /** Una foto de una página con varias: en su sitio, y si no cabe sin mutilarse, más pequeña y centrada en él. */
+  function enLugar(d, f, clase, t) {
+    var q = lugar(d, t, clase); if (corte(f, q[0], q[1]) <= .04) return foto(f, clase);
+    var sangra = t === "dos" && clase === "a", e = encajar(f, sangra ? 182 : q[0], sangra ? q[1] - 14 : q[1]), x = (q[0] - e[0]) / 2, y = sangra ? q[1] - e[1] : (q[1] - e[1]) / 2;
+    return montada(f, clase, "width:" + e[0].toFixed(1) + "mm;height:" + e[1].toFixed(1) + "mm;margin:" + y.toFixed(1) + "mm " + x.toFixed(1) + "mm");
+  }
+  /** La página de una sola foto. La página se adapta a la foto: a sangre si su proporción llena bien la hoja; si no, montada y centrada, con la ficha debajo. */
+  function sola(d, r, f, t, con, n) {
+    var q = lugar(d, t), H = altoPag(d), fic = function (cls, est) { return con ? ficha(d, r, true, cls).replace('<div class="', '<div style="' + est + '" class="') : ""; }, a = f.w / f.h, mm = function (v) { return v.toFixed(1) + "mm"; };
+    if (corte(f, q[0], q[1]) <= .02) return t === "una-v" ? pag("una-v", foto(f, "alto") + (con ? ficha(d, r, true) : ""), n % 2 ? "der" : "izq") : t === "marco" ? pag("marco", foto(f, "enmarcada") + (con ? ficha(d, r, true, "centro") : "")) : pag("una", foto(f, "ancha") + (con ? ficha(d, r, true) : ""));
+    var pide = con ? 21 + (String(r.titulo || "").length > 34 ? 9 : 0) + (r.nota ? 6 + Math.min(7, Math.ceil(r.nota.length / 52)) * 7.4 : 0) : 0, h = 210 / a, w = H * a;
+    if (t === "una" && h >= H * .5 && h <= H - (con ? pide + 22 : 0)) return pag("una", foto(f, "ancha").replace('<div class="', '<div style="height:' + mm(h) + '" class="') + fic("", "top:" + mm(h + 11)));
+    if (t === "una-v" && w >= 90 && w <= 140) return pag("una-v", foto(f, "alto").replace('<div class="', '<div style="width:' + mm(w) + '" class="') + fic("", "width:" + mm(Math.min(62, 210 - w - 24))), n % 2 ? "der" : "izq");
+    var e = encajar(f, 178, Math.max(80, H - 34 - (pide ? pide + 8 : 0))), y = Math.max(14, (H - e[1] - (pide ? pide + 8 : 0)) / 2 - 2);
+    return pag("entera", montada(f, "sola", "width:" + mm(e[0]) + ";height:" + mm(e[1]) + ";left:" + mm((210 - e[0]) / 2) + ";top:" + mm(y)) + fic("centro", "top:" + mm(y + e[1] + 8)));
+  }
+  /** Las fotos de las publicaciones llegan sin medidas en los teléfonos: se toman antes de armar. */
+  function medir(d) {
+    var fs = []; (d.recuerdos || []).forEach(function (r) { (r.fotos || []).forEach(function (f) { if (!f.w || !f.h) fs.push(f); }); });
+    return Promise.all(fs.map(function (f) { return new Promise(function (ok) { var i = new Image(), t = setTimeout(ok, 8000); i.onload = function () { f.w = i.naturalWidth; f.h = i.naturalHeight; clearTimeout(t); ok(); }; i.onerror = function () { clearTimeout(t); ok(); }; i.src = f.src; }); })).then(function () { return d; });
+  }
   function paginasRecuerdoBase(d, r, n) {
     var fs = r.fotos || [], out = [], cab = '<p class="pie">' + pie(d, r) + "</p>";
     if (r.pg && r.pg.length) return paginasManuales(d, r, n, fs);
     if (!fs.length) { if (r.titulo || r.nota) out.push(pag("cita", '<div class="cita-c"><p class="cita-t' + aMano(r.nota || r.titulo) + '">' + esc(r.nota || r.titulo) + '</p><p class="meta">' + pie(d, r) + "</p></div>")); return out; }
     var buena = function (f) { return Math.max(f.w || 0, f.h || 0) >= 1650; };
     var vertical = function (f) { return (f.h || 0) > (f.w || 0) * 1.05; };
-    if (r.ly === "LADO") { fs.forEach(function (f, k) { out.push(pag("una-v", foto(f, "alto") + (k ? "" : ficha(d, r, true)), (n + k) % 2 ? "der" : "izq")); }); return out; }
-    if (r.ly === "MARCO") { fs.forEach(function (f, k) { out.push(pag("marco", foto(f, "enmarcada") + (k ? "" : ficha(d, r, true, "centro")))); }); return out; }
+    if (r.ly === "LADO") { fs.forEach(function (f, k) { out.push(sola(d, r, f, "una-v", !k, n + k)); }); return out; }
+    if (r.ly === "MARCO") { fs.forEach(function (f, k) { out.push(sola(d, r, f, "marco", !k, n + k)); }); return out; }
     if (r.ly === "MOSAICO") {
       for (var m = 0; m < fs.length; m += 4) {
         var gm = fs.slice(m, m + 4);
+        if (gm.length === 1) { out.push(sola(d, r, gm[0], "una", !m, n + m)); continue; }
         out.push(pag(gm.length === 4 ? "cuatro" : gm.length === 3 ? "tres" : gm.length === 2 ? "dos" : "una",
-          gm.length === 4 ? (m ? "" : ficha(d, r, true, "arriba")) + gm.map(function (f, k) { return foto(f, "c" + k); }).join("")
-          : gm.length === 3 ? (m ? "" : ficha(d, r, true, "arriba")) + foto(gm[0], "a") + foto(gm[1], "b") + foto(gm[2], "c")
-          : gm.length === 2 ? foto(gm[0], "a") + foto(gm[1], "b") + (m ? "" : ficha(d, r, true))
+          gm.length === 4 ? (m ? "" : ficha(d, r, true, "arriba")) + gm.map(function (f, k) { return enLugar(d, f, "c" + k, m ? "cuatro-s" : "cuatro"); }).join("")
+          : gm.length === 3 ? (m ? "" : ficha(d, r, true, "arriba")) + enLugar(d, gm[0], "a", "tres") + enLugar(d, gm[1], "b", "tres") + enLugar(d, gm[2], "c", "tres")
+          : gm.length === 2 ? enLugar(d, gm[0], "a", "dos") + enLugar(d, gm[1], "b", "dos") + (m ? "" : ficha(d, r, true))
           : foto(gm[0], "ancha") + (m ? "" : ficha(d, r, true)), gm.length === 4 && m ? "sin-ficha" : ""));
       }
       return out;
@@ -2411,24 +2446,23 @@
       fs.forEach(function (f, k) {
         out.push(r.ly === "COMPLETA"
           ? pag("completa", foto(f, "sangre") + (k ? "" : '<div class="pie-sobre">' + pie(d, r) + "</div>"))
-          : vertical(f) ? pag("una-v", foto(f, "alto") + (k ? "" : ficha(d, r, true)), (n + k) % 2 ? "der" : "izq") : pag("una", foto(f, "ancha") + (k ? "" : ficha(d, r, true))));
+          : sola(d, r, f, vertical(f) ? "una-v" : "una", !k, n + k));
       });
       if (r.ly === "COMPLETA" && r.nota) out.push(pag("cita", '<div class="cita-c"><p class="cita-t' + aMano(r.nota) + '">' + esc(r.nota) + '</p><p class="meta">' + pie(d, r) + "</p></div>"));
       return out;
     }
     if (fs.length === 1) {
       var f1 = fs[0];
-      if (buena(f1) && n % 3 === 0 && !r.nota) out.push(pag("completa", foto(f1, "sangre") + '<div class="pie-sobre"><b>' + esc(r.titulo || ocasion(d, r) || fecha(d, r.fecha, true)) + "</b><span>" + esc([r.titulo || ocasion(d, r) ? rango(d, r) : "", r.lugar].filter(Boolean).join(", ")) + "</span></div>"));
-      else if (vertical(f1)) out.push(pag("una-v", foto(f1, "alto") + ficha(d, r, true), n % 2 ? "der" : "izq"));
-      else out.push(pag("una", foto(f1, "ancha") + ficha(d, r, true)));
+      if (buena(f1) && n % 3 === 0 && !r.nota && corte(f1, 210, altoPag(d)) <= .08) out.push(pag("completa", foto(f1, "sangre") + '<div class="pie-sobre"><b>' + esc(r.titulo || ocasion(d, r) || fecha(d, r.fecha, true)) + "</b><span>" + esc([r.titulo || ocasion(d, r) ? rango(d, r) : "", r.lugar].filter(Boolean).join(", ")) + "</span></div>"));
+      else out.push(sola(d, r, f1, vertical(f1) ? "una-v" : "una", true, n));
       return out;
     }
-    if (fs.length === 2) { out.push(pag("dos", foto(fs[0], "a") + foto(fs[1], "b") + ficha(d, r, true))); return out; }
-    if (fs.length === 3) { out.push(pag("tres", ficha(d, r, true, "arriba") + foto(fs[0], "a") + foto(fs[1], "b") + foto(fs[2], "c"))); return out; }
+    if (fs.length === 2) { out.push(pag("dos", enLugar(d, fs[0], "a", "dos") + enLugar(d, fs[1], "b", "dos") + ficha(d, r, true))); return out; }
+    if (fs.length === 3) { out.push(pag("tres", ficha(d, r, true, "arriba") + enLugar(d, fs[0], "a", "tres") + enLugar(d, fs[1], "b", "tres") + enLugar(d, fs[2], "c", "tres"))); return out; }
     for (var i = 0; i < fs.length; i += 4) {
       var g = fs.slice(i, i + 4);
       if (g.length < 4 && i > 0) { var resto = { fotos: g, fecha: r.fecha }; out = out.concat(paginasRecuerdoBase(d, resto, 1)); break; }
-      out.push(pag("cuatro", (i === 0 ? ficha(d, r, true, "arriba") : "") + g.map(function (f, k) { return foto(f, "c" + k); }).join(""), i === 0 ? "" : "sin-ficha"));
+      out.push(pag("cuatro", (i === 0 ? ficha(d, r, true, "arriba") : "") + g.map(function (f, k) { return enLugar(d, f, "c" + k, i ? "cuatro-s" : "cuatro"); }).join(""), i === 0 ? "" : "sin-ficha"));
     }
     return out;
   }
@@ -2488,7 +2522,7 @@
     if (d.carta) out.push(pag("carta", '<div class="carta-c"><p class="carta-t">' + esc(d.carta).replace(/\n/g, "<br>") + "</p>" + (d.firma ? '<p class="firma">' + esc(d.firma) + "</p>" : "") + "</div>" + MARCA));
     if ((out.length + 1) % 2) out.push(pag("blanca", '<p class="mano">' + esc(txt(d, "aMano", "Para escribir a mano")) + "</p>"));
     out.forEach(function (p, i) {
-      if (!/^(una|una-v|marco|dos|tres|cuatro|cita|viaje|carta|blanca)$/.test(p.tipo)) return;
+      if (!/^(una|una-v|entera|marco|dos|tres|cuatro|cita|viaje|carta|blanca)$/.test(p.tipo)) return;
       // El número va en la esquina exterior; en la foto vertical, del lado del texto
       var lado = p.tipo === "una-v" ? (p.html.indexOf("pg-una-v izq") >= 0 ? "der" : "izq") : (i % 2 ? "izq" : "der");
       p.html = p.html.replace(/<\/section>$/, '<span class="folio ' + lado + '">' + (i + 1) + "</span></section>");
@@ -2499,7 +2533,7 @@
 
   /** Las fotos que se verán suaves al imprimir, con la página donde quedan. */
   function calidad(d) {
-    var v = formato(d) === "VERTICAL", avisos = [], mm = { completa: v ? 280 : 210, una: 210, marco: v ? 180 : 162, "una-v": v ? 280 : 210, dos: 210, tres: 182, cuatro: v ? 110 : 90, viaje: v ? 280 : 210 };
+    var v = formato(d) === "VERTICAL", avisos = [], mm = { completa: v ? 280 : 210, una: 210, entera: 178, marco: v ? 180 : 162, "una-v": v ? 280 : 210, dos: 210, tres: 182, cuatro: v ? 110 : 90, viaje: v ? 280 : 210 };
     paginas(d).forEach(function (p, i) {
       var srcs = p.html.match(/src="([^"]+)"/g) || [];
       srcs.forEach(function (s, k) {
@@ -2593,6 +2627,7 @@
     ".alb.VERTICAL .pg-cuatro .c0,.alb.VERTICAL .pg-cuatro .c1{height:109.5mm}.alb.VERTICAL .pg-cuatro .c2,.alb.VERTICAL .pg-cuatro .c3{top:156.5mm;height:109.5mm}",
     ".alb.VERTICAL .pg-cuatro.sin-ficha .c0,.alb.VERTICAL .pg-cuatro.sin-ficha .c1{top:14mm;height:124.5mm}.alb.VERTICAL .pg-cuatro.sin-ficha .c2,.alb.VERTICAL .pg-cuatro.sin-ficha .c3{top:141.5mm;height:124.5mm}",
     ".alb.EXPEDICION .pg-dos .b,.alb.EXPEDICION .pg-tres .ft,.alb.EXPEDICION .pg-cuatro .ft{box-shadow:0 .6mm 1.6mm rgba(60,40,20,.25)}.alb.EXPEDICION .pg-dos .b{transform:rotate(1.6deg)}.alb.EXPEDICION .pg-tres .b{transform:rotate(-1.2deg)}.alb.EXPEDICION .pg-tres .c{transform:rotate(1.4deg)}",
+    ".alb .ft.entera{border:1.6mm solid #FFFDF8;border-radius:0;box-shadow:0 .3mm .7mm rgba(50,34,18,.3),0 1mm 3mm rgba(50,34,18,.2)}",
     ".alb .sangre,.alb .ancha,.alb .alto,.alb .pg-dos .a{--marco:0}",
     // Fondos, estilos de foto, fotos inclinadas, texto y adornos de las páginas armadas a mano
     ".alb .pg.fo-blanco{--papel:#FFFFFF}.alb .pg.fo-crema{--papel:#F6EEDC}.alb .pg.fo-kraft{--papel:#CDB38E;--suave:#5A4632;--tinta:#2E2116}.alb .pg.fo-salvia{--papel:#DCE3D3}.alb .pg.fo-cielo{--papel:#DCE7EE}.alb .pg.fo-rosa{--papel:#F4E1DC}",
@@ -2641,6 +2676,7 @@
     ".alb .pg-viaje .datos b{display:block;font-family:var(--titulo);font-weight:400;font-size:9mm;color:var(--lacre);font-variant-numeric:tabular-nums}.alb .pg-viaje .datos span{font-family:var(--sans);font-size:3mm;color:var(--suave)}",
     ".alb .carta-t{margin:0}.alb .pg-carta .marca-sr{right:24mm;bottom:22mm}",
     ".alb.VERTICAL{--alto:280mm}",
+    ".alb.SANTANDER .pg-blanca::after,.alb .pg-blanca.SANTANDER::after{left:24mm;right:24mm;top:34mm;bottom:24mm;height:auto;opacity:1;background:repeating-linear-gradient(to bottom,transparent 0,transparent 11.6mm,var(--filete) 11.6mm,var(--filete) 12mm)}",
     ".alb.VERTICAL .pg-portada .tapa{height:205mm}.alb.VERTICAL .pg-portada .banda{height:75mm}.alb.VERTICAL .pg-portada .medallon{width:120mm;height:120mm}",
     ".alb .pg-blanca .mano{position:absolute;left:24mm;top:22mm;font-family:var(--sans);font-size:3mm;color:var(--suave);margin:0}",
     ".alb .pg-blanca::after{content:'';position:absolute;left:24mm;right:24mm;top:34mm;bottom:24mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent 11.6mm,var(--filete) 11.6mm,var(--filete) 12mm)}",
@@ -2776,5 +2812,5 @@
       "</body></html>";
   }
 
-  raiz.AlbumSR = { DISENOS: DISENOS, FORMATOS: FORMATOS, FILTROS: FILTROS, estiloFoto: estiloFoto, adornos: ADORNOS, filtroFoto: filtroFoto, paginas: paginas, ordenar: ordenar, calidad: calidad, documento: documento, css: CSS, version: 2 };
+  raiz.AlbumSR = { medir: medir, DISENOS: DISENOS, FORMATOS: FORMATOS, FILTROS: FILTROS, estiloFoto: estiloFoto, adornos: ADORNOS, filtroFoto: filtroFoto, paginas: paginas, ordenar: ordenar, calidad: calidad, documento: documento, css: CSS, version: 2 };
 })(typeof window !== "undefined" ? window : this);

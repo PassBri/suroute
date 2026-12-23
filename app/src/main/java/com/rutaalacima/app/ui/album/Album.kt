@@ -616,16 +616,19 @@ object MotorAlbum {
     @SuppressLint("SetJavaScriptEnabled")
     suspend fun armar(ctx: Context, datos: String, modo: String): Resultado? = withContext(Dispatchers.Main) {
         suspendCancellableCoroutine { cont ->
-            val w = WebView(ctx); w.settings.javaScriptEnabled = true
+            val w = WebView(ctx); w.settings.javaScriptEnabled = true; w.settings.allowFileAccess = true
             val shell = """<!doctype html><html><head><meta charset="utf-8"><script src="file:///android_asset/album/album.js"></script></head><body><script>
-                var d=$datos;window.R=JSON.stringify({h:AlbumSR.documento(d,'$modo'),p:AlbumSR.paginas(d).length,a:AlbumSR.calidad(d).length});</script></body></html>"""
+                var d=$datos;AlbumSR.medir(d).then(function(){window.R=JSON.stringify({h:AlbumSR.documento(d,'$modo'),p:AlbumSR.paginas(d).length,a:AlbumSR.calidad(d).length})});</script></body></html>"""
             w.webViewClient = object : WebViewClient() {
                 override fun onPageFinished(view: WebView, url: String?) {
-                    view.evaluateJavascript("window.R") { r ->
+                    // Primero se miden las fotos de las publicaciones: el resultado llega cuando terminan de cargar
+                    fun mirar(veces: Int): Unit = view.evaluateJavascript("window.R") { r ->
+                        if ((r == null || r == "null") && veces < 120 && cont.isActive) { view.postDelayed({ mirar(veces + 1) }, 120); return@evaluateJavascript }
                         val o = runCatching { Json.parseToJsonElement(Json.parseToJsonElement(r).jsonPrimitive.content).jsonObject }.getOrNull()
                         if (cont.isActive) cont.resume(o?.let { Resultado(it["h"]!!.jsonPrimitive.content, it["p"]!!.jsonPrimitive.intOrNull ?: 0, it["a"]!!.jsonPrimitive.intOrNull ?: 0) })
                         view.destroy()
                     }
+                    mirar(0)
                 }
             }
             w.loadDataWithBaseURL("file:///android_asset/album/", shell, "text/html", "utf-8", null)
