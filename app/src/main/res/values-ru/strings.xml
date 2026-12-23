@@ -4923,5 +4923,8 @@
     <string name="cuaderno_titulo">Моя тетрадь</string>
     <string name="cuaderno_editalb">Открыть и изменить альбом</string>
     <string name="cuaderno_editalbd">В книге ты пишешь и меняешь обложку, фото, шрифт и дизайн.</string>
+    <string name="cuaderno_hito">Показать в моей тетради</string>
+    <string name="cuaderno_hitod">Когда достигнешь, цель появится среди покорённых вершин, только с названием и датой. Видно, даже если финансы заблокированы.</string>
+    <string name="cuaderno_hitov">Будет так: «%1$s»</string>
     <string name="cuaderno_sub">Листай свой день, месяц, год и альбом</string>
 </resources>

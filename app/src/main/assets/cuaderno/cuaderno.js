@@ -52,8 +52,9 @@
     var D, vista = op.dia ? "dia" : op.vista || "cumbre", pos = { cumbre: 0, dia: 0, mes: 0, anio: 0, album: 0 }, P = [], cache = {}, extra = {}, urls = {}, nuevo = null, cerrado = true, aire = null, W, H, u, una, sx;
 
     var HOJAS = ["rayas", "puntos", "cuadros", "lisa"], papel = HOJAS.indexOf(op.hoja) >= 0 ? op.hoja : "", nomTapa = String(op.nombre || "").trim(), cayo = null, SU = String(op.suelto || "");
+    /* coronados: los hitos de Ascenso financiero que la persona quiso ver aquí, [{ id, t, f }]: sin montos y sin leer sus finanzas. */
     /* Lo que se guarda por página: ajustes = { "letras": JSON con la letra de un libro o de una página, "nota:mes1:2026-12": texto } */
-    var AJ = op.ajustes || {}, LT = {}, HJ = {}, NO = {}; try { HJ = JSON.parse(AJ.hojas || "{}") || {}; } catch (e) { HJ = {}; } try { LT = JSON.parse(AJ.letras || "{}") || {}; } catch (e) { LT = {}; } Object.keys(AJ).forEach(function (k) { if (k.indexOf("nota:") === 0) NO[k.slice(5)] = AJ[k]; });
+    var AJ = op.ajustes || {}, LT = {}, HJ = {}, NO = {}; try { HJ = JSON.parse(AJ.hojas || "{}") || {}; } catch (e) { HJ = {}; } try { LT = JSON.parse(AJ.letras || "{}") || {}; } catch (e) { LT = {}; } var COR = []; try { COR = JSON.parse(AJ.coronados || "[]") || []; } catch (e) { COR = []; } COR = COR.filter(function (h) { return h && h.t && /^\d{4}-\d\d-\d\d$/.test(h.f || ""); }).sort(function (a, b) { return a.f < b.f ? 1 : -1; }); Object.keys(AJ).forEach(function (k) { if (k.indexOf("nota:") === 0) NO[k.slice(5)] = AJ[k]; });
     /* ---------- Un cuaderno por año, cada uno con su tapa ---------- */
     var TAPAS = ["burdeos", "azul", "verde", "grafito", "miel", "ciruela"], tapas = {}, anioC = SU ? SU : op.anio ? String(op.anio) : (op.dia && op.dia <= op.datos.hoy ? op.dia : op.datos.hoy).slice(0, 4), masViejo = null;
     String(op.tapas || "").split(",").forEach(function (q) { var p = q.split(":"); if (/^\d{4}a?$/.test(p[0]) && TAPAS.indexOf(p[1]) >= 0) tapas[p[0]] = p[1]; });
@@ -187,6 +188,7 @@
     function mensuales(a) { var l = []; Object.keys(D.meses).sort().forEach(function (k) { if (k.slice(0, 4) === a) (D.meses[k].metas || []).forEach(function (m) { l.push({ k: k, m: m }); }); }); return l; }
     /** Avance de una meta del año: el promedio de sus metas del mes; si no tiene, el que se escribió. */
     function avance(m) { var h = []; Object.keys(D.meses).forEach(function (k) { (D.meses[k].metas || []).forEach(function (q) { if (q.m != null && String(q.m) === String(m.id)) h.push(q.p || 0); }); }); return h.length ? h.reduce(function (a, b) { return a + b; }, 0) / h.length : m.av || 0; }
+    function coronados() { return COR.filter(function (h) { return h.f.slice(0, 4) === anioC; }); }
     function delAnio() { return D.metas.filter(function (m) { return String(m.a) === anioC; }); }
     function hilo(m) { var a = anual(m.m); return a ? [a.t, a.c].filter(Boolean) : []; }
     function sube(l) { return l.length ? '<small class="sube" dir="auto">' + PICO + "<span>" + esc(l.join(" · ")) + "</span></small>" : ""; }
@@ -217,12 +219,14 @@
         return h + '<svg class="asc" viewBox="0 0 100 72" role="img" aria-label="' + esc(tx("ascenso") + ": " + pc + " %") + '"><path d="M4 10H96" class="r"/><text x="4" y="8">100 %</text><path d="M' + lin + "L" + u1[0].toFixed(1) + ' 62L4 62Z" class="a"/>' + (P1 < 1 && m < 12 ? '<path d="M' + u1.join(" ") + "L" + fin.join(" ") + '" class="r"/>' : "") + '<path d="M4 62H96" class="s"/><path d="M' + lin + '" class="l"/><path d="M' + u1[0] + " " + u1[1] + "v-8l" + (u1[0] > 85 ? -6 : 6) + ' 2.4-' + (u1[0] > 85 ? -6 : 6) + ' 2.4" class="b"/><text x="' + (u1[0] > 85 ? u1[0] - 8 : u1[0] + 8) + '" y="' + (u1[1] - 4) + '" class="v" text-anchor="' + (u1[0] > 85 ? "end" : "start") + '">' + pc + " %</text>" +
           porMes.map(function (_, j) { return '<text x="' + (X(j) + 3.8) + '" y="69" text-anchor="middle">' + esc(fmt(new Date(+anioC, j, 1), { month: "narrow" })) + "</text>"; }).join("") + '</svg><p class="nota">' + esc(tx("ascensod")) + "</p>";
       },
-      cumbre4: function () {
-        var l = delAnio().filter(function (m) { return avance(m) >= 1; }).map(function (m) { return [m.t, anioC]; }).concat(mensuales(anioC).filter(function (q) { return q.m.p >= 1; }).map(function (q) { return [q.m.t, may(fmt(deIso(q.k + "-01"), { month: "long" }))]; }).reverse());
-        var r = D.recuerdos.filter(function (q) { return (q.f || "").slice(0, 4) === anioC && (q.o === "CUMBRE" || q.o === "LOGRO") && q.fotos && q.fotos.length; }).pop(), n = r ? 6 : 10, h = "<h3>" + esc(tx("coronado")) + "</h3>";
+      cumbre4: function (p) {
+        var l = delAnio().filter(function (m) { return avance(m) >= 1; }).map(function (m) { return [m.t, anioC]; }).concat(coronados().map(function (h) { return [h.t, fmt(deIso(h.f), { day: "numeric", month: "long" })]; })).concat(mensuales(anioC).filter(function (q) { return q.m.p >= 1; }).map(function (q) { return [q.m.t, may(fmt(deIso(q.k + "-01"), { month: "long" }))]; }).reverse());
+        var r = D.recuerdos.filter(function (q) { return (q.f || "").slice(0, 4) === anioC && (q.o === "CUMBRE" || q.o === "LOGRO") && q.fotos && q.fotos.length; }).pop(), n = 0, cab = (r ? 58 : 96) + ((NO[claveNota(p)] || "").trim() ? 0 : 13), h = "<h3>" + esc(tx("coronado")) + "</h3>";
         if (r) { var c = caber(r.fotos[0], 66, 42); h += '<div class="fts" style="margin-top:' + "calc(var(--u)*2)" + '">' + foto(r, r.fotos[0], c[0], c[1]) + "</div>"; }
         if (!l.length) return h + (r ? "" : '<p dir="auto" class="lapiz">' + esc(tx("sincoronar")) + "</p>");
-        return h + '<ul class="cor">' + l.slice(0, n).map(function (q) { return "<li>" + PICO + mano(q[0], 1) + "<small>" + esc(q[1]) + "</small></li>"; }).join("") + "</ul>" + (l.length > n ? '<p class="nota">+ ' + (l.length - n) + "</p>" : "");
+        // Un logro se lee completo: si es largo ocupa varios renglones, con la fecha debajo
+        while (n < l.length) { var lar = l[n][0].length; cab -= lar > 15 ? Math.min(5, Math.ceil(lar / 25)) * 7.6 + 7 : 9.6; if (cab < 0 && n) break; n++; }
+        return h + '<ul class="cor">' + l.slice(0, n).map(function (q) { var larga = q[0].length > 15; return "<li" + (larga ? ' class="larga"' : "") + ">" + PICO + mano(q[0], larga ? 5 : 1) + "<small>" + esc(q[1]) + "</small></li>"; }).join("") + "</ul>" + (l.length > n ? '<p class="nota">+ ' + (l.length - n) + "</p>" : "");
       },
       dia: function (p) {
         var f = p.k, d = deIso(f), x = D.dias[f] || {}, rs = REC[f] || [], ft = []; rs.forEach(function (r) { (r.fotos || []).forEach(function (q) { ft.push([r, q]); }); });
@@ -649,7 +653,7 @@
      * Brújula que arma cada plataforma, por alInforme). El Ascenso financiero no sale en ninguno de los dos.
      * Un documento A5 (una página del cuaderno por hoja) con lo que se elija de un año. Al imprimir no se recorta nada: si un
      * texto no cabe, sigue en otra hoja; como todo va sobre los mismos renglones, nunca se parte una línea por la mitad. */
-    function aniosConAlgo() { var o = {}; Object.keys(D.dias).forEach(function (f) { if (escrito(f)) o[f.slice(0, 4)] = 1; }); D.recuerdos.forEach(function (q) { if (q.f <= D.hoy) o[q.f.slice(0, 4)] = 1; }); Object.keys(D.meses).concat(Object.keys(D.anios)).forEach(function (k) { if (k.slice(0, 4) <= D.hoy.slice(0, 4)) o[k.slice(0, 4)] = 1; }); o[D.hoy.slice(0, 4)] = 1; return Object.keys(o).sort().reverse(); }
+    function aniosConAlgo() { var o = {}; Object.keys(D.dias).forEach(function (f) { if (escrito(f)) o[f.slice(0, 4)] = 1; }); D.recuerdos.forEach(function (q) { if (q.f <= D.hoy) o[q.f.slice(0, 4)] = 1; }); COR.forEach(function (h) { if (h.f <= D.hoy) o[h.f.slice(0, 4)] = 1; }); Object.keys(D.meses).concat(Object.keys(D.anios)).forEach(function (k) { if (k.slice(0, 4) <= D.hoy.slice(0, 4)) o[k.slice(0, 4)] = 1; }); o[D.hoy.slice(0, 4)] = 1; return Object.keys(o).sort().reverse(); }
     function elegirImpresion() {
       var as = SU ? [SU] : aniosConAlgo(), sel = as.indexOf(anioC) >= 0 ? anioC : as[0];
       var cam = function (k, si) { return '<label class="cam"><input type="radio" name="que" value="' + k + '"' + (si ? " checked" : "") + "><span><b>" + esc(tx("d_" + k)) + "</b>" + esc(tx("d_" + k + "d")) + "</span></label>"; };
@@ -677,7 +681,7 @@
       var hs = [], pon = function (t, p, cls) { p = Object.assign({ t: t }, p); vista = t === "album" ? "album" : "mes"; hs.push('<section class="pg ' + (hs.length % 2 ? "i" : "d") + " " + (cls || "") + " l-" + letraDe(p) + claseHoja(p) + '">' + cuerpoDe(p) + "</section>"); }, de = function (l) { return l.filter(function (p) { return p.k && p.k.slice(0, 4) === a && (p.t !== "dia" || escrito(p.k) || REC[p.k]); }); }, antesC = anioC, dias, LC, n = 0, vistaA = vista; anioC = a; LC = listas(); dias = de(LC.dia); imprimiendo = true;
       try {
         if (q.portada && !SU) { hs.push('<section class="pg tapa t-' + colorDe(a) + '">' + rotulo(a) + "</section>"); }
-        if (q.cumbre) { var mz = mensuales(a), hay4 = { cumbre1: ((brujula() || {}).cumbre || "").trim(), cumbre2: delAnio().length, cumbre3: mz.some(function (z) { return (z.m.d || []).length; }), cumbre4: delAnio().some(function (z) { return avance(z) >= 1; }) || mz.some(function (z) { return z.m.p >= 1; }) }; LC.cumbre.forEach(function (p) { if (hay4[p.t]) { pon(p.t, p); n++; } }); }
+        if (q.cumbre) { var mz = mensuales(a), hay4 = { cumbre1: ((brujula() || {}).cumbre || "").trim(), cumbre2: delAnio().length, cumbre3: mz.some(function (z) { return (z.m.d || []).length; }), cumbre4: coronados().length || delAnio().some(function (z) { return avance(z) >= 1; }) || mz.some(function (z) { return z.m.p >= 1; }) }; LC.cumbre.forEach(function (p) { if (hay4[p.t]) { pon(p.t, p); n++; } }); }
         if (q.anio) { pon("anio1", { k: a }); pon("anio2", { k: a }); n++; }
         for (var m = 1; m <= 12; m++) { var k = a + "-" + dos(m), x = D.meses[k] || {}, ds = dias.filter(function (p) { return p.k.slice(0, 7) === k; }), hay = (x.metas || []).length || (x.logros || "").trim() || (x.agradecido || "").trim();
           if (q.mes && k <= D.hoy.slice(0, 7) && (ds.length || hay)) { pon("mes1", { k: k }); if (hay) pon("mes2", { k: k }); n++; } if (q.dia) ds.forEach(function (p) { pon("dia", p); n++; }); }

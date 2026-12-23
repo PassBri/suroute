@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -44,6 +45,7 @@ import androidx.compose.material.icons.filled.Savings
 import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -70,6 +72,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -96,11 +99,13 @@ private fun iconoHito(k: String): ImageVector = when (k) {
 }
 
 @Composable
-private fun nombreTipoHito(k: String) = stringResource(when (k) {
+private fun nombreTipoHito(k: String) = stringResource(tipoHitoTexto(k))
+
+internal fun tipoHitoTexto(k: String): Int = when (k) {
     "casa" -> R.string.hi_t_casa; "viaje" -> R.string.hi_t_viaje; "carro" -> R.string.hi_t_carro; "estudio" -> R.string.hi_t_estudio
     "deuda" -> R.string.hi_t_deuda; "negocio" -> R.string.hi_t_negocio; "ahorro" -> R.string.hi_t_ahorro; "familia" -> R.string.hi_t_familia
     else -> R.string.hi_t_otro
-})
+}
 
 private fun fechaLarga(f: String) = runCatching { LocalDate.parse(f).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)) }.getOrDefault(f)
 
@@ -252,6 +257,7 @@ private fun DialogoHito(h: Hito, nuevo: Boolean, onGuardar: (Hito) -> Unit, onBo
     var m by rememberSaveable { mutableStateOf(h.m?.let { if (it % 1.0 == 0.0) it.toLong().toString() else it.toString() } ?: "") }
     var n by rememberSaveable { mutableStateOf(h.n ?: "") }
     var ico by rememberSaveable { mutableStateOf(h.i) }
+    var cu by rememberSaveable { mutableStateOf(h.cu == 1) }
     var eligiendo by rememberSaveable { mutableStateOf(false) }
     val fechaOk = Regex("\\d{4}-\\d{2}-\\d{2}").matches(f) && runCatching { LocalDate.parse(f) }.isSuccess
     AlertDialog(
@@ -295,12 +301,22 @@ private fun DialogoHito(h: Hito, nuevo: Boolean, onGuardar: (Hito) -> Unit, onBo
                 OutlinedTextField(m, { m = it.filter { c -> c.isDigit() || c == '.' || c == ',' }.take(15) }, label = { Text(stringResource(R.string.hi_monto)) }, singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(n, { n = it.take(140) }, label = { Text(stringResource(R.string.hi_nota)) }, singleLine = true, modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
+                // En Mi cuaderno: solo si la persona lo marca, y sin montos
+                Row(Modifier.fillMaxWidth().padding(top = 10.dp).clip(RoundedCornerShape(12.dp)).toggleable(value = cu, role = Role.Checkbox, onValueChange = { cu = it }).padding(vertical = 8.dp)) {
+                    Checkbox(checked = cu, onCheckedChange = null, modifier = Modifier.padding(end = 12.dp, top = 2.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.cuaderno_hito), style = MaterialTheme.typography.bodyLarge)
+                        Text(stringResource(R.string.cuaderno_hitod), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (cu) Text(stringResource(R.string.cuaderno_hitov, Hitos.sinMontos(t).ifBlank { nombreTipoHito(k) }), Modifier.padding(top = 4.dp),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    }
+                }
                 if (!nuevo) TextButton(onClick = onBorrar, modifier = Modifier.padding(top = 6.dp)) { Text(stringResource(R.string.borrar), color = MaterialTheme.colorScheme.error) }
             }
         },
         confirmButton = {
             TextButton(enabled = t.isNotBlank() && fechaOk, onClick = {
-                onGuardar(h.copy(t = t.trim(), k = k, ok = ok, f = f, m = m.replace(',', '.').toDoubleOrNull()?.takeIf { it > 0 }, n = n.trim().ifBlank { null }, i = ico))
+                onGuardar(h.copy(t = t.trim(), k = k, ok = ok, f = f, m = m.replace(',', '.').toDoubleOrNull()?.takeIf { it > 0 }, n = n.trim().ifBlank { null }, i = ico, cu = if (cu) 1 else null))
             }) { Text(stringResource(R.string.guardar)) }
         },
         dismissButton = { TextButton(onClick = onCerrar) { Text(stringResource(R.string.cancelar)) } },

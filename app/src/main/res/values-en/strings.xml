@@ -4921,5 +4921,8 @@
     <string name="cuaderno_titulo">My notebook</string>
     <string name="cuaderno_editalb">Open and edit my album</string>
     <string name="cuaderno_editalbd">In the book you write and change the cover, photos, font and design.</string>
+    <string name="cuaderno_hito">Show it in my notebook</string>
+    <string name="cuaderno_hitod">Once achieved, it appears among the summits you\'ve reached, with only its name and date. It shows even while your finances are locked.</string>
+    <string name="cuaderno_hitov">It will read: “%1$s”</string>
     <string name="cuaderno_sub">Leaf through your day, month, year and album</string>
 </resources>

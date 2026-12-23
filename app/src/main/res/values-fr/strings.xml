@@ -4921,5 +4921,8 @@
     <string name="cuaderno_titulo">Mon carnet</string>
     <string name="cuaderno_editalb">Ouvrir et modifier mon album</string>
     <string name="cuaderno_editalbd">Dans le livre, tu écris et changes la couverture, les photos, l\'écriture et le design.</string>
+    <string name="cuaderno_hito">L\'afficher dans mon carnet</string>
+    <string name="cuaderno_hitod">Une fois atteint, il apparaît parmi tes sommets conquis, avec seulement son nom et sa date. Visible même si tes finances sont verrouillées.</string>
+    <string name="cuaderno_hitov">Il s\'affichera ainsi : « %1$s »</string>
     <string name="cuaderno_sub">Feuillette ton jour, ton mois, ton année et ton album</string>
 </resources>

@@ -4921,5 +4921,8 @@
     <string name="cuaderno_titulo">Il mio quaderno</string>
     <string name="cuaderno_editalb">Apri e modifica il mio album</string>
     <string name="cuaderno_editalbd">Nel libro scrivi e cambi copertina, foto, carattere e design.</string>
+    <string name="cuaderno_hito">Mostrarlo nel mio quaderno</string>
+    <string name="cuaderno_hitod">Quando lo raggiungi, appare tra le vette conquistate, solo con nome e data. Si vede anche se le finanze sono bloccate.</string>
+    <string name="cuaderno_hitov">Apparirà così: «%1$s»</string>
     <string name="cuaderno_sub">Sfoglia giorno, mese, anno e album</string>
 </resources>

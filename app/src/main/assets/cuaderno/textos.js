@@ -1876,6 +1876,48 @@ window.CUADERNO_TEXTOS = {
 "hi": "लिखावट और पन्ना",
 "ru": "Шрифт и страница"
 },
+"hito": {
+"es": "Mostrarlo en mi cuaderno",
+"en": "Show it in my notebook",
+"pt": "Mostrar no meu caderno",
+"fr": "L'afficher dans mon carnet",
+"de": "In meinem Notizbuch zeigen",
+"it": "Mostrarlo nel mio quaderno",
+"zh": "显示在我的笔记本中",
+"ja": "ノートに表示する",
+"ko": "내 노트에 표시",
+"ar": "اعرضه في دفتري",
+"hi": "मेरी डायरी में दिखाएँ",
+"ru": "Показать в моей тетради"
+},
+"hitod": {
+"es": "Cuando lo logres, sale en «Lo que ya coronaste», solo con su nombre y su fecha. Se ve aunque Ascenso financiero esté bloqueado.",
+"en": "Once achieved, it appears among the summits you've reached, with only its name and date. It shows even while your finances are locked.",
+"pt": "Quando você conseguir, aparece entre os cumes conquistados, só com o nome e a data. É visível mesmo com as finanças bloqueadas.",
+"fr": "Une fois atteint, il apparaît parmi tes sommets conquis, avec seulement son nom et sa date. Visible même si tes finances sont verrouillées.",
+"de": "Wenn du es erreicht hast, steht es bei deinen bezwungenen Gipfeln, nur mit Name und Datum. Sichtbar, auch wenn deine Finanzen gesperrt sind.",
+"it": "Quando lo raggiungi, appare tra le vette conquistate, solo con nome e data. Si vede anche se le finanze sono bloccate.",
+"zh": "达成后，它会出现在你已登顶的列表中，只显示名称和日期。即使财务已锁定也可见。",
+"ja": "達成すると、登頂した一覧に名前と日付だけが表示されます。家計がロック中でも見えます。",
+"ko": "달성하면 이미 오른 정상 목록에 이름과 날짜만 표시됩니다. 재정이 잠겨 있어도 보입니다.",
+"ar": "عند تحقيقه يظهر بين القمم التي بلغتها باسمه وتاريخه فقط. يظهر حتى لو كانت أموالك مقفلة.",
+"hi": "पूरा होने पर यह जीते हुए शिखरों में केवल नाम और तारीख के साथ दिखेगा। वित्त लॉक होने पर भी दिखता है।",
+"ru": "Когда достигнешь, цель появится среди покорённых вершин, только с названием и датой. Видно, даже если финансы заблокированы."
+},
+"hitov": {
+"es": "Saldrá así: «%1$s»",
+"en": "It will read: “%1$s”",
+"pt": "Vai aparecer assim: “%1$s”",
+"fr": "Il s'affichera ainsi : « %1$s »",
+"de": "So erscheint es: „%1$s“",
+"it": "Apparirà così: «%1$s»",
+"zh": "将显示为：“%1$s”",
+"ja": "表示：「%1$s」",
+"ko": "이렇게 표시됩니다: “%1$s”",
+"ar": "سيظهر هكذا: «%1$s»",
+"hi": "ऐसे दिखेगा: “%1$s”",
+"ru": "Будет так: «%1$s»"
+},
 "sub": {
 "es": "Hojea tu día, tu mes, tu año y tu álbum",
 "en": "Leaf through your day, month, year and album",

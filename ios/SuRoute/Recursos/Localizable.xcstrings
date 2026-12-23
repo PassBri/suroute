@@ -141959,6 +141959,237 @@
     }
    }
   },
+  "cuaderno_hito": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "اعرضه في دفتري"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In meinem Notizbuch zeigen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Show it in my notebook"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostrarlo en mi cuaderno"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "L'afficher dans mon carnet"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "मेरी डायरी में दिखाएँ"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostrarlo nel mio quaderno"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ノートに表示する"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "내 노트에 표시"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mostrar no meu caderno"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Показать в моей тетради"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "显示在我的笔记本中"
+     }
+    }
+   }
+  },
+  "cuaderno_hitod": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "عند تحقيقه يظهر بين القمم التي بلغتها باسمه وتاريخه فقط. يظهر حتى لو كانت أموالك مقفلة."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wenn du es erreicht hast, steht es bei deinen bezwungenen Gipfeln, nur mit Name und Datum. Sichtbar, auch wenn deine Finanzen gesperrt sind."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Once achieved, it appears among the summits you've reached, with only its name and date. It shows even while your finances are locked."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuando lo logres, sale en «Lo que ya coronaste», solo con su nombre y su fecha. Se ve aunque Ascenso financiero esté bloqueado."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Une fois atteint, il apparaît parmi tes sommets conquis, avec seulement son nom et sa date. Visible même si tes finances sont verrouillées."
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "पूरा होने पर यह जीते हुए शिखरों में केवल नाम और तारीख के साथ दिखेगा। वित्त लॉक होने पर भी दिखता है।"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando lo raggiungi, appare tra le vette conquistate, solo con nome e data. Si vede anche se le finanze sono bloccate."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "達成すると、登頂した一覧に名前と日付だけが表示されます。家計がロック中でも見えます。"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "달성하면 이미 오른 정상 목록에 이름과 날짜만 표시됩니다. 재정이 잠겨 있어도 보입니다."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quando você conseguir, aparece entre os cumes conquistados, só com o nome e a data. É visível mesmo com as finanças bloqueadas."
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Когда достигнешь, цель появится среди покорённых вершин, только с названием и датой. Видно, даже если финансы заблокированы."
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "达成后，它会出现在你已登顶的列表中，只显示名称和日期。即使财务已锁定也可见。"
+     }
+    }
+   }
+  },
+  "cuaderno_hitov": {
+   "extractionState": "manual",
+   "localizations": {
+    "ar": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "سيظهر هكذا: «%1$@»"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "So erscheint es: „%1$@“"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "It will read: “%1$@”"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Saldrá así: «%1$@»"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il s'affichera ainsi : « %1$@ »"
+     }
+    },
+    "hi": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ऐसे दिखेगा: “%1$@”"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apparirà così: «%1$@»"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "表示：「%1$@」"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이렇게 표시됩니다: “%1$@”"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vai aparecer assim: “%1$@”"
+     }
+    },
+    "ru": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Будет так: «%1$@»"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "将显示为：“%1$@”"
+     }
+    }
+   }
+  },
   "cuaderno_sub": {
    "extractionState": "manual",
    "localizations": {

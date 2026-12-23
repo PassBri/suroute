@@ -4930,5 +4930,8 @@
     <string name="cuaderno_titulo">Mi cuaderno</string>
     <string name="cuaderno_editalb">Abrir y editar mi álbum</string>
     <string name="cuaderno_editalbd">En el libro escribes, cambias la portada, las fotos, la letra y el diseño.</string>
+    <string name="cuaderno_hito">Mostrarlo en mi cuaderno</string>
+    <string name="cuaderno_hitod">Cuando lo logres, sale en «Lo que ya coronaste», solo con su nombre y su fecha. Se ve aunque Ascenso financiero esté bloqueado.</string>
+    <string name="cuaderno_hitov">Saldrá así: «%1$s»</string>
     <string name="cuaderno_sub">Hojea tu día, tu mes, tu año y tu álbum</string>
 </resources>

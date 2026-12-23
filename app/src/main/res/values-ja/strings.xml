@@ -4921,5 +4921,8 @@
     <string name="cuaderno_titulo">わたしのノート</string>
     <string name="cuaderno_editalb">アルバムを開いて編集</string>
     <string name="cuaderno_editalbd">本の中で書き、表紙・写真・文字・デザインを変えられます。</string>
+    <string name="cuaderno_hito">ノートに表示する</string>
+    <string name="cuaderno_hitod">達成すると、登頂した一覧に名前と日付だけが表示されます。家計がロック中でも見えます。</string>
+    <string name="cuaderno_hitov">表示：「%1$s」</string>
     <string name="cuaderno_sub">日・月・年・アルバムをめくる</string>
 </resources>

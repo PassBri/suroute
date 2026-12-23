@@ -4921,5 +4921,8 @@
     <string name="cuaderno_titulo">Mein Notizbuch</string>
     <string name="cuaderno_editalb">Mein Album öffnen und bearbeiten</string>
     <string name="cuaderno_editalbd">Im Buch schreibst du und änderst Einband, Fotos, Schrift und Design.</string>
+    <string name="cuaderno_hito">In meinem Notizbuch zeigen</string>
+    <string name="cuaderno_hitod">Wenn du es erreicht hast, steht es bei deinen bezwungenen Gipfeln, nur mit Name und Datum. Sichtbar, auch wenn deine Finanzen gesperrt sind.</string>
+    <string name="cuaderno_hitov">So erscheint es: „%1$s“</string>
     <string name="cuaderno_sub">Blättere durch Tag, Monat, Jahr und Album</string>
 </resources>

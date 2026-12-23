@@ -8353,3 +8353,5 @@ textarea.smc-texto:focus { background: var(--hoja); outline: 2px solid color-mix
 
 /* En el Álbum una casilla marcada dice qué entra: no es una tarea hecha, así que no se tacha */
 .alb-armar .check input:checked + span, .alb-armar .check input:checked ~ span { text-decoration: none; color: inherit; }
+/* Un hito financiero que también se ve en el cuaderno: solo su nombre y su fecha */
+.hito-cu { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--linea); border-radius: 12px; cursor: pointer; } .hito-cu input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--burdeos); } .hito-cu b { display: block; font-weight: 500; } .hito-cu small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.45; color: var(--tinta-suave); } .hito-cu small[hidden] { display: none; } .hito-cu [data-hito-cu] { color: var(--burdeos); }
