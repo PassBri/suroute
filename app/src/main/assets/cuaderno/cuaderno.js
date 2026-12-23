@@ -15,6 +15,10 @@
  * Se edita en la misma página: tocar una foto la levanta y ahí se escribe su título y su nota, se cambia el día o se saca del
  * Álbum (alCambiar, alSacar); «+ nota» donde falta; y la última página espera el próximo recuerdo (alFoto, alCrear). Lo que se
  * pega o se arrastra sobre el Álbum entra en su propio día. hoja: rayas, puntos, cuadros o lisa (alHoja); nombre: el de la tapa.
+ * Se escribe en todas las páginas: el balance del mes y del año (alMes, alAnio), una nota propia en las que se llenan solas y los
+ * textos del Álbum (alPortada). La letra se elige para todo, para un libro o para una página. Lo propio de cada página se guarda con
+ * alAjuste(clave, valor) y vuelve en ajustes. suelto: el Álbum de un viaje o de un tema, solo, sin cuaderno alrededor.
+ * El Álbum tiene su propia tapa en el estante: color, título, subtítulo y foto (alPortada(anio, { ti, su, tapa })).
  * En el Álbum, «Armar mi álbum» lleva a los diseños, el PDF y el pedido impreso (alAlbum).
  * datos = { hoy, dias: { "2026-12-22": { v, a, g } }, recuerdos: [{ id, f, t, n, fotos: [{ r, w, h }] }],
  *           meses: { "2026-12": { logros, agradecido, metas: [{ t, p, m: id de su meta del año, d: [días con paso] }] } }, anios: { 2026: { mejor, sigue } },
@@ -30,6 +34,7 @@
   var I = { x: ico("M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"), izq: ico("M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"), der: ico("M10 6 8.6 7.4 13.2 12l-4.6 4.6L10 18l6-6z"),
     pluma: ico("M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM5.92 19H5v-.92l9.06-9.06.92.92L5.92 19zM20.71 5.63l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83a1 1 0 0 0 0-1.41z"),
     libro: ico("M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c.1.05.15.05.25.1C2.6 20.1 4.55 19.5 6.5 19.5c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zM11 18.4c-1.4-.6-3-.9-4.5-.9-1.2 0-2.4.15-3.5.5V7c1.1-.35 2.3-.5 3.5-.5 1.7 0 3.15.35 4.5 1zm10-.4c-1.1-.35-2.3-.5-3.5-.5-1.5 0-3.1.3-4.5.9V7.5c1.35-.65 2.8-1 4.5-1 1.2 0 2.4.15 3.5.5z"),
+    hojas: ico("M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm8-2h8v8h-8v-8zm2 2v4h4v-4h-4z"),
     baja: ico("M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"),
     imp: ico("M19 8h-1V3H6v5H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zM8 5h8v3H8V5zm8 14H8v-5h8v5zm4-4h-2v-3H6v3H4v-4c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v4z"),
     color: ico("M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"),
@@ -46,18 +51,36 @@
     function fmt(d, o) { try { return new Intl.DateTimeFormat(lang, o).format(d); } catch (e) { return d.toDateString(); } }
     var D, vista = op.dia ? "dia" : op.vista || "cumbre", pos = { cumbre: 0, dia: 0, mes: 0, anio: 0, album: 0 }, P = [], cache = {}, extra = {}, urls = {}, nuevo = null, cerrado = true, aire = null, W, H, u, una, sx;
 
-    var HOJAS = ["rayas", "puntos", "cuadros", "lisa"], papel = HOJAS.indexOf(op.hoja) >= 0 ? op.hoja : "rayas", nomTapa = String(op.nombre || "").trim(), cayo = null;
+    var HOJAS = ["rayas", "puntos", "cuadros", "lisa"], papel = HOJAS.indexOf(op.hoja) >= 0 ? op.hoja : "rayas", nomTapa = String(op.nombre || "").trim(), cayo = null, SU = String(op.suelto || "");
+    /* Lo que se guarda por página: ajustes = { "letras": JSON con la letra de un libro o de una página, "nota:mes1:2026-12": texto } */
+    var AJ = op.ajustes || {}, LT = {}, NO = {}; try { LT = JSON.parse(AJ.letras || "{}") || {}; } catch (e) { LT = {}; } Object.keys(AJ).forEach(function (k) { if (k.indexOf("nota:") === 0) NO[k.slice(5)] = AJ[k]; });
     /* ---------- Un cuaderno por año, cada uno con su tapa ---------- */
-    var TAPAS = ["burdeos", "azul", "verde", "grafito", "miel", "ciruela"], tapas = {}, anioC = op.anio ? String(op.anio) : (op.dia && op.dia <= op.datos.hoy ? op.dia : op.datos.hoy).slice(0, 4), masViejo = null;
-    String(op.tapas || "").split(",").forEach(function (q) { var p = q.split(":"); if (/^\d{4}$/.test(p[0]) && TAPAS.indexOf(p[1]) >= 0) tapas[p[0]] = p[1]; });
+    var TAPAS = ["burdeos", "azul", "verde", "grafito", "miel", "ciruela"], tapas = {}, anioC = SU ? SU : op.anio ? String(op.anio) : (op.dia && op.dia <= op.datos.hoy ? op.dia : op.datos.hoy).slice(0, 4), masViejo = null;
+    String(op.tapas || "").split(",").forEach(function (q) { var p = q.split(":"); if (/^\d{4}a?$/.test(p[0]) && TAPAS.indexOf(p[1]) >= 0) tapas[p[0]] = p[1]; });
     function colorDe(a) { return tapas[a] || TAPAS[(((a - 2026) % 6) + 6) % 6]; }
     /** Lo grabado en la tapa: el nombre de la persona y el año. */
     function rotulo(a) { var n = nomTapa || D.nombre; return (n ? '<span class="cu-de" dir="auto"' + (n.length > 22 ? ' style="--n:' + Math.max(.68, 22 / n.length).toFixed(2) + '"' : "") + ">" + esc(n) + "</span>" : "") + '<span class="cu-anio">' + a + "</span>"; }
-    function hoyC() { return anioC === D.hoy.slice(0, 4) ? D.hoy : anioC + "-12-31"; }   // el día de referencia del cuaderno abierto
+    /* ---------- El Álbum es otro libro del estante, con su propia tapa ----------
+     * El color va con los demás («2026a:verde»; si no se elige, el del cuaderno de ese año). El título, el subtítulo y la foto son los
+     * de la portada del Álbum (los mismos de «Armar mi álbum»): los trae album(anio) y los guarda alPortada(anio, { ti, su, tapa }). */
+    function colorAlb(a) { if (SU) return raiz.AlbumSR.color((AL[SU] && AL[SU].d) || { alc: SU }); return tapas[a + "a"] || colorDe(a); }
+    function colorLibro() { return vista === "album" ? colorAlb(anioC) : colorDe(anioC); }
+    function hayAlbum(a) { return conAlbum() && D.recuerdos.some(function (q) { return q.f.slice(0, 4) === a; }); }
+    /** Lo que lleva la portada de un Álbum: su título, su subtítulo y su foto. */
+    function deAlbum(x, a) {
+      var d = x && x.d, f = d && d.portadaFoto, k = null; if (f) (d.recuerdos || []).forEach(function (q) { (q.fotos || []).forEach(function (g) { if (g.src === f.src) k = g; }); });
+      return { ti: d ? d.titulo || "" : tx("album"), su: d ? d.subtitulo || "" : a, f: f ? { src: f.src, w: f.w || (k && k.w) || 4, h: f.h || (k && k.h) || 3, k: k && k.k, vo: f.vo, fil: raiz.AlbumSR.filtroFoto(f) } : null };
+    }
+    /** La portada grabada en el cuero: la foto entera en su ventana (sin foto queda el logo), el título y el subtítulo. */
+    function rotuloAlbum(p) {
+      var z = "", k; if (p.f) { k = Math.min(72 / p.f.w, 74 / p.f.h); z = '<span class="cu-vent" style="--w:' + (p.f.w * k).toFixed(1) + ";--h:" + (p.f.h * k).toFixed(1) + '"><img alt="" src="' + esc(p.f.src) + '" style="filter:' + esc(p.f.fil || "none") + (p.f.vo ? ";transform:scaleX(-1)" : "") + '"></span>'; }
+      return z + '<span class="cu-de" dir="auto" style="--n:' + (p.ti.length > 44 ? .72 : p.ti.length > 20 ? .86 : 1) + '">' + esc(p.ti) + '</span><span class="cu-anio" dir="auto">' + esc(p.su) + "</span>";
+    }
+    function hoyC() { return SU ? D.hoy : anioC === D.hoy.slice(0, 4) ? D.hoy : anioC + "-12-31"; }   // el día de referencia del cuaderno abierto
 
     /* ---------- Armazón ---------- */
-    var LETRAS = { pluma: 27, cursiva: 26, clara: 29, lapiz: 36, imprenta: 32 }, letra = LETRAS[op.letra] ? op.letra : "pluma";   // y cuántas letras caben en un renglón
-    var R = el("cu cu-raiz l-" + letra + " h-" + papel + (op.noche ? " noche" : ""));
+    var LETRAS = { pluma: 27, cursiva: 26, clara: 29, lapiz: 36, imprenta: 32, maquina: 25, marcador: 24, elegante: 34 }, letra = LETRAS[op.letra] ? op.letra : "pluma";   // y cuántas letras caben en un renglón
+    var R = el("cu cu-raiz l-" + letra + " h-" + papel + (op.noche ? " noche" : "") + (SU ? " suelto" : ""));
     R.setAttribute("role", "dialog"); R.setAttribute("aria-modal", "true"); R.setAttribute("aria-label", tx("titulo")); R.lang = lang; R.tabIndex = -1;
     var libro = el("cu-libro cerrado", "", R), base = el("cu-base", "", libro), ci = el("cu-canto i", "", libro), cd = el("cu-canto d", "", libro);
     var tabs = el("cu-tabs", ["cumbre", "dia", "mes", "anio", "album"].map(function (v) { return '<button type="button" role="tab" data-v="' + v + '">' + esc(tx(v === "cumbre" ? "tcumbre" : v)) + "</button>"; }).join(""), libro); tabs.setAttribute("role", "tablist");
@@ -68,7 +91,7 @@
     var tapa = el("cu-tapa", '<div class="fr"><span class="cu-anio"></span></div><div class="at"></div>', libro); tapa.tabIndex = 0; tapa.setAttribute("role", "button"); tapa.setAttribute("aria-label", tx("abrir"));
     var bru = document.createElement("button"); bru.type = "button"; bru.className = "cu-bru"; R.appendChild(bru);
     var est = el("cu-est", "", R); est.setAttribute("role", "group"); est.setAttribute("aria-label", tx("estante"));
-    var pie = el("cu-pie", '<button type="button" data-paso="-1" aria-label="' + esc(tx("anterior")) + '">' + I.izq + '</button><span dir="auto" aria-live="polite"></span><button type="button" data-paso="1" aria-label="' + esc(tx("siguiente")) + '">' + I.der + '</button><button type="button" class="cu-ah" data-pedit aria-label="' + esc(tx("edpag")) + '" title="' + esc(tx("edpag")) + '">' + I.pluma + '</button><button type="button" class="cu-ah" data-pfoto aria-label="' + esc(tx("foto")) + '" title="' + esc(tx("foto")) + '">' + I.foto + "</button>", R);
+    var pie = el("cu-pie", '<button type="button" data-paso="-1" aria-label="' + esc(tx("anterior")) + '">' + I.izq + '</button><span dir="auto" aria-live="polite"></span><button type="button" data-paso="1" aria-label="' + esc(tx("siguiente")) + '">' + I.der + '</button><button type="button" class="cu-ah" data-diseno aria-label="' + esc(tx("edpag")) + '" title="' + esc(tx("edpag")) + '">' + I.hojas + '</button><button type="button" class="cu-ah" data-pfoto aria-label="' + esc(tx("foto")) + '" title="' + esc(tx("foto")) + '">' + I.foto + "</button>", R);
     var x = document.createElement("button"); x.type = "button"; x.className = "cu-x cu-cie"; R.appendChild(x);
     var im = document.createElement("button"); im.type = "button"; im.className = "cu-x cu-imp"; im.title = tx("descargar"); im.setAttribute("aria-label", tx("descargar")); im.innerHTML = I.baja; R.appendChild(im);
     if (!/^(zh|ja|ko|ar|hi|ru)/.test(lang)) { var aa = document.createElement("button"); aa.type = "button"; aa.className = "cu-x cu-aa"; aa.title = tx("letra"); aa.setAttribute("aria-label", tx("letra")); aa.textContent = "Aa"; R.appendChild(aa); }
@@ -92,16 +115,27 @@
     /** Pide los datos del Álbum de ese año (una vez; de nuevo si cambió algo) y pinta cuando no hay una hoja en el aire. */
     function pedirAlbum() {
       var a = anioC, x = AL[a]; if (!conAlbum() || (x && !x.viejo)) return; x = AL[a] = x || {}; x.viejo = false; x.pide = (x.pide || 0) + 1; var yo = x.pide;
-      Promise.resolve(op.album(a)).then(function (d) { return d && raiz.AlbumSR.medir(d); }).then(function (d) { if (yo !== x.pide) return; x.d = d || null; x.ps = d && (d.recuerdos || []).length ? raiz.AlbumSR.paginas(d) : []; x.hoja = null; }, function () { x.ps = x.ps || []; }).then(function esperar() { if (yo !== x.pide || a !== anioC || !R.isConnected) return; if (aire || toma || R.querySelector(".cu-velo")) return setTimeout(esperar, 250); refrescar();
+      Promise.resolve(op.album(a)).then(function (d) { return d && raiz.AlbumSR.medir(d); }).then(function (d) { if (yo !== x.pide) return; x.d = d || null; if (d) conLetras(d); x.ps = d && (d.recuerdos || []).length ? raiz.AlbumSR.paginas(d) : []; x.hoja = null; }, function () { x.ps = x.ps || []; }).then(function esperar() { if (yo !== x.pide || a !== anioC || !R.isConnected) return; if (aire || toma || R.querySelector(".cu-velo")) return setTimeout(esperar, 250); refrescar();
         // Lo recién agregado: el cuaderno va a su página y la foto cae en su sitio
         if (cayo && vista === "album" && !cerrado) { var q = P.album.filter(function (p) { return p.t === "hoja" && x.ps[p.n].html.indexOf('data-r="' + esc(cayo) + '"') >= 0; })[0]; if (q) ir("album", q.k); setTimeout(function () { cayo = null; }, 1200); }
       });
     }
+    /* ---------- La letra: general, de un libro o de una sola página ---------- */
+    function conLetras(d) { d.letra = letra; d.letras = JSON.stringify(LT); return d; }
+    function libroC(alb) { return (alb ? "a:" : "l:") + anioC; }
+    function clavePag(p) { if (!p) return ""; if (p.t === "hoja") { var x = AL[anioC]; return "p:" + libroC(true) + ":" + ((x && x.ps && x.ps[p.n]) || {}).clave; } return "p:" + p.t + ":" + (p.k || anioC); }
+    function letraDe(p) { return LT[clavePag(p)] || LT[libroC(vista === "album")] || letra; }
+    /* ---------- Una nota propia en las páginas que se llenan solas (calendario, año, cumbre, portadilla) ---------- */
+    var NOTA = { cumbre1: 3, cumbre2: 3, cumbre3: 4, cumbre4: 3, mes1: 3, anio1: 2, portada: 5, guarda: 3 };
+    function claveNota(p) { return p.t + ":" + (p.k || anioC); }
+    function cuerpoDe(p) {
+      var h = G[p.t](p), l = NOTA[p.t], n, b = ""; if (l && !(SU && p.t !== "guarda")) { n = (NO[claveNota(p)] || "").trim(); if (n) h += imprimiendo ? renglones([["", n]]) : mano(n, l, "nl"); if (!imprimiendo && op.alAjuste) b = '<button type="button" data-nota="' + esc(claveNota(p)) + '">' + I.pluma + esc(tx("escribir")) + "</button>"; }
+      if (!imprimiendo && ((p.t === "mes2" && op.alMes) || (p.t === "anio2" && op.alAnio))) b = '<button type="button" data-campos="' + p.t + "|" + p.k + '">' + I.pluma + esc(tx("escribir")) + "</button>";
+      return !b ? h : h.indexOf('<div class="pg-pie">') >= 0 ? h.replace('<div class="pg-pie">', '<div class="pg-pie">' + b) : h + '<div class="pg-pie">' + b + "</div>";
+    }
     /** El estilo del Álbum vive aparte (en la sombra de cada hoja), para que no se mezcle con el del cuaderno. */
     function hojaEstilo(x) {
-      if (x.hoja) return x.hoja; x.d.letra = letra; var t = raiz.AlbumSR.css.replace(/@import[^;]+;/, "") + raiz.AlbumSR.materiales(x.d, false) + ".alb .pg{background:none!important}.alb{width:210mm;transform-origin:0 0;--papel:#F5EFE3}.alb .ft img{pointer-events:auto;cursor:zoom-in}.alb .meta,.alb .pie{font-size:4.2mm}.alb .folio{display:none}.alb .tit,.alb .nota,.alb .cita-t,.alb .mas-nota{cursor:text}.alb .mas-nota{font-family:var(--sans);font-size:4.4mm;color:var(--lacre);margin:3mm 0 0;padding:2mm 0;width:fit-content}.alb .ficha.centro .mas-nota{margin-inline:auto}.alb .pg-apertura .cuenta{font-size:4.4mm}";
-      var f = document.getElementById("cu-letra-alb") || document.head.appendChild(Object.assign(document.createElement("style"), { id: "cu-letra-alb" })), dir = new URL(".", (document.querySelector('link[href*="cuaderno.css"]') || { href: location.href }).href).href;
-      f.textContent = letra === "imprenta" ? "" : "@font-face{font-family:'Mano SR';src:url(" + dir + letra + ".woff2) format('woff2');font-display:swap}";
+      if (x.hoja) return x.hoja; var t = raiz.AlbumSR.css.replace(/@import url\([^)]*\);/, "") + raiz.AlbumSR.materiales(x.d, false) + ".alb .pg{background:none!important}.alb{width:210mm;transform-origin:0 0;--papel:#F5EFE3}.alb .ft img{pointer-events:auto;cursor:zoom-in}.alb .meta,.alb .pie{font-size:4.2mm}.alb .folio{display:none}.alb .tit,.alb .nota,.alb .cita-t,.alb .mas-nota{cursor:text}.alb .mas-nota{font-family:var(--sans);font-size:4.4mm;color:var(--lacre);margin:3mm 0 0;padding:2mm 0;width:fit-content}.alb .ficha.centro .mas-nota{margin-inline:auto}.alb .pg-apertura .cuenta{font-size:4.4mm}";
       try { x.hoja = new CSSStyleSheet(); x.hoja.replaceSync(t); } catch (e) { x.hoja = t; } return x.hoja;
     }
     function montarHoja(e) {
@@ -109,6 +143,9 @@
       var ky = alto > ancho * 1.2 ? H / alto : W / ancho, y = alto > ancho * 1.2 ? 0 : (H - alto * ky) / 2;
       s.innerHTML = (typeof est2 === "string" ? "<style>" + est2 + "</style>" : "") + '<div class="alb ' + raiz.AlbumSR.clase(x.d) + '" style="transform:translateY(' + y + "px) scale(" + W / ancho + "," + ky + ')">' + p.html + "</div>"; if (typeof est2 !== "string") s.adoptedStyleSheets = [est2];
       var sec = s.querySelector(".pg[data-r]"), fi = sec && sec.querySelector(".ficha:not(.oculta)"); if (fi && op.alCambiar && !fi.querySelector(".nota")) fi.insertAdjacentHTML("beforeend", '<p class="mas-nota" role="button">' + esc(tx("notap")) + "</p>");
+      // Cómo van las fotos de esta página se cambia aquí mismo
+      if (op.alAcomodar && sec && !/^ap/.test(sec.getAttribute("data-r")) && sec.querySelector(".ft")) e.insertAdjacentHTML("beforeend", '<button type="button" class="cu-acom" data-acom="' + esc(sec.getAttribute("data-r")) + '" data-k="' + (sec.getAttribute("data-k") || 0) + '" title="' + esc(tx("acomodar")) + '" aria-label="' + esc(tx("acomodar")) + '">' + I.hojas + "</button>");
+      sec = s.querySelector(".pg-portada"); if (sec) { sec.style.cursor = "pointer"; sec.insertAdjacentHTML("beforeend", '<p class="mas-nota" role="button" style="position:absolute;left:0;right:0;' + (/con-foto/.test(sec.className) ? "top:7mm;background:var(--hoja-clara)" : "bottom:12mm") + ';margin:0 auto;padding:3mm 7mm;border:.4mm solid var(--oro);border-radius:9mm;font-size:6mm;line-height:1.2;z-index:4">' + esc(tx("ptit")) + "</p>"); } if (op.alPortada && (sec = s.querySelector(".pg-apertura,.pg-carta,.pg-blanca,.pg-contra,.pg-viaje"))) { sec.style.cursor = "pointer"; sec.insertAdjacentHTML("beforeend", '<p class="mas-nota" role="button" style="position:absolute;right:12mm;bottom:9mm;margin:0;padding:2.6mm 6mm;border:.4mm solid var(--oro);border-radius:9mm;background:var(--hoja-clara);font-size:5.4mm;line-height:1.2;z-index:4">' + esc(tx("escribir")) + "</p>"); } sec = s.querySelector(".pg[data-r]");
       if (cayo && sec && sec.getAttribute("data-r") === String(cayo) && !quieto) [].forEach.call(sec.querySelectorAll(".ft"), function (z, i) { z.animate([{ translate: "0 -120mm", rotate: "9deg", scale: 1.35, opacity: 0 }, { opacity: 1, offset: .35 }, { translate: "0 0", rotate: "0deg", scale: 1, opacity: 1 }], { duration: 520, delay: 560 + i * 110, easing: "cubic-bezier(.2,.7,.3,1)", fill: "backwards" }); });
       // El papel de toda la hoja toma el color del diseño (o el fondo que se eligió para esa página)
       requestAnimationFrame(function poner(n) { var g = s.querySelector(".pg"); if (!g) return; var c = getComputedStyle(g).getPropertyValue("--papel").trim(); if (!c && n > 0) return; e.style.backgroundColor = c || ""; if (/ fo-|BLANCO/.test(g.className) || (/BLANCO/.test(raiz.AlbumSR.clase(x.d)) && !/ANTIGUO|PASTEL|EXPEDICION|NAVIDAD|GRADO|BEBE|SANTANDER/.test(g.className))) e.style.backgroundImage = "none"; });
@@ -127,7 +164,7 @@
     function listas() {
       conMedidas();
       REC = {}; D.recuerdos.forEach(function (r) { if (r.f) (REC[r.f] = REC[r.f] || []).push(r); });
-      var hoy = hoyC(), fs = {}, k, deEste = function (f) { return f.slice(0, 4) === anioC; }; if (hoy === D.hoy) fs[hoy] = 1; for (k in extra) fs[k] = 1;
+      var hoy = hoyC(), fs = {}, k, deEste = function (f) { return !SU && f.slice(0, 4) === anioC; }; if (hoy === D.hoy) fs[hoy] = 1; for (k in extra) fs[k] = 1;
       for (k in D.dias) if (escrito(k)) fs[k] = 1; for (k in REC) fs[k] = 1;
       var dias = Object.keys(fs).filter(function (f) { return f <= hoy && deEste(f); }).sort(); if (!dias.length) dias = [hoy];
       var ms = [], m, M1 = +hoy.slice(5, 7);
@@ -135,7 +172,7 @@
       var as = [anioC];
       var fotos = []; Object.keys(REC).filter(deEste).sort().forEach(function (f) { REC[f].forEach(function (r) { (r.fotos || []).forEach(function (p) { fotos.push([r, p]); }); }); });
       var alb = [{ t: "guarda" }]; for (k = 0; k < fotos.length; k += 2) alb.push({ t: "album", x: fotos.slice(k, k + 2) }); if (!fotos.length) alb.push({ t: "sinfotos" });
-      var x = AL[anioC]; if (conAlbum() && !(x && x.ps && !x.ps.length)) alb = [alb[0]].concat(x && x.ps ? x.ps.map(function (_, i) { return { t: "hoja", n: i, k: anioC + "-a" + i }; }).concat(op.alFoto || op.alCrear ? [{ t: "mas", k: anioC + "-mas" }] : []) : [{ t: "espera" }]);
+      var x = AL[anioC]; if (conAlbum() && !(x && x.ps && !x.ps.length)) alb = [alb[0]].concat(x && x.ps ? x.ps.map(function (_, i) { return { t: "hoja", n: i, k: anioC + "-a" + i }; }).concat(!SU && (op.alFoto || op.alCrear) ? [{ t: "mas", k: anioC + "-mas" }] : []) : [{ t: "espera" }]);
       var par = function (t) { return function (l, c) { l.push({ t: t + 1, k: c }, { t: t + 2, k: c }); return l; }; };
       var pd = dias.map(function (f) { return { t: "dia", k: f }; }); if (!una && pd.length % 2) pd.unshift({ t: "portada" });   // así la página de hoy queda a la derecha
       var an = delAnio(), cu = [{ t: "cumbre1" }]; for (k = 0; k === 0 || k < an.length; k += 7) cu.push({ t: "cumbre2", x: an.slice(k, k + 7), n: k }); cu.push({ t: "cumbre3" }, { t: "cumbre4" }); cu.forEach(function (p, i) { p.k = anioC + "-c" + i; });
@@ -153,7 +190,7 @@
     function escrito(f) { var d = D.dias[f]; return !!(d && (d.v || d.a || d.g)); }
     function mano(t, l, cls) { return '<p dir="auto" class="mano ' + (cls || "") + '" style="--l:' + l + '">' + esc(String(t).trim()) + "</p>"; }
     var imprimiendo = false;
-    function renglones(s) { return '<div class="rayas">' + s.map(function (q) { return "<h4>" + esc(q[0]) + "</h4>" + mano(q[1], 999); }).join("") + "</div>"; }
+    function renglones(s) { return '<div class="rayas">' + s.map(function (q) { return (q[0] ? "<h4>" + esc(q[0]) + "</h4>" : "") + mano(q[1], 999); }).join("") + "</div>"; }
     var G = {
       cumbre1: function () {
         var b = brujula() || {}, c = (b.cumbre || "").trim(), g = c.length > 130 ? 6.6 : c.length > 70 ? 7.8 : 9.4;
@@ -187,7 +224,7 @@
         var f = p.k, d = deIso(f), x = D.dias[f] || {}, rs = REC[f] || [], ft = []; rs.forEach(function (r) { (r.fotos || []).forEach(function (q) { ft.push([r, q]); }); });
         var h = '<div class="dia-c"><b>' + d.getDate() + "</b><span>" + esc(may(fmt(d, { weekday: "long" }))) + "<small>" + esc(may(fmt(d, { month: "long", year: "numeric" }))) + "</small></span></div>", n = 12, pasos = ((D.meses[f.slice(0, 7)] || {}).metas || []).filter(function (m) { return (m.d || []).indexOf(d.getDate()) >= 0; }), tit = rs.filter(function (r) { return r.t || r.n; }).map(function (r) { return [r.t, r.n].filter(Boolean).join(". "); }).join("\n");
         var s = [["", x.v], ["", tit], [tx("aprendizaje"), x.a], [tx("gratitud"), x.g]].filter(function (q) { return q[1] && String(q[1]).trim(); }), cu = s.filter(function (q) { return q[0]; }).length;
-        var pide = s.map(function (q) { return String(q[1]).split("\n").reduce(function (t, r) { return t + Math.max(1, Math.ceil(r.length / (/[\u3000-\u9fff\uac00-\ud7af]/.test(r) ? 16 : LETRAS[letra]))); }, 0); }), largo = pide.reduce(function (a, b) { return a + b; }, cu);
+        var pide = s.map(function (q) { return String(q[1]).split("\n").reduce(function (t, r) { return t + Math.max(1, Math.ceil(r.length / (/[\u3000-\u9fff\uac00-\ud7af]/.test(r) ? 16 : LETRAS[letraDe(p)]))); }, 0); }), largo = pide.reduce(function (a, b) { return a + b; }, cu);
         if (ft.length) {
           var c1 = caber(ft[0][1], ft.length > 1 ? 44 : 60, largo > 4 ? 34 : 44), fila = foto(ft[0][0], ft[0][1], c1[0], c1[1], nuevo === ft[0][0].id);
           if (ft.length > 1) { var c2 = caber(ft[1][1], 33, 32); fila += foto(ft[1][0], ft[1][1], c2[0], c2[1], nuevo === ft[1][0].id); }
@@ -207,7 +244,7 @@
         for (i = 0; i < ini; i++) h += "<em></em>";
         for (i = 1; i <= n; i++) { var f = p.k + "-" + dos(i), e = escrito(f), r = REC[f]; h += f > D.hoy ? "<em>" + i + "</em>" : '<button type="button" data-dia="' + f + '" class="' + (e || r ? "" : "v") + (r ? " f" : "") + '" style="' + (e || r || f === D.hoy ? "" : "text-decoration:none;color:#75665A") + '" aria-label="' + esc(fmt(deIso(f), { day: "numeric", month: "long" })) + (e || r ? ", " + esc(tx("escrito")) : "") + '">' + i + "</button>"; }
         var ft = []; D.recuerdos.forEach(function (r) { if ((r.f || "").slice(0, 7) === p.k && r.fotos && r.fotos[0]) ft.push(r); }); ft = ft.slice(0, 3);
-        return "<h2>" + esc(may(fmt(new Date(a, m - 1, 1), { month: "long" }))) + " <small>" + a + '</small></h2><div class="cal">' + h + "</div>" + (ft.length && ini + n <= 35 ? '<div class="fts">' + ft.map(function (r) { return foto(r, r.fotos[0], 24, 20); }).join("") + "</div>" : "");
+        return "<h2>" + esc(may(fmt(new Date(a, m - 1, 1), { month: "long" }))) + " <small>" + a + '</small></h2><div class="cal">' + h + "</div>" + (ft.length && ini + n <= 35 && !(NO["mes1:" + p.k] || "").trim() ? '<div class="fts">' + ft.map(function (r) { return foto(r, r.fotos[0], 24, 20); }).join("") + "</div>" : "");
       },
       mes2: function (p) {
         var x = D.meses[p.k] || {}, ms = (x.metas || []).slice(0, 5), h = "";
@@ -233,16 +270,16 @@
         return h + (s.length ? s.map(function (q) { return "<h3>" + esc(q[0]) + "</h3>" + mano(q[1], ft.length ? 2 : 4); }).join("") : '<p dir="auto" class="lapiz">' + esc(tx("vacioanio")) + "</p>");
       },
       hoja: function (p) { return '<div class="hoja-alb" data-n="' + p.n + '"></div>'; },
-      mas: function () { return '<div class="mas"><h3>' + esc(tx("masrec")) + "</h3>" + (op.alFoto ? '<button type="button" class="arm" data-mas="foto">' + esc(tx("agfoto")) + "</button>" : "") + (op.alCrear ? '<button type="button" class="arm" data-mas="texto">' + esc(tx("esrec")) + "</button>" : "") + "</div>"; },
+      mas: function () { return '<div class="mas"><h3>' + esc(tx("masrec")) + "</h3>" + (op.alFoto ? '<button type="button" class="arm" data-mas="foto">' + esc(tx("agfoto")) + "</button>" : "") + (op.alCrear ? '<button type="button" class="arm" data-mas="texto">' + esc(tx("esrec")) + "</button>" : "") + (op.alPortada && AL[anioC] && AL[anioC].d && !AL[anioC].d.carta ? '<button type="button" class="arm" data-carta>' + esc(tx("carta")) + "</button>" : "") + "</div>"; },
       espera: function () { return '<p dir="auto" class="lapiz" role="status">' + esc(tx("preparando")) + "</p>"; },
       portada: function () { return LOGO + "<h2>" + esc(tx("titulo")) + "<br><small>" + (D.nombre ? esc(D.nombre) + "<br>" : "") + anioC + "</small></h2>"; },
-      guarda: function () { var b = anioC; return LOGO + "<h2>" + esc(tx("album")) + "<br><small>" + (D.nombre ? esc(D.nombre) + "<br>" : "") + b + "</small></h2>" + (op.alAlbum ? '<span class="arms">' + (conAlbum() ? "" : '<button type="button" class="arm" data-revista="' + b + '">' + esc(tx("revista")) + "</button>") + '<button type="button" class="arm" data-paginas="' + b + '">' + esc(tx("edpag")) + '</button><button type="button" class="arm" data-armar>' + esc(tx("armar")) + "</button></span>" : ""); },
+      guarda: function () { var b = anioC, q = SU && AL[SU] && AL[SU].d; return LOGO + "<h2>" + esc(tx("album")) + "<br><small>" + (D.nombre ? esc(D.nombre) + "<br>" : "") + esc(SU ? (q && q.titulo) || "" : b) + "</small></h2>" + (op.alAlbum ? '<span class="arms">' + (conAlbum() ? "" : '<button type="button" class="arm" data-revista="' + b + '">' + esc(tx("revista")) + "</button>") + '<button type="button" class="arm" data-diseno>' + esc(tx("edpag")) + '</button><button type="button" class="arm" data-armar>' + esc(tx("armar")) + "</button></span>" : ""); },
       sinfotos: function () { return '<p dir="auto" class="lapiz">' + esc(tx("sinfotos")) + "</p>" + (op.alCrear ? G.mas() : op.alFoto ? '<div class="pg-pie"><button type="button" data-nueva="' + hoyC() + '">' + I.foto + esc(tx("foto")) + "</button></div>" : ""); },
-      album: function (p) { return p.x.map(function (q) { var c = caber(q[1], 80, p.x.length > 1 ? 40 : 78); return "<figure>" + foto(q[0], q[1], c[0], c[1]) + "<figcaption>" + (q[0].t || q[0].n ? mano(q[0].t || q[0].n, 1) : "") + "<small>" + esc(fmt(deIso(q[0].f), { day: "numeric", month: "long", year: "numeric" })) + "</small></figcaption></figure>"; }).join("") + (op.alAlbum && !imprimiendo ? '<div class="pg-pie"><span><button type="button" data-paginas="' + p.x[0][0].f.slice(0, 4) + '">' + I.pluma + esc(tx("edpag")) + '</button><button type="button" data-revista="' + p.x[0][0].f.slice(0, 4) + '">' + I.libro + esc(tx("revistac")) + "</button></span></div>" : ""); }
+      album: function (p) { return p.x.map(function (q) { var c = caber(q[1], 80, p.x.length > 1 ? 40 : 78); return "<figure>" + foto(q[0], q[1], c[0], c[1]) + "<figcaption>" + (q[0].t || q[0].n ? mano(q[0].t || q[0].n, 1) : "") + "<small>" + esc(fmt(deIso(q[0].f), { day: "numeric", month: "long", year: "numeric" })) + "</small></figcaption></figure>"; }).join("") + (op.alAlbum && !imprimiendo ? '<div class="pg-pie"><span><button type="button" data-diseno>' + I.hojas + esc(tx("edpag")) + '</button><button type="button" data-revista="' + p.x[0][0].f.slice(0, 4) + '">' + I.libro + esc(tx("revistac")) + "</button></span></div>" : ""); }
     };
     function pagina(i, lado) {
       var L = P[vista], p = L[i], k = vista + i; if (cache[k]) { cache[k].className = cache[k].className.replace(/^pg [di]/, "pg " + lado); return cache[k]; }
-      var e = el("pg " + lado + (p ? { album: " alb-p", guarda: " guarda", hoja: " hj-alb", portada: " guarda" }[p.t] || "" : ""), p ? G[p.t](p) : ""); if (p && p.t === "hoja") montarHoja(e); hidratar(e); return (cache[k] = e);
+      var e = el("pg " + lado + (p ? ({ album: " alb-p", guarda: " guarda", hoja: " hj-alb", portada: " guarda" }[p.t] || "") + " l-" + letraDe(p) : ""), p ? cuerpoDe(p) : ""); if (p && p.t === "hoja") montarHoja(e); hidratar(e); return (cache[k] = e);
     }
     function reverso() { return el("pg i"); }
 
@@ -259,7 +296,8 @@
     function portada() {
       libro.classList.toggle("cerrado", cerrado); tapa.style.transform = cerrado ? "" : "rotateY(-180deg)"; tapa.style.visibility = ""; libro.style.transform = cerrado && !una ? "translateX(" + -W / 2 + "px)" : "";
       base.style.left = (cerrado && !una ? W : una ? -.8 * u : -2.2 * u) + "px";
-      base.className = "cu-base t-" + colorDe(anioC); tapa.querySelector(".fr").className = "fr t-" + colorDe(anioC); tapa.querySelector(".fr").innerHTML = rotulo(anioC); R.classList.toggle("shut", cerrado); x.innerHTML = (cerrado ? I.x : I.libro) + "<span>" + esc(tx(cerrado ? "salir" : "cerrar")) + "</span>"; x.setAttribute("aria-label", tx(cerrado ? "salir" : "cerrarc")); x.title = tx(cerrado ? "salir" : "cerrarc"); bru.hidden = !brujula(); if (cerrado) acomodar();
+      var esA = vista === "album", nomB = tx(esA ? "ptit" : "color"); base.className = "cu-base t-" + colorLibro(); tapa.querySelector(".fr").className = "fr t-" + colorLibro() + (esA ? " alb" : ""); tapa.querySelector(".fr").innerHTML = esA ? rotuloAlbum(deAlbum(AL[anioC], anioC)) : rotulo(anioC); tapa.setAttribute("aria-label", tx(esA ? "abrira" : "abrir"));
+      co.title = nomB; co.setAttribute("aria-label", nomB); co.lastChild.textContent = nomB; R.classList.toggle("shut", cerrado); x.innerHTML = (cerrado ? I.x : I.libro) + "<span>" + esc(tx(cerrado ? "salir" : "cerrar")) + "</span>"; x.setAttribute("aria-label", tx(cerrado ? "salir" : "cerrarc")); x.title = tx(cerrado ? "salir" : "cerrarc"); bru.hidden = !brujula(); if (cerrado) acomodar();
     }
     /** Cerrado: el cuaderno a un lado y la Brújula al otro (en el teléfono, arriba y abajo). */
     function acomodar() {
@@ -269,24 +307,56 @@
       libro.style.transformOrigin = "0 0"; libro.style.transform = "translate(" + (lx - L0 - sx * k) + "px," + (ly - T0) + "px) scale(" + k + ")"; bru.style.cssText = "left:" + bx + "px;top:" + by + "px;width:" + B + "px;height:" + B + "px;--b:" + B / 100 + "px";
     }
     var COL = ["#7A4A6B", "#6B2A1A", "#6B5530", "#3F7A4A", "#2F6F7A", "#4A5E7A", "#8E3B26", "#5C4A8A"];   // CON, TRA, VAL, EVO, VOZ, CAM, VOL, MAE
-    function brujula() { return D.brujulas[anioC] || D.brujulas[""] || null; }
+    function brujula() { return SU ? null : D.brujulas[anioC] || D.brujulas[""] || null; }
     /** El estante: los cuadernos de cada año, del más antiguo al de hoy. */
     function pintarEstante() {
+      if (SU) return;
       var as = aniosConAlgo(); if (as.indexOf(anioC) < 0) as.push(anioC); for (var a = +as.slice().sort()[0] - 1; masViejo && a >= masViejo; a--) as.push(String(a)); as.sort(); var otro = +as[0] - 1;
-      est.innerHTML = '<div><button type="button" class="mas" data-otro="' + otro + '" aria-label="' + esc(tx("otroanio") + ": " + otro) + '" title="' + esc(tx("otroanio")) + '"><b>+</b><span>' + otro + "</span></button>" + as.map(function (a) { return '<button type="button" class="t-' + colorDe(a) + '" data-cuaderno="' + a + '" aria-label="' + esc(tx("titulo") + " " + a) + '"' + (a === anioC ? ' aria-current="true"' : "") + "><span>" + a + "</span></button>"; }).join("") + "</div>";
-      var y = est.querySelector("[aria-current]"); est.scrollLeft = y.offsetLeft - (est.clientWidth - y.offsetWidth) / 2;
+      est.innerHTML = '<div><button type="button" class="mas" data-otro="' + otro + '" aria-label="' + esc(tx("otroanio") + ": " + otro) + '" title="' + esc(tx("otroanio")) + '"><b>+</b><span>' + otro + "</span></button>" + as.map(function (a) { return '<button type="button" class="t-' + colorDe(a) + '" data-cuaderno="' + a + '" aria-label="' + esc(tx("titulo") + " " + a) + '"' + (a === anioC && vista !== "album" ? ' aria-current="true"' : "") + "><span>" + a + "</span></button>" + (hayAlbum(a) ? '<button type="button" class="ea t-' + colorAlb(a) + '" data-album="' + a + '" title="' + esc(tx("album") + " " + a) + '" aria-label="' + esc(tx("album") + " " + a) + '"' + (a === anioC && vista === "album" ? ' aria-current="true"' : "") + ">" + I.foto + "<span>" + a + "</span></button>" : ""); }).join("") + "</div>";
+      var y = est.querySelector("[aria-current]"); if (!y) return; est.scrollLeft = y.offsetLeft - (est.clientWidth - y.offsetWidth) / 2;
     }
     /** Saca del estante el cuaderno de otro año. */
     function cambiarAnio(a) {
       if (aire || a === anioC) return; anioC = a; cache = {}; P = listas(); vista = "cumbre"; pos = { cumbre: 0, dia: P.dia.length - 1, mes: P.mes.length - 2, anio: 0, album: 0 }; pintarBrujula(); pintarEstante(); portada(); if (!cerrado) tapa.style.visibility = "hidden"; pintar();
+      llegar();
+    }
+    /** El libro recién sacado del estante sube a su lugar. */
+    function llegar() {
       if (cerrado && !quieto && tapa.animate) [tapa, base, hojas].forEach(function (z) { z.animate([{ translate: "0 " + 9 * u + "px", opacity: 0 }, { translate: "0 0", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.2,0,0,1)" }); });
     }
+    /** Pone sobre la mesa el Álbum de un año, o el cuaderno, sin abrirlo. */
+    function sacarLibro(a, alb) {
+      if (aire) return; if (a !== anioC) cambiarAnio(a); else if ((vista === "album") === alb) return abrirTapa();
+      vista = alb ? "album" : "cumbre"; cache = {}; pintar(); pintarEstante(); portada(); llegar();
+    }
+    /** La portada del Álbum: título, subtítulo, foto y color, viendo cómo queda. */
+    function elegirPortada() {
+      var a = anioC, x = AL[a], p = deAlbum(x, a), antes = { ti: p.ti, su: p.su, k: p.f ? p.f.k || "?" : "", c: colorAlb(a) }, editable = !!(op.alPortada && x && x.d), fs = [], ya = {};
+      if (editable) (x.d.recuerdos || []).forEach(function (q) { (q.fotos || []).forEach(function (f) { if (f.k && !ya[f.k]) { ya[f.k] = 1; fs.push(f); } }); });
+      var v = velo('<form class="cu-nota cu-port" tabindex="-1" role="dialog" aria-label="' + esc(tx("ptit")) + '"><h2>' + esc(tx("ptit")) + '</h2><div class="vis"><span class="mini"></span></div>' +
+        (editable ? "<label>" + esc(tx("titulot")) + '<input name="ti" maxlength="60" autocomplete="off" value="' + esc(p.ti) + '"></label><label>' + esc(tx("subt")) + '<input name="su" maxlength="60" autocomplete="off" value="' + esc(p.su) + '"></label><p class="et">' + esc(tx("pfoto")) + '</p><fieldset class="pfs"><label><input type="radio" name="f" value=""' + (antes.k ? "" : " checked") + '><i class="lg" title="' + esc(tx("sinf")) + '"><b></b></i><span class="ocu">' + esc(tx("sinf")) + "</span></label>" +
+          fs.map(function (f, i) { return '<label><input type="radio" name="f" value="' + i + '"' + (f.k === antes.k ? " checked" : "") + '><i><img alt="" loading="lazy" src="' + esc(f.src) + '"></i><span class="ocu">' + esc(tx("foto") + " " + (i + 1)) + "</span></label>"; }).join("") + "</fieldset>" : "") +
+        '<p class="et">' + esc(tx("color")) + '</p><fieldset class="cols">' + TAPAS.map(function (c) { return '<label><input type="radio" name="c" value="' + c + '"' + (c === antes.c ? " checked" : "") + '><i class="t-' + c + '"></i><span>' + esc(tx("c_" + c)) + "</span></label>"; }).join("") + '</fieldset><div><button type="button" class="no">' + esc(tx("cancelar")) + '</button><button class="ok">' + esc(tx("guardar")) + "</button></div></form>", "form");
+      var F = v.querySelector("form"), mini = v.querySelector(".mini"), ver = function () {
+        var f = F.elements.f && F.elements.f.value !== "" ? fs[+F.elements.f.value] : null; if (editable) { p.ti = F.elements.ti.value.trim(); p.su = F.elements.su.value.trim(); if (F.dataset.foto) p.f = f ? { src: f.src, w: f.w || 4, h: f.h || 3, k: f.k, vo: f.vo, fil: raiz.AlbumSR.filtroFoto(f) } : null; }
+        mini.className = "mini t-" + F.elements.c.value; mini.innerHTML = rotuloAlbum(p); };
+      ver(); F.oninput = function (e) { if (e.target.name === "f") F.dataset.foto = "1"; ver(); }; v.querySelector(".no").onclick = v.cerrar;
+      F.onsubmit = function (e) {
+        e.preventDefault(); var o = {}, c = F.elements.c.value, k = F.dataset.foto ? (p.f ? p.f.k : "") : antes.k; if (editable) { if (p.ti !== antes.ti) o.ti = p.ti; if (p.su !== antes.su) o.su = p.su; if (k !== antes.k) o.tapa = k; }
+        if (c !== antes.c) { if (SU) { o.ct = c; if (x && x.d) x.d.color = c; } else { tapas[a + "a"] = c; if (x && x.d) x.d.tapas = tapasTexto(); if (op.alTapa) op.alTapa(tapasTexto()); } }
+        // Se ve de una vez; los datos guardados llegan después
+        if (Object.keys(o).length) { if (o.ti) x.d.titulo = o.ti; if (o.su) x.d.subtitulo = o.su; if ("tapa" in o) x.d.portadaFoto = o.tapa ? fs.filter(function (f) { return f.k === o.tapa; })[0] : null; rehacer(x); op.alPortada(a, o); }
+        v.cerrar(); cache = {}; refrescar(); portada(); if (!cerrado) tapa.style.visibility = "hidden";
+      };
+    }
+    function tapasTexto() { return Object.keys(tapas).sort().map(function (a) { return a + ":" + tapas[a]; }).join(","); }
     function elegirColor() {
+      if (vista === "album") return elegirPortada();
       var antes = tapas[anioC], antesN = nomTapa, guardada = false, pon = function (c) { if (c) tapas[anioC] = c; else delete tapas[anioC]; pintarEstante(); portada(); if (!cerrado) tapa.style.visibility = "hidden"; };
       var v = velo('<form class="cu-nota" role="dialog" aria-label="' + esc(tx("color")) + '"><h2>' + esc(tx("color")) + "</h2><p>" + esc(tx("titulo")) + " " + anioC + '</p><fieldset class="cols">' + TAPAS.map(function (c) { return '<label><input type="radio" name="c" value="' + c + '"' + (c === colorDe(anioC) ? " checked" : "") + '><i class="t-' + c + '"></i><span>' + esc(tx("c_" + c)) + "</span></label>"; }).join("") + "</fieldset>" + (op.alNombre ? "<label>" + esc(tx("nombret")) + '<input name="nom" maxlength="40" autocomplete="off" value="' + esc(nomTapa || D.nombre) + '"></label>' : "") + '<div><button type="button" class="no">' + esc(tx("cancelar")) + '</button><button class="ok">' + esc(tx("guardar")) + "</button></div></form>", "input:checked");
       var quitar = v.cerrar, nm = v.querySelector("[name=nom]"); v.cerrar = function () { quitar(); if (!guardada) { nomTapa = antesN; pon(antes); } }; if (nm) nm.oninput = function () { nomTapa = nm.value.trim() === D.nombre ? "" : nm.value.trim(); portada(); if (!cerrado) tapa.style.visibility = "hidden"; };
       v.querySelector("form").onchange = function (e) { if (e.target.name === "c") pon(e.target.value); }; v.querySelector(".no").onclick = v.cerrar;
-      v.querySelector("form").onsubmit = function (e) { e.preventDefault(); guardada = true; pon(v.querySelector("input:checked").value); if (op.alNombre && nomTapa !== antesN) op.alNombre(nomTapa); if (op.alTapa) op.alTapa(Object.keys(tapas).sort().map(function (a) { return a + ":" + tapas[a]; }).join(",")); v.cerrar(); };
+      v.querySelector("form").onsubmit = function (e) { e.preventDefault(); guardada = true; pon(v.querySelector("input:checked").value); if (op.alNombre && nomTapa !== antesN) op.alNombre(nomTapa); if (op.alTapa) op.alTapa(tapasTexto()); v.cerrar(); };
     }
     function pintarBrujula() {
       var b = brujula(); if (!b) return; b.cumbre = b.cumbre || ""; var cs = (b.camps || []).map(function (c, i) { return '<span class="c" style="--c:' + COL[i] + '"><small>' + esc(c.n) + '</small><b dir="auto" class="mano">' + esc(c.t || "") + "</b>" + (c.t ? '<i style="--p:' + Math.round(c.p || 0) + '%"></i><em>' + Math.round(c.p || 0) + " %</em>" : "") + "</span>"; });
@@ -295,7 +365,7 @@
     }
     function pintar() {
       var L = P[vista], i = pos[vista]; i = Math.max(0, Math.min(i, L.length - 1)); if (!una) i -= i % 2; pos[vista] = i;
-      hd.replaceChildren(pagina(una ? i : i + 1, "d")); if (!una) hi.replaceChildren(pagina(i, "i")); mandos(); if (vista === "album") pedirAlbum();
+      hd.replaceChildren(pagina(una ? i : i + 1, "d")); if (!una) hi.replaceChildren(pagina(i, "i")); base.className = "cu-base t-" + colorLibro(); mandos(); if (vista === "album") pedirAlbum();
     }
     function mandos() {
       var L = P[vista], i = pos[vista], p = L[i], q = L[una ? i : Math.min(i + 1, L.length - 1)], n = una ? 1 : 2, t = "";
@@ -371,10 +441,10 @@
     R.addEventListener("pointerup", fin); R.addEventListener("pointercancel", fin);
     R.addEventListener("click", function (e) {
       if (R.dataset.arrastre) return; var c = function (s) { return e.target.closest(s); }, b;
-      if (c(".cu-velo")) return; if (c(".cu-imp")) return elegirImpresion(); if (c(".cu-aa")) return elegirLetra(); if (c(".cu-col")) return elegirColor(); if ((b = c("[data-cuaderno]"))) return b.dataset.cuaderno === anioC ? abrirTapa() : cambiarAnio(b.dataset.cuaderno); if ((b = c("[data-otro]"))) { masViejo = +b.dataset.otro; return cambiarAnio(b.dataset.otro); }
-      if (c("[data-pedit]")) return op.alPaginas && op.alPaginas(anioC); if (c("[data-pfoto]")) return op.alFoto && op.alFoto(hoyC()); if (c(".hoja-alb")) { b = tocada(e); return b ? grande(b.r, b.i, b.de, b.texto) : undefined; } if (c("[data-mas]")) return c("[data-mas]").dataset.mas === "foto" ? op.alFoto(hoyC()) : escribirRecuerdo(); if (c(".cu-x")) return cerrado ? cerrar() : cerrarTapa(); if (c(".cu-bru") || c("[data-brujula]")) return op.alBrujula && op.alBrujula(brujula().anio || null); if (c(".cu-tapa")) return abrirTapa(); if (e.target === R && !cerrado) return cerrarTapa(); if (c(".cu-cinta")) return ir("dia", D.hoy);
+      if (c(".cu-velo")) return; if (c(".cu-imp")) return elegirImpresion(); if (c(".cu-aa")) return elegirLetra(); if (c(".cu-col")) return elegirColor(); if ((b = c("[data-cuaderno]"))) return sacarLibro(b.dataset.cuaderno, false); if ((b = c("[data-album]"))) return sacarLibro(b.dataset.album, true); if ((b = c("[data-otro]"))) { masViejo = +b.dataset.otro; return cambiarAnio(b.dataset.otro); }
+      if ((b = c("[data-nota]"))) return escribirNota(b.dataset.nota); if ((b = c("[data-campos]"))) return escribirCampos.apply(null, b.dataset.campos.split("|")); if (c("[data-carta]")) return escribirAlbum("carta"); if ((b = c("[data-acom]"))) return elegirAcomodo(b.dataset.acom, +b.dataset.k); if (c("[data-diseno]")) return elegirDiseno(); if (c("[data-pfoto]")) return op.alFoto && op.alFoto(hoyC()); if (c(".hoja-alb")) { b = e.composedPath && e.composedPath()[0]; if (b && b.closest && b.closest(".pg-portada")) return elegirPortada(); if (b && b.closest && op.alPortada && !b.closest("[data-r]")) { b = b.closest(".pg"); b = b && (/pg-(apertura|carta|blanca|contra|viaje)/.exec(b.className) || [])[1]; return b && CAMPOS[b] ? escribirAlbum(b) : undefined; } b = tocada(e); return b ? grande(b.r, b.i, b.de, b.texto) : undefined; } if (c("[data-mas]")) return c("[data-mas]").dataset.mas === "foto" ? op.alFoto(hoyC()) : escribirRecuerdo(); if (c(".cu-x")) return cerrado ? cerrar() : cerrarTapa(); if (c(".cu-bru") || c("[data-brujula]")) return op.alBrujula && op.alBrujula(brujula().anio || null); if (c(".cu-tapa")) return abrirTapa(); if (e.target === R && !cerrado) return cerrarTapa(); if (c(".cu-cinta")) return ir("dia", D.hoy);
       if ((b = c("[data-paso]"))) return pasar(+b.dataset.paso); if ((b = c("[data-v]"))) return ir(b.dataset.v); if ((b = c("[data-escribir]"))) return escribir(b.dataset.escribir);
-      if ((b = c("[data-paginas]"))) return op.alPaginas(b.dataset.paginas); if ((b = c("[data-revista]"))) return op.alRevista(b.dataset.revista); if (c("[data-armar]")) { return op.alAlbum(anioC); } if ((b = c("[data-nueva]"))) return op.alFoto(b.dataset.nueva); if ((b = c("[data-foto]"))) { var dk = deClave(b.dataset.foto); return grande(dk[0], dk[1], b); } if ((b = c("[data-mes]"))) return ir("mes", b.dataset.mes);
+      if ((b = c("[data-revista]"))) return op.alRevista(b.dataset.revista); if (c("[data-armar]")) { return op.alAlbum(anioC); } if ((b = c("[data-nueva]"))) return op.alFoto(b.dataset.nueva); if ((b = c("[data-foto]"))) { var dk = deClave(b.dataset.foto); return grande(dk[0], dk[1], b); } if ((b = c("[data-mes]"))) return ir("mes", b.dataset.mes);
       if ((b = c("[data-dia]"))) { var f = b.dataset.dia; if (!P.dia.some(function (p) { return p.k === f; })) { var ahora = P.dia[pos.dia]; extra[f] = 1; P = listas(); pos.dia = Math.max(0, P.dia.findIndex(function (p) { return ahora && p.k === ahora.k; })); } ir("dia", f); }
     });
     function teclas(e) {
@@ -395,7 +465,7 @@
     }
     /** Una foto en grande: vuela desde su lugar en la página y se edita ahí mismo. Enter o tocar afuera guarda; Escape deja todo como estaba. */
     function grande(r, i, de, alTexto) {
-      var f = r.fotos && r.fotos[i], edita = !!op.alCambiar, post = /^post:/.test(String(r.id)), a = r.f.slice(0, 4);
+      var f = r.fotos && r.fotos[i], edita = !!op.alCambiar, post = /^post:/.test(String(r.id)), a = SU || r.f.slice(0, 4);
       var v = velo('<form class="cu-gran' + (f ? "" : " sin") + '" role="dialog" aria-label="' + esc(r.t || tx("foto1")) + '">' + (f ? '<img alt="' + esc(r.t || "") + '" data-r="' + esc(f.r) + '"' + (raiz.AlbumSR ? ' style="filter:' + esc(raiz.AlbumSR.filtroFoto(f) || "none") + (f.vo ? ";transform:scaleX(-1)" : "") + '"' : "") + ">" : "") +
         (edita ? '<input name="t" maxlength="120" autocomplete="off" placeholder="' + esc(tx("titulor")) + '" aria-label="' + esc(tx("titulor")) + '" value="' + esc(r.t) + '"><textarea name="n" rows="2" maxlength="2000" placeholder="' + esc(tx("escribenota")) + '" aria-label="' + esc(tx("escribenota")) + '">' + esc(r.n) + '</textarea><div class="cu-grb">' + (post ? "<span>" + esc(fmt(deIso(r.f), { day: "numeric", month: "long", year: "numeric" })) + "</span>" : '<input type="date" name="f" required max="' + D.hoy + '" value="' + r.f + '" aria-label="' + esc(tx("dia")) + '">') +
           (f && op.alEditar ? '<button type="button" class="edi">' + esc(tx("encuadre")) + "</button>" : "") + (op.alSacar ? '<button type="button" class="sac">' + esc(tx("sacar")) + "</button>" : "") + '<button class="ok">' + esc(tx("guardar")) + '</button></div><p class="cu-grq" hidden role="alert"><span>' + esc(tx("sacarq")) + '</span> <button type="button" class="si">' + esc(tx("si")) + '</button><button type="button" class="nono">' + esc(tx("no")) + "</button></p>"
@@ -416,7 +486,7 @@
       v.onclick = function (e) { if (e.target === v && v.fuera) guardar(); else if (!edita && !e.target.closest("button")) irse(); };
       F.onsubmit = function (e) { e.preventDefault(); guardar(); };
       if (!edita) return; F.elements.n.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); guardar(); } });
-      var ed = v.querySelector(".edi"), sa = v.querySelector(".sac"), qu = v.querySelector(".cu-grq"), ba = v.querySelector(".cu-grb"); if (ed) ed.onclick = function () { guardar(function () { op.alEditar(String(r.id), r.f); }); };
+      var ed = v.querySelector(".edi"), sa = v.querySelector(".sac"), qu = v.querySelector(".cu-grq"), ba = v.querySelector(".cu-grb"); if (ed) ed.onclick = function () { guardar(function () { op.alEditar(String(r.id), r.f, f.r, a); }); };
       if (sa) { sa.onclick = function () { ba.hidden = true; qu.hidden = false; qu.querySelector(".nono").focus(); }; qu.querySelector(".nono").onclick = function () { qu.hidden = true; ba.hidden = false; sa.focus(); };
         qu.querySelector(".si").onclick = function () {   // se desprende y cae
           ido = true; var fin = function () { quitar(); var una1 = !f || (r.fotos || []).length < 2; op.alSacar(una1 ? "ex" : "exf", una1 ? String(r.id) : f.r, a); };
@@ -424,6 +494,108 @@
     }
     function deClave(k) { var i = k.lastIndexOf("|"); return [D.recuerdos.find(function (q) { return String(q.id) === k.slice(0, i); }), +k.slice(i + 1)]; }
     /** Un recuerdo solo con palabras: también cuenta. */
+    /** Un cuadro para escribir varios textos. cs = [[nombre, rótulo, valor, renglones, máximo]]; al guardar llegan solo los que cambiaron. */
+    function escribirTextos(titulo, sub, cs, listo) {
+      var v = velo('<form class="cu-nota l-' + letraDe(P[vista][pos[vista]]) + '" role="dialog" aria-label="' + esc(titulo) + '"><h2>' + esc(titulo) + "</h2>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + cs.map(function (c) { return "<label>" + esc(c[1]) + '<textarea dir="auto" name="' + c[0] + '" rows="' + c[3] + '" maxlength="' + c[4] + '">' + esc(c[2] || "") + "</textarea></label>"; }).join("") + '<div><button type="button" class="no">' + esc(tx("cancelar")) + '</button><button class="ok">' + esc(tx("guardar")) + "</button></div></form>", "textarea");
+      v.querySelector(".no").onclick = v.cerrar;
+      v.querySelector("form").onsubmit = function (e) { e.preventDefault(); var o = {}, F = e.target; cs.forEach(function (c) { var t = F.elements[c[0]].value.trim(); if (t !== String(c[2] || "").trim()) o[c[0]] = t; }); v.cerrar(); if (Object.keys(o).length) { listo(o); refrescar(); } };
+    }
+    function escribirNota(k) { escribirTextos(tx("escribir"), "", [["n", tx("tunota"), NO[k], 4, 600]], function (o) { NO[k] = o.n; op.alAjuste("nota:" + k, o.n); }); }
+    /** El balance del mes y del año: lo mismo que se escribe en Mi ruta. */
+    function escribirCampos(t, k) {
+      if (t === "mes2") { var m = D.meses[k] = D.meses[k] || {}; return escribirTextos(may(fmt(deIso(k + "-01"), { month: "long", year: "numeric" })), "", [["logros", tx("logros"), m.logros, 3, 2000], ["agradecido", tx("agradecido"), m.agradecido, 3, 2000]], function (o) { Object.assign(m, o); op.alMes(k, o); }); }
+      var a = D.anios[k] = D.anios[k] || {}; escribirTextos(k, "", [["mejor", tx("mejor"), a.mejor, 3, 2000], ["sigue", tx("sigue"), a.sigue, 3, 2000]], function (o) { Object.assign(a, o); op.alAnio(k, o); });
+    }
+    /** Las páginas del Álbum que no son de un recuerdo: su frase, la carta, la página en blanco, el lema y los encabezados de viaje. */
+    var CAMPOS = { apertura: ["fr", "su"], carta: ["ca", "fi"], blanca: ["mano"], contra: ["lema"], viaje: ["exp", "res", "lug"] }, EN = { fr: "frase", su: "subtitulo", ca: "carta", fi: "firma", mano: "aMano", lema: "lema", exp: "expedicion", res: "resumen", lug: "anioLugares" }, LARGO = { ca: [7, 1500], mano: [6, 600], fr: [2, 120], lema: [2, 120], su: [1, 60], fi: [1, 60], exp: [1, 40], res: [1, 40], lug: [1, 80] };
+    function escribirAlbum(t) {
+      var x = AL[anioC], d = x && x.d; if (!d) return; d.tx = d.tx || {}; var a = anioC, en = function (k) { return EN[k] in d.tx || /^(mano|lema|exp|res|lug)$/.test(k) ? d.tx : d; };
+      escribirTextos(tx(t === "carta" ? "carta" : "escribir"), "", CAMPOS[t].map(function (k) { return [k, tx("f_" + k), en(k)[EN[k]], LARGO[k][0], LARGO[k][1]]; }), function (o) { Object.keys(o).forEach(function (k) { en(k)[EN[k]] = o[k]; }); rehacer(x); op.alPortada(a, o); });
+    }
+    /* ---------- El diseño, sin salir del libro ---------- */
+    var DISENO = { ANTIGUO: "#EFE6D3", BLANCO: "#FFFFFF", PASTEL: "#F4E4E1", EXPEDICION: "#CDB38E", NAVIDAD: "#2F5A44", GRADO: "#1C2541", BEBE: "#DDEBE7", SANTANDER: "#E4D6BF" };
+    /** Páginas pequeñas de verdad (las mismas del libro), para ver cómo va quedando. */
+    function tira(en, x, ps, sel) {
+      var ancho = 210 * MMPX, W1 = 104, k = W1 / ancho, alto = raiz.AlbumSR.alto(x.d) * MMPX * k, est1 = hojaEstilo(x); en.replaceChildren();
+      ps.forEach(function (p, i) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "mp-pg"; b.dataset.pgi = i; b.setAttribute("aria-pressed", i === sel); b.setAttribute("aria-label", tx("pagina") + " " + (i + 1)); b.style.cssText = "width:" + W1 + "px;height:" + alto + "px"; en.appendChild(b);
+        var h = el("", "", b), s = h.attachShadow({ mode: "open" }); s.innerHTML = (typeof est1 === "string" ? "<style>" + est1 + "</style>" : "") + '<div class="alb ' + raiz.AlbumSR.clase(x.d) + '" style="pointer-events:none;transform:scale(' + k + ')">' + p.html + "</div>"; if (typeof est1 !== "string") s.adoptedStyleSheets = [est1];
+        var g = s.querySelector(".pg"), q = g && getComputedStyle(g).getPropertyValue("--papel").trim(); if (q) b.style.backgroundColor = q;
+      });
+      var y = en.children[sel]; if (y) en.scrollLeft = y.offsetLeft - (en.clientWidth - W1) / 2;
+    }
+    function tarjetas(nombre, l, actual, texto, color) { return '<fieldset class="tjs">' + l.map(function (k) { return '<label><input type="radio" name="' + nombre + '" value="' + k + '"' + (k === actual ? " checked" : "") + '><i style="background:' + color(k) + '"></i><span>' + esc(texto(k)) + "</span></label>"; }).join("") + "</fieldset>"; }
+    /** El formato y el diseño de todo el Álbum. */
+    function elegirDiseno() {
+      var a = anioC, x = AL[a], d = x && x.d; if (!d || !op.alPortada) return; var antes = { d: d.diseno, fo: d.formato || "CUADRADO" }, guardada = false;
+      var v = velo('<form class="cu-nota cu-port" tabindex="-1" role="dialog" aria-label="' + esc(tx("edpag")) + '"><h2>' + esc(tx("edpag")) + '</h2><div class="vis"><div class="tira"></div></div><p class="et">' + esc(tx("formato")) + '</p><fieldset class="seg">' + ["CUADRADO", "VERTICAL"].map(function (k) { return '<label><input type="radio" name="fo" value="' + k + '"' + (k === antes.fo ? " checked" : "") + "><span>" + esc(tx("fo_" + k)) + "</span></label>"; }).join("") + '</fieldset><p class="et">' + esc(tx("diseno")) + "</p>" +
+        tarjetas("d", Object.keys(DISENO), antes.d, function (k) { return tx("d_" + k); }, function (k) { return DISENO[k]; }) + '<div><button type="button" class="no">' + esc(tx("cancelar")) + '</button><button class="ok">' + esc(tx("guardar")) + "</button></div></form>", "form");
+      var F = v.querySelector("form"), quitar = v.cerrar, ver = function () { rehacer(x); tira(v.querySelector(".tira"), x, x.ps.slice(0, 8), -1); };
+      v.cerrar = function () { quitar(); if (!guardada) { d.diseno = antes.d; d.formato = antes.fo; } rehacer(x); refrescar(); };
+      ver(); F.onchange = function () { d.diseno = F.elements.d.value; d.formato = F.elements.fo.value; ver(); }; v.querySelector(".no").onclick = v.cerrar;
+      F.onsubmit = function (e) { e.preventDefault(); guardada = true; var o = {}; if (d.diseno !== antes.d) o.d = d.diseno; if (d.formato !== antes.fo) o.fo = d.formato; v.cerrar(); if (Object.keys(o).length) op.alPortada(a, o); };
+    }
+    /* Cómo va cada página de un recuerdo: su combinación, qué fotos lleva y en qué orden, su tamaño, el fondo, el estilo y el adorno.
+     * Las mismas claves de siempre: pg = [{ ly, f: [fotos], t: 60–100, fo, es, in, tx, ad }]; sin pg, el Álbum las arma solo. */
+    var CUPO = { UNA: 1, VERTICAL: 1, COMPLETA: 1, MARCO: 1, DOS: 2, TRES: 3, CUATRO: 4, SEIS: 6 }, FONDO = { "": "#F5EFE3", blanco: "#FFFFFF", crema: "#F6EEDC", kraft: "#CDB38E", salvia: "#DCE3D3", cielo: "#DCE7EE", rosa: "#F4E1DC", noche: "#22201E", lacre: "#7A2A1C" },
+      ESTILO = ["", "borde", "polaroid", "redonda", "sombra", "esquinas", "cinta"], ADORNO = ["", "sello", "montana", "brujula", "ramita", "sol", "corazon"],
+      DIBUJO = { UNA: [[0, 0, 24, 15]], VERTICAL: [[0, 0, 14, 24]], COMPLETA: [[0, 0, 24, 24]], MARCO: [[4, 3, 16, 14]], DOS: [[0, 0, 24, 13], [13, 15, 11, 9]], TRES: [[2, 6, 20, 9], [2, 16, 9.5, 7], [12.5, 16, 9.5, 7]], CUATRO: [[2, 6, 9.5, 8], [12.5, 6, 9.5, 8], [2, 15.5, 9.5, 8], [12.5, 15.5, 9.5, 8]], SEIS: [[2, 3, 9.5, 6], [12.5, 3, 9.5, 6], [2, 10, 9.5, 6], [12.5, 10, 9.5, 6], [2, 17, 9.5, 6], [12.5, 17, 9.5, 6]] };
+    function paraN(n) { return n <= 1 ? "UNA" : n === 2 ? "DOS" : n === 3 ? "TRES" : n === 4 ? "CUATRO" : "SEIS"; }
+    function propuesta(r) {
+      var fs = (r.fotos || []).map(function (f) { return f.k; }).filter(Boolean), una1 = { COMPLETA: "COMPLETA", UNA: "UNA", MARCO: "MARCO", LADO: "VERTICAL" }[r.ly], o = [], i;
+      if (r.pg && r.pg.length) return r.pg.map(function (p) { p = Object.assign({}, p, { f: (p.f || []).filter(function (k) { return fs.indexOf(k) >= 0; }), t: p.t || 100 }); if (!CUPO[p.ly]) p.ly = "UNA"; return p; });
+      if (una1) return fs.map(function (k) { return { ly: una1, f: [k], t: 100 }; });
+      for (i = 0; i < fs.length; i += 4) { var g = fs.slice(i, i + 4); o.push({ ly: paraN(g.length), f: g, t: 100 }); } return o;
+    }
+    function elegirAcomodo(id, k0) {
+      var a = anioC, x = AL[a], r = x && x.d && (x.d.recuerdos || []).filter(function (q) { return String(q.id) === id; })[0]; if (!r || !op.alAcomodar) return;
+      var post = /^post:/.test(id), antes = { pg: r.pg, ly: r.ly, dz: r.diseno }, S = { ps: propuesta(r), i: 0, j: -1, auto: !(r.pg && r.pg.length), toc: false }, guardada = false, porK = {}; (r.fotos || []).forEach(function (f) { if (f.k) porK[f.k] = f; }); if (!S.ps.length) return; S.i = Math.min(Math.max(0, k0 || 0), S.ps.length - 1);
+      var v = velo('<form class="cu-nota cu-port cu-aco" tabindex="-1" role="dialog" aria-label="' + esc(tx("acomodar")) + '"><h2>' + esc(tx("acomodar")) + '</h2><div class="vis"><div class="tira"></div></div><div class="cuer"></div><div class="fin">' + (op.alDatos && !post ? '<button type="button" class="dat">' + esc(tx("masdatos")) + "</button>" : "") + '<button type="button" class="no">' + esc(tx("cancelar")) + '</button><button class="ok">' + esc(tx("guardar")) + "</button></div></form>", "form");
+      var F = v.querySelector("form"), Q = v.querySelector(".cuer"), quitar = v.cerrar;
+      var limpias = function () { return S.ps.filter(function (p) { return p.f.length; }).map(function (p) { var o = { ly: p.ly, f: p.f }; if (p.t < 100) o.t = p.t; ["fo", "es", "tx", "ad"].forEach(function (z) { if (p[z]) o[z] = p[z]; }); if (p.in) o.in = 1; return o; }); };
+      var ver = function () { if (S.toc) { r.pg = S.auto ? [] : limpias(); if (S.auto) r.ly = ""; } rehacer(x); var mias = x.ps.filter(function (p) { return p.html.indexOf('data-r="' + esc(id) + '"') >= 0; }), n = -1; S.ps.slice(0, S.i + 1).forEach(function (p) { if (p.f.length) n++; }); tira(v.querySelector(".tira"), x, mias, S.ps[S.i] && S.ps[S.i].f.length ? n : -1); };
+      var opc = function (nombre, l, actual, pinta) { return '<fieldset class="' + nombre + '">' + l.map(function (z) { return '<label title="' + esc(tx(nombre + "_" + (z || "no"))) + '"><input type="radio" name="' + nombre + '" value="' + z + '"' + (z === actual ? " checked" : "") + ">" + pinta(z) + '<span class="' + (nombre === "a_ly" || nombre === "a_fo" ? "ocu" : "") + '">' + esc(tx(nombre + "_" + (z || "no"))) + "</span></label>"; }).join("") + "</fieldset>"; };
+      var pinta = function () {
+        var p = S.ps[S.i], puestas = {}, abierto = Q.querySelector("details") && Q.querySelector("details").open; S.ps.forEach(function (q) { q.f.forEach(function (z) { puestas[z] = 1; }); }); var sueltas = Object.keys(porK).filter(function (z) { return !puestas[z]; }), mia = S.j >= 0 && S.j < p.f.length, b = function (q, t, no) { return '<button type="button" data-q="' + q + '"' + (no ? " disabled" : "") + ">" + esc(tx(t)) + "</button>"; };
+        Q.innerHTML = '<div class="pgs">' + S.ps.map(function (_, i) { return '<button type="button" data-pag="' + i + '" aria-pressed="' + (i === S.i) + '">' + esc(tx("pagina")) + " " + (i + 1) + "</button>"; }).join("") + '<button type="button" data-q="nueva">+</button></div><p class="et">' + esc(tx("a_comb")) + "</p>" + opc("a_ly", Object.keys(CUPO), p.ly, function (z) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + DIBUJO[z].map(function (q) { return '<rect x="' + q[0] + '" y="' + q[1] + '" width="' + q[2] + '" height="' + q[3] + '" rx="1"/>'; }).join("") + "</svg>"; }) +
+          '<p class="et">' + esc(tx("a_fotos")) + '</p><div class="fos">' + p.f.map(function (z, j) { return '<button type="button" data-j="' + j + '" aria-pressed="' + (j === S.j) + '"' + (j >= CUPO[p.ly] ? ' class="sobra"' : "") + '><img alt="' + esc(tx("foto") + " " + (j + 1)) + '" src="' + esc(porK[z].src) + '"></button>'; }).join("") + (op.alAgregar && (!post || op.agregaPost) ? '<button type="button" class="mas1" data-q="agregar" aria-label="' + esc(tx("agfoto")) + '" title="' + esc(tx("agfoto")) + '">+</button>' : "") + "</div>" +
+          (p.f.length > CUPO[p.ly] ? '<p class="nt">' + esc(tx("a_sobran").replace("%1$d", CUPO[p.ly])) + "</p>" : "") + (mia ? '<div class="qs">' + b("antes", "a_antes", !S.j) + b("despues", "a_despues", S.j >= p.f.length - 1) + b("arriba", "a_arriba", !S.i) + b("abajo", "a_abajo") + (op.alEditar ? b("recortar", "a_recortar") : "") + b("fuera", "a_fuera") + "</div>" : "") +
+          (sueltas.length ? '<p class="et">' + esc(tx("a_sueltas").replace("%1$d", S.i + 1)) + '</p><div class="fos">' + sueltas.map(function (z) { return '<button type="button" data-suelta="' + esc(z) + '"><img alt="" src="' + esc(porK[z].src) + '"></button>'; }).join("") + "</div>" : "") +
+          '<label class="ran"><span>' + esc(tx("a_tam")) + '</span><input type="range" name="t" min="60" max="100" step="5" value="' + p.t + '"><output>' + p.t + " %</output></label><details" + (abierto ? " open" : "") + "><summary>" + esc(tx("a_extra")) + '</summary><p class="et">' + esc(tx("a_fondo")) + "</p>" + opc("a_fo", Object.keys(FONDO), p.fo || "", function (z) { return '<i style="background:' + FONDO[z] + '"></i>'; }) + '<p class="et">' + esc(tx("a_estilo")) + "</p>" + opc("a_es", ESTILO, p.es || "", function () { return ""; }) + '<label class="op"><input type="checkbox" name="in"' + (p.in ? " checked" : "") + ">" + esc(tx("a_inc")) + "</label><label>" + esc(tx("a_texto")) + '<input name="tx" maxlength="160" autocomplete="off" value="' + esc(p.tx || "") + '"></label><p class="et">' + esc(tx("a_adorno")) + "</p>" + opc("a_ad", ADORNO, p.ad || "", function () { return ""; }) + (S.ps.length > 1 ? '<div class="qs">' + b("todas", "a_todas") + "</div>" : "") + "</details>" +
+          (post ? "" : '<p class="et">' + esc(tx("a_dz")) + '</p><select name="dz"><option value="">' + esc(tx("a_igual")) + "</option>" + Object.keys(DISENO).map(function (z) { return '<option value="' + z + '"' + (r.diseno === z ? " selected" : "") + ">" + esc(tx("d_" + z)) + "</option>"; }).join("") + "</select>") +
+          '<div class="qs">' + b("sube", "a_sube", !S.i) + b("baja", "a_baja", S.i >= S.ps.length - 1) + b("quita", "a_quita", S.ps.length < 2) + b("auto", "a_auto", S.auto) + "</div>";
+      };
+      var hecho = function () { S.toc = true; S.auto = false; pinta(); ver(); }, crece = function (p) { if (p.f.length > CUPO[p.ly]) p.ly = paraN(p.f.length); };
+      var guardar = function (luego) { guardada = true; var o = {}; if (S.toc) o.pg = S.auto ? [] : limpias(); if ((r.diseno || "") !== (antes.dz || "")) o.dz = r.diseno || ""; v.cerrar(); if (Object.keys(o).length) op.alAcomodar(id, o, a); if (luego) setTimeout(luego, 60); };
+      v.cerrar = function () { quitar(); if (!guardada) { r.pg = antes.pg; r.ly = antes.ly; r.diseno = antes.dz; } rehacer(x); refrescar(); };
+      pinta(); ver();
+      F.addEventListener("click", function (e) {
+        var t = e.target.closest("button"); if (!t) return; var p = S.ps[S.i], q = t.dataset.q, z;
+        if (t.dataset.pgi) { z = -1; S.ps.some(function (y, i) { if (y.f.length) z++; if (z === +t.dataset.pgi) { S.i = i; return true; } }); S.j = -1; pinta(); return ver(); }
+        if (t.dataset.pag) { S.i = +t.dataset.pag; S.j = -1; pinta(); return ver(); }
+        if (t.dataset.j) { S.j = S.j === +t.dataset.j ? -1 : +t.dataset.j; return pinta(); }
+        if (t.dataset.suelta) { p.f.push(t.dataset.suelta); crece(p); return hecho(); }
+        if (t.classList.contains("no")) return v.cerrar(); if (t.classList.contains("dat")) return guardar(function () { op.alDatos(id); });
+        if (!q) return;
+        if (q === "agregar") return guardar(function () { op.alAgregar(id, S.i, a); });
+        if (q === "recortar") { z = p.f[S.j]; return guardar(function () { op.alEditar(id, r.fecha, z, a); }); }
+        if (q === "nueva") { S.ps.push({ ly: "UNA", f: [], t: 100 }); S.i = S.ps.length - 1; S.j = -1; pinta(); return ver(); }
+        if (q === "auto") { r.pg = []; r.ly = ""; S.ps = propuesta(r); S.i = 0; S.j = -1; S.toc = S.auto = true; pinta(); return ver(); }
+        if (q === "antes") { p.f.splice(S.j - 1, 0, p.f.splice(S.j, 1)[0]); S.j--; } else if (q === "despues") { p.f.splice(S.j + 1, 0, p.f.splice(S.j, 1)[0]); S.j++; }
+        else if (q === "arriba" || q === "abajo") { z = S.i + (q === "abajo" ? 1 : -1); if (!S.ps[z]) S.ps.push({ ly: "UNA", f: [], t: 100 }); S.ps[z].f[q === "abajo" ? "unshift" : "push"](p.f.splice(S.j, 1)[0]); crece(S.ps[z]); S.j = -1; }
+        else if (q === "fuera") { p.f.splice(S.j, 1); S.j = -1; } else if (q === "quita") { S.ps.splice(S.i, 1); S.i = Math.max(0, S.i - 1); S.j = -1; }
+        else if (q === "sube" || q === "baja") { z = S.i + (q === "baja" ? 1 : -1); S.ps.splice(z, 0, S.ps.splice(S.i, 1)[0]); S.i = z; }
+        else if (q === "todas") S.ps.forEach(function (y) { ["fo", "es", "in"].forEach(function (m) { if (p[m]) y[m] = p[m]; else delete y[m]; }); });
+        hecho();
+      });
+      F.addEventListener("input", function (e) { if (e.target.name === "t") e.target.nextElementSibling.textContent = e.target.value + " %"; });
+      F.addEventListener("change", function (e) {
+        var n = e.target.name, z = e.target.value, p = S.ps[S.i], m = { a_fo: "fo", a_es: "es", a_ad: "ad", tx: "tx" }[n];
+        if (n === "dz") { r.diseno = z; return ver(); } if (n === "a_ly") p.ly = z; else if (n === "t") p.t = +z; else if (n === "in") { if (e.target.checked) p.in = 1; else delete p.in; } else if (m) { z = z.trim(); if (z) p[m] = z; else delete p[m]; } else return; hecho();
+      });
+      F.onsubmit = function (e) { e.preventDefault(); guardar(); };
+    }
+    function rehacer(x) { if (!x || !x.d) return; conLetras(x.d); x.ps = (x.d.recuerdos || []).length ? raiz.AlbumSR.paginas(x.d) : []; x.hoja = null; }
     function escribirRecuerdo() {
       var v = velo('<form class="cu-nota" role="dialog" aria-label="' + esc(tx("esrec")) + '"><h2>' + esc(tx("esrec")) + '</h2><label>' + esc(tx("dia")) + '<input type="date" name="f" required max="' + D.hoy + '" value="' + hoyC() + '"></label><label>' + esc(tx("escribenota")) + '<textarea name="n" rows="4" maxlength="2000" required></textarea></label><div><button type="button" class="no">' + esc(tx("cancelar")) + '</button><button class="ok">' + esc(tx("guardar")) + "</button></div></form>", "textarea");
       v.querySelector(".no").onclick = v.cerrar; v.querySelector("form").onsubmit = function (e) { e.preventDefault(); var n = e.target.elements.n.value.trim(), f = e.target.elements.f.value; if (!n || !f || f > D.hoy) return; v.cerrar(); op.alCrear(f, { t: "", n: n }); };
@@ -439,13 +611,30 @@
     function pegar(e) { archivos(e.clipboardData && e.clipboardData.files, e); }
     addEventListener("paste", pegar); R.addEventListener("dragover", function (e) { if (op.alArchivos) e.preventDefault(); }); R.addEventListener("drop", function (e) { e.preventDefault(); archivos(e.dataTransfer.files, e); });
 
-    function ponerLetra(k) { R.classList.remove("l-" + letra); letra = k; R.classList.add("l-" + k); Object.keys(AL).forEach(function (a) { AL[a].hoja = null; }); refrescar(); }
+    function ponerLetra() { R.className = R.className.replace(/ l-[a-z]+/, " l-" + letra); Object.keys(AL).forEach(function (a) { rehacer(AL[a]); }); refrescar(); }
     function ponerHoja(k) { R.classList.remove("h-" + papel); papel = k; R.classList.add("h-" + k); }
+    /** Cómo se llama una página, para elegirle la letra. */
+    function nombrePag(p, lado) {
+      var t = tx("estapag"); if (!una) t += " (" + tx(lado) + ")"; if (p.t === "dia") t += ": " + fmt(deIso(p.k), { day: "numeric", month: "long" }); return t;
+    }
     function elegirLetra() {
-      var antes = letra, antesH = papel, guardada = false, v = velo('<form class="cu-nota" role="dialog" aria-label="' + esc(tx("letra")) + '"><h2>' + esc(tx("letra")) + "</h2><p>" + esc(tx("letrad")) + "</p>" + Object.keys(LETRAS).map(function (k) { return '<label class="lt l-' + k + '"><input type="radio" name="l" value="' + k + '"' + (k === letra ? " checked" : "") + "><span>" + esc(tx("l_" + k)) + "</span><b>" + esc(tx("ejemplo")) + "</b></label>"; }).join("") + '<h2 class="hj-t">' + esc(tx("hojat")) + '</h2><fieldset class="hjs">' + HOJAS.map(function (k) { return '<label><input type="radio" name="h" value="' + k + '"' + (k === papel ? " checked" : "") + '><i class="h-' + k + '"><b class="rayas"></b></i><span>' + esc(tx("h_" + k)) + "</span></label>"; }).join("") + '</fieldset><div><button type="button" class="no">' + esc(tx("cancelar")) + '</button><button class="ok">' + esc(tx("guardar")) + "</button></div></form>", "input:checked");
-      var quitar = v.cerrar; v.cerrar = function () { quitar(); if (!guardada && papel !== antesH) ponerHoja(antesH); if (!guardada && letra !== antes) ponerLetra(antes); };
-      v.querySelector("form").onchange = function (e) { if (e.target.name === "h") ponerHoja(e.target.value); else ponerLetra(e.target.value); }; v.querySelector(".no").onclick = v.cerrar;
-      v.querySelector("form").onsubmit = function (e) { e.preventDefault(); guardada = true; if (op.alLetra && letra !== antes) op.alLetra(letra); if (op.alHoja && papel !== antesH) op.alHoja(papel); v.cerrar(); };
+      var antes = letra, antesLT = JSON.stringify(LT), antesH = papel, guardada = false, alb = vista === "album", L = P[vista], i = pos[vista], ps = una ? [[L[i], ""]] : [[L[i], "izqa"], [L[i + 1], "dera"]];
+      var op1 = [["*", tx("letodo")]]; if (op.alAjuste) { op1.push([libroC(alb), tx(alb ? "leal" : "lecu") + (SU ? "" : " " + anioC)]); ps.forEach(function (q) { if (q[0] && !/^(mas|espera|sinfotos)$/.test(q[0].t)) op1.push([clavePag(q[0]), nombrePag(q[0], q[1])]); }); }
+      var actual = function (a) { return a === "*" ? letra : LT[a] || (a.indexOf("p:") === 0 && LT[libroC(alb)]) || letra; };
+      var v = velo('<form class="cu-nota" role="dialog" aria-label="' + esc(tx("letra")) + '"><h2>' + esc(tx("letra")) + "</h2>" + (op1.length > 1 ? '<label class="en">' + esc(tx("lepara")) + '<select name="a">' + op1.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + "</option>"; }).join("") + "</select></label>" : "") + Object.keys(LETRAS).map(function (k) { return '<label class="lt l-' + k + '"><input type="radio" name="l" value="' + k + '"' + (k === letra ? " checked" : "") + "><span>" + esc(tx("l_" + k)) + "</span><b>" + esc(tx("ejemplo")) + "</b></label>"; }).join("") + '<h2 class="hj-t">' + esc(tx("hojat")) + '</h2><fieldset class="hjs">' + HOJAS.map(function (k) { return '<label><input type="radio" name="h" value="' + k + '"' + (k === papel ? " checked" : "") + '><i class="h-' + k + '"><b class="rayas"></b></i><span>' + esc(tx("h_" + k)) + "</span></label>"; }).join("") + '</fieldset><div><button type="button" class="no">' + esc(tx("cancelar")) + '</button><button class="ok">' + esc(tx("guardar")) + "</button></div></form>", op1.length > 1 ? "select" : "input:checked");
+      var F = v.querySelector("form"), quitar = v.cerrar, en = function () { return F.elements.a ? F.elements.a.value : "*"; };
+      v.cerrar = function () { quitar(); if (guardada) return; if (papel !== antesH) ponerHoja(antesH); if (letra !== antes || JSON.stringify(LT) !== antesLT) { letra = antes; LT = JSON.parse(antesLT); ponerLetra(); } };
+      F.onchange = function (e) {
+        if (e.target.name === "h") return ponerHoja(e.target.value);
+        if (e.target.name === "a") { F.elements.l.value = actual(en()); return; }
+        var k = e.target.value, a = en();
+        if (a === "*") { letra = k; LT = {}; }   // para todo es para todo: se olvidan las de cada libro y cada página
+        else if (a.indexOf("p:") === 0) { if (k === (LT[libroC(alb)] || letra)) delete LT[a]; else LT[a] = k; }
+        else { if (k === letra) delete LT[a]; else LT[a] = k; }
+        ponerLetra();
+      };
+      v.querySelector(".no").onclick = v.cerrar;
+      F.onsubmit = function (e) { e.preventDefault(); guardada = true; if (op.alLetra && letra !== antes) op.alLetra(letra); if (op.alAjuste && JSON.stringify(LT) !== antesLT) op.alAjuste("letras", Object.keys(LT).length ? JSON.stringify(LT) : ""); if (op.alHoja && papel !== antesH) op.alHoja(papel); v.cerrar(); };
     }
 
     /* ---------- Descargar ----------
@@ -455,48 +644,49 @@
      * texto no cabe, sigue en otra hoja; como todo va sobre los mismos renglones, nunca se parte una línea por la mitad. */
     function aniosConAlgo() { var o = {}; Object.keys(D.dias).forEach(function (f) { if (escrito(f)) o[f.slice(0, 4)] = 1; }); D.recuerdos.forEach(function (q) { if (q.f <= D.hoy) o[q.f.slice(0, 4)] = 1; }); Object.keys(D.meses).concat(Object.keys(D.anios)).forEach(function (k) { if (k.slice(0, 4) <= D.hoy.slice(0, 4)) o[k.slice(0, 4)] = 1; }); o[D.hoy.slice(0, 4)] = 1; return Object.keys(o).sort().reverse(); }
     function elegirImpresion() {
-      var as = aniosConAlgo(), sel = as.indexOf(anioC) >= 0 ? anioC : as[0];
+      var as = SU ? [SU] : aniosConAlgo(), sel = as.indexOf(anioC) >= 0 ? anioC : as[0];
       var cam = function (k, si) { return '<label class="cam"><input type="radio" name="que" value="' + k + '"' + (si ? " checked" : "") + "><span><b>" + esc(tx("d_" + k)) + "</b>" + esc(tx("d_" + k + "d")) + "</span></label>"; };
-      var v = velo('<form class="cu-nota" role="dialog" aria-label="' + esc(tx("descargar")) + '"><h2>' + esc(tx("descargar")) + "</h2>" + (op.alInforme ? '<div class="cams">' + cam("cuaderno", 1) + cam("informe") + "</div>" : "") + "<label>" + esc(tx("anio")) + '<select name="a">' + as.map(function (a) { return "<option" + (a === sel ? " selected" : "") + ">" + a + "</option>"; }).join("") + "</select></label><fieldset data-si=\"cuaderno\">" +
-        [["portada", 1], ["cumbre", 1], ["anio", 1], ["mes", 1], ["dia", 1], ["album", 1], ["fondo", 1]].map(function (c) { return '<label class="op"><input type="checkbox" name="' + c[0] + '" checked>' + esc(tx(c[0])) + "</label>"; }).join("") + '</fieldset><fieldset data-si="informe" hidden>' + ["completo", "resumen"].map(function (k, i) { return '<label class="op"><input type="radio" name="tam" value="' + k + '"' + (i ? "" : " checked") + ">" + esc(tx("d_" + k)) + "</label>"; }).join("") + '</fieldset><p class="nt" data-si="cuaderno">' + esc(tx("impd")) + '</p><p class="err" role="alert"></p><div><button type="button" class="no">' + esc(tx("cancelar")) + '</button><button class="ok">' + esc(tx("descargar")) + "</button></div></form>", op.alInforme ? "[name=que]" : "select");
+      var v = velo('<form class="cu-nota" role="dialog" aria-label="' + esc(tx("descargar")) + '"><h2>' + esc(tx("descargar")) + "</h2>" + (op.alInforme && !SU ? '<div class="cams">' + cam("cuaderno", 1) + cam("informe") + "</div>" : "") + "<label>" + esc(tx("anio")) + '<select name="a">' + as.map(function (a) { return "<option" + (a === sel ? " selected" : "") + ">" + a + "</option>"; }).join("") + "</select></label><fieldset data-si=\"cuaderno\">" +
+        [["portada", 1], ["cumbre", 1], ["anio", 1], ["mes", 1], ["dia", 1], ["album", 1], ["fondo", 1]].filter(function (c) { return !SU || /portada|album|fondo/.test(c[0]); }).map(function (c) { return '<label class="op"><input type="checkbox" name="' + c[0] + '" checked>' + esc(tx(c[0])) + "</label>"; }).join("") + '</fieldset><fieldset data-si="informe" hidden>' + ["completo", "resumen"].map(function (k, i) { return '<label class="op"><input type="radio" name="tam" value="' + k + '"' + (i ? "" : " checked") + ">" + esc(tx("d_" + k)) + "</label>"; }).join("") + '</fieldset><p class="nt" data-si="cuaderno">' + esc(tx("impd")) + '</p><p class="err" role="alert"></p><div><button type="button" class="no">' + esc(tx("cancelar")) + '</button><button class="ok">' + esc(tx("descargar")) + "</button></div></form>", op.alInforme && !SU ? "[name=que]" : "select");
       v.querySelector("form").onchange = function (e) { v.querySelector(".err").textContent = ""; if (e.target.name === "que") [].forEach.call(v.querySelectorAll("[data-si]"), function (z) { z.hidden = z.getAttribute("data-si") !== e.target.value; }); };
       v.querySelector(".no").onclick = v.cerrar;
       v.querySelector("form").onsubmit = function (e) {
         e.preventDefault(); var q = {}, f = e.target;
         // El informe es el de la Brújula de ese año; si ese año no tiene, el de la general
-        if (op.alInforme && f.elements.que.value === "informe") { var an = f.elements.a.value, tiene = function (b) { return b && ((b.cumbre || "").trim() || (b.camps || []).some(function (z) { return (z.t || "").trim(); })); }; if (!tiene(D.brujulas[an])) an = ""; if (!an && !tiene(D.brujulas[""])) { v.querySelector(".err").textContent = tx("d_sin"); return; } op.alInforme(an, f.elements.tam.value === "resumen"); v.cerrar(); return; }
-        ["portada", "cumbre", "anio", "mes", "dia", "album", "fondo"].forEach(function (k) { q[k] = f.elements[k].checked; });
+        if (op.alInforme && !SU && f.elements.que.value === "informe") { var an = f.elements.a.value, tiene = function (b) { return b && ((b.cumbre || "").trim() || (b.camps || []).some(function (z) { return (z.t || "").trim(); })); }; if (!tiene(D.brujulas[an])) an = ""; if (!an && !tiene(D.brujulas[""])) { v.querySelector(".err").textContent = tx("d_sin"); return; } op.alInforme(an, f.elements.tam.value === "resumen"); v.cerrar(); return; }
+        ["portada", "cumbre", "anio", "mes", "dia", "album", "fondo"].forEach(function (k) { q[k] = !!(f.elements[k] && f.elements[k].checked); });
         var ok = v.querySelector(".ok"); ok.disabled = true; ok.textContent = tx("preparando");
-        documento(f.elements.a.value, q).then(function (h) { if (!h) { ok.disabled = false; ok.textContent = tx("descargar"); v.querySelector(".err").textContent = tx("impnada"); return; } var n = tx("titulo") + " " + f.elements.a.value; return Promise.resolve((op.alImprimir || imprimirWeb)(h, n)).then(v.cerrar); });
+        documento(f.elements.a.value, q).then(function (h) { if (!h) { ok.disabled = false; ok.textContent = tx("descargar"); v.querySelector(".err").textContent = tx("impnada"); return; } var n = SU ? tx("album") + " " + ((AL[SU] && AL[SU].d && AL[SU].d.titulo) || "") : tx("titulo") + " " + f.elements.a.value; return Promise.resolve((op.alImprimir || imprimirWeb)(h, n)).then(v.cerrar); });
       };
     }
     /** El Álbum de un año con las páginas que se diseñaron (o null si no hay o no se pudo leer). */
     function albumDe(a) {
       var x = AL[a]; if (!conAlbum()) return Promise.resolve(null); if (x && x.d && x.ps && !x.viejo) return Promise.resolve(x.ps.length ? x : null);
-      return Promise.resolve(op.album(a)).then(function (d) { return d && raiz.AlbumSR.medir(d); }).then(function (d) { return d && (d.recuerdos || []).length ? { d: d, ps: raiz.AlbumSR.paginas(d) } : null; }).catch(function () { return null; });
+      return Promise.resolve(op.album(a)).then(function (d) { return d && raiz.AlbumSR.medir(d); }).then(function (d) { if (d) conLetras(d); return d && (d.recuerdos || []).length ? { d: d, ps: raiz.AlbumSR.paginas(d) } : null; }).catch(function () { return null; });
     }
     function documento(a, q) { return (q.album ? albumDe(a) : Promise.resolve(null)).then(function (x) { return armarDoc(a, q, x); }); }
     function armarDoc(a, q, alb) {
       var sombra = "";
-      var hs = [], pon = function (t, p, cls) { hs.push('<section class="pg ' + (hs.length % 2 ? "i" : "d") + " " + (cls || "") + '">' + G[t](p) + "</section>"); }, de = function (l) { return l.filter(function (p) { return p.k && p.k.slice(0, 4) === a && (p.t !== "dia" || escrito(p.k) || REC[p.k]); }); }, antesC = anioC, dias, LC, n = 0; anioC = a; LC = listas(); dias = de(LC.dia); imprimiendo = true;
+      var hs = [], pon = function (t, p, cls) { p = Object.assign({ t: t }, p); vista = t === "album" ? "album" : "mes"; hs.push('<section class="pg ' + (hs.length % 2 ? "i" : "d") + " " + (cls || "") + " l-" + letraDe(p) + '">' + cuerpoDe(p) + "</section>"); }, de = function (l) { return l.filter(function (p) { return p.k && p.k.slice(0, 4) === a && (p.t !== "dia" || escrito(p.k) || REC[p.k]); }); }, antesC = anioC, dias, LC, n = 0, vistaA = vista; anioC = a; LC = listas(); dias = de(LC.dia); imprimiendo = true;
       try {
-        if (q.portada) { hs.push('<section class="pg tapa t-' + colorDe(a) + '">' + rotulo(a) + "</section>"); }
+        if (q.portada && !SU) { hs.push('<section class="pg tapa t-' + colorDe(a) + '">' + rotulo(a) + "</section>"); }
         if (q.cumbre) { var mz = mensuales(a), hay4 = { cumbre1: ((brujula() || {}).cumbre || "").trim(), cumbre2: delAnio().length, cumbre3: mz.some(function (z) { return (z.m.d || []).length; }), cumbre4: delAnio().some(function (z) { return avance(z) >= 1; }) || mz.some(function (z) { return z.m.p >= 1; }) }; LC.cumbre.forEach(function (p) { if (hay4[p.t]) { pon(p.t, p); n++; } }); }
         if (q.anio) { pon("anio1", { k: a }); pon("anio2", { k: a }); n++; }
         for (var m = 1; m <= 12; m++) { var k = a + "-" + dos(m), x = D.meses[k] || {}, ds = dias.filter(function (p) { return p.k.slice(0, 7) === k; }), hay = (x.metas || []).length || (x.logros || "").trim() || (x.agradecido || "").trim();
           if (q.mes && k <= D.hoy.slice(0, 7) && (ds.length || hay)) { pon("mes1", { k: k }); if (hay) pon("mes2", { k: k }); n++; } if (q.dia) ds.forEach(function (p) { pon("dia", p); n++; }); }
         if (alb) {
+          if (q.portada) hs.push('<section class="pg tapa alb t-' + colorAlb(a) + '">' + rotuloAlbum(deAlbum(alb, a)) + "</section>");
           // Las hojas del Álbum tal como se diseñaron: cada una en su sombra (la monta «seguir») para no mezclar los dos estilos
-          var alto = raiz.AlbumSR.alto(alb.d), vert = alto > 252, ky = vert ? 210 / alto : 148 / 210; alb.d.letra = letra;
-          sombra = (raiz.AlbumSR.css.replace(/@import[^;]+;/, "") + raiz.AlbumSR.materiales(alb.d, false)).replace(/url\((?!["'#]|[a-z]+:)([^)]+)\)/g, function (_, u) { return "url(" + new URL(u, document.baseURI).href + ")"; }) + ".alb .pg{background:none!important}.alb{width:210mm;transform-origin:0 0;--papel:#F5EFE3;transform:translateY(" + (vert ? 0 : (210 - alto * ky) / 2) + "mm) scale(" + 148 / 210 + "," + ky + ")}.alb .meta,.alb .pie{font-size:4.2mm}.alb .folio{display:none}";
+          var alto = raiz.AlbumSR.alto(alb.d), vert = alto > 252, ky = vert ? 210 / alto : 148 / 210; if (NO["guarda:" + a]) pon("guarda", {});
+          sombra = (raiz.AlbumSR.css.replace(/@import url\([^)]*\);/, "") + raiz.AlbumSR.materiales(alb.d, false)).replace(/url\((?!["'#]|[a-z]+:)([^)]+)\)/g, function (_, u) { return "url(" + new URL(u, document.baseURI).href + ")"; }) + ".alb .pg{background:none!important}.alb{width:210mm;transform-origin:0 0;--papel:#F5EFE3;transform:translateY(" + (vert ? 0 : (210 - alto * ky) / 2) + "mm) scale(" + 148 / 210 + "," + ky + ")}.alb .meta,.alb .pie{font-size:4.2mm}.alb .folio{display:none}";
           alb.ps.forEach(function (p) { hs.push('<section class="pg hj-alb ' + (hs.length % 2 ? "i" : "d") + '"><div class="hoja-alb"></div><template class="hoja-t"><div class="alb ' + raiz.AlbumSR.clase(alb.d) + '">' + p.html + "</div></template></section>"); n++; });
         } else if (q.album) { var fs = []; D.recuerdos.slice().sort(function (y, z) { return y.f < z.f ? -1 : 1; }).forEach(function (p) { if (p.f.slice(0, 4) === a) (p.fotos || []).forEach(function (f) { fs.push([p, f]); }); }); for (var i = 0; i < fs.length; i += 2) { pon("album", { x: fs.slice(i, i + 2) }, "alb-p"); n++; } }
-      } finally { imprimiendo = false; anioC = antesC; listas(); }
+      } finally { imprimiendo = false; vista = vistaA; anioC = antesC; listas(); }
       if (!n) return Promise.resolve("");
       var t = document.createElement("template"); t.innerHTML = hs.join(""); var ims = [].slice.call(t.content.querySelectorAll("img[data-r]"));
       return Promise.all(ims.map(function (z) { return url(z.dataset.r).then(function (s) { if (s) z.setAttribute("src", s); else z.closest(".ft").style.visibility = "hidden"; }); })).then(function () {
         var c = document.createElement("div"); c.appendChild(t.content); var css = (document.querySelector('link[href*="cuaderno.css"]') || {}).href || "cuaderno.css", dir = new URL(".", css).href;
-        return '<!doctype html><html lang="' + esc(lang) + '"><head><meta charset="utf-8"><base href="' + esc(dir) + '"><title>' + esc(tx("titulo") + " " + a) + '</title><link rel="stylesheet" href="' + esc(css) + '"><style>@page{size:148mm 210mm;margin:0}html,body{margin:0;background:#fff}.cu.papel{position:static;inset:auto;overflow:visible;background:none;--u:1.48mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}.cu.papel .pg{position:relative;inset:auto;width:148mm;height:209.9mm;border-radius:0;break-after:page;page-break-after:always;break-inside:avoid;padding-bottom:calc(var(--u)*9)}.cu.papel .pg:last-child{break-after:auto;page-break-after:auto}.papel .pg::after,.papel .pg-pie{display:none}.papel .mano{display:block;position:relative;-webkit-line-clamp:none}.papel .rayas{height:0;flex:none;flex-grow:0}.papel .rayas{background:none;position:relative}.papel .rayas u{position:absolute;left:0;right:0;height:.22mm;background:#DDD0B8}.cu.papel .tapa{background-position:center;background-size:cover;padding:0}.papel.h-lisa .rayas u{display:none}.papel.h-puntos .rayas u{height:0;background:none;border-top:.45mm dotted #C4B391}.papel .rayas s{position:absolute;top:0;bottom:0;width:.2mm;background:#DDD0B8}.papel .cal button,.papel .mns button{color:inherit}.papel .sigue{margin-top:0}.cu.papel .hj-alb{padding:0}' + (sombra && letra !== "imprenta" ? "@font-face{font-family:'Mano SR';src:url(" + esc(dir) + letra + ".woff2) format('woff2')}" : "") + (q.fondo ? "" : ".cu.papel .pg:not(.tapa){background:#fff}") + "</style></head><body><div class=\"cu papel l-" + letra + " h-" + papel + "\">" + c.innerHTML + "</div>" + (sombra ? '<template id="alb-css"><style>' + sombra + "</style></template>" : "") + "<script>(" + seguir.toString() + ")()<\/script></body></html>";
+        return '<!doctype html><html lang="' + esc(lang) + '"><head><meta charset="utf-8"><base href="' + esc(dir) + '"><title>' + esc(tx("titulo") + " " + a) + '</title><link rel="stylesheet" href="' + esc(css) + '"><style>@page{size:148mm 210mm;margin:0}html,body{margin:0;background:#fff}.cu.papel{position:static;inset:auto;overflow:visible;background:none;--u:1.48mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}.cu.papel .pg{position:relative;inset:auto;width:148mm;height:209.9mm;border-radius:0;break-after:page;page-break-after:always;break-inside:avoid;padding-bottom:calc(var(--u)*9)}.cu.papel .pg:last-child{break-after:auto;page-break-after:auto}.papel .pg::after,.papel .pg-pie{display:none}.papel .mano{display:block;position:relative;-webkit-line-clamp:none}.papel .rayas{height:0;flex:none;flex-grow:0}.papel .rayas{background:none;position:relative}.papel .rayas u{position:absolute;left:0;right:0;height:.22mm;background:#DDD0B8}.cu.papel .tapa{background-position:center;background-size:cover;padding:0}.papel.h-lisa .rayas u{display:none}.papel.h-puntos .rayas u{height:0;background:none;border-top:.45mm dotted #C4B391}.papel .rayas s{position:absolute;top:0;bottom:0;width:.2mm;background:#DDD0B8}.papel .cal button,.papel .mns button{color:inherit}.papel .sigue{margin-top:0}.cu.papel .hj-alb{padding:0}' + "" + (q.fondo ? "" : ".cu.papel .pg:not(.tapa){background:#fff}") + "</style></head><body><div data-l=\"" + Object.keys([letra].concat(Object.keys(LT).map(function (k) { return LT[k]; })).reduce(function (o, k) { if (k !== "imprenta") o[k] = 1; return o; }, {})).join(",") + "\" class=\"cu papel l-" + letra + " h-" + papel + "\">" + c.innerHTML + "</div>" + (sombra ? '<template id="alb-css"><style>' + sombra + "</style></template>" : "") + "<script>(" + seguir.toString() + ")()<\/script></body></html>";
       });
     }
     /** Va dentro del documento: cuando cargan letras y fotos, ajusta los renglones a líneas enteras y pasa a otra hoja lo que no cupo. */
@@ -520,7 +710,7 @@
         [].forEach.call(document.querySelectorAll(".pg .rayas"), function (c) { for (var k = 1, t = Math.round(c.getBoundingClientRect().height / L); k <= t; k++) { var u = document.createElement("u"); u.style.top = "calc(" + k + " * 7.6 * var(--u) - .22mm)"; c.insertBefore(u, c.firstChild); } if (document.querySelector(".h-cuadros")) for (var j = 1, w = Math.floor(c.getBoundingClientRect().width / L); j <= w; j++) { var z = document.createElement("s"); z.style.left = "calc(" + j + " * 7.6 * var(--u))"; c.insertBefore(z, c.firstChild); } });
         window.LISTO = true;
       };
-      Promise.all([document.fonts ? document.fonts.load("20px " + getComputedStyle(document.querySelector(".mano") || document.body).fontFamily).then(function () { return document.fonts.ready; }) : 0].concat([].slice.call(document.images).concat(dentro).map(function (i) { return i.complete ? 0 : new Promise(function (ok) { i.onload = i.onerror = ok; }); }))).then(fin, fin);
+      Promise.all([document.fonts ? Promise.all(document.querySelector("[data-l]").dataset.l.split(",").filter(Boolean).map(function (l) { return document.fonts.load("20px '" + l.charAt(0).toUpperCase() + l.slice(1) + " SR'"); })).then(function () { return document.fonts.ready; }) : 0].concat([].slice.call(document.images).concat(dentro).map(function (i) { return i.complete ? 0 : new Promise(function (ok) { i.onload = i.onerror = ok; }); }))).then(fin, fin);
     }
     function imprimirWeb(html, nombre) {
       return new Promise(function (ok) {
@@ -531,23 +721,23 @@
 
     /* ---------- Vida ---------- */
     function normal(d) { return { hoy: d.hoy, dias: d.dias || {}, recuerdos: (d.recuerdos || []).filter(function (r) { return /^\d{4}-\d\d-\d\d$/.test(r.f || ""); }), meses: d.meses || {}, anios: d.anios || {}, brujulas: d.brujulas || {}, metas: d.metas || [], nombre: String(d.nombre || "").trim() }; }
-    function refrescar() { var p = P[vista][pos[vista]], k = p && (p.k || (P[vista][pos[vista] + 1] || {}).k); cache = {}; P = listas(); pintarBrujula(); if (cerrado) pintarEstante(); if (k) pos[vista] = Math.max(0, P[vista].findIndex(function (q) { return q.k === k; })); pintar(); }
+    function refrescar() { var p = P[vista][pos[vista]], k = p && (p.k || (P[vista][pos[vista] + 1] || {}).k); cache = {}; P = listas(); pintarBrujula(); if (cerrado) { pintarEstante(); portada(); } if (k) pos[vista] = Math.max(0, P[vista].findIndex(function (q) { return q.k === k; })); pintar(); }
     function poner(d) { if (aire) return setTimeout(function () { poner(d); }, 200); var ya = {}; D.recuerdos.forEach(function (r) { ya[r.id] = 1; }); D = normal(d); Object.keys(AL).forEach(function (a) { AL[a].viejo = true; }); var n = D.recuerdos.filter(function (r) { return !ya[r.id] && r.fotos && r.fotos.length; })[0]; nuevo = n ? n.id : null; if (vista === "album" && !cerrado) { var w = D.recuerdos.filter(function (r) { return !ya[r.id] && !/^post:/.test(String(r.id)); })[0]; if (w) cayo = String(w.id); } refrescar(); if (n && vista === "dia" && !cerrado) ir("dia", n.f); setTimeout(function () { nuevo = null; }, 900); }
     function cerrar() { removeEventListener("keydown", teclas, true); removeEventListener("paste", pegar); removeEventListener("resize", ajustar); R.remove(); if (op.alCerrar) op.alCerrar(); }
     function ajustar() { if (aire) { A.classList.remove("si"); aire = null; toma = null; } medir(); if (!cerrado) tapa.style.visibility = "hidden"; refrescar(); }
     D = normal(op.datos); if (op.dia && op.dia <= D.hoy) extra[op.dia] = 1; (op.en || document.body).appendChild(R); pintarEstante(); medir(); P = listas(); pos.dia = P.dia.findIndex(function (p) { return p.k === (op.dia && op.dia <= D.hoy ? op.dia : D.hoy); }); pos.mes = P.mes.length - 2; 
     pintar(); pintarBrujula(); addEventListener("resize", ajustar); R.focus({ preventScroll: true });
     if (op.abierto) { cerrado = false; portada(); tapa.style.visibility = "hidden"; } else if (op.dia || op.vista) setTimeout(abrirTapa, quieto ? 0 : 700);
-    /** Va al Álbum de un año, esté el cuaderno abierto o cerrado. */
-    function irAlbum(a) { if (aire) return setTimeout(function () { irAlbum(a); }, 200); if (a && a !== anioC) cambiarAnio(a); if (cerrado) { vista = "album"; cache = {}; pintar(); abrirTapa(); } else ir("album"); }
+    /** Va al Álbum de un año, esté el cuaderno abierto o cerrado; n: a cuál de sus páginas. */
+    function irAlbum(a, n) { if (aire) return setTimeout(function () { irAlbum(a, n); }, 200); if (a && a !== anioC) cambiarAnio(a); if (cerrado) { vista = "album"; cache = {}; pintar(); pintarEstante(); portada(); abrirTapa(); } else if (n == null) ir("album"); else if (vista === "album") { var j = P.album.findIndex(function (p) { return p.t === "hoja" && p.n === n; }); if (j >= 0) { if (!una) j -= j % 2; if (j !== pos.album) pasar(j > pos.album ? 1 : -1, j); } } }
     return { album: irAlbum, datos: poner, ir: ir, cerrar: cerrar, abrir: abrirTapa, fijar: function (d, q) { var a = levantar(d, H); if (a) { a.q = [q[0] * W, q[1] * H]; doblar(); } } };
   }
 
   /* En las apps: la página index.html abre el cuaderno y habla con Kotlin o Swift por mensajes. */
   function app(d) {
     var avisar = function (o) { var s = JSON.stringify(o); if (raiz.SuRouteApp) raiz.SuRouteApp.mensaje(s); else if (raiz.webkit && webkit.messageHandlers && webkit.messageHandlers.suroute) webkit.messageHandlers.suroute.postMessage(s); }, espera = {};
-    raiz.CUADERNO = abrir({ hoja: d.hoja, nombre: d.nombre, alHoja: function (v) { avisar({ que: "hoja", v: v }); }, alNombre: function (v) { avisar({ que: "nombre", v: v }); }, alCambiar: function (id, o, a) { avisar({ que: "cambiar", id: id, t: o.t, n: o.n, f: o.f, a: a }); }, alSacar: function (k, v, a) { avisar({ que: "sacar", k: k, v: v, a: a }); }, alCrear: function (f, o) { avisar({ que: "crear", f: f, t: o.t, n: o.n }); }, datos: d.datos, idioma: d.idioma, noche: d.noche, letra: d.letra, alLetra: function (k) { avisar({ que: "letra", v: k }); }, tapas: d.tapas, alTapa: function (v) { avisar({ que: "tapas", v: v }); }, foto: function (r) { return /^https?:/.test(r) ? r : new Promise(function (ok) { espera[r] = ok; avisar({ que: "foto", r: r }); }); },
-      alGuardar: function (f, o) { avisar({ que: "guardar", f: f, v: o.v, a: o.a, g: o.g }); }, alFoto: function (f) { avisar({ que: "nueva", f: f }); }, alImprimir: function (h, n) { avisar({ que: "imprimir", h: h, n: n }); }, alInforme: function (a, r) { avisar({ que: "informe", f: a, r: r ? "1" : "" }); }, alBrujula: function (a) { avisar({ que: "brujula", f: a ? String(a) : "" }); }, alPaginas: function (a) { avisar({ que: "paginas", f: a }); }, alRevista: function (a) { avisar({ que: "revista", f: a }); }, alEditar: function (id, f) { avisar({ que: "editar", id: id, f: f }); }, alAlbum: function (a) { avisar({ que: "album", f: a }); }, vista: d.vista, anio: d.anio, album: d.album ? function (a) { return new Promise(function (ok) { var k = "alb:" + a, ya = espera[k]; espera[k] = ya ? function (x) { ya(x); ok(x); } : ok; avisar({ que: "albumDatos", f: a }); }); } : null, alCerrar: function () { avisar({ que: "cerrar" }); } });
+    raiz.CUADERNO = abrir({ suelto: d.suelto, ajustes: d.ajustes, alAjuste: function (k, v) { avisar({ que: "ajuste", k: k, v: v }); }, alMes: function (f, o) { avisar({ que: "mes", f: f, o: o }); }, alAnio: function (f, o) { avisar({ que: "anio", f: f, o: o }); }, hoja: d.hoja, nombre: d.nombre, alHoja: function (v) { avisar({ que: "hoja", v: v }); }, alNombre: function (v) { avisar({ que: "nombre", v: v }); }, alCambiar: function (id, o, a) { avisar({ que: "cambiar", id: id, t: o.t, n: o.n, f: o.f, a: a }); }, alSacar: function (k, v, a) { avisar({ que: "sacar", k: k, v: v, a: a }); }, alCrear: function (f, o) { avisar({ que: "crear", f: f, t: o.t, n: o.n }); }, datos: d.datos, idioma: d.idioma, noche: d.noche, letra: d.letra, alLetra: function (k) { avisar({ que: "letra", v: k }); }, tapas: d.tapas, alTapa: function (v) { avisar({ que: "tapas", v: v }); }, foto: function (r) { return /^https?:/.test(r) ? r : new Promise(function (ok) { espera[r] = ok; avisar({ que: "foto", r: r }); }); },
+      alGuardar: function (f, o) { avisar({ que: "guardar", f: f, v: o.v, a: o.a, g: o.g }); }, alFoto: function (f) { avisar({ que: "nueva", f: f }); }, alImprimir: function (h, n) { avisar({ que: "imprimir", h: h, n: n }); }, alPortada: function (a, o) { avisar({ que: "portada", f: a, o: o }); }, alInforme: function (a, r) { avisar({ que: "informe", f: a, r: r ? "1" : "" }); }, alBrujula: function (a) { avisar({ que: "brujula", f: a ? String(a) : "" }); }, alAcomodar: function (id, o, a) { avisar({ que: "acomodar", id: id, o: o, f: a }); }, alDatos: function (id) { avisar({ que: "datos", id: id }); }, alRevista: function (a) { avisar({ que: "revista", f: a }); }, alEditar: function (id, f, k, a) { avisar({ que: "editar", id: id, f: f, k: k, a: a }); }, alAlbum: function (a) { avisar({ que: "album", f: a }); }, vista: d.vista, anio: d.anio, album: d.album ? function (a) { return new Promise(function (ok) { var k = "alb:" + a, ya = espera[k]; espera[k] = ya ? function (x) { ya(x); ok(x); } : ok; avisar({ que: "albumDatos", f: a }); }); } : null, alCerrar: function () { avisar({ que: "cerrar" }); } });
     raiz.CUADERNO.albumDatos = function (a, x) { if (espera["alb:" + a]) { espera["alb:" + a](x); delete espera["alb:" + a]; } };
     raiz.CUADERNO.foto = function (r, u) { if (espera[r]) { espera[r](u); delete espera[r]; } };
   }

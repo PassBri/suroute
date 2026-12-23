@@ -265,6 +265,8 @@ enum Album {
         var tapa: Any = NSNull()
         let rt = texto(c, "tapa")
         if !rt.isEmpty, let f = rs.flatMap(\.fotos).first(where: { $0.r == rt }), let u = await asegurar(rt) { tapa = f.motor(u.absoluteString) }
+        // o una foto de una publicación propia
+        else if !rt.isEmpty, let f = lista.flatMap({ $0["fotos"] as? [[String: Any]] ?? [] }).first(where: { $0["k"] as? String == rt }) { tapa = f }
         let nom = (per.isEmpty ? nombre : per).split(separator: " ").first.map(String.init) ?? ""
         var tx: [String: Any] = ["ocasiones": Dictionary(uniqueKeysWithValues: ocasiones.filter { !$0.0.isEmpty }.map { ($0.0, L($0.1)) })]
         for (k, l) in [("expedicion", "alb_tx_expedicion"), ("resumen", "alb_tx_resumen"), ("dias", "alb_tx_dias"), ("lugares", "alb_tx_lugares"), ("fotos", "alb_fotos_n"), ("recuerdos", "alb_tx_recuerdos"),
@@ -278,7 +280,7 @@ enum Album {
             "idioma": Locale.current.identifier.replacingOccurrences(of: "_", with: "-"), "soloViaje": esViaje, "portadaFoto": tapa,
             "titulo": texto(c, "ti").isEmpty ? (!esAnio(alc) ? Album.nombre(a, alc) : nom.isEmpty ? L("alb_titulo_mio", alc) : L("alb_titulo_def", nom)) : texto(c, "ti"),
             // Los mismos materiales de «Mi cuaderno»: su cuero (con el color de tapa de ese año), su papel y su letra
-            "alc": alc, "tapas": a.respuesta("cuaderno#tapas"), "letra": a.respuesta("cuaderno#letra"),
+            "alc": alc, "tapas": a.respuesta("cuaderno#tapas"), "letra": a.respuesta("cuaderno#letra"), "letras": a.respuesta("cuaderno#letras"), "color": texto(c, "ct"),
             "subtitulo": texto(c, "su").isEmpty ? (!esAnio(alc) ? rangoAnios(rs) : alc) : texto(c, "su"),
             "frase": texto(c, "fr"), "carta": texto(c, "ca"), "firma": texto(c, "fi"), "tx": tx, "recuerdos": lista, "orden": c["ord"] as? [String] ?? [],
         ]
@@ -559,10 +561,8 @@ struct ArmarAlbumVista: View {
     let posts: [Post]
     @State private var resumen: MotorAlbum.Resultado?
     @State private var nFotos = 0
-    @State private var visor: URL?
-    /// El Álbum de un año se hojea dentro de «Mi cuaderno», con todas sus funciones; el de un viaje o un tema, en su visor
+    /// El editor es el libro: el de un año, dentro de su cuaderno; el de un viaje o un tema, como un libro suelto
     @State private var enCuaderno = false
-    @State private var editorPaginas = false
     @State private var pdf: URL?
     @State private var pedir = false
     @State private var editar: Recuerdo?
@@ -582,7 +582,6 @@ struct ArmarAlbumVista: View {
         let _ = a.version
         let c = Album.cfg(a, alc), rs = Album.delAlcance(a, alc)
         let formato = Album.texto(c, "fo").isEmpty ? "CUADRADO" : Album.texto(c, "fo")
-        let diseno = Album.texto(c, "d").isEmpty ? (esViaje ? "EXPEDICION" : "ANTIGUO") : Album.texto(c, "d")
         let anio = Album.esAnio(alc) ? alc : String(rs.last?.f.prefix(4) ?? "")
         List {
             Section {
@@ -591,10 +590,10 @@ struct ArmarAlbumVista: View {
                 }
                 if nFotos < Album.minFotos { Label(L("alb_min_fotos", Album.minFotos, nFotos), systemImage: "info.circle").font(.footnote).foregroundStyle(Tema.burdeos) }
                 if let r = resumen { if r.avisos > 0 { Label(L("alb_calidad_mal", r.avisos), systemImage: "exclamationmark.circle").font(.footnote).foregroundStyle(Tema.burdeos); Text(L("alb_calidad_ayuda")).font(.caption) } else { Label(L("alb_calidad_ok"), systemImage: "checkmark").font(.footnote) } }
-                Button { editorPaginas = true } label: { Label(L("alb_ed_btn"), systemImage: "square.and.pencil").frame(maxWidth: .infinity) }
+                // Un solo editor: el libro. Ahí se escribe y se cambian la portada, las fotos, la letra y el diseño
+                Button { enCuaderno = true } label: { Label(L("cuaderno_editalb"), systemImage: "square.and.pencil").frame(maxWidth: .infinity) }
                     .buttonStyle(.borderedProminent).tint(Tema.burdeos).foregroundStyle(Tema.sobreColor)
-                Button { if Album.esAnio(alc) { enCuaderno = true } else { Task { preparando = true; visor = await armar("revista")?.html; preparando = false } } } label: { Label(L(preparando ? "alb_preparando" : "alb_vista"), systemImage: "book").frame(maxWidth: .infinity) }
-                    .buttonStyle(.bordered).tint(Tema.burdeos).disabled(preparando)
+                Text(L("cuaderno_editalbd")).font(.footnote).foregroundStyle(Tema.tintaSuave)
             } header: { Text(L("alb_tu_album")) }
             Section {
                 Text(L("alb_tu_d")).font(.footnote).foregroundStyle(Tema.tintaSuave)
@@ -604,55 +603,6 @@ struct ArmarAlbumVista: View {
                 Text(L("alb_pide_d")).font(.footnote).foregroundStyle(Tema.tintaSuave)
                 Button { if nFotos < Album.minFotos { aviso = L("alb_min_fotos", Album.minFotos, nFotos) } else if Red.yo == nil || Red.sb == nil { aviso = L("alb_pedido_cuenta") } else { pedir = true } } label: { Label(L("alb_pedir"), systemImage: "printer") }
             } header: { Text(L("alb_pide_t")) }
-            Section(L("alb_formato")) {
-                Picker(L("alb_formato"), selection: Binding(get: { formato }, set: { Album.poner(a, alc, "fo", $0) })) {
-                    Text(L("alb_fo_cuadrado")).tag("CUADRADO"); Text(L("alb_fo_vertical")).tag("VERTICAL")
-                }.pickerStyle(.segmented)
-                Text(L(formato == "VERTICAL" ? "alb_fo_vertical_d" : "alb_fo_cuadrado_d")).font(.caption).foregroundStyle(Tema.tintaSuave)
-            }
-            Section(L("alb_diseno")) {
-                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-                    ForEach(Album.disenos, id: \.0) { k, n, d, color in
-                        Button { Album.poner(a, alc, "d", k) } label: {
-                            VStack(alignment: .leading, spacing: 4) {
-                                RoundedRectangle(cornerRadius: 4).fill(Color(red: Double((color >> 16) & 0xFF) / 255, green: Double((color >> 8) & 0xFF) / 255, blue: Double(color & 0xFF) / 255))
-                                    .frame(height: 60).overlay(Image(systemName: "mountain.2").foregroundStyle(Color(red: 0.48, green: 0.54, blue: 0.48)))
-                                Text(L(n)).font(.subheadline.weight(.semibold)); Text(L(d)).font(.caption2).foregroundStyle(Tema.tintaSuave).lineLimit(2)
-                            }
-                            .padding(8).background(RoundedRectangle(cornerRadius: 12).stroke(diseno == k ? Tema.burdeos : Tema.linea, lineWidth: diseno == k ? 2 : 1))
-                        }.buttonStyle(.plain).accessibilityAddTraits(diseno == k ? .isSelected : [])
-                    }
-                }
-            }
-            Section(L("alb_portada")) {
-                CampoCfg(alc: alc, k: "ti", etiqueta: L("alb_titulo"), ejemplo: !Album.esAnio(alc) ? Album.nombre(a, alc) : L("alb_titulo_def", "Tomás"))
-                CampoCfg(alc: alc, k: "su", etiqueta: L("alb_subtitulo"), ejemplo: Album.esAnio(alc) ? alc : Album.rangoAnios(rs))
-                CampoCfg(alc: alc, k: "fr", etiqueta: L(esViaje ? "alb_frase_viaje" : "alb_frase_anio"), ejemplo: "")
-                CampoCfg(alc: alc, k: "ca", etiqueta: L("alb_carta"), ejemplo: L("alb_carta_ph"), largo: true)
-                CampoCfg(alc: alc, k: "fi", etiqueta: L("alb_firma"), ejemplo: L("alb_firma_ph"))
-                DisclosureGroup(L("alb_mas_textos")) {
-                    CampoCfg(alc: alc, k: "lema", etiqueta: L("alb_lema"), ejemplo: L("alb_tx_lema"))
-                    CampoCfg(alc: alc, k: "mano", etiqueta: L("alb_mano"), ejemplo: L("alb_tx_mano"))
-                    CampoCfg(alc: alc, k: "exp", etiqueta: L("alb_enc_viaje"), ejemplo: L("alb_tx_expedicion"))
-                    CampoCfg(alc: alc, k: "res", etiqueta: L("alb_enc_resumen"), ejemplo: L("alb_tx_resumen"))
-                    CampoCfg(alc: alc, k: "lug", etiqueta: L("alb_tit_resumen"), ejemplo: Album.esAnio(alc) ? L("alb_tx_lugares_anio", alc) : Album.nombre(a, alc))
-                    Text(L("alb_mas_textos_d")).font(.caption).foregroundStyle(Tema.tintaSuave)
-                }.tint(Tema.burdeos)
-                let fotos = Array(rs.flatMap(\.fotos).prefix(24))
-                if !fotos.isEmpty {
-                    Text(L("alb_foto_portada")).font(.caption).foregroundStyle(Tema.tintaSuave)
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
-                            Button { Album.poner(a, alc, "tapa", "") } label: { VStack { Image(systemName: "mountain.2"); Text(L("alb_montana")).font(.caption2) }.frame(width: 64, height: 64) }
-                                .buttonStyle(.plain).overlay(RoundedRectangle(cornerRadius: 10).stroke(Album.texto(c, "tapa").isEmpty ? Tema.burdeos : Tema.linea, lineWidth: 2))
-                            ForEach(fotos, id: \.r) { f in
-                                Button { Album.poner(a, alc, "tapa", f.r) } label: { FotoAlbum(ruta: f.r).frame(width: 64, height: 64).clipShape(RoundedRectangle(cornerRadius: 10)) }
-                                    .buttonStyle(.plain).overlay(RoundedRectangle(cornerRadius: 10).stroke(Album.texto(c, "tapa") == f.r ? Tema.burdeos : .clear, lineWidth: 2))
-                            }
-                        }
-                    }
-                }
-            }
             Section(L("alb_entra")) {
                 if Album.esAnio(alc) { Toggle(L("alb_incluir_pub", alc), isOn: Binding(get: { (c["pub"] as? Bool) != false }, set: { Album.poner(a, alc, "pub", $0) })) }
                 let pers = Array(Set(Album.todos(a).flatMap(\.personas))).sorted()
@@ -689,17 +639,6 @@ struct ArmarAlbumVista: View {
             resumen = await MotorAlbum.armar(d, modo: "revista")
         }
         .fullScreenCover(isPresented: $enCuaderno) { NavigationStack { MiCuadernoVista(albumDe: alc) } }
-        .fullScreenCover(item: $visor) { u in
-            ZStack(alignment: .topTrailing) {
-                VisorRevista(doc: u).ignoresSafeArea()
-                Button { visor = nil } label: { Image(systemName: "xmark").font(.title3).foregroundStyle(Color(red: 0.94, green: 0.9, blue: 0.83)).frame(width: 48, height: 48).background(.black.opacity(0.4), in: Circle()) }
-                    .padding(12).accessibilityLabel(L("alb_cerrar"))
-            }
-            .background(Color(red: 42 / 255, green: 38 / 255, blue: 35 / 255))
-        }
-        .fullScreenCover(isPresented: $editorPaginas) {
-            EditorPaginasVista(alc: alc, posts: posts, nombre: nombre) { Task { try? await Task.sleep(nanoseconds: 500_000_000); if Album.esAnio(alc) { enCuaderno = true; return }; preparando = true; visor = await armar("revista")?.html; preparando = false } }
-        }
         .sheet(item: $pdf) { HojaCompartir(url: $0) }
         .sheet(isPresented: $pedir) { HojaPedido(alc: alc, paginas: resumen?.paginas ?? 2, formato: formato) }
         .sheet(item: $editar) { HojaRecuerdo($0) }
@@ -783,23 +722,6 @@ struct ArmarAlbumVista: View {
         Button(action: alternar) {
             ZStack { c().frame(width: 56, height: 56).clipShape(RoundedRectangle(cornerRadius: 8)).opacity(fuera ? 0.3 : 1); if fuera { Image(systemName: "eye.slash").foregroundStyle(Tema.tinta) } }
         }.buttonStyle(.plain)
-    }
-}
-
-/// Un campo de la portada que se guarda solo, un momento después de dejar de escribir
-private struct CampoCfg: View {
-    @Environment(Almacen.self) private var a
-    let alc: String, k: String, etiqueta: String, ejemplo: String
-    var largo = false
-    @State private var texto = ""
-    @State private var listo = false
-    var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(etiqueta).font(.caption).foregroundStyle(Tema.tintaSuave)
-            TextField(ejemplo, text: $texto, axis: .vertical).lineLimit(largo ? 3...8 : 1...2)
-        }
-        .onAppear { if !listo { texto = Album.texto(Album.cfg(a, alc), k); listo = true } }
-        .task(id: texto) { guard listo else { return }; try? await Task.sleep(nanoseconds: 700_000_000); if texto != Album.texto(Album.cfg(a, alc), k) { Album.poner(a, alc, k, texto.trimmingCharacters(in: .whitespacesAndNewlines)) } }
     }
 }
 

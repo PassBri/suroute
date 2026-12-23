@@ -4928,5 +4928,7 @@
     <string name="rc_otras">أخرى</string>
     <string name="rc_sin_gastos">لا مصروفات</string>
     <string name="cuaderno_titulo">دفتري</string>
+    <string name="cuaderno_editalb">افتح ألبومي وعدّله</string>
+    <string name="cuaderno_editalbd">في الكتاب تكتب وتغيّر الغلاف والصور والخط والتصميم.</string>
     <string name="cuaderno_sub">تصفّح يومك وشهرك وسنتك وألبومك</string>
 </resources>

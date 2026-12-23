@@ -54,7 +54,8 @@ import com.rutaalacima.app.data.local.diasMarcados
 import com.rutaalacima.app.domain.model.Mandala
 import com.rutaalacima.app.domain.model.MetodoCima
 import com.rutaalacima.app.ui.album.AlbumViewModel
-import com.rutaalacima.app.ui.album.EditorPaginas
+import com.rutaalacima.app.ui.album.DialogoEncuadre
+import com.rutaalacima.app.ui.album.PagAlb
 import com.rutaalacima.app.ui.album.HojaRecuerdo
 import com.rutaalacima.app.ui.album.Recuerdo
 import com.rutaalacima.app.ui.album.recuerdoNuevo
@@ -141,12 +142,27 @@ class CuadernoViewModel(private val c: AppContainer) : ViewModel() {
     /** El tipo de hoja y el nombre de la tapa, también como respuestas. */
     suspend fun ajuste(k: String): String = c.respuestas.observar("cuaderno").first()["cuaderno#$k"].orEmpty()
     fun guardarAjuste(k: String, v: String) = viewModelScope.launch { c.respuestas.guardar("cuaderno", "cuaderno#$k", v) }
+    /** Lo propio de cada página (su letra y su nota): todas las respuestas «cuaderno#…», sin el prefijo. */
+    suspend fun ajustes(): Map<String, String> = c.respuestas.cargar("cuaderno").mapKeys { it.key.removePrefix("cuaderno#") }
+    /** El balance del mes y del año, el mismo que se escribe en Mi ruta. */
+    fun guardarMes(clave: String, o: JsonObject) = viewModelScope.launch {
+        val (a, m) = clave.split("-").mapNotNull { it.toIntOrNull() }.takeIf { it.size == 2 } ?: return@launch
+        val x = c.planAnual.mes(a, m); fun t(k: String, y: String) = o[k]?.jsonPrimitive?.contentOrNull ?: y
+        c.planAnual.guardarMes(x.copy(logros = t("logros", x.logros), agradecido = t("agradecido", x.agradecido)))
+    }
+    fun guardarAnio(anio: Int, o: JsonObject) = viewModelScope.launch {
+        val x = c.planificador.balance(anio).first() ?: com.rutaalacima.app.data.local.BalanceAnualEntity(anio); fun t(k: String, y: String) = o[k]?.jsonPrimitive?.contentOrNull ?: y
+        c.planificador.guardarBalance(x.copy(loMejor = t("mejor", x.loMejor), objetivosProximo = t("sigue", x.objetivosProximo)))
+    }
     fun guardarLetra(k: String) = viewModelScope.launch { c.respuestas.guardar("cuaderno", "cuaderno#letra", k) }
     fun guardar(fecha: String, victorias: String, aprendizaje: String, gratitud: String) = viewModelScope.launch {
         val f = runCatching { LocalDate.parse(fecha) }.getOrNull() ?: return@launch
         c.agenda.guardar(c.agenda.dia(f).copy(victorias = victorias, aprendizaje = aprendizaje, gratitud = gratitud))
     }
 }
+
+/** Los textos del Álbum que se escriben desde sus páginas. */
+private val PORTADA = setOf("d", "fo", "ti", "su", "tapa", "ct", "fr", "ca", "fi", "mano", "lema", "exp", "res", "lug")
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
@@ -165,7 +181,7 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
         val fotos = r.fotos.filter { it.r !in fuera }
         if (fotos.isEmpty()) null else r.copy(id = id, f = if (r.f.startsWith(alc)) r.f else "$alc-01-01", t = tx?.get("t")?.jsonPrimitive?.contentOrNull ?: p.metaTitulo, n = tx?.get("n")?.jsonPrimitive?.contentOrNull ?: p.texto, fotos = fotos)
     } }
-    var paginas by remember { mutableStateOf<String?>(null) }
+    var recorte by remember { mutableStateOf<Triple<Recuerdo, Int, String>?>(null) }
     val alcance = rememberCoroutineScope()
     var nuevo by remember { mutableStateOf<Recuerdo?>(null) }
     var web by remember { mutableStateOf<WebView?>(null) }
@@ -185,10 +201,11 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
         val d = vm.datos(recuerdos, nombres, posts.associate { it.id to it.foto })
         if (abierto) w.evaluateJavascript("window.CUADERNO&&CUADERNO.datos($d)", null)
         else {
-            val letra = vm.letra(); val tapas = vm.tapas(); val hoja = vm.ajuste("hoja"); val nombreTapa = vm.ajuste("nombre")
+            val letra = vm.letra(); val tapas = vm.tapas(); val hoja = vm.ajuste("hoja"); val nombreTapa = vm.ajuste("nombre"); val ajustes = vm.ajustes()
             abierto = true
             w.evaluateJavascript("CuadernoSR.app(${buildJsonObject { put("datos", d); put("idioma", idioma); put("noche", noche); put("letra", letra); put("tapas", tapas); put("hoja", hoja); put("nombre", nombreTapa)
-                put("album", true); if (albumDe.isNotBlank()) { put("vista", "album"); put("anio", albumDe) } }})", null)
+                put("ajustes", JsonObject(ajustes.mapValues { JsonPrimitive(it.value) }))
+                put("album", true); if (albumDe.isNotBlank()) { put("vista", "album"); put(if (AlbumViewModel.esAnio(albumDe)) "anio" else "suelto", albumDe) } }})", null)
         }
     }
     Box(Modifier.fillMaxSize().background(if (noche) Color(0xFF14191D) else Color(0xFFD3D9D9)).systemBarsPadding().imePadding()) {
@@ -212,16 +229,25 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
                                 "cambiar" -> album.cambiar(s("id"), s("t"), s("n"), s("f"), s("a"))
                                 "sacar" -> if (s("k") == "ex" || s("k") == "exf") album.alternar(s("a"), s("k"), s("v"))
                                 "crear" -> album.guardar(recuerdoNuevo(runCatching { LocalDate.parse(s("f")) }.getOrDefault(LocalDate.now())).copy(n = s("n")), null)
+                                "ajuste" -> vm.guardarAjuste(s("k"), s("v"))
+                                "mes" -> (o["o"] as? JsonObject)?.let { vm.guardarMes(s("f"), it) }
+                                "anio" -> (o["o"] as? JsonObject)?.let { x -> s("f").toIntOrNull()?.let { vm.guardarAnio(it, x) } }
                                 "tapas" -> vm.guardarTapas(s("v"))
-                                "paginas" -> paginas = s("f")
                                 // Las páginas del Álbum de ese año, tal como se diseñaron: el cuaderno las hojea como suyas
                                 "albumDatos" -> alcance.launch {
                                     val d = runCatching { album.datos(cx, s("f")) }.getOrDefault("null")
                                     evaluateJavascript("window.CUADERNO&&CUADERNO.albumDatos(${JsonPrimitive(s("f"))},$d)", null)
                                 }
-                                "editar" -> { val r = album.recuerdos.value.firstOrNull { it.id == s("id") }; if (r != null) nuevo = r else paginas = s("f").take(4) }
+                                "editar" -> album.fuente(s("a"), s("id"))?.let { r -> val k = r.fotos.indexOfFirst { it.r == s("k") }; if (k >= 0) recorte = Triple(r, k, s("a")) }
+                                "datos" -> album.recuerdos.value.firstOrNull { it.id == s("id") }?.let { nuevo = it }
+                                // Cómo van las fotos de una página: sus páginas (pg) y su diseño propio (dz)
+                                "acomodar" -> (o["o"] as? JsonObject)?.let { x -> album.fuente(s("f"), s("id"))?.let { r ->
+                                    album.guardarFuente(s("f"), r.copy(pg = if ("pg" in x) PagAlb.de(x["pg"]) else r.pg, ly = if ("pg" in x) "" else r.ly, dz = x["dz"]?.jsonPrimitive?.contentOrNull ?: r.dz), r)
+                                } }
                                 "nueva" -> nuevo = recuerdoNuevo(runCatching { LocalDate.parse(s("f")) }.getOrDefault(LocalDate.now()))
                                 "imprimir" -> ImpresoraCuaderno.imprimir(cx, s("h"), s("n"))
+                                // La portada del Álbum es la misma de «Armar mi álbum»: título, subtítulo y foto
+                                "portada" -> (o["o"] as? JsonObject)?.let { x -> album.ponerCfgs(s("f"), JsonObject(x.filterKeys { it in PORTADA })) }
                                 "informe" -> alcance.launch { com.rutaalacima.app.ui.vision.InformeBrujula.descargar(cx, s("f").toIntOrNull(), s("r").isNotEmpty(), nombres) }
                                 "album" -> armar(s("f"))
                                 "brujula" -> brujula()
@@ -236,8 +262,10 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
         }, Modifier.fillMaxSize(), onRelease = { web = null; it.destroy() })
     }
     nuevo?.let { HojaRecuerdo(album, it) { nuevo = null } }
-    // El mismo editor de páginas del Álbum; «Hojear» vuelve a las páginas del cuaderno
-    paginas?.let { alc -> EditorPaginas(album, alc, onHojear = { a -> paginas = null; web?.evaluateJavascript("window.CUADERNO&&CUADERNO.album(${JsonPrimitive(a)})", null) }) { paginas = null } }
+    // Recortar y ajustar una foto, encima del libro: la de un recuerdo o la de una publicación (solo en su Álbum)
+    recorte?.let { (r, k, alc) -> r.fotos.getOrNull(k)?.let { f ->
+        DialogoEncuadre(album, f, onListo = { x -> album.guardarFuente(alc, r.copy(fotos = r.fotos.toMutableList().also { it[k] = x }), r); recorte = null }, onCancelar = { recorte = null })
+    } }
 }
 
 /** El diálogo de impresión del sistema (una impresora o «Guardar como PDF»), en A5: el documento lo arma el motor. */

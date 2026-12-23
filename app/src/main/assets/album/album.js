@@ -2520,7 +2520,7 @@
       } else out = out.concat(paginasRecuerdo(d, r, n++));
     });
     if (d.carta) out.push(pag("carta", '<div class="carta-c"><p class="carta-t">' + esc(d.carta).replace(/\n/g, "<br>") + "</p>" + (d.firma ? '<p class="firma">' + esc(d.firma) + "</p>" : "") + "</div>" + MARCA));
-    if ((out.length + 1) % 2) out.push(pag("blanca", '<p class="mano">' + esc(txt(d, "aMano", "Para escribir a mano")) + "</p>"));
+    if ((out.length + 1) % 2) { var am = String(txt(d, "aMano", "Para escribir a mano")); out.push(pag("blanca", '<p class="mano">' + esc(am) + "</p>", am.length > 30 || am.indexOf("\n") >= 0 ? "escrita" : "")); }
     out.forEach(function (p, i) {
       if (!/^(una|una-v|entera|marco|dos|tres|cuatro|cita|viaje|carta|blanca)$/.test(p.tipo)) return;
       // El número va en la esquina exterior; en la foto vertical, del lado del texto
@@ -2528,7 +2528,7 @@
       p.html = p.html.replace(/<\/section>$/, '<span class="folio ' + lado + '">' + (i + 1) + "</span></section>");
     });
     out.push(pag("contra", (d.logo ? '<img class="logo-sr" src="' + esc(d.logo) + '" alt="SuRoute">' : MARCA) + '<p class="lema">' + esc(txt(d, "lema", "Tu vida es la montaña. Cada día es un paso.")) + '</p><p class="marca">' + esc(d.logo ? txt(d, "metodo", "Método Ruta a la Cima") : txt(d, "marca", "SuRoute · Ruta a la Cima")) + "</p>"));
-    return out;
+    return nombrar(d, out);
   }
 
   /** Las fotos que se verán suaves al imprimir, con la página donde quedan. */
@@ -2551,16 +2551,40 @@
   /* ---------- Estilo: las identidades sobre una misma retícula editorial (márgenes de 14 mm, calles de 3 mm, fotos a sangre) ---------- */
   /* Los materiales de «Mi cuaderno» (assets/cuaderno): el cuero de la tapa, el papel y la letra elegida. El Álbum usa los mismos,
    * con el color de tapa del cuaderno de ese año. d.mat dice dónde están; en las apps, en la carpeta de al lado. */
-  var TAPAS = ["burdeos", "azul", "verde", "grafito", "miel", "ciruela"], LETRAS = { pluma: 1.24, cursiva: .92, clara: 1.06, lapiz: 1.38 };
+  var TAPAS = ["burdeos", "azul", "verde", "grafito", "miel", "ciruela"], LETRAS = { pluma: 1.24, cursiva: .92, clara: 1.06, lapiz: 1.38, maquina: .92, marcador: .9, elegante: 1.3 },
+    FAMILIA = { pluma: "Pluma SR", cursiva: "Cursiva SR", clara: "Clara SR", lapiz: "Lapiz SR", maquina: "Maquina SR", marcador: "Marcador SR", elegante: "Elegante SR" };
+  /* La letra: la general (d.letra) y, en d.letras (JSON), la de un álbum («a:2026») o la de una sola página («p:a:2026:clave»). */
+  function mapaLetras(d) { try { return JSON.parse(d.letras || "{}") || {}; } catch (e) { return {}; } }
+  function letraPagina(d, m, clave) { var l = m["p:a:" + d.alc + ":" + clave] || m["a:" + d.alc]; return l === "imprenta" || LETRAS[l] ? l : ""; }
+  /** A cada página su nombre (el recuerdo, o su tipo) y, si se eligió, su letra. */
+  function nombrar(d, out) {
+    var m = mapaLetras(d), n = {};
+    out.forEach(function (p) { var r = /^<section data-r="([^"]*)"/.exec(p.html); n[p.tipo] = (n[p.tipo] || 0) + 1; p.clave = r && r[1] ? r[1] : p.tipo + n[p.tipo]; var l = letraPagina(d, m, p.clave);
+      p.html = p.html.replace(/^<section /, '<section data-p="' + esc(p.clave) + '" '); if (l) p.html = p.html.replace('class="pg ', 'class="pg lt-' + l + " "); });
+    return out;
+  }
+  function cssLetra(l, en) {
+    var f = LETRAS[l], z = function (s, mm, lh) { return en + s + "{font-size:" + (mm * f).toFixed(2) + "mm" + (lh ? ";line-height:" + lh : "") + "}"; };
+    return en + " .nota.mano," + en + " .cita-t.mano{font-family:'" + FAMILIA[l] + "','Roboto Serif','Titulo SR',Georgia,serif;font-style:normal;line-height:1.32}" + z(" .nota.mano", 4.7) + z(" .cita-t.mano", 8.4) + z(".pg-dos .nota.mano", 4.4).replace(en + ".pg-dos", en === ".alb" ? ".alb .pg-dos" : en + ".pg-dos") + z(" .ficha.arriba .nota.mano", 3.9, 1.24);
+  }
+  /** Con una letra propia, toda la página se escribe con ella: títulos, notas, carta, frase y lema. */
+  function cssPagina(l) {
+    var en = ".alb .pg.lt-" + l, t = [" h1", " h2", " .sub", " .tit", " .nota", " .cita-t", " .frase", " .lema", " .carta-t", " .firma", " .cinta", " .pie-sobre b", " .mano"].map(function (s) { return en + s; }).join(",");
+    if (l === "imprenta") return t + "{font-family:'Roboto Serif','Titulo SR',Georgia,serif}";
+    var f = LETRAS[l], z = function (s, mm) { return en + s + "{font-size:" + (mm * f).toFixed(2) + "mm}"; };
+    return t + "{font-family:'" + FAMILIA[l] + "','Roboto Serif','Titulo SR',Georgia,serif;font-style:normal;letter-spacing:0}" + z(" h1", 9) + z(" h2", 9.4) + z(" .sub", 4.4) + z(" .tit", 7) + z(" .nota", 4.4) + z(" .cita-t", 7.4) + z(" .frase", 7) + z(" .lema", 6) + z(" .carta-t", 5.6) + z(" .firma", 5.6) + z(" .cinta", 3.4) + cssLetra(l, en);
+  }
   function mat(d) { return d.mat || "../cuaderno/"; }
   function colorTapa(d) {
-    var alc = String(d.alc || ""), m = String(d.tapas || "").split(",").filter(function (x) { return x.split(":")[0] === alc; })[0], c = m && m.split(":")[1], n = /^\d{4}$/.test(alc) ? +alc - 2026 : alc.split("").reduce(function (s, x) { return s + x.charCodeAt(0); }, 0);
+    if (TAPAS.indexOf(d.color) >= 0) return d.color;
+    var alc = String(d.alc || ""), ts = String(d.tapas || "").split(","), de = function (k) { return ts.filter(function (x) { return x.split(":")[0] === k; })[0]; }, m = de(alc + "a") || de(alc), c = m && m.split(":")[1], n = /^\d{4}$/.test(alc) ? +alc - 2026 : alc.split("").reduce(function (s, x) { return s + x.charCodeAt(0); }, 0);
     return TAPAS.indexOf(c) >= 0 ? c : TAPAS[((n % 6) + 6) % 6];
   }
   function cssMateriales(d, pantalla) {
-    var m = mat(d), l = d.letra === "imprenta" ? "" : LETRAS[d.letra] ? d.letra : "pluma";
-    return "@font-face{font-family:'Titulo SR';src:url(" + m + "titulo.woff2) format('woff2');font-display:swap}" + (l ? "@font-face{font-family:'Mano SR';src:url(" + m + l + ".woff2) format('woff2');font-display:swap}" +
-      ".alb .nota.mano,.alb .cita-t.mano{font-family:'Mano SR','Roboto Serif','Titulo SR',Georgia,serif;font-style:normal;line-height:1.32}.alb .nota.mano{font-size:" + (4.7 * LETRAS[l]).toFixed(2) + "mm}.alb .cita-t.mano{font-size:" + (8.4 * LETRAS[l]).toFixed(2) + "mm}.alb .pg-dos .nota.mano{font-size:" + (4.4 * LETRAS[l]).toFixed(2) + "mm}.alb .ficha.arriba .nota.mano{font-size:" + (3.9 * LETRAS[l]).toFixed(2) + "mm;line-height:1.24}" : "") +
+    var m = mat(d), l = d.letra === "imprenta" ? "" : LETRAS[d.letra] ? d.letra : "pluma", ls = mapaLetras(d), usa = {}, prop = {};
+    Object.keys(ls).forEach(function (k) { if (k === "a:" + d.alc || k.indexOf("p:a:" + d.alc + ":") === 0) { if (LETRAS[ls[k]]) usa[ls[k]] = 1; if (LETRAS[ls[k]] || ls[k] === "imprenta") prop[ls[k]] = 1; } }); if (l) usa[l] = 1;
+    return "@font-face{font-family:'Titulo SR';src:url(" + m + "titulo.woff2) format('woff2');font-display:swap}" + Object.keys(usa).map(function (k) { return "@font-face{font-family:'" + FAMILIA[k] + "';src:url(" + m + k + ".woff2) format('woff2');font-display:swap}"; }).join("") +
+      (l ? cssLetra(l, ".alb") : "") + Object.keys(prop).map(cssPagina).join("") + (l ? ".alb .pg-blanca.escrita .mano{font-family:'" + FAMILIA[l] + "','Roboto Serif',Georgia,serif;font-size:" + (6 * LETRAS[l]).toFixed(2) + "mm}" : "") +
       (pantalla ? ".alb:not(.BLANCO) .pg:not(.BLANCO):not([class*=' fo-']){background-image:url(" + m + "papel.webp)!important;background-size:130mm!important;background-blend-mode:luminosity!important}.alb.EXPEDICION .pg:not(.ANTIGUO),.alb .pg.EXPEDICION{background-blend-mode:multiply!important}.rv-guarda{background:#EADFC9 url(" + m + "papel.webp) 0 0/130mm;background-blend-mode:multiply}.rv-cuero{background-image:url(" + m + "tapa-" + colorTapa(d) + ".webp)!important}" : "");
   }
   var CSS = [
@@ -2679,6 +2703,7 @@
     ".alb.SANTANDER .pg-blanca::after,.alb .pg-blanca.SANTANDER::after{left:24mm;right:24mm;top:34mm;bottom:24mm;height:auto;opacity:1;background:repeating-linear-gradient(to bottom,transparent 0,transparent 11.6mm,var(--filete) 11.6mm,var(--filete) 12mm)}",
     ".alb.VERTICAL .pg-portada .tapa{height:205mm}.alb.VERTICAL .pg-portada .banda{height:75mm}.alb.VERTICAL .pg-portada .medallon{width:120mm;height:120mm}",
     ".alb .pg-blanca .mano{position:absolute;left:24mm;top:22mm;font-family:var(--sans);font-size:3mm;color:var(--suave);margin:0}",
+    ".alb .pg-blanca.escrita .mano{right:24mm;top:33.4mm;bottom:22mm;overflow:hidden;white-space:pre-wrap;font-family:var(--serif);font-size:5.4mm;line-height:12mm;color:var(--tinta)}",
     ".alb .pg-blanca::after{content:'';position:absolute;left:24mm;right:24mm;top:34mm;bottom:24mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent 11.6mm,var(--filete) 11.6mm,var(--filete) 12mm)}",
     ".alb .pg-contra{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.alb .pg-contra .marca-sr{position:static;width:16mm;height:16mm;margin-bottom:8mm}",
     ".alb .pg-contra .lema{font-style:italic;font-size:4.8mm;margin:0 30mm 4mm}.alb .pg-contra .marca{font-family:var(--sans);font-size:3mm;letter-spacing:.12em;color:var(--suave);margin:0}"
@@ -2812,5 +2837,5 @@
       "</body></html>";
   }
 
-  raiz.AlbumSR = { medir: medir, materiales: cssMateriales, clase: claseDiseno, alto: altoPag, DISENOS: DISENOS, FORMATOS: FORMATOS, FILTROS: FILTROS, estiloFoto: estiloFoto, adornos: ADORNOS, filtroFoto: filtroFoto, paginas: paginas, ordenar: ordenar, calidad: calidad, documento: documento, css: CSS, version: 2 };
+  raiz.AlbumSR = { medir: medir, materiales: cssMateriales, clase: claseDiseno, color: colorTapa, familias: FAMILIA, alto: altoPag, DISENOS: DISENOS, FORMATOS: FORMATOS, FILTROS: FILTROS, estiloFoto: estiloFoto, adornos: ADORNOS, filtroFoto: filtroFoto, paginas: paginas, ordenar: ordenar, calidad: calidad, documento: documento, css: CSS, version: 2 };
 })(typeof window !== "undefined" ? window : this);

@@ -183,7 +183,7 @@ object Rutas {
     /** Mi cuaderno: hojear el día, el mes, el año y el álbum página por página. */
     const val CUADERNO = "cuaderno"
     const val CUADERNO_ALBUM = "cuaderno/album/{alc}"
-    fun cuadernoAlbum(alc: String) = "cuaderno/album/$alc"
+    fun cuadernoAlbum(alc: String) = "cuaderno/album/${android.net.Uri.encode(alc)}"
     const val DIARIO_DE = "diario_de/{id}/{nombre}"
     /** Abrir la frase del día sellada desde dentro de la app. */
     const val SELLO = "sello"
