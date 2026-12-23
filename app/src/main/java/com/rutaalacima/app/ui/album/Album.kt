@@ -850,7 +850,9 @@ fun AccionesAlbumAnio(anio: Int, onArmar: (String) -> Unit) {
 /* ======================================================================== Armar el álbum */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
+fun ArmarAlbumScreen(alc: String, onBack: () -> Unit, onCuaderno: (String) -> Unit) {
+    // El Álbum de un año se hojea dentro de «Mi cuaderno», con todas sus funciones; el de un viaje o un tema, en su visor
+    val enCuaderno = alc.length == 4 && alc.all { it.isDigit() }
     val ctx = LocalContext.current; val alcance = rememberCoroutineScope()
     val vm = rutaViewModel { AlbumViewModel(it) }
     val todos by vm.recuerdos.collectAsStateWithLifecycle()
@@ -909,7 +911,7 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
                     Button(onClick = { editorPaginas = true }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                         Icon(Icons.Filled.Edit, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.alb_ed_btn))
                     }
-                    OutlinedButton(onClick = { alcance.launch { preparando = true; visor = MotorAlbum.armar(ctx, vm.datos(ctx, alc), "revista")?.html; preparando = false } }, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !preparando) {
+                    OutlinedButton(onClick = { if (enCuaderno) onCuaderno(alc) else alcance.launch { preparando = true; visor = MotorAlbum.armar(ctx, vm.datos(ctx, alc), "revista")?.html; preparando = false } }, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !preparando) {
                         Icon(Icons.Outlined.AutoStories, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(if (preparando) R.string.alb_preparando else R.string.alb_vista))
                     }
                     HorizontalDivider(Modifier.padding(vertical = 6.dp))
@@ -1075,7 +1077,7 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit) {
             }
         }
     }
-    if (editorPaginas) EditorPaginas(vm, alc, onHojear = { a -> alcance.launch { visor = MotorAlbum.armar(ctx, vm.datos(ctx, a), "revista")?.html } }) { editorPaginas = false }
+    if (editorPaginas) EditorPaginas(vm, alc, onHojear = { a -> if (enCuaderno) { editorPaginas = false; onCuaderno(a) } else alcance.launch { visor = MotorAlbum.armar(ctx, vm.datos(ctx, a), "revista")?.html } }) { editorPaginas = false }
     visor?.let { html -> VisorRevista(html) { visor = null } }
     if (pedir) HojaPedido(vm, alc, cf, resumen?.paginas ?: 2, formato) { pedir = false }
     editar?.let { HojaRecuerdo(vm, it) { editar = null } }

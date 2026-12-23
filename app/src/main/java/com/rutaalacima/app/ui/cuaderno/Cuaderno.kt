@@ -42,7 +42,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -57,9 +56,7 @@ import com.rutaalacima.app.domain.model.MetodoCima
 import com.rutaalacima.app.ui.album.AlbumViewModel
 import com.rutaalacima.app.ui.album.EditorPaginas
 import com.rutaalacima.app.ui.album.HojaRecuerdo
-import com.rutaalacima.app.ui.album.MotorAlbum
 import com.rutaalacima.app.ui.album.Recuerdo
-import com.rutaalacima.app.ui.album.VisorRevista
 import com.rutaalacima.app.ui.album.recuerdoNuevo
 import com.rutaalacima.app.ui.components.rutaViewModel
 import com.rutaalacima.app.ui.ruta.avanceCamp
@@ -150,7 +147,7 @@ class CuadernoViewModel(private val c: AppContainer) : ViewModel() {
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
-fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () -> Unit) {
+fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () -> Unit, albumDe: String = "") {
     val vm = rutaViewModel { CuadernoViewModel(it) }
     val album = rutaViewModel { AlbumViewModel(it) }
     val privados by album.recuerdos.collectAsStateWithLifecycle()
@@ -166,7 +163,6 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
         if (fotos.isEmpty()) null else r.copy(id = id, f = if (r.f.startsWith(alc)) r.f else "$alc-01-01", t = tx?.get("t")?.jsonPrimitive?.contentOrNull ?: p.metaTitulo, n = tx?.get("n")?.jsonPrimitive?.contentOrNull ?: p.texto, fotos = fotos)
     } }
     var paginas by remember { mutableStateOf<String?>(null) }
-    var revista by remember { mutableStateOf<String?>(null) }
     val alcance = rememberCoroutineScope()
     var nuevo by remember { mutableStateOf<Recuerdo?>(null) }
     var web by remember { mutableStateOf<WebView?>(null) }
@@ -180,7 +176,7 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
     val nombres = Mandala.CAMPAMENTOS_FIJOS.map { nombreCodigo(it) }
 
     // Se abre cuando la página está lista, y se vuelve a pintar (sin perder la página) cuando cambia un recuerdo
-    LaunchedEffect(lista, recuerdos, posts) {
+    LaunchedEffect(lista, recuerdos, posts, cfgs) {
         val w = web ?: return@LaunchedEffect
         if (!lista) return@LaunchedEffect
         val d = vm.datos(recuerdos, nombres, posts.associate { it.id to it.foto })
@@ -188,7 +184,8 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
         else {
             val letra = vm.letra(); val tapas = vm.tapas()
             abierto = true
-            w.evaluateJavascript("CuadernoSR.app(${buildJsonObject { put("datos", d); put("idioma", idioma); put("noche", noche); put("letra", letra); put("tapas", tapas) }})", null)
+            w.evaluateJavascript("CuadernoSR.app(${buildJsonObject { put("datos", d); put("idioma", idioma); put("noche", noche); put("letra", letra); put("tapas", tapas)
+                put("album", true); if (albumDe.isNotBlank()) { put("vista", "album"); put("anio", albumDe) } }})", null)
         }
     }
     Box(Modifier.fillMaxSize().background(if (noche) Color(0xFF14191D) else Color(0xFFD3D9D9)).systemBarsPadding().imePadding()) {
@@ -210,7 +207,11 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
                                 "letra" -> vm.guardarLetra(s("v"))
                                 "tapas" -> vm.guardarTapas(s("v"))
                                 "paginas" -> paginas = s("f")
-                                "revista" -> alcance.launch { revista = MotorAlbum.armar(cx, album.datos(cx, s("f")), "revista")?.html }
+                                // Las páginas del Álbum de ese año, tal como se diseñaron: el cuaderno las hojea como suyas
+                                "albumDatos" -> alcance.launch {
+                                    val d = runCatching { album.datos(cx, s("f")) }.getOrDefault("null")
+                                    evaluateJavascript("window.CUADERNO&&CUADERNO.albumDatos(${JsonPrimitive(s("f"))},$d)", null)
+                                }
                                 "editar" -> { val r = album.recuerdos.value.firstOrNull { it.id == s("id") }; if (r != null) nuevo = r else paginas = s("f").take(4) }
                                 "nueva" -> nuevo = recuerdoNuevo(runCatching { LocalDate.parse(s("f")) }.getOrDefault(LocalDate.now()))
                                 "imprimir" -> ImpresoraCuaderno.imprimir(cx, s("h"), s("n"))
@@ -227,10 +228,8 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
         }, Modifier.fillMaxSize(), onRelease = { web = null; it.destroy() })
     }
     nuevo?.let { HojaRecuerdo(album, it) { nuevo = null } }
-    // El mismo editor de páginas y la misma revista del Álbum
-    val cx = LocalContext.current
-    paginas?.let { alc -> EditorPaginas(album, alc, onHojear = { a -> alcance.launch { revista = MotorAlbum.armar(cx, album.datos(cx, a), "revista")?.html } }) { paginas = null } }
-    revista?.let { VisorRevista(it) { revista = null } }
+    // El mismo editor de páginas del Álbum; «Hojear» vuelve a las páginas del cuaderno
+    paginas?.let { alc -> EditorPaginas(album, alc, onHojear = { a -> paginas = null; web?.evaluateJavascript("window.CUADERNO&&CUADERNO.album(${JsonPrimitive(a)})", null) }) { paginas = null } }
 }
 
 /** El diálogo de impresión del sistema (una impresora o «Guardar como PDF»), en A5: el documento lo arma el motor. */

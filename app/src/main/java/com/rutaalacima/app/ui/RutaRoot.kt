@@ -182,6 +182,8 @@ object Rutas {
     const val ALBUMES = "albumes"
     /** Mi cuaderno: hojear el día, el mes, el año y el álbum página por página. */
     const val CUADERNO = "cuaderno"
+    const val CUADERNO_ALBUM = "cuaderno/album/{alc}"
+    fun cuadernoAlbum(alc: String) = "cuaderno/album/$alc"
     const val DIARIO_DE = "diario_de/{id}/{nombre}"
     /** Abrir la frase del día sellada desde dentro de la app. */
     const val SELLO = "sello"
@@ -714,11 +716,15 @@ private fun AppPrincipal(inicio: String = Rutas.RUTA) {
             composable(Rutas.CUADERNO) {
                 com.rutaalacima.app.ui.cuaderno.CuadernoScreen(onBack = { if (nav.currentDestination?.route == Rutas.CUADERNO) nav.popBackStack() }, onArmar = { nav.navigate(Rutas.albumArmar(it)) }, onBrujula = { nav.navigate(Rutas.VISION) })
             }
+            composable(Rutas.CUADERNO_ALBUM, arguments = listOf(navArgument("alc") { type = NavType.StringType })) { e ->
+                com.rutaalacima.app.ui.cuaderno.CuadernoScreen(onBack = { if (nav.currentDestination?.route == Rutas.CUADERNO_ALBUM) nav.popBackStack() }, onArmar = { if (nav.currentDestination?.route == Rutas.CUADERNO_ALBUM) nav.popBackStack() },
+                    onBrujula = { nav.navigate(Rutas.VISION) }, albumDe = e.arguments?.getString("alc").orEmpty())
+            }
             composable(Rutas.ALBUMES) {
                 com.rutaalacima.app.ui.album.MisAlbumesScreen(onAbrir = { nav.navigate(Rutas.albumArmar(it)) }, onBack = { nav.popBackStack() })
             }
             composable(Rutas.ALBUM_ARMAR, arguments = listOf(navArgument("alc") { type = NavType.StringType })) { e ->
-                com.rutaalacima.app.ui.album.ArmarAlbumScreen(alc = e.arguments?.getString("alc").orEmpty().ifBlank { java.time.LocalDate.now().year.toString() }, onBack = { nav.popBackStack() })
+                com.rutaalacima.app.ui.album.ArmarAlbumScreen(alc = e.arguments?.getString("alc").orEmpty().ifBlank { java.time.LocalDate.now().year.toString() }, onBack = { nav.popBackStack() }, onCuaderno = { nav.navigate(Rutas.cuadernoAlbum(it)) })
             }
             composable(Rutas.DIARIO_DE, arguments = listOf(navArgument("id") { type = NavType.StringType }, navArgument("nombre") { type = NavType.StringType })) { e ->
                 com.rutaalacima.app.ui.perfil.DiarioAjenoScreen(

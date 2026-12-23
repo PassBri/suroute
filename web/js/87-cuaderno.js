@@ -51,7 +51,7 @@
   }
   const oscuro = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
 
-  ACC.cuaderno = async (_, dia) => {
+  ACC.cuaderno = async (_, dia, album) => {
     if (libro) return;
     try { await cargar(); } catch { toast("No se pudo abrir el cuaderno. Revisa tu conexión e inténtalo de nuevo."); return; }
     if (libro) return;
@@ -59,6 +59,8 @@
     if (!estado.misPosts) cargarMisPosts().then(() => libro?.datos(datos()));
     libro = CuadernoSR.abrir({
       datos: datos(), dia: /^\d{4}-\d\d-\d\d$/.test(dia || "") ? dia : "", idioma: "es", noche: oscuro(), letra: respuesta("cuaderno#letra"),
+      // El Álbum del año, con las páginas tal como se diseñaron; «Hojear» lo abre directo aquí
+      album: a => Album.datosAlbum(a), ...(album ? { vista: "album", anio: album } : {}),
       tapas: respuesta("cuaderno#tapas"), alTapa: v => { responder("cuaderno", "cuaderno#tapas", v); },
       alLetra: k => { responder("cuaderno", "cuaderno#letra", k); },
       foto: async r => (await Album.urlsDe([r]))[0],
@@ -78,6 +80,13 @@
       alCerrar: () => { libro = null; pintarDetalle(); },
     });
   };
+
+  /** «Hojear» el Álbum de un año abre el cuaderno en su Álbum: el mismo libro, con todas sus funciones. Los álbumes de un viaje
+   *  o de un tema no tienen cuaderno propio y siguen en su visor. */
+  { const visor = ACC.albRevista; ACC.albRevista = (_, alc) => {
+      if (!/^\d{4}$/.test(String(alc || ""))) return visor(_, alc);
+      document.getElementById("albEd")?.close(); return libro ? libro.album(String(alc)) : ACC.cuaderno(null, "", String(alc));
+    }; }
 
   /* Entradas: la primera fila de Mi ruta, y en cada día junto a «Recuerdo» */
   P.cuaderno = "M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h1.5v16H6V4zm12 16H9V4h9v16zM11 7h5v1.6h-5zm0 3.2h5v1.6h-5z";
