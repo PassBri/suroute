@@ -62,6 +62,11 @@
       // El Álbum del año, con las páginas tal como se diseñaron; «Hojear» lo abre directo aquí
       album: a => Album.datosAlbum(a), ...(album ? { vista: "album", anio: album } : {}),
       tapas: respuesta("cuaderno#tapas"), alTapa: v => { responder("cuaderno", "cuaderno#tapas", v); },
+      hoja: respuesta("cuaderno#hoja"), alHoja: k => { responder("cuaderno", "cuaderno#hoja", k); }, nombre: respuesta("cuaderno#nombre"), alNombre: v => { responder("cuaderno", "cuaderno#nombre", v); },
+      // Lo que se edita en la página: un recuerdo cambia de verdad; de una publicación, solo su texto en el Álbum
+      alCambiar: async (id, o, a) => { if (id.startsWith("post:")) await Album.guardarCfg(a, { txt: { ...(Album.cfg(a).txt || {}), [id]: { t: o.t, n: o.n } } }); else await Album.ponerRecuerdo(id, o); libro?.datos(datos()); },
+      alSacar: async (k, v, a) => { await Album.guardarCfg(a, { [k]: [...new Set([...(Album.cfg(a)[k] || []), v])] }); libro?.datos(datos()); toast("Quedó fuera del álbum. Puedes volver a incluirlo en «Contenido»."); },
+      alCrear: async (f, o) => { await responder("album", "alb#" + nuevoId(), JSON.stringify({ c: Date.now(), f, n: o.n, fotos: [] })); libro?.datos(datos()); },
       alLetra: k => { responder("cuaderno", "cuaderno#letra", k); },
       foto: async r => (await Album.urlsDe([r]))[0],
       alGuardar: (f, o) => { Store.cambiar("agenda", f, { victorias: o.v, aprendizaje: o.a, gratitud: o.g }, BASES.agenda(f)); },

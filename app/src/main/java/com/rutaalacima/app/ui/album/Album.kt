@@ -433,6 +433,13 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
         val xs = cfg(alc)[k]?.let { e -> (e as? JsonArray)?.mapNotNull { it.jsonPrimitive.contentOrNull } }.orEmpty()
         ponerCfg(alc, k, JsonArray((if (valor in xs) xs - valor else xs + valor).map { JsonPrimitive(it) }))
     }
+    /** Lo que se edita en la página del cuaderno: un recuerdo cambia de verdad; de una publicación, solo su texto en el Álbum. */
+    fun cambiar(id: String, t: String, n: String, f: String, alc: String) {
+        if (id.startsWith("post:")) {
+            val txt = (cfg(alc)["txt"] as? JsonObject) ?: JsonObject(emptyMap())
+            ponerCfg(alc, "txt", JsonObject(txt + (id to buildJsonObject { put("t", t); put("n", n) })))
+        } else recuerdos.value.firstOrNull { it.id == id }?.let { guardar(it.copy(t = t, n = n, f = f), it) }
+    }
     fun guardar(r: Recuerdo, antes: Recuerdo?) = viewModelScope.launch {
         c.respuestas.guardar(WB, "alb#${r.id}", r.json())
         antes?.fotos?.filter { f -> r.fotos.none { it.r == f.r } }?.forEach { quitarArchivo(it.r) }

@@ -24,7 +24,7 @@ struct MiCuadernoVista: View {
         let _ = a.version
         ZStack {
             (esquema == .dark ? Color(red: 0.078, green: 0.098, blue: 0.114) : Color(red: 0.827, green: 0.851, blue: 0.851)).ignoresSafeArea()
-            MiCuadernoWeb(datos: MiCuaderno.datos(a, posts: posts), noche: esquema == .dark, letra: a.respuesta("cuaderno#letra"), tapas: a.respuesta("cuaderno#tapas"), albumDe: albumDe, irAlbum: irAlbum,
+            MiCuadernoWeb(datos: MiCuaderno.datos(a, posts: posts), noche: esquema == .dark, letra: a.respuesta("cuaderno#letra"), tapas: a.respuesta("cuaderno#tapas"), hoja: a.respuesta("cuaderno#hoja"), nombre: a.respuesta("cuaderno#nombre"), albumDe: albumDe, irAlbum: irAlbum,
                          album: { await Album.datos(a, $0, posts: posts, nombre: Perfil(a).nombre) }) { o in
                 func s(_ k: String) -> String { o[k] as? String ?? "" }
                 switch s("que") {
@@ -36,6 +36,18 @@ struct MiCuadernoVista: View {
                 case "letra": a.responder("cuaderno", "cuaderno#letra", s("v"))
                 // El color de la tapa de cada año («2026:azul,2025:verde»)
                 case "tapas": a.responder("cuaderno", "cuaderno#tapas", s("v"))
+                // El tipo de hoja y el nombre de la tapa
+                case "hoja", "nombre": a.responder("cuaderno", "cuaderno#" + s("que"), s("v"))
+                // Lo que se edita en la página: un recuerdo cambia de verdad; de una publicación, solo su texto en el Álbum
+                case "cambiar":
+                    if s("id").hasPrefix("post:") {
+                        var x = Album.cfg(a, s("a"))["txt"] as? [String: [String: String]] ?? [:]
+                        x[s("id")] = ["t": s("t"), "n": s("n")]; Album.poner(a, s("a"), "txt", x)
+                    } else if let antes = Album.todos(a).first(where: { $0.id == s("id") }) {
+                        var r = antes; r.t = s("t"); r.n = s("n"); r.f = s("f"); Album.guardar(a, r, antes: antes)
+                    }
+                case "sacar": if ["ex", "exf"].contains(s("k")) { Album.alternar(a, s("a"), s("k"), s("v")) }
+                case "crear": var r = Recuerdo.nuevo(s("f")); r.n = s("n"); Album.guardar(a, r, antes: nil)
                 case "nueva": nuevo = .nuevo(s("f").isEmpty ? Fecha.iso() : s("f"))
                 case "imprimir":
                     preparando = true
@@ -184,6 +196,8 @@ private struct MiCuadernoWeb: UIViewRepresentable {
     let noche: Bool
     let letra: String
     let tapas: String
+    let hoja: String
+    let nombre: String
     let albumDe: String
     let irAlbum: String
     let album: (String) async -> String
@@ -224,7 +238,7 @@ private struct MiCuadernoWeb: UIViewRepresentable {
         }
         func webView(_ w: WKWebView, didFinish navigation: WKNavigation!) {
             firma = firmaDe(padre.datos)
-            var d: [String: Any] = ["album": true, "datos": padre.datos, "idioma": Locale.current.language.languageCode?.identifier ?? "es", "noche": padre.noche, "letra": padre.letra, "tapas": padre.tapas]
+            var d: [String: Any] = ["album": true, "datos": padre.datos, "idioma": Locale.current.language.languageCode?.identifier ?? "es", "noche": padre.noche, "letra": padre.letra, "tapas": padre.tapas, "hoja": padre.hoja, "nombre": padre.nombre]
             if !padre.albumDe.isEmpty { d["vista"] = "album"; d["anio"] = padre.albumDe }
             w.callAsyncJavaScript("CuadernoSR.app(d)", arguments: ["d": d], in: nil, in: .page, completionHandler: nil)
         }
