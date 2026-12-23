@@ -265,6 +265,8 @@ enum Album {
         var tapa: Any = NSNull()
         let rt = texto(c, "tapa")
         if !rt.isEmpty, let f = rs.flatMap(\.fotos).first(where: { $0.r == rt }), let u = await asegurar(rt) { tapa = f.motor(u.absoluteString) }
+        // o una foto de una publicación propia
+        else if !rt.isEmpty, let f = lista.flatMap({ $0["fotos"] as? [[String: Any]] ?? [] }).first(where: { $0["k"] as? String == rt }) { tapa = f }
         let nom = (per.isEmpty ? nombre : per).split(separator: " ").first.map(String.init) ?? ""
         var tx: [String: Any] = ["ocasiones": Dictionary(uniqueKeysWithValues: ocasiones.filter { !$0.0.isEmpty }.map { ($0.0, L($0.1)) })]
         for (k, l) in [("expedicion", "alb_tx_expedicion"), ("resumen", "alb_tx_resumen"), ("dias", "alb_tx_dias"), ("lugares", "alb_tx_lugares"), ("fotos", "alb_fotos_n"), ("recuerdos", "alb_tx_recuerdos"),

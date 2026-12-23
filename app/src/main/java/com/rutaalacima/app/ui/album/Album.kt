@@ -429,6 +429,8 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
     fun ponerCfg(alc: String, k: String, v: JsonElement) = viewModelScope.launch {
         c.respuestas.guardar(WB, "albcfg#$alc", JsonObject(cfg(alc) + (k to v)).toString())
     }
+    /** Varios ajustes de una vez (la portada: título, subtítulo y foto), sin que uno pise al otro. */
+    fun ponerCfgs(alc: String, cambios: JsonObject) = viewModelScope.launch { c.respuestas.guardar(WB, "albcfg#$alc", JsonObject(cfg(alc) + cambios).toString()) }
     fun alternar(alc: String, k: String, valor: String) {
         val xs = cfg(alc)[k]?.let { e -> (e as? JsonArray)?.mapNotNull { it.jsonPrimitive.contentOrNull } }.orEmpty()
         ponerCfg(alc, k, JsonArray((if (valor in xs) xs - valor else xs + valor).map { JsonPrimitive(it) }))
@@ -551,6 +553,8 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
             }
         }
         val tapa = s("tapa").takeIf { it.isNotBlank() }?.let { r -> asegurar(r)?.let { file -> rs.flatMap { it.fotos }.firstOrNull { it.r == r }?.let { f -> buildJsonObject { put("src", Uri.fromFile(file).toString()); put("w", f.w); put("h", f.h); f.edicion(this) } } } }
+            // o una foto de una publicación propia
+            ?: s("tapa").takeIf { it.isNotBlank() }?.let { r -> lista.flatMap { (it.jsonObject["fotos"] as? JsonArray).orEmpty() }.firstOrNull { it.jsonObject["k"]?.jsonPrimitive?.contentOrNull == r } }
         val nom = per.ifBlank { nombre.value }.substringBefore(' ')
         val tx = buildJsonObject {
             put("ocasiones", buildJsonObject { OCASIONES.filter { it.first.isNotBlank() }.forEach { (k, id) -> put(k, ctx.getString(id)) } })

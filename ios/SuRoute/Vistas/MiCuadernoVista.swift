@@ -52,6 +52,10 @@ struct MiCuadernoVista: View {
                 case "imprimir":
                     preparando = true
                     Task { pdf = await PdfCuaderno.crear(s("h"), nombre: s("n")); preparando = false }
+                // La portada del Álbum es la misma de «Armar mi álbum»: título, subtítulo y foto
+                case "portada":
+                    let x = o["o"] as? [String: Any] ?? [:]
+                    for k in ["ti", "su", "tapa"] { if let v = x[k] as? String { Album.poner(a, s("f"), k, v) } }
                 // El informe de la Brújula de ese año (o de la general), el mismo que se descarga desde la Brújula
                 case "informe":
                     preparando = true

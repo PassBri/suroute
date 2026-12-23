@@ -508,7 +508,7 @@
     const ex = new Set(c.ex || []), exf = new Set(c.exf || []), enRango = f => (!c.de || f >= c.de) && (!c.a || f <= c.a);
     let rs = delAlcance(alc).filter(r => !ex.has(r.id) && enRango(r.f));
     if (c.per) rs = rs.filter(r => String(r.p || "").split(",").map(s => s.trim()).includes(c.per));
-    const rutas = rs.flatMap(r => (r.fotos || []).map(f => f.r)).concat(c.tapa ? [c.tapa] : []), us = await urlsDe(rutas), u = {};
+    const rutas = rs.flatMap(r => (r.fotos || []).map(f => f.r)).concat(c.tapa && !/^https?:/.test(c.tapa) ? [c.tapa] : []), us = await urlsDe(rutas), u = {};
     rutas.forEach((r, i) => { u[r] = us[i]; });
     const lista = rs.map(r => ({ id: r.id, fecha: r.f, fin: r.h, ocasion: r.o, titulo: r.t, nota: r.n, lugar: r.l, viaje: esViaje ? null : r.v, ly: r.ly, media: r.m, diseno: r.dz, pg: r.pg,
       fotos: (r.fotos || []).filter(f => u[f.r] && !exf.has(f.r)).map(f => ({ ...edicion(f), k: f.r, src: u[f.r], w: f.w, h: f.h })) }));
@@ -534,7 +534,8 @@
       }
     }
     const nombre = (c.per || p.nombre || "").split(" ")[0];
-    const tapa = c.tapa && u[c.tapa] ? (() => { const r = rs.flatMap(x => x.fotos || []).find(f => f.r === c.tapa); return { ...edicion(r || {}), src: u[c.tapa], w: r?.w, h: r?.h }; })() : null;
+    // La foto puede ser de un recuerdo o de una publicación propia
+    const tapa = (c.tapa && !/^https?:/.test(c.tapa) && u[c.tapa] ? (() => { const r = rs.flatMap(x => x.fotos || []).find(f => f.r === c.tapa); return { ...edicion(r || {}), src: u[c.tapa], w: r?.w, h: r?.h }; })() : null) || (c.tapa && lista.flatMap(x => x.fotos).find(f => f.k === c.tapa)) || null;
     return {
       diseno: c.d || (esViaje ? "EXPEDICION" : "ANTIGUO"), formato: c.fo || "CUADRADO", logo: await logoSR(), idioma: "es", soloViaje: esViaje, portadaFoto: tapa,
       titulo: c.ti || (esViaje || tema ? nombreAlc(alc) : nombre ? `El ascenso de ${nombre}` : `Mi ascenso ${alc}`),

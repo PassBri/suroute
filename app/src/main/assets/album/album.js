@@ -2554,7 +2554,7 @@
   var TAPAS = ["burdeos", "azul", "verde", "grafito", "miel", "ciruela"], LETRAS = { pluma: 1.24, cursiva: .92, clara: 1.06, lapiz: 1.38 };
   function mat(d) { return d.mat || "../cuaderno/"; }
   function colorTapa(d) {
-    var alc = String(d.alc || ""), m = String(d.tapas || "").split(",").filter(function (x) { return x.split(":")[0] === alc; })[0], c = m && m.split(":")[1], n = /^\d{4}$/.test(alc) ? +alc - 2026 : alc.split("").reduce(function (s, x) { return s + x.charCodeAt(0); }, 0);
+    var alc = String(d.alc || ""), ts = String(d.tapas || "").split(","), de = function (k) { return ts.filter(function (x) { return x.split(":")[0] === k; })[0]; }, m = de(alc + "a") || de(alc), c = m && m.split(":")[1], n = /^\d{4}$/.test(alc) ? +alc - 2026 : alc.split("").reduce(function (s, x) { return s + x.charCodeAt(0); }, 0);
     return TAPAS.indexOf(c) >= 0 ? c : TAPAS[((n % 6) + 6) % 6];
   }
   function cssMateriales(d, pantalla) {

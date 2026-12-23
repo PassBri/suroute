@@ -106,6 +106,12 @@ d_informed|Para revisar y mostrar: avance, campamentos y firmas.|To review and s
 d_completo|Completo|Full|Completo|Complet|Vollständig|Completo|完整|全体|전체|كامل|पूरी|Полный
 d_resumen|Resumen ejecutivo|Executive summary|Resumo executivo|Résumé exécutif|Kurzfassung|Sintesi|摘要|要約|요약|ملخّص|संक्षिप्त सारांश|Краткая сводка
 d_sin|Primero escribe tu cumbre en la Brújula.|First write your summit in the Compass.|Primeiro escreva seu cume na Bússola.|Écris d'abord ton sommet dans la Boussole.|Schreib zuerst deinen Gipfel in den Kompass.|Prima scrivi la tua vetta nella Bussola.|请先在指南针中写下你的顶峰。|まずコンパスに頂を書いてください。|먼저 나침반에 정상을 적어 주세요.|اكتب قمتك أولًا في البوصلة.|पहले कम्पास में अपना शिखर लिखें।|Сначала запиши свою вершину в Компасе.
+ptit|Portada del álbum|Album cover|Capa do álbum|Couverture de l'album|Albumeinband|Copertina dell'album|相册封面|アルバムの表紙|앨범 표지|غلاف الألبوم|एल्बम का आवरण|Обложка альбома
+abrira|Abrir el álbum|Open the album|Abrir o álbum|Ouvrir l'album|Album öffnen|Apri l'album|打开相册|アルバムを開く|앨범 열기|افتح الألبوم|एल्बम खोलें|Открыть альбом
+titulot|Título|Title|Título|Titre|Titel|Titolo|标题|タイトル|제목|العنوان|शीर्षक|Название
+subt|Subtítulo|Subtitle|Subtítulo|Sous-titre|Untertitel|Sottotitolo|副标题|サブタイトル|부제|العنوان الفرعي|उपशीर्षक|Подзаголовок
+pfoto|Foto de la portada|Cover photo|Foto da capa|Photo de couverture|Titelfoto|Foto di copertina|封面照片|表紙の写真|표지 사진|صورة الغلاف|आवरण की फ़ोटो|Фото на обложке
+sinf|Sin foto: el logo|No photo: the logo|Sem foto: o logo|Sans photo : le logo|Ohne Foto: das Logo|Senza foto: il logo|无照片：徽标|写真なし：ロゴ|사진 없음: 로고|بلا صورة: الشعار|बिना फ़ोटो: लोगो|Без фото: логотип
 sub|Hojea tu día, tu mes, tu año y tu álbum|Leaf through your day, month, year and album|Folheie seu dia, mês, ano e álbum|Feuillette ton jour, ton mois, ton année et ton album|Blättere durch Tag, Monat, Jahr und Album|Sfoglia giorno, mese, anno e album|翻阅你的日、月、年和相册|日・月・年・アルバムをめくる|하루, 한 달, 한 해와 앨범을 넘겨 보세요|تصفّح يومك وشهرك وسنتك وألبومك|अपना दिन, महीना, साल और एल्बम पलटें|Листай свой день, месяц, год и альбом
 """
 filas = [l.split("|") for l in T.strip().splitlines()]

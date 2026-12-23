@@ -222,6 +222,8 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
                                 "editar" -> { val r = album.recuerdos.value.firstOrNull { it.id == s("id") }; if (r != null) nuevo = r else paginas = s("f").take(4) }
                                 "nueva" -> nuevo = recuerdoNuevo(runCatching { LocalDate.parse(s("f")) }.getOrDefault(LocalDate.now()))
                                 "imprimir" -> ImpresoraCuaderno.imprimir(cx, s("h"), s("n"))
+                                // La portada del Álbum es la misma de «Armar mi álbum»: título, subtítulo y foto
+                                "portada" -> (o["o"] as? JsonObject)?.let { x -> album.ponerCfgs(s("f"), JsonObject(x.filterKeys { it in setOf("ti", "su", "tapa") })) }
                                 "informe" -> alcance.launch { com.rutaalacima.app.ui.vision.InformeBrujula.descargar(cx, s("f").toIntOrNull(), s("r").isNotEmpty(), nombres) }
                                 "album" -> armar(s("f"))
                                 "brujula" -> brujula()
