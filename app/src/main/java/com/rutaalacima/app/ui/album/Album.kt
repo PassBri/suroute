@@ -502,6 +502,7 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
 
     /* ---------- Los datos para el motor ---------- */
     suspend fun datos(ctx: Context, alc: String): String {
+        val cuaderno = c.respuestas.observar("cuaderno").first()
         val cf = cfg(alc); val esViaje = alc.startsWith("v:")
         fun s(k: String) = cf[k]?.jsonPrimitive?.contentOrNull.orEmpty()
         fun lista(k: String) = (cf[k] as? JsonArray)?.mapNotNull { it.jsonPrimitive.contentOrNull }.orEmpty().toSet()
@@ -560,6 +561,8 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
             put("idioma", ctx.resources.configuration.locales[0].toLanguageTag()); put("soloViaje", esViaje)
             put("portadaFoto", tapa ?: JsonNull)
             put("titulo", s("ti").ifBlank { if (!esAnio(alc)) nombre(ctx, alc) else if (nom.isNotBlank()) ctx.getString(R.string.alb_titulo_def, nom) else ctx.getString(R.string.alb_titulo_mio, alc) })
+            // Los mismos materiales de «Mi cuaderno»: su cuero (con el color de tapa de ese año), su papel y su letra
+            put("alc", alc); put("tapas", cuaderno["cuaderno#tapas"].orEmpty()); put("letra", cuaderno["cuaderno#letra"].orEmpty())
             put("subtitulo", s("su").ifBlank { if (!esAnio(alc)) rangoAnios(rs) else alc })
             put("frase", s("fr")); put("carta", s("ca")); put("firma", s("fi")); put("tx", tx); put("recuerdos", lista); put("orden", cf["ord"] as? JsonArray ?: JsonArray(emptyList()))
         }.toString()

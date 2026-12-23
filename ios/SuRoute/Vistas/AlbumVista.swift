@@ -277,6 +277,8 @@ enum Album {
             "diseno": texto(c, "d").isEmpty ? (esViaje ? "EXPEDICION" : "ANTIGUO") : texto(c, "d"), "formato": texto(c, "fo").isEmpty ? "CUADRADO" : texto(c, "fo"), "logo": logo,
             "idioma": Locale.current.identifier.replacingOccurrences(of: "_", with: "-"), "soloViaje": esViaje, "portadaFoto": tapa,
             "titulo": texto(c, "ti").isEmpty ? (!esAnio(alc) ? Album.nombre(a, alc) : nom.isEmpty ? L("alb_titulo_mio", alc) : L("alb_titulo_def", nom)) : texto(c, "ti"),
+            // Los mismos materiales de «Mi cuaderno»: su cuero (con el color de tapa de ese año), su papel y su letra
+            "alc": alc, "tapas": a.respuesta("cuaderno#tapas"), "letra": a.respuesta("cuaderno#letra"),
             "subtitulo": texto(c, "su").isEmpty ? (!esAnio(alc) ? rangoAnios(rs) : alc) : texto(c, "su"),
             "frase": texto(c, "fr"), "carta": texto(c, "ca"), "firma": texto(c, "fi"), "tx": tx, "recuerdos": lista, "orden": c["ord"] as? [String] ?? [],
         ]
@@ -298,6 +300,7 @@ final class MotorAlbum: NSObject, WKNavigationDelegate {
         let carpeta = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("album", isDirectory: true)
         try? FileManager.default.createDirectory(at: carpeta, withIntermediateDirectories: true)
         let motor = carpeta.appendingPathComponent("album.js"); try? FileManager.default.removeItem(at: motor); try? FileManager.default.copyItem(at: js, to: motor)
+        MiCuaderno.materiales()
         let shell = carpeta.appendingPathComponent("motor.html")
         try? "<!doctype html><html><head><meta charset=\"utf-8\"><script src=\"album.js\"></script></head><body><script>var d=\(datos);</script></body></html>".write(to: shell, atomically: true, encoding: .utf8)
         let w = WKWebView(frame: CGRect(x: 0, y: 0, width: 400, height: 400)); w.navigationDelegate = m; m.web = w

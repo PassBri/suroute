@@ -65,7 +65,7 @@
     var x = document.createElement("button"); x.type = "button"; x.className = "cu-x cu-cie"; R.appendChild(x);
     var im = document.createElement("button"); im.type = "button"; im.className = "cu-x cu-imp"; im.title = tx("imprimir"); im.setAttribute("aria-label", tx("imprimir")); im.innerHTML = I.imp; R.appendChild(im);
     if (!/^(zh|ja|ko|ar|hi|ru)/.test(lang)) { var aa = document.createElement("button"); aa.type = "button"; aa.className = "cu-x cu-aa"; aa.title = tx("letra"); aa.setAttribute("aria-label", tx("letra")); aa.textContent = "Aa"; R.appendChild(aa); }
-    var co = document.createElement("button"); co.type = "button"; co.className = "cu-x cu-col"; co.title = tx("color"); co.setAttribute("aria-label", tx("color")); co.innerHTML = I.color; R.appendChild(co);
+    var co = document.createElement("button"); co.type = "button"; co.className = "cu-x cu-col"; co.title = tx("color"); co.setAttribute("aria-label", tx("color")); co.innerHTML = I.color + "<span>" + esc(tx("color")) + "</span>"; R.appendChild(co);
 
     /* ---------- Fotos ---------- */
     function url(r) { return urls[r] || (urls[r] = Promise.resolve(op.foto ? op.foto(r) : r).catch(function () { return ""; })); }
@@ -235,7 +235,7 @@
       if (cerrado && !quieto && tapa.animate) [tapa, base, hojas].forEach(function (z) { z.animate([{ translate: "0 " + 9 * u + "px", opacity: 0 }, { translate: "0 0", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.2,0,0,1)" }); });
     }
     function elegirColor() {
-      var antes = tapas[anioC], guardada = false, pon = function (c) { if (c) tapas[anioC] = c; else delete tapas[anioC]; pintarEstante(); portada(); };
+      var antes = tapas[anioC], guardada = false, pon = function (c) { if (c) tapas[anioC] = c; else delete tapas[anioC]; pintarEstante(); portada(); if (!cerrado) tapa.style.visibility = "hidden"; };
       var v = velo('<form class="cu-nota" role="dialog" aria-label="' + esc(tx("color")) + '"><h2>' + esc(tx("color")) + "</h2><p>" + esc(tx("titulo")) + " " + anioC + '</p><fieldset class="cols">' + TAPAS.map(function (c) { return '<label><input type="radio" name="c" value="' + c + '"' + (c === colorDe(anioC) ? " checked" : "") + '><i class="t-' + c + '"></i><span>' + esc(tx("c_" + c)) + "</span></label>"; }).join("") + '</fieldset><div><button type="button" class="no">' + esc(tx("cancelar")) + '</button><button class="ok">' + esc(tx("guardar")) + "</button></div></form>", "input:checked");
       var quitar = v.cerrar; v.cerrar = function () { quitar(); if (!guardada) pon(antes); };
       v.querySelector("form").onchange = function (e) { pon(e.target.value); }; v.querySelector(".no").onclick = v.cerrar;

@@ -149,7 +149,8 @@ html[dir=rtl] .cu-pie { direction: ltr; }
 .cu .t-burdeos { background-image: url(tapa-burdeos.webp); } .cu .t-azul { background-image: url(tapa-azul.webp); } .cu .t-verde { background-image: url(tapa-verde.webp); } .cu .t-grafito { background-image: url(tapa-grafito.webp); } .cu .t-miel { background-image: url(tapa-miel.webp); } .cu .t-ciruela { background-image: url(tapa-ciruela.webp); }
 .cu-de { position: absolute; left: 9%; right: 9%; bottom: 16.5%; text-align: center; font-size: calc(var(--u) * 7 * var(--n, 1)); line-height: 1.2; color: #CFA76B; text-shadow: 0 -1px 1px rgba(30,8,2,.75), 0 1px 0 rgba(255,214,170,.16); overflow-wrap: anywhere; } .cu-anio { color: #C39C63; }
 .cu .t-miel .cu-de, .cu .t-miel .cu-anio, .cu .cu-est .t-miel span { color: #4E2A0E; text-shadow: 0 1px 0 rgba(255,232,196,.4); }
-.cu .cu-col { inset-inline-end: 12px; visibility: hidden; } .cu.shut .cu-col { visibility: visible; }
+.cu .cu-col { inset-inline-end: 108px; } .cu .cu-col span { display: none; }
+.cu.shut .cu-col { inset-inline-end: 12px; width: auto; padding: 0 14px 0 10px; border-radius: 22px; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; background: color-mix(in srgb, var(--sobre) 9%, transparent); } .cu.shut .cu-col span { display: inline; } .cu.shut .cu-col svg { margin: 0; flex: none; }
 /* El estante: un cuaderno por cada año */
 .cu-est { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; padding: 14px 16px max(14px, env(safe-area-inset-bottom)); overflow-x: auto; touch-action: pan-x; scrollbar-width: none; visibility: hidden; opacity: 0; transition: opacity .2s, visibility 0s .2s; direction: ltr; } .cu-est::-webkit-scrollbar { display: none; }
 .cu.shut .cu-est { visibility: visible; opacity: 1; transition: opacity .45s .45s, visibility 0s .45s; } .cu-est > div { display: flex; gap: 12px; width: max-content; margin: 0 auto; align-items: flex-end; }
