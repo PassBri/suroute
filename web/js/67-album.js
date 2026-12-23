@@ -540,7 +540,7 @@
       diseno: c.d || (esViaje ? "EXPEDICION" : "ANTIGUO"), formato: c.fo || "CUADRADO", logo: await logoSR(), idioma: "es", soloViaje: esViaje, portadaFoto: tapa,
       titulo: c.ti || (esViaje || tema ? nombreAlc(alc) : nombre ? `El ascenso de ${nombre}` : `Mi ascenso ${alc}`),
       // Los mismos materiales de «Mi cuaderno»: su cuero (con el color de tapa de ese año), su papel y su letra
-      alc, mat: "assets/cuaderno/", tapas: respuesta("cuaderno#tapas"), letra: respuesta("cuaderno#letra"), noche: (t => t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches)(document.documentElement.dataset.theme),
+      alc, mat: "assets/cuaderno/", tapas: respuesta("cuaderno#tapas"), letra: respuesta("cuaderno#letra"), letras: respuesta("cuaderno#letras"), color: c.ct || "", noche: (t => t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches)(document.documentElement.dataset.theme),
       subtitulo: c.su || (esViaje || tema ? rangoAnios(rs) : alc), frase: c.fr || "", carta: c.ca || "", firma: c.fi || "",
       tx: { ocasiones: Object.fromEntries(OCASIONES.filter(o => o[0])), expedicion: c.exp || "Expedición", resumen: c.res || "Resumen", anioLugares: c.lug || (esViaje || tema ? nombreAlc(alc) : `${alc} en lugares`), dias: "días", lugares: "lugares", fotos: "fotos", recuerdos: "recuerdos", viaje: "viaje", viajes: "viajes",
         aMano: c.mano || "Para escribir a mano", qr: "Escanéalo para verlo y oírlo", lema: c.lema || "Tu vida es la montaña. Cada día es un paso.", marca: "SuRoute · Ruta a la Cima", metodo: "Método Ruta a la Cima", pagina: "Página", paginas: "Páginas", de: "de", anterior: "Anterior", siguiente: "Siguiente" },

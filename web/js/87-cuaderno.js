@@ -60,7 +60,7 @@
     libro = CuadernoSR.abrir({
       datos: datos(), dia: /^\d{4}-\d\d-\d\d$/.test(dia || "") ? dia : "", idioma: "es", noche: oscuro(), letra: respuesta("cuaderno#letra"),
       // El Álbum del año, con las páginas tal como se diseñaron; «Hojear» lo abre directo aquí
-      album: a => Album.datosAlbum(a), ...(album ? { vista: "album", anio: album } : {}),
+      album: a => Album.datosAlbum(a), ...(!album ? {} : /^\d{4}$/.test(album) ? { vista: "album", anio: album } : { vista: "album", suelto: album }),
       tapas: respuesta("cuaderno#tapas"), alTapa: v => { responder("cuaderno", "cuaderno#tapas", v); },
       hoja: respuesta("cuaderno#hoja"), alHoja: k => { responder("cuaderno", "cuaderno#hoja", k); }, nombre: respuesta("cuaderno#nombre"), alNombre: v => { responder("cuaderno", "cuaderno#nombre", v); },
       // Lo que se edita en la página: un recuerdo cambia de verdad; de una publicación, solo su texto en el Álbum
@@ -80,22 +80,29 @@
         if (fotos.length) { await responder("album", "alb#" + nuevoId(), JSON.stringify({ c: Date.now(), f, fotos })); libro?.datos(datos()); }
         toast(fotos.length === archivos.length ? "Foto guardada en tu álbum. Solo tú la ves." : "Alguna imagen no se pudo leer. Prueba con una foto JPG o PNG.");
       },
+      // Lo propio de cada página (letra y notas): respuestas del cuaderno, las mismas en la web y en los teléfonos
+      ajustes: Object.fromEntries(Store.lista("respuesta").filter(r => String(r.clave).startsWith("cuaderno#")).map(r => [r.clave.slice(9), r.valor || ""])),
+      alAjuste: (k, v) => { responder("cuaderno", "cuaderno#" + k, v); },
+      alMes: (k, o) => { Store.cambiar("mes", k, o, BASES.mes(k)); },
+      alAnio: (a, o) => { Store.cambiar("balance", a, { ...("mejor" in o ? { loMejor: o.mejor } : {}), ...("sigue" in o ? { objetivosProximo: o.sigue } : {}) }, BASES.balance(a)); },
       // La portada del Álbum es la misma de «Armar mi álbum»: título, subtítulo y foto
       alPortada: async (a, o) => { await Album.guardarCfg(a, o); libro?.datos(datos()); },
       // El mismo informe de la Brújula (la de ese año, o la general), sin salir del cuaderno
       alInforme: async (a, r) => { const antes = estado.brujulaAnio; estado.brujulaAnio = a ? Number(a) : null; try { await ACC.informeBrujula(null, r ? "resumen" : ""); } finally { estado.brujulaAnio = antes; } },
       alBrujula: a => { libro?.cerrar(); ACC.abrirBrujulaAnio(null, a); },
       alAlbum: a => { libro?.cerrar(); ir("ruta", "album:" + a); },
-      alCerrar: () => { libro = null; pintarDetalle(); },
+      alCerrar: () => { libro = null; suelto = ""; pintarDetalle(); },
     });
   };
 
-  /** «Hojear» el Álbum de un año abre el cuaderno en su Álbum: el mismo libro, con todas sus funciones. Los álbumes de un viaje
-   *  o de un tema no tienen cuaderno propio y siguen en su visor. */
-  { const visor = ACC.albRevista; ACC.albRevista = (_, alc) => {
-      if (!/^\d{4}$/.test(String(alc || ""))) return visor(_, alc);
-      document.getElementById("albEd")?.close(); return libro ? libro.album(String(alc)) : ACC.cuaderno(null, "", String(alc));
-    }; }
+  /** «Hojear» cualquier álbum lo abre aquí: el de un año, dentro de su cuaderno; el de un viaje o un tema, como un libro suelto. */
+  let suelto = "";
+  ACC.albRevista = (_, alc) => {
+    alc = String(alc || ""); document.getElementById("albEd")?.close();
+    if (libro && !suelto && /^\d{4}$/.test(alc)) return libro.album(alc);
+    if (libro) { if (alc === suelto) return; libro.cerrar(); }
+    suelto = /^\d{4}$/.test(alc) ? "" : alc; return ACC.cuaderno(null, "", alc);
+  };
 
   /* Entradas: la primera fila de Mi ruta, y en cada día junto a «Recuerdo» */
   P.cuaderno = "M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h1.5v16H6V4zm12 16H9V4h9v16zM11 7h5v1.6h-5zm0 3.2h5v1.6h-5z";

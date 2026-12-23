@@ -112,6 +112,27 @@ titulot|Título|Title|Título|Titre|Titel|Titolo|标题|タイトル|제목|ال
 subt|Subtítulo|Subtitle|Subtítulo|Sous-titre|Untertitel|Sottotitolo|副标题|サブタイトル|부제|العنوان الفرعي|उपशीर्षक|Подзаголовок
 pfoto|Foto de la portada|Cover photo|Foto da capa|Photo de couverture|Titelfoto|Foto di copertina|封面照片|表紙の写真|표지 사진|صورة الغلاف|आवरण की फ़ोटो|Фото на обложке
 sinf|Sin foto: el logo|No photo: the logo|Sem foto: o logo|Sans photo : le logo|Ohne Foto: das Logo|Senza foto: il logo|无照片：徽标|写真なし：ロゴ|사진 없음: 로고|بلا صورة: الشعار|बिना फ़ोटो: लोगो|Без фото: логотип
+carta|Carta de cierre|Closing letter|Carta de encerramento|Lettre de clôture|Abschlussbrief|Lettera di chiusura|结语信|結びの手紙|맺음 편지|رسالة الختام|समापन पत्र|Заключительное письмо
+tunota|Tu nota|Your note|Sua nota|Ta note|Deine Notiz|La tua nota|你的笔记|あなたのメモ|나의 메모|ملاحظتك|आपका नोट|Твоя заметка
+lepara|Usar esta letra en|Use this font in|Usar esta letra em|Utiliser cette écriture dans|Diese Schrift verwenden für|Usa questo carattere in|将此字体用于|この文字を使う範囲|이 글씨체 적용 범위|استخدم هذا الخط في|यह लिखावट कहाँ लगे|Использовать этот шрифт
+letodo|Todos mis cuadernos y álbumes|All my notebooks and albums|Todos os meus cadernos e álbuns|Tous mes carnets et albums|Alle meine Notizbücher und Alben|Tutti i miei quaderni e album|所有笔记本和相册|すべてのノートとアルバム|모든 노트와 앨범|كل دفاتري وألبوماتي|मेरी सभी डायरियाँ और एल्बम|Во всех тетрадях и альбомах
+lecu|Este cuaderno|This notebook|Este caderno|Ce carnet|Dieses Notizbuch|Questo quaderno|本笔记本|このノート|이 노트|هذا الدفتر|यह डायरी|В этой тетради
+leal|Este álbum|This album|Este álbum|Cet album|Dieses Album|Questo album|本相册|このアルバム|이 앨범|هذا الألبوم|यह एल्बम|В этом альбоме
+estapag|Esta página|This page|Esta página|Cette page|Diese Seite|Questa pagina|本页|このページ|이 페이지|هذه الصفحة|यह पन्ना|На этой странице
+izqa|izquierda|left|esquerda|gauche|links|sinistra|左|左|왼쪽|اليسرى|बायाँ|левая
+dera|derecha|right|direita|droite|rechts|destra|右|右|오른쪽|اليمنى|दायाँ|правая
+l_maquina|Máquina|Typewriter|Máquina|Machine|Schreibmaschine|Macchina|打字机|タイプライター|타자기|آلة كاتبة|टाइपराइटर|Машинка
+l_marcador|Marcador|Marker|Marcador|Marqueur|Marker|Pennarello|马克笔|マーカー|마커|قلم تخطيط|मार्कर|Маркер
+l_elegante|Elegante|Elegant|Elegante|Élégante|Elegant|Elegante|优雅|エレガント|우아한|أنيق|सुंदर|Изящный
+f_fr|La frase|The phrase|A frase|La phrase|Der Satz|La frase|一句话|ひとこと|한마디|العبارة|वाक्य|Фраза
+f_su|Subtítulo|Subtitle|Subtítulo|Sous-titre|Untertitel|Sottotitolo|副标题|サブタイトル|부제|العنوان الفرعي|उपशीर्षक|Подзаголовок
+f_ca|Carta|Letter|Carta|Lettre|Brief|Lettera|信|手紙|편지|الرسالة|पत्र|Письмо
+f_fi|Firma|Signature|Assinatura|Signature|Unterschrift|Firma|签名|署名|서명|التوقيع|हस्ताक्षर|Подпись
+f_mano|Texto de la página|Page text|Texto da página|Texte de la page|Text der Seite|Testo della pagina|页面文字|ページの文章|페이지 글|نص الصفحة|पन्ने का पाठ|Текст страницы
+f_lema|Lema|Motto|Lema|Devise|Motto|Motto|格言|モットー|좌우명|الشعار|आदर्श वाक्य|Девиз
+f_exp|Encabezado de cada viaje|Heading of each trip|Título de cada viagem|En-tête de chaque voyage|Überschrift jeder Reise|Intestazione di ogni viaggio|每次旅行的标题|各旅の見出し|여행별 머리글|عنوان كل رحلة|हर यात्रा का शीर्ष|Заголовок каждой поездки
+f_res|Encabezado del resumen|Summary heading|Título do resumo|En-tête du résumé|Überschrift der Übersicht|Intestazione del riepilogo|摘要标题|まとめの見出し|요약 머리글|عنوان الملخّص|सारांश का शीर्ष|Заголовок сводки
+f_lug|Título del resumen|Summary title|Nome do resumo|Titre du résumé|Titel der Übersicht|Titolo del riepilogo|摘要名称|まとめのタイトル|요약 제목|اسم الملخّص|सारांश का नाम|Название сводки
 sub|Hojea tu día, tu mes, tu año y tu álbum|Leaf through your day, month, year and album|Folheie seu dia, mês, ano e álbum|Feuillette ton jour, ton mois, ton année et ton album|Blättere durch Tag, Monat, Jahr und Album|Sfoglia giorno, mese, anno e album|翻阅你的日、月、年和相册|日・月・年・アルバムをめくる|하루, 한 달, 한 해와 앨범을 넘겨 보세요|تصفّح يومك وشهرك وسنتك وألبومك|अपना दिन, महीना, साल और एल्बम पलटें|Листай свой день, месяц, год и альбом
 """
 filas = [l.split("|") for l in T.strip().splitlines()]

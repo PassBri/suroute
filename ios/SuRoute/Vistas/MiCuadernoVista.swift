@@ -24,7 +24,7 @@ struct MiCuadernoVista: View {
         let _ = a.version
         ZStack {
             (esquema == .dark ? Color(red: 0.078, green: 0.098, blue: 0.114) : Color(red: 0.827, green: 0.851, blue: 0.851)).ignoresSafeArea()
-            MiCuadernoWeb(datos: MiCuaderno.datos(a, posts: posts), noche: esquema == .dark, letra: a.respuesta("cuaderno#letra"), tapas: a.respuesta("cuaderno#tapas"), hoja: a.respuesta("cuaderno#hoja"), nombre: a.respuesta("cuaderno#nombre"), albumDe: albumDe, irAlbum: irAlbum,
+            MiCuadernoWeb(datos: MiCuaderno.datos(a, posts: posts), noche: esquema == .dark, letra: a.respuesta("cuaderno#letra"), tapas: a.respuesta("cuaderno#tapas"), hoja: a.respuesta("cuaderno#hoja"), nombre: a.respuesta("cuaderno#nombre"), albumDe: albumDe, ajustes: MiCuaderno.ajustes(a), irAlbum: irAlbum,
                          album: { await Album.datos(a, $0, posts: posts, nombre: Perfil(a).nombre) }) { o in
                 func s(_ k: String) -> String { o[k] as? String ?? "" }
                 switch s("que") {
@@ -52,10 +52,21 @@ struct MiCuadernoVista: View {
                 case "imprimir":
                     preparando = true
                     Task { pdf = await PdfCuaderno.crear(s("h"), nombre: s("n")); preparando = false }
+                // Lo propio de cada página: su letra y su nota
+                case "ajuste": a.responder("cuaderno", "cuaderno#" + s("k"), s("v"))
+                // El balance del mes y del año, el mismo que se escribe en Mi ruta
+                case "mes":
+                    let p = s("f").split(separator: "-").compactMap { Int64($0) }, x = o["o"] as? [String: String] ?? [:]
+                    guard p.count == 2 else { return }
+                    a.cambiar("mes", s("f"), base: ["clave": .texto(s("f")), "anio": .entero(p[0]), "mes": .entero(p[1])], x.mapValues { .texto($0) })
+                case "anio":
+                    let x = o["o"] as? [String: String] ?? [:]
+                    guard let n = Int64(s("f")) else { return }
+                    for (k, clave) in [("mejor", "loMejor"), ("sigue", "objetivosProximo")] { if let v = x[k] { a.cambiar("balance", s("f"), base: ["anio": .entero(n)], [clave: .texto(v)]) } }
                 // La portada del Álbum es la misma de «Armar mi álbum»: título, subtítulo y foto
                 case "portada":
                     let x = o["o"] as? [String: Any] ?? [:]
-                    for k in ["ti", "su", "tapa"] { if let v = x[k] as? String { Album.poner(a, s("f"), k, v) } }
+                    for k in ["ti", "su", "tapa", "ct", "fr", "ca", "fi", "mano", "lema", "exp", "res", "lug"] { if let v = x[k] as? String { Album.poner(a, s("f"), k, v) } }
                 // El informe de la Brújula de ese año (o de la general), el mismo que se descarga desde la Brújula
                 case "informe":
                     preparando = true
@@ -147,6 +158,12 @@ enum MiCuaderno {
         let foto = pub.isEmpty ? "" : posts.first { $0.id == pub }?.image_url ?? ""
         return ["foto": foto, "anio": b.anio ?? 0, "cumbre": cumbre.isEmpty ? Perfil(a).cumbre : cumbre, "camps": camps]
     }
+    /// Lo propio de cada página (su letra y su nota): todas las respuestas «cuaderno#…», sin el prefijo
+    static func ajustes(_ a: Almacen) -> [String: String] {
+        var r: [String: String] = [:]
+        for (k, d) in a.docs["respuesta"] ?? [:] where k.hasPrefix("cuaderno#") { r[String(k.dropFirst(9))] = d.t("valor") }
+        return r
+    }
     private static var listos = false
     /// El cuero, el papel y las letras del cuaderno, que el Álbum también usa (una vez por apertura de la app)
     static func materiales() { if !listos { _ = preparar() } }
@@ -207,6 +224,7 @@ private struct MiCuadernoWeb: UIViewRepresentable {
     let hoja: String
     let nombre: String
     let albumDe: String
+    let ajustes: [String: String]
     let irAlbum: String
     let album: (String) async -> String
     let alMensaje: ([String: Any]) -> Void
@@ -247,7 +265,8 @@ private struct MiCuadernoWeb: UIViewRepresentable {
         func webView(_ w: WKWebView, didFinish navigation: WKNavigation!) {
             firma = firmaDe(padre.datos)
             var d: [String: Any] = ["album": true, "datos": padre.datos, "idioma": Locale.current.language.languageCode?.identifier ?? "es", "noche": padre.noche, "letra": padre.letra, "tapas": padre.tapas, "hoja": padre.hoja, "nombre": padre.nombre]
-            if !padre.albumDe.isEmpty { d["vista"] = "album"; d["anio"] = padre.albumDe }
+            d["ajustes"] = padre.ajustes
+            if !padre.albumDe.isEmpty { d["vista"] = "album"; d[Album.esAnio(padre.albumDe) ? "anio" : "suelto"] = padre.albumDe }
             w.callAsyncJavaScript("CuadernoSR.app(d)", arguments: ["d": d], in: nil, in: .page, completionHandler: nil)
         }
         func userContentController(_ u: WKUserContentController, didReceive m: WKScriptMessage) {

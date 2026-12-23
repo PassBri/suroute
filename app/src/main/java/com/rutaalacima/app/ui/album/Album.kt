@@ -573,7 +573,7 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
             put("portadaFoto", tapa ?: JsonNull)
             put("titulo", s("ti").ifBlank { if (!esAnio(alc)) nombre(ctx, alc) else if (nom.isNotBlank()) ctx.getString(R.string.alb_titulo_def, nom) else ctx.getString(R.string.alb_titulo_mio, alc) })
             // Los mismos materiales de «Mi cuaderno»: su cuero (con el color de tapa de ese año), su papel y su letra
-            put("alc", alc); put("tapas", cuaderno["cuaderno#tapas"].orEmpty()); put("letra", cuaderno["cuaderno#letra"].orEmpty())
+            put("alc", alc); put("tapas", cuaderno["cuaderno#tapas"].orEmpty()); put("letra", cuaderno["cuaderno#letra"].orEmpty()); put("letras", cuaderno["cuaderno#letras"].orEmpty()); put("color", s("ct"))
             put("subtitulo", s("su").ifBlank { if (!esAnio(alc)) rangoAnios(rs) else alc })
             put("frase", s("fr")); put("carta", s("ca")); put("firma", s("fi")); put("tx", tx); put("recuerdos", lista); put("orden", cf["ord"] as? JsonArray ?: JsonArray(emptyList()))
         }.toString()
@@ -863,7 +863,7 @@ fun AccionesAlbumAnio(anio: Int, onArmar: (String) -> Unit) {
 @Composable
 fun ArmarAlbumScreen(alc: String, onBack: () -> Unit, onCuaderno: (String) -> Unit) {
     // El Álbum de un año se hojea dentro de «Mi cuaderno», con todas sus funciones; el de un viaje o un tema, en su visor
-    val enCuaderno = alc.length == 4 && alc.all { it.isDigit() }
+    val enCuaderno = true   // el de un año, dentro de su cuaderno; el de un viaje o un tema, como un libro suelto
     val ctx = LocalContext.current; val alcance = rememberCoroutineScope()
     val vm = rutaViewModel { AlbumViewModel(it) }
     val todos by vm.recuerdos.collectAsStateWithLifecycle()

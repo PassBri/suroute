@@ -280,7 +280,7 @@ enum Album {
             "idioma": Locale.current.identifier.replacingOccurrences(of: "_", with: "-"), "soloViaje": esViaje, "portadaFoto": tapa,
             "titulo": texto(c, "ti").isEmpty ? (!esAnio(alc) ? Album.nombre(a, alc) : nom.isEmpty ? L("alb_titulo_mio", alc) : L("alb_titulo_def", nom)) : texto(c, "ti"),
             // Los mismos materiales de «Mi cuaderno»: su cuero (con el color de tapa de ese año), su papel y su letra
-            "alc": alc, "tapas": a.respuesta("cuaderno#tapas"), "letra": a.respuesta("cuaderno#letra"),
+            "alc": alc, "tapas": a.respuesta("cuaderno#tapas"), "letra": a.respuesta("cuaderno#letra"), "letras": a.respuesta("cuaderno#letras"), "color": texto(c, "ct"),
             "subtitulo": texto(c, "su").isEmpty ? (!esAnio(alc) ? rangoAnios(rs) : alc) : texto(c, "su"),
             "frase": texto(c, "fr"), "carta": texto(c, "ca"), "firma": texto(c, "fi"), "tx": tx, "recuerdos": lista, "orden": c["ord"] as? [String] ?? [],
         ]
@@ -595,7 +595,7 @@ struct ArmarAlbumVista: View {
                 if let r = resumen { if r.avisos > 0 { Label(L("alb_calidad_mal", r.avisos), systemImage: "exclamationmark.circle").font(.footnote).foregroundStyle(Tema.burdeos); Text(L("alb_calidad_ayuda")).font(.caption) } else { Label(L("alb_calidad_ok"), systemImage: "checkmark").font(.footnote) } }
                 Button { editorPaginas = true } label: { Label(L("alb_ed_btn"), systemImage: "square.and.pencil").frame(maxWidth: .infinity) }
                     .buttonStyle(.borderedProminent).tint(Tema.burdeos).foregroundStyle(Tema.sobreColor)
-                Button { if Album.esAnio(alc) { enCuaderno = true } else { Task { preparando = true; visor = await armar("revista")?.html; preparando = false } } } label: { Label(L(preparando ? "alb_preparando" : "alb_vista"), systemImage: "book").frame(maxWidth: .infinity) }
+                Button { enCuaderno = true } label: { Label(L(preparando ? "alb_preparando" : "alb_vista"), systemImage: "book").frame(maxWidth: .infinity) }
                     .buttonStyle(.bordered).tint(Tema.burdeos).disabled(preparando)
             } header: { Text(L("alb_tu_album")) }
             Section {
@@ -700,7 +700,7 @@ struct ArmarAlbumVista: View {
             .background(Color(red: 42 / 255, green: 38 / 255, blue: 35 / 255))
         }
         .fullScreenCover(isPresented: $editorPaginas) {
-            EditorPaginasVista(alc: alc, posts: posts, nombre: nombre) { Task { try? await Task.sleep(nanoseconds: 500_000_000); if Album.esAnio(alc) { enCuaderno = true; return }; preparando = true; visor = await armar("revista")?.html; preparando = false } }
+            EditorPaginasVista(alc: alc, posts: posts, nombre: nombre) { Task { try? await Task.sleep(nanoseconds: 500_000_000); enCuaderno = true; return; preparando = true; visor = await armar("revista")?.html; preparando = false } }
         }
         .sheet(item: $pdf) { HojaCompartir(url: $0) }
         .sheet(isPresented: $pedir) { HojaPedido(alc: alc, paginas: resumen?.paginas ?? 2, formato: formato) }
