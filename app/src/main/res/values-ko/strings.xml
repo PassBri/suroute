@@ -4921,5 +4921,8 @@
     <string name="cuaderno_titulo">나의 노트</string>
     <string name="cuaderno_editalb">내 앨범 열어 편집</string>
     <string name="cuaderno_editalbd">책 안에서 글을 쓰고 표지, 사진, 글씨체, 디자인을 바꿉니다.</string>
+    <string name="cuaderno_hito">내 노트에 표시</string>
+    <string name="cuaderno_hitod">달성하면 이미 오른 정상 목록에 이름과 날짜만 표시됩니다. 재정이 잠겨 있어도 보입니다.</string>
+    <string name="cuaderno_hitov">이렇게 표시됩니다: “%1$s”</string>
     <string name="cuaderno_sub">하루, 한 달, 한 해와 앨범을 넘겨 보세요</string>
 </resources>

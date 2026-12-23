@@ -4921,5 +4921,8 @@
     <string name="cuaderno_titulo">Meu caderno</string>
     <string name="cuaderno_editalb">Abrir e editar meu álbum</string>
     <string name="cuaderno_editalbd">No livro você escreve e muda a capa, as fotos, a letra e o design.</string>
+    <string name="cuaderno_hito">Mostrar no meu caderno</string>
+    <string name="cuaderno_hitod">Quando você conseguir, aparece entre os cumes conquistados, só com o nome e a data. É visível mesmo com as finanças bloqueadas.</string>
+    <string name="cuaderno_hitov">Vai aparecer assim: “%1$s”</string>
     <string name="cuaderno_sub">Folheie seu dia, mês, ano e álbum</string>
 </resources>

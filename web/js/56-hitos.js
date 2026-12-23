@@ -5,6 +5,8 @@
  * Quedan en su día, su mes y su año, y en el balance como línea de tiempo con su recuerdo
  * («Hace 1 año: compraste tu casa»). Se guardan en "fin#hitos" del libro de finanzas
  * (la app usa la misma clave y el mismo formato).
+ * Si la persona lo marca (cu: 1), un hito logrado sale también en «Lo que ya coronaste» del cuaderno: solo su nombre y su fecha,
+ * nunca montos ni la nota. Esa copia se guarda aparte («cuaderno#coronados»), porque el cuaderno se abre sin el PIN de las finanzas.
  *   { id, t: título, k: tipo, f: "aaaa-mm-dd" (fecha planeada o lograda), ok: logrado, m?: monto, n?: nota }
  * ========================================================================= */
 (function () {
@@ -67,7 +69,25 @@
   const icoDe = h => { const e = h.i && ICONOS_HITO.find(x => x[0] === h.i); return e ? svgIco(e[2]) : ic(tipoH(h.k)[2]); };
 
   window.hitosDatos = () => { try { const v = JSON.parse(respuesta(CLAVE) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
+  /** El nombre de un hito sin cantidades de dinero («Ahorré $5.000.000» → «Ahorré»). Igual que Hitos.sinMontos en la app. */
+  const sinMontos = t => String(t || "")
+    .replace(/(?:us\$|cop|usd|eur|\$|€)\s*\d[\d.,]*(?:\s*(?:mil|millones|millón|millon)(?![a-záéíóúñ]))*(?:\s*(?:de\s+)?(?:pesos|dólares|dolares|euros)(?![a-záéíóúñ]))?/gi, " ")
+    .replace(/\d[\d.,]*(?:\s*(?:mil|millones|millón|millon)(?![a-záéíóúñ]))+(?:\s*(?:de\s+)?(?:pesos|dólares|dolares|euros|cop|usd|eur)(?![a-záéíóúñ]))?/gi, " ")
+    .replace(/\d[\d.,]*\s*(?:de\s+)?(?:pesos|dólares|dolares|euros|cop|usd|eur)(?![a-záéíóúñ])/gi, " ").replace(/\d{1,3}(?:[.,]\d{3})+|\d{5,}/g, " ")
+    .replace(/\s+/g, " ").replace(/(?:\s+(?:de|por|con|en|a|los|unos))+\s*$/i, "").replace(/^[\s.,;:·-]+|[\s,;:·-]+$/g, "");
+  const enCuaderno = h => sinMontos(h.t) || tipoH(h.k)[1];
   const guardar = l => responder(ASC.WB, CLAVE, l.length ? JSON.stringify(l) : "");
+  // La copia del cuaderno se pone al día con cada cambio de los hitos, también con «Deshacer» y Ctrl+Z
+  const baseR = responder;
+  responder = function (wb, clave, valor) {
+    const r = baseR.apply(this, arguments);
+    if (clave === CLAVE) {
+      let l = []; try { l = JSON.parse(valor || "[]") || []; } catch {}
+      const c = l.filter(h => h.ok && h.cu).map(h => ({ id: h.id, t: enCuaderno(h), f: h.f })), v = c.length ? JSON.stringify(c) : "";
+      if (v !== (respuesta("cuaderno#coronados") || "")) baseR("cuaderno", "cuaderno#coronados", v);
+    }
+    return r;
+  };
   const hoyIso = () => iso(hoyFecha());
   const fechaLarga = f => { const d = deIso(f); return `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`; };
   /** «faltan 3 meses» / «faltan 12 días» / «es hoy» para un hito planeado. */
@@ -223,6 +243,7 @@
         <label class="campo"><span>Monto (opcional)</span><input name="monto" inputmode="decimal" autocomplete="off" value="${h.m ? numAsc(h.m) : ""}" placeholder="${plata(0)}"></label>
       </div>
       <label class="campo"><span>Nota (opcional)</span><input name="nota" maxlength="140" value="${esc(h.n || "")}" placeholder="Con quién, cómo lo lograste…"></label>
+      <label class="hito-cu"><input type="checkbox" name="cu" value="1" ${h.cu ? "checked" : ""}><span><b>Mostrarlo en mi cuaderno</b><small>Cuando lo logres, sale en «Lo que ya coronaste», solo con su nombre y su fecha. Se ve aunque Ascenso financiero esté bloqueado.</small><small data-hito-cu${h.cu ? "" : " hidden"}>Saldrá así: «${esc(enCuaderno(h))}»</small></span></label>
       <div class="botones">${h.id ? `<button type="button" class="btn" data-acc="hitoBorrar" data-arg="${h.id}" style="margin-right:auto">${ic("borrar")} Borrar</button>` : ""}<button type="button" class="btn" data-cerrar-hoja>Cancelar</button><button class="btn lleno">Guardar</button></div>
     </form>`;
   }
@@ -233,6 +254,12 @@
     const v = f.querySelector("input[name=icono]:checked")?.value || "", k = f.querySelector("input[name=tipo]:checked")?.value || "otro";
     f.querySelector("[data-hito-ico]").innerHTML = icoDe({ k, i: v }); f.querySelector("[data-hito-ico-n]").textContent = v ? "elegido por ti" : "según el tipo";
     if (e.target.name === "icono") f.querySelector(".hito-iconos").open = false;
+  });
+
+  // Cómo saldrá en el cuaderno, sin montos
+  document.addEventListener("input", e => {
+    const f = e.target.closest?.(".hito-form"); if (!f || !["cu", "titulo", "tipo"].includes(e.target.name)) return;
+    const s = f.querySelector("[data-hito-cu]"); s.hidden = !f.elements.cu.checked; s.textContent = `Saldrá así: «${enCuaderno({ t: f.elements.titulo.value, k: f.elements.tipo.value })}»`;
   });
 
   Object.assign(ACC, {
@@ -265,7 +292,7 @@
       const h = { id: id || "h" + Date.now().toString(36), t: String(datos.get("titulo") || "").trim().slice(0, 80), k: String(datos.get("tipo") || "otro"),
         f: String(datos.get("fecha") || hoyIso()), ok: datos.get("ok") !== "0" };
       const ico = String(datos.get("icono") || ""); if (ICONOS_HITO.some(x => x[0] === ico)) h.i = ico;
-      if (m > 0) h.m = m; const n = String(datos.get("nota") || "").trim().slice(0, 140); if (n) h.n = n;
+      if (m > 0) h.m = m; const n = String(datos.get("nota") || "").trim().slice(0, 140); if (n) h.n = n; if (datos.get("cu")) h.cu = 1;
       if (!h.t) return;
       const i = l.findIndex(x => x.id === id); if (i >= 0) l[i] = h; else l.push(h);
       guardar(l); cerrarHoja(); pintarDetalle(); toast(h.ok ? "Hito guardado en tu ascenso" : `Hito planeado: ${falta(h.f)}`);

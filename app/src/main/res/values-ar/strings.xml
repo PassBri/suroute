@@ -4925,5 +4925,8 @@
     <string name="cuaderno_titulo">دفتري</string>
     <string name="cuaderno_editalb">افتح ألبومي وعدّله</string>
     <string name="cuaderno_editalbd">في الكتاب تكتب وتغيّر الغلاف والصور والخط والتصميم.</string>
+    <string name="cuaderno_hito">اعرضه في دفتري</string>
+    <string name="cuaderno_hitod">عند تحقيقه يظهر بين القمم التي بلغتها باسمه وتاريخه فقط. يظهر حتى لو كانت أموالك مقفلة.</string>
+    <string name="cuaderno_hitov">سيظهر هكذا: «%1$s»</string>
     <string name="cuaderno_sub">تصفّح يومك وشهرك وسنتك وألبومك</string>
 </resources>

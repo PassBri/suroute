@@ -245,13 +245,18 @@ class CuentasViewModel(private val c: AppContainer) : ViewModel() {
                 ultimo = ahora; adelante.clear(); actualizarHist()
             }
         }
-        c.respuestas.guardar(Cuentas.WB, clave, v)
+        c.respuestas.guardar(Cuentas.WB, clave, v); alCuaderno(clave, v)
+    }
+    /** Los hitos que la persona quiso ver en Mi cuaderno: su copia sin montos se pone al día con cada cambio, también al deshacer. */
+    private suspend fun alCuaderno(clave: String, v: String) {
+        val h = com.rutaalacima.app.domain.model.Hitos
+        if (clave == h.CLAVE) c.respuestas.guardar("cuaderno", h.CORONADOS, h.coronados(h.leer(v)) { c.contexto.getString(tipoHitoTexto(it)) })
     }
     private suspend fun aplicar(desde: ArrayDeque<Paso>, hacia: ArrayDeque<Paso>): Boolean {
         val paso = desde.removeLastOrNull() ?: return false
         val inverso = Paso(paso.cambios.keys.associateWith { libro.value.respuestas[it].orEmpty() }.toMutableMap())
         aplicando = true
-        try { paso.cambios.forEach { (k, v) -> c.respuestas.guardar(Cuentas.WB, k, v) } } finally { aplicando = false }
+        try { paso.cambios.forEach { (k, v) -> c.respuestas.guardar(Cuentas.WB, k, v); alCuaderno(k, v) } } finally { aplicando = false }
         hacia.addLast(inverso); actualizarHist(); return true
     }
     fun deshacer(listo: (Boolean) -> Unit) = viewModelScope.launch { listo(aplicar(atras, adelante)) }
