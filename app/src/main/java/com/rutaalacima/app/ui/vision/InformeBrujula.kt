@@ -15,6 +15,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
+import kotlinx.coroutines.flow.first
 
 /**
  * Informe de la Brújula 1·9·81 (igual que informeBrujula en la web): portada en burdeos con el mapa de orientación,
@@ -43,6 +44,25 @@ object InformeBrujula {
                 vida["vida#$a#carta"].orEmpty(), vida["vida#$a#palabra"].orEmpty(), vida["vida#$a#anhelos"].orEmpty(), planes, resumen,
                 tvt[com.rutaalacima.app.domain.model.Tvt.clave(com.rutaalacima.app.domain.model.Tvt.ambAnio(anio))].orEmpty(), mandalaR, sieR)
         }
+    }
+
+    /** El informe de una Brújula sin tener abierta su pantalla (la de [anio], o la general): lo pide «Descargar» en Mi cuaderno.
+     *  [ejes]: el nombre de los ocho campamentos en el idioma de la app. */
+    suspend fun descargar(ctx: Context, anio: Int?, resumen: Boolean, ejes: List<String>) {
+        val c = (ctx.applicationContext as RutaApp).container
+        val fotos = c.social.misPublicaciones.first().associate { it.id to it.foto }
+        val casillas = c.db.visionDao().todas().filter { Mandala.anioDeOrigen(it.origen) == anio }.sortedWith(compareBy({ it.orden }, { it.id }))
+            .map { v -> CasillaVista(v, v.publicacionId?.let { fotos[it] }?.takeIf { it.isNotBlank() }) }
+        val (cumbre, camps) = Mandala.repartir(casillas, { it.casilla.origen }, { it.casilla.eje })
+        val perfil = c.perfil.perfil.first(); val estados = c.respuestas.cargar("vision"); val cascada = c.cascada.cascada.first(); val hoy = LocalDate.now()
+        val datos = DatosMandala(cumbre, perfil.cumbreFrase, camps, c.respuestas.cargar(Mandala.WORKBOOK))
+        val pcts = porcentajesVision(datos, estados, calcularMetasVision(cumbre, camps, cascada, hoy).avancePorCodigo)
+        val metas = (cascada.propositos.flatMap { p -> p.anios.map { it.meta to (it.meta.eje ?: p.proposito.eje) } } + cascada.aniosSueltos.map { it.meta to it.meta.eje })
+            .filter { it.first.anio == (anio ?: hoy.year) }.groupBy({ it.second?.takeIf(String::isNotBlank) ?: "CON" }, { it.first.titulo })
+        val n = 0 until Mandala.CAMPAMENTOS
+        imprimir(ctx, datos, anio, perfil.nombre, cumbre?.let { pcts[it.casilla.id] } ?: 0, n.map { i -> camps.getOrNull(i)?.let { nombreCampamento(it) } ?: ejes[i] }, ejes, emptyList(),
+            n.map { i -> camps.getOrNull(i)?.let { pcts[it.casilla.id] } ?: 0 }, metas, MandalaImagen.Textos("", "", "", ""),
+            n.map { i -> camps.getOrNull(i)?.let { com.rutaalacima.app.ui.ruta.manoCamp(it.casilla.id, estados) } }, resumen)
     }
 
     /** El plan de acción de cada campamento (igual que planDeCampamento en la web): el de su meta del año o, en la Brújula
