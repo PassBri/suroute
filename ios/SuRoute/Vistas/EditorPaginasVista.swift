@@ -13,6 +13,7 @@ struct EditorPaginasVista: View {
     let posts: [Post]
     let nombre: String
     var onHojear: () -> Void = {}
+    var onEscribir: (Int) -> Void = { _ in }
     @State private var doc: URL?
     @State private var paginas = 0
     @State private var sel: PaginaElegida?
@@ -42,7 +43,7 @@ struct EditorPaginasVista: View {
                 }
                 Divider()
                 ScrollView { panel.padding(16).frame(maxWidth: .infinity, alignment: .leading) }
-                    .frame(maxHeight: sel == nil ? 90 : 360)
+                    .frame(maxHeight: sel == nil ? 260 : 360)
                     .background(Tema.hoja)
             }
             .navigationTitle(Album.nombre(a, alc)).navigationBarTitleDisplayMode(.inline)
@@ -68,20 +69,9 @@ struct EditorPaginasVista: View {
         if let s = sel {
             VStack(alignment: .leading, spacing: 10) {
                 Text(L("alb_ed_pagina", s.i + 1)).font(.caption).foregroundStyle(Tema.tintaSuave)
-                switch s.tipo {
-                case "portada", "apertura":
-                    Text(L("alb_ed_portada")).font(.headline)
-                    CampoCfg(alc: alc, k: "ti", titulo: L("alb_titulo"), valor: Album.texto(c, "ti")) { version += 1 }
-                    CampoCfg(alc: alc, k: "su", titulo: L("alb_subtitulo"), valor: Album.texto(c, "su")) { version += 1 }
-                    CampoCfg(alc: alc, k: "fr", titulo: L(alc.hasPrefix("v:") ? "alb_frase_viaje" : "alb_frase_anio"), valor: Album.texto(c, "fr")) { version += 1 }
-                case "carta", "blanca":
-                    Text(L("alb_carta")).font(.headline)
-                    CampoCfg(alc: alc, k: "ca", titulo: L("alb_carta"), valor: Album.texto(c, "ca"), lineas: 5) { version += 1 }
-                    CampoCfg(alc: alc, k: "fi", titulo: L("alb_firma"), valor: Album.texto(c, "fi")) { version += 1 }
-                    CampoCfg(alc: alc, k: "mano", titulo: L("alb_mano"), valor: Album.texto(c, "mano")) { version += 1 }
-                case "contra":
-                    CampoCfg(alc: alc, k: "lema", titulo: L("alb_lema"), valor: Album.texto(c, "lema")) { version += 1 }
-                default:
+                // Los textos se escriben en el libro, en su propia página: aquí solo se acomoda
+                Button { cerrar(); onEscribir(s.i) } label: { Label(L("cuaderno_escpag"), systemImage: "square.and.pencil") }.buttonStyle(.borderedProminent).tint(Tema.burdeos).foregroundStyle(Tema.sobreColor)
+                if !s.r.isEmpty {
                     if s.r.hasPrefix("post:"), let p = posts.first(where: { "post:\($0.id)" == s.r }) {
                         // Una publicación: sus páginas se arman igual (quedan solo en este álbum; la publicación no cambia)
                         PaginasRecuerdoVista(r: Album.recuerdoPost(a, alc, p), exf: Album.lista(c, "exf"), pagSel: s.k, listo: { version += 1 }, onAgregar: nil,
@@ -97,45 +87,38 @@ struct EditorPaginasVista: View {
                 Text(L("alb_ed_guardado")).font(.caption2).foregroundStyle(Tema.tintaSuave)
             }
         } else {
-            Text(L("alb_ed_toca")).font(.subheadline).foregroundStyle(Tema.tintaSuave)
+            let actual = Album.texto(c, "d").isEmpty ? (alc.hasPrefix("v:") ? "EXPEDICION" : "ANTIGUO") : Album.texto(c, "d")
+            VStack(alignment: .leading, spacing: 10) {
+                Text(L("cuaderno_tocapag")).font(.subheadline).foregroundStyle(Tema.tintaSuave)
+                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                    ForEach(Album.disenos, id: \.0) { k, n, d, color in
+                        Button { Album.poner(a, alc, "d", k); version += 1 } label: {
+                            VStack(alignment: .leading, spacing: 4) {
+                                RoundedRectangle(cornerRadius: 4).fill(Color(rgb: UInt32(color))).frame(height: 40)
+                                Text(L(n)).font(.subheadline.weight(.semibold)); Text(L(d)).font(.caption2).foregroundStyle(Tema.tintaSuave).lineLimit(2)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(8).background(RoundedRectangle(cornerRadius: 12).stroke(actual == k ? Tema.burdeos : Tema.linea, lineWidth: actual == k ? 2 : 1))
+                        }.buttonStyle(.plain).accessibilityAddTraits(actual == k ? .isSelected : [])
+                    }
+                }
+            }
         }
     }
 }
 
-/// Un texto del álbum (portada, carta, lema): se guarda al terminar de escribir
-private struct CampoCfg: View {
-    @Environment(Almacen.self) private var a
-    let alc: String, k: String, titulo: String, valor: String
-    var lineas = 1
-    let listo: () -> Void
-    @State private var v = ""
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(titulo).font(.caption).foregroundStyle(Tema.tintaSuave)
-            TextField(titulo, text: $v, axis: .vertical).lineLimit(lineas...max(lineas, 8)).textFieldStyle(.roundedBorder)
-                .onSubmit(guardar)
-            if v != valor { Button(L("guardar"), action: guardar).font(.subheadline) }
-        }
-        .onAppear { v = valor }
-        .onChange(of: valor) { _, n in v = n }
-    }
-    private func guardar() { Album.poner(a, alc, k, v.trimmingCharacters(in: .whitespacesAndNewlines)); listo() }
-}
-
-/// Título, ubicación, texto, cómo van las fotos y diseño de las páginas de un recuerdo
+/// Ubicación, cómo van las fotos y diseño de las páginas de un recuerdo
 private struct EditarRecuerdoPagina: View {
     @Environment(Almacen.self) private var a
     let r: Recuerdo
     let listo: () -> Void
     let onMas: () -> Void
-    @State private var t = ""; @State private var l = ""; @State private var n = ""
+    @State private var l = ""
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            TextField(L("alb_titulo"), text: $t).textFieldStyle(.roundedBorder)
             TextField(L("alb_ed_ubicacion"), text: $l).textFieldStyle(.roundedBorder).textContentType(.addressCity)
-            TextField(L("alb_nota"), text: $n, axis: .vertical).lineLimit(2...6).textFieldStyle(.roundedBorder)
-            if t != r.t || l != r.l || n != r.n {
-                Button(L("guardar")) { var x = r; x.t = t.trimmingCharacters(in: .whitespaces); x.l = l.trimmingCharacters(in: .whitespaces); x.n = n.trimmingCharacters(in: .whitespacesAndNewlines); Album.guardar(a, x, antes: r); listo() }
+            if l != r.l {
+                Button(L("guardar")) { var x = r; x.l = l.trimmingCharacters(in: .whitespaces); Album.guardar(a, x, antes: r); listo() }
                     .buttonStyle(.borderedProminent).tint(Tema.burdeos).foregroundStyle(Tema.sobreColor)
             }
             if r.pg.isEmpty {
@@ -152,8 +135,8 @@ private struct EditarRecuerdoPagina: View {
             }
             Button(L("alb_ed_mas"), action: onMas).font(.subheadline)
         }
-        .onAppear { t = r.t; l = r.l; n = r.n }
-        .onChange(of: r) { _, x in t = x.t; l = x.l; n = x.n }
+        .onAppear { l = r.l }
+        .onChange(of: r) { _, x in l = x.l }
     }
     private func chip(_ s: String, sel: Bool, color: Color?, _ hacer: @escaping () -> Void) -> some View {
         Button(action: hacer) {

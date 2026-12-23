@@ -4926,5 +4926,10 @@
     <string name="rc_otras">Другие</string>
     <string name="rc_sin_gastos">нет расходов</string>
     <string name="cuaderno_titulo">Моя тетрадь</string>
+    <string name="cuaderno_edpag">Дизайн и страницы</string>
+    <string name="cuaderno_editalb">Открыть и изменить альбом</string>
+    <string name="cuaderno_editalbd">В книге ты пишешь и меняешь обложку, фото, шрифт и дизайн.</string>
+    <string name="cuaderno_escpag">Писать на этой странице</string>
+    <string name="cuaderno_tocapag">Выбери формат и дизайн. Коснись страницы, чтобы расставить фото.</string>
     <string name="cuaderno_sub">Листай свой день, месяц, год и альбом</string>
 </resources>

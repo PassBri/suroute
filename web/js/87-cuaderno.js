@@ -104,6 +104,9 @@
     suelto = /^\d{4}$/.test(alc) ? "" : alc; return ACC.cuaderno(null, "", alc);
   };
 
+  /** Desde «Diseño y páginas», vuelve al libro en la página que se quiere escribir. */
+  ACC.albPagina = (alc, i) => setTimeout(() => libro?.album(alc, i), 120);
+
   /* Entradas: la primera fila de Mi ruta, y en cada día junto a «Recuerdo» */
   P.cuaderno = "M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h1.5v16H6V4zm12 16H9V4h9v16zM11 7h5v1.6h-5zm0 3.2h5v1.6h-5z";
   { const base = LISTAS.ruta; LISTAS.ruta = (...a) => {

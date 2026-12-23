@@ -8356,3 +8356,6 @@ textarea.smc-texto:focus { background: var(--hoja); outline: 2px solid color-mix
 /* Aviso de versión nueva en una pestaña que quedó abierta */
 .aviso-version { position: fixed; z-index: 90; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 20px; border-radius: 28px; background: #2A2623; color: #F6EFE1; font-size: 14px; box-shadow: 0 8px 28px rgb(24 16 10 / .3); white-space: nowrap; }
 .aviso-version button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #F6EFE1; color: #6B2A1A; font: inherit; font-weight: 500; cursor: pointer; }
+
+/* En el Álbum una casilla marcada dice qué entra: no es una tarea hecha, así que no se tacha */
+.alb-armar .check input:checked + span, .alb-armar .check input:checked ~ span { text-decoration: none; color: inherit; }

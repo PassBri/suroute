@@ -278,7 +278,7 @@ internal val DISENOS = listOf(Triple("ANTIGUO", R.string.alb_d_antiguo, R.string
     Triple("PASTEL", R.string.alb_d_pastel, R.string.alb_d_pastel_d), Triple("EXPEDICION", R.string.alb_d_expedicion, R.string.alb_d_expedicion_d),
     Triple("NAVIDAD", R.string.alb_d_navidad, R.string.alb_d_navidad_d), Triple("GRADO", R.string.alb_d_grado, R.string.alb_d_grado_d),
     Triple("BEBE", R.string.alb_d_bebe, R.string.alb_d_bebe_d), Triple("SANTANDER", R.string.alb_d_santander, R.string.alb_d_santander_d))
-private val FONDO_DISENO = mapOf("ANTIGUO" to Color(0xFFEFE6D3), "BLANCO" to Color.White, "PASTEL" to Color(0xFFF4E4E1), "EXPEDICION" to Color(0xFFC9A97C),
+internal val FONDO_DISENO = mapOf("ANTIGUO" to Color(0xFFEFE6D3), "BLANCO" to Color.White, "PASTEL" to Color(0xFFF4E4E1), "EXPEDICION" to Color(0xFFC9A97C),
     "NAVIDAD" to Color(0xFF2F5A44), "GRADO" to Color(0xFF1C2541), "BEBE" to Color(0xFFDDEBE7), "SANTANDER" to Color(0xFFD9A47F))
 private val EDICIONES = listOf(Triple("ESENCIAL", R.string.alb_ed_esencial, R.string.alb_ed_esencial_d) to listOf("MATE"),
     Triple("CUMBRE", R.string.alb_ed_cumbre, R.string.alb_ed_cumbre_d) to listOf("MATE", "BRILLANTE"),
@@ -862,8 +862,6 @@ fun AccionesAlbumAnio(anio: Int, onArmar: (String) -> Unit) {
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ArmarAlbumScreen(alc: String, onBack: () -> Unit, onCuaderno: (String) -> Unit) {
-    // El Álbum de un año se hojea dentro de «Mi cuaderno», con todas sus funciones; el de un viaje o un tema, en su visor
-    val enCuaderno = true   // el de un año, dentro de su cuaderno; el de un viaje o un tema, como un libro suelto
     val ctx = LocalContext.current; val alcance = rememberCoroutineScope()
     val vm = rutaViewModel { AlbumViewModel(it) }
     val todos by vm.recuerdos.collectAsStateWithLifecycle()
@@ -883,17 +881,13 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit, onCuaderno: (String) -> Un
     var textosPost by remember { mutableStateOf<Post?>(null) }
     val ps = remember(posts, alc) { vm.postsDe(alc) }
     val anio = if (esAnio) alc else rs.lastOrNull()?.f?.take(4).orEmpty()
-    val diseno = s("d").ifBlank { if (esViaje) "EXPEDICION" else "ANTIGUO" }
     val formato = s("fo").ifBlank { "CUADRADO" }
     var resumen by remember { mutableStateOf<MotorAlbum.Resultado?>(null) }
     var nFotos by remember { mutableStateOf(0) }
-    var visor by remember { mutableStateOf<String?>(null) }
-    var editorPaginas by remember { mutableStateOf(false) }
     var pedir by remember { mutableStateOf(false) }
     var editar by remember { mutableStateOf<Recuerdo?>(null) }
     /** El editor de fotos directo desde Contenido (recuerdo y número de foto), igual que la web. */
     var editarFoto by remember { mutableStateOf<Pair<Recuerdo, Int>?>(null) }
-    var preparando by remember { mutableStateOf(false) }
     // El resumen (páginas y fotos suaves) se recalcula con el motor cuando cambia lo que entra
     LaunchedEffect(cf, todos, posts, comps) {
         delay(400)
@@ -919,12 +913,11 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit, onCuaderno: (String) -> Un
                     }
                     if (nFotos < MIN_FOTOS) Aviso(stringResource(R.string.alb_min_fotos, MIN_FOTOS, nFotos))
                     resumen?.let { if (it.avisos > 0) { Aviso(stringResource(R.string.alb_calidad_mal, it.avisos)); Text(stringResource(R.string.alb_calidad_ayuda), style = MaterialTheme.typography.bodySmall) } else Text("✓ " + stringResource(R.string.alb_calidad_ok), style = MaterialTheme.typography.bodySmall) }
-                    Button(onClick = { editorPaginas = true }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                        Icon(Icons.Filled.Edit, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.alb_ed_btn))
+                    // Un solo editor: el libro. Ahí se escribe y se cambian la portada, las fotos, la letra y el diseño
+                    Button(onClick = { onCuaderno(alc) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                        Icon(Icons.Filled.Edit, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.cuaderno_editalb))
                     }
-                    OutlinedButton(onClick = { if (enCuaderno) onCuaderno(alc) else alcance.launch { preparando = true; visor = MotorAlbum.armar(ctx, vm.datos(ctx, alc), "revista")?.html; preparando = false } }, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !preparando) {
-                        Icon(Icons.Outlined.AutoStories, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(if (preparando) R.string.alb_preparando else R.string.alb_vista))
-                    }
+                    Text(stringResource(R.string.cuaderno_editalbd), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     HorizontalDivider(Modifier.padding(vertical = 6.dp))
                     Text(stringResource(R.string.alb_tu_t), style = MaterialTheme.typography.titleSmall)
                     Text(stringResource(R.string.alb_tu_d), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -938,62 +931,6 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit, onCuaderno: (String) -> Un
                             !vm.conCuenta -> android.widget.Toast.makeText(ctx, R.string.alb_pedido_cuenta, android.widget.Toast.LENGTH_LONG).show()
                             else -> pedir = true }
                     }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Icon(Icons.Filled.Print, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.alb_pedir)) }
-                }
-            }
-            item {
-                Tarjeta(stringResource(R.string.alb_formato)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        listOf(Triple("CUADRADO", R.string.alb_fo_cuadrado, R.string.alb_fo_cuadrado_d), Triple("VERTICAL", R.string.alb_fo_vertical, R.string.alb_fo_vertical_d)).forEach { (k, n, d) ->
-                            Opcion(formato == k, Modifier.weight(1f), { vm.ponerCfg(alc, "fo", JsonPrimitive(k)) }) {
-                                Box(Modifier.size(if (k == "VERTICAL") 27.dp else 34.dp, if (k == "VERTICAL") 36.dp else 34.dp).border(1.5.dp, MaterialTheme.colorScheme.onSurfaceVariant, RoundedCornerShape(3.dp)))
-                                Text(stringResource(n), style = MaterialTheme.typography.titleSmall); Text(stringResource(d), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                        }
-                    }
-                }
-            }
-            item {
-                Tarjeta(stringResource(R.string.alb_diseno)) {
-                    DISENOS.chunked(2).forEach { fila ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            fila.forEach { (k, n, d) ->
-                                Opcion(diseno == k, Modifier.weight(1f), { vm.ponerCfg(alc, "d", JsonPrimitive(k)) }) {
-                                    Box(Modifier.fillMaxWidth().aspectRatio(1.6f).clip(RoundedCornerShape(4.dp)).background(FONDO_DISENO[k] ?: Color.White).border(.5.dp, Color.Black.copy(alpha = .08f), RoundedCornerShape(4.dp)), contentAlignment = Alignment.Center) {
-                                        Icon(Icons.Outlined.Landscape, null, tint = Color(0xFF7A8A7A))
-                                    }
-                                    Text(stringResource(n), style = MaterialTheme.typography.titleSmall); Text(stringResource(d), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                            }
-                        }
-                        Spacer(Modifier.size(10.dp))
-                    }
-                }
-            }
-            item {
-                Tarjeta(stringResource(R.string.alb_portada)) {
-                    CampoCfg(vm, alc, "ti", s("ti"), stringResource(R.string.alb_titulo), if (!esAnio) vm.nombre(ctx, alc) else stringResource(R.string.alb_titulo_def, "Tomás"))
-                    CampoCfg(vm, alc, "su", s("su"), stringResource(R.string.alb_subtitulo), if (esAnio) alc else AlbumViewModel.rangoAnios(rs))
-                    CampoCfg(vm, alc, "fr", s("fr"), stringResource(if (esViaje) R.string.alb_frase_viaje else R.string.alb_frase_anio), "")
-                    CampoCfg(vm, alc, "ca", s("ca"), stringResource(R.string.alb_carta), stringResource(R.string.alb_carta_ph), lineas = 4)
-                    CampoCfg(vm, alc, "fi", s("fi"), stringResource(R.string.alb_firma), stringResource(R.string.alb_firma_ph))
-                    var mas by rememberSaveable { mutableStateOf(false) }
-                    TextButton(onClick = { mas = !mas }) { Text(stringResource(R.string.alb_mas_textos)) }
-                    if (mas) {
-                        CampoCfg(vm, alc, "lema", s("lema"), stringResource(R.string.alb_lema), stringResource(R.string.alb_tx_lema))
-                        CampoCfg(vm, alc, "mano", s("mano"), stringResource(R.string.alb_mano), stringResource(R.string.alb_tx_mano))
-                        CampoCfg(vm, alc, "exp", s("exp"), stringResource(R.string.alb_enc_viaje), stringResource(R.string.alb_tx_expedicion))
-                        CampoCfg(vm, alc, "res", s("res"), stringResource(R.string.alb_enc_resumen), stringResource(R.string.alb_tx_resumen))
-                        CampoCfg(vm, alc, "lug", s("lug"), stringResource(R.string.alb_tit_resumen), if (esAnio) stringResource(R.string.alb_tx_lugares_anio, alc) else vm.nombre(ctx, alc))
-                        Text(stringResource(R.string.alb_mas_textos_d), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    val fotosTapa = rs.flatMap { it.fotos }.take(24)
-                    if (fotosTapa.isNotEmpty()) {
-                        Text(stringResource(R.string.alb_foto_portada), style = MaterialTheme.typography.labelLarge)
-                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            item { Seleccionable(s("tapa").isBlank(), { vm.ponerCfg(alc, "tapa", JsonPrimitive("")) }) { Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) { Icon(Icons.Outlined.Landscape, null); Text(stringResource(R.string.alb_montana), style = MaterialTheme.typography.labelSmall) } } }
-                            items(fotosTapa, key = { "t" + it.r }) { f -> Seleccionable(s("tapa") == f.r, { vm.ponerCfg(alc, "tapa", JsonPrimitive(f.r)) }) { FotoAlbum(vm, f.r, Modifier.fillMaxSize()) } }
-                        }
-                    }
                 }
             }
             item {
@@ -1088,8 +1025,6 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit, onCuaderno: (String) -> Un
             }
         }
     }
-    if (editorPaginas) EditorPaginas(vm, alc, onHojear = { a -> if (enCuaderno) { editorPaginas = false; onCuaderno(a) } else alcance.launch { visor = MotorAlbum.armar(ctx, vm.datos(ctx, a), "revista")?.html } }) { editorPaginas = false }
-    visor?.let { html -> VisorRevista(html) { visor = null } }
     if (pedir) HojaPedido(vm, alc, cf, resumen?.paginas ?: 2, formato) { pedir = false }
     editar?.let { HojaRecuerdo(vm, it) { editar = null } }
     editarFoto?.let { (r, k) -> r.fotos.getOrNull(k)?.let { f ->
@@ -1130,7 +1065,7 @@ private fun Aviso(texto: String) {
     Row(verticalAlignment = Alignment.Top) { Icon(Icons.Outlined.Info, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary); Spacer(Modifier.width(6.dp)); Text(texto, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
 }
 @Composable
-private fun Opcion(sel: Boolean, modifier: Modifier, onClick: () -> Unit, contenido: @Composable () -> Unit) {
+internal fun Opcion(sel: Boolean, modifier: Modifier, onClick: () -> Unit, contenido: @Composable () -> Unit) {
     Column(modifier.clip(RoundedCornerShape(14.dp)).border(if (sel) 2.dp else 1.dp, if (sel) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(14.dp))
         .clickable(onClick = onClick).padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) { contenido() }
 }
@@ -1167,29 +1102,6 @@ private fun ItemContenido(fuera: Boolean, titulo: String, sub: String, onIncluir
         if (!fuera) FlowRow(Modifier.padding(start = 48.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { fotos() }
     }
 }
-/** Un campo de la portada que se guarda solo, un momento después de dejar de escribir */
-@Composable
-private fun CampoCfg(vm: AlbumViewModel, alc: String, k: String, valor: String, etiqueta: String, ejemplo: String, lineas: Int = 1) {
-    var texto by rememberSaveable(alc, k) { mutableStateOf(valor) }
-    LaunchedEffect(texto) { if (texto != valor) { delay(700); vm.ponerCfg(alc, k, JsonPrimitive(texto.trim())) } }
-    OutlinedTextField(texto, { texto = it.take(if (k == "ca") 1500 else 120) }, Modifier.fillMaxWidth(), label = { Text(etiqueta) },
-        placeholder = { if (ejemplo.isNotBlank()) Text(ejemplo) }, minLines = lineas, singleLine = lineas == 1)
-}
-
-/* ======================================================================== Vista previa tipo revista */
-@Composable
-fun VisorRevista(html: String, onCerrar: () -> Unit) {
-    Dialog(onDismissRequest = onCerrar, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Box(Modifier.fillMaxSize().background(Color(0xFF2A2623))) {
-            AndroidView({ c -> MotorAlbum.vista(c).also { it.webViewClient = WebViewClient(); it.loadDataWithBaseURL("file:///android_asset/album/", html, "text/html", "utf-8", null) } },
-                Modifier.fillMaxSize(), onRelease = { it.destroy() })
-            IconButton(onClick = onCerrar, modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(8.dp).size(48.dp).clip(CircleShape).background(Color(0xB32A2623))) {
-                Icon(Icons.Filled.Close, stringResource(R.string.alb_cerrar), tint = Color(0xFFEFE6D3))
-            }
-        }
-    }
-}
-
 /* ======================================================================== Pedir impreso */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

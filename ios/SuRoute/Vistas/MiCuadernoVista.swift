@@ -71,7 +71,7 @@ struct MiCuadernoVista: View {
                 case "informe":
                     preparando = true
                     Task { pdf = await InformeBrujula.pdf(a, anio: Int(s("f")), resumen: !s("r").isEmpty); preparando = false }
-                case "album": armar = s("f")
+                case "album": if albumDe.isEmpty { armar = s("f") } else { cerrar() }
                 case "paginas": paginas = s("f")
                 case "editar":
                     if let r = Album.todos(a).first(where: { $0.id == s("id") }) { nuevo = r } else { paginas = String(s("f").prefix(4)) }
@@ -88,7 +88,8 @@ struct MiCuadernoVista: View {
         // El mismo editor de páginas del Álbum; «Hojear» vuelve a las páginas del cuaderno
         .fullScreenCover(isPresented: Binding(get: { paginas != nil }, set: { if !$0 { paginas = nil } })) {
             let alc = paginas ?? String(Fecha.anio)
-            EditorPaginasVista(alc: alc, posts: posts, nombre: Perfil(a).nombre) { paginas = nil; irAlbum = "\(alc)|\(Date().timeIntervalSince1970)" }
+            EditorPaginasVista(alc: alc, posts: posts, nombre: Perfil(a).nombre, onHojear: { paginas = nil; irAlbum = "\(alc)|\(Date().timeIntervalSince1970)" },
+                               onEscribir: { i in paginas = nil; irAlbum = "\(alc)|\(Date().timeIntervalSince1970)|\(i)" })
         }
         .sheet(isPresented: $brujula) { BrujulaVista(anio: anioBrujula) }
         .sheet(item: $nuevo) { HojaRecuerdo($0) }
@@ -256,7 +257,8 @@ private struct MiCuadernoWeb: UIViewRepresentable {
             guard let antes = firma else { return }
             if padre.irAlbum != ido, !padre.irAlbum.isEmpty {
                 ido = padre.irAlbum
-                w.callAsyncJavaScript("window.CUADERNO&&CUADERNO.album(a)", arguments: ["a": String(ido.split(separator: "|").first ?? "")], in: nil, in: .page, completionHandler: nil)
+                let p = ido.split(separator: "|").map(String.init)
+                w.callAsyncJavaScript("window.CUADERNO&&CUADERNO.album(a,n<0?null:n)", arguments: ["a": p.first ?? "", "n": p.count > 2 ? Int(p[2]) ?? -1 : -1], in: nil, in: .page, completionHandler: nil)
             }
             let f = firmaDe(padre.datos); guard f != antes else { return }
             firma = f

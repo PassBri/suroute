@@ -4924,5 +4924,10 @@
     <string name="rc_otras">अन्य</string>
     <string name="rc_sin_gastos">कोई खर्च नहीं</string>
     <string name="cuaderno_titulo">मेरी डायरी</string>
+    <string name="cuaderno_edpag">डिज़ाइन और पन्ने</string>
+    <string name="cuaderno_editalb">मेरा एल्बम खोलें और संपादित करें</string>
+    <string name="cuaderno_editalbd">किताब में लिखें और आवरण, फ़ोटो, लिखावट व डिज़ाइन बदलें।</string>
+    <string name="cuaderno_escpag">इस पन्ने पर लिखें</string>
+    <string name="cuaderno_tocapag">आकार और डिज़ाइन चुनें। फ़ोटो सजाने के लिए पन्ने को छुएँ।</string>
     <string name="cuaderno_sub">अपना दिन, महीना, साल और एल्बम पलटें</string>
 </resources>

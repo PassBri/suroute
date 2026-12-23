@@ -4924,5 +4924,10 @@
     <string name="rc_otras">其他</string>
     <string name="rc_sin_gastos">无支出</string>
     <string name="cuaderno_titulo">我的笔记本</string>
+    <string name="cuaderno_edpag">设计与页面</string>
+    <string name="cuaderno_editalb">打开并编辑我的相册</string>
+    <string name="cuaderno_editalbd">在相册中书写并更改封面、照片、字体和设计。</string>
+    <string name="cuaderno_escpag">在此页书写</string>
+    <string name="cuaderno_tocapag">选择版式和设计。点按页面以排列照片。</string>
     <string name="cuaderno_sub">翻阅你的日、月、年和相册</string>
 </resources>

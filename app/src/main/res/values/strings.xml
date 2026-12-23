@@ -4933,5 +4933,10 @@
     <string name="rc_otras">Otras</string>
     <string name="rc_sin_gastos">sin gastos</string>
     <string name="cuaderno_titulo">Mi cuaderno</string>
+    <string name="cuaderno_edpag">Diseño y páginas</string>
+    <string name="cuaderno_editalb">Abrir y editar mi álbum</string>
+    <string name="cuaderno_editalbd">En el libro escribes, cambias la portada, las fotos, la letra y el diseño.</string>
+    <string name="cuaderno_escpag">Escribir en esta página</string>
+    <string name="cuaderno_tocapag">Elige el formato y el diseño. Toca una página para acomodar sus fotos.</string>
     <string name="cuaderno_sub">Hojea tu día, tu mes, tu año y tu álbum</string>
 </resources>

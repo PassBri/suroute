@@ -37,7 +37,7 @@ mejor|Lo mejor del año|Best of the year|O melhor do ano|Le meilleur de l'année
 sigue|Objetivos del próximo año|Goals for next year|Objetivos do próximo ano|Objectifs de l'année prochaine|Ziele für nächstes Jahr|Obiettivi del prossimo anno|明年的目标|来年の目標|내년의 목표|أهداف السنة القادمة|अगले साल के लक्ष्य|Цели на следующий год
 vacioanio|El balance de este año aún está por escribirse.|This year's review is yet to be written.|O balanço deste ano ainda está por escrever.|Le bilan de cette année reste à écrire.|Der Rückblick auf dieses Jahr ist noch zu schreiben.|Il bilancio di quest'anno è ancora da scrivere.|今年的总结还未写下。|今年の振り返りはこれからです。|올해의 돌아보기는 아직 쓰이지 않았습니다.|مراجعة هذه السنة لم تُكتب بعد.|इस साल का लेखा-जोखा अभी लिखना बाकी है।|Итоги этого года ещё не написаны.
 sinfotos|Las fotos de tus recuerdos se guardan aquí, en orden.|Photos of your memories are kept here, in order.|As fotos das suas lembranças ficam aqui, em ordem.|Les photos de tes souvenirs sont gardées ici, dans l'ordre.|Hier liegen die Fotos deiner Erinnerungen, der Reihe nach.|Le foto dei tuoi ricordi sono qui, in ordine.|你的回忆照片会按顺序保存在这里。|思い出の写真が順番にここに並びます。|추억의 사진이 여기에 순서대로 보관됩니다.|تُحفظ صور ذكرياتك هنا بالترتيب.|आपकी यादों की फ़ोटो यहाँ क्रम से रहती हैं।|Фото твоих воспоминаний хранятся здесь по порядку.
-armar|Armar mi álbum|Build my album|Montar meu álbum|Créer mon album|Mein Album gestalten|Crea il mio album|制作我的相册|アルバムを作る|내 앨범 만들기|أنشئ ألبومي|मेरा एल्बम बनाएँ|Собрать мой альбом
+armar|Imprimir y compartir|Print and share|Imprimir e compartilhar|Imprimer et partager|Drucken und teilen|Stampa e condividi|打印与分享|印刷と共有|인쇄 및 공유|طباعة ومشاركة|प्रिंट और साझा करें|Печать и отправка
 letra|Tipo de letra|Handwriting style|Tipo de letra|Type d'écriture|Schriftart|Tipo di scrittura|字体|文字の種類|글씨체|نوع الخط|लिखावट|Шрифт
 letrad|Cambia todo lo que has escrito, también al imprimir.|Changes everything you've written, in print too.|Muda tudo o que você escreveu, também na impressão.|S'applique à tout ce que tu as écrit, à l'impression aussi.|Gilt für alles, was du geschrieben hast, auch beim Drucken.|Cambia tutto ciò che hai scritto, anche in stampa.|应用于你写的所有内容，包括打印。|書いた内容すべてに適用され、印刷にも反映されます。|쓴 내용 전체에 적용되며 인쇄에도 반영됩니다.|يغيّر كل ما كتبته، وعند الطباعة أيضًا.|आपके लिखे सब कुछ पर लागू, प्रिंट में भी।|Меняет всё написанное, в том числе при печати.
 l_pluma|Pluma|Fountain pen|Caneta|Plume|Füller|Stilografica|钢笔|万年筆|만년필|قلم حبر|कलम|Перо
@@ -58,7 +58,7 @@ salir|Salir|Exit|Sair|Quitter|Verlassen|Esci|退出|終了|나가기|خروج|�
 abrirb|Abrir mi Brújula|Open my Compass|Abrir minha Bússola|Ouvrir ma Boussole|Meinen Kompass öffnen|Apri la mia Bussola|打开我的指南针|コンパスを開く|내 나침반 열기|افتح بوصلتي|मेरा कम्पास खोलें|Открыть мой Компас
 cumbre|Mi cumbre|My summit|Meu cume|Mon sommet|Mein Gipfel|La mia vetta|我的顶峰|わたしの頂|나의 정상|قمتي|मेरा शिखर|Моя вершина
 sincumbre|Escribe tu cumbre|Write your summit|Escreva seu cume|Écris ton sommet|Schreib deinen Gipfel|Scrivi la tua vetta|写下你的顶峰|頂を書こう|정상을 적어 보세요|اكتب قمتك|अपना शिखर लिखें|Напиши свою вершину
-edpag|Editar páginas|Edit pages|Editar páginas|Modifier les pages|Seiten bearbeiten|Modifica pagine|编辑页面|ページを編集|페이지 편집|تعديل الصفحات|पन्ने संपादित करें|Изменить страницы
+edpag|Diseño y páginas|Design and pages|Design e páginas|Design et pages|Design und Seiten|Design e pagine|设计与页面|デザインとページ|디자인과 페이지|التصميم والصفحات|डिज़ाइन और पन्ने|Дизайн и страницы
 revista|Hojear como revista|View as a magazine|Folhear como revista|Feuilleter en magazine|Als Magazin ansehen|Sfoglia come rivista|杂志模式浏览|雑誌のように見る|잡지처럼 보기|تصفّح كمجلة|पत्रिका की तरह देखें|Листать как журнал
 revistac|Revista|Magazine|Revista|Magazine|Magazin|Rivista|杂志|雑誌|잡지|مجلة|पत्रिका|Журнал
 editar|Editar|Edit|Editar|Modifier|Bearbeiten|Modifica|编辑|編集|편집|تعديل|संपादित करें|Изменить
@@ -133,6 +133,10 @@ f_lema|Lema|Motto|Lema|Devise|Motto|Motto|格言|モットー|좌우명|الشع
 f_exp|Encabezado de cada viaje|Heading of each trip|Título de cada viagem|En-tête de chaque voyage|Überschrift jeder Reise|Intestazione di ogni viaggio|每次旅行的标题|各旅の見出し|여행별 머리글|عنوان كل رحلة|हर यात्रा का शीर्ष|Заголовок каждой поездки
 f_res|Encabezado del resumen|Summary heading|Título do resumo|En-tête du résumé|Überschrift der Übersicht|Intestazione del riepilogo|摘要标题|まとめの見出し|요약 머리글|عنوان الملخّص|सारांश का शीर्ष|Заголовок сводки
 f_lug|Título del resumen|Summary title|Nome do resumo|Titre du résumé|Titel der Übersicht|Titolo del riepilogo|摘要名称|まとめのタイトル|요약 제목|اسم الملخّص|सारांश का नाम|Название сводки
+editalb|Abrir y editar mi álbum|Open and edit my album|Abrir e editar meu álbum|Ouvrir et modifier mon album|Mein Album öffnen und bearbeiten|Apri e modifica il mio album|打开并编辑我的相册|アルバムを開いて編集|내 앨범 열어 편집|افتح ألبومي وعدّله|मेरा एल्बम खोलें और संपादित करें|Открыть и изменить альбом
+editalbd|En el libro escribes, cambias la portada, las fotos, la letra y el diseño.|In the book you write and change the cover, photos, font and design.|No livro você escreve e muda a capa, as fotos, a letra e o design.|Dans le livre, tu écris et changes la couverture, les photos, l'écriture et le design.|Im Buch schreibst du und änderst Einband, Fotos, Schrift und Design.|Nel libro scrivi e cambi copertina, foto, carattere e design.|在相册中书写并更改封面、照片、字体和设计。|本の中で書き、表紙・写真・文字・デザインを変えられます。|책 안에서 글을 쓰고 표지, 사진, 글씨체, 디자인을 바꿉니다.|في الكتاب تكتب وتغيّر الغلاف والصور والخط والتصميم.|किताब में लिखें और आवरण, फ़ोटो, लिखावट व डिज़ाइन बदलें।|В книге ты пишешь и меняешь обложку, фото, шрифт и дизайн.
+escpag|Escribir en esta página|Write on this page|Escrever nesta página|Écrire sur cette page|Auf dieser Seite schreiben|Scrivi in questa pagina|在此页书写|このページに書く|이 페이지에 쓰기|اكتب في هذه الصفحة|इस पन्ने पर लिखें|Писать на этой странице
+tocapag|Elige el formato y el diseño. Toca una página para acomodar sus fotos.|Choose the format and design. Tap a page to arrange its photos.|Escolha o formato e o design. Toque numa página para arrumar as fotos.|Choisis le format et le design. Touche une page pour disposer ses photos.|Wähle Format und Design. Tippe auf eine Seite, um ihre Fotos anzuordnen.|Scegli formato e design. Tocca una pagina per sistemare le foto.|选择版式和设计。点按页面以排列照片。|形式とデザインを選び、ページをタップして写真を並べます。|형식과 디자인을 고르고, 페이지를 눌러 사진을 배치하세요.|اختر الشكل والتصميم. المس صفحة لترتيب صورها.|आकार और डिज़ाइन चुनें। फ़ोटो सजाने के लिए पन्ने को छुएँ।|Выбери формат и дизайн. Коснись страницы, чтобы расставить фото.
 sub|Hojea tu día, tu mes, tu año y tu álbum|Leaf through your day, month, year and album|Folheie seu dia, mês, ano e álbum|Feuillette ton jour, ton mois, ton année et ton album|Blättere durch Tag, Monat, Jahr und Album|Sfoglia giorno, mese, anno e album|翻阅你的日、月、年和相册|日・月・年・アルバムをめくる|하루, 한 달, 한 해와 앨범을 넘겨 보세요|تصفّح يومك وشهرك وسنتك وألبومك|अपना दिन, महीना, साल और एल्बम पलटें|Листай свой день, месяц, год и альбом
 """
 filas = [l.split("|") for l in T.strip().splitlines()]
@@ -142,7 +146,7 @@ with open(f"{RAIZ}/assets/cuaderno/textos.js", "w", encoding="utf-8") as o:
 for i, idi in enumerate(ID):
     p = f"{RAIZ}/res/values{'' if idi == 'es' else '-' + idi}/strings.xml"; s = open(p, encoding="utf-8").read()
     for f in filas:
-        if f[0] not in ("titulo", "sub"): continue
+        if f[0] not in ("titulo", "sub", "edpag", "editalb", "editalbd", "escpag", "tocapag"): continue
         k = "cuaderno_" + f[0]; v = f[i + 1].replace("'", "\\'")
         s = re.sub(rf'\n    <string name="{k}">.*?</string>', "", s); s = s.replace("</resources>", f'    <string name="{k}">{v}</string>\n</resources>')
     open(p, "w", encoding="utf-8").write(s)

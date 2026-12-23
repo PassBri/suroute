@@ -258,7 +258,8 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
     }
     nuevo?.let { HojaRecuerdo(album, it) { nuevo = null } }
     // El mismo editor de páginas del Álbum; «Hojear» vuelve a las páginas del cuaderno
-    paginas?.let { alc -> EditorPaginas(album, alc, onHojear = { a -> paginas = null; web?.evaluateJavascript("window.CUADERNO&&CUADERNO.album(${JsonPrimitive(a)})", null) }) { paginas = null } }
+    paginas?.let { alc -> EditorPaginas(album, alc, onHojear = { a -> paginas = null; web?.evaluateJavascript("window.CUADERNO&&CUADERNO.album(${JsonPrimitive(a)})", null) },
+        onEscribir = { i -> paginas = null; web?.evaluateJavascript("window.CUADERNO&&CUADERNO.album(${JsonPrimitive(alc)},$i)", null) }) { paginas = null } }
 }
 
 /** El diálogo de impresión del sistema (una impresora o «Guardar como PDF»), en A5: el documento lo arma el motor. */

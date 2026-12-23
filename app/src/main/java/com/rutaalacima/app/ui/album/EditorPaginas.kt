@@ -20,10 +20,15 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -77,7 +82,7 @@ private data class PaginaSel(val i: Int, val r: String, val tipo: String, val k:
 @OptIn(ExperimentalLayoutApi::class)
 @SuppressLint("SetJavaScriptEnabled", "JavascriptInterface")
 @Composable
-fun EditorPaginas(vm: AlbumViewModel, alc: String, onHojear: (String) -> Unit, onCerrar: () -> Unit) {
+fun EditorPaginas(vm: AlbumViewModel, alc: String, onHojear: (String) -> Unit, onEscribir: (Int) -> Unit, onCerrar: () -> Unit) {
     val ctx = LocalContext.current
     val recuerdos by vm.recuerdos.collectAsState()
     var version by remember { mutableIntStateOf(0) }
@@ -138,20 +143,26 @@ fun EditorPaginas(vm: AlbumViewModel, alc: String, onHojear: (String) -> Unit, o
                 // Abajo: lo que se edita de la página tocada
                 Column(Modifier.fillMaxWidth().heightIn(max = (alto * 0.46f).dp).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     val s = sel
-                    if (s == null) { Text(stringResource(R.string.alb_ed_toca), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant); return@Column }
-                    Text(stringResource(R.string.alb_ed_pagina, s.i + 1), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    @Composable fun campoCfg(k: String, et: Int, lineas: Int = 1) {
-                        var v by remember(s, k) { mutableStateOf(c(k)) }
-                        OutlinedTextField(v, { v = it }, label = { Text(stringResource(et)) }, singleLine = lineas == 1, minLines = lineas, modifier = Modifier.fillMaxWidth())
-                        if (v != c(k)) TextButton(onClick = { vm.ponerCfg(alc, k, JsonPrimitive(v.trim())); cambio() }) { Text(stringResource(R.string.guardar)) }
-                    }
-                    when {
-                        s.tipo == "portada" || s.tipo == "apertura" -> {
-                            Text(stringResource(R.string.alb_ed_portada), style = MaterialTheme.typography.titleMedium)
-                            campoCfg("ti", R.string.alb_titulo); campoCfg("su", R.string.alb_subtitulo); campoCfg("fr", if (alc.startsWith("v:")) R.string.alb_frase_viaje else R.string.alb_frase_anio)
+                    if (s == null) {
+                        Text(stringResource(R.string.cuaderno_tocapag), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        DISENOS.chunked(2).forEach { fila ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                fila.forEach { (k, n, d) ->
+                                    Opcion(dis == k, Modifier.weight(1f), { vm.ponerCfg(alc, "d", JsonPrimitive(k)); cambio() }) {
+                                        Box(Modifier.fillMaxWidth().aspectRatio(2.4f).clip(RoundedCornerShape(4.dp)).background(FONDO_DISENO[k] ?: Color.White))
+                                        Text(stringResource(n), style = MaterialTheme.typography.titleSmall); Text(stringResource(d), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                }
+                                if (fila.size == 1) Spacer(Modifier.weight(1f))
+                            }
                         }
-                        s.tipo == "carta" || s.tipo == "blanca" -> { Text(stringResource(R.string.alb_carta), style = MaterialTheme.typography.titleMedium); campoCfg("ca", R.string.alb_carta, 5); campoCfg("fi", R.string.alb_firma); campoCfg("mano", R.string.alb_mano) }
-                        s.tipo == "contra" -> campoCfg("lema", R.string.alb_lema)
+                        return@Column
+                    }
+                    Text(stringResource(R.string.alb_ed_pagina, s.i + 1), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    // Los textos se escriben en el libro, en su propia página: aquí solo se acomoda
+                    Button(onClick = { onEscribir(s.i) }) { Icon(Icons.Filled.Edit, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.cuaderno_escpag)) }
+                    when {
+                        s.r.isBlank() -> Unit
                         else -> {
                             val r = recuerdos.firstOrNull { it.id == s.r }
                             val post = if (s.r.startsWith("post:")) vm.postsDe(alc).firstOrNull { "post:${it.id}" == s.r } else null
@@ -160,11 +171,9 @@ fun EditorPaginas(vm: AlbumViewModel, alc: String, onHojear: (String) -> Unit, o
                             if (post != null) PaginasRecuerdo(vm, vm.recuerdoPost(alc, post), exfP, s.k, onCambio = { cambio() }, onAgregar = null) { x -> vm.guardarPost(alc, post, x) }
                             else if (r == null) Text(stringResource(R.string.alb_ed_otro), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             else {
-                                var t by remember(r) { mutableStateOf(r.t) }; var l by remember(r) { mutableStateOf(r.l) }; var n by remember(r) { mutableStateOf(r.n) }
-                                OutlinedTextField(t, { t = it.take(120) }, label = { Text(stringResource(R.string.alb_titulo)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                                var l by remember(r) { mutableStateOf(r.l) }
                                 OutlinedTextField(l, { l = it.take(120) }, label = { Text(stringResource(R.string.alb_ed_ubicacion)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                                OutlinedTextField(n, { n = it.take(1500) }, label = { Text(stringResource(R.string.alb_nota)) }, minLines = 2, modifier = Modifier.fillMaxWidth())
-                                if (t != r.t || l != r.l || n != r.n) Button(onClick = { vm.guardar(r.copy(t = t.trim(), l = l.trim(), n = n.trim()), r); cambio() }) { Text(stringResource(R.string.guardar)) }
+                                if (l != r.l) Button(onClick = { vm.guardar(r.copy(l = l.trim()), r); cambio() }) { Text(stringResource(R.string.guardar)) }
                                 if (r.pg.isEmpty()) {
                                     Text(stringResource(R.string.alb_combinacion), style = MaterialTheme.typography.labelLarge)
                                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { LAYOUTS.forEach { (k, nn) -> FilterChip(r.ly.ifBlank { "AUTO" } == k, { vm.guardar(r.copy(ly = k), r); cambio() }, { Text(stringResource(nn)) }) } }
