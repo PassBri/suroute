@@ -35,7 +35,8 @@
     try { await cargar(); } catch { toast("No se pudo abrir el cuaderno. Revisa tu conexión e inténtalo de nuevo."); return; }
     if (libro) return;
     libro = CuadernoSR.abrir({
-      datos: datos(), idioma: "es", noche: oscuro(),
+      datos: datos(), idioma: "es", noche: oscuro(), letra: respuesta("cuaderno#letra"),
+      alLetra: k => { responder("cuaderno", "cuaderno#letra", k); },
       foto: async r => (await Album.urlsDe([r]))[0],
       alGuardar: (f, o) => { Store.cambiar("agenda", f, { victorias: o.v, aprendizaje: o.a, gratitud: o.g }, BASES.agenda(f)); },
       alFoto: f => { ACC.albNuevo(null, f); document.getElementById("dlgAlb")?.addEventListener("close", () => setTimeout(() => libro?.datos(datos()), 0)); },

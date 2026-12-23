@@ -16,13 +16,15 @@ struct MiCuadernoVista: View {
         let _ = a.version
         ZStack {
             (esquema == .dark ? Color(red: 0.078, green: 0.098, blue: 0.114) : Color(red: 0.827, green: 0.851, blue: 0.851)).ignoresSafeArea()
-            MiCuadernoWeb(datos: MiCuaderno.datos(a), noche: esquema == .dark) { o in
+            MiCuadernoWeb(datos: MiCuaderno.datos(a), noche: esquema == .dark, letra: a.respuesta("cuaderno#letra")) { o in
                 func s(_ k: String) -> String { o[k] as? String ?? "" }
                 switch s("que") {
                 case "guardar":
                     guard Fecha.de(s("f")) != nil else { return }
                     a.cambiar("agenda", s("f"), base: ["fecha": .texto(s("f")), "horario": .texto("{}")],
                               ["victorias": .texto(s("v")), "aprendizaje": .texto(s("a")), "gratitud": .texto(s("g"))])
+                // Una respuesta («cuaderno#letra»), así la letra es la misma en la web y en los teléfonos
+                case "letra": a.responder("cuaderno", "cuaderno#letra", s("v"))
                 case "nueva": nuevo = .nuevo(s("f").isEmpty ? Fecha.iso() : s("f"))
                 case "imprimir":
                     preparando = true
@@ -109,6 +111,7 @@ private final class PdfCuaderno: NSObject, WKNavigationDelegate {
 private struct MiCuadernoWeb: UIViewRepresentable {
     let datos: [String: Any]
     let noche: Bool
+    let letra: String
     let alMensaje: ([String: Any]) -> Void
     func makeCoordinator() -> Coord { Coord(self) }
     func makeUIView(context: Context) -> WKWebView {
@@ -141,7 +144,7 @@ private struct MiCuadernoWeb: UIViewRepresentable {
         }
         func webView(_ w: WKWebView, didFinish navigation: WKNavigation!) {
             firma = firmaDe(padre.datos)
-            let d: [String: Any] = ["datos": padre.datos, "idioma": Locale.current.language.languageCode?.identifier ?? "es", "noche": padre.noche]
+            let d: [String: Any] = ["datos": padre.datos, "idioma": Locale.current.language.languageCode?.identifier ?? "es", "noche": padre.noche, "letra": padre.letra]
             w.callAsyncJavaScript("CuadernoSR.app(d)", arguments: ["d": d], in: nil, in: .page, completionHandler: nil)
         }
         func userContentController(_ u: WKUserContentController, didReceive m: WKScriptMessage) {

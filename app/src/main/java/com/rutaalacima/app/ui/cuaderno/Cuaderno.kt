@@ -57,6 +57,7 @@ import com.rutaalacima.app.ui.album.Recuerdo
 import com.rutaalacima.app.ui.album.recuerdoNuevo
 import com.rutaalacima.app.ui.components.rutaViewModel
 import java.time.LocalDate
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -96,6 +97,9 @@ class CuadernoViewModel(private val c: AppContainer) : ViewModel() {
         }
     }
     private fun recuerdosJson(l: List<Recuerdo>) = JsonArray(l.map { r -> JsonObject(Json.parseToJsonElement(r.json()).jsonObject + ("id" to JsonPrimitive(r.id))) })
+    /** El tipo de letra elegido: una respuesta («cuaderno#letra»), así es el mismo en la web y en los teléfonos. */
+    suspend fun letra(): String = c.respuestas.observar("cuaderno").first()["cuaderno#letra"].orEmpty()
+    fun guardarLetra(k: String) = viewModelScope.launch { c.respuestas.guardar("cuaderno", "cuaderno#letra", k) }
     fun guardar(fecha: String, victorias: String, aprendizaje: String, gratitud: String) = viewModelScope.launch {
         val f = runCatching { LocalDate.parse(fecha) }.getOrNull() ?: return@launch
         c.agenda.guardar(c.agenda.dia(f).copy(victorias = victorias, aprendizaje = aprendizaje, gratitud = gratitud))
@@ -125,8 +129,9 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit) {
         val d = vm.datos(recuerdos)
         if (abierto) w.evaluateJavascript("window.CUADERNO&&CUADERNO.datos($d)", null)
         else {
+            val letra = vm.letra()
             abierto = true
-            w.evaluateJavascript("CuadernoSR.app(${buildJsonObject { put("datos", d); put("idioma", idioma); put("noche", noche) }})", null)
+            w.evaluateJavascript("CuadernoSR.app(${buildJsonObject { put("datos", d); put("idioma", idioma); put("noche", noche); put("letra", letra) }})", null)
         }
     }
     Box(Modifier.fillMaxSize().background(if (noche) Color(0xFF14191D) else Color(0xFFD3D9D9)).systemBarsPadding().imePadding()) {
@@ -145,6 +150,7 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit) {
                                     evaluateJavascript("window.CUADERNO&&CUADERNO.foto(${JsonPrimitive(s("r"))},${JsonPrimitive(u)})", null)
                                 }
                                 "guardar" -> vm.guardar(s("f"), s("v"), s("a"), s("g"))
+                                "letra" -> vm.guardarLetra(s("v"))
                                 "nueva" -> nuevo = recuerdoNuevo(runCatching { LocalDate.parse(s("f")) }.getOrDefault(LocalDate.now()))
                                 "imprimir" -> ImpresoraCuaderno.imprimir(cx, s("h"), s("n"))
                                 "album" -> armar(s("f"))

@@ -33,7 +33,7 @@
 .pg-pie button + button { margin-inline-start: 1.1em; } .pg-pie svg { width: 1.35em; height: 1.35em; }
 
 /* Lo escrito a mano */
-.mano { font-family: var(--mano); color: var(--tinta); font-size: calc(var(--u) * 6.1); line-height: calc(var(--u) * 7.6); white-space: pre-wrap; overflow-wrap: anywhere; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--l, 4); padding-inline: .12em; margin: 0; flex: none; }
+.mano { font-family: var(--mano); color: var(--tinta); font-size: calc(var(--u) * 6.1 * var(--fm, 1)); line-height: calc(var(--u) * 7.6); white-space: pre-wrap; overflow-wrap: anywhere; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--l, 4); padding-inline: .12em; margin: 0; flex: none; }
 .cu:lang(zh) .mano, .cu:lang(ja) .mano, .cu:lang(ko) .mano, .cu:lang(ar) .mano, .cu:lang(hi) .mano, .cu:lang(ru) .mano { font-size: calc(var(--u) * 4.8); }
 .rayas { flex: 1; min-height: 0; overflow: hidden; background: repeating-linear-gradient(transparent 0 calc(var(--u) * 7.6 - 1px), var(--raya) calc(var(--u) * 7.6 - 1px) calc(var(--u) * 7.6)); }
 .rayas h4 { margin: 0; height: calc(var(--u) * 7.6); padding-top: calc(var(--u) * 2.4); font-weight: 400; font-size: max(calc(var(--u) * 3), 11px); line-height: 1.3; color: var(--burdeos); }
@@ -113,7 +113,7 @@ html[dir=rtl] .cu-pie { direction: ltr; }
 .cu-nota { width: min(480px, 100%); max-height: 100%; overflow: auto; background: var(--papel) url(papel.webp) 0 0 / 480px; padding: 24px 26px 18px; border-radius: 4px; box-shadow: 0 20px 60px rgba(0,0,0,.42); }
 .cu-nota h2 { margin: 0 0 4px; font-weight: 400; font-size: 23px; line-height: 1.2; color: var(--burdeos); } .cu-nota p { margin: 0 0 14px; font-size: 14px; color: var(--suave); }
 .cu-nota label { display: block; margin-top: 12px; font-size: 14px; color: var(--burdeos); }
-.cu-nota textarea { display: block; width: 100%; border: 0; border-bottom: 1px solid var(--oro); border-radius: 0; background: none; resize: none; font: 25px/32px var(--mano); color: var(--tinta); padding: 2px; outline: none; user-select: text; -webkit-user-select: text; } .cu-nota textarea:focus { border-bottom: 2px solid var(--burdeos); margin-bottom: -1px; }
+.cu-nota textarea { display: block; width: 100%; border: 0; border-bottom: 1px solid var(--oro); border-radius: 0; background: none; resize: none; font: calc(25px * var(--fm, 1))/32px var(--mano); color: var(--tinta); padding: 2px; outline: none; user-select: text; -webkit-user-select: text; } .cu-nota textarea:focus { border-bottom: 2px solid var(--burdeos); margin-bottom: -1px; }
 .cu-nota div { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; } .cu-nota div button { height: 44px; padding: 0 18px; border-radius: 22px; font-size: 15px; color: var(--burdeos); } .cu-nota div .ok { background: var(--burdeos); color: #FBF3E6; }
 .cu-gran { max-width: min(900px, 94vw); max-height: 100%; background: #FFFDF8; padding: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.5); margin: 0; } .cu-gran img { display: block; max-width: 100%; max-height: 74vh; margin: auto; } .cu-gran figcaption { text-align: center; padding: 10px 6px 2px; color: var(--suave); font-size: 14px; } .cu-gran .mano { font-size: 25px; line-height: 32px; --l: 4; }
 .cu .cu-nota .mano, .cu .cu-nota textarea { overflow: auto; }
@@ -123,3 +123,12 @@ html[dir=rtl] .cu-pie { direction: ltr; }
 .cu-nota select { display: block; width: 100%; height: 44px; margin-top: 4px; padding: 0 10px; border: 1px solid var(--oro); border-radius: 8px; background: transparent; color: var(--tinta); font: 16px var(--letra); }
 .cu-nota fieldset { border: 0; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); } .cu-nota .op { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; font-size: 15px; color: var(--impreso); } .cu-nota .op input { width: 20px; height: 20px; accent-color: var(--burdeos); flex: none; margin: 0; }
 .cu-nota .err { color: var(--burdeos); margin: 8px 0 0; } .cu-nota .err:empty { display: none; } .cu-nota .ok:disabled { opacity: .6; }
+/* El tipo de letra de lo escrito: lo elige cada persona y vale en la pantalla y en lo impreso */
+@font-face { font-family: "Cursiva SR"; src: url(cursiva.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Clara SR"; src: url(clara.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Lapiz SR"; src: url(lapiz.woff2) format("woff2"); font-display: swap; }
+.l-pluma { --mano: "Pluma SR", "Segoe Print", cursive; --fm: 1; } .l-cursiva { --mano: "Cursiva SR", "Segoe Print", cursive; --fm: .72; } .l-clara { --mano: "Clara SR", "Segoe Print", cursive; --fm: .84; }
+.l-lapiz { --mano: "Lapiz SR", "Segoe Print", cursive; --fm: 1.12; } .l-imprenta { --mano: "Titulo SR", "Roboto Serif", Georgia, serif; --fm: .7; }
+.cu .cu-aa { inset-inline-end: 108px; font-size: 19px; } .cerrado ~ .cu-aa { visibility: hidden; }
+.cu-nota .lt { display: flex; align-items: center; gap: 12px; min-height: 52px; margin: 0; border-bottom: 1px solid var(--raya); cursor: pointer; } .cu-nota .lt input { width: 20px; height: 20px; accent-color: var(--burdeos); margin: 0; flex: none; }
+.cu-nota .lt span { flex: none; width: 84px; font-size: 14px; color: var(--suave); } .cu-nota .lt b { font: 400 calc(26px * var(--fm))/1.3 var(--mano); color: var(--tinta); overflow: hidden; white-space: nowrap; }
