@@ -396,9 +396,23 @@
       <h3>Mañana · tus 3 cumbres</h3>${tops(topM, false)}</div>
     </section>`;
   }
-  function mesInf(a, m) {
+  /** Los totales de Ascenso financiero de un periodo, si se pueden ver y hay algo registrado. */
+  const dineroDe = pref => { const t = !finOculto() && typeof totalesDe === "function" ? totalesDe(pref) : null; return t && t.n ? t : null; };
+  /** El dinero no sale en el informe del mes ni del año si la persona no lo pide: sin dinero registrado, ni se pregunta. */
+  function conDinero(pref, armar) {
+    if (!dineroDe(pref)) return armar(false);
+    document.getElementById("dlgInf")?.remove();
+    const d = document.createElement("dialog"); d.id = "dlgInf"; d.className = "dlg-inf";
+    d.innerHTML = `<form method="dialog"><h3>Descargar informe</h3><p class="suave">Tus finanzas no salen, a menos que lo marques.</p>
+      <label style="display:flex;align-items:center;gap:10px;min-height:48px"><input type="checkbox" name="dinero" style="width:20px;height:20px;accent-color:var(--burdeos)"> Incluir los totales de Ascenso financiero</label>
+      <div class="botones"><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn lleno" value="ok" type="submit">${ic("descargar")} Descargar</button></div></form>`;
+    document.body.append(d); d.showModal();
+    d.querySelector("form").addEventListener("submit", e => { if (e.submitter?.value === "ok") armar(d.querySelector("[name=dinero]").checked); });
+    d.addEventListener("close", () => d.remove());
+  }
+  function mesInf(a, m, dinero) {
     const e = evalMes(a, m), b = Store.get("mes", ymDe(a, m)) || {};
-    const t = !finOculto() && typeof totalesDe === "function" ? totalesDe(ymDe(a, m) + "-") : null;
+    const t = dinero ? dineroDe(ymDe(a, m) + "-") : null;
     return `<div class="kpis"><div><span>Puntaje</span><b>${pctN(e.puntaje)}</b></div><div><span>Metas</span><b>${pctN(e.pMetas)}</b></div><div><span>Hábitos</span><b>${pctN(e.pHab)}</b></div><div><span>Bienestar</span><b>${pctN(e.pBien)}</b></div></div>
       <h2>Cumplimiento de metas</h2>${e.metas.length ? `<table><tr><th>Meta</th><th>Fase</th><th></th><th class="n">Avance</th><th class="n">Días</th><th class="n">Sub-metas ganadas</th></tr>${e.metas.map(x => `<tr><td>${esc(x.anual?.titulo || x.mm.texto)}</td><td>${x.anual && window.TVT ? TVT.chipInforme(TVT.estado("meta:" + x.anual.id, TVT.evMeta(x.anual))) : ""}</td><td>${barraInf(x.p)}</td><td class="n">${pctN(x.p)}</td><td class="n">${x.dias}</td><td class="n">${x.pasos.total ? `${x.pasos.ganadas} de ${x.pasos.total}` : "—"}</td></tr>`).join("")}</table>` : `<p class="vacio">Sin metas elegidas este mes.</p>`}
       <h2>Hábitos por eje</h2><table>${EJES.map(([c, n]) => { const x = e.hab.porEje[c]; return x?.de ? `<tr><td>${n}</td><td>${barraInf(x.si / x.de)}</td><td class="n">${pctN(x.si / x.de)}</td></tr>` : ""; }).join("")}</table>
@@ -415,8 +429,8 @@
     return `<h2>Fases del viaje</h2><p style="margin:0 0 6px;font-size:12.5px;color:#5A666B">La fase dice en qué momento del viaje está cada cosa; el avance (%) dice cuánto lleva. Son indicadores distintos.</p>
       ${TVT.informeAnio(a)}${ms.length ? `<table><tr><th>Proyecto (meta del año)</th><th>Fase</th><th>Lo que sigue</th></tr>${filas}</table>` : ""}`;
   }
-  function anioInf(a) {
-    const e = evalAnio(a), b = Store.get("balance", String(a)) || {}, t = !finOculto() && typeof totalesDe === "function" ? totalesDe(`${a}-`) : null;
+  function anioInf(a, dinero) {
+    const e = evalAnio(a), b = Store.get("balance", String(a)) || {}, t = dinero ? dineroDe(`${a}-`) : null;
     return `<div class="kpis"><div><span>Puntaje</span><b>${pctN(e.puntaje)}</b></div><div><span>Metas del año</span><b>${pctN(e.pMetas)}</b></div><div><span>Hábitos</span><b>${pctN(e.pHab)}</b></div><div><span>Bienestar</span><b>${pctN(e.pBien)}</b></div></div>
       <h2>Mes a mes</h2><table><tr><th>Mes</th><th></th><th class="n">Puntaje</th><th class="n">Metas</th><th class="n">Hábitos</th><th class="n">Bienestar</th></tr>${e.meses.map((x, i) => x ? `<tr><td>${mayus(MESES[i])}</td><td>${barraInf(x.puntaje)}</td><td class="n">${pctN(x.puntaje)}</td><td class="n">${pctN(x.pMetas)}</td><td class="n">${pctN(x.pHab)}</td><td class="n">${pctN(x.pBien)}</td></tr>` : "").join("")}</table>
       ${fasesAnioInf(a)}
@@ -428,8 +442,8 @@
   }
   ACC.informeRuta = (_, arg) => {
     const [t, v] = String(arg).split(":");
-    if (t === "a") return abrirInforme(docInf(`Informe de ${v}`, "Tu año en Ruta a la Cima", anioInf(Number(v))), `informe-${v}`);
-    if (t === "m") { const [a, m] = v.split("-").map(Number); return abrirInforme(docInf(`Informe de ${MESES[m - 1]} ${a}`, "Tu mes en Ruta a la Cima", mesInf(a, m) + `<h2>Día a día</h2>` + fechasHasta(a, m).map(diaInf).join("")), `informe-${v}`); }
+    if (t === "a") return conDinero(`${v}-`, din => abrirInforme(docInf(`Informe de ${v}`, "Tu año en Ruta a la Cima", anioInf(Number(v), din)), `informe-${v}`));
+    if (t === "m") { const [a, m] = v.split("-").map(Number); return conDinero(`${v}-`, din => abrirInforme(docInf(`Informe de ${MESES[m - 1]} ${a}`, "Tu mes en Ruta a la Cima", mesInf(a, m, din) + `<h2>Día a día</h2>` + fechasHasta(a, m).map(diaInf).join("")), `informe-${v}`)); }
     // Días: uno solo o un rango (se elige en un cuadro pequeño)
     dialogoDias(v || iso(hoyFecha()));
   };

@@ -52,6 +52,10 @@ struct MiCuadernoVista: View {
                 case "imprimir":
                     preparando = true
                     Task { pdf = await PdfCuaderno.crear(s("h"), nombre: s("n")); preparando = false }
+                // El informe de la Brújula de ese año (o de la general), el mismo que se descarga desde la Brújula
+                case "informe":
+                    preparando = true
+                    Task { pdf = await InformeBrujula.pdf(a, anio: Int(s("f")), resumen: !s("r").isEmpty); preparando = false }
                 case "album": armar = s("f")
                 case "paginas": paginas = s("f")
                 case "editar":

@@ -165,7 +165,7 @@ struct LibroVista: View {
                     .font(Tema.serif(.body))
             }
             Section {
-                Button { pdf = LibroCumbres.pdf(a, anio: anio) } label: { Label(L("lb_pdf"), systemImage: "doc.richtext") }
+                Button { pdf = LibroCumbres.pdf(a, anio: anio) } label: { Label(L("lb_pdf"), systemImage: "arrow.down.circle") }
                 if let pdf { ShareLink(item: pdf) { Label(L("lb_pdf_ok"), systemImage: "square.and.arrow.up") } }
             }
         }

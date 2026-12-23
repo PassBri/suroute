@@ -80,6 +80,8 @@
         if (fotos.length) { await responder("album", "alb#" + nuevoId(), JSON.stringify({ c: Date.now(), f, fotos })); libro?.datos(datos()); }
         toast(fotos.length === archivos.length ? "Foto guardada en tu álbum. Solo tú la ves." : "Alguna imagen no se pudo leer. Prueba con una foto JPG o PNG.");
       },
+      // El mismo informe de la Brújula (la de ese año, o la general), sin salir del cuaderno
+      alInforme: async (a, r) => { const antes = estado.brujulaAnio; estado.brujulaAnio = a ? Number(a) : null; try { await ACC.informeBrujula(null, r ? "resumen" : ""); } finally { estado.brujulaAnio = antes; } },
       alBrujula: a => { libro?.cerrar(); ACC.abrirBrujulaAnio(null, a); },
       alAlbum: a => { libro?.cerrar(); ir("ruta", "album:" + a); },
       alCerrar: () => { libro = null; pintarDetalle(); },

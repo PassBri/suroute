@@ -82,8 +82,8 @@ struct BrujulaVista: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     // El informe completo o el resumen ejecutivo (dos páginas: el resumen y la Brújula 9×9)
                     Menu {
-                        Button { armando = true; Task { pdf = await InformeBrujula.pdf(a, anio: anio); armando = false } } label: { Label(L("ib_boton"), systemImage: "doc.richtext") }
-                        Button { armando = true; Task { pdf = await InformeBrujula.pdf(a, anio: anio, resumen: true); armando = false } } label: { Label(L("ib_resumen"), systemImage: "doc.text") }
+                        Button { armando = true; Task { pdf = await InformeBrujula.pdf(a, anio: anio); armando = false } } label: { Label(L("ib_boton"), systemImage: "arrow.down.circle") }
+                        Button { armando = true; Task { pdf = await InformeBrujula.pdf(a, anio: anio, resumen: true); armando = false } } label: { Label(L("ib_resumen"), systemImage: "arrow.down.circle") }
                     } label: { if armando { ProgressView() } else { Image(systemName: "arrow.down.circle") } }
                     .disabled(armando)
                     .accessibilityLabel(TapasInforme.grupo("bru", "descargar"))

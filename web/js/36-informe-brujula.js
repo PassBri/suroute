@@ -414,6 +414,16 @@ async function informeBrujula({ resumen = false } = {}) {
       firma: "Nos vemos en la cumbre." })}
     </div></body></html>`;
 }
+/** Descargar desde el riel: una sola flecha y, al tocarla, cuál de los dos. */
+ACC.brujulaBajar = () => {
+  document.getElementById("dlgInf")?.remove();
+  const d = document.createElement("dialog"); d.id = "dlgInf"; d.className = "dlg-inf";
+  d.innerHTML = `<form method="dialog"><h3>Descargar la Brújula</h3><p class="suave">El informe trae tu cumbre, los campamentos y las firmas. El resumen son dos páginas.</p>
+    <div class="botones"><button class="btn" value="cancelar" type="submit">Cancelar</button><button class="btn tonal" value="resumen" type="submit">${ic("descargar")} Resumen ejecutivo</button><button class="btn lleno" value="ok" type="submit">${ic("descargar")} Informe completo</button></div></form>`;
+  document.body.append(d); d.showModal();
+  d.querySelector("form").addEventListener("submit", e => { const v = e.submitter?.value; if (v === "ok" || v === "resumen") ACC.informeBrujula(null, v); });
+  d.addEventListener("close", () => d.remove());
+};
 ACC.informeBrujula = async (el, arg) => {
   const w = window.open("", "_blank");
   if (el) el.disabled = true;

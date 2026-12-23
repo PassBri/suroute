@@ -1,5 +1,6 @@
 package com.rutaalacima.app.ui.ruta
 
+import androidx.compose.material.icons.filled.Download
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -237,7 +238,10 @@ fun HistoriaRecuerdos(anio: Int, fotos: List<Post>, cumbre: String, metas: List<
                                 if (Build.VERSION.SDK_INT < 29 && ContextCompat.checkSelfPermission(contexto, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)
                                     permisoGaleria.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
                                 else preparar(null)
-                            }, enabled = !ocupado) { Text(stringResource(R.string.rec_descargar), color = Color.White) }
+                            }, enabled = !ocupado) {
+                                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Download, null, Modifier.padding(end = 6.dp).size(18.dp), tint = Color.White)
+                                Text(stringResource(R.string.rec_descargar), color = Color.White)
+                            }
                             TextButton(onClick = { indice = 0 }) { Text(stringResource(R.string.rec_repetir), color = Color.White) }
                         }
                         if (audiencia) {
