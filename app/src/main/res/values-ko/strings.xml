@@ -4924,10 +4924,7 @@
     <string name="rc_otras">기타</string>
     <string name="rc_sin_gastos">지출 없음</string>
     <string name="cuaderno_titulo">나의 노트</string>
-    <string name="cuaderno_edpag">디자인과 페이지</string>
     <string name="cuaderno_editalb">내 앨범 열어 편집</string>
     <string name="cuaderno_editalbd">책 안에서 글을 쓰고 표지, 사진, 글씨체, 디자인을 바꿉니다.</string>
-    <string name="cuaderno_escpag">이 페이지에 쓰기</string>
-    <string name="cuaderno_tocapag">형식과 디자인을 고르고, 페이지를 눌러 사진을 배치하세요.</string>
     <string name="cuaderno_sub">하루, 한 달, 한 해와 앨범을 넘겨 보세요</string>
 </resources>

@@ -670,8 +670,8 @@
     };
   };
 
-  /* ---------- Vista previa y edición: todas las páginas a la vista; tocar una abre sus textos, su ubicación y su diseño ---------- */
-  const ED = { alc: "", sel: null };
+  /* ---------- Guardar lo que se edita ---------- */
+  const ED = { alc: "" };
   /** Guarda un campo de un recuerdo (alb#id) sin abrir el formulario */
   function ponerRecuerdo(id, cambio) {
     const r = recuerdos().find(x => x.id === id); if (!r) return;
@@ -697,211 +697,32 @@
       out.edp = edp;
       out.pfa = { ...(c.pfa || {}), [id]: cambio.fotos.filter(f => !urls.includes(f.r)).map(f => ({ r: f.r, w: f.w, h: f.h })) };
     }
-    guardarCfg(ED.alc, out);
+    return guardarCfg(ED.alc, out);
   }
-  /* ---------- Las páginas de un recuerdo, armadas a mano: diseño de cada página, qué fotos lleva, en qué orden y de qué tamaño ---------- */
-  const DIS_PAG = [["UNA", "Una foto", 1], ["VERTICAL", "Una alta", 1], ["COMPLETA", "Página completa", 1], ["MARCO", "Con marco", 1], ["DOS", "Dos fotos", 2], ["TRES", "Tres fotos", 3], ["CUATRO", "Cuatro fotos", 4], ["SEIS", "Seis fotos", 6]];
-  const cupoDe = ly => (DIS_PAG.find(x => x[0] === ly) || DIS_PAG[0])[2];
-  /** El dibujo de cada diseño (cuadritos), para elegirlo de un vistazo. */
-  const MINI = { UNA: [[0, 0, 24, 15]], VERTICAL: [[0, 0, 14, 24]], COMPLETA: [[0, 0, 24, 24]], MARCO: [[4, 3, 16, 14]], DOS: [[0, 0, 24, 13], [13, 15, 11, 9]],
-    TRES: [[2, 6, 20, 9], [2, 16, 9.5, 7], [12.5, 16, 9.5, 7]], CUATRO: [[2, 6, 9.5, 8], [12.5, 6, 9.5, 8], [2, 15.5, 9.5, 8], [12.5, 15.5, 9.5, 8]],
-    SEIS: [[2, 3, 9.5, 6], [12.5, 3, 9.5, 6], [2, 10, 9.5, 6], [12.5, 10, 9.5, 6], [2, 17, 9.5, 6], [12.5, 17, 9.5, 6]] };
-  const mini = ly => `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="2" class="mp"/>${MINI[ly].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1"/>`).join("")}</svg>`;
-  /** Las páginas como están ahora: las armadas a mano o, si no, una propuesta a partir de cómo las arma el álbum solo. */
-  function paginasDe(r, exf = new Set()) {
-    const fs = (r.fotos || []).filter(f => !exf.has(f.r)).map(f => f.r);
-    if (r.pg?.length) return r.pg.map(p => ({ ...extrasPag(p), ly: p.ly || "UNA", f: (p.f || []).filter(k => fs.includes(k)), t: p.t || 100 }));
-    const una = { COMPLETA: "COMPLETA", UNA: "UNA", MARCO: "MARCO", LADO: "VERTICAL" }[r.ly];
-    if (una) return fs.map(k => ({ ly: una, f: [k], t: 100 }));
-    const out = []; for (let i = 0; i < fs.length; i += 4) { const g = fs.slice(i, i + 4); out.push({ ly: ["UNA", "DOS", "TRES", "CUATRO"][g.length - 1], f: g, t: 100 }); }
-    return out.length ? out : [{ ly: "UNA", f: [], t: 100 }];
+  /* ---------- Lo que se cambia desde el libro (87-cuaderno.js): es el único editor del Álbum ---------- */
+  /** Cómo van las páginas de un recuerdo o de una publicación: pg (vacío: el álbum las arma solo) y dz, su diseño propio. */
+  function acomodar(alc, id, o) {
+    ED.alc = alc; const x = {}; if (o.pg) { x.pg = o.pg.length ? o.pg : ""; if (!String(id).startsWith("post:")) x.ly = ""; } if ("dz" in o) x.dz = o.dz;
+    return ponerFuente(id, x);
   }
-  /** Lo que una página lleva además de sus fotos: fondo, estilo de las fotos, inclinadas, texto y adorno (igual que las apps). */
-  const extrasPag = p => { const o = {}; ["fo", "es", "tx", "ad"].forEach(k => { if (p[k]) o[k] = p[k]; }); if (p.in) o.in = 1; return o; };
-  const FONDOS_PAG = [["", "Del álbum", "var(--hoja)"], ["blanco", "Blanco", "#FFFFFF"], ["crema", "Crema", "#F6EEDC"], ["kraft", "Kraft", "#CDB38E"], ["salvia", "Salvia", "#DCE3D3"], ["cielo", "Cielo", "#DCE7EE"], ["rosa", "Rosa", "#F4E1DC"], ["noche", "Noche", "#22201E"], ["lacre", "Lacre", "#7A2A1C"]];
-  const ESTILOS_PAG = [["", "Del álbum"], ["borde", "Borde blanco"], ["polaroid", "Polaroid"], ["redonda", "Redondeadas"], ["sombra", "Con sombra"], ["esquinas", "Esquineros"], ["cinta", "Con cinta"]];
-  const ADORNOS_PAG = [["", "Ninguno"], ["sello", "Sello"], ["montana", "Montaña"], ["brujula", "Brújula"], ["ramita", "Ramita"], ["sol", "Sol"], ["corazon", "Corazón"]];
-  function extrasPanel(p, pi) {
-    const abierto = ED.pbAbierto === pi;
-    return `<details class="pb-extra"${abierto ? " open" : ""} data-pb-det="${pi}"><summary>${ic("editar")} Fondo, estilo, texto y adorno</summary>
-      <p class="pb-et">Fondo</p><div class="pb-fondos" role="radiogroup" aria-label="Fondo de la página ${pi + 1}">${FONDOS_PAG.map(([k, n, c]) => `<button type="button" role="radio" aria-checked="${(p.fo || "") === k}" data-pb="fo" data-arg="${pi}|${k}" title="${n}" aria-label="${n}"><i style="background:${c}"></i></button>`).join("")}</div>
-      <p class="pb-et">Estilo de las fotos</p><div class="pb-chips" role="radiogroup" aria-label="Estilo de las fotos">${ESTILOS_PAG.map(([k, n]) => `<button type="button" role="radio" aria-checked="${(p.es || "") === k}" data-pb="es" data-arg="${pi}|${k}">${n}</button>`).join("")}</div>
-      <label class="pb-inc"><input type="checkbox" data-pb-in="${pi}"${p.in ? " checked" : ""}> Fotos inclinadas, como pegadas a mano</label>
-      <label class="pb-texto"><span>Texto de la página</span><input data-pb-tx="${pi}" maxlength="160" value="${esc(p.tx || "")}" placeholder="Una frase para esta página"></label>
-      <p class="pb-et">Adorno</p><div class="pb-adornos" role="radiogroup" aria-label="Adorno de la página">${ADORNOS_PAG.map(([k, n]) => `<button type="button" role="radio" aria-checked="${(p.ad || "") === k}" data-pb="ad" data-arg="${pi}|${k}" title="${n}" aria-label="${n}">${k && window.AlbumSR?.adornos?.[k] ? `<span class="alb-adorno-mini">${AlbumSR.adornos[k]}</span>` : `<span>${n}</span>`}</button>`).join("")}</div>
-      <button type="button" class="btn mini" data-pb="todas" data-arg="${pi}">${ic("copiar")} Usar este fondo y estilo en todas</button>
-    </details>`;
+  /** Recortar y ajustar una foto, encima del libro. */
+  function encuadrar(alc, id, k, listo) {
+    ED.alc = alc; const r = fuente(id, alc), i = (r?.fotos || []).findIndex(f => f.r === k); if (i < 0) return;
+    encuadre(r.fotos[i], async x => { const fotos = r.fotos.slice(); fotos[i] = x; await ponerFuente(id, { fotos }); toast("Foto editada"); listo?.(); });
   }
-  function paginasPanel(r, exf) {
-    const ps = paginasDe(r, exf), puestas = new Set(ps.flatMap(p => p.f)), sueltas = (r.fotos || []).filter(f => !exf.has(f.r) && !puestas.has(f.r));
-    const k = ED.sel?.r === r.id ? ED.sel.k ?? null : null;
-    const foto = (ruta, j, pi, p) => `<div class="pb-ft"><img data-alb-ruta="${esc(ruta)}" alt="">
-        <div class="pb-ft-acc">
-          <button type="button" data-pb="izq" data-arg="${pi}|${j}" ${j ? "" : "disabled"} aria-label="Mover antes">${ic("izquierda")}</button>
-          <button type="button" data-pb="der" data-arg="${pi}|${j}" ${j < p.f.length - 1 ? "" : "disabled"} aria-label="Mover después">${ic("derecha")}</button>
-          <button type="button" data-pb="arr" data-arg="${pi}|${j}" ${pi ? "" : "disabled"} aria-label="Pasar a la página anterior">${ic("arriba")}</button>
-          <button type="button" data-pb="aba" data-arg="${pi}|${j}" aria-label="Pasar a la página siguiente">${ic("abajo")}</button>
-          <button type="button" data-ed-enc="${esc(ruta)}" aria-label="Recortar y ajustar">${ic("editar")}</button>
-          <button type="button" data-pb="fuera" data-arg="${pi}|${j}" aria-label="Quitar de la página">${ic("cerrar")}</button>
-        </div></div>`;
-    return `<p class="alb-sub">${r.post ? "Páginas de esta publicación" : "Páginas de este recuerdo"}</p>
-      <p class="suave pb-ayuda">Elige el diseño de cada página, qué fotos lleva y de qué tamaño. Con las flechas mueves una foto dentro de la página o a otra; con el lápiz la recortas.</p>
-      ${(ED.hist || []).some(h => h.id === r.id) ? `<button type="button" class="btn mini pb-deshacer" data-pb="deshacer">${ic("deshacer")} Deshacer</button>` : ""}
-      <div class="pb">${ps.map((p, pi) => { const cupo = cupoDe(p.ly), sobran = p.f.length > cupo;
-        return `<section class="pb-pag${k === pi ? " sel" : ""}">
-          <header><b>Página ${pi + 1}</b><small>${p.f.length} de ${cupo} ${cupo === 1 ? "foto" : "fotos"}</small>
-            <span class="pb-pag-acc"><button type="button" data-pb="psube" data-arg="${pi}" ${pi ? "" : "disabled"} aria-label="Subir esta página">${ic("arriba")}</button><button type="button" data-pb="pbaja" data-arg="${pi}" ${pi < ps.length - 1 ? "" : "disabled"} aria-label="Bajar esta página">${ic("abajo")}</button><button type="button" data-pb="pquita" data-arg="${pi}" aria-label="Quitar esta página (sus fotos quedan sueltas)">${ic("borrar")}</button></span></header>
-          <div class="pb-dis" role="radiogroup" aria-label="Diseño de la página ${pi + 1}">${DIS_PAG.map(([ly, n]) => `<button type="button" role="radio" aria-checked="${p.ly === ly}" data-pb="ly" data-arg="${pi}|${ly}" title="${n}" aria-label="${n}">${mini(ly)}</button>`).join("")}</div>
-          <div class="pb-fts">${p.f.map((ruta, j) => foto(ruta, j, pi, p)).join("")}
-            ${p.f.length < cupo ? `<button type="button" class="pb-mas" data-pb="mas" data-arg="${pi}">${ic("mas")}<span>Agregar foto</span></button>` : ""}</div>
-          ${sobran ? `<p class="pb-aviso">Este diseño lleva ${cupo}: las demás no salen. Cambia a uno con más fotos o pásalas a otra página.</p>` : ""}
-          ${extrasPanel(p, pi)}
-          ${p.f.length ? `<label class="pb-tam"><span>Tamaño de las fotos</span><input type="range" min="60" max="100" step="5" value="${p.t}" data-pb-tam="${pi}"><output>${p.t} %</output></label>` : ""}
-        </section>`; }).join("")}</div>
-      <button type="button" class="btn mini" data-pb="pnueva">${ic("mas")} Página nueva</button>
-      ${sueltas.length ? `<p class="alb-sub">Fotos sin página · tócala para ponerla en la página ${k != null && k < ps.length ? k + 1 : ps.length}</p>
-        <div class="pb-sueltas">${sueltas.map(f => `<button type="button" data-pb="poner" data-arg="${esc(f.r)}" aria-label="Poner esta foto en una página"><img data-alb-ruta="${esc(f.r)}" alt=""></button>`).join("")}</div>` : ""}
-      ${r.pg?.length ? `<button type="button" class="btn mini pb-auto" data-pb="auto">${ic("repetir")} Que el álbum las arme solo</button>` : ""}
-      <input type="file" accept="image/*" multiple hidden data-pb-archivo>
-      ${(r.fotos || []).some(f => exf.has(f.r)) ? `<p class="alb-sub">Fotos fuera del álbum</p><div class="alb-item-fotos">${r.fotos.filter(f => exf.has(f.r)).map(f => `<button class="alb-ft fuera" data-ed-foto="${esc(f.r)}" aria-pressed="false" aria-label="Volver a meter esta foto"><img data-alb-ruta="${esc(f.r)}" alt="">${ic("ojoNo")}</button>`).join("")}</div>` : ""}`;
+  /** Agregar fotos a una página: quedan en el recuerdo (o, si es una publicación, solo en este álbum). */
+  function agregarFotos(alc, id, pi, listo) {
+    const t = Object.assign(document.createElement("input"), { type: "file", accept: "image/*", multiple: true });
+    t.onchange = async () => {
+      const nuevas = []; toast(t.files.length > 1 ? `Subiendo ${t.files.length} fotos…` : "Subiendo la foto…");
+      for (const a of t.files) try { nuevas.push(await subirFoto(a)); } catch { toast("No se pudo leer una de las fotos"); }
+      if (!nuevas.length) return;
+      ED.alc = alc; const r = fuente(id, alc); if (!r) return; const x = { fotos: [...(r.fotos || []), ...nuevas] };
+      if (r.pg?.length) { const pg = JSON.parse(JSON.stringify(r.pg)), q = pg[pi] || pg[pg.length - 1], n = (q.f = [...(q.f || []), ...nuevas.map(f => f.r)]).length; if (n > ({ DOS: 2, TRES: 3, CUATRO: 4, SEIS: 6 }[q.ly] || 1)) q.ly = ["UNA", "DOS", "TRES", "CUATRO", "SEIS"][Math.min(5, n) - 1]; x.pg = pg; }
+      await ponerFuente(id, x); toast(nuevas.length > 1 ? "Fotos agregadas" : "Foto agregada"); listo?.();
+    };
+    t.click();
   }
-  /** Cambia las páginas del recuerdo seleccionado y guarda. */
-  function cambiarPaginas(r, fn, extra = {}) {
-    const exf = new Set(cfg(ED.alc).exf || []), ps = paginasDe(r, exf).map(p => ({ ...p, f: [...p.f] }));
-    fn(ps);
-    // Las páginas vacías salen (menos la que se acaba de crear, para llenarla)
-    const limpio = ps.filter((p, i) => p.f.length || i === ps.length - 1 || ps.length === 1).map(p => ({ ly: p.ly, f: p.f, ...(p.t && p.t < 100 ? { t: p.t } : {}), ...extrasPag(p) }));
-    // Deshacer: se guarda cómo estaban las páginas antes de este cambio
-    ED.hist = [...(ED.hist || []), { id: r.id, pg: r.pg?.length ? JSON.parse(JSON.stringify(r.pg)) : "" }].slice(-30);
-    ponerFuente(r.id, { ...extra, pg: limpio });
-  }
-  function panelEditor() {
-    const alc = ED.alc, c = cfg(alc), s = ED.sel, cd = (k, ph = "", max = 120) => `<input data-ed-cfg="${k}" maxlength="${max}" value="${esc(c[k] || "")}" placeholder="${esc(ph)}">`;
-    const dis = c.d || (alc.startsWith("v:") ? "EXPEDICION" : "ANTIGUO");
-    const pie = `<p class="suave alb-ed-pie">Los cambios se guardan solos y la página se actualiza.</p>`;
-    if (!s) return `<h3>Diseño de todo el álbum</h3><p class="suave" style="margin:4px 0 12px">Elige el diseño. Para acomodar las fotos de una página, tócala.</p>
-      <div class="alb-disenos" role="radiogroup" aria-label="Diseño del álbum">${DISENOS.map(([k, n, x]) => `<button role="radio" aria-checked="${dis === k}" class="alb-dis alb-dis-${k}" data-ed-dg="${k}"><span class="alb-dis-tapa" aria-hidden="true"><i></i></span><b>${n}</b><small>${x}</small></button>`).join("")}</div>`;
-    const cab = t => `<p class="alb-ed-pag">Página ${s.i + 1}</p><h3>${t}</h3>`, escribir = `<button class="btn lleno" data-ed-escribir style="margin:10px 0 14px">${ic("editar")} Escribir en esta página</button>`;
-    // Los textos se escriben en el libro, en su propia página: aquí solo se acomoda
-    if (!s.r) return cab({ portada: "Portada", apertura: "Apertura", carta: "Carta de cierre", blanca: "Página en blanco", contra: "Contraportada", viaje: "Apertura de viaje" }[s.tipo] || "Página") + `<p class="suave">${s.tipo === "portada" ? "El título, la foto y el color de la tapa se cambian en el libro." : "Sus textos se escriben en el libro."}</p>` + escribir;
-    if (s.r.startsWith("post:")) {
-      const x = postsDe(alc).find(p => "post:" + p.id === s.r), tx = (c.txt || {})[s.r] || {};
-      const fp = fuente(s.r);
-      return cab(esc(tx.t ?? x?.metaTitulo ?? "") || "Publicación") + escribir + `<p class="suave" style="font-size:13px">Lo que cambies queda solo en este álbum; tu publicación sigue igual.</p>
-        ${fp ? paginasPanel(fp, new Set(c.exf || [])) : ""}
-        <div class="alb-ed-acc"><button class="btn mini" data-ed-quitar="${esc(s.r)}">${ic("ojoNo")} Sacar del álbum</button></div>` + pie;
-    }
-    const r = recuerdos().find(x => x.id === s.r);
-    if (!r) return cab("Aporte") + `<p class="suave">Esta página es un aporte del álbum compartido: sus textos los cambia quien lo subió.</p><button class="btn mini" data-ed-quitar="${esc(s.r)}">${ic("ojoNo")} Sacar del álbum</button>`;
-    const exf = new Set(c.exf || []), lugares = [...new Set(recuerdos().map(x => x.l).filter(Boolean))];
-    return cab(esc(r.t || OCASIONES.find(o => o[0] === r.o)?.[1] || "Recuerdo")) + escribir + `<div class="form">
-      ${campo("Ubicación", `<input data-ed-r="l" list="albEdLug" maxlength="120" value="${esc(r.l || "")}" placeholder="Barichara, Santander">`)}
-      <datalist id="albEdLug">${lugares.map(x => `<option value="${esc(x)}">`).join("")}</datalist>
-      ${r.pg?.length ? "" : campo("Cómo van las fotos", `<select data-ed-r="ly">${LAYOUTS.map(([k, n]) => `<option value="${k}" ${(r.ly || "AUTO") === k ? "selected" : ""}>${n}</option>`).join("")}</select>`)}</div>
-      ${paginasPanel(r, exf)}
-      <p class="alb-sub">Diseño de estas páginas</p>
-      <div class="alb-ed-dis" role="radiogroup" aria-label="Diseño de estas páginas"><button role="radio" aria-checked="${!r.dz}" class="alb-ed-d" data-ed-dz="">Igual que el álbum</button>${DISENOS.map(([k, n]) => `<button role="radio" aria-checked="${r.dz === k}" class="alb-ed-d alb-dis-${k}" data-ed-dz="${k}"><i aria-hidden="true"></i>${n}</button>`).join("")}</div>
-      <div class="alb-ed-acc"><button class="btn mini" data-ed-quitar="${esc(r.id)}">${ic("ojoNo")} Sacar del álbum</button><button class="btn mini" data-ed-todo="${esc(r.id)}">${ic("editar")} Más (personas, fotos, enlace)</button></div>` + pie;
-  }
-  async function pintarEditor(conservar = true) {
-    const v = document.getElementById("albEd"); if (!v) return;
-    const f = v.querySelector("iframe"), y = conservar ? f.contentWindow?.scrollY || 0 : 0, alc = ED.alc, c = cfg(alc);
-    v.querySelector(".alb-ed-lado").innerHTML = panelEditor();
-    v.querySelectorAll("[data-ed-fo]").forEach(b => b.setAttribute("aria-checked", String((c.fo || "CUADRADO") === b.dataset.edFo)));
-    const d = await datosAlbum(alc), doc = AlbumSR.documento(d, "editor");
-    v.querySelector(".alb-ed-cuenta").textContent = `${AlbumSR.paginas(d).length} páginas`;
-    f.onload = () => { try { f.contentWindow.scrollTo(0, y); if (ED.sel) f.contentWindow.elegirPagina?.(ED.sel.i); f.contentWindow.scrollTo(0, y); } catch {} };
-    f.srcdoc = doc;
-  }
-  let edTimer = 0; const edLuego = () => { clearTimeout(edTimer); edTimer = setTimeout(() => pintarEditor(), 250); };
-  ACC.albEditor = (_, alc) => {
-    ED.alc = alc; ED.sel = null;
-    document.getElementById("albEd")?.remove();
-    const v = document.createElement("dialog"); v.id = "albEd"; v.className = "alb-ed con-sel";
-    v.innerHTML = `<header class="alb-ed-cab"><button class="rb" data-ed-cerrar aria-label="Volver al libro" title="Volver al libro">${ic("izq")}</button><div class="alb-ed-tit"><b>${esc(nombreAlc(alc))}</b><span class="alb-ed-cuenta"></span></div>
-        <div class="alb-ed-herr"><div class="alb-ed-seg" role="radiogroup" aria-label="Formato">${FORMATOS.map(([k, n]) => `<button role="radio" data-ed-fo="${k}">${n}</button>`).join("")}</div>
-        <button class="btn mini" data-ed-todas>${ic("cuadricula")} Diseño del álbum</button>
-        </div></header>
-      <div class="alb-ed-cuerpo"><iframe title="Todas las páginas del álbum"></iframe><aside class="alb-ed-lado" aria-live="polite"></aside></div>`;
-    document.body.append(v); v.showModal();
-    v.addEventListener("close", () => { v.remove(); window.removeEventListener("message", oir); pintarDetalle(); });
-    const oir = e => { if (e.data?.alb !== "pagina" || e.source !== v.querySelector("iframe").contentWindow) return; ED.sel = e.data; v.querySelector(".alb-ed-lado").innerHTML = panelEditor(); v.querySelector(".alb-ed-lado").scrollTop = 0; v.classList.add("con-sel"); };
-    window.addEventListener("message", oir);
-    v.addEventListener("click", e => {
-      const t = e.target.closest("button"); if (!t) return;
-      const s = ED.sel;
-      if (t.hasAttribute("data-ed-cerrar")) v.close();
-      else if (t.hasAttribute("data-ed-todas")) { ED.sel = null; v.querySelector(".alb-ed-lado").innerHTML = panelEditor(); v.querySelector(".alb-ed-lado").scrollTop = 0; v.classList.add("con-sel"); }
-      else if (t.dataset.edDg) { guardarCfg(alc, { d: t.dataset.edDg }); pintarEditor(); }
-      else if (t.hasAttribute("data-ed-escribir")) { const i = s.i; v.close(); ACC.albPagina?.(alc, i); }
-      else if (t.dataset.edFo) { guardarCfg(alc, { fo: t.dataset.edFo }); pintarEditor(false); }
-      else if (t.dataset.edDz != null && s) { ponerRecuerdo(s.r, { dz: t.dataset.edDz }); pintarEditor(); }
-      else if (t.dataset.edFoto) { guardarCfg(alc, { exf: alternar(cfg(alc).exf || [], t.dataset.edFoto) }); pintarEditor(); }
-      else if (t.dataset.edEnc && s) { const r = fuente(s.r), i = (r?.fotos || []).findIndex(f => f.r === t.dataset.edEnc); if (i >= 0) encuadre(r.fotos[i], x => { const fotos = r.fotos.slice(); fotos[i] = x; ponerFuente(r.id, { fotos }); toast("Foto editada"); pintarEditor(); }); }
-      else if (t.dataset.pb && s) {
-        const r = fuente(s.r); if (!r) return;
-        const [a1, a2] = String(t.dataset.arg || "").split("|"), pi = Number(a1), j = Number(a2), op = t.dataset.pb;
-        if (op === "mas") { ED.pagMas = pi; v.querySelector("[data-pb-archivo]")?.click(); return; }
-        if (op === "auto") { ED.hist = [...(ED.hist || []), { id: r.id, pg: r.pg?.length ? JSON.parse(JSON.stringify(r.pg)) : "" }].slice(-30); ponerFuente(r.id, { pg: "" }); pintarEditor(); return; }
-        if (op === "deshacer") {
-          const i = (ED.hist || []).map(h => h.id).lastIndexOf(r.id); if (i < 0) return;
-          const [h] = ED.hist.splice(i, 1); ponerFuente(r.id, { pg: h.pg }); toast("Cambio deshecho"); pintarEditor(); return;
-        }
-        if (["fo", "es", "ad", "todas"].includes(op)) ED.pbAbierto = pi;
-        cambiarPaginas(r, ps => {
-          const p = ps[pi];
-          if (op === "ly") p.ly = a2;
-          else if (op === "izq" && j > 0) [p.f[j - 1], p.f[j]] = [p.f[j], p.f[j - 1]];
-          else if (op === "der" && j < p.f.length - 1) [p.f[j + 1], p.f[j]] = [p.f[j], p.f[j + 1]];
-          else if (op === "arr" && pi > 0) { const [x] = p.f.splice(j, 1); ps[pi - 1].f.push(x); }
-          else if (op === "aba") { const [x] = p.f.splice(j, 1); if (!ps[pi + 1]) ps.push({ ly: "UNA", f: [], t: 100 }); ps[pi + 1].f.unshift(x); if (ps[pi + 1].f.length > cupoDe(ps[pi + 1].ly)) ps[pi + 1].ly = ["UNA", "DOS", "TRES", "CUATRO", "SEIS", "SEIS"][Math.min(5, ps[pi + 1].f.length - 1)]; }
-          else if (op === "fuera") p.f.splice(j, 1);
-          else if (op === "psube" && pi > 0) [ps[pi - 1], ps[pi]] = [ps[pi], ps[pi - 1]];
-          else if (op === "pbaja" && pi < ps.length - 1) [ps[pi + 1], ps[pi]] = [ps[pi], ps[pi + 1]];
-          else if (op === "pquita") ps.splice(pi, 1);
-          else if (op === "pnueva") ps.push({ ly: "UNA", f: [], t: 100 });
-          else if (op === "fo" || op === "es" || op === "ad") { if (a2) p[op] = a2; else delete p[op]; }
-          else if (op === "todas") ps.forEach(q => { ["fo", "es", "in"].forEach(k => { if (p[k]) q[k] = p[k]; else delete q[k]; }); });
-          else if (op === "poner") {
-            const destino = s.k != null && s.k < ps.length ? s.k : ps.length - 1, q = ps[destino] || (ps[0] = { ly: "UNA", f: [], t: 100 });
-            q.f.push(t.dataset.arg); if (q.f.length > cupoDe(q.ly)) q.ly = ["UNA", "DOS", "TRES", "CUATRO", "SEIS", "SEIS"][Math.min(5, q.f.length - 1)];
-          }
-        });
-        v.querySelector(".alb-ed-lado").innerHTML = panelEditor(); hidratar(v.querySelector(".alb-ed-lado")); edLuego();
-      }
-      else if (t.dataset.edQuitar) { const id = t.dataset.edQuitar; guardarCfg(alc, { ex: alternar(cfg(alc).ex || [], id) }); ED.sel = null; toast("Lo sacaste del álbum", { accion: "Deshacer", alHacer: () => { guardarCfg(alc, { ex: (cfg(alc).ex || []).filter(x => x !== id) }); pintarEditor(); } }); pintarEditor(); }
-      else if (t.dataset.edTodo) { const r = recuerdos().find(x => x.id === t.dataset.edTodo); if (r) { dialogoRecuerdo(r); const mo = new MutationObserver(() => { if (!document.querySelector("dialog.dlg-alb:not(.alb-ed)")) { mo.disconnect(); pintarEditor(); } }); setTimeout(() => mo.observe(document.body, { childList: true }), 50); } }
-    });
-    v.addEventListener("input", e => { const t = e.target; if (t.dataset.pbTam != null) { const o = t.parentElement.querySelector("output"); if (o) o.textContent = t.value + " %"; } });
-    v.addEventListener("change", e => {
-      const t = e.target, s = ED.sel;
-      if (t.classList.contains("alb-ed-dis-global")) { guardarCfg(alc, { d: t.value }); pintarEditor(); return; }
-      if ((t.dataset.pbIn != null || t.dataset.pbTx != null) && s) {
-        const r = fuente(s.r); if (!r) return; const pi = Number(t.dataset.pbIn ?? t.dataset.pbTx); ED.pbAbierto = pi;
-        cambiarPaginas(r, ps => { const p = ps[pi]; if (!p) return; if (t.dataset.pbIn != null) { if (t.checked) p.in = 1; else delete p.in; } else { const v = t.value.trim().slice(0, 160); if (v) p.tx = v; else delete p.tx; } });
-        v.querySelector(".alb-ed-lado").innerHTML = panelEditor(); hidratar(v.querySelector(".alb-ed-lado")); edLuego(); return;
-      }
-      if (t.dataset.pbTam != null && s) { const r = fuente(s.r); if (r) { cambiarPaginas(r, ps => { ps[Number(t.dataset.pbTam)].t = Number(t.value); }); edLuego(); } return; }
-      if (t.hasAttribute("data-pb-archivo") && s) {
-        const r = fuente(s.r), archivos = [...(t.files || [])]; t.value = ""; if (!r || !archivos.length) return;
-        toast(archivos.length > 1 ? `Subiendo ${archivos.length} fotos…` : "Subiendo la foto…");
-        (async () => {
-          const nuevas = [];
-          for (const a of archivos) { try { nuevas.push(await subirFoto(a)); } catch { toast("No se pudo leer una de las fotos"); } }
-          if (!nuevas.length) return;
-          // Las fotos nuevas y su página van en un solo guardado
-          const actual = fuente(r.id) || r, fotos = [...(actual.fotos || []), ...nuevas], pi = ED.pagMas ?? 0;
-          cambiarPaginas({ ...actual, fotos }, ps => { const q = ps[pi] || ps[ps.length - 1]; nuevas.forEach(n => q.f.push(n.r)); if (q.f.length > cupoDe(q.ly)) q.ly = ["UNA", "DOS", "TRES", "CUATRO", "SEIS", "SEIS"][Math.min(5, q.f.length - 1)]; }, { fotos });
-          toast(nuevas.length > 1 ? "Fotos agregadas" : "Foto agregada"); pintarEditor();
-        })();
-        return;
-      }
-      if (t.dataset.edCfg) { guardarCfg(alc, { [t.dataset.edCfg]: t.value.trim() }); edLuego(); }
-      else if (t.dataset.edR && s) { const k = t.dataset.edR, val = t.value.trim(); if (k === "f" && !/^\d{4}-\d\d-\d\d$/.test(val)) return; ponerRecuerdo(s.r, { [k]: val }); edLuego(); }
-      else if (t.dataset.edPost && s) { const txt = { ...(cfg(alc).txt || {}) }, x = postsDe(alc).find(p => "post:" + p.id === s.r); txt[s.r] = { t: (txt[s.r]?.t ?? x?.metaTitulo ?? ""), n: (txt[s.r]?.n ?? x?.texto ?? ""), [t.dataset.edPost]: t.value.trim() }; guardarCfg(alc, { txt }); edLuego(); }
-    });
-    pintarEditor(false);
-  };
 
   /* ---------- Precio del álbum impreso (la tabla la llena la moderación con la cotización de la imprenta) ---------- */
   let PRECIOS = null;
@@ -1131,5 +952,5 @@
   addEventListener("paste", e => traer(e, e.clipboardData?.files));
   addEventListener("dragover", e => { if (estado.sec === "ruta" && /^album/.test(String(estado.sel || "")) && [...(e.dataTransfer?.types || [])].includes("Files")) e.preventDefault(); });
   addEventListener("drop", e => traer(e, e.dataTransfer?.files));
-  window.Album = { ponerRecuerdo, guardarCfg, recuerdos, datosAlbum, urlsDe, subirFoto, cfg, fotosPost };
+  window.Album = { acomodar, encuadrar, agregarFotos, ponerRecuerdo, guardarCfg, recuerdos, datosAlbum, urlsDe, subirFoto, cfg, fotosPost };
 })();

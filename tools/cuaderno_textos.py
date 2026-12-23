@@ -2,7 +2,7 @@
 """«Mi cuaderno» en los 12 idiomas: assets/cuaderno/textos.js (el motor) y el botón de las apps (res/values*/strings.xml).
 Cada línea: clave|es|en|pt|fr|de|it|zh|ja|ko|ar|hi|ru
 Uso: python3 tools/cuaderno_textos.py && python3 tools/ios_textos.py"""
-import json, os, re
+import html, json, os, re
 RAIZ = os.path.join(os.path.dirname(__file__), "..", "app", "src", "main")
 ID = ["es", "en", "pt", "fr", "de", "it", "zh", "ja", "ko", "ar", "hi", "ru"]
 T = """
@@ -58,7 +58,11 @@ salir|Salir|Exit|Sair|Quitter|Verlassen|Esci|退出|終了|나가기|خروج|�
 abrirb|Abrir mi Brújula|Open my Compass|Abrir minha Bússola|Ouvrir ma Boussole|Meinen Kompass öffnen|Apri la mia Bussola|打开我的指南针|コンパスを開く|내 나침반 열기|افتح بوصلتي|मेरा कम्पास खोलें|Открыть мой Компас
 cumbre|Mi cumbre|My summit|Meu cume|Mon sommet|Mein Gipfel|La mia vetta|我的顶峰|わたしの頂|나의 정상|قمتي|मेरा शिखर|Моя вершина
 sincumbre|Escribe tu cumbre|Write your summit|Escreva seu cume|Écris ton sommet|Schreib deinen Gipfel|Scrivi la tua vetta|写下你的顶峰|頂を書こう|정상을 적어 보세요|اكتب قمتك|अपना शिखर लिखें|Напиши свою вершину
-edpag|Diseño y páginas|Design and pages|Design e páginas|Design et pages|Design und Seiten|Design e pagine|设计与页面|デザインとページ|디자인과 페이지|التصميم والصفحات|डिज़ाइन और पन्ने|Дизайн и страницы
+edpag|Diseño del álbum|Album design|Design do álbum|Design de l'album|Albumdesign|Design dell'album|相册设计|アルバムのデザイン|앨범 디자인|تصميم الألبوم|एल्बम का डिज़ाइन|Дизайн альбома
+acomodar|Acomodar esta página|Arrange this page|Arrumar esta página|Disposer cette page|Diese Seite anordnen|Sistema questa pagina|排列此页|このページを整える|이 페이지 배치하기|رتّب هذه الصفحة|यह पन्ना सजाएँ|Расставить эту страницу
+pagina|Página|Page|Página|Page|Seite|Pagina|页|ページ|페이지|صفحة|पन्ना|Страница
+masdatos|Más datos|More details|Mais dados|Plus de détails|Mehr Angaben|Altri dati|更多信息|詳しい情報|자세한 정보|تفاصيل أكثر|और जानकारी|Подробнее
+a_fotos|Fotos de esta página|Photos on this page|Fotos desta página|Photos de cette page|Fotos dieser Seite|Foto di questa pagina|此页的照片|このページの写真|이 페이지의 사진|صور هذه الصفحة|इस पन्ने की फ़ोटो|Фото на этой странице
 revista|Hojear como revista|View as a magazine|Folhear como revista|Feuilleter en magazine|Als Magazin ansehen|Sfoglia come rivista|杂志模式浏览|雑誌のように見る|잡지처럼 보기|تصفّح كمجلة|पत्रिका की तरह देखें|Листать как журнал
 revistac|Revista|Magazine|Revista|Magazine|Magazin|Rivista|杂志|雑誌|잡지|مجلة|पत्रिका|Журнал
 editar|Editar|Edit|Editar|Modifier|Bearbeiten|Modifica|编辑|編集|편집|تعديل|संपादित करें|Изменить
@@ -135,18 +139,28 @@ f_res|Encabezado del resumen|Summary heading|Título do resumo|En-tête du résu
 f_lug|Título del resumen|Summary title|Nome do resumo|Titre du résumé|Titel der Übersicht|Titolo del riepilogo|摘要名称|まとめのタイトル|요약 제목|اسم الملخّص|सारांश का नाम|Название сводки
 editalb|Abrir y editar mi álbum|Open and edit my album|Abrir e editar meu álbum|Ouvrir et modifier mon album|Mein Album öffnen und bearbeiten|Apri e modifica il mio album|打开并编辑我的相册|アルバムを開いて編集|내 앨범 열어 편집|افتح ألبومي وعدّله|मेरा एल्बम खोलें और संपादित करें|Открыть и изменить альбом
 editalbd|En el libro escribes, cambias la portada, las fotos, la letra y el diseño.|In the book you write and change the cover, photos, font and design.|No livro você escreve e muda a capa, as fotos, a letra e o design.|Dans le livre, tu écris et changes la couverture, les photos, l'écriture et le design.|Im Buch schreibst du und änderst Einband, Fotos, Schrift und Design.|Nel libro scrivi e cambi copertina, foto, carattere e design.|在相册中书写并更改封面、照片、字体和设计。|本の中で書き、表紙・写真・文字・デザインを変えられます。|책 안에서 글을 쓰고 표지, 사진, 글씨체, 디자인을 바꿉니다.|في الكتاب تكتب وتغيّر الغلاف والصور والخط والتصميم.|किताब में लिखें और आवरण, फ़ोटो, लिखावट व डिज़ाइन बदलें।|В книге ты пишешь и меняешь обложку, фото, шрифт и дизайн.
-escpag|Escribir en esta página|Write on this page|Escrever nesta página|Écrire sur cette page|Auf dieser Seite schreiben|Scrivi in questa pagina|在此页书写|このページに書く|이 페이지에 쓰기|اكتب في هذه الصفحة|इस पन्ने पर लिखें|Писать на этой странице
-tocapag|Elige el formato y el diseño. Toca una página para acomodar sus fotos.|Choose the format and design. Tap a page to arrange its photos.|Escolha o formato e o design. Toque numa página para arrumar as fotos.|Choisis le format et le design. Touche une page pour disposer ses photos.|Wähle Format und Design. Tippe auf eine Seite, um ihre Fotos anzuordnen.|Scegli formato e design. Tocca una pagina per sistemare le foto.|选择版式和设计。点按页面以排列照片。|形式とデザインを選び、ページをタップして写真を並べます。|형식과 디자인을 고르고, 페이지를 눌러 사진을 배치하세요.|اختر الشكل والتصميم. المس صفحة لترتيب صورها.|आकार और डिज़ाइन चुनें। फ़ोटो सजाने के लिए पन्ने को छुएँ।|Выбери формат и дизайн. Коснись страницы, чтобы расставить фото.
 sub|Hojea tu día, tu mes, tu año y tu álbum|Leaf through your day, month, year and album|Folheie seu dia, mês, ano e álbum|Feuillette ton jour, ton mois, ton année et ton album|Blättere durch Tag, Monat, Jahr und Album|Sfoglia giorno, mese, anno e album|翻阅你的日、月、年和相册|日・月・年・アルバムをめくる|하루, 한 달, 한 해와 앨범을 넘겨 보세요|تصفّح يومك وشهرك وسنتك وألبومك|अपना दिन, महीना, साल और एल्बम पलटें|Листай свой день, месяц, год и альбом
 """
 filas = [l.split("|") for l in T.strip().splitlines()]
+# Las opciones de las páginas del Álbum ya están traducidas en la app: se toman de sus textos (res/values*/strings.xml)
+DE_LA_APP = {"formato": "alb_formato", "diseno": "alb_diseno", "fo_CUADRADO": "alb_fo_cuadrado", "fo_VERTICAL": "alb_fo_vertical", "a_comb": "alb_combinacion", "a_sobran": "alb_pg_sobran", "a_antes": "alb_pg_antes", "a_despues": "alb_pg_despues",
+    "a_arriba": "alb_pg_a_anterior", "a_abajo": "alb_pg_a_siguiente", "a_recortar": "alb_pg_recortar", "a_fuera": "alb_pg_sacar", "a_sueltas": "alb_pg_sueltas", "a_tam": "alb_pg_tamano", "a_extra": "alb_pg_extra", "a_fondo": "alb_pg_fondo",
+    "a_estilo": "alb_pg_estilo", "a_inc": "alb_pg_inclinadas", "a_texto": "alb_pg_texto", "a_adorno": "alb_pg_adorno", "a_todas": "alb_pg_todas", "a_dz": "alb_dz", "a_igual": "alb_dz_igual", "a_sube": "alb_pg_subir", "a_baja": "alb_pg_bajar",
+    "a_quita": "alb_pg_quitar", "a_auto": "alb_pg_auto", "a_fo_no": "alb_pg_del_album", "a_es_no": "alb_pg_del_album", "a_ad_no": "alb_ad_ninguno",
+    **{"d_" + k: "alb_d_" + k.lower() for k in "ANTIGUO BLANCO PASTEL EXPEDICION NAVIDAD GRADO BEBE SANTANDER".split()}, **{"a_ly_" + k: "alb_pg_" + k.lower() for k in "UNA VERTICAL COMPLETA MARCO DOS TRES CUATRO SEIS".split()},
+    **{"a_fo_" + k: "alb_fo_" + k for k in "blanco crema kraft salvia cielo rosa noche lacre".split()}, **{"a_es_" + k: "alb_es_" + k for k in "borde polaroid redonda sombra esquinas cinta".split()}, **{"a_ad_" + k: "alb_ad_" + k for k in "sello montana brujula ramita sol corazon".split()}}
+def de_la_app(clave, idi):
+    s = open(f"{RAIZ}/res/values{'' if idi == 'es' else '-' + idi}/strings.xml", encoding="utf-8").read()
+    v = re.search(rf'<string name="{clave}"[^>]*>(.*?)</string>', s, re.S).group(1)
+    return html.unescape(v).replace("\\'", "'").replace('\\"', '"').strip('"')
+filas += [[k] + [de_la_app(v, i) for i in ID] for k, v in DE_LA_APP.items()]
 for f in filas: assert len(f) == 13, f[0]
 with open(f"{RAIZ}/assets/cuaderno/textos.js", "w", encoding="utf-8") as o:
     o.write("/* Generado por tools/cuaderno_textos.py: no editar aquí. */\nwindow.CUADERNO_TEXTOS = " + json.dumps({f[0]: dict(zip(ID, f[1:])) for f in filas}, ensure_ascii=False, indent=0) + ";\n")
 for i, idi in enumerate(ID):
     p = f"{RAIZ}/res/values{'' if idi == 'es' else '-' + idi}/strings.xml"; s = open(p, encoding="utf-8").read()
     for f in filas:
-        if f[0] not in ("titulo", "sub", "edpag", "editalb", "editalbd", "escpag", "tocapag"): continue
+        if f[0] not in ("titulo", "sub", "editalb", "editalbd"): continue
         k = "cuaderno_" + f[0]; v = f[i + 1].replace("'", "\\'")
         s = re.sub(rf'\n    <string name="{k}">.*?</string>', "", s); s = s.replace("</resources>", f'    <string name="{k}">{v}</string>\n</resources>')
     open(p, "w", encoding="utf-8").write(s)

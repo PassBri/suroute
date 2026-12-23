@@ -4924,10 +4924,7 @@
     <string name="rc_otras">その他</string>
     <string name="rc_sin_gastos">支出なし</string>
     <string name="cuaderno_titulo">わたしのノート</string>
-    <string name="cuaderno_edpag">デザインとページ</string>
     <string name="cuaderno_editalb">アルバムを開いて編集</string>
     <string name="cuaderno_editalbd">本の中で書き、表紙・写真・文字・デザインを変えられます。</string>
-    <string name="cuaderno_escpag">このページに書く</string>
-    <string name="cuaderno_tocapag">形式とデザインを選び、ページをタップして写真を並べます。</string>
     <string name="cuaderno_sub">日・月・年・アルバムをめくる</string>
 </resources>

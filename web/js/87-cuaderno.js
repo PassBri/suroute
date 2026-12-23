@@ -72,9 +72,11 @@
       alGuardar: (f, o) => { Store.cambiar("agenda", f, { victorias: o.v, aprendizaje: o.a, gratitud: o.g }, BASES.agenda(f)); },
       alFoto: f => { ACC.albNuevo(null, f); alCerrarse("dlgAlb"); },
       // El mismo editor y la misma revista del Álbum, encima del cuaderno
-      alPaginas: a => { ACC.albEditor(null, a); alCerrarse("albEd"); },
+alAcomodar: async (id, o, a) => { await Album.acomodar(a, id, o); libro?.datos(datos()); },
+      agregaPost: true, alAgregar: (id, i, a) => Album.agregarFotos(a, id, i, () => libro?.datos(datos())),
+      alDatos: id => { ACC.albEditar(null, id); alCerrarse("dlgAlb"); },
       alRevista: a => ACC.albRevista(null, a),
-      alEditar: (id, f) => { if (id.startsWith("post:")) { ACC.albEditor(null, f.slice(0, 4)); alCerrarse("albEd"); } else { ACC.albEditar(null, id); alCerrarse("dlgAlb"); } },
+      alEditar: (id, f, k, a) => Album.encuadrar(a, id, k, () => libro?.datos(datos())),
       alArchivos: async (f, archivos) => {
         const fotos = []; for (const a of archivos) try { fotos.push(await Album.subirFoto(a)); } catch { /* se avisa abajo */ }
         if (fotos.length) { await responder("album", "alb#" + nuevoId(), JSON.stringify({ c: Date.now(), f, fotos })); libro?.datos(datos()); }
@@ -98,14 +100,11 @@
   /** «Hojear» cualquier álbum lo abre aquí: el de un año, dentro de su cuaderno; el de un viaje o un tema, como un libro suelto. */
   let suelto = "";
   ACC.albRevista = (_, alc) => {
-    alc = String(alc || ""); document.getElementById("albEd")?.close();
+    alc = String(alc || "");
     if (libro && !suelto && /^\d{4}$/.test(alc)) return libro.album(alc);
     if (libro) { if (alc === suelto) return; libro.cerrar(); }
     suelto = /^\d{4}$/.test(alc) ? "" : alc; return ACC.cuaderno(null, "", alc);
   };
-
-  /** Desde «Diseño y páginas», vuelve al libro en la página que se quiere escribir. */
-  ACC.albPagina = (alc, i) => setTimeout(() => libro?.album(alc, i), 120);
 
   /* Entradas: la primera fila de Mi ruta, y en cada día junto a «Recuerdo» */
   P.cuaderno = "M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h1.5v16H6V4zm12 16H9V4h9v16zM11 7h5v1.6h-5zm0 3.2h5v1.6h-5z";

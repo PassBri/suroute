@@ -403,6 +403,9 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
         return Recuerdo(id, Instant.ofEpochMilli(p.creadoEn).atZone(ZoneId.systemDefault()).toLocalDate().toString(), t = p.metaTitulo, n = p.texto, fotos = fotos,
             pg = PagAlb.de((cf["pgp"] as? JsonObject)?.get(id)))
     }
+    /** Un recuerdo o una publicación propia, para cambiar sus páginas o sus fotos desde el libro. */
+    fun fuente(alc: String, id: String): Recuerdo? = if (id.startsWith("post:")) postsDe(alc).firstOrNull { "post:${it.id}" == id }?.let { recuerdoPost(alc, it) } else recuerdos.value.firstOrNull { it.id == id }
+    fun guardarFuente(alc: String, r: Recuerdo, antes: Recuerdo) { if (r.id.startsWith("post:")) postsDe(alc).firstOrNull { "post:${it.id}" == r.id }?.let { guardarPost(alc, it, r) } else guardar(r, antes) }
     fun guardarPost(alc: String, p: Post, r: Recuerdo) {
         val cf = cfg(alc); val id = r.id; val urls = fotosPost(p).toSet()
         val pgp = ((cf["pgp"] as? JsonObject) ?: JsonObject(emptyMap())).toMutableMap()

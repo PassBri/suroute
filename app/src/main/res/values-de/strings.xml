@@ -4924,10 +4924,7 @@
     <string name="rc_otras">Andere</string>
     <string name="rc_sin_gastos">keine Ausgaben</string>
     <string name="cuaderno_titulo">Mein Notizbuch</string>
-    <string name="cuaderno_edpag">Design und Seiten</string>
     <string name="cuaderno_editalb">Mein Album öffnen und bearbeiten</string>
     <string name="cuaderno_editalbd">Im Buch schreibst du und änderst Einband, Fotos, Schrift und Design.</string>
-    <string name="cuaderno_escpag">Auf dieser Seite schreiben</string>
-    <string name="cuaderno_tocapag">Wähle Format und Design. Tippe auf eine Seite, um ihre Fotos anzuordnen.</string>
     <string name="cuaderno_sub">Blättere durch Tag, Monat, Jahr und Album</string>
 </resources>
