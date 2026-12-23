@@ -571,12 +571,12 @@ class AlbumViewModel(private val c: AppContainer) : ViewModel() {
         }
         val logo = runCatching { "data:image/svg+xml;base64," + Base64.encodeToString(ctx.assets.open("album/logo.svg").use { it.readBytes() }, Base64.NO_WRAP) }.getOrDefault("")
         return buildJsonObject {
-            put("diseno", s("d").ifBlank { if (esViaje) "EXPEDICION" else "ANTIGUO" }); put("formato", s("fo").ifBlank { "CUADRADO" }); put("logo", logo)
+            put("diseno", s("d").ifBlank { if (esViaje) "EXPEDICION" else "ANTIGUO" }); put("formato", "VERTICAL"); put("logo", logo)
             put("idioma", ctx.resources.configuration.locales[0].toLanguageTag()); put("soloViaje", esViaje)
             put("portadaFoto", tapa ?: JsonNull)
             put("titulo", s("ti").ifBlank { if (!esAnio(alc)) nombre(ctx, alc) else if (nom.isNotBlank()) ctx.getString(R.string.alb_titulo_def, nom) else ctx.getString(R.string.alb_titulo_mio, alc) })
             // Los mismos materiales de «Mi cuaderno»: su cuero (con el color de tapa de ese año), su papel y su letra
-            put("alc", alc); put("tapas", cuaderno["cuaderno#tapas"].orEmpty()); put("letra", cuaderno["cuaderno#letra"].orEmpty()); put("letras", cuaderno["cuaderno#letras"].orEmpty()); put("color", s("ct"))
+            put("alc", alc); put("tapas", cuaderno["cuaderno#tapas"].orEmpty()); put("letra", cuaderno["cuaderno#letra"].orEmpty()); put("letras", cuaderno["cuaderno#letras"].orEmpty()); put("hoja", cuaderno["cuaderno#hoja"].orEmpty()); put("hojas", cuaderno["cuaderno#hojas"].orEmpty()); put("color", s("ct"))
             put("subtitulo", s("su").ifBlank { if (!esAnio(alc)) rangoAnios(rs) else alc })
             put("frase", s("fr")); put("carta", s("ca")); put("firma", s("fi")); put("tx", tx); put("recuerdos", lista); put("orden", cf["ord"] as? JsonArray ?: JsonArray(emptyList()))
         }.toString()
@@ -884,7 +884,7 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit, onCuaderno: (String) -> Un
     var textosPost by remember { mutableStateOf<Post?>(null) }
     val ps = remember(posts, alc) { vm.postsDe(alc) }
     val anio = if (esAnio) alc else rs.lastOrNull()?.f?.take(4).orEmpty()
-    val formato = s("fo").ifBlank { "CUADRADO" }
+    val formato = "VERTICAL"   // el único formato: 21 × 28 cm
     var resumen by remember { mutableStateOf<MotorAlbum.Resultado?>(null) }
     var nFotos by remember { mutableStateOf(0) }
     var pedir by remember { mutableStateOf(false) }
@@ -912,7 +912,7 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit, onCuaderno: (String) -> Un
                     Row(Modifier.fillMaxWidth()) {
                         Cifra("${resumen?.paginas ?: "…"}", stringResource(R.string.alb_paginas), Modifier.weight(1f))
                         Cifra("$nFotos", stringResource(R.string.alb_fotos_n), Modifier.weight(1f))
-                        Cifra(if (formato == "VERTICAL") "21 × 28" else "21 × 21", "cm", Modifier.weight(1f))
+                        Cifra("21 × 28", "cm", Modifier.weight(1f))
                     }
                     if (nFotos < MIN_FOTOS) Aviso(stringResource(R.string.alb_min_fotos, MIN_FOTOS, nFotos))
                     resumen?.let { if (it.avisos > 0) { Aviso(stringResource(R.string.alb_calidad_mal, it.avisos)); Text(stringResource(R.string.alb_calidad_ayuda), style = MaterialTheme.typography.bodySmall) } else Text("✓ " + stringResource(R.string.alb_calidad_ok), style = MaterialTheme.typography.bodySmall) }
@@ -924,7 +924,7 @@ fun ArmarAlbumScreen(alc: String, onBack: () -> Unit, onCuaderno: (String) -> Un
                     HorizontalDivider(Modifier.padding(vertical = 6.dp))
                     Text(stringResource(R.string.alb_tu_t), style = MaterialTheme.typography.titleSmall)
                     Text(stringResource(R.string.alb_tu_d), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    OutlinedButton(onClick = { alcance.launch { MotorAlbum.armar(ctx, vm.datos(ctx, alc), "imprimir")?.let { MotorAlbum.imprimir(ctx, it.html, vm.nombre(ctx, alc), formato == "VERTICAL") } } },
+                    OutlinedButton(onClick = { alcance.launch { MotorAlbum.armar(ctx, vm.datos(ctx, alc), "imprimir")?.let { MotorAlbum.imprimir(ctx, it.html, vm.nombre(ctx, alc), true) } } },
                         Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Icon(Icons.Filled.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.alb_pdf)) }
                     HorizontalDivider(Modifier.padding(vertical = 6.dp))
                     Text(stringResource(R.string.alb_pide_t), style = MaterialTheme.typography.titleSmall)
@@ -1125,7 +1125,7 @@ private fun HojaPedido(vm: AlbumViewModel, alc: String, cf: JsonObject, paginas:
     ModalBottomSheet(onDismissRequest = onCerrar, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding().padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(stringResource(R.string.alb_pedir_t), style = MaterialTheme.typography.titleLarge)
-            Text("$paginas ${stringResource(R.string.alb_paginas)} · ${if (formato == "VERTICAL") "21 × 28" else "21 × 21"} cm. " + stringResource(R.string.alb_pedir_d), style = MaterialTheme.typography.bodySmall)
+            Text("$paginas ${stringResource(R.string.alb_paginas)} · 21 × 28 cm. " + stringResource(R.string.alb_pedir_d), style = MaterialTheme.typography.bodySmall)
             EDICIONES.forEach { (e, papeles) ->
                 Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).border(1.dp, if (edicion == e.first) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp))
                     .clickable { edicion = e.first; if (papel !in papeles) papel = papeles.first() }.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {

@@ -3866,11 +3866,6 @@
     <string name="alb_armar">Crea il mio album %1$d</string>
     <string name="alb_armar_t">Album %1$s</string>
     <string name="alb_armar_sub">Crea, guarda e ordina il tuo album stampato</string>
-    <string name="alb_formato">Formato</string>
-    <string name="alb_fo_cuadrado">Quadrato</string>
-    <string name="alb_fo_cuadrado_d">21 × 21 cm · il classico</string>
-    <string name="alb_fo_vertical">Verticale</string>
-    <string name="alb_fo_vertical_d">21 × 28 cm · per foto del telefono in verticale</string>
     <string name="alb_diseno">Stile</string>
     <string name="alb_d_antiguo">Antico</string>
     <string name="alb_d_antiguo_d">Avorio, carattere da lettera e l\'arco di SuRoute</string>

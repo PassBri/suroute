@@ -3875,11 +3875,6 @@
     <string name="alb_armar">Armar mi álbum %1$d</string>
     <string name="alb_armar_t">Álbum %1$s</string>
     <string name="alb_armar_sub">Arma, mira y pide tu álbum impreso</string>
-    <string name="alb_formato">Formato</string>
-    <string name="alb_fo_cuadrado">Cuadrado</string>
-    <string name="alb_fo_cuadrado_d">21 × 21 cm · el clásico</string>
-    <string name="alb_fo_vertical">Vertical</string>
-    <string name="alb_fo_vertical_d">21 × 28 cm · para fotos del celular tomadas de pie</string>
     <string name="alb_diseno">Diseño</string>
     <string name="alb_d_antiguo">Antiguo</string>
     <string name="alb_d_antiguo_d">Marfil, letra de carta y el arco de SuRoute</string>

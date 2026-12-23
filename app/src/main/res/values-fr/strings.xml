@@ -3866,11 +3866,6 @@
     <string name="alb_armar">Créer mon album %1$d</string>
     <string name="alb_armar_t">Album %1$s</string>
     <string name="alb_armar_sub">Crée, regarde et commande ton album imprimé</string>
-    <string name="alb_formato">Format</string>
-    <string name="alb_fo_cuadrado">Carré</string>
-    <string name="alb_fo_cuadrado_d">21 × 21 cm · le classique</string>
-    <string name="alb_fo_vertical">Vertical</string>
-    <string name="alb_fo_vertical_d">21 × 28 cm · pour les photos de téléphone en hauteur</string>
     <string name="alb_diseno">Style</string>
     <string name="alb_d_antiguo">Ancien</string>
     <string name="alb_d_antiguo_d">Ivoire, lettres de correspondance et l\'arc de SuRoute</string>

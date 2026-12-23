@@ -1569,18 +1569,18 @@ window.CUADERNO_TEXTOS = {
 "ru": "Твоя заметка"
 },
 "lepara": {
-"es": "Usar esta letra en",
-"en": "Use this font in",
-"pt": "Usar esta letra em",
-"fr": "Utiliser cette écriture dans",
-"de": "Diese Schrift verwenden für",
-"it": "Usa questo carattere in",
-"zh": "将此字体用于",
-"ja": "この文字を使う範囲",
-"ko": "이 글씨체 적용 범위",
-"ar": "استخدم هذا الخط في",
-"hi": "यह लिखावट कहाँ लगे",
-"ru": "Использовать этот шрифт"
+"es": "Aplicar a",
+"en": "Apply to",
+"pt": "Aplicar a",
+"fr": "Appliquer à",
+"de": "Anwenden auf",
+"it": "Applica a",
+"zh": "应用于",
+"ja": "適用する範囲",
+"ko": "적용 범위",
+"ar": "تطبيق على",
+"hi": "कहाँ लागू हो",
+"ru": "Применить к"
 },
 "letodo": {
 "es": "Todos mis cuadernos y álbumes",
@@ -1862,6 +1862,20 @@ window.CUADERNO_TEXTOS = {
 "hi": "किताब में लिखें और आवरण, फ़ोटो, लिखावट व डिज़ाइन बदलें।",
 "ru": "В книге ты пишешь и меняешь обложку, фото, шрифт и дизайн."
 },
+"letrahoja": {
+"es": "Letra y hoja",
+"en": "Font and page",
+"pt": "Letra e folha",
+"fr": "Écriture et page",
+"de": "Schrift und Seite",
+"it": "Carattere e pagina",
+"zh": "字体与页面",
+"ja": "文字とページ",
+"ko": "글씨체와 속지",
+"ar": "الخط والصفحة",
+"hi": "लिखावट और पन्ना",
+"ru": "Шрифт и страница"
+},
 "sub": {
 "es": "Hojea tu día, tu mes, tu año y tu álbum",
 "en": "Leaf through your day, month, year and album",
@@ -1876,20 +1890,6 @@ window.CUADERNO_TEXTOS = {
 "hi": "अपना दिन, महीना, साल और एल्बम पलटें",
 "ru": "Листай свой день, месяц, год и альбом"
 },
-"formato": {
-"es": "Formato",
-"en": "Format",
-"pt": "Formato",
-"fr": "Format",
-"de": "Format",
-"it": "Formato",
-"zh": "尺寸",
-"ja": "判型",
-"ko": "판형",
-"ar": "المقاس",
-"hi": "आकार",
-"ru": "Формат"
-},
 "diseno": {
 "es": "Diseño",
 "en": "Design",
@@ -1903,34 +1903,6 @@ window.CUADERNO_TEXTOS = {
 "ar": "التصميم",
 "hi": "डिज़ाइन",
 "ru": "Дизайн"
-},
-"fo_CUADRADO": {
-"es": "Cuadrado",
-"en": "Square",
-"pt": "Quadrado",
-"fr": "Carré",
-"de": "Quadratisch",
-"it": "Quadrato",
-"zh": "方形",
-"ja": "正方形",
-"ko": "정사각형",
-"ar": "مربع",
-"hi": "चौकोर",
-"ru": "Квадратный"
-},
-"fo_VERTICAL": {
-"es": "Vertical",
-"en": "Portrait",
-"pt": "Vertical",
-"fr": "Vertical",
-"de": "Hochformat",
-"it": "Verticale",
-"zh": "竖版",
-"ja": "縦長",
-"ko": "세로형",
-"ar": "عمودي",
-"hi": "खड़ा",
-"ru": "Вертикальный"
 },
 "a_comb": {
 "es": "Combinación de fotos en el álbum",

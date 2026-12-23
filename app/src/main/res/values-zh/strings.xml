@@ -3866,11 +3866,6 @@
     <string name="alb_armar">制作我的 %1$d 相册</string>
     <string name="alb_armar_t">相册 %1$s</string>
     <string name="alb_armar_sub">制作、预览并订购你的印刷相册</string>
-    <string name="alb_formato">尺寸</string>
-    <string name="alb_fo_cuadrado">方形</string>
-    <string name="alb_fo_cuadrado_d">21 × 21 cm · 经典款</string>
-    <string name="alb_fo_vertical">竖版</string>
-    <string name="alb_fo_vertical_d">21 × 28 cm · 适合竖拍的手机照片</string>
     <string name="alb_diseno">设计</string>
     <string name="alb_d_antiguo">复古</string>
     <string name="alb_d_antiguo_d">象牙色、书信字体和 SuRoute 弧线</string>

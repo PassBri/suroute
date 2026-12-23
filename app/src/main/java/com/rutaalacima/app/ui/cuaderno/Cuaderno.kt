@@ -162,7 +162,7 @@ class CuadernoViewModel(private val c: AppContainer) : ViewModel() {
 }
 
 /** Los textos del Álbum que se escriben desde sus páginas. */
-private val PORTADA = setOf("d", "fo", "ti", "su", "tapa", "ct", "fr", "ca", "fi", "mano", "lema", "exp", "res", "lug")
+private val PORTADA = setOf("d", "ti", "su", "tapa", "ct", "fr", "ca", "fi", "mano", "lema", "exp", "res", "lug")
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable

@@ -3870,11 +3870,6 @@
     <string name="alb_armar">أنشئ ألبوم %1$d</string>
     <string name="alb_armar_t">ألبوم %1$s</string>
     <string name="alb_armar_sub">أنشئ ألبومك المطبوع وشاهده واطلبه</string>
-    <string name="alb_formato">المقاس</string>
-    <string name="alb_fo_cuadrado">مربع</string>
-    <string name="alb_fo_cuadrado_d">21 × 21 سم · الكلاسيكي</string>
-    <string name="alb_fo_vertical">عمودي</string>
-    <string name="alb_fo_vertical_d">21 × 28 سم · لصور الهاتف العمودية</string>
     <string name="alb_diseno">التصميم</string>
     <string name="alb_d_antiguo">عتيق</string>
     <string name="alb_d_antiguo_d">عاجي وخط رسائل وقوس SuRoute</string>
