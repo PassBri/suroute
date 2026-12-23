@@ -763,7 +763,7 @@ struct InformeVista: View {
                     Button {
                         armando = true
                         Task { url = await InformeFin.pdf(anio: anio, secs: [], meses: porMeses ? elegidos.sorted() : nil, resumen: true); armando = false }
-                    } label: { Label(InformeFin.ej("resumen2"), systemImage: "doc.text").frame(maxWidth: .infinity) }
+                    } label: { Label(InformeFin.ej("resumen2"), systemImage: "arrow.down.circle").frame(maxWidth: .infinity) }
                     .buttonStyle(.bordered).disabled((porMeses && elegidos.isEmpty) || armando)
                 }
             }
