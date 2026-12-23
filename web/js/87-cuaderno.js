@@ -24,7 +24,7 @@
     const antes = estado.brujulaAnio;
     try {
       estado.brujulaAnio = anio; const d = Mandala.datos();
-      return { anio, cumbre: d.cumbre || perfil().cumbreFrase ? d.titulo : "", camps: Mandala.CAMPAMENTOS_FIJOS.map((cod, i) => ({ n: Mandala.nombre(cod), t: d.camps[i] ? mdNombre(d.camps[i]) : "", p: d.camps[i] ? mdPct(d, i) : 0 })) };
+      return { anio, cumbre: d.cumbre || perfil().cumbreFrase ? d.titulo : "", foto: fotoDePublicacion(d.cumbre?.publicacionId) || "", camps: Mandala.CAMPAMENTOS_FIJOS.map((cod, i) => ({ n: Mandala.nombre(cod), t: d.camps[i] ? mdNombre(d.camps[i]) : "", p: d.camps[i] ? mdPct(d, i) : 0 })) };
     } finally { estado.brujulaAnio = antes; }
   }
   /** Las publicaciones propias con foto, igual que entran en el Álbum del año: respetan lo que allí se sacó y sus textos. */
@@ -42,10 +42,12 @@
     Store.lista("agenda").forEach(a => { if (a.victorias || a.aprendizaje || a.gratitud) dias[a.fecha] = { v: a.victorias || "", a: a.aprendizaje || "", g: a.gratitud || "" }; });
     Store.lista("mes").forEach(m => { meses[m.clave] = { logros: m.logros || "", agradecido: m.agradecido || "" }; });
     Store.lista("meta_mes").sort((x, y) => (x.orden || 0) - (y.orden || 0) || x.id - y.id).forEach(m => {
-      const k = `${m.anio}-${String(m.mes).padStart(2, "0")}`; ((meses[k] ||= {}).metas ||= []).push({ t: m.texto, p: avanceMetaMes(m) });
+      const k = `${m.anio}-${String(m.mes).padStart(2, "0")}`; ((meses[k] ||= {}).metas ||= []).push({ t: m.texto, p: avanceMetaMes(m), m: m.metaAnualId ?? null, d: numeros(m.dias) });
     });
     Store.lista("balance").forEach(b => { anios[b.anio] = { mejor: b.loMejor || "", sigue: b.objetivosProximo || "" }; });
-    return { nombre: perfil().nombre || "", brujulas: Object.fromEntries([null, ...aniosBrujula()].map(a => [a ?? "", brujula(a)])), hoy: iso(hoyFecha()), dias, meses, anios, recuerdos: [...Album.recuerdos(), ...publicaciones()] };
+    // Las metas del año con la cumbre a la que aportan: así cada mes y cada día saben hacia dónde suben
+    const metas = Store.lista("meta_anio").map(m => ({ id: m.id, a: m.anio, t: m.titulo, av: (m.avance || 0) / 100, c: Store.get("proposito", m.propositoId)?.titulo || "" }));
+    return { metas, nombre: perfil().nombre || "", brujulas: Object.fromEntries([null, ...aniosBrujula()].map(a => [a ?? "", brujula(a)])), hoy: iso(hoyFecha()), dias, meses, anios, recuerdos: [...Album.recuerdos(), ...publicaciones()] };
   }
   const oscuro = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
 

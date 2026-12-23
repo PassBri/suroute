@@ -84,9 +84,11 @@ import kotlinx.serialization.json.put
  * aquí se le pasan los datos que ya existen y se guarda lo que se escribe en el mismo lugar de siempre (el cierre del día).
  */
 class CuadernoViewModel(private val c: AppContainer) : ViewModel() {
+    private fun dao() = c.db.sincroniaDao()
     /** Los datos del cuaderno, con las mismas claves de la web. */
-    suspend fun datos(recuerdos: List<Recuerdo>, nombres: List<String>): JsonObject {
-        val dao = c.db.sincroniaDao()
+    suspend fun datos(recuerdos: List<Recuerdo>, nombres: List<String>, fotos: Map<String, String>): JsonObject {
+        val cumbres = dao().propositos().associate { it.id to it.titulo }
+        val dao = dao()
         val dias = dao.agenda("").filter { it.victorias.isNotBlank() || it.aprendizaje.isNotBlank() || it.gratitud.isNotBlank() }
         val meses = dao.meses().associateBy { it.clave }
         val metas = dao.metasMensuales().sortedWith(compareBy({ it.orden }, { it.id })).groupBy { "%04d-%02d".format(java.util.Locale.ROOT, it.anio, it.mes) }
@@ -98,21 +100,26 @@ class CuadernoViewModel(private val c: AppContainer) : ViewModel() {
                     put("logros", meses[k]?.logros.orEmpty()); put("agradecido", meses[k]?.agradecido.orEmpty())
                     put("metas", JsonArray(metas[k].orEmpty().map { m -> buildJsonObject {
                         put("t", m.texto); put("p", if (m.cumplida) 1f else (m.diasMarcados().size / m.objetivoDias.coerceAtLeast(1).toFloat()).coerceAtMost(1f))
+                        put("m", m.metaAnualId?.toString()); put("d", JsonArray(m.diasMarcados().map { JsonPrimitive(it) }))
                     } }))
                 }) }
             })
             put("anios", buildJsonObject { dao.balances().forEach { b -> put("${b.anio}", buildJsonObject { put("mejor", b.loMejor); put("sigue", b.objetivosProximo) }) } })
             put("recuerdos", JsonArray(recuerdosJson(recuerdos)))
-            put("brujulas", brujulas(nombres)); put("nombre", c.perfil.perfil.first().nombre)
+            // Las metas del año con la cumbre a la que aportan: así cada mes y cada día saben hacia dónde suben
+            put("metas", JsonArray(dao.metasAnuales().map { m -> buildJsonObject {
+                put("id", "${m.id}"); put("a", m.anio); put("t", m.titulo); put("av", m.avance / 100f); put("c", m.propositoId?.let { cumbres[it] }.orEmpty())
+            } }))
+            put("brujulas", brujulas(nombres, fotos)); put("nombre", c.perfil.perfil.first().nombre)
         }
     }
     /** La Brújula de 9 cuadros de cada año que la tenga, y la general («»). */
-    private suspend fun brujulas(nombres: List<String>): JsonObject {
+    private suspend fun brujulas(nombres: List<String>, fotos: Map<String, String>): JsonObject {
         val anios = c.db.visionDao().todas().mapNotNull { Mandala.anioDeOrigen(it.origen) }.distinct()
-        return JsonObject((listOf<Int?>(null) + anios).associate { (it?.toString() ?: "") to brujula(nombres, it) })
+        return JsonObject((listOf<Int?>(null) + anios).associate { (it?.toString() ?: "") to brujula(nombres, it, fotos) })
     }
     /** La de un año, con la misma cuenta de avance que Mi ruta. */
-    private suspend fun brujula(nombres: List<String>, anio: Int?): JsonObject {
+    private suspend fun brujula(nombres: List<String>, anio: Int?, fotos: Map<String, String>): JsonObject {
         val todas = c.db.visionDao().todas()
         val (cumbre, camps) = Mandala.repartir(todas.filter { Mandala.anioDeOrigen(it.origen) == anio }, { it.origen }, { it.eje })
         val mandala = c.respuestas.cargar(Mandala.WORKBOOK); val vision = c.respuestas.cargar("vision")
@@ -120,7 +127,7 @@ class CuadernoViewModel(private val c: AppContainer) : ViewModel() {
         val frase = cumbre?.let { it.afirmacion.ifBlank { it.titulo } }.orEmpty().ifBlank { c.perfil.perfil.first().cumbreFrase }
         return buildJsonObject {
             if (anio != null) put("anio", anio)
-            put("cumbre", frase.trim())
+            put("cumbre", frase.trim()); put("foto", cumbre?.publicacionId?.let { fotos[it] }.orEmpty())
             put("camps", JsonArray(Mandala.CAMPAMENTOS_FIJOS.mapIndexed { i, _ -> buildJsonObject {
                 val k = camps.getOrNull(i)
                 put("n", nombres[i]); put("t", k?.let { it.afirmacion.ifBlank { it.titulo } }.orEmpty().trim())
@@ -173,10 +180,10 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
     val nombres = Mandala.CAMPAMENTOS_FIJOS.map { nombreCodigo(it) }
 
     // Se abre cuando la página está lista, y se vuelve a pintar (sin perder la página) cuando cambia un recuerdo
-    LaunchedEffect(lista, recuerdos) {
+    LaunchedEffect(lista, recuerdos, posts) {
         val w = web ?: return@LaunchedEffect
         if (!lista) return@LaunchedEffect
-        val d = vm.datos(recuerdos, nombres)
+        val d = vm.datos(recuerdos, nombres, posts.associate { it.id to it.foto })
         if (abierto) w.evaluateJavascript("window.CUADERNO&&CUADERNO.datos($d)", null)
         else {
             val letra = vm.letra(); val tapas = vm.tapas()

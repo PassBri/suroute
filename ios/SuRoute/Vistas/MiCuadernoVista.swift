@@ -89,14 +89,20 @@ enum MiCuaderno {
         for m in metas {
             let k = String(format: "%04d-%02d", m.anio, m.mes)
             var x = meses[k] ?? [:], l = x["metas"] as? [[String: Any]] ?? []
-            l.append(["t": m.texto, "p": m.avance]); x["metas"] = l; meses[k] = x
+            l.append(["t": m.texto, "p": m.avance, "m": m.metaAnualId ?? "", "d": m.dias.sorted()]); x["metas"] = l; meses[k] = x
         }
         for b in a.lista("balance") { if let n = b.i("anio") { anios[String(n)] = ["mejor": b.t("loMejor"), "sigue": b.t("objetivosProximo")] } }
         let recuerdos: [[String: Any]] = (Album.todos(a) + publicaciones(a, posts)).map { r in
             let fotos: [[String: Any]] = r.fotos.map { f in var x: [String: Any] = ["r": f.r, "w": f.w, "h": f.h]; f.edicion(&x); return x }
             return ["id": r.id, "f": r.f, "t": r.t, "n": r.n, "o": r.o, "fotos": fotos]
         }
-        return ["hoy": Fecha.iso(), "dias": dias, "meses": meses, "anios": anios, "recuerdos": recuerdos, "brujulas": brujulas(a), "nombre": Perfil(a).nombre]
+        // Las metas del año con la cumbre a la que aportan: así cada mes y cada día saben hacia dónde suben
+        let cas = Cascada(a)
+        let anuales: [[String: Any]] = cas.anuales.map { m in
+            let c = cas.propositos.first { $0.clave == m.propositoId }?.titulo ?? ""
+            return ["id": m.clave, "a": m.anio, "t": m.titulo, "av": Double(m.d.i("avance") ?? 0) / 100, "c": c]
+        }
+        return ["metas": anuales, "hoy": Fecha.iso(), "dias": dias, "meses": meses, "anios": anios, "recuerdos": recuerdos, "brujulas": brujulas(a, posts), "nombre": Perfil(a).nombre]
     }
     /// Las publicaciones propias con foto, igual que entran en el Álbum del año (respetan lo que allí se sacó y sus textos)
     private static func publicaciones(_ a: Almacen, _ posts: [Post]) -> [Recuerdo] {
@@ -112,19 +118,21 @@ enum MiCuaderno {
         }
     }
     /// La Brújula de 9 cuadros de cada año que la tenga, y la general («»)
-    private static func brujulas(_ a: Almacen) -> [String: Any] {
-        var r: [String: Any] = ["": brujula(a, nil)]
-        for y in Brujula.anios(a) { r[String(y)] = brujula(a, y) }
+    private static func brujulas(_ a: Almacen, _ posts: [Post]) -> [String: Any] {
+        var r: [String: Any] = ["": brujula(a, nil, posts)]
+        for y in Brujula.anios(a) { r[String(y)] = brujula(a, y, posts) }
         return r
     }
-    private static func brujula(_ a: Almacen, _ anio: Int?) -> [String: Any] {
+    private static func brujula(_ a: Almacen, _ anio: Int?, _ posts: [Post]) -> [String: Any] {
         let b = Brujula(a, anio: anio)
         func frase(_ c: Casilla?) -> String { guard let c else { return "" }; return (c.afirmacion.isEmpty ? c.titulo : c.afirmacion).trimmingCharacters(in: .whitespacesAndNewlines) }
         let cumbre = frase(b.cumbre)
         let camps: [[String: Any]] = Campamento.fijos.enumerated().map { i, cod in
             ["n": Campamento.nombre(cod), "t": frase(b.campamentos[i]), "p": b.campamentos[i].map { b.pct(a, $0) } ?? 0]
         }
-        return ["anio": b.anio ?? 0, "cumbre": cumbre.isEmpty ? Perfil(a).cumbre : cumbre, "camps": camps]
+        let pub = b.cumbre?.d["publicacionId"]?.texto ?? ""
+        let foto = pub.isEmpty ? "" : posts.first { $0.id == pub }?.image_url ?? ""
+        return ["foto": foto, "anio": b.anio ?? 0, "cumbre": cumbre.isEmpty ? Perfil(a).cumbre : cumbre, "camps": camps]
     }
     /// El motor se copia junto a las fotos, así WebKit puede leer las dos cosas (igual que el del álbum)
     static func preparar() -> URL? {

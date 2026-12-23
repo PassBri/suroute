@@ -8,15 +8,19 @@
  * Cerrado, el cuaderno muestra al lado la Brújula de 9 cuadros: la cumbre y sus 8 campamentos (alBrujula la abre).
  * Hay un cuaderno por año: cerrado, abajo queda el estante con todos (y «+» para abrir el de un año anterior). Cada uno
  * tiene su color de tapa: tapas = "2026:azul,2025:verde", y alTapa(tapas) avisa cuando se cambia.
+ * La primera sección es Mi cumbre: la frase y la foto, las metas del año que la sostienen, el ascenso y lo ya coronado. Cada
+ * mes y cada día dicen a qué meta y a qué cumbre aportan (meta del mes → meta del año → cumbre).
  * En el Álbum, «Armar mi álbum» lleva a los diseños, el PDF y el pedido impreso (alAlbum).
  * datos = { hoy, dias: { "2026-12-22": { v, a, g } }, recuerdos: [{ id, f, t, n, fotos: [{ r, w, h }] }],
- *           meses: { "2026-12": { logros, agradecido, metas: [{ t, p }] } }, anios: { 2026: { mejor, sigue } },
+ *           meses: { "2026-12": { logros, agradecido, metas: [{ t, p, m: id de su meta del año, d: [días con paso] }] } }, anios: { 2026: { mejor, sigue } },
+ *           metas: [{ id, a: año, t, av: avance escrito a mano 0–1, c: la cumbre a la que aporta }] (las del año),
  *           nombre: el de la persona, que va grabado en la tapa,
- *           brujulas: { "2026": { anio, cumbre, camps: [{ n: nombre del campamento, t: su frase, p: 0–100 }] (los 8, en el orden fijo) }, "": la general } }
+ *           brujulas: { "2026": { anio, cumbre, foto, camps: [{ n: nombre del campamento, t: su frase, p: 0–100 }] (los 8, en el orden fijo) }, "": la general } }
  * ===================================================================================== */
 (function (raiz) {
   "use strict";
   var LOGO = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M41.45 85.53A38 38 0 1 1 58.55 85.53" fill="none" stroke="currentColor" stroke-width="2.7"/><circle cx="50" cy="86.5" r="3.7" fill="currentColor"/></svg>';
+  var PICO = '<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 13 7.6 2.6 11 8l2-2.8L19 13z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
   function ico(d) { return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + d + '"/></svg>'; }
   var I = { x: ico("M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"), izq: ico("M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"), der: ico("M10 6 8.6 7.4 13.2 12l-4.6 4.6L10 18l6-6z"),
     pluma: ico("M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM5.92 19H5v-.92l9.06-9.06.92.92L5.92 19zM20.71 5.63l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83a1 1 0 0 0 0-1.41z"),
@@ -34,7 +38,7 @@
     var lang = op.idioma || "es", T = (raiz.CUADERNO_TEXTOS || {}), tx = function (k) { return (T[k] && (T[k][lang] || T[k].es)) || k; };
     var quieto = raiz.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     function fmt(d, o) { try { return new Intl.DateTimeFormat(lang, o).format(d); } catch (e) { return d.toDateString(); } }
-    var D, vista = "dia", pos = { dia: 0, mes: 0, anio: 0, album: 0 }, P = [], cache = {}, extra = {}, urls = {}, nuevo = null, cerrado = true, aire = null, W, H, u, una, sx;
+    var D, vista = op.dia ? "dia" : "cumbre", pos = { cumbre: 0, dia: 0, mes: 0, anio: 0, album: 0 }, P = [], cache = {}, extra = {}, urls = {}, nuevo = null, cerrado = true, aire = null, W, H, u, una, sx;
 
     /* ---------- Un cuaderno por año, cada uno con su tapa ---------- */
     var TAPAS = ["burdeos", "azul", "verde", "grafito", "miel", "ciruela"], tapas = {}, anioC = (op.dia && op.dia <= op.datos.hoy ? op.dia : op.datos.hoy).slice(0, 4), masViejo = null;
@@ -49,7 +53,7 @@
     var R = el("cu cu-raiz l-" + letra + (op.noche ? " noche" : ""));
     R.setAttribute("role", "dialog"); R.setAttribute("aria-modal", "true"); R.setAttribute("aria-label", tx("titulo")); R.lang = lang; R.tabIndex = -1;
     var libro = el("cu-libro cerrado", "", R), base = el("cu-base", "", libro), ci = el("cu-canto i", "", libro), cd = el("cu-canto d", "", libro);
-    var tabs = el("cu-tabs", ["dia", "mes", "anio", "album"].map(function (v) { return '<button type="button" role="tab" data-v="' + v + '">' + esc(tx(v)) + "</button>"; }).join(""), libro); tabs.setAttribute("role", "tablist");
+    var tabs = el("cu-tabs", ["cumbre", "dia", "mes", "anio", "album"].map(function (v) { return '<button type="button" role="tab" data-v="' + v + '">' + esc(tx(v === "cumbre" ? "tcumbre" : v)) + "</button>"; }).join(""), libro); tabs.setAttribute("role", "tablist");
     var cinta = document.createElement("button"); cinta.type = "button"; cinta.className = "cu-cinta"; cinta.title = tx("hoy"); cinta.setAttribute("aria-label", tx("hoy")); libro.appendChild(cinta);
     var hojas = el("cu-hojas", "", libro), hi = el("cu-hueco i", "", hojas), hd = el("cu-hueco d", "", hojas);
     var A = el("cu-aire", '<div class="cu-actual"><div></div></div><div class="cu-somb"><b></b></div><div class="cu-vuelta"><div></div></div><div class="cu-luz"><b></b></div>', hojas);
@@ -90,16 +94,54 @@
       var alb = [{ t: "guarda" }]; for (k = 0; k < fotos.length; k += 2) alb.push({ t: "album", x: fotos.slice(k, k + 2) }); if (!fotos.length) alb.push({ t: "sinfotos" });
       var par = function (t) { return function (l, c) { l.push({ t: t + 1, k: c }, { t: t + 2, k: c }); return l; }; };
       var pd = dias.map(function (f) { return { t: "dia", k: f }; }); if (!una && pd.length % 2) pd.unshift({ t: "portada" });   // así la página de hoy queda a la derecha
-      return { dia: pd, mes: ms.reduce(par("mes"), []), anio: as.reduce(par("anio"), []), album: alb };
+      var an = delAnio(), cu = [{ t: "cumbre1" }]; for (k = 0; k === 0 || k < an.length; k += 7) cu.push({ t: "cumbre2", x: an.slice(k, k + 7), n: k }); cu.push({ t: "cumbre3" }, { t: "cumbre4" }); cu.forEach(function (p, i) { p.k = anioC + "-c" + i; });
+      return { cumbre: cu, dia: pd, mes: ms.reduce(par("mes"), []), anio: as.reduce(par("anio"), []), album: alb };
     }
+    /* El hilo: meta del mes → meta del año → cumbre */
+    function anual(id) { return id == null || id === "" ? null : D.metas.filter(function (m) { return String(m.id) === String(id); })[0] || null; }
+    function mensuales(a) { var l = []; Object.keys(D.meses).sort().forEach(function (k) { if (k.slice(0, 4) === a) (D.meses[k].metas || []).forEach(function (m) { l.push({ k: k, m: m }); }); }); return l; }
+    /** Avance de una meta del año: el promedio de sus metas del mes; si no tiene, el que se escribió. */
+    function avance(m) { var h = []; Object.keys(D.meses).forEach(function (k) { (D.meses[k].metas || []).forEach(function (q) { if (q.m != null && String(q.m) === String(m.id)) h.push(q.p || 0); }); }); return h.length ? h.reduce(function (a, b) { return a + b; }, 0) / h.length : m.av || 0; }
+    function delAnio() { return D.metas.filter(function (m) { return String(m.a) === anioC; }); }
+    function hilo(m) { var a = anual(m.m); return a ? [a.t, a.c].filter(Boolean) : []; }
+    function sube(l) { return l.length ? '<small class="sube" dir="auto">' + PICO + "<span>" + esc(l.join(" · ")) + "</span></small>" : ""; }
+    function barra(v) { return '<i style="--p:' + v + '%"></i>'; }
     function escrito(f) { var d = D.dias[f]; return !!(d && (d.v || d.a || d.g)); }
     function mano(t, l, cls) { return '<p dir="auto" class="mano ' + (cls || "") + '" style="--l:' + l + '">' + esc(String(t).trim()) + "</p>"; }
     var imprimiendo = false;
     function renglones(s) { return '<div class="rayas">' + s.map(function (q) { return "<h4>" + esc(q[0]) + "</h4>" + mano(q[1], 999); }).join("") + "</div>"; }
     var G = {
+      cumbre1: function () {
+        var b = brujula() || {}, c = (b.cumbre || "").trim(), g = c.length > 130 ? 6.6 : c.length > 70 ? 7.8 : 9.4;
+        return "<h2>" + esc(tx("cumbre")) + " <small>" + anioC + '</small></h2><div class="cim' + (b.foto ? "" : " sola") + '">' + (c ? '<p dir="auto" class="mano" style="--g:' + g + '">' + esc(c) + "</p>" : '<p dir="auto" class="lapiz">' + esc(tx("sincumbre")) + "</p>") + (b.foto ? '<span class="ft"><span class="im"><img alt="" data-r="' + esc(b.foto) + '"></span><i></i><i></i><i></i><i></i></span>' : "") + "</div>" +
+          (op.alBrujula && !imprimiendo ? '<div class="pg-pie"><button type="button" data-brujula>' + PICO + esc(tx("abrirb")) + "</button></div>" : "");
+      },
+      cumbre2: function (p) {
+        var h = "<h3>" + esc(tx("sostienen")) + "</h3>"; if (!p.x.length) return h + '<p dir="auto" class="lapiz">' + esc(tx("sinmetas")) + "</p>";
+        return h + p.x.map(function (m) { var v = Math.round(Math.min(1, avance(m)) * 100); return '<div class="mt"><div><span dir="auto">' + esc(m.t) + "</span><span>" + v + " %</span></div>" + sube(m.c ? [m.c] : []) + barra(v) + "</div>"; }).join("");
+      },
+      /* El ascenso: la altura es el avance del año, y la forma la dan los pasos de cada mes */
+      cumbre3: function () {
+        var ms = mensuales(anioC), an = delAnio(), porMes = [], total = 0, i, m = +hoyC().slice(5, 7); for (i = 0; i < 12; i++) porMes[i] = 0;
+        ms.forEach(function (q) { var n = (q.m.d || []).length; porMes[+q.k.slice(5) - 1] += n; total += n; });
+        var vs = an.length ? an.map(avance) : ms.map(function (q) { return q.m.p || 0; }), P1 = vs.length ? Math.min(1, vs.reduce(function (a, b) { return a + b; }, 0) / vs.length) : 0, hechas = ms.filter(function (q) { return q.m.p >= 1; }).length;
+        var h = "<h3>" + esc(tx("ascenso")) + '</h3><div class="cif"><span><b>' + total + "</b>" + esc(tx("pasosd")) + "</span><span><b>" + hechas + " / " + ms.length + "</b>" + esc(tx("metasc")) + "</span></div>";
+        if (!total) return h + '<p dir="auto" class="lapiz">' + esc(tx("sinpasos")) + "</p>";
+        var X = function (j) { return 4 + j * 7.6; }, Y = function (v) { return 62 - v * 52; }, s = 0, pts = [[X(0), Y(0)]]; for (i = 0; i < m; i++) { s += porMes[i]; pts.push([X(i + 1), Y(P1 * s / total)]); }
+        var u1 = pts[pts.length - 1], lin = pts.map(function (q) { return q[0].toFixed(1) + " " + q[1].toFixed(1); }).join("L"), fin = [X(12), Y(1)], pc = Math.round(P1 * 100);
+        return h + '<svg class="asc" viewBox="0 0 100 72" role="img" aria-label="' + esc(tx("ascenso") + ": " + pc + " %") + '"><path d="M4 10H96" class="r"/><text x="4" y="8">100 %</text><path d="M' + lin + "L" + u1[0].toFixed(1) + ' 62L4 62Z" class="a"/>' + (P1 < 1 && m < 12 ? '<path d="M' + u1.join(" ") + "L" + fin.join(" ") + '" class="r"/>' : "") + '<path d="M4 62H96" class="s"/><path d="M' + lin + '" class="l"/><path d="M' + u1[0] + " " + u1[1] + "v-8l" + (u1[0] > 85 ? -6 : 6) + ' 2.4-' + (u1[0] > 85 ? -6 : 6) + ' 2.4" class="b"/><text x="' + (u1[0] > 85 ? u1[0] - 8 : u1[0] + 8) + '" y="' + (u1[1] - 4) + '" class="v" text-anchor="' + (u1[0] > 85 ? "end" : "start") + '">' + pc + " %</text>" +
+          porMes.map(function (_, j) { return '<text x="' + (X(j) + 3.8) + '" y="69" text-anchor="middle">' + esc(fmt(new Date(+anioC, j, 1), { month: "narrow" })) + "</text>"; }).join("") + '</svg><p class="nota">' + esc(tx("ascensod")) + "</p>";
+      },
+      cumbre4: function () {
+        var l = delAnio().filter(function (m) { return avance(m) >= 1; }).map(function (m) { return [m.t, anioC]; }).concat(mensuales(anioC).filter(function (q) { return q.m.p >= 1; }).map(function (q) { return [q.m.t, may(fmt(deIso(q.k + "-01"), { month: "long" }))]; }).reverse());
+        var r = D.recuerdos.filter(function (q) { return (q.f || "").slice(0, 4) === anioC && (q.o === "CUMBRE" || q.o === "LOGRO") && q.fotos && q.fotos.length; }).pop(), n = r ? 6 : 10, h = "<h3>" + esc(tx("coronado")) + "</h3>";
+        if (r) { var c = caber(r.fotos[0], 66, 42); h += '<div class="fts" style="margin-top:' + "calc(var(--u)*2)" + '">' + foto(r, r.fotos[0], c[0], c[1]) + "</div>"; }
+        if (!l.length) return h + (r ? "" : '<p dir="auto" class="lapiz">' + esc(tx("sincoronar")) + "</p>");
+        return h + '<ul class="cor">' + l.slice(0, n).map(function (q) { return "<li>" + PICO + mano(q[0], 1) + "<small>" + esc(q[1]) + "</small></li>"; }).join("") + "</ul>" + (l.length > n ? '<p class="nota">+ ' + (l.length - n) + "</p>" : "");
+      },
       dia: function (p) {
         var f = p.k, d = deIso(f), x = D.dias[f] || {}, rs = REC[f] || [], ft = []; rs.forEach(function (r) { (r.fotos || []).forEach(function (q) { ft.push([r, q]); }); });
-        var h = '<div class="dia-c"><b>' + d.getDate() + "</b><span>" + esc(may(fmt(d, { weekday: "long" }))) + "<small>" + esc(may(fmt(d, { month: "long", year: "numeric" }))) + "</small></span></div>", n = 12, tit = rs.filter(function (r) { return r.t || r.n; }).map(function (r) { return [r.t, r.n].filter(Boolean).join(". "); }).join("\n");
+        var h = '<div class="dia-c"><b>' + d.getDate() + "</b><span>" + esc(may(fmt(d, { weekday: "long" }))) + "<small>" + esc(may(fmt(d, { month: "long", year: "numeric" }))) + "</small></span></div>", n = 12, pasos = ((D.meses[f.slice(0, 7)] || {}).metas || []).filter(function (m) { return (m.d || []).indexOf(d.getDate()) >= 0; }), tit = rs.filter(function (r) { return r.t || r.n; }).map(function (r) { return [r.t, r.n].filter(Boolean).join(". "); }).join("\n");
         var s = [["", x.v], ["", tit], [tx("aprendizaje"), x.a], [tx("gratitud"), x.g]].filter(function (q) { return q[1] && String(q[1]).trim(); }), cu = s.filter(function (q) { return q[0]; }).length;
         var pide = s.map(function (q) { return String(q[1]).split("\n").reduce(function (t, r) { return t + Math.max(1, Math.ceil(r.length / (/[\u3000-\u9fff\uac00-\ud7af]/.test(r) ? 16 : LETRAS[letra]))); }, 0); }), largo = pide.reduce(function (a, b) { return a + b; }, cu);
         if (ft.length) {
@@ -107,6 +149,8 @@
           if (ft.length > 1) { var c2 = caber(ft[1][1], 33, 32); fila += foto(ft[1][0], ft[1][1], c2[0], c2[1], nuevo === ft[1][0].id); }
           h += '<div class="fts">' + fila + "</div>"; n = largo > 4 ? 7 : 6;
         }
+        // A qué meta y a qué cumbre aportó este día
+        if (pasos.length) { h += '<div class="hilos">' + pasos.slice(0, 2).map(function (m, i) { var a = anual(m.m); return sube([m.t, a && (a.c || a.t)].concat(i && pasos.length > 2 ? ["+" + (pasos.length - 2)] : []).filter(Boolean)); }).join("") + "</div>"; n -= 1; }
         // Los renglones que hay se reparten: a cada texto lo que pide, y si no alcanza se recorta el más largo (completo en «Escribir»)
         if (imprimiendo) pide = pide.map(function () { return 999; });
         else while (pide.reduce(function (a, b) { return a + b; }, cu) > n && Math.max.apply(0, pide) > 1) pide[pide.indexOf(Math.max.apply(0, pide))]--;
@@ -123,8 +167,8 @@
       },
       mes2: function (p) {
         var x = D.meses[p.k] || {}, ms = (x.metas || []).slice(0, 5), h = "";
-        if (ms.length) h += "<h3>" + esc(tx("metas")) + "</h3>" + ms.map(function (q) { var v = q.p == null ? null : Math.round(Math.max(0, Math.min(1, q.p)) * 100); return '<div class="mt"><div><span>' + esc(q.t) + "</span>" + (v == null ? "" : "<span>" + v + " %</span>") + "</div>" + (v == null ? "" : '<i style="--p:' + v + '%"></i>') + "</div>"; }).join("");
-        var s = [[tx("logros"), x.logros], [tx("agradecido"), x.agradecido]].filter(function (q) { return q[1] && q[1].trim(); }), l = Math.max(2, Math.floor((13 - ms.length * 1.25) / Math.max(1, s.length)) - 1);
+        if (ms.length) h += "<h3>" + esc(tx("metas")) + "</h3>" + ms.map(function (q) { var v = q.p == null ? null : Math.round(Math.max(0, Math.min(1, q.p)) * 100); return '<div class="mt"><div><span>' + esc(q.t) + "</span>" + (v == null ? "" : "<span>" + v + " %</span>") + "</div>" + sube(hilo(q)) + (v == null ? "" : barra(v)) + "</div>"; }).join("");
+        var s = [[tx("logros"), x.logros], [tx("agradecido"), x.agradecido]].filter(function (q) { return q[1] && q[1].trim(); }), l = Math.max(2, Math.floor((13 - ms.reduce(function (s, q) { return s + (hilo(q).length ? 1.75 : 1.25); }, 0)) / Math.max(1, s.length)) - 1);
         if (imprimiendo) return h + (s.length ? renglones(s) : "");
         if (!ms.length && !s.length) return '<p dir="auto" class="lapiz">' + esc(tx("vaciomes")) + "</p>";
         return h + s.map(function (q) { return "<h3>" + esc(q[0]) + "</h3>" + mano(q[1], l); }).join("");
@@ -187,7 +231,7 @@
     }
     /** Saca del estante el cuaderno de otro año. */
     function cambiarAnio(a) {
-      if (aire || a === anioC) return; anioC = a; cache = {}; P = listas(); pos = { dia: P.dia.length - 1, mes: P.mes.length - 2, anio: 0, album: 0 }; pintarBrujula(); pintarEstante(); portada(); if (!cerrado) tapa.style.visibility = "hidden"; pintar();
+      if (aire || a === anioC) return; anioC = a; cache = {}; P = listas(); vista = "cumbre"; pos = { cumbre: 0, dia: P.dia.length - 1, mes: P.mes.length - 2, anio: 0, album: 0 }; pintarBrujula(); pintarEstante(); portada(); if (!cerrado) tapa.style.visibility = "hidden"; pintar();
       if (cerrado && !quieto && tapa.animate) [tapa, base, hojas].forEach(function (z) { z.animate([{ translate: "0 " + 9 * u + "px", opacity: 0 }, { translate: "0 0", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.2,0,0,1)" }); });
     }
     function elegirColor() {
@@ -208,7 +252,7 @@
     }
     function mandos() {
       var L = P[vista], i = pos[vista], p = L[i], q = L[una ? i : Math.min(i + 1, L.length - 1)], n = una ? 1 : 2, t = "";
-      if (vista === "dia") { if (q !== p && p.k) t = fmt(deIso(p.k), { day: "numeric", month: "short" }) + " – " + fmt(deIso(q.k), { day: "numeric", month: "short", year: "numeric" }); else t = fmt(deIso(q.k), { day: "numeric", month: "long", year: "numeric" }); }
+      if (vista === "cumbre") t = tx("cumbre") + " · " + anioC; else if (vista === "dia") { if (q !== p && p.k) t = fmt(deIso(p.k), { day: "numeric", month: "short" }) + " – " + fmt(deIso(q.k), { day: "numeric", month: "short", year: "numeric" }); else t = fmt(deIso(q.k), { day: "numeric", month: "long", year: "numeric" }); }
       else if (vista === "mes") t = may(fmt(deIso(p.k), { month: "long", year: "numeric" })); else if (vista === "anio") t = p.k; else t = (Math.floor(i / n) + 1) + " / " + Math.ceil(L.length / n);
       pie.children[1].textContent = t; pie.children[0].disabled = i <= 0; pie.children[2].disabled = i + n >= L.length;
       var v = L.length > n ? i / (L.length - n) : .5; ci.style.width = una ? 0 : (.5 + 1.1 * v) * u + "px"; cd.style.width = (.5 + 1.1 * (1 - v)) * u + "px";
@@ -262,7 +306,7 @@
       var L = P[v], j = clave == null ? pos[v] : L.findIndex(function (p) { return p.k === clave; }); if (j < 0) j = 0; if (!una) j -= j % 2;
       if (v === vista) { if (j !== pos[v]) pasar(j > pos[v] ? 1 : -1, j); return; }
       // Cambiar de pestaña también es pasar hojas: se arma la nueva sección debajo y gira una sola
-      var orden = ["dia", "mes", "anio", "album"], dir = orden.indexOf(v) > orden.indexOf(vista) ? 1 : -1, viejas = [hi.firstChild, hd.firstChild]; vista = v; pos[v] = j; cache = {}; pintar(); if (quieto) return;
+      var orden = ["cumbre", "dia", "mes", "anio", "album"], dir = orden.indexOf(v) > orden.indexOf(vista) ? 1 : -1, viejas = [hi.firstChild, hd.firstChild]; vista = v; pos[v] = j; cache = {}; pintar(); if (quieto) return;
       var nI = hi.firstChild, nD = hd.firstChild, a = aire = { cv: H, j: j, vuelve: una && dir < 0, dir: una ? 1 : dir }, act, rev;
       if (una) { act = a.vuelve ? nD : viejas[1]; rev = reverso(); hd.replaceChildren(a.vuelve ? viejas[1] : nD); a.q = [a.vuelve ? -W : W, H]; } else if (dir > 0) { act = viejas[1]; rev = nI; hi.replaceChildren(viejas[0]); a.q = [W, H]; } else { act = viejas[0]; rev = nD; hd.replaceChildren(viejas[1]); a.q = [W, H]; }
       aAct.firstChild.style.cssText = "left:" + (a.dir > 0 ? sx : 0) + "px;width:" + W + "px"; aVue.firstChild.style.cssText = "left:" + (a.dir > 0 ? sx - W : sx) + "px;width:" + W + "px"; aAct.firstChild.replaceChildren(act); aVue.firstChild.replaceChildren(rev); A.classList.add("si"); doblar(); soltar(true, 760, .13);
@@ -280,7 +324,7 @@
     R.addEventListener("pointerup", fin); R.addEventListener("pointercancel", fin);
     R.addEventListener("click", function (e) {
       if (R.dataset.arrastre) return; var c = function (s) { return e.target.closest(s); }, b;
-      if (c(".cu-velo")) return; if (c(".cu-imp")) return elegirImpresion(); if (c(".cu-aa")) return elegirLetra(); if (c(".cu-col")) return elegirColor(); if ((b = c("[data-cuaderno]"))) return b.dataset.cuaderno === anioC ? abrirTapa() : cambiarAnio(b.dataset.cuaderno); if ((b = c("[data-otro]"))) { masViejo = +b.dataset.otro; return cambiarAnio(b.dataset.otro); } if (c(".cu-x")) return cerrado ? cerrar() : cerrarTapa(); if (c(".cu-bru")) return op.alBrujula && op.alBrujula(brujula().anio || null); if (c(".cu-tapa")) return abrirTapa(); if (e.target === R && !cerrado) return cerrarTapa(); if (c(".cu-cinta")) return ir("dia", D.hoy);
+      if (c(".cu-velo")) return; if (c(".cu-imp")) return elegirImpresion(); if (c(".cu-aa")) return elegirLetra(); if (c(".cu-col")) return elegirColor(); if ((b = c("[data-cuaderno]"))) return b.dataset.cuaderno === anioC ? abrirTapa() : cambiarAnio(b.dataset.cuaderno); if ((b = c("[data-otro]"))) { masViejo = +b.dataset.otro; return cambiarAnio(b.dataset.otro); } if (c(".cu-x")) return cerrado ? cerrar() : cerrarTapa(); if (c(".cu-bru") || c("[data-brujula]")) return op.alBrujula && op.alBrujula(brujula().anio || null); if (c(".cu-tapa")) return abrirTapa(); if (e.target === R && !cerrado) return cerrarTapa(); if (c(".cu-cinta")) return ir("dia", D.hoy);
       if ((b = c("[data-paso]"))) return pasar(+b.dataset.paso); if ((b = c("[data-v]"))) return ir(b.dataset.v); if ((b = c("[data-escribir]"))) return escribir(b.dataset.escribir);
       if ((b = c("[data-paginas]"))) return op.alPaginas(b.dataset.paginas); if ((b = c("[data-revista]"))) return op.alRevista(b.dataset.revista); if (c("[data-armar]")) { return op.alAlbum(anioC); } if ((b = c("[data-nueva]"))) return op.alFoto(b.dataset.nueva); if ((b = c("[data-foto]"))) return grande(b.dataset.foto); if ((b = c("[data-mes]"))) return ir("mes", b.dataset.mes);
       if ((b = c("[data-dia]"))) { var f = b.dataset.dia; if (!P.dia.some(function (p) { return p.k === f; })) { var ahora = P.dia[pos.dia]; extra[f] = 1; P = listas(); pos.dia = Math.max(0, P.dia.findIndex(function (p) { return ahora && p.k === ahora.k; })); } ir("dia", f); }
@@ -322,18 +366,19 @@
     function elegirImpresion() {
       var as = aniosConAlgo(), sel = as.indexOf(anioC) >= 0 ? anioC : as[0];
       var v = velo('<form class="cu-nota" role="dialog" aria-label="' + esc(tx("impt")) + '"><h2>' + esc(tx("impt")) + "</h2><p>" + esc(tx("impd")) + "</p><label>" + esc(tx("anio")) + '<select name="a">' + as.map(function (a) { return "<option" + (a === sel ? " selected" : "") + ">" + a + "</option>"; }).join("") + "</select></label><fieldset>" +
-        [["portada", 1], ["anio", 1], ["mes", 1], ["dia", 1], ["album", 1], ["fondo", 1]].map(function (c) { return '<label class="op"><input type="checkbox" name="' + c[0] + '" checked>' + esc(tx(c[0])) + "</label>"; }).join("") + '</fieldset><p class="err" role="alert"></p><div><button type="button" class="no">' + esc(tx("cancelar")) + '</button><button class="ok">' + esc(tx("imprimir")) + "</button></div></form>", "select");
+        [["portada", 1], ["cumbre", 1], ["anio", 1], ["mes", 1], ["dia", 1], ["album", 1], ["fondo", 1]].map(function (c) { return '<label class="op"><input type="checkbox" name="' + c[0] + '" checked>' + esc(tx(c[0])) + "</label>"; }).join("") + '</fieldset><p class="err" role="alert"></p><div><button type="button" class="no">' + esc(tx("cancelar")) + '</button><button class="ok">' + esc(tx("imprimir")) + "</button></div></form>", "select");
       v.querySelector(".no").onclick = v.cerrar;
       v.querySelector("form").onsubmit = function (e) {
-        e.preventDefault(); var q = {}, f = e.target; ["portada", "anio", "mes", "dia", "album", "fondo"].forEach(function (k) { q[k] = f.elements[k].checked; });
+        e.preventDefault(); var q = {}, f = e.target; ["portada", "cumbre", "anio", "mes", "dia", "album", "fondo"].forEach(function (k) { q[k] = f.elements[k].checked; });
         var ok = v.querySelector(".ok"); ok.disabled = true; ok.textContent = tx("preparando");
         documento(f.elements.a.value, q).then(function (h) { if (!h) { ok.disabled = false; ok.textContent = tx("imprimir"); v.querySelector(".err").textContent = tx("impnada"); return; } var n = tx("titulo") + " " + f.elements.a.value; return Promise.resolve((op.alImprimir || imprimirWeb)(h, n)).then(v.cerrar); });
       };
     }
     function documento(a, q) {
-      var hs = [], pon = function (t, p, cls) { hs.push('<section class="pg ' + (hs.length % 2 ? "i" : "d") + " " + (cls || "") + '">' + G[t](p) + "</section>"); }, de = function (l) { return l.filter(function (p) { return p.k && p.k.slice(0, 4) === a && (p.t !== "dia" || escrito(p.k) || REC[p.k]); }); }, antesC = anioC, dias, n = 0; anioC = a; dias = de(listas().dia); imprimiendo = true;
+      var hs = [], pon = function (t, p, cls) { hs.push('<section class="pg ' + (hs.length % 2 ? "i" : "d") + " " + (cls || "") + '">' + G[t](p) + "</section>"); }, de = function (l) { return l.filter(function (p) { return p.k && p.k.slice(0, 4) === a && (p.t !== "dia" || escrito(p.k) || REC[p.k]); }); }, antesC = anioC, dias, LC, n = 0; anioC = a; LC = listas(); dias = de(LC.dia); imprimiendo = true;
       try {
         if (q.portada) { hs.push('<section class="pg tapa t-' + colorDe(a) + '">' + rotulo(a) + "</section>"); }
+        if (q.cumbre) { var mz = mensuales(a), hay4 = { cumbre1: ((brujula() || {}).cumbre || "").trim(), cumbre2: delAnio().length, cumbre3: mz.some(function (z) { return (z.m.d || []).length; }), cumbre4: delAnio().some(function (z) { return avance(z) >= 1; }) || mz.some(function (z) { return z.m.p >= 1; }) }; LC.cumbre.forEach(function (p) { if (hay4[p.t]) { pon(p.t, p); n++; } }); }
         if (q.anio) { pon("anio1", { k: a }); pon("anio2", { k: a }); n++; }
         for (var m = 1; m <= 12; m++) { var k = a + "-" + dos(m), x = D.meses[k] || {}, ds = dias.filter(function (p) { return p.k.slice(0, 7) === k; }), hay = (x.metas || []).length || (x.logros || "").trim() || (x.agradecido || "").trim();
           if (q.mes && k <= D.hoy.slice(0, 7) && (ds.length || hay)) { pon("mes1", { k: k }); if (hay) pon("mes2", { k: k }); n++; } if (q.dia) ds.forEach(function (p) { pon("dia", p); n++; }); }
@@ -372,7 +417,7 @@
     }
 
     /* ---------- Vida ---------- */
-    function normal(d) { return { hoy: d.hoy, dias: d.dias || {}, recuerdos: (d.recuerdos || []).filter(function (r) { return /^\d{4}-\d\d-\d\d$/.test(r.f || ""); }), meses: d.meses || {}, anios: d.anios || {}, brujulas: d.brujulas || {}, nombre: String(d.nombre || "").trim() }; }
+    function normal(d) { return { hoy: d.hoy, dias: d.dias || {}, recuerdos: (d.recuerdos || []).filter(function (r) { return /^\d{4}-\d\d-\d\d$/.test(r.f || ""); }), meses: d.meses || {}, anios: d.anios || {}, brujulas: d.brujulas || {}, metas: d.metas || [], nombre: String(d.nombre || "").trim() }; }
     function refrescar() { var p = P[vista][pos[vista]], k = p && (p.k || (P[vista][pos[vista] + 1] || {}).k); cache = {}; P = listas(); pintarBrujula(); if (cerrado) pintarEstante(); if (k) pos[vista] = Math.max(0, P[vista].findIndex(function (q) { return q.k === k; })); pintar(); }
     function poner(d) { if (aire) return setTimeout(function () { poner(d); }, 200); var ya = {}; D.recuerdos.forEach(function (r) { ya[r.id] = 1; }); D = normal(d); var n = D.recuerdos.filter(function (r) { return !ya[r.id] && r.fotos && r.fotos.length; })[0]; nuevo = n ? n.id : null; refrescar(); if (n && vista === "dia" && !cerrado) ir("dia", n.f); setTimeout(function () { nuevo = null; }, 900); }
     function cerrar() { removeEventListener("keydown", teclas, true); removeEventListener("paste", pegar); removeEventListener("resize", ajustar); R.remove(); if (op.alCerrar) op.alCerrar(); }
