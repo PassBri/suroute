@@ -712,7 +712,7 @@ private fun AppPrincipal(inicio: String = Rutas.RUTA) {
                 )
             }
             composable(Rutas.CUADERNO) {
-                com.rutaalacima.app.ui.cuaderno.CuadernoScreen(onBack = { if (nav.currentDestination?.route == Rutas.CUADERNO) nav.popBackStack() }, onArmar = { nav.navigate(Rutas.albumArmar(it)) })
+                com.rutaalacima.app.ui.cuaderno.CuadernoScreen(onBack = { if (nav.currentDestination?.route == Rutas.CUADERNO) nav.popBackStack() }, onArmar = { nav.navigate(Rutas.albumArmar(it)) }, onBrujula = { nav.navigate(Rutas.VISION) })
             }
             composable(Rutas.ALBUMES) {
                 com.rutaalacima.app.ui.album.MisAlbumesScreen(onAbrir = { nav.navigate(Rutas.albumArmar(it)) }, onBack = { nav.popBackStack() })

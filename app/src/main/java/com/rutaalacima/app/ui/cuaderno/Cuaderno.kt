@@ -42,6 +42,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -51,11 +52,18 @@ import androidx.lifecycle.viewModelScope
 import com.rutaalacima.app.AppContainer
 import com.rutaalacima.app.R
 import com.rutaalacima.app.data.local.diasMarcados
+import com.rutaalacima.app.domain.model.Mandala
+import com.rutaalacima.app.domain.model.MetodoCima
 import com.rutaalacima.app.ui.album.AlbumViewModel
+import com.rutaalacima.app.ui.album.EditorPaginas
 import com.rutaalacima.app.ui.album.HojaRecuerdo
+import com.rutaalacima.app.ui.album.MotorAlbum
 import com.rutaalacima.app.ui.album.Recuerdo
+import com.rutaalacima.app.ui.album.VisorRevista
 import com.rutaalacima.app.ui.album.recuerdoNuevo
 import com.rutaalacima.app.ui.components.rutaViewModel
+import com.rutaalacima.app.ui.ruta.avanceCamp
+import com.rutaalacima.app.ui.vision.nombreCodigo
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -63,6 +71,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
@@ -76,7 +85,7 @@ import kotlinx.serialization.json.put
  */
 class CuadernoViewModel(private val c: AppContainer) : ViewModel() {
     /** Los datos del cuaderno, con las mismas claves de la web. */
-    suspend fun datos(recuerdos: List<Recuerdo>): JsonObject {
+    suspend fun datos(recuerdos: List<Recuerdo>, nombres: List<String>): JsonObject {
         val dao = c.db.sincroniaDao()
         val dias = dao.agenda("").filter { it.victorias.isNotBlank() || it.aprendizaje.isNotBlank() || it.gratitud.isNotBlank() }
         val meses = dao.meses().associateBy { it.clave }
@@ -93,10 +102,29 @@ class CuadernoViewModel(private val c: AppContainer) : ViewModel() {
                 }) }
             })
             put("anios", buildJsonObject { dao.balances().forEach { b -> put("${b.anio}", buildJsonObject { put("mejor", b.loMejor); put("sigue", b.objetivosProximo) }) } })
-            put("recuerdos", recuerdosJson(recuerdos))
+            put("recuerdos", JsonArray(recuerdosJson(recuerdos)))
+            put("brujula", brujula(nombres))
         }
     }
-    private fun recuerdosJson(l: List<Recuerdo>) = JsonArray(l.map { r -> JsonObject(Json.parseToJsonElement(r.json()).jsonObject + ("id" to JsonPrimitive(r.id))) })
+    /** La Brújula de 9 cuadros: la de este año si existe; si no, la general. Con la misma cuenta de avance que Mi ruta. */
+    private suspend fun brujula(nombres: List<String>): JsonObject {
+        val todas = c.db.visionDao().todas(); val y = LocalDate.now().year
+        val anio = if (todas.any { Mandala.anioDeOrigen(it.origen) == y }) y else null
+        val (cumbre, camps) = Mandala.repartir(todas.filter { Mandala.anioDeOrigen(it.origen) == anio }, { it.origen }, { it.eje })
+        val mandala = c.respuestas.cargar(Mandala.WORKBOOK); val vision = c.respuestas.cargar("vision")
+        val dif = MetodoCima.calcular(MetodoCima.pasosDe(camps.map { it?.id }, mandala), LocalDate.now()).dificultad
+        val frase = cumbre?.let { it.afirmacion.ifBlank { it.titulo } }.orEmpty().ifBlank { c.perfil.perfil.first().cumbreFrase }
+        return buildJsonObject {
+            if (anio != null) put("anio", anio)
+            put("cumbre", frase.trim())
+            put("camps", JsonArray(Mandala.CAMPAMENTOS_FIJOS.mapIndexed { i, _ -> buildJsonObject {
+                val k = camps.getOrNull(i)
+                put("n", nombres[i]); put("t", k?.let { it.afirmacion.ifBlank { it.titulo } }.orEmpty().trim())
+                put("p", k?.let { Math.round(avanceCamp(it.id, mandala, vision, dif) * 100) } ?: 0)
+            } }))
+        }
+    }
+    private fun recuerdosJson(l: List<Recuerdo>) = l.map { r -> JsonObject(Json.parseToJsonElement(r.json()).jsonObject + ("id" to JsonPrimitive(r.id))) }
     /** El tipo de letra elegido: una respuesta («cuaderno#letra»), así es el mismo en la web y en los teléfonos. */
     suspend fun letra(): String = c.respuestas.observar("cuaderno").first()["cuaderno#letra"].orEmpty()
     fun guardarLetra(k: String) = viewModelScope.launch { c.respuestas.guardar("cuaderno", "cuaderno#letra", k) }
@@ -108,10 +136,23 @@ class CuadernoViewModel(private val c: AppContainer) : ViewModel() {
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
-fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit) {
+fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () -> Unit) {
     val vm = rutaViewModel { CuadernoViewModel(it) }
     val album = rutaViewModel { AlbumViewModel(it) }
-    val recuerdos by album.recuerdos.collectAsStateWithLifecycle()
+    val privados by album.recuerdos.collectAsStateWithLifecycle()
+    val posts by album.posts.collectAsStateWithLifecycle()
+    val cfgs by album.cfgs.collectAsStateWithLifecycle()
+    // Los recuerdos y las publicaciones propias con foto, igual que entran en el Álbum del año (respetan lo que allí se sacó)
+    val recuerdos = remember(privados, posts, cfgs) { privados + posts.mapNotNull { p ->
+        val alc = p.anio.toString(); val cf = cfgs[alc] ?: JsonObject(emptyMap()); val id = "post:${p.id}"
+        fun lista(k: String) = (cf[k] as? JsonArray)?.mapNotNull { it.jsonPrimitive.contentOrNull }.orEmpty()
+        if (cf["pub"]?.jsonPrimitive?.booleanOrNull == false || id in lista("ex")) return@mapNotNull null
+        val r = album.recuerdoPost(alc, p); val tx = (cf["txt"] as? JsonObject)?.get(id) as? JsonObject; val fuera = lista("exf")
+        val fotos = r.fotos.filter { it.r !in fuera }
+        if (fotos.isEmpty()) null else r.copy(id = id, f = if (r.f.startsWith(alc)) r.f else "$alc-01-01", t = tx?.get("t")?.jsonPrimitive?.contentOrNull ?: p.metaTitulo, n = tx?.get("n")?.jsonPrimitive?.contentOrNull ?: p.texto, fotos = fotos)
+    } }
+    var paginas by remember { mutableStateOf<String?>(null) }
+    var revista by remember { mutableStateOf<String?>(null) }
     val alcance = rememberCoroutineScope()
     var nuevo by remember { mutableStateOf<Recuerdo?>(null) }
     var web by remember { mutableStateOf<WebView?>(null) }
@@ -121,12 +162,14 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit) {
     val idioma = LocalConfiguration.current.locales[0].language
     val volver by rememberUpdatedState(onBack)
     val armar by rememberUpdatedState(onArmar)
+    val brujula by rememberUpdatedState(onBrujula)
+    val nombres = Mandala.CAMPAMENTOS_FIJOS.map { nombreCodigo(it) }
 
     // Se abre cuando la página está lista, y se vuelve a pintar (sin perder la página) cuando cambia un recuerdo
     LaunchedEffect(lista, recuerdos) {
         val w = web ?: return@LaunchedEffect
         if (!lista) return@LaunchedEffect
-        val d = vm.datos(recuerdos)
+        val d = vm.datos(recuerdos, nombres)
         if (abierto) w.evaluateJavascript("window.CUADERNO&&CUADERNO.datos($d)", null)
         else {
             val letra = vm.letra()
@@ -151,9 +194,13 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit) {
                                 }
                                 "guardar" -> vm.guardar(s("f"), s("v"), s("a"), s("g"))
                                 "letra" -> vm.guardarLetra(s("v"))
+                                "paginas" -> paginas = s("f")
+                                "revista" -> alcance.launch { revista = MotorAlbum.armar(cx, album.datos(cx, s("f")), "revista")?.html }
+                                "editar" -> { val r = album.recuerdos.value.firstOrNull { it.id == s("id") }; if (r != null) nuevo = r else paginas = s("f").take(4) }
                                 "nueva" -> nuevo = recuerdoNuevo(runCatching { LocalDate.parse(s("f")) }.getOrDefault(LocalDate.now()))
                                 "imprimir" -> ImpresoraCuaderno.imprimir(cx, s("h"), s("n"))
                                 "album" -> armar(s("f"))
+                                "brujula" -> brujula()
                                 "cerrar" -> volver()
                             }
                         }
@@ -165,6 +212,10 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit) {
         }, Modifier.fillMaxSize(), onRelease = { web = null; it.destroy() })
     }
     nuevo?.let { HojaRecuerdo(album, it) { nuevo = null } }
+    // El mismo editor de páginas y la misma revista del Álbum
+    val cx = LocalContext.current
+    paginas?.let { alc -> EditorPaginas(album, alc, onHojear = { a -> alcance.launch { revista = MotorAlbum.armar(cx, album.datos(cx, a), "revista")?.html } }) { paginas = null } }
+    revista?.let { VisorRevista(it) { revista = null } }
 }
 
 /** El diálogo de impresión del sistema (una impresora o «Guardar como PDF»), en A5: el documento lo arma el motor. */

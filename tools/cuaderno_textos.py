@@ -53,6 +53,15 @@ portada|Portada|Cover|Capa|Couverture|Einband|Copertina|封面|表紙|표지|ا�
 fondo|Fondo marfil|Ivory background|Fundo marfim|Fond ivoire|Elfenbein-Hintergrund|Sfondo avorio|象牙色背景|アイボリーの背景|아이보리 배경|خلفية عاجية|हाथीदाँत रंग की पृष्ठभूमि|Фон слоновой кости
 preparando|Preparando…|Preparing…|Preparando…|Préparation…|Wird vorbereitet…|Preparazione…|准备中…|準備中…|준비 중…|جارٍ التحضير…|तैयार हो रहा है…|Подготовка…
 impnada|Ese año no tiene nada de lo que elegiste.|That year has nothing from what you chose.|Esse ano não tem nada do que você escolheu.|Cette année ne contient rien de ce que tu as choisi.|Für dieses Jahr gibt es nichts davon.|Quell'anno non ha nulla di ciò che hai scelto.|该年份没有所选内容。|その年には選んだ内容がありません。|그 해에는 선택한 내용이 없습니다.|لا يوجد في تلك السنة شيء مما اخترته.|उस साल में चुनी हुई कोई सामग्री नहीं है।|За этот год нет ничего из выбранного.
+cerrarc|Cerrar el cuaderno|Close the notebook|Fechar o caderno|Fermer le carnet|Notizbuch schließen|Chiudi il quaderno|合上笔记本|ノートを閉じる|노트 덮기|أغلق الدفتر|डायरी बंद करें|Закрыть тетрадь
+salir|Salir|Exit|Sair|Quitter|Verlassen|Esci|退出|終了|나가기|خروج|बाहर निकलें|Выйти
+abrirb|Abrir mi Brújula|Open my Compass|Abrir minha Bússola|Ouvrir ma Boussole|Meinen Kompass öffnen|Apri la mia Bussola|打开我的指南针|コンパスを開く|내 나침반 열기|افتح بوصلتي|मेरा कम्पास खोलें|Открыть мой Компас
+cumbre|Mi cumbre|My summit|Meu cume|Mon sommet|Mein Gipfel|La mia vetta|我的顶峰|わたしの頂|나의 정상|قمتي|मेरा शिखर|Моя вершина
+sincumbre|Escribe tu cumbre|Write your summit|Escreva seu cume|Écris ton sommet|Schreib deinen Gipfel|Scrivi la tua vetta|写下你的顶峰|頂を書こう|정상을 적어 보세요|اكتب قمتك|अपना शिखर लिखें|Напиши свою вершину
+edpag|Editar páginas|Edit pages|Editar páginas|Modifier les pages|Seiten bearbeiten|Modifica pagine|编辑页面|ページを編集|페이지 편집|تعديل الصفحات|पन्ने संपादित करें|Изменить страницы
+revista|Hojear como revista|View as a magazine|Folhear como revista|Feuilleter en magazine|Als Magazin ansehen|Sfoglia come rivista|杂志模式浏览|雑誌のように見る|잡지처럼 보기|تصفّح كمجلة|पत्रिका की तरह देखें|Листать как журнал
+revistac|Revista|Magazine|Revista|Magazine|Magazin|Rivista|杂志|雑誌|잡지|مجلة|पत्रिका|Журнал
+editar|Editar|Edit|Editar|Modifier|Bearbeiten|Modifica|编辑|編集|편집|تعديل|संपादित करें|Изменить
 sub|Hojea tu día, tu mes, tu año y tu álbum|Leaf through your day, month, year and album|Folheie seu dia, mês, ano e álbum|Feuillette ton jour, ton mois, ton année et ton album|Blättere durch Tag, Monat, Jahr und Album|Sfoglia giorno, mese, anno e album|翻阅你的日、月、年和相册|日・月・年・アルバムをめくる|하루, 한 달, 한 해와 앨범을 넘겨 보세요|تصفّح يومك وشهرك وسنتك وألبومك|अपना दिन, महीना, साल और एल्बम पलटें|Листай свой день, месяц, год и альбом
 """
 filas = [l.split("|") for l in T.strip().splitlines()]
