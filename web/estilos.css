@@ -7102,8 +7102,8 @@ label.alb-ed:has(input:checked) { border-color: var(--burdeos); background: colo
 label.alb-ed input { margin-top: 3px; accent-color: var(--burdeos); }
 label.alb-ed span { display: grid; gap: 2px; } label.alb-ed small { font-size: 12.5px; color: var(--tinta-suave); }
 .alb-desc { margin: -4px 0 0; font-size: 12.5px; }
-.alb-visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #2A2623; }
-.alb-visor::backdrop { background: #2A2623; }
+.alb-visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #CDD4D4; }
+.alb-visor::backdrop { background: #CDD4D4; }
 .alb-visor iframe { width: 100%; height: 100%; border: 0; display: block; }
 .alb-visor-x { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; z-index: 2; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgb(239 230 211 / .35); background: rgb(42 38 35 / .7); display: grid; place-items: center; cursor: pointer; }
 .alb-visor-x svg { width: 22px; height: 22px; fill: #EFE6D3; }
@@ -7617,7 +7617,7 @@ label.alb-ed span { display: grid; gap: 2px; } label.alb-ed small { font-size: 1
 .alb-ed-sel { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--tinta-suave); }
 .alb-ed-sel select { font: inherit; font-size: 14px; color: var(--tinta); padding: 7px 10px; border-radius: 10px; border: 1px solid var(--linea); background: var(--hoja); }
 .alb-ed-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) 380px; min-height: 0; }
-.alb-ed-cuerpo iframe { width: 100%; height: 100%; border: 0; display: block; background: #E7E1D6; }
+.alb-ed-cuerpo iframe { width: 100%; height: 100%; border: 0; display: block; background: #D3D9D9; }
 .alb-ed-lado { overflow-y: auto; overscroll-behavior: contain; padding: 18px 20px 28px; border-left: 1px solid var(--linea); background: var(--hoja); }
 .alb-ed-lado h3 { margin: 2px 0 12px; }
 .alb-ed-pag { margin: 0; font-size: 12.5px; color: var(--tinta-suave); }

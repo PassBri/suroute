@@ -134,12 +134,16 @@ enum MiCuaderno {
         let foto = pub.isEmpty ? "" : posts.first { $0.id == pub }?.image_url ?? ""
         return ["foto": foto, "anio": b.anio ?? 0, "cumbre": cumbre.isEmpty ? Perfil(a).cumbre : cumbre, "camps": camps]
     }
+    private static var listos = false
+    /// El cuero, el papel y las letras del cuaderno, que el Álbum también usa (una vez por apertura de la app)
+    static func materiales() { if !listos { _ = preparar() } }
     /// El motor se copia junto a las fotos, así WebKit puede leer las dos cosas (igual que el del álbum)
     static func preparar() -> URL? {
         guard let origen = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "cuaderno")?.deletingLastPathComponent() else { return nil }
         let fm = FileManager.default, destino = fm.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("cuaderno", isDirectory: true)
         try? fm.removeItem(at: destino)
         do { try fm.copyItem(at: origen, to: destino) } catch { return nil }
+        listos = true
         // El motor del álbum, para que las fotos se vean con su edición (encuadre, filtro y luz)
         if let js = Bundle.main.url(forResource: "album", withExtension: "js", subdirectory: "album") {
             let alb = destino.deletingLastPathComponent().appendingPathComponent("album", isDirectory: true)
