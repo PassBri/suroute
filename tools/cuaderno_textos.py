@@ -62,6 +62,15 @@ edpag|Editar páginas|Edit pages|Editar páginas|Modifier les pages|Seiten bearb
 revista|Hojear como revista|View as a magazine|Folhear como revista|Feuilleter en magazine|Als Magazin ansehen|Sfoglia come rivista|杂志模式浏览|雑誌のように見る|잡지처럼 보기|تصفّح كمجلة|पत्रिका की तरह देखें|Листать как журнал
 revistac|Revista|Magazine|Revista|Magazine|Magazin|Rivista|杂志|雑誌|잡지|مجلة|पत्रिका|Журнал
 editar|Editar|Edit|Editar|Modifier|Bearbeiten|Modifica|编辑|編集|편집|تعديل|संपादित करें|Изменить
+color|Color de la tapa|Cover color|Cor da capa|Couleur de la couverture|Farbe des Einbands|Colore della copertina|封面颜色|表紙の色|표지 색|لون الغلاف|आवरण का रंग|Цвет обложки
+c_burdeos|Burdeos|Burgundy|Bordô|Bordeaux|Bordeaux|Bordeaux|酒红|ボルドー|버건디|خمري|बरगंडी|Бордовый
+c_azul|Azul|Blue|Azul|Bleu|Blau|Blu|蓝色|青|파랑|أزرق|नीला|Синий
+c_verde|Verde|Green|Verde|Vert|Grün|Verde|绿色|緑|초록|أخضر|हरा|Зелёный
+c_grafito|Grafito|Graphite|Grafite|Graphite|Graphit|Grafite|石墨灰|グラファイト|흑연색|رمادي داكن|ग्रेफ़ाइट|Графит
+c_miel|Miel|Honey|Mel|Miel|Honig|Miele|蜜色|はちみつ色|꿀색|عسلي|शहद|Медовый
+c_ciruela|Ciruela|Plum|Ameixa|Prune|Pflaume|Prugna|梅紫|プラム|자두색|برقوقي|आलूबुखारा|Сливовый
+estante|Mis cuadernos por año|My notebooks by year|Meus cadernos por ano|Mes carnets par année|Meine Notizbücher nach Jahr|I miei quaderni per anno|按年份的笔记本|年ごとのノート|연도별 노트|دفاتري حسب السنة|साल के अनुसार मेरी डायरियाँ|Мои тетради по годам
+otroanio|Abrir el cuaderno de un año anterior|Open an earlier year's notebook|Abrir o caderno de um ano anterior|Ouvrir le carnet d'une année précédente|Notizbuch eines früheren Jahres öffnen|Apri il quaderno di un anno precedente|打开更早年份的笔记本|前の年のノートを開く|이전 해의 노트 열기|افتح دفتر سنة سابقة|पिछले साल की डायरी खोलें|Открыть тетрадь за более ранний год
 sub|Hojea tu día, tu mes, tu año y tu álbum|Leaf through your day, month, year and album|Folheie seu dia, mês, ano e álbum|Feuillette ton jour, ton mois, ton année et ton album|Blättere durch Tag, Monat, Jahr und Album|Sfoglia giorno, mese, anno e album|翻阅你的日、月、年和相册|日・月・年・アルバムをめくる|하루, 한 달, 한 해와 앨범을 넘겨 보세요|تصفّح يومك وشهرك وسنتك وألبومك|अपना दिन, महीना, साल और एल्बम पलटें|Листай свой день, месяц, год и альбом
 """
 filas = [l.split("|") for l in T.strip().splitlines()]

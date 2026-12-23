@@ -16,7 +16,7 @@ struct BrujulaVista: View {
     /// Copiar a este año: 0 = la Brújula general; un año = la de ese año. Pide confirmar si el año ya tiene algo.
     @State private var copiarDe: Int?
     @State private var avisoCopia: String?
-    init(abrir81: Bool = false) { _capa = State(initialValue: abrir81 ? 81 : 9) }
+    init(abrir81: Bool = false, anio: Int? = nil) { _capa = State(initialValue: abrir81 ? 81 : 9); _anio = State(initialValue: anio) }
 
     private func pedirCopia(_ y: Int, _ de: Int) { if Brujula(a, anio: y).vacia { copiar(y, de) } else { copiarDe = de } }
     private func copiar(_ y: Int, _ de: Int) {

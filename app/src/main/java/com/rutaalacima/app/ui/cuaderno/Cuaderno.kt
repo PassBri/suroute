@@ -103,13 +103,17 @@ class CuadernoViewModel(private val c: AppContainer) : ViewModel() {
             })
             put("anios", buildJsonObject { dao.balances().forEach { b -> put("${b.anio}", buildJsonObject { put("mejor", b.loMejor); put("sigue", b.objetivosProximo) }) } })
             put("recuerdos", JsonArray(recuerdosJson(recuerdos)))
-            put("brujula", brujula(nombres))
+            put("brujulas", brujulas(nombres)); put("nombre", c.perfil.perfil.first().nombre)
         }
     }
-    /** La Brújula de 9 cuadros: la de este año si existe; si no, la general. Con la misma cuenta de avance que Mi ruta. */
-    private suspend fun brujula(nombres: List<String>): JsonObject {
-        val todas = c.db.visionDao().todas(); val y = LocalDate.now().year
-        val anio = if (todas.any { Mandala.anioDeOrigen(it.origen) == y }) y else null
+    /** La Brújula de 9 cuadros de cada año que la tenga, y la general («»). */
+    private suspend fun brujulas(nombres: List<String>): JsonObject {
+        val anios = c.db.visionDao().todas().mapNotNull { Mandala.anioDeOrigen(it.origen) }.distinct()
+        return JsonObject((listOf<Int?>(null) + anios).associate { (it?.toString() ?: "") to brujula(nombres, it) })
+    }
+    /** La de un año, con la misma cuenta de avance que Mi ruta. */
+    private suspend fun brujula(nombres: List<String>, anio: Int?): JsonObject {
+        val todas = c.db.visionDao().todas()
         val (cumbre, camps) = Mandala.repartir(todas.filter { Mandala.anioDeOrigen(it.origen) == anio }, { it.origen }, { it.eje })
         val mandala = c.respuestas.cargar(Mandala.WORKBOOK); val vision = c.respuestas.cargar("vision")
         val dif = MetodoCima.calcular(MetodoCima.pasosDe(camps.map { it?.id }, mandala), LocalDate.now()).dificultad
@@ -127,6 +131,9 @@ class CuadernoViewModel(private val c: AppContainer) : ViewModel() {
     private fun recuerdosJson(l: List<Recuerdo>) = l.map { r -> JsonObject(Json.parseToJsonElement(r.json()).jsonObject + ("id" to JsonPrimitive(r.id))) }
     /** El tipo de letra elegido: una respuesta («cuaderno#letra»), así es el mismo en la web y en los teléfonos. */
     suspend fun letra(): String = c.respuestas.observar("cuaderno").first()["cuaderno#letra"].orEmpty()
+    /** El color de la tapa de cada año («2026:azul,2025:verde»). */
+    suspend fun tapas(): String = c.respuestas.observar("cuaderno").first()["cuaderno#tapas"].orEmpty()
+    fun guardarTapas(v: String) = viewModelScope.launch { c.respuestas.guardar("cuaderno", "cuaderno#tapas", v) }
     fun guardarLetra(k: String) = viewModelScope.launch { c.respuestas.guardar("cuaderno", "cuaderno#letra", k) }
     fun guardar(fecha: String, victorias: String, aprendizaje: String, gratitud: String) = viewModelScope.launch {
         val f = runCatching { LocalDate.parse(fecha) }.getOrNull() ?: return@launch
@@ -172,9 +179,9 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
         val d = vm.datos(recuerdos, nombres)
         if (abierto) w.evaluateJavascript("window.CUADERNO&&CUADERNO.datos($d)", null)
         else {
-            val letra = vm.letra()
+            val letra = vm.letra(); val tapas = vm.tapas()
             abierto = true
-            w.evaluateJavascript("CuadernoSR.app(${buildJsonObject { put("datos", d); put("idioma", idioma); put("noche", noche); put("letra", letra) }})", null)
+            w.evaluateJavascript("CuadernoSR.app(${buildJsonObject { put("datos", d); put("idioma", idioma); put("noche", noche); put("letra", letra); put("tapas", tapas) }})", null)
         }
     }
     Box(Modifier.fillMaxSize().background(if (noche) Color(0xFF14191D) else Color(0xFFD3D9D9)).systemBarsPadding().imePadding()) {
@@ -194,6 +201,7 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
                                 }
                                 "guardar" -> vm.guardar(s("f"), s("v"), s("a"), s("g"))
                                 "letra" -> vm.guardarLetra(s("v"))
+                                "tapas" -> vm.guardarTapas(s("v"))
                                 "paginas" -> paginas = s("f")
                                 "revista" -> alcance.launch { revista = MotorAlbum.armar(cx, album.datos(cx, s("f")), "revista")?.html }
                                 "editar" -> { val r = album.recuerdos.value.firstOrNull { it.id == s("id") }; if (r != null) nuevo = r else paginas = s("f").take(4) }

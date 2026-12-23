@@ -13,6 +13,7 @@ struct MiCuadernoVista: View {
     @State private var pdf: URL?
     @State private var preparando = false
     @State private var brujula = false
+    @State private var anioBrujula: Int?
     @State private var posts: [Post] = []
     @State private var paginas: String?
     @State private var visor: URL?
@@ -24,7 +25,7 @@ struct MiCuadernoVista: View {
         let _ = a.version
         ZStack {
             (esquema == .dark ? Color(red: 0.078, green: 0.098, blue: 0.114) : Color(red: 0.827, green: 0.851, blue: 0.851)).ignoresSafeArea()
-            MiCuadernoWeb(datos: MiCuaderno.datos(a, posts: posts), noche: esquema == .dark, letra: a.respuesta("cuaderno#letra")) { o in
+            MiCuadernoWeb(datos: MiCuaderno.datos(a, posts: posts), noche: esquema == .dark, letra: a.respuesta("cuaderno#letra"), tapas: a.respuesta("cuaderno#tapas")) { o in
                 func s(_ k: String) -> String { o[k] as? String ?? "" }
                 switch s("que") {
                 case "guardar":
@@ -33,6 +34,8 @@ struct MiCuadernoVista: View {
                               ["victorias": .texto(s("v")), "aprendizaje": .texto(s("a")), "gratitud": .texto(s("g"))])
                 // Una respuesta («cuaderno#letra»), así la letra es la misma en la web y en los teléfonos
                 case "letra": a.responder("cuaderno", "cuaderno#letra", s("v"))
+                // El color de la tapa de cada año («2026:azul,2025:verde»)
+                case "tapas": a.responder("cuaderno", "cuaderno#tapas", s("v"))
                 case "nueva": nuevo = .nuevo(s("f").isEmpty ? Fecha.iso() : s("f"))
                 case "imprimir":
                     preparando = true
@@ -42,7 +45,7 @@ struct MiCuadernoVista: View {
                 case "revista": hojear(s("f"))
                 case "editar":
                     if let r = Album.todos(a).first(where: { $0.id == s("id") }) { nuevo = r } else { paginas = String(s("f").prefix(4)) }
-                case "brujula": brujula = true
+                case "brujula": anioBrujula = Int(s("f")); brujula = true
                 case "cerrar": cerrar()
                 default: break
                 }
@@ -65,7 +68,7 @@ struct MiCuadernoVista: View {
             }
             .background(Color(red: 42 / 255, green: 38 / 255, blue: 35 / 255))
         }
-        .sheet(isPresented: $brujula) { BrujulaVista() }
+        .sheet(isPresented: $brujula) { BrujulaVista(anio: anioBrujula) }
         .sheet(item: $nuevo) { HojaRecuerdo($0) }
         .navigationDestination(isPresented: Binding(get: { armar != nil }, set: { if !$0 { armar = nil } })) {
             ArmarAlbumVista(alc: armar ?? String(Fecha.anio), posts: [])
@@ -93,7 +96,7 @@ enum MiCuaderno {
             let fotos: [[String: Any]] = r.fotos.map { f in var x: [String: Any] = ["r": f.r, "w": f.w, "h": f.h]; f.edicion(&x); return x }
             return ["id": r.id, "f": r.f, "t": r.t, "n": r.n, "o": r.o, "fotos": fotos]
         }
-        return ["hoy": Fecha.iso(), "dias": dias, "meses": meses, "anios": anios, "recuerdos": recuerdos, "brujula": brujula(a)]
+        return ["hoy": Fecha.iso(), "dias": dias, "meses": meses, "anios": anios, "recuerdos": recuerdos, "brujulas": brujulas(a), "nombre": Perfil(a).nombre]
     }
     /// Las publicaciones propias con foto, igual que entran en el Álbum del año (respetan lo que allí se sacó y sus textos)
     private static func publicaciones(_ a: Almacen, _ posts: [Post]) -> [Recuerdo] {
@@ -108,9 +111,14 @@ enum MiCuaderno {
             return r
         }
     }
-    /// La Brújula de 9 cuadros: la de este año si existe; si no, la general
-    private static func brujula(_ a: Almacen) -> [String: Any] {
-        let deAnio = Brujula(a, anio: Fecha.anio), b = deAnio.vacia ? Brujula(a, anio: nil) : deAnio
+    /// La Brújula de 9 cuadros de cada año que la tenga, y la general («»)
+    private static func brujulas(_ a: Almacen) -> [String: Any] {
+        var r: [String: Any] = ["": brujula(a, nil)]
+        for y in Brujula.anios(a) { r[String(y)] = brujula(a, y) }
+        return r
+    }
+    private static func brujula(_ a: Almacen, _ anio: Int?) -> [String: Any] {
+        let b = Brujula(a, anio: anio)
         func frase(_ c: Casilla?) -> String { guard let c else { return "" }; return (c.afirmacion.isEmpty ? c.titulo : c.afirmacion).trimmingCharacters(in: .whitespacesAndNewlines) }
         let cumbre = frase(b.cumbre)
         let camps: [[String: Any]] = Campamento.fijos.enumerated().map { i, cod in
@@ -170,6 +178,7 @@ private struct MiCuadernoWeb: UIViewRepresentable {
     let datos: [String: Any]
     let noche: Bool
     let letra: String
+    let tapas: String
     let alMensaje: ([String: Any]) -> Void
     func makeCoordinator() -> Coord { Coord(self) }
     func makeUIView(context: Context) -> WKWebView {
@@ -191,7 +200,7 @@ private struct MiCuadernoWeb: UIViewRepresentable {
         private var firma: String?
         init(_ p: MiCuadernoWeb) { padre = p }
         private func firmaDe(_ d: [String: Any]) -> String {
-            (d["recuerdos"] as? [[String: Any]] ?? []).map { r in "\(r["id"] ?? "")\(r["f"] ?? "")\(r["t"] ?? "")\(r["n"] ?? "")\((r["fotos"] as? [Any])?.count ?? 0)" }.joined(separator: "|") + "\(d["brujula"] ?? "")"
+            (d["recuerdos"] as? [[String: Any]] ?? []).map { r in "\(r["id"] ?? "")\(r["f"] ?? "")\(r["t"] ?? "")\(r["n"] ?? "")\((r["fotos"] as? [Any])?.count ?? 0)" }.joined(separator: "|") + "\(d["brujulas"] ?? "")\(d["nombre"] ?? "")"
         }
         /// Solo si cambió un recuerdo: vuelve a pintar sin perder la página (lo escrito ya lo muestra el propio cuaderno)
         func recuerdos(_ w: WKWebView) {
@@ -202,7 +211,7 @@ private struct MiCuadernoWeb: UIViewRepresentable {
         }
         func webView(_ w: WKWebView, didFinish navigation: WKNavigation!) {
             firma = firmaDe(padre.datos)
-            let d: [String: Any] = ["datos": padre.datos, "idioma": Locale.current.language.languageCode?.identifier ?? "es", "noche": padre.noche, "letra": padre.letra]
+            let d: [String: Any] = ["datos": padre.datos, "idioma": Locale.current.language.languageCode?.identifier ?? "es", "noche": padre.noche, "letra": padre.letra, "tapas": padre.tapas]
             w.callAsyncJavaScript("CuadernoSR.app(d)", arguments: ["d": d], in: nil, in: .page, completionHandler: nil)
         }
         func userContentController(_ u: WKUserContentController, didReceive m: WKScriptMessage) {

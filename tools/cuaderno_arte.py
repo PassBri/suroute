@@ -26,7 +26,9 @@ def luz(alt, fuerza):
     L = np.array([-.42, -.55, .72]); L /= np.linalg.norm(L); H = L + [0, 0, 1]; H /= np.linalg.norm(H)
     return np.clip(nx * L[0] + ny * L[1] + z * L[2], 0, 1), np.clip(nx * H[0] + ny * H[1] + z * H[2], 0, 1)
 
-def tapa(w=1000, h=1360):
+# Los colores de la tapa (BGR): el burdeos de SuRoute y cinco más. Cada año puede llevar el suyo.
+TAPAS = {"burdeos": (26, 40, 104), "azul": (86, 52, 30), "verde": (48, 74, 34), "grafito": (50, 46, 44), "miel": (52, 104, 172), "ciruela": (74, 34, 78)}
+def tapa(color, w=1000, h=1360):
     alt = cuero(h, w, 6.5) * .30 + cuero(h, w, 3.6) * .10 + ruido(h, w, 90) * .05
     # El logo de SuRoute (web/iconos/marca-tinta.svg): círculo abierto al sur y el punto en el hueco
     f = 4; m = np.zeros((h * f // 2, w * f // 2), "uint8"); e = f / 2
@@ -42,7 +44,7 @@ def tapa(w=1000, h=1360):
     # Lomo: la bisagra marcada a la izquierda
     x = np.arange(w, dtype="f4"); alt += (-1.9 * np.exp(-((x - 74) / 9) ** 2))[None]
     dif, esp = luz(alt, .62)
-    base = np.array([26, 40, 104], "f4") / 255          # burdeos (BGR), algo más vivo que --burdeos para que la luz lo asiente
+    base = np.array(color, "f4") / 255                  # algo más vivo que el color final, para que la luz lo asiente
     tono = 1 + ruido(h, w, 160)[..., None] * .035
     yy, xx = np.mgrid[0:h, 0:w].astype("f4"); cae = (1.13 - .30 * (xx / w * .45 + yy / h * .55))[..., None]
     c = base * (.20 + 1.12 * dif[..., None]) * tono * cae + (esp ** 26)[..., None] * np.array([.10, .12, .17])
@@ -66,5 +68,7 @@ def papel(n=640):
     return np.clip(np.array([226, 240, 247], "f4") * v[..., None], 0, 255).astype("uint8")
 
 os.makedirs(S, exist_ok=True)
-cv2.imwrite(f"{S}/tapa.webp", tapa(), [cv2.IMWRITE_WEBP_QUALITY, 84])
+for n, c in TAPAS.items():
+    rng = np.random.default_rng(81)   # el mismo grano en todas: solo cambia el color
+    cv2.imwrite(f"{S}/tapa-{n}.webp", cv2.resize(tapa(c), (800, 1088), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 82])
 cv2.imwrite(f"{S}/papel.webp", papel(), [cv2.IMWRITE_WEBP_QUALITY, 93])

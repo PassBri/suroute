@@ -5,6 +5,7 @@
  * aquí solo se reúnen los datos que ya existen, sin copiarlos ni moverlos de lugar:
  *  · el día: Victorias, Aprendizaje y Gratitud del cierre del día («agenda») y los recuerdos de esa fecha
  *  · el mes: metas y balance («meta_mes», «mes») · el año: el balance anual («balance») · las fotos: el Álbum
+ * Hay un cuaderno por año (con la Brújula de ese año al lado) y cada tapa tiene su color («cuaderno#tapas»).
  * Se puede pegar (Ctrl+V) o arrastrar una imagen sobre el cuaderno: entra al Álbum como recuerdo privado de ese día.
  * ===================================================================================== */
 (() => {
@@ -18,9 +19,9 @@
     poner("script", { src: `assets/cuaderno/cuaderno.js${VERSION}` }),
   ]).catch(e => { motor = null; throw e; });
 
-  /** La Brújula de 9 cuadros: la de este año si existe; si no, la general. Con la misma cuenta de avance que la Brújula. */
-  function brujula() {
-    const y = hoyFecha().getFullYear(), anio = casillasDe(y).length ? y : null, antes = estado.brujulaAnio;
+  /** La Brújula de 9 cuadros de un año, o la general (null). Con la misma cuenta de avance que la Brújula. */
+  function brujula(anio) {
+    const antes = estado.brujulaAnio;
     try {
       estado.brujulaAnio = anio; const d = Mandala.datos();
       return { anio, cumbre: d.cumbre || perfil().cumbreFrase ? d.titulo : "", camps: Mandala.CAMPAMENTOS_FIJOS.map((cod, i) => ({ n: Mandala.nombre(cod), t: d.camps[i] ? mdNombre(d.camps[i]) : "", p: d.camps[i] ? mdPct(d, i) : 0 })) };
@@ -44,7 +45,7 @@
       const k = `${m.anio}-${String(m.mes).padStart(2, "0")}`; ((meses[k] ||= {}).metas ||= []).push({ t: m.texto, p: avanceMetaMes(m) });
     });
     Store.lista("balance").forEach(b => { anios[b.anio] = { mejor: b.loMejor || "", sigue: b.objetivosProximo || "" }; });
-    return { brujula: brujula(), hoy: iso(hoyFecha()), dias, meses, anios, recuerdos: [...Album.recuerdos(), ...publicaciones()] };
+    return { nombre: perfil().nombre || "", brujulas: Object.fromEntries([null, ...aniosBrujula()].map(a => [a ?? "", brujula(a)])), hoy: iso(hoyFecha()), dias, meses, anios, recuerdos: [...Album.recuerdos(), ...publicaciones()] };
   }
   const oscuro = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
 
@@ -56,6 +57,7 @@
     if (!estado.misPosts) cargarMisPosts().then(() => libro?.datos(datos()));
     libro = CuadernoSR.abrir({
       datos: datos(), dia: /^\d{4}-\d\d-\d\d$/.test(dia || "") ? dia : "", idioma: "es", noche: oscuro(), letra: respuesta("cuaderno#letra"),
+      tapas: respuesta("cuaderno#tapas"), alTapa: v => { responder("cuaderno", "cuaderno#tapas", v); },
       alLetra: k => { responder("cuaderno", "cuaderno#letra", k); },
       foto: async r => (await Album.urlsDe([r]))[0],
       alGuardar: (f, o) => { Store.cambiar("agenda", f, { victorias: o.v, aprendizaje: o.a, gratitud: o.g }, BASES.agenda(f)); },
