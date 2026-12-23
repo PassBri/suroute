@@ -3866,11 +3866,6 @@
     <string name="alb_armar">%1$d年のアルバムを作る</string>
     <string name="alb_armar_t">アルバム %1$s</string>
     <string name="alb_armar_sub">作って、見て、印刷アルバムを注文</string>
-    <string name="alb_formato">判型</string>
-    <string name="alb_fo_cuadrado">正方形</string>
-    <string name="alb_fo_cuadrado_d">21 × 21 cm · 定番</string>
-    <string name="alb_fo_vertical">縦長</string>
-    <string name="alb_fo_vertical_d">21 × 28 cm · 縦向きのスマホ写真に</string>
     <string name="alb_diseno">デザイン</string>
     <string name="alb_d_antiguo">アンティーク</string>
     <string name="alb_d_antiguo_d">アイボリー、手紙の書体、SuRoute の弧</string>

@@ -501,7 +501,6 @@
     try { const t = await (await fetch("assets/album/logo.svg")).text(); LOGO = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(t))); } catch { LOGO = ""; }
     return LOGO;
   }
-  const FORMATOS = [["CUADRADO", "Cuadrado", "21 × 21 cm · el clásico"], ["VERTICAL", "Vertical", "21 × 28 cm · para fotos del celular tomadas de pie"]];
   /** Los datos que recibe el motor: recuerdos del alcance (y publicaciones del año, si se quiere) con sus enlaces */
   async function datosAlbum(alc) {
     const c = cfg(alc), p = perfil(), esViaje = alc.startsWith("v:"), tema = esTema(alc);
@@ -537,10 +536,10 @@
     // La foto puede ser de un recuerdo o de una publicación propia
     const tapa = (c.tapa && !/^https?:/.test(c.tapa) && u[c.tapa] ? (() => { const r = rs.flatMap(x => x.fotos || []).find(f => f.r === c.tapa); return { ...edicion(r || {}), src: u[c.tapa], w: r?.w, h: r?.h }; })() : null) || (c.tapa && lista.flatMap(x => x.fotos).find(f => f.k === c.tapa)) || null;
     return {
-      diseno: c.d || (esViaje ? "EXPEDICION" : "ANTIGUO"), formato: c.fo || "CUADRADO", logo: await logoSR(), idioma: "es", soloViaje: esViaje, portadaFoto: tapa,
+      diseno: c.d || (esViaje ? "EXPEDICION" : "ANTIGUO"), formato: "VERTICAL", logo: await logoSR(), idioma: "es", soloViaje: esViaje, portadaFoto: tapa,
       titulo: c.ti || (esViaje || tema ? nombreAlc(alc) : nombre ? `El ascenso de ${nombre}` : `Mi ascenso ${alc}`),
       // Los mismos materiales de «Mi cuaderno»: su cuero (con el color de tapa de ese año), su papel y su letra
-      alc, mat: "assets/cuaderno/", tapas: respuesta("cuaderno#tapas"), letra: respuesta("cuaderno#letra"), letras: respuesta("cuaderno#letras"), color: c.ct || "", noche: (t => t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches)(document.documentElement.dataset.theme),
+      alc, mat: "assets/cuaderno/", tapas: respuesta("cuaderno#tapas"), letra: respuesta("cuaderno#letra"), letras: respuesta("cuaderno#letras"), hoja: respuesta("cuaderno#hoja"), hojas: respuesta("cuaderno#hojas"), color: c.ct || "", noche: (t => t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches)(document.documentElement.dataset.theme),
       subtitulo: c.su || (esViaje || tema ? rangoAnios(rs) : alc), frase: c.fr || "", carta: c.ca || "", firma: c.fi || "",
       tx: { ocasiones: Object.fromEntries(OCASIONES.filter(o => o[0])), expedicion: c.exp || "Expedición", resumen: c.res || "Resumen", anioLugares: c.lug || (esViaje || tema ? nombreAlc(alc) : `${alc} en lugares`), dias: "días", lugares: "lugares", fotos: "fotos", recuerdos: "recuerdos", viaje: "viaje", viajes: "viajes",
         aMano: c.mano || "Para escribir a mano", qr: "Escanéalo para verlo y oírlo", lema: c.lema || "Tu vida es la montaña. Cada día es un paso.", marca: "SuRoute · Ruta a la Cima", metodo: "Método Ruta a la Cima", pagina: "Página", paginas: "Páginas", de: "de", anterior: "Anterior", siguiente: "Siguiente" },
@@ -603,7 +602,7 @@
     if (!document.body.contains(caja)) return;
     const pags = AlbumSR.paginas(d), avisos = AlbumSR.calidad(d), nF = d.recuerdos.reduce((s, r) => s + r.fotos.length, 0);
     estado.albUltimo = { alc, paginas: pags.length, fotos: nF, formato: d.formato };
-    caja.innerHTML = `<div class="alb-cifras"><div><b>${pags.length}</b><span>páginas</span></div><div><b>${nF}</b><span>fotos</span></div><div><b>${d.formato === "VERTICAL" ? "21 × 28" : "21 × 21"}</b><span>cm</span></div></div>
+    caja.innerHTML = `<div class="alb-cifras"><div><b>${pags.length}</b><span>páginas</span></div><div><b>${nF}</b><span>fotos</span></div><div><b>21 × 28</b><span>cm</span></div></div>
       ${nF < MIN_FOTOS ? `<p class="alb-aviso">${ic("info")} Agrega al menos ${MIN_FOTOS} fotos para poder pedirlo impreso (llevas ${nF}).</p>` : ""}
       ${avisos.length ? `<details class="alb-calidad"><summary>${ic("info")} ${avisos.length} ${avisos.length === 1 ? "foto se verá suave" : "fotos se verán suaves"} al imprimir</summary><ul>${avisos.map(a => `<li>Página ${a.pagina} · ${esc(a.titulo || "")}: ${a.px} px, necesita ${a.necesita} px. ${String(a.recuerdo).startsWith("post:") ? "" : `<button class="btn mini" data-acc="albEditar" data-arg="${esc(a.recuerdo)}">Cambiar</button>`}</li>`).join("")}</ul><p class="suave">Usa la foto original (no la de WhatsApp) o elige «Una foto por página» con otra combinación.</p></details>` : `<p class="alb-ok">${ic("check")} Todas las fotos tienen calidad para imprimir.</p>`}`;
   }
@@ -755,7 +754,7 @@
     document.getElementById("dlgPedido")?.remove();
     const p = perfil(), d = document.createElement("dialog"); d.id = "dlgPedido"; d.className = "dlg-inf dlg-alb";
     d.innerHTML = `<form method="dialog" class="alb-form"><h3>Pedir mi álbum impreso</h3>
-      <p class="suave">${u ? `${u.paginas} páginas · ${u.formato === "VERTICAL" ? "21 × 28" : "21 × 21"} cm. ` : ""}Te escribiremos por WhatsApp para confirmar el precio, el pago y el envío. <b>Hoy no se cobra nada.</b></p>
+      <p class="suave">${u ? `${u.paginas} páginas · 21 × 28 cm. ` : ""}Te escribiremos por WhatsApp para confirmar el precio, el pago y el envío. <b>Hoy no se cobra nada.</b></p>
       <div class="alb-ediciones" role="radiogroup" aria-label="Edición">${EDICIONES.map(([k, n, s], i) => `<label class="alb-ed"><input type="radio" name="edicion" value="${k}" ${i === 1 ? "checked" : ""}><span><b>${n}</b><small>${s}</small></span></label>`).join("")}</div>
       <div class="form-2">${campo("Papel", `<select name="papel"></select>`)}${campo("Copias", `<input type="number" name="copias" min="1" max="20" value="1" inputmode="numeric">`)}</div>
       <p class="alb-desc suave">Desde 2 copias del mismo álbum, 10 % menos por copia; desde 3, 15 % menos.</p>
@@ -772,7 +771,7 @@
     };
     const caja = d.querySelector(".alb-precio"), precio = () => {
       const ed = d.querySelector('[name="edicion"]:checked').value, n = Math.min(20, Math.max(1, Number(d.querySelector('[name="copias"]').value) || 1));
-      const x = precioAlbum(ed, cfg(alc).fo || "CUADRADO", Math.max(2, u?.paginas || 2), n);
+      const x = precioAlbum(ed, "VERTICAL", Math.max(2, u?.paginas || 2), n);
       caja.innerHTML = x ? `<b>${pesos(x.total)}</b><span>Precio estimado${n > 1 ? ` por ${n} copias` : ""}, IVA incluido${x.envio ? ` y envío (${pesos(x.envio)})` : ""}. Te lo confirmamos antes de cobrar.</span>` : `<b>Precio por confirmar</b><span>Te lo enviamos por WhatsApp antes de cobrar nada.</span>`;
     };
     d.addEventListener("change", e => { if (e.target.name === "edicion") papeles(); precio(); });
@@ -783,7 +782,7 @@
       e.preventDefault();
       const fd = new FormData(e.target), err = d.querySelector(".alb-error"), c = cfg(alc);
       const fila = { user_id: Store.nube.dueno, titulo: (c.ti || nombreAlc(alc)).slice(0, 140), alcance: alc.slice(0, 140), diseno: c.d || (alc.startsWith("v:") ? "EXPEDICION" : "ANTIGUO"),
-        formato: c.fo || "CUADRADO", edicion: fd.get("edicion"), papel: fd.get("papel"), paginas: Math.max(2, u?.paginas || 2), copias: Math.min(20, Math.max(1, Number(fd.get("copias")) || 1)),
+        formato: "VERTICAL", edicion: fd.get("edicion"), papel: fd.get("papel"), paginas: Math.max(2, u?.paginas || 2), copias: Math.min(20, Math.max(1, Number(fd.get("copias")) || 1)),
         nombre: String(fd.get("nombre")).trim(), telefono: String(fd.get("telefono")).trim(), ciudad: String(fd.get("ciudad")).trim(), notas: String(fd.get("notas") || "").trim() || null };
       if (fila.telefono.replace(/\D/g, "").length < 7) { err.textContent = "Escribe un número de WhatsApp válido."; return; }
       const { error } = await Store.nube.sb.from("pedidos_album").insert(fila);

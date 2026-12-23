@@ -3866,11 +3866,6 @@
     <string name="alb_armar">Make my %1$d album</string>
     <string name="alb_armar_t">Album %1$s</string>
     <string name="alb_armar_sub">Make, preview and order your printed album</string>
-    <string name="alb_formato">Format</string>
-    <string name="alb_fo_cuadrado">Square</string>
-    <string name="alb_fo_cuadrado_d">21 × 21 cm · the classic</string>
-    <string name="alb_fo_vertical">Portrait</string>
-    <string name="alb_fo_vertical_d">21 × 28 cm · for upright phone photos</string>
     <string name="alb_diseno">Design</string>
     <string name="alb_d_antiguo">Vintage</string>
     <string name="alb_d_antiguo_d">Ivory, letter typeface and the SuRoute arc</string>

@@ -11,8 +11,9 @@
 (function (raiz) {
   "use strict";
   var DISENOS = ["ANTIGUO", "BLANCO", "PASTEL", "EXPEDICION", "NAVIDAD", "GRADO", "BEBE", "SANTANDER"];
-  var FORMATOS = { CUADRADO: { ancho: 210, alto: 210 }, VERTICAL: { ancho: 210, alto: 280 } };
-  function formato(d) { return FORMATOS[d.formato] ? d.formato : "CUADRADO"; }
+  // Un solo formato, 21 × 28 cm. Los álbumes que se guardaron cuadrados también salen verticales
+  var FORMATOS = { VERTICAL: { ancho: 210, alto: 280 } };
+  function formato() { return "VERTICAL"; }
   var PPP_MIN = 200; // por debajo de 200 puntos por pulgada la foto impresa ya se ve suave
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function txt(d, k, def) { return (d.tx && d.tx[k]) || def; }
@@ -2558,9 +2559,11 @@
   function letraPagina(d, m, clave) { var l = m["p:a:" + d.alc + ":" + clave] || m["a:" + d.alc]; return l === "imprenta" || LETRAS[l] ? l : ""; }
   /** A cada página su nombre (el recuerdo, o su tipo) y, si se eligió, su letra. */
   function nombrar(d, out) {
-    var m = mapaLetras(d), n = {};
+    var m = mapaLetras(d), n = {}, hj = {}; try { hj = JSON.parse(d.hojas || "{}") || {}; } catch (e) { hj = {}; }
     out.forEach(function (p) { var r = /^<section data-r="([^"]*)"/.exec(p.html); n[p.tipo] = (n[p.tipo] || 0) + 1; p.clave = r && r[1] ? r[1] : p.tipo + n[p.tipo]; var l = letraPagina(d, m, p.clave);
-      p.html = p.html.replace(/^<section /, '<section data-p="' + esc(p.clave) + '" '); if (l) p.html = p.html.replace('class="pg ', 'class="pg lt-' + l + " "); });
+      p.html = p.html.replace(/^<section /, '<section data-p="' + esc(p.clave) + '" '); if (l) p.html = p.html.replace('class="pg ', 'class="pg lt-' + l + " ");
+      // El tipo de hoja, debajo de las fotos y los textos
+      var h = hj["p:a:" + d.alc + ":" + p.clave] || hj["a:" + d.alc] || d.hoja; if (/^(rayas|puntos|cuadros)$/.test(h) && p.tipo !== "blanca") p.html = p.html.replace(/^(<section [^>]*>)/, '$1<i class="hoja-t hoja-' + h + '"></i>'); });
     return out;
   }
   function cssLetra(l, en) {
@@ -2610,6 +2613,7 @@
     ".alb.BEBE .ft{border:1.4mm solid #FFFFFF;box-shadow:0 .4mm 1.4mm rgba(60,90,90,.15)}",
     ".alb.SANTANDER .ft{border:1.6mm solid #FBF6EC;box-shadow:0 .5mm 1.4mm rgba(80,50,30,.22)}",
     ".alb .pg{position:relative;width:210mm;height:var(--alto,210mm);box-sizing:border-box;overflow:hidden;background:var(--papel);color:var(--tinta);font-family:var(--serif);-webkit-print-color-adjust:exact;print-color-adjust:exact}",
+    ".alb .pg{isolation:isolate}.alb .hoja-t{position:absolute;inset:0;z-index:-1;pointer-events:none;--h:color-mix(in srgb,var(--suave) 34%,transparent)}.alb .hoja-rayas{background:repeating-linear-gradient(transparent 0 9.7mm,var(--h) 9.7mm 10mm)}.alb .hoja-puntos{background:radial-gradient(circle at center,color-mix(in srgb,var(--suave) 62%,transparent) 0 .36mm,transparent .46mm) 0 0/7mm 7mm}.alb .hoja-cuadros{background:repeating-linear-gradient(transparent 0 6.7mm,var(--h) 6.7mm 7mm),repeating-linear-gradient(90deg,transparent 0 6.7mm,var(--h) 6.7mm 7mm)}",
     ".alb .ft{position:absolute;overflow:hidden;background:var(--ftbg);border-radius:var(--radio);box-sizing:border-box;border:var(--marco) solid #FBF8F1;box-shadow:0 .25mm .5mm rgba(50,34,18,.26),0 .7mm 1.9mm rgba(50,34,18,.16)}",
     ".alb .ft img{width:100%;height:100%;object-fit:cover;display:block}",
     ".alb .qr-sello{position:absolute;right:9mm;bottom:12mm;z-index:3;display:flex;align-items:center;gap:2mm;padding:1.6mm 2.4mm 1.6mm 1.6mm;background:rgba(255,255,255,.94);border-radius:1.6mm;box-shadow:0 .3mm 1.2mm rgba(0,0,0,.18)}.alb .qr-sello svg{width:17mm;height:17mm;display:block}.alb .qr-sello span{max-width:20mm;font-family:var(--sans);font-size:2.3mm;line-height:1.3;color:#3b3632}",

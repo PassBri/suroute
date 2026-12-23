@@ -276,11 +276,11 @@ enum Album {
         for (k, ck) in [("lema", "lema"), ("aMano", "mano"), ("expedicion", "exp"), ("resumen", "res")] where !texto(c, ck).isEmpty { tx[k] = texto(c, ck) }
         let logo = Bundle.main.url(forResource: "logo", withExtension: "svg", subdirectory: "album").flatMap { try? Data(contentsOf: $0) }.map { "data:image/svg+xml;base64," + $0.base64EncodedString() } ?? ""
         let d: [String: Any] = [
-            "diseno": texto(c, "d").isEmpty ? (esViaje ? "EXPEDICION" : "ANTIGUO") : texto(c, "d"), "formato": texto(c, "fo").isEmpty ? "CUADRADO" : texto(c, "fo"), "logo": logo,
+            "diseno": texto(c, "d").isEmpty ? (esViaje ? "EXPEDICION" : "ANTIGUO") : texto(c, "d"), "formato": "VERTICAL", "logo": logo,
             "idioma": Locale.current.identifier.replacingOccurrences(of: "_", with: "-"), "soloViaje": esViaje, "portadaFoto": tapa,
             "titulo": texto(c, "ti").isEmpty ? (!esAnio(alc) ? Album.nombre(a, alc) : nom.isEmpty ? L("alb_titulo_mio", alc) : L("alb_titulo_def", nom)) : texto(c, "ti"),
             // Los mismos materiales de «Mi cuaderno»: su cuero (con el color de tapa de ese año), su papel y su letra
-            "alc": alc, "tapas": a.respuesta("cuaderno#tapas"), "letra": a.respuesta("cuaderno#letra"), "letras": a.respuesta("cuaderno#letras"), "color": texto(c, "ct"),
+            "alc": alc, "tapas": a.respuesta("cuaderno#tapas"), "letra": a.respuesta("cuaderno#letra"), "letras": a.respuesta("cuaderno#letras"), "hoja": a.respuesta("cuaderno#hoja"), "hojas": a.respuesta("cuaderno#hojas"), "color": texto(c, "ct"),
             "subtitulo": texto(c, "su").isEmpty ? (!esAnio(alc) ? rangoAnios(rs) : alc) : texto(c, "su"),
             "frase": texto(c, "fr"), "carta": texto(c, "ca"), "firma": texto(c, "fi"), "tx": tx, "recuerdos": lista, "orden": c["ord"] as? [String] ?? [],
         ]
@@ -313,7 +313,7 @@ final class MotorAlbum: NSObject, WKNavigationDelegate {
         try? html.write(to: doc, atomically: true, encoding: .utf8)
         return Resultado(html: doc, paginas: (o["p"] as? NSNumber)?.intValue ?? 0, avisos: (o["a"] as? NSNumber)?.intValue ?? 0)
     }
-    /// El PDF a tamaño real (21 × 21 o 21 × 28 cm), una página del álbum por hoja
+    /// El PDF a tamaño real (21 × 28 cm), una página del álbum por hoja
     static func pdf(_ doc: URL, nombre: String, vertical: Bool) async -> URL? {
         let m = MotorAlbum(); vivos.append(m); defer { vivos.removeAll { $0 === m } }
         let papel = CGRect(x: 0, y: 0, width: 595.28, height: vertical ? 793.7 : 595.28)
@@ -581,12 +581,12 @@ struct ArmarAlbumVista: View {
     var body: some View {
         let _ = a.version
         let c = Album.cfg(a, alc), rs = Album.delAlcance(a, alc)
-        let formato = Album.texto(c, "fo").isEmpty ? "CUADRADO" : Album.texto(c, "fo")
+        let formato = "VERTICAL"   // el único formato: 21 × 28 cm
         let anio = Album.esAnio(alc) ? alc : String(rs.last?.f.prefix(4) ?? "")
         List {
             Section {
                 HStack {
-                    cifra(resumen.map { String($0.paginas) } ?? "…", L("alb_paginas")); cifra(String(nFotos), L("alb_fotos_n")); cifra(formato == "VERTICAL" ? "21 × 28" : "21 × 21", "cm")
+                    cifra(resumen.map { String($0.paginas) } ?? "…", L("alb_paginas")); cifra(String(nFotos), L("alb_fotos_n")); cifra("21 × 28", "cm")
                 }
                 if nFotos < Album.minFotos { Label(L("alb_min_fotos", Album.minFotos, nFotos), systemImage: "info.circle").font(.footnote).foregroundStyle(Tema.burdeos) }
                 if let r = resumen { if r.avisos > 0 { Label(L("alb_calidad_mal", r.avisos), systemImage: "exclamationmark.circle").font(.footnote).foregroundStyle(Tema.burdeos); Text(L("alb_calidad_ayuda")).font(.caption) } else { Label(L("alb_calidad_ok"), systemImage: "checkmark").font(.footnote) } }
@@ -597,7 +597,7 @@ struct ArmarAlbumVista: View {
             } header: { Text(L("alb_tu_album")) }
             Section {
                 Text(L("alb_tu_d")).font(.footnote).foregroundStyle(Tema.tintaSuave)
-                Button { Task { preparando = true; if let d = await armar("imprimir") { pdf = await MotorAlbum.pdf(d.html, nombre: Album.nombre(a, alc), vertical: formato == "VERTICAL") }; preparando = false } } label: { Label(L("alb_pdf"), systemImage: "arrow.down.circle") }
+                Button { Task { preparando = true; if let d = await armar("imprimir") { pdf = await MotorAlbum.pdf(d.html, nombre: Album.nombre(a, alc), vertical: true) }; preparando = false } } label: { Label(L("alb_pdf"), systemImage: "arrow.down.circle") }
             } header: { Text(L("alb_tu_t")) }
             Section {
                 Text(L("alb_pide_d")).font(.footnote).foregroundStyle(Tema.tintaSuave)
@@ -744,7 +744,7 @@ private struct HojaPedido: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section { Text("\(paginas) \(L("alb_paginas")) · \(formato == "VERTICAL" ? "21 × 28" : "21 × 21") cm. " + L("alb_pedir_d")).font(.footnote) }
+                Section { Text("\(paginas) \(L("alb_paginas")) · 21 × 28 cm. " + L("alb_pedir_d")).font(.footnote) }
                 Section {
                     ForEach(Album.ediciones, id: \.0) { k, n, d, pps in
                         Button { edicion = k; if !pps.contains(papel) { papel = pps[0] } } label: {

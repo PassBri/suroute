@@ -3868,11 +3868,6 @@
     <string name="alb_armar">Собрать альбом %1$d</string>
     <string name="alb_armar_t">Альбом %1$s</string>
     <string name="alb_armar_sub">Соберите, посмотрите и закажите печатный альбом</string>
-    <string name="alb_formato">Формат</string>
-    <string name="alb_fo_cuadrado">Квадратный</string>
-    <string name="alb_fo_cuadrado_d">21 × 21 см · классика</string>
-    <string name="alb_fo_vertical">Вертикальный</string>
-    <string name="alb_fo_vertical_d">21 × 28 см · для вертикальных фото с телефона</string>
     <string name="alb_diseno">Дизайн</string>
     <string name="alb_d_antiguo">Старинный</string>
     <string name="alb_d_antiguo_d">Слоновая кость, письменный шрифт и дуга SuRoute</string>

@@ -7108,12 +7108,6 @@ label.alb-ed span { display: grid; gap: 2px; } label.alb-ed small { font-size: 1
 .alb-visor-x { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; z-index: 2; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgb(239 230 211 / .35); background: rgb(42 38 35 / .7); display: grid; place-items: center; cursor: pointer; }
 .alb-visor-x svg { width: 22px; height: 22px; fill: #EFE6D3; }
 @media (max-width: 860px) { .alb-armar { grid-template-columns: 1fr; } .alb-col-der { position: static; order: -1; max-height: none; overflow: visible; } }
-.alb-formatos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
-.alb-fo { display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--linea); border-radius: 14px; background: var(--hoja); color: var(--tinta); text-align: left; cursor: pointer; }
-.alb-fo[aria-checked="true"] { border-color: var(--burdeos); box-shadow: 0 0 0 1px var(--burdeos); }
-.alb-fo i { flex: none; width: 34px; height: 34px; border: 1.5px solid var(--tinta-suave); border-radius: 3px; background: var(--hoja-2); }
-.alb-fo-VERTICAL i { width: 27px; height: 36px; }
-.alb-fo span { display: grid; gap: 2px; } .alb-fo small { font-size: 12px; color: var(--tinta-suave); }
 .alb-camino { display: grid; gap: 6px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linea); }
 .alb-camino p { margin: 0; font-size: 13px; }
 .alb-camino .btn { justify-content: center; min-height: 44px; }

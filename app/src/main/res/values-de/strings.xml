@@ -3866,11 +3866,6 @@
     <string name="alb_armar">Mein Album %1$d gestalten</string>
     <string name="alb_armar_t">Album %1$s</string>
     <string name="alb_armar_sub">Gestalte, sieh an und bestelle dein gedrucktes Album</string>
-    <string name="alb_formato">Format</string>
-    <string name="alb_fo_cuadrado">Quadratisch</string>
-    <string name="alb_fo_cuadrado_d">21 × 21 cm · der Klassiker</string>
-    <string name="alb_fo_vertical">Hochformat</string>
-    <string name="alb_fo_vertical_d">21 × 28 cm · für hochkant aufgenommene Handyfotos</string>
     <string name="alb_diseno">Design</string>
     <string name="alb_d_antiguo">Antik</string>
     <string name="alb_d_antiguo_d">Elfenbein, Briefschrift und der SuRoute-Bogen</string>

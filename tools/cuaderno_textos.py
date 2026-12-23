@@ -118,7 +118,7 @@ pfoto|Foto de la portada|Cover photo|Foto da capa|Photo de couverture|Titelfoto|
 sinf|Sin foto: el logo|No photo: the logo|Sem foto: o logo|Sans photo : le logo|Ohne Foto: das Logo|Senza foto: il logo|无照片：徽标|写真なし：ロゴ|사진 없음: 로고|بلا صورة: الشعار|बिना फ़ोटो: लोगो|Без фото: логотип
 carta|Carta de cierre|Closing letter|Carta de encerramento|Lettre de clôture|Abschlussbrief|Lettera di chiusura|结语信|結びの手紙|맺음 편지|رسالة الختام|समापन पत्र|Заключительное письмо
 tunota|Tu nota|Your note|Sua nota|Ta note|Deine Notiz|La tua nota|你的笔记|あなたのメモ|나의 메모|ملاحظتك|आपका नोट|Твоя заметка
-lepara|Usar esta letra en|Use this font in|Usar esta letra em|Utiliser cette écriture dans|Diese Schrift verwenden für|Usa questo carattere in|将此字体用于|この文字を使う範囲|이 글씨체 적용 범위|استخدم هذا الخط في|यह लिखावट कहाँ लगे|Использовать этот шрифт
+lepara|Aplicar a|Apply to|Aplicar a|Appliquer à|Anwenden auf|Applica a|应用于|適用する範囲|적용 범위|تطبيق على|कहाँ लागू हो|Применить к
 letodo|Todos mis cuadernos y álbumes|All my notebooks and albums|Todos os meus cadernos e álbuns|Tous mes carnets et albums|Alle meine Notizbücher und Alben|Tutti i miei quaderni e album|所有笔记本和相册|すべてのノートとアルバム|모든 노트와 앨범|كل دفاتري وألبوماتي|मेरी सभी डायरियाँ और एल्बम|Во всех тетрадях и альбомах
 lecu|Este cuaderno|This notebook|Este caderno|Ce carnet|Dieses Notizbuch|Questo quaderno|本笔记本|このノート|이 노트|هذا الدفتر|यह डायरी|В этой тетради
 leal|Este álbum|This album|Este álbum|Cet album|Dieses Album|Questo album|本相册|このアルバム|이 앨범|هذا الألبوم|यह एल्बम|В этом альбоме
@@ -139,11 +139,12 @@ f_res|Encabezado del resumen|Summary heading|Título do resumo|En-tête du résu
 f_lug|Título del resumen|Summary title|Nome do resumo|Titre du résumé|Titel der Übersicht|Titolo del riepilogo|摘要名称|まとめのタイトル|요약 제목|اسم الملخّص|सारांश का नाम|Название сводки
 editalb|Abrir y editar mi álbum|Open and edit my album|Abrir e editar meu álbum|Ouvrir et modifier mon album|Mein Album öffnen und bearbeiten|Apri e modifica il mio album|打开并编辑我的相册|アルバムを開いて編集|내 앨범 열어 편집|افتح ألبومي وعدّله|मेरा एल्बम खोलें और संपादित करें|Открыть и изменить альбом
 editalbd|En el libro escribes, cambias la portada, las fotos, la letra y el diseño.|In the book you write and change the cover, photos, font and design.|No livro você escreve e muda a capa, as fotos, a letra e o design.|Dans le livre, tu écris et changes la couverture, les photos, l'écriture et le design.|Im Buch schreibst du und änderst Einband, Fotos, Schrift und Design.|Nel libro scrivi e cambi copertina, foto, carattere e design.|在相册中书写并更改封面、照片、字体和设计。|本の中で書き、表紙・写真・文字・デザインを変えられます。|책 안에서 글을 쓰고 표지, 사진, 글씨체, 디자인을 바꿉니다.|في الكتاب تكتب وتغيّر الغلاف والصور والخط والتصميم.|किताब में लिखें और आवरण, फ़ोटो, लिखावट व डिज़ाइन बदलें।|В книге ты пишешь и меняешь обложку, фото, шрифт и дизайн.
+letrahoja|Letra y hoja|Font and page|Letra e folha|Écriture et page|Schrift und Seite|Carattere e pagina|字体与页面|文字とページ|글씨체와 속지|الخط والصفحة|लिखावट और पन्ना|Шрифт и страница
 sub|Hojea tu día, tu mes, tu año y tu álbum|Leaf through your day, month, year and album|Folheie seu dia, mês, ano e álbum|Feuillette ton jour, ton mois, ton année et ton album|Blättere durch Tag, Monat, Jahr und Album|Sfoglia giorno, mese, anno e album|翻阅你的日、月、年和相册|日・月・年・アルバムをめくる|하루, 한 달, 한 해와 앨범을 넘겨 보세요|تصفّح يومك وشهرك وسنتك وألبومك|अपना दिन, महीना, साल और एल्बम पलटें|Листай свой день, месяц, год и альбом
 """
 filas = [l.split("|") for l in T.strip().splitlines()]
 # Las opciones de las páginas del Álbum ya están traducidas en la app: se toman de sus textos (res/values*/strings.xml)
-DE_LA_APP = {"formato": "alb_formato", "diseno": "alb_diseno", "fo_CUADRADO": "alb_fo_cuadrado", "fo_VERTICAL": "alb_fo_vertical", "a_comb": "alb_combinacion", "a_sobran": "alb_pg_sobran", "a_antes": "alb_pg_antes", "a_despues": "alb_pg_despues",
+DE_LA_APP = {"diseno": "alb_diseno", "a_comb": "alb_combinacion", "a_sobran": "alb_pg_sobran", "a_antes": "alb_pg_antes", "a_despues": "alb_pg_despues",
     "a_arriba": "alb_pg_a_anterior", "a_abajo": "alb_pg_a_siguiente", "a_recortar": "alb_pg_recortar", "a_fuera": "alb_pg_sacar", "a_sueltas": "alb_pg_sueltas", "a_tam": "alb_pg_tamano", "a_extra": "alb_pg_extra", "a_fondo": "alb_pg_fondo",
     "a_estilo": "alb_pg_estilo", "a_inc": "alb_pg_inclinadas", "a_texto": "alb_pg_texto", "a_adorno": "alb_pg_adorno", "a_todas": "alb_pg_todas", "a_dz": "alb_dz", "a_igual": "alb_dz_igual", "a_sube": "alb_pg_subir", "a_baja": "alb_pg_bajar",
     "a_quita": "alb_pg_quitar", "a_auto": "alb_pg_auto", "a_fo_no": "alb_pg_del_album", "a_es_no": "alb_pg_del_album", "a_ad_no": "alb_ad_ninguno",

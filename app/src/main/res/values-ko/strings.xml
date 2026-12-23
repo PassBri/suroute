@@ -3866,11 +3866,6 @@
     <string name="alb_armar">%1$d년 앨범 만들기</string>
     <string name="alb_armar_t">앨범 %1$s</string>
     <string name="alb_armar_sub">만들고, 보고, 인쇄 앨범을 주문하세요</string>
-    <string name="alb_formato">판형</string>
-    <string name="alb_fo_cuadrado">정사각형</string>
-    <string name="alb_fo_cuadrado_d">21 × 21 cm · 클래식</string>
-    <string name="alb_fo_vertical">세로형</string>
-    <string name="alb_fo_vertical_d">21 × 28 cm · 세로로 찍은 휴대폰 사진용</string>
     <string name="alb_diseno">디자인</string>
     <string name="alb_d_antiguo">앤티크</string>
     <string name="alb_d_antiguo_d">아이보리, 편지 글꼴, SuRoute 아크</string>

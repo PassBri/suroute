@@ -74,7 +74,7 @@ struct MiCuadernoVista: View {
                 // La portada del Álbum es la misma de «Armar mi álbum»: título, subtítulo y foto
                 case "portada":
                     let x = o["o"] as? [String: Any] ?? [:]
-                    for k in ["d", "fo", "ti", "su", "tapa", "ct", "fr", "ca", "fi", "mano", "lema", "exp", "res", "lug"] { if let v = x[k] as? String { Album.poner(a, s("f"), k, v) } }
+                    for k in ["d", "ti", "su", "tapa", "ct", "fr", "ca", "fi", "mano", "lema", "exp", "res", "lug"] { if let v = x[k] as? String { Album.poner(a, s("f"), k, v) } }
                 // El informe de la Brújula de ese año (o de la general), el mismo que se descarga desde la Brújula
                 case "informe":
                     preparando = true
