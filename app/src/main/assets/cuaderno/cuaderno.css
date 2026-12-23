@@ -119,3 +119,7 @@ html[dir=rtl] .cu-pie { direction: ltr; }
 .cu .cu-nota .mano, .cu .cu-nota textarea { overflow: auto; }
 @media (prefers-reduced-motion: reduce) { .cu *, .cu { animation: none !important; transition: none !important; } }
 .cu .arm { min-height: 44px; padding: 0 20px; border: 1px solid var(--oro); border-radius: 22px; color: var(--burdeos); font-size: max(calc(var(--u) * 3.4), 13px); }
+.cu .cu-imp { inset-inline-end: 60px; } .cerrado ~ .cu-imp { visibility: hidden; }
+.cu-nota select { display: block; width: 100%; height: 44px; margin-top: 4px; padding: 0 10px; border: 1px solid var(--oro); border-radius: 8px; background: transparent; color: var(--tinta); font: 16px var(--letra); }
+.cu-nota fieldset { border: 0; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); } .cu-nota .op { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; font-size: 15px; color: var(--impreso); } .cu-nota .op input { width: 20px; height: 20px; accent-color: var(--burdeos); flex: none; margin: 0; }
+.cu-nota .err { color: var(--burdeos); margin: 8px 0 0; } .cu-nota .err:empty { display: none; } .cu-nota .ok:disabled { opacity: .6; }

@@ -10,6 +10,8 @@ struct MiCuadernoVista: View {
     @Environment(\.colorScheme) private var esquema
     @State private var nuevo: Recuerdo?
     @State private var armar: String?
+    @State private var pdf: URL?
+    @State private var preparando = false
     var body: some View {
         let _ = a.version
         ZStack {
@@ -22,12 +24,17 @@ struct MiCuadernoVista: View {
                     a.cambiar("agenda", s("f"), base: ["fecha": .texto(s("f")), "horario": .texto("{}")],
                               ["victorias": .texto(s("v")), "aprendizaje": .texto(s("a")), "gratitud": .texto(s("g"))])
                 case "nueva": nuevo = .nuevo(s("f").isEmpty ? Fecha.iso() : s("f"))
+                case "imprimir":
+                    preparando = true
+                    Task { pdf = await PdfCuaderno.crear(s("h"), nombre: s("n")); preparando = false }
                 case "album": armar = s("f")
                 case "cerrar": cerrar()
                 default: break
                 }
             }
+            if preparando { ProgressView().controlSize(.large).padding(28).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20)) }
         }
+        .sheet(item: $pdf) { HojaCompartir(url: $0) }
         .toolbar(.hidden, for: .navigationBar).toolbar(.hidden, for: .tabBar)
         .sheet(item: $nuevo) { HojaRecuerdo($0) }
         .navigationDestination(isPresented: Binding(get: { armar != nil }, set: { if !$0 { armar = nil } })) {
@@ -65,6 +72,38 @@ enum MiCuaderno {
         do { try fm.copyItem(at: origen, to: destino) } catch { return nil }
         return destino.appendingPathComponent("index.html")
     }
+}
+
+/// El cuaderno en PDF (A5, una página por hoja): el documento lo arma el motor. Desde la hoja de compartir se imprime o se guarda.
+@MainActor
+private final class PdfCuaderno: NSObject, WKNavigationDelegate {
+    private static var vivos: [PdfCuaderno] = []
+    private var carga: CheckedContinuation<Bool, Never>?
+    static func crear(_ html: String, nombre: String) async -> URL? {
+        let m = PdfCuaderno(); vivos.append(m); defer { vivos.removeAll { $0 === m } }
+        let doc = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("cuaderno/imprimir.html")
+        guard (try? html.write(to: doc, atomically: true, encoding: .utf8)) != nil else { return nil }
+        defer { try? FileManager.default.removeItem(at: doc) }
+        let papel = CGRect(x: 0, y: 0, width: 419.53, height: 595.28)
+        let w = WKWebView(frame: papel); w.navigationDelegate = m
+        let ok = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in m.carga = c; w.loadFileURL(doc, allowingReadAccessTo: Album.biblioteca) }
+        guard ok else { return nil }
+        for _ in 0..<100 {
+            if (try? await w.evaluateJavaScript("window.LISTO===true")) as? Bool == true { break }
+            try? await Task.sleep(nanoseconds: 300_000_000)
+        }
+        let r = UIPrintPageRenderer(); r.addPrintFormatter(w.viewPrintFormatter(), startingAtPageAt: 0)
+        r.setValue(NSValue(cgRect: papel), forKey: "paperRect"); r.setValue(NSValue(cgRect: papel), forKey: "printableRect")
+        let datos = NSMutableData()
+        UIGraphicsBeginPDFContextToData(datos, papel, nil)
+        for i in 0..<r.numberOfPages { UIGraphicsBeginPDFPage(); r.drawPage(at: i, in: UIGraphicsGetPDFContextBounds()) }
+        UIGraphicsEndPDFContext()
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent(nombre.replacingOccurrences(of: "/", with: "-") + ".pdf")
+        return (try? (datos as Data).write(to: u)) != nil ? u : nil
+    }
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { carga?.resume(returning: true); carga = nil }
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { carga?.resume(returning: false); carga = nil }
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { carga?.resume(returning: false); carga = nil }
 }
 
 private struct MiCuadernoWeb: UIViewRepresentable {

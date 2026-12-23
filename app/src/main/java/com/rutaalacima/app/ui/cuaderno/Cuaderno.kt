@@ -1,7 +1,10 @@
 package com.rutaalacima.app.ui.cuaderno
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.net.Uri
+import android.print.PrintAttributes
+import android.print.PrintManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -143,6 +146,7 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit) {
                                 }
                                 "guardar" -> vm.guardar(s("f"), s("v"), s("a"), s("g"))
                                 "nueva" -> nuevo = recuerdoNuevo(runCatching { LocalDate.parse(s("f")) }.getOrDefault(LocalDate.now()))
+                                "imprimir" -> ImpresoraCuaderno.imprimir(cx, s("h"), s("n"))
                                 "album" -> armar(s("f"))
                                 "cerrar" -> volver()
                             }
@@ -155,6 +159,26 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit) {
         }, Modifier.fillMaxSize(), onRelease = { web = null; it.destroy() })
     }
     nuevo?.let { HojaRecuerdo(album, it) { nuevo = null } }
+}
+
+/** El diálogo de impresión del sistema (una impresora o «Guardar como PDF»), en A5: el documento lo arma el motor. */
+private object ImpresoraCuaderno {
+    private var enUso: WebView? = null   // el diálogo lo necesita vivo hasta terminar
+    @SuppressLint("SetJavaScriptEnabled")
+    fun imprimir(ctx: Context, html: String, nombre: String) {
+        enUso?.destroy()
+        val w = WebView(ctx).apply { settings.javaScriptEnabled = true; settings.allowFileAccess = true }; enUso = w
+        fun mirar(veces: Int) {
+            if (enUso !== w) return
+            w.evaluateJavascript("window.LISTO===true") { r ->
+                if (r != "true" && veces < 100) w.postDelayed({ mirar(veces + 1) }, 300)
+                else (ctx.getSystemService(Context.PRINT_SERVICE) as PrintManager).print(nombre, w.createPrintDocumentAdapter(nombre),
+                    PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A5).setMinMargins(PrintAttributes.Margins.NO_MARGINS).build())
+            }
+        }
+        w.webViewClient = object : WebViewClient() { override fun onPageFinished(view: WebView, url: String?) { mirar(0) } }
+        w.loadDataWithBaseURL("file:///android_asset/cuaderno/", html, "text/html", "utf-8", null)
+    }
 }
 
 /** La entrada al cuaderno desde Mi ruta. */
