@@ -21,6 +21,18 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(e => console.warn("sin service worker", e)));
 }
 
+/** Una pestaña que quedó abierta sigue con la versión de cuando se cargó: al volver a ella, se avisa si ya hay una nueva. */
+{ let visto = Date.now();
+  const mirar = async () => {
+    const mia = window.RUTACIMA?.version; if (!mia || document.hidden || Date.now() - visto < 60000 || document.getElementById("avisoVersion")) return; visto = Date.now();
+    try {
+      const nueva = (await (await fetch("config.js?revisar", { cache: "no-store" })).text()).match(/version: "([^"]+)"/)?.[1]; if (!nueva || nueva === mia) return;
+      const b = Object.assign(document.createElement("div"), { id: "avisoVersion", className: "aviso-version", innerHTML: `<span>Hay una versión nueva de SuRoute.</span><button type="button">Actualizar</button>` });
+      b.setAttribute("role", "status"); b.querySelector("button").onclick = () => location.reload(); ([...document.querySelectorAll("dialog[open]")].pop() || document.body).append(b);
+    } catch { /* sin conexión: se mira la próxima vez */ }
+  };
+  document.addEventListener("visibilitychange", mirar); addEventListener("focus", mirar); setInterval(mirar, 5 * 60000); }
+
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); INSTALAR.aviso = e; programarAvisoInstalar(); if (estado.sec === "perfil") pintarLista(); });
 addEventListener("appinstalled", () => { INSTALAR.aviso = null; document.getElementById("avisoInstalar")?.remove(); toast("¡Listo! SuRoute quedó instalada."); });
 

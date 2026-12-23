@@ -305,7 +305,7 @@ final class MotorAlbum: NSObject, WKNavigationDelegate {
         try? "<!doctype html><html><head><meta charset=\"utf-8\"><script src=\"album.js\"></script></head><body><script>var d=\(datos);</script></body></html>".write(to: shell, atomically: true, encoding: .utf8)
         let w = WKWebView(frame: CGRect(x: 0, y: 0, width: 400, height: 400)); w.navigationDelegate = m; m.web = w
         let ok = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in m.carga = c; w.loadFileURL(shell, allowingReadAccessTo: Album.biblioteca) }
-        guard ok, let r = try? await w.evaluateJavaScript("JSON.stringify({h:AlbumSR.documento(d,'\(modo)'),p:AlbumSR.paginas(d).length,a:AlbumSR.calidad(d).length})") as? String,
+        guard ok, let r = try? await w.callAsyncJavaScript("await AlbumSR.medir(d);return JSON.stringify({h:AlbumSR.documento(d,'\(modo)'),p:AlbumSR.paginas(d).length,a:AlbumSR.calidad(d).length})", arguments: [:], in: nil, contentWorld: .page) as? String,
               let o = try? JSONSerialization.jsonObject(with: Data(r.utf8)) as? [String: Any], let html = o["h"] as? String else { return nil }
         let doc = carpeta.appendingPathComponent("album-\(modo).html")
         try? html.write(to: doc, atomically: true, encoding: .utf8)

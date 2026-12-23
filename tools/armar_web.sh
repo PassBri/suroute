@@ -53,6 +53,7 @@ cat > "$DESTINO/config.js" <<CONFIG
 window.RUTACIMA = {
   supabaseUrl: "${SUPABASE_URL:-}",
   supabaseAnonKey: "${SUPABASE_ANON_KEY:-}",
+  version: "$VERSION",
   contenido: "assets/",
   planPrecioMes: "${PLAN_PRECIO_MES:-\$14.900}",
   planPrecioAnio: "${PLAN_PRECIO_ANIO:-\$119.000}",
