@@ -16,16 +16,16 @@ struct MiCuadernoVista: View {
     @State private var anioBrujula: Int?
     @State private var posts: [Post] = []
     @State private var paginas: String?
-    @State private var visor: URL?
-    private func hojear(_ alc: String) {
-        preparando = true
-        Task { visor = await MotorAlbum.armar(await Album.datos(a, alc, posts: posts, nombre: Perfil(a).nombre), modo: "revista")?.html; preparando = false }
-    }
+    /// «Hojear» el Álbum de un año abre el cuaderno directo en su Álbum
+    let albumDe: String
+    @State private var irAlbum = ""
+    init(albumDe: String = "") { self.albumDe = albumDe }
     var body: some View {
         let _ = a.version
         ZStack {
             (esquema == .dark ? Color(red: 0.078, green: 0.098, blue: 0.114) : Color(red: 0.827, green: 0.851, blue: 0.851)).ignoresSafeArea()
-            MiCuadernoWeb(datos: MiCuaderno.datos(a, posts: posts), noche: esquema == .dark, letra: a.respuesta("cuaderno#letra"), tapas: a.respuesta("cuaderno#tapas")) { o in
+            MiCuadernoWeb(datos: MiCuaderno.datos(a, posts: posts), noche: esquema == .dark, letra: a.respuesta("cuaderno#letra"), tapas: a.respuesta("cuaderno#tapas"), albumDe: albumDe, irAlbum: irAlbum,
+                         album: { await Album.datos(a, $0, posts: posts, nombre: Perfil(a).nombre) }) { o in
                 func s(_ k: String) -> String { o[k] as? String ?? "" }
                 switch s("que") {
                 case "guardar":
@@ -42,7 +42,6 @@ struct MiCuadernoVista: View {
                     Task { pdf = await PdfCuaderno.crear(s("h"), nombre: s("n")); preparando = false }
                 case "album": armar = s("f")
                 case "paginas": paginas = s("f")
-                case "revista": hojear(s("f"))
                 case "editar":
                     if let r = Album.todos(a).first(where: { $0.id == s("id") }) { nuevo = r } else { paginas = String(s("f").prefix(4)) }
                 case "brujula": anioBrujula = Int(s("f")); brujula = true
@@ -55,18 +54,10 @@ struct MiCuadernoVista: View {
         .sheet(item: $pdf) { HojaCompartir(url: $0) }
         .toolbar(.hidden, for: .navigationBar).toolbar(.hidden, for: .tabBar)
         .task { if let yo = Red.yo { posts = (try? await Red.postsDe(yo)) ?? [] } }
-        // El mismo editor de páginas y la misma revista del Álbum
+        // El mismo editor de páginas del Álbum; «Hojear» vuelve a las páginas del cuaderno
         .fullScreenCover(isPresented: Binding(get: { paginas != nil }, set: { if !$0 { paginas = nil } })) {
             let alc = paginas ?? String(Fecha.anio)
-            EditorPaginasVista(alc: alc, posts: posts, nombre: Perfil(a).nombre) { Task { try? await Task.sleep(nanoseconds: 500_000_000); hojear(alc) } }
-        }
-        .fullScreenCover(item: $visor) { u in
-            ZStack(alignment: .topTrailing) {
-                VisorRevista(doc: u).ignoresSafeArea()
-                Button { visor = nil } label: { Image(systemName: "xmark").font(.title3).foregroundStyle(Color(red: 0.94, green: 0.9, blue: 0.83)).frame(width: 48, height: 48).background(.black.opacity(0.4), in: Circle()) }
-                    .padding(12).accessibilityLabel(L("alb_cerrar"))
-            }
-            .background(Color(red: 42 / 255, green: 38 / 255, blue: 35 / 255))
+            EditorPaginasVista(alc: alc, posts: posts, nombre: Perfil(a).nombre) { paginas = nil; irAlbum = "\(alc)|\(Date().timeIntervalSince1970)" }
         }
         .sheet(isPresented: $brujula) { BrujulaVista(anio: anioBrujula) }
         .sheet(item: $nuevo) { HojaRecuerdo($0) }
@@ -102,7 +93,9 @@ enum MiCuaderno {
             let c = cas.propositos.first { $0.clave == m.propositoId }?.titulo ?? ""
             return ["id": m.clave, "a": m.anio, "t": m.titulo, "av": Double(m.d.i("avance") ?? 0) / 100, "c": c]
         }
-        return ["metas": anuales, "hoy": Fecha.iso(), "dias": dias, "meses": meses, "anios": anios, "recuerdos": recuerdos, "brujulas": brujulas(a, posts), "nombre": Perfil(a).nombre]
+        // Una firma de lo que cambia en el Álbum (recuerdos, diseño y páginas), para volver a pintarlo después de editar
+        let alb = (a.docs["respuesta"] ?? [:]).filter { $0.key.hasPrefix("alb#") || $0.key.hasPrefix("albcfg#") }.sorted { $0.key < $1.key }.map { $0.key + $0.value.t("valor") }.joined().hashValue
+        return ["alb": alb, "metas": anuales, "hoy": Fecha.iso(), "dias": dias, "meses": meses, "anios": anios, "recuerdos": recuerdos, "brujulas": brujulas(a, posts), "nombre": Perfil(a).nombre]
     }
     /// Las publicaciones propias con foto, igual que entran en el Álbum del año (respetan lo que allí se sacó y sus textos)
     private static func publicaciones(_ a: Almacen, _ posts: [Post]) -> [Recuerdo] {
@@ -191,6 +184,9 @@ private struct MiCuadernoWeb: UIViewRepresentable {
     let noche: Bool
     let letra: String
     let tapas: String
+    let albumDe: String
+    let irAlbum: String
+    let album: (String) async -> String
     let alMensaje: ([String: Any]) -> Void
     func makeCoordinator() -> Coord { Coord(self) }
     func makeUIView(context: Context) -> WKWebView {
@@ -210,20 +206,26 @@ private struct MiCuadernoWeb: UIViewRepresentable {
     final class Coord: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         var padre: MiCuadernoWeb
         private var firma: String?
+        private var ido = ""
         init(_ p: MiCuadernoWeb) { padre = p }
         private func firmaDe(_ d: [String: Any]) -> String {
-            (d["recuerdos"] as? [[String: Any]] ?? []).map { r in "\(r["id"] ?? "")\(r["f"] ?? "")\(r["t"] ?? "")\(r["n"] ?? "")\((r["fotos"] as? [Any])?.count ?? 0)" }.joined(separator: "|") + "\(d["brujulas"] ?? "")\(d["nombre"] ?? "")"
+            (d["recuerdos"] as? [[String: Any]] ?? []).map { r in "\(r["id"] ?? "")\(r["f"] ?? "")\(r["t"] ?? "")\(r["n"] ?? "")\((r["fotos"] as? [Any])?.count ?? 0)" }.joined(separator: "|") + "\(d["brujulas"] ?? "")\(d["nombre"] ?? "")\(d["alb"] ?? "")"
         }
         /// Solo si cambió un recuerdo: vuelve a pintar sin perder la página (lo escrito ya lo muestra el propio cuaderno)
         func recuerdos(_ w: WKWebView) {
             guard let antes = firma else { return }
+            if padre.irAlbum != ido, !padre.irAlbum.isEmpty {
+                ido = padre.irAlbum
+                w.callAsyncJavaScript("window.CUADERNO&&CUADERNO.album(a)", arguments: ["a": String(ido.split(separator: "|").first ?? "")], in: nil, in: .page, completionHandler: nil)
+            }
             let f = firmaDe(padre.datos); guard f != antes else { return }
             firma = f
             w.callAsyncJavaScript("window.CUADERNO&&CUADERNO.datos(d)", arguments: ["d": padre.datos], in: nil, in: .page, completionHandler: nil)
         }
         func webView(_ w: WKWebView, didFinish navigation: WKNavigation!) {
             firma = firmaDe(padre.datos)
-            let d: [String: Any] = ["datos": padre.datos, "idioma": Locale.current.language.languageCode?.identifier ?? "es", "noche": padre.noche, "letra": padre.letra, "tapas": padre.tapas]
+            var d: [String: Any] = ["album": true, "datos": padre.datos, "idioma": Locale.current.language.languageCode?.identifier ?? "es", "noche": padre.noche, "letra": padre.letra, "tapas": padre.tapas]
+            if !padre.albumDe.isEmpty { d["vista"] = "album"; d["anio"] = padre.albumDe }
             w.callAsyncJavaScript("CuadernoSR.app(d)", arguments: ["d": d], in: nil, in: .page, completionHandler: nil)
         }
         func userContentController(_ u: WKUserContentController, didReceive m: WKScriptMessage) {
@@ -233,6 +235,13 @@ private struct MiCuadernoWeb: UIViewRepresentable {
                 Task { @MainActor in
                     let url = await Album.asegurar(r)?.absoluteString ?? ""
                     w?.callAsyncJavaScript("window.CUADERNO&&CUADERNO.foto(r,u)", arguments: ["r": r, "u": url], in: nil, in: .page, completionHandler: nil)
+                }
+            } else if o["que"] as? String == "albumDatos", let f = o["f"] as? String {
+                // Las páginas del Álbum de ese año, tal como se diseñaron: el cuaderno las hojea como suyas
+                let w = m.webView, pedir = padre.album
+                Task { @MainActor in
+                    let d = await pedir(f)
+                    w?.callAsyncJavaScript("window.CUADERNO&&CUADERNO.albumDatos(a,JSON.parse(d))", arguments: ["a": f, "d": d], in: nil, in: .page, completionHandler: nil)
                 }
             } else { padre.alMensaje(o) }
         }

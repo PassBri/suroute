@@ -560,6 +560,8 @@ struct ArmarAlbumVista: View {
     @State private var resumen: MotorAlbum.Resultado?
     @State private var nFotos = 0
     @State private var visor: URL?
+    /// El Álbum de un año se hojea dentro de «Mi cuaderno», con todas sus funciones; el de un viaje o un tema, en su visor
+    @State private var enCuaderno = false
     @State private var editorPaginas = false
     @State private var pdf: URL?
     @State private var pedir = false
@@ -591,7 +593,7 @@ struct ArmarAlbumVista: View {
                 if let r = resumen { if r.avisos > 0 { Label(L("alb_calidad_mal", r.avisos), systemImage: "exclamationmark.circle").font(.footnote).foregroundStyle(Tema.burdeos); Text(L("alb_calidad_ayuda")).font(.caption) } else { Label(L("alb_calidad_ok"), systemImage: "checkmark").font(.footnote) } }
                 Button { editorPaginas = true } label: { Label(L("alb_ed_btn"), systemImage: "square.and.pencil").frame(maxWidth: .infinity) }
                     .buttonStyle(.borderedProminent).tint(Tema.burdeos).foregroundStyle(Tema.sobreColor)
-                Button { Task { preparando = true; visor = await armar("revista")?.html; preparando = false } } label: { Label(L(preparando ? "alb_preparando" : "alb_vista"), systemImage: "book").frame(maxWidth: .infinity) }
+                Button { if Album.esAnio(alc) { enCuaderno = true } else { Task { preparando = true; visor = await armar("revista")?.html; preparando = false } } } label: { Label(L(preparando ? "alb_preparando" : "alb_vista"), systemImage: "book").frame(maxWidth: .infinity) }
                     .buttonStyle(.bordered).tint(Tema.burdeos).disabled(preparando)
             } header: { Text(L("alb_tu_album")) }
             Section {
@@ -686,6 +688,7 @@ struct ArmarAlbumVista: View {
             if let o = try? JSONSerialization.jsonObject(with: Data(d.utf8)) as? [String: Any], let xs = o["recuerdos"] as? [[String: Any]] { nFotos = xs.reduce(0) { $0 + (($1["fotos"] as? [Any])?.count ?? 0) } }
             resumen = await MotorAlbum.armar(d, modo: "revista")
         }
+        .fullScreenCover(isPresented: $enCuaderno) { NavigationStack { MiCuadernoVista(albumDe: alc) } }
         .fullScreenCover(item: $visor) { u in
             ZStack(alignment: .topTrailing) {
                 VisorRevista(doc: u).ignoresSafeArea()
@@ -695,7 +698,7 @@ struct ArmarAlbumVista: View {
             .background(Color(red: 42 / 255, green: 38 / 255, blue: 35 / 255))
         }
         .fullScreenCover(isPresented: $editorPaginas) {
-            EditorPaginasVista(alc: alc, posts: posts, nombre: nombre) { Task { try? await Task.sleep(nanoseconds: 500_000_000); preparando = true; visor = await armar("revista")?.html; preparando = false } }
+            EditorPaginasVista(alc: alc, posts: posts, nombre: nombre) { Task { try? await Task.sleep(nanoseconds: 500_000_000); if Album.esAnio(alc) { enCuaderno = true; return }; preparando = true; visor = await armar("revista")?.html; preparando = false } }
         }
         .sheet(item: $pdf) { HojaCompartir(url: $0) }
         .sheet(isPresented: $pedir) { HojaPedido(alc: alc, paginas: resumen?.paginas ?? 2, formato: formato) }

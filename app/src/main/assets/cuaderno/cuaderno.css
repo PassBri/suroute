@@ -171,3 +171,6 @@ html[dir=rtl] .cu-pie { direction: ltr; }
 .cor { list-style: none; margin: 0; padding: 0; } .cor li { display: flex; align-items: center; gap: calc(var(--u) * 2.4); border-bottom: 1px solid var(--raya); padding: calc(var(--u) * 1) 0; } .cor svg { flex: none; width: calc(var(--u) * 5.4); color: var(--burdeos); } .cor .mano { flex: 1; min-width: 0; } .cor small { flex: none; color: var(--suave); font-size: max(calc(var(--u) * 3), 11px); }
 @media (max-width: 759px) { .cu-tabs { gap: 3px; } .cu-tabs button { padding: 0 calc(var(--u) * 2.9); } }
 .cu:lang(ar) .cim .mano, .cu:lang(hi) .cim .mano, .cu:lang(zh) .cim .mano, .cu:lang(ja) .cim .mano, .cu:lang(ko) .cim .mano, .cu:lang(ru) .cim .mano { font-size: calc(var(--u) * var(--g) * .74); }
+/* El Álbum del año, con sus páginas diseñadas: cada hoja ocupa la página completa */
+.pg.hj-alb { padding: 0; background-blend-mode: luminosity; } .hoja-alb { position: absolute; inset: 0; overflow: hidden; }
+.cu-pie .cu-ah { display: none; } .cu-pie.alb .cu-ah { display: inline-grid; place-items: center; } .cu-pie.alb span { min-width: 84px; } .cu-pie .cu-ah svg { width: 21px; height: 21px; }

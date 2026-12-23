@@ -2812,5 +2812,5 @@
       "</body></html>";
   }
 
-  raiz.AlbumSR = { medir: medir, DISENOS: DISENOS, FORMATOS: FORMATOS, FILTROS: FILTROS, estiloFoto: estiloFoto, adornos: ADORNOS, filtroFoto: filtroFoto, paginas: paginas, ordenar: ordenar, calidad: calidad, documento: documento, css: CSS, version: 2 };
+  raiz.AlbumSR = { medir: medir, materiales: cssMateriales, clase: claseDiseno, alto: altoPag, DISENOS: DISENOS, FORMATOS: FORMATOS, FILTROS: FILTROS, estiloFoto: estiloFoto, adornos: ADORNOS, filtroFoto: filtroFoto, paginas: paginas, ordenar: ordenar, calidad: calidad, documento: documento, css: CSS, version: 2 };
 })(typeof window !== "undefined" ? window : this);
