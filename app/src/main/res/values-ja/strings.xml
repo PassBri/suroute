@@ -4923,4 +4923,6 @@
     <string name="rc_franja_ayuda">各バーは1か月です。長さは使った金額、色は使い道。月をタップすると開きます。</string>
     <string name="rc_otras">その他</string>
     <string name="rc_sin_gastos">支出なし</string>
+    <string name="cuaderno_titulo">わたしのノート</string>
+    <string name="cuaderno_sub">日・月・年・アルバムをめくる</string>
 </resources>

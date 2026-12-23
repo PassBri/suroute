@@ -47,6 +47,10 @@ targets:
       - path: ../app/src/main/assets/album
         type: folder
         buildPhase: resources
+      # El motor de «Mi cuaderno» (el mismo de la web y Android)
+      - path: ../app/src/main/assets/cuaderno
+        type: folder
+        buildPhase: resources
       # El diagnóstico de salud financiera en 12 idiomas (los mismos de Android)
       - path: ../app/src/main/assets/diagnostico
         type: folder

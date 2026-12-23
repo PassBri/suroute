@@ -1,0 +1,202 @@
+package com.rutaalacima.app.ui.cuaderno
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.net.Uri
+import android.print.PrintAttributes
+import android.print.PrintManager
+import android.webkit.JavascriptInterface
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
+import com.rutaalacima.app.AppContainer
+import com.rutaalacima.app.R
+import com.rutaalacima.app.data.local.diasMarcados
+import com.rutaalacima.app.ui.album.AlbumViewModel
+import com.rutaalacima.app.ui.album.HojaRecuerdo
+import com.rutaalacima.app.ui.album.Recuerdo
+import com.rutaalacima.app.ui.album.recuerdoNuevo
+import com.rutaalacima.app.ui.components.rutaViewModel
+import java.time.LocalDate
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
+
+/*
+ * Mi cuaderno (igual que la web, web/js/87-cuaderno.js, y el iPhone, MiCuadernoVista.swift): hojear página por página el
+ * día a día, el mes, el año y el Álbum. El libro lo dibuja el motor compartido (assets/cuaderno/cuaderno.js) en un WebView;
+ * aquí se le pasan los datos que ya existen y se guarda lo que se escribe en el mismo lugar de siempre (el cierre del día).
+ */
+class CuadernoViewModel(private val c: AppContainer) : ViewModel() {
+    /** Los datos del cuaderno, con las mismas claves de la web. */
+    suspend fun datos(recuerdos: List<Recuerdo>): JsonObject {
+        val dao = c.db.sincroniaDao()
+        val dias = dao.agenda("").filter { it.victorias.isNotBlank() || it.aprendizaje.isNotBlank() || it.gratitud.isNotBlank() }
+        val meses = dao.meses().associateBy { it.clave }
+        val metas = dao.metasMensuales().sortedWith(compareBy({ it.orden }, { it.id })).groupBy { "%04d-%02d".format(java.util.Locale.ROOT, it.anio, it.mes) }
+        return buildJsonObject {
+            put("hoy", LocalDate.now().toString())
+            put("dias", buildJsonObject { dias.forEach { d -> put(d.fecha, buildJsonObject { put("v", d.victorias); put("a", d.aprendizaje); put("g", d.gratitud) }) } })
+            put("meses", buildJsonObject {
+                (meses.keys + metas.keys).forEach { k -> put(k, buildJsonObject {
+                    put("logros", meses[k]?.logros.orEmpty()); put("agradecido", meses[k]?.agradecido.orEmpty())
+                    put("metas", JsonArray(metas[k].orEmpty().map { m -> buildJsonObject {
+                        put("t", m.texto); put("p", if (m.cumplida) 1f else (m.diasMarcados().size / m.objetivoDias.coerceAtLeast(1).toFloat()).coerceAtMost(1f))
+                    } }))
+                }) }
+            })
+            put("anios", buildJsonObject { dao.balances().forEach { b -> put("${b.anio}", buildJsonObject { put("mejor", b.loMejor); put("sigue", b.objetivosProximo) }) } })
+            put("recuerdos", recuerdosJson(recuerdos))
+        }
+    }
+    private fun recuerdosJson(l: List<Recuerdo>) = JsonArray(l.map { r -> JsonObject(Json.parseToJsonElement(r.json()).jsonObject + ("id" to JsonPrimitive(r.id))) })
+    /** El tipo de letra elegido: una respuesta («cuaderno#letra»), así es el mismo en la web y en los teléfonos. */
+    suspend fun letra(): String = c.respuestas.observar("cuaderno").first()["cuaderno#letra"].orEmpty()
+    fun guardarLetra(k: String) = viewModelScope.launch { c.respuestas.guardar("cuaderno", "cuaderno#letra", k) }
+    fun guardar(fecha: String, victorias: String, aprendizaje: String, gratitud: String) = viewModelScope.launch {
+        val f = runCatching { LocalDate.parse(fecha) }.getOrNull() ?: return@launch
+        c.agenda.guardar(c.agenda.dia(f).copy(victorias = victorias, aprendizaje = aprendizaje, gratitud = gratitud))
+    }
+}
+
+@SuppressLint("SetJavaScriptEnabled")
+@Composable
+fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit) {
+    val vm = rutaViewModel { CuadernoViewModel(it) }
+    val album = rutaViewModel { AlbumViewModel(it) }
+    val recuerdos by album.recuerdos.collectAsStateWithLifecycle()
+    val alcance = rememberCoroutineScope()
+    var nuevo by remember { mutableStateOf<Recuerdo?>(null) }
+    var web by remember { mutableStateOf<WebView?>(null) }
+    var lista by remember { mutableStateOf(false) }
+    var abierto by remember { mutableStateOf(false) }
+    val noche = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val idioma = LocalConfiguration.current.locales[0].language
+    val volver by rememberUpdatedState(onBack)
+    val armar by rememberUpdatedState(onArmar)
+
+    // Se abre cuando la página está lista, y se vuelve a pintar (sin perder la página) cuando cambia un recuerdo
+    LaunchedEffect(lista, recuerdos) {
+        val w = web ?: return@LaunchedEffect
+        if (!lista) return@LaunchedEffect
+        val d = vm.datos(recuerdos)
+        if (abierto) w.evaluateJavascript("window.CUADERNO&&CUADERNO.datos($d)", null)
+        else {
+            val letra = vm.letra()
+            abierto = true
+            w.evaluateJavascript("CuadernoSR.app(${buildJsonObject { put("datos", d); put("idioma", idioma); put("noche", noche); put("letra", letra) }})", null)
+        }
+    }
+    Box(Modifier.fillMaxSize().background(if (noche) Color(0xFF14191D) else Color(0xFFD3D9D9)).systemBarsPadding().imePadding()) {
+        AndroidView({ cx ->
+            WebView(cx).apply {
+                settings.javaScriptEnabled = true; settings.allowFileAccess = true
+                setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                addJavascriptInterface(object {
+                    @JavascriptInterface fun mensaje(json: String) {
+                        val o = runCatching { Json.parseToJsonElement(json).jsonObject }.getOrNull() ?: return
+                        fun s(k: String) = o[k]?.jsonPrimitive?.contentOrNull.orEmpty()
+                        post {
+                            when (s("que")) {
+                                "foto" -> alcance.launch {
+                                    val u = album.asegurar(s("r"))?.let { Uri.fromFile(it).toString() }.orEmpty()
+                                    evaluateJavascript("window.CUADERNO&&CUADERNO.foto(${JsonPrimitive(s("r"))},${JsonPrimitive(u)})", null)
+                                }
+                                "guardar" -> vm.guardar(s("f"), s("v"), s("a"), s("g"))
+                                "letra" -> vm.guardarLetra(s("v"))
+                                "nueva" -> nuevo = recuerdoNuevo(runCatching { LocalDate.parse(s("f")) }.getOrDefault(LocalDate.now()))
+                                "imprimir" -> ImpresoraCuaderno.imprimir(cx, s("h"), s("n"))
+                                "album" -> armar(s("f"))
+                                "cerrar" -> volver()
+                            }
+                        }
+                    }
+                }, "SuRouteApp")
+                webViewClient = object : WebViewClient() { override fun onPageFinished(view: WebView, url: String?) { lista = true } }
+                loadUrl("file:///android_asset/cuaderno/index.html"); web = this
+            }
+        }, Modifier.fillMaxSize(), onRelease = { web = null; it.destroy() })
+    }
+    nuevo?.let { HojaRecuerdo(album, it) { nuevo = null } }
+}
+
+/** El diálogo de impresión del sistema (una impresora o «Guardar como PDF»), en A5: el documento lo arma el motor. */
+private object ImpresoraCuaderno {
+    private var enUso: WebView? = null   // el diálogo lo necesita vivo hasta terminar
+    @SuppressLint("SetJavaScriptEnabled")
+    fun imprimir(ctx: Context, html: String, nombre: String) {
+        enUso?.destroy()
+        val w = WebView(ctx).apply { settings.javaScriptEnabled = true; settings.allowFileAccess = true }; enUso = w
+        fun mirar(veces: Int) {
+            if (enUso !== w) return
+            w.evaluateJavascript("window.LISTO===true") { r ->
+                if (r != "true" && veces < 100) w.postDelayed({ mirar(veces + 1) }, 300)
+                else (ctx.getSystemService(Context.PRINT_SERVICE) as PrintManager).print(nombre, w.createPrintDocumentAdapter(nombre),
+                    PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A5).setMinMargins(PrintAttributes.Margins.NO_MARGINS).build())
+            }
+        }
+        w.webViewClient = object : WebViewClient() { override fun onPageFinished(view: WebView, url: String?) { mirar(0) } }
+        w.loadDataWithBaseURL("file:///android_asset/cuaderno/", html, "text/html", "utf-8", null)
+    }
+}
+
+/** La entrada al cuaderno desde Mi ruta. */
+@Composable
+fun FilaCuaderno(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Row(modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerLow).clickable(onClick = onClick)
+        .padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.Outlined.AutoStories, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.cuaderno_titulo), style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.cuaderno_sub), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}

@@ -74,7 +74,7 @@ function rvBarra() {
         <button class="rv-titulo${l.a === a && l.m === m && !l.d ? " abierto" : ""}" data-sel="m:${a}-${pad2(m)}" title="Abrir ${MESES[m - 1]}">${mayus(MESES[m - 1])}</button>
         <button class="rv-flecha" data-acc="rvMes" data-arg="1" aria-label="Mes siguiente">${ic("der")}</button></div>
       <div class="rv-cal" role="group" aria-label="Días de ${MESES[m - 1]} de ${a}">${dias}</div>
-      <div class="rv-navs">${nav("puntos", "vida", "Mi vida en años", v === "puntos")}${nav("props", "brujula", "Propósitos", v === "props")}${nav("conmetas", "metas", "Metas por año", v === "conmetas")}</div>
+      <div class="rv-navs">${nav("puntos", "vida", "Mi vida en años", v === "puntos")}${nav("props", "brujula", "Propósitos", v === "props")}${nav("conmetas", "metas", "Metas por año", v === "conmetas")}${ev ? "" : `<button type="button" class="rv-nav-item" data-acc="cuaderno">${ic("cuaderno")}<span>Mi cuaderno</span></button>`}</div>
       ${rvRecordatorio()}
     </div></nav>`;
 }
