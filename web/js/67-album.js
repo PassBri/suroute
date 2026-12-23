@@ -695,7 +695,7 @@
     const r = recuerdos().find(x => x.id === id); if (!r) return;
     const { id: _id, ...o } = r, n = { ...o, ...cambio };
     Object.keys(cambio).forEach(k => { if (n[k] === "" || n[k] == null || (k === "ly" && n[k] === "AUTO")) delete n[k]; });
-    responder(WB, "alb#" + id, JSON.stringify(n));
+    return responder(WB, "alb#" + id, JSON.stringify(n));
   }
   /** Lo que se arma a mano en el editor: un recuerdo o una publicación del año. Las publicaciones no se tocan: sus páginas
    *  (pgp), la edición de sus fotos (edp) y las fotos agregadas en el álbum (pfa) quedan en la configuración del álbum. */
@@ -1160,5 +1160,5 @@
   addEventListener("paste", e => traer(e, e.clipboardData?.files));
   addEventListener("dragover", e => { if (estado.sec === "ruta" && /^album/.test(String(estado.sel || "")) && [...(e.dataTransfer?.types || [])].includes("Files")) e.preventDefault(); });
   addEventListener("drop", e => traer(e, e.dataTransfer?.files));
-  window.Album = { recuerdos, datosAlbum, urlsDe, subirFoto, cfg, fotosPost };
+  window.Album = { ponerRecuerdo, guardarCfg, recuerdos, datosAlbum, urlsDe, subirFoto, cfg, fotosPost };
 })();

@@ -138,6 +138,9 @@ class CuadernoViewModel(private val c: AppContainer) : ViewModel() {
     /** El color de la tapa de cada año («2026:azul,2025:verde»). */
     suspend fun tapas(): String = c.respuestas.observar("cuaderno").first()["cuaderno#tapas"].orEmpty()
     fun guardarTapas(v: String) = viewModelScope.launch { c.respuestas.guardar("cuaderno", "cuaderno#tapas", v) }
+    /** El tipo de hoja y el nombre de la tapa, también como respuestas. */
+    suspend fun ajuste(k: String): String = c.respuestas.observar("cuaderno").first()["cuaderno#$k"].orEmpty()
+    fun guardarAjuste(k: String, v: String) = viewModelScope.launch { c.respuestas.guardar("cuaderno", "cuaderno#$k", v) }
     fun guardarLetra(k: String) = viewModelScope.launch { c.respuestas.guardar("cuaderno", "cuaderno#letra", k) }
     fun guardar(fecha: String, victorias: String, aprendizaje: String, gratitud: String) = viewModelScope.launch {
         val f = runCatching { LocalDate.parse(fecha) }.getOrNull() ?: return@launch
@@ -182,9 +185,9 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
         val d = vm.datos(recuerdos, nombres, posts.associate { it.id to it.foto })
         if (abierto) w.evaluateJavascript("window.CUADERNO&&CUADERNO.datos($d)", null)
         else {
-            val letra = vm.letra(); val tapas = vm.tapas()
+            val letra = vm.letra(); val tapas = vm.tapas(); val hoja = vm.ajuste("hoja"); val nombreTapa = vm.ajuste("nombre")
             abierto = true
-            w.evaluateJavascript("CuadernoSR.app(${buildJsonObject { put("datos", d); put("idioma", idioma); put("noche", noche); put("letra", letra); put("tapas", tapas)
+            w.evaluateJavascript("CuadernoSR.app(${buildJsonObject { put("datos", d); put("idioma", idioma); put("noche", noche); put("letra", letra); put("tapas", tapas); put("hoja", hoja); put("nombre", nombreTapa)
                 put("album", true); if (albumDe.isNotBlank()) { put("vista", "album"); put("anio", albumDe) } }})", null)
         }
     }
@@ -205,6 +208,10 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
                                 }
                                 "guardar" -> vm.guardar(s("f"), s("v"), s("a"), s("g"))
                                 "letra" -> vm.guardarLetra(s("v"))
+                                "hoja", "nombre" -> vm.guardarAjuste(s("que"), s("v"))
+                                "cambiar" -> album.cambiar(s("id"), s("t"), s("n"), s("f"), s("a"))
+                                "sacar" -> if (s("k") == "ex" || s("k") == "exf") album.alternar(s("a"), s("k"), s("v"))
+                                "crear" -> album.guardar(recuerdoNuevo(runCatching { LocalDate.parse(s("f")) }.getOrDefault(LocalDate.now())).copy(n = s("n")), null)
                                 "tapas" -> vm.guardarTapas(s("v"))
                                 "paginas" -> paginas = s("f")
                                 // Las páginas del Álbum de ese año, tal como se diseñaron: el cuaderno las hojea como suyas
