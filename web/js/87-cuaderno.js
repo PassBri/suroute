@@ -5,6 +5,7 @@
  * aquí solo se reúnen los datos que ya existen, sin copiarlos ni moverlos de lugar:
  *  · el día: Victorias, Aprendizaje y Gratitud del cierre del día («agenda») y los recuerdos de esa fecha
  *  · el mes: metas y balance («meta_mes», «mes») · el año: el balance anual («balance») · las fotos: el Álbum
+ * Hay un cuaderno por año (con la Brújula de ese año al lado) y cada tapa tiene su color («cuaderno#tapas»).
  * Se puede pegar (Ctrl+V) o arrastrar una imagen sobre el cuaderno: entra al Álbum como recuerdo privado de ese día.
  * ===================================================================================== */
 (() => {
@@ -18,15 +19,35 @@
     poner("script", { src: `assets/cuaderno/cuaderno.js${VERSION}` }),
   ]).catch(e => { motor = null; throw e; });
 
+  /** La Brújula de 9 cuadros de un año, o la general (null). Con la misma cuenta de avance que la Brújula. */
+  function brujula(anio) {
+    const antes = estado.brujulaAnio;
+    try {
+      estado.brujulaAnio = anio; const d = Mandala.datos();
+      return { anio, cumbre: d.cumbre || perfil().cumbreFrase ? d.titulo : "", foto: fotoDePublicacion(d.cumbre?.publicacionId) || "", camps: Mandala.CAMPAMENTOS_FIJOS.map((cod, i) => ({ n: Mandala.nombre(cod), t: d.camps[i] ? mdNombre(d.camps[i]) : "", p: d.camps[i] ? mdPct(d, i) : 0 })) };
+    } finally { estado.brujulaAnio = antes; }
+  }
+  /** Las publicaciones propias con foto, igual que entran en el Álbum del año: respetan lo que allí se sacó y sus textos. */
+  function publicaciones() {
+    const cfgs = {};
+    return (estado.misPosts || []).map(p => {
+      const d = new Date(p.creadoEn), alc = String(p.anio ?? d.getFullYear()), c = cfgs[alc] ||= Album.cfg(alc), id = "post:" + p.id, tx = (c.txt || {})[id] || {}, fuera = new Set(c.exf || []);
+      if (c.pub === false || (c.ex || []).includes(id)) return null;
+      const fotos = Album.fotosPost(p).filter(u => !fuera.has(u)).map(r => ({ r })).concat(((c.pfa || {})[id] || []).filter(f => !fuera.has(f.r))).map(f => ({ ...((c.edp || {})[f.r] || {}), ...f }));
+      return fotos.length ? { id, f: String(d.getFullYear()) === alc ? iso(d) : `${alc}-01-01`, t: tx.t ?? p.metaTitulo ?? "", n: tx.n ?? p.texto ?? "", fotos } : null;
+    }).filter(Boolean);
+  }
   function datos() {
     const dias = {}, meses = {}, anios = {};
     Store.lista("agenda").forEach(a => { if (a.victorias || a.aprendizaje || a.gratitud) dias[a.fecha] = { v: a.victorias || "", a: a.aprendizaje || "", g: a.gratitud || "" }; });
     Store.lista("mes").forEach(m => { meses[m.clave] = { logros: m.logros || "", agradecido: m.agradecido || "" }; });
     Store.lista("meta_mes").sort((x, y) => (x.orden || 0) - (y.orden || 0) || x.id - y.id).forEach(m => {
-      const k = `${m.anio}-${String(m.mes).padStart(2, "0")}`; ((meses[k] ||= {}).metas ||= []).push({ t: m.texto, p: avanceMetaMes(m) });
+      const k = `${m.anio}-${String(m.mes).padStart(2, "0")}`; ((meses[k] ||= {}).metas ||= []).push({ t: m.texto, p: avanceMetaMes(m), m: m.metaAnualId ?? null, d: numeros(m.dias) });
     });
     Store.lista("balance").forEach(b => { anios[b.anio] = { mejor: b.loMejor || "", sigue: b.objetivosProximo || "" }; });
-    return { hoy: iso(hoyFecha()), dias, meses, anios, recuerdos: Album.recuerdos() };
+    // Las metas del año con la cumbre a la que aportan: así cada mes y cada día saben hacia dónde suben
+    const metas = Store.lista("meta_anio").map(m => ({ id: m.id, a: m.anio, t: m.titulo, av: (m.avance || 0) / 100, c: Store.get("proposito", m.propositoId)?.titulo || "" }));
+    return { metas, nombre: perfil().nombre || "", brujulas: Object.fromEntries([null, ...aniosBrujula()].map(a => [a ?? "", brujula(a)])), hoy: iso(hoyFecha()), dias, meses, anios, recuerdos: [...Album.recuerdos(), ...publicaciones()] };
   }
   const oscuro = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
 
@@ -34,21 +55,28 @@
     if (libro) return;
     try { await cargar(); } catch { toast("No se pudo abrir el cuaderno. Revisa tu conexión e inténtalo de nuevo."); return; }
     if (libro) return;
+    const alCerrarse = id => document.getElementById(id)?.addEventListener("close", () => setTimeout(() => libro?.datos(datos()), 60));
+    if (!estado.misPosts) cargarMisPosts().then(() => libro?.datos(datos()));
     libro = CuadernoSR.abrir({
-      datos: datos(), idioma: "es", noche: oscuro(), letra: respuesta("cuaderno#letra"),
+      datos: datos(), dia: /^\d{4}-\d\d-\d\d$/.test(dia || "") ? dia : "", idioma: "es", noche: oscuro(), letra: respuesta("cuaderno#letra"),
+      tapas: respuesta("cuaderno#tapas"), alTapa: v => { responder("cuaderno", "cuaderno#tapas", v); },
       alLetra: k => { responder("cuaderno", "cuaderno#letra", k); },
       foto: async r => (await Album.urlsDe([r]))[0],
       alGuardar: (f, o) => { Store.cambiar("agenda", f, { victorias: o.v, aprendizaje: o.a, gratitud: o.g }, BASES.agenda(f)); },
-      alFoto: f => { ACC.albNuevo(null, f); document.getElementById("dlgAlb")?.addEventListener("close", () => setTimeout(() => libro?.datos(datos()), 0)); },
+      alFoto: f => { ACC.albNuevo(null, f); alCerrarse("dlgAlb"); },
+      // El mismo editor y la misma revista del Álbum, encima del cuaderno
+      alPaginas: a => { ACC.albEditor(null, a); alCerrarse("albEd"); },
+      alRevista: a => ACC.albRevista(null, a),
+      alEditar: (id, f) => { if (id.startsWith("post:")) { ACC.albEditor(null, f.slice(0, 4)); alCerrarse("albEd"); } else { ACC.albEditar(null, id); alCerrarse("dlgAlb"); } },
       alArchivos: async (f, archivos) => {
         const fotos = []; for (const a of archivos) try { fotos.push(await Album.subirFoto(a)); } catch { /* se avisa abajo */ }
         if (fotos.length) { await responder("album", "alb#" + nuevoId(), JSON.stringify({ c: Date.now(), f, fotos })); libro?.datos(datos()); }
         toast(fotos.length === archivos.length ? "Foto guardada en tu álbum. Solo tú la ves." : "Alguna imagen no se pudo leer. Prueba con una foto JPG o PNG.");
       },
+      alBrujula: a => { libro?.cerrar(); ACC.abrirBrujulaAnio(null, a); },
       alAlbum: a => { libro?.cerrar(); ir("ruta", "album:" + a); },
       alCerrar: () => { libro = null; pintarDetalle(); },
     });
-    if (/^\d{4}-\d\d-\d\d$/.test(dia || "")) libro.ir("dia", dia);
   };
 
   /* Entradas: la primera fila de Mi ruta, y en cada día junto a «Recuerdo» */

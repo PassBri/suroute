@@ -1158,5 +1158,5 @@
   addEventListener("paste", e => traer(e, e.clipboardData?.files));
   addEventListener("dragover", e => { if (estado.sec === "ruta" && /^album/.test(String(estado.sel || "")) && [...(e.dataTransfer?.types || [])].includes("Files")) e.preventDefault(); });
   addEventListener("drop", e => traer(e, e.dataTransfer?.files));
-  window.Album = { recuerdos, datosAlbum, urlsDe, subirFoto };
+  window.Album = { recuerdos, datosAlbum, urlsDe, subirFoto, cfg, fotosPost };
 })();
