@@ -255,19 +255,25 @@
       },
       /* La agenda del día: lo que se anotó en «Tu día», escrito en el papel. Solo se lee; se cambia en «Tu día». */
       agd: function (p) {
-        var f = p.k, d = deIso(f), a = (D.dias[f] || {}).ag || {}, h = '<div class="dia-c"><b>' + d.getDate() + "</b><span>" + esc(may(fmt(d, { weekday: "long" }))) + "<small>" + esc(tx("agenda")) + " · " + esc(fmt(d, { month: "long", year: "numeric" })) + "</small></span></div>", cab = 12;
+        var f = p.k, d = deIso(f), a = (D.dias[f] || {}).ag || {}, h = '<div class="dia-c"><b>' + d.getDate() + "</b><span>" + esc(may(fmt(d, { weekday: "long" }))) + "<small>" + esc(tx("agenda")) + " · " + esc(fmt(d, { month: "long", year: "numeric" })) + "</small></span></div>";
         var top = (a.top || []).filter(function (q) { return q && q.t; }).slice(0, 3), act = (a.act || []).filter(function (q) { return q && q[1]; });
-        h += '<div class="ag">';
-        if (a.i) { var li = a.i.length > LETRAS[letraDe(p)] ? 2 : 1; h += "<h4>" + esc(tx("intencion")) + "</h4>" + mano(a.i, li); cab -= li + 1; }
-        if (top.length) { h += "<h4>" + esc(tx("cumbresdia")) + '</h4><ol class="ag-top">' + top.map(function (q, i) { return '<li class="' + (q.h ? "si" : "") + '"><i>' + (q.h ? "✓" : i + 1) + '</i><span dir="auto">' + esc(q.t) + "</span></li>"; }).join("") + "</ol>"; cab -= top.length + 1; }
-        if (act.length) {
-          var lib = cab - 1, caben = imprimiendo || act.length <= lib ? act.length : Math.max(2, lib - 1), mas = act.length - caben;
-          h += "<h4>" + esc(tx("actividades")) + '</h4><ul class="ag-act">' + act.slice(0, caben).map(function (q) { return '<li class="' + (q[2] ? "si" : "") + '"><time>' + esc(q[0]) + '</time><span dir="auto">' + esc(q[1]) + "</span>" + (q[2] ? "<i>✓</i>" : "") + "</li>"; }).join("") + (mas > 0 ? '<li class="ag-mas">' + esc(tx("masact").replace("{n}", mas)) + "</li>" : "") + "</ul>";
-        }
         var pie = [];
         if (a.hab && a.hab.de) pie.push("<span><b>" + esc(tx("habitos")) + "</b>" + esc(tx("nde").replace("{n}", a.hab.n || 0).replace("{m}", a.hab.de)) + barra(Math.round((a.hab.n || 0) / a.hab.de * 100)) + "</span>");
         if (a.en) pie.push("<span><b>" + esc(tx("energia")) + '</b><em class="ag-en" aria-label="' + a.en + ' / 5">' + [1, 2, 3, 4, 5].map(function (n) { return n <= a.en ? "●" : "○"; }).join("") + "</em></span>");
         if (a.cl) pie.push("<span><b>" + esc(tx("clima")) + '</b><i class="ag-cl" style="background:' + esc(a.cc || "#7A8896") + '"></i>' + esc(a.cl) + "</span>");
+        /* Renglones que caben (medidos en el teléfono, la tableta y el computador). Si lo anotado no cabe, toda la agenda
+         * se achica —letra y renglones— hasta un poco más de la mitad; solo si ni así cabe, la última línea dice cuántas más hay */
+        var cab = (pie.length ? 11 : 12) - 0.4, li = a.i ? (a.i.length > LETRAS[letraDe(p)] * 1.2 ? 2 : 1) : 0;
+        var fijo = (a.i ? li + 1 : 0) + (top.length ? top.length + 1 : 0) + (act.length ? 1 : 0), g = 1, caben = act.length;
+        if (!imprimiendo && fijo + act.length > cab) {
+          g = Math.max(0.6, cab / (fijo + act.length)); var enG = Math.floor(cab / g + 0.001) - fijo;
+          caben = act.length <= enG ? act.length : Math.max(2, enG - 1);
+        }
+        var mas = act.length - caben;
+        h += '<div class="ag" style="--g:' + g.toFixed(3) + ";--gf:" + Math.max(0.74, g).toFixed(3) + '">';
+        if (a.i) h += "<h4>" + esc(tx("intencion")) + "</h4>" + mano(a.i, li);
+        if (top.length) h += "<h4>" + esc(tx("cumbresdia")) + '</h4><ol class="ag-top">' + top.map(function (q, i) { return '<li class="' + (q.h ? "si" : "") + '"><i>' + (q.h ? "✓" : i + 1) + '</i><span dir="auto">' + esc(q.t) + "</span></li>"; }).join("") + "</ol>";
+        if (act.length) h += "<h4>" + esc(tx("actividades")) + '</h4><ul class="ag-act">' + act.slice(0, caben).map(function (q) { return '<li class="' + (q[2] ? "si" : "") + '"><time>' + esc(q[0]) + '</time><span dir="auto">' + esc(q[1]) + "</span>" + (q[2] ? "<i>✓</i>" : "") + "</li>"; }).join("") + (mas > 0 ? '<li class="ag-mas">' + esc(tx("masact").replace("{n}", mas)) + "</li>" : "") + "</ul>";
         return h + "</div>" + (pie.length ? '<div class="ag-pie">' + pie.join("") + "</div>" : "");
       },
       blanca: function () { return '<div class="rayas"></div>'; },
