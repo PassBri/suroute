@@ -182,7 +182,11 @@
       /* La agenda de cada día (lo que se anotó en «Tu día») va antes de su página: en el libro abierto, la agenda a la izquierda
        * y el día a la derecha. Se arma desde el final para que hoy quede a la derecha; si hace falta, una hoja en blanco. */
       var pd = []; dias.slice().reverse().forEach(function (f) {
-        if (tieneAg(f)) { if (!una && pd.length % 2) pd.push({ t: "blanca", k: "b" + f }); pd.push({ t: "dia", k: f }, { t: "agd", k: f }); }
+        if (tieneAg(f)) {
+          var nAg = planAg(f).pags.length;   // un día muy lleno trae hojas de continuación
+          if (!una && (pd.length + nAg) % 2 === 0) pd.push({ t: "blanca", k: "b" + f });   // la primera hoja de la agenda, a la izquierda
+          pd.push({ t: "dia", k: f }); for (var q = nAg - 1; q >= 0; q--) pd.push({ t: "agd", k: f, n: q });
+        }
         else pd.push({ t: "dia", k: f });
       }); pd.reverse(); if (!una && pd.length % 2) pd.unshift({ t: "portada" });   // así la página de hoy queda a la derecha
       var an = delAnio(), cu = [{ t: "cumbre1" }]; for (k = 0; k === 0 || k < an.length; k += 7) cu.push({ t: "cumbre2", x: an.slice(k, k + 7), n: k }); cu.push({ t: "cumbre3" }, { t: "cumbre4" }); cu.forEach(function (p, i) { p.k = anioC + "-c" + i; });
@@ -200,6 +204,28 @@
     function barra(v) { return '<i style="--p:' + v + '%"></i>'; }
     function escrito(f) { var d = D.dias[f]; return !!(d && (d.v || d.a || d.g)); }
     /** Si ese día tiene agenda: intención, cumbres, actividades, hábitos, energía o clima anotados en «Tu día». */
+    /* Cómo se reparte la agenda de un día en sus hojas. Renglones que caben (medidos en el teléfono, la tableta y el computador):
+     * 11 con el pie de hábitos, energía y clima, 12 sin él. Si lo anotado no cabe: 1) una columna con letra y renglones más
+     * chicos (hasta el 60 %); 2) dos columnas, las primeras horas a la izquierda; 3) las actividades que sobran siguen en otra hoja. */
+    function encaje(fijo, cab, n) {
+      var R2 = Math.ceil(n / 2);
+      if (fijo + n <= cab) return { g: 1, cols: 1, n: n };
+      if (cab / (fijo + n) >= 0.6) return { g: cab / (fijo + n), cols: 1, n: n };
+      if (fijo + R2 <= cab) return { g: 1, cols: 2, n: n };
+      if (cab / (fijo + R2) >= 0.6) return { g: cab / (fijo + R2), cols: 2, n: n };
+      return { g: 0.6, cols: 2, n: Math.max(2, 2 * Math.floor(cab / 0.6 + 0.001 - fijo)) };
+    }
+    function planAg(f) {
+      var a = (D.dias[f] || {}).ag || {}, p = { t: "agd", k: f }, pie = [];
+      var top = (a.top || []).filter(function (q) { return q && q.t; }).slice(0, 3), act = (a.act || []).filter(function (q) { return q && q[1]; });
+      if (a.hab && a.hab.de) pie.push("<span><b>" + esc(tx("habitos")) + "</b>" + esc(tx("nde").replace("{n}", a.hab.n || 0).replace("{m}", a.hab.de)) + barra(Math.round((a.hab.n || 0) / a.hab.de * 100)) + "</span>");
+      if (a.en) pie.push("<span><b>" + esc(tx("energia")) + '</b><em class="ag-en" aria-label="' + a.en + ' / 5">' + [1, 2, 3, 4, 5].map(function (n) { return n <= a.en ? "●" : "○"; }).join("") + "</em></span>");
+      if (a.cl) pie.push("<span><b>" + esc(tx("clima")) + '</b><i class="ag-cl" style="background:' + esc(a.cc || "#7A8896") + '"></i>' + esc(a.cl) + "</span>");
+      var li = a.i ? (a.i.length > LETRAS[letraDe(p)] * 1.2 ? 2 : 1) : 0, fijo = (a.i ? li + 1 : 0) + (top.length ? top.length + 1 : 0) + (act.length ? 1 : 0);
+      var e = encaje(fijo, (pie.length ? 11 : 12) - 0.4, act.length), pags = [{ g: e.g, cols: e.cols, desde: 0, n: Math.min(e.n, act.length) }], hecho = pags[0].n;
+      while (hecho < act.length && pags.length < 20) { var c = encaje(1, 12 - 0.4, act.length - hecho); pags.push({ g: c.g, cols: c.cols, desde: hecho, n: Math.min(c.n, act.length - hecho) }); hecho += pags[pags.length - 1].n; }
+      return { li: li, top: top, act: act, pie: pie, pags: pags };
+    }
     function tieneAg(f) { var a = D.dias[f] && D.dias[f].ag; return !!(a && (a.i || (a.top && a.top.length) || (a.act && a.act.length) || (a.hab && a.hab.n) || a.en || a.cl)); }
     function mano(t, l, cls) { return '<p dir="auto" class="mano ' + (cls || "") + '" style="--l:' + l + '">' + esc(String(t).trim()) + "</p>"; }
     var imprimiendo = false;
@@ -255,26 +281,14 @@
       },
       /* La agenda del día: lo que se anotó en «Tu día», escrito en el papel. Solo se lee; se cambia en «Tu día». */
       agd: function (p) {
-        var f = p.k, d = deIso(f), a = (D.dias[f] || {}).ag || {}, h = '<div class="dia-c"><b>' + d.getDate() + "</b><span>" + esc(may(fmt(d, { weekday: "long" }))) + "<small>" + esc(tx("agenda")) + " · " + esc(fmt(d, { month: "long", year: "numeric" })) + "</small></span></div>";
-        var top = (a.top || []).filter(function (q) { return q && q.t; }).slice(0, 3), act = (a.act || []).filter(function (q) { return q && q[1]; });
-        var pie = [];
-        if (a.hab && a.hab.de) pie.push("<span><b>" + esc(tx("habitos")) + "</b>" + esc(tx("nde").replace("{n}", a.hab.n || 0).replace("{m}", a.hab.de)) + barra(Math.round((a.hab.n || 0) / a.hab.de * 100)) + "</span>");
-        if (a.en) pie.push("<span><b>" + esc(tx("energia")) + '</b><em class="ag-en" aria-label="' + a.en + ' / 5">' + [1, 2, 3, 4, 5].map(function (n) { return n <= a.en ? "●" : "○"; }).join("") + "</em></span>");
-        if (a.cl) pie.push("<span><b>" + esc(tx("clima")) + '</b><i class="ag-cl" style="background:' + esc(a.cc || "#7A8896") + '"></i>' + esc(a.cl) + "</span>");
-        /* Renglones que caben (medidos en el teléfono, la tableta y el computador). Si lo anotado no cabe, toda la agenda
-         * se achica —letra y renglones— hasta un poco más de la mitad; solo si ni así cabe, la última línea dice cuántas más hay */
-        var cab = (pie.length ? 11 : 12) - 0.4, li = a.i ? (a.i.length > LETRAS[letraDe(p)] * 1.2 ? 2 : 1) : 0;
-        var fijo = (a.i ? li + 1 : 0) + (top.length ? top.length + 1 : 0) + (act.length ? 1 : 0), g = 1, caben = act.length;
-        if (!imprimiendo && fijo + act.length > cab) {
-          g = Math.max(0.6, cab / (fijo + act.length)); var enG = Math.floor(cab / g + 0.001) - fijo;
-          caben = act.length <= enG ? act.length : Math.max(2, enG - 1);
-        }
-        var mas = act.length - caben;
-        h += '<div class="ag" style="--g:' + g.toFixed(3) + ";--gf:" + Math.max(0.74, g).toFixed(3) + '">';
-        if (a.i) h += "<h4>" + esc(tx("intencion")) + "</h4>" + mano(a.i, li);
-        if (top.length) h += "<h4>" + esc(tx("cumbresdia")) + '</h4><ol class="ag-top">' + top.map(function (q, i) { return '<li class="' + (q.h ? "si" : "") + '"><i>' + (q.h ? "✓" : i + 1) + '</i><span dir="auto">' + esc(q.t) + "</span></li>"; }).join("") + "</ol>";
-        if (act.length) h += "<h4>" + esc(tx("actividades")) + '</h4><ul class="ag-act">' + act.slice(0, caben).map(function (q) { return '<li class="' + (q[2] ? "si" : "") + '"><time>' + esc(q[0]) + '</time><span dir="auto">' + esc(q[1]) + "</span>" + (q[2] ? "<i>✓</i>" : "") + "</li>"; }).join("") + (mas > 0 ? '<li class="ag-mas">' + esc(tx("masact").replace("{n}", mas)) + "</li>" : "") + "</ul>";
-        return h + "</div>" + (pie.length ? '<div class="ag-pie">' + pie.join("") + "</div>" : "");
+        var f = p.k, d = deIso(f), a = (D.dias[f] || {}).ag || {}, pl = planAg(f), pg = pl.pags[p.n || 0] || pl.pags[0], sig = (p.n || 0) > 0;
+        var h = '<div class="dia-c"><b>' + d.getDate() + "</b><span>" + esc(may(fmt(d, { weekday: "long" }))) + "<small>" + esc(tx("agenda")) + (sig ? " · " + esc(tx("continua")) : "") + " · " + esc(fmt(d, { month: "long", year: "numeric" })) + "</small></span></div>";
+        h += '<div class="ag" style="--g:' + pg.g.toFixed(3) + ";--gf:" + Math.max(0.74, pg.g).toFixed(3) + '">';
+        if (!sig && a.i) h += "<h4>" + esc(tx("intencion")) + "</h4>" + mano(a.i, pl.li);
+        if (!sig && pl.top.length) h += "<h4>" + esc(tx("cumbresdia")) + '</h4><ol class="ag-top">' + pl.top.map(function (q, i) { return '<li class="' + (q.h ? "si" : "") + '"><i>' + (q.h ? "✓" : i + 1) + '</i><span dir="auto">' + esc(q.t) + "</span></li>"; }).join("") + "</ol>";
+        var xs = pl.act.slice(pg.desde, pg.desde + pg.n);
+        if (xs.length) h += "<h4>" + esc(tx("actividades")) + (sig ? " · " + esc(tx("continua")) : "") + '</h4><ul class="ag-act' + (pg.cols === 2 ? " dos" : "") + '"' + (pg.cols === 2 ? ' style="--filas:' + Math.ceil(xs.length / 2) + '"' : "") + ">" + xs.map(function (q) { return '<li class="' + (q[2] ? "si" : "") + '"><time>' + esc(q[0]) + '</time><span dir="auto">' + esc(q[1]) + "</span>" + (q[2] ? "<i>✓</i>" : "") + "</li>"; }).join("") + "</ul>";
+        return h + "</div>" + (!sig && pl.pie.length ? '<div class="ag-pie">' + pl.pie.join("") + "</div>" : "");
       },
       blanca: function () { return '<div class="rayas"></div>'; },
       mes1: function (p) {

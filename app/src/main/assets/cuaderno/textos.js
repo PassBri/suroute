@@ -1,5 +1,19 @@
 /* Generado por tools/cuaderno_textos.py: no editar aquí. */
 window.CUADERNO_TEXTOS = {
+"continua": {
+"es": "continúa",
+"en": "continued",
+"pt": "continua",
+"fr": "suite",
+"de": "Fortsetzung",
+"it": "continua",
+"zh": "续",
+"ja": "つづき",
+"ko": "이어서",
+"ar": "تتمة",
+"hi": "जारी",
+"ru": "продолжение"
+},
 "agenda": {
 "es": "Agenda",
 "en": "Planner",

@@ -6,6 +6,7 @@ import html, json, os, re
 RAIZ = os.path.join(os.path.dirname(__file__), "..", "app", "src", "main")
 ID = ["es", "en", "pt", "fr", "de", "it", "zh", "ja", "ko", "ar", "hi", "ru"]
 T = """
+continua|continúa|continued|continua|suite|Fortsetzung|continua|续|つづき|이어서|تتمة|जारी|продолжение
 agenda|Agenda|Planner|Agenda|Agenda|Tagesplan|Agenda|日程|手帳|일정|الأجندة|दिनचर्या|Ежедневник
 intencion|Intención del día|Intention for the day|Intenção do dia|Intention du jour|Absicht des Tages|Intenzione del giorno|今日的意图|今日の意図|오늘의 의도|نية اليوم|आज का इरादा|Намерение дня
 cumbresdia|Las 3 cumbres del día|The day's 3 summits|Os 3 cumes do dia|Les 3 sommets du jour|Die 3 Gipfel des Tages|Le 3 cime del giorno|当天的 3 座山峰|その日の3つの頂|그날의 3개 봉우리|قمم اليوم الثلاث|दिन के 3 शिखर|3 вершины дня
