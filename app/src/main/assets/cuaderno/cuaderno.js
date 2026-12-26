@@ -55,6 +55,7 @@
     /* coronados: los hitos de Ascenso financiero que la persona quiso ver aquí, [{ id, t, f }]: sin montos y sin leer sus finanzas. */
     /* Lo que se guarda por página: ajustes = { "letras": JSON con la letra de un libro o de una página, "nota:mes1:2026-12": texto } */
     var AJ = op.ajustes || {}, LT = {}, HJ = {}, NO = {}; try { HJ = JSON.parse(AJ.hojas || "{}") || {}; } catch (e) { HJ = {}; } try { LT = JSON.parse(AJ.letras || "{}") || {}; } catch (e) { LT = {}; } var COR = []; try { COR = JSON.parse(AJ.coronados || "[]") || []; } catch (e) { COR = []; } COR = COR.filter(function (h) { return h && h.t && /^\d{4}-\d\d-\d\d$/.test(h.f || ""); }).sort(function (a, b) { return a.f < b.f ? 1 : -1; }); Object.keys(AJ).forEach(function (k) { if (k.indexOf("nota:") === 0) NO[k.slice(5)] = AJ[k]; });
+    var STK = {}; Object.keys(AJ).forEach(function (k) { if (k.indexOf("stk:") === 0) { try { var l = JSON.parse(AJ[k] || "[]"); if (Array.isArray(l) && l.length) STK[k.slice(4)] = l; } catch (e) { /* uno dañado no tumba el cuaderno */ } } });
     /* ---------- Un cuaderno por año, cada uno con su tapa ---------- */
     var TAPAS = ["burdeos", "azul", "verde", "grafito", "miel", "ciruela"], tapas = {}, anioC = SU ? SU : op.anio ? String(op.anio) : (op.dia && op.dia <= op.datos.hoy ? op.dia : op.datos.hoy).slice(0, 4), masViejo = null;
     String(op.tapas || "").split(",").forEach(function (q) { var p = q.split(":"); if (/^\d{4}a?$/.test(p[0]) && TAPAS.indexOf(p[1]) >= 0) tapas[p[0]] = p[1]; });
@@ -96,6 +97,7 @@
     var x = document.createElement("button"); x.type = "button"; x.className = "cu-x cu-cie"; R.appendChild(x);
     var im = document.createElement("button"); im.type = "button"; im.className = "cu-x cu-imp"; im.title = tx("descargar"); im.setAttribute("aria-label", tx("descargar")); im.innerHTML = I.baja; R.appendChild(im);
     if (!/^(zh|ja|ko|ar|hi|ru)/.test(lang)) { var aa = document.createElement("button"); aa.type = "button"; aa.className = "cu-x cu-aa"; aa.title = tx("letra"); aa.setAttribute("aria-label", tx("letra")); aa.textContent = "Aa"; R.appendChild(aa); }
+    var stb = document.createElement("button"); stb.type = "button"; stb.className = "cu-x cu-stb"; stb.title = tx("stickers"); stb.setAttribute("aria-label", tx("stickers")); stb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l6 6v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm9 1.5V8a2 2 0 0 0 2 2h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="10" r="1.3" fill="currentColor"/><circle cx="14" cy="13" r="1.3" fill="currentColor"/><path d="M8 15.5c1.6 1.6 4.4 1.6 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'; if (op.alAjuste) R.appendChild(stb);
     var co = document.createElement("button"); co.type = "button"; co.className = "cu-x cu-col"; co.title = tx("color"); co.setAttribute("aria-label", tx("color")); co.innerHTML = I.color + "<span>" + esc(tx("color")) + "</span>"; R.appendChild(co);
 
     /* ---------- Fotos ---------- */
@@ -136,7 +138,18 @@
     function cuerpoDe(p) {
       var h = G[p.t](p), l = NOTA[p.t], n, b = ""; if (l && !(SU && p.t !== "guarda")) { n = (NO[claveNota(p)] || "").trim(); if (n) h += imprimiendo ? renglones([["", n]]) : mano(n, l, "nl"); if (!imprimiendo && op.alAjuste) b = '<button type="button" data-nota="' + esc(claveNota(p)) + '">' + I.pluma + esc(tx("escribir")) + "</button>"; }
       if (!imprimiendo && ((p.t === "mes2" && op.alMes) || (p.t === "anio2" && op.alAnio))) b = '<button type="button" data-campos="' + p.t + "|" + p.k + '">' + I.pluma + esc(tx("escribir")) + "</button>";
-      return !b ? h : h.indexOf('<div class="pg-pie">') >= 0 ? h.replace('<div class="pg-pie">', '<div class="pg-pie">' + b) : h + '<div class="pg-pie">' + b + "</div>";
+      var fin = !b ? h : h.indexOf('<div class="pg-pie">') >= 0 ? h.replace('<div class="pg-pie">', '<div class="pg-pie">' + b) : h + '<div class="pg-pie">' + b + "</div>";
+      return fin + capaStk(p);
+    }
+    /* ---------- Stickers: propios del método, para pegar, mover, girar, agrandar y quitar en cualquier página ---------- */
+    var STK_ARTE = {"montana": "<path d=\"M6 82 38 30l14 20 12-16 30 48z\" fill=\"#2F5D7C\"/><path d=\"M38 30l-9 15 6-2 5 5 5-6z\" fill=\"#fff\"/><path d=\"M64 34l-7 9 5-1 3 4 4-4z\" fill=\"#fff\"/><path d=\"M6 82h88\" stroke=\"#3E7A5A\" stroke-width=\"6\" stroke-linecap=\"round\"/>", "bandera": "<path d=\"M8 86 50 26l42 60z\" fill=\"#6B7680\"/><path d=\"M50 26l-10 15 6-3 4 5 5-5 5 3z\" fill=\"#fff\"/><path d=\"M50 28V6\" stroke=\"#26324A\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M51 7h26l-6 7 6 7H51z\" fill=\"#7A2E1F\"/>", "brujula": "<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#F3E3C3\" stroke=\"#C9962F\" stroke-width=\"6\"/><path d=\"M50 16 59 50H41z\" fill=\"#7A2E1F\"/><path d=\"M50 84 41 50h18z\" fill=\"#6B7680\"/><circle cx=\"50\" cy=\"50\" r=\"5\" fill=\"#26324A\"/>", "mochila": "<rect x=\"22\" y=\"26\" width=\"56\" height=\"62\" rx=\"16\" fill=\"#3E7A5A\"/><path d=\"M36 26c0-14 28-14 28 0\" fill=\"none\" stroke=\"#26324A\" stroke-width=\"5\"/><rect x=\"32\" y=\"56\" width=\"36\" height=\"22\" rx=\"6\" fill=\"#2E5E45\"/><rect x=\"44\" y=\"40\" width=\"12\" height=\"7\" rx=\"3\" fill=\"#C9962F\"/>", "carpa": "<path d=\"M50 14 8 86h84z\" fill=\"#C9962F\"/><path d=\"M50 14 36 86h28z\" fill=\"#7A2E1F\"/><path d=\"M50 50 42 86h16z\" fill=\"#26324A\"/><path d=\"M4 86h92\" stroke=\"#3E7A5A\" stroke-width=\"5\" stroke-linecap=\"round\"/>", "sol": "<g stroke=\"#C9962F\" stroke-width=\"7\" stroke-linecap=\"round\"><path d=\"M50 6v12M50 82v12M6 50h12M82 50h12M19 19l8 8M73 73l8 8M81 19l-8 8M27 73l-8 8\"/></g><circle cx=\"50\" cy=\"50\" r=\"22\" fill=\"#E8A317\"/>", "luna": "<path d=\"M64 10a40 40 0 1 0 26 58A32 32 0 0 1 64 10z\" fill=\"#E9D79A\"/><circle cx=\"44\" cy=\"44\" r=\"5\" fill=\"#D6C27F\"/><circle cx=\"36\" cy=\"66\" r=\"4\" fill=\"#D6C27F\"/>", "estrella": "<path d=\"M50 6l12 28 30 3-23 20 7 30-26-16-26 16 7-30L8 37l30-3z\" fill=\"#C9962F\"/>", "corazon": "<path d=\"M50 88S8 62 8 34a20 20 0 0 1 42-8 20 20 0 0 1 42 8c0 28-42 54-42 54z\" fill=\"#D98C7A\"/>", "hoja": "<path d=\"M14 86C10 40 40 10 88 12c2 48-30 78-74 74z\" fill=\"#3E7A5A\"/><path d=\"M14 86 70 30\" stroke=\"#2E5E45\" stroke-width=\"4\" stroke-linecap=\"round\"/>", "cafe": "<path d=\"M18 36h52v28a22 22 0 0 1-22 22h-8a22 22 0 0 1-22-22z\" fill=\"#7A2E1F\"/><path d=\"M70 42h6a10 10 0 0 1 0 20h-6\" fill=\"none\" stroke=\"#7A2E1F\" stroke-width=\"6\"/><path d=\"M32 12c-4 6 4 10 0 16M46 12c-4 6 4 10 0 16\" stroke=\"#6B7680\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/>", "libro": "<path d=\"M50 24C40 16 22 16 8 20v58c14-4 32-4 42 4z\" fill=\"#2F5D7C\"/><path d=\"M50 24c10-8 28-8 42-4v58c-14-4-32-4-42 4z\" fill=\"#3F739A\"/><path d=\"M50 24v58\" stroke=\"#F3E3C3\" stroke-width=\"3\"/>", "fuego": "<path d=\"M50 8c4 18 26 26 26 50a26 26 0 0 1-52 0c0-14 8-20 12-30 4 10 8 12 10 12 2-12 0-20 4-32z\" fill=\"#E0662A\"/><path d=\"M50 50c2 10 12 12 12 22a12 12 0 0 1-24 0c0-8 8-12 12-22z\" fill=\"#F2B33D\"/><path d=\"M22 90h56\" stroke=\"#7A2E1F\" stroke-width=\"6\" stroke-linecap=\"round\"/>", "nube": "<path d=\"M28 76a18 18 0 0 1 0-36 24 24 0 0 1 46-4 20 20 0 0 1-2 40z\" fill=\"#fff\" stroke=\"#8FB8D6\" stroke-width=\"5\"/>", "rayo": "<path d=\"M58 6 20 56h24l-8 38 40-52H52z\" fill=\"#E8A317\"/>", "trofeo": "<path d=\"M30 14h40v22a20 20 0 0 1-40 0z\" fill=\"#C9962F\"/><path d=\"M30 20H16c0 14 8 20 16 20M70 20h14c0 14-8 20-16 20\" fill=\"none\" stroke=\"#C9962F\" stroke-width=\"5\"/><rect x=\"44\" y=\"56\" width=\"12\" height=\"14\" fill=\"#C9962F\"/><rect x=\"30\" y=\"70\" width=\"40\" height=\"12\" rx=\"3\" fill=\"#7A2E1F\"/>", "listo": "<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#3E7A5A\"/><path d=\"M30 52l13 13 27-30\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "flor": "<g fill=\"#D98C7A\"><circle cx=\"50\" cy=\"26\" r=\"15\"/><circle cx=\"74\" cy=\"44\" r=\"15\"/><circle cx=\"65\" cy=\"72\" r=\"15\"/><circle cx=\"35\" cy=\"72\" r=\"15\"/><circle cx=\"26\" cy=\"44\" r=\"15\"/></g><circle cx=\"50\" cy=\"52\" r=\"12\" fill=\"#C9962F\"/>", "huella": "<ellipse cx=\"44\" cy=\"62\" rx=\"16\" ry=\"24\" fill=\"#26324A\"/><circle cx=\"34\" cy=\"26\" r=\"6\" fill=\"#26324A\"/><circle cx=\"48\" cy=\"22\" r=\"6\" fill=\"#26324A\"/><circle cx=\"61\" cy=\"27\" r=\"5.5\" fill=\"#26324A\"/><circle cx=\"70\" cy=\"37\" r=\"5\" fill=\"#26324A\"/>"};
+    var STK_TXT = { logre: "st_logre", paso: "st_paso", cumbre: "st_cumbre" }, STK_L = Object.keys(STK_ARTE).concat(Object.keys(STK_TXT));
+    function stkArte(id) { return STK_TXT[id] ? '<span class="stk-t stk-' + id + '">' + esc(tx(STK_TXT[id])) + "</span>" : STK_ARTE[id] ? '<svg viewBox="0 0 100 100" aria-hidden="true">' + STK_ARTE[id] + "</svg>" : ""; }
+    function stkClave(p) { return p ? clavePag(p) + (p.n ? ":" + p.n : "") : ""; }
+    function puedeStk(p) { return !!(p && op.alAjuste && p.t !== "hoja" && p.t !== "album"); }
+    function capaStk(p) {
+      var l = STK[stkClave(p)]; if (!l || !l.length || !puedeStk(p)) return "";
+      return '<div class="stk-capa">' + l.map(function (q, i) { return STK_L.indexOf(q.s) < 0 ? "" : '<i class="stk" data-stki="' + i + '" role="img" aria-label="' + esc(tx("stickers")) + '" style="left:' + (+q.x || 50) + "%;top:" + (+q.y || 50) + "%;--r:" + (+q.r || 0) + "deg;--e:" + (+q.e || 1) + '">' + stkArte(q.s) + "</i>"; }).join("") + "</div>";
     }
     /** El estilo del Álbum vive aparte (en la sombra de cada hoja), para que no se mezcle con el del cuaderno. */
     function hojaEstilo(x) {
@@ -335,7 +348,7 @@
     };
     function pagina(i, lado) {
       var L = P[vista], p = L[i], k = vista + i; if (cache[k]) { cache[k].className = cache[k].className.replace(/^pg [di]/, "pg " + lado); return cache[k]; }
-      var e = el("pg " + lado + (p ? ({ album: " alb-p", guarda: " guarda", hoja: " hj-alb", portada: " guarda" }[p.t] || "") + " l-" + letraDe(p) + claseHoja(p) : ""), p ? cuerpoDe(p) : ""); if (p && p.t === "hoja") montarHoja(e); hidratar(e); return (cache[k] = e);
+      var e = el("pg " + lado + (p ? ({ album: " alb-p", guarda: " guarda", hoja: " hj-alb", portada: " guarda" }[p.t] || "") + " l-" + letraDe(p) + claseHoja(p) : ""), p ? cuerpoDe(p) : ""); if (p && p.t === "hoja") montarHoja(e); hidratar(e); e.dataset.pi = i; return (cache[k] = e);
     }
     function reverso() { return el("pg i"); }
 
@@ -485,6 +498,54 @@
       aAct.firstChild.style.cssText = "left:" + (a.dir > 0 ? sx : 0) + "px;width:" + W + "px"; aVue.firstChild.style.cssText = "left:" + (a.dir > 0 ? sx - W : sx) + "px;width:" + W + "px"; aAct.firstChild.replaceChildren(act); aVue.firstChild.replaceChildren(rev); A.classList.add("si"); doblar(); soltar(true, 760, .13);
     }
 
+    /* ---------- Stickers: elegir, pegar donde se toque, mover, girar, agrandar y quitar ---------- */
+    var pegando = "", selStk = null, mueve = null;
+    function elegirSticker() {
+      var v = velo('<form class="cu-nota cu-stk" role="dialog" aria-label="' + esc(tx("stickers")) + '"><h2>' + esc(tx("stickers")) + "</h2><p>" + esc(tx("stpega")) + '</p><span class="stk-caja">' + STK_L.map(function (id) { return '<button type="button" data-stk="' + id + '" aria-label="' + esc(STK_TXT[id] ? tx(STK_TXT[id]) : tx("stickers") + " " + id) + '">' + stkArte(id) + "</button>"; }).join("") + '</span><div><button type="button" class="no">' + esc(tx("cancelar")) + "</button></div></form>", "button[data-stk]");
+      v.querySelector(".no").onclick = v.cerrar;
+      v.querySelector(".stk-caja").onclick = function (e) { var b = e.target.closest("[data-stk]"); if (!b) return; pegando = b.dataset.stk; v.cerrar(); R.classList.add("pegando"); pie.querySelector("span").textContent = tx("stpega"); };
+    }
+    function paginaDe(el) { var g = el && el.closest(".pg"); return g && g.dataset.pi != null ? [g, P[vista][+g.dataset.pi]] : [null, null]; }
+    function guardarStk(k) { var l = STK[k] || []; if (!l.length) delete STK[k]; op.alAjuste("stk:" + k, l.length ? JSON.stringify(l) : ""); }
+    function quitarSel() { if (selStk) { selStk.classList.remove("sel"); var m = R.querySelector(".stk-menu"); if (m) m.remove(); } selStk = null; }
+    function menuStk(i) {
+      quitarSel(); selStk = i; i.classList.add("sel");
+      var m = document.createElement("span"); m.className = "stk-menu"; m.innerHTML = [["rot", "↻", tx("girar")], ["mas", "+", tx("masgrande")], ["menos", "−", tx("maschico")], ["fuera", "×", tx("quitar")]].map(function (q) { return '<button type="button" data-sa="' + q[0] + '" aria-label="' + esc(q[2]) + '" title="' + esc(q[2]) + '">' + q[1] + "</button>"; }).join("");
+      m.style.left = Math.max(24, Math.min(76, parseFloat(i.style.left) || 50)) + "%"; m.style.top = "calc(" + i.style.top + " + " + (i.offsetHeight * (parseFloat(i.style.getPropertyValue("--e")) || 1) / 2 + 8) + "px)"; i.parentNode.appendChild(m);
+    }
+    function accionStk(b) {
+      if (!b || !selStk) return; var pg = paginaDe(selStk), k = stkClave(pg[1]), l = STK[k] || [], q = l[+selStk.dataset.stki]; if (!q) return;
+      var a = b.dataset.sa; if (a === "fuera") l.splice(+selStk.dataset.stki, 1); else if (a === "rot") q.r = ((+q.r || 0) + 15) % 360; else q.e = Math.max(0.5, Math.min(2.4, (+q.e || 1) * (a === "mas" ? 1.18 : 1 / 1.18)));
+      q.e = q.e && Math.round(q.e * 100) / 100; STK[k] = l; guardarStk(k); var ii = +selStk.dataset.stki; selStk = null; refrescar();
+      if (a !== "fuera") { var n = R.querySelector('.pg[data-pi="' + pos[vista] + '"] .stk[data-stki="' + ii + '"], .pg .stk[data-stki="' + ii + '"]'); var gg = n && paginaDe(n); if (n && gg[1] && stkClave(gg[1]) === k) menuStk(n); }
+    }
+    // Antes que el gesto de pasar la página: pegar donde se toque, o tomar un sticker para moverlo
+    R.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      if (pegando) {
+        var pg = paginaDe(e.target); e.stopPropagation(); e.preventDefault(); var id = pegando; pegando = ""; R.classList.remove("pegando");
+        if (!pg[0] || !puedeStk(pg[1])) { refrescar(); return; } var r = pg[0].getBoundingClientRect(), k = stkClave(pg[1]);
+        (STK[k] = STK[k] || []).push({ s: id, x: Math.round((e.clientX - r.left) / r.width * 1000) / 10, y: Math.round((e.clientY - r.top) / r.height * 1000) / 10, r: Math.round(Math.random() * 16 - 8), e: 1 });
+        guardarStk(k); refrescar(); return;
+      }
+      var i = e.target.closest(".stk"); if (!i || e.target.closest(".stk-menu")) return;
+      e.stopPropagation(); e.preventDefault(); var g = paginaDe(i)[0]; if (!g) return;
+      mueve = { i: i, id: e.pointerId, x: e.clientX, y: e.clientY, r: g.getBoundingClientRect(), x0: parseFloat(i.style.left), y0: parseFloat(i.style.top), ok: false };
+      try { i.setPointerCapture(e.pointerId); } catch (x) { /* sin captura */ }
+    }, true);
+    R.addEventListener("pointermove", function (e) {
+      if (!mueve || e.pointerId !== mueve.id) return; var dx = e.clientX - mueve.x, dy = e.clientY - mueve.y; if (!mueve.ok && Math.abs(dx) + Math.abs(dy) < 5) return;
+      if (!mueve.ok) { mueve.ok = true; quitarSel(); } e.stopPropagation();
+      mueve.i.style.left = Math.max(0, Math.min(100, mueve.x0 + dx / mueve.r.width * 100)) + "%"; mueve.i.style.top = Math.max(0, Math.min(100, mueve.y0 + dy / mueve.r.height * 100)) + "%";
+    }, true);
+    function soltarStk(e) {
+      if (!mueve || e.pointerId !== mueve.id) return; var m = mueve; mueve = null; e.stopPropagation(); R.dataset.arrastre = "1"; setTimeout(function () { delete R.dataset.arrastre; }, 0);
+      if (!m.ok) return menuStk(m.i);
+      var pg = paginaDe(m.i), k = stkClave(pg[1]), q = (STK[k] || [])[+m.i.dataset.stki]; if (!q) return;
+      q.x = Math.round(parseFloat(m.i.style.left) * 10) / 10; q.y = Math.round(parseFloat(m.i.style.top) * 10) / 10; guardarStk(k); cache = {};
+    }
+    R.addEventListener("pointerup", soltarStk, true); R.addEventListener("pointercancel", soltarStk, true);
+
     /* ---------- Dedo, ratón y teclado ---------- */
     var toma = null;
     hojas.addEventListener("pointerdown", function (e) { if (e.button || aire || cerrado) return; toma = { x: e.clientX, y: e.clientY, id: e.pointerId, t: e.timeStamp }; });
@@ -497,7 +558,8 @@
     R.addEventListener("pointerup", fin); R.addEventListener("pointercancel", fin);
     R.addEventListener("click", function (e) {
       if (R.dataset.arrastre) return; var c = function (s) { return e.target.closest(s); }, b;
-      if (c(".cu-velo")) return; if (c(".cu-imp")) return elegirImpresion(); if (c(".cu-aa")) return elegirLetra(); if (c(".cu-col")) return elegirColor(); if ((b = c("[data-cuaderno]"))) return sacarLibro(b.dataset.cuaderno, false); if ((b = c("[data-album]"))) return sacarLibro(b.dataset.album, true); if ((b = c("[data-otro]"))) { masViejo = +b.dataset.otro; return cambiarAnio(b.dataset.otro); }
+      if (c(".cu-velo")) return; if (c(".cu-stb")) return elegirSticker(); if (c(".stk-menu")) return accionStk(e.target.closest("[data-sa]")); if (selStk && !c(".stk")) quitarSel();
+      if (c(".cu-imp")) return elegirImpresion(); if (c(".cu-aa")) return elegirLetra(); if (c(".cu-col")) return elegirColor(); if ((b = c("[data-cuaderno]"))) return sacarLibro(b.dataset.cuaderno, false); if ((b = c("[data-album]"))) return sacarLibro(b.dataset.album, true); if ((b = c("[data-otro]"))) { masViejo = +b.dataset.otro; return cambiarAnio(b.dataset.otro); }
       if ((b = c("[data-agenda]"))) return escribirAgenda(b.dataset.agenda);
       if ((b = c("[data-nota]"))) return escribirNota(b.dataset.nota); if ((b = c("[data-campos]"))) return escribirCampos.apply(null, b.dataset.campos.split("|")); if (c("[data-carta]")) return escribirAlbum("carta"); if ((b = c("[data-acom]"))) return elegirAcomodo(b.dataset.acom, +b.dataset.k); if (c("[data-diseno]")) return elegirDiseno(); if (c("[data-pfoto]")) return op.alFoto && op.alFoto(hoyC()); if (c(".hoja-alb")) { b = e.composedPath && e.composedPath()[0]; if (b && b.closest && b.closest(".pg-portada")) return elegirPortada(); if (b && b.closest && op.alPortada && !b.closest("[data-r]")) { b = b.closest(".pg"); b = b && (/pg-(apertura|carta|blanca|contra|viaje)/.exec(b.className) || [])[1]; return b && CAMPOS[b] ? escribirAlbum(b) : undefined; } b = tocada(e); return b ? grande(b.r, b.i, b.de, b.texto) : undefined; } if (c("[data-mas]")) return c("[data-mas]").dataset.mas === "foto" ? op.alFoto(hoyC()) : escribirRecuerdo(); if (c(".cu-x")) return cerrado ? cerrar() : cerrarTapa(); if (c(".cu-bru") || c("[data-brujula]")) return op.alBrujula && op.alBrujula(brujula().anio || null); if (c(".cu-tapa")) return abrirTapa(); if (e.target === R && !cerrado) return cerrarTapa(); if (c(".cu-cinta")) return ir("dia", D.hoy);
       if ((b = c("[data-paso]"))) return pasar(+b.dataset.paso); if ((b = c("[data-v]"))) return ir(b.dataset.v); if ((b = c("[data-escribir]"))) return escribir(b.dataset.escribir);

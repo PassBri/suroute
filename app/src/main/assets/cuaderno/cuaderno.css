@@ -263,3 +263,21 @@ form.cu-gran img { display: block; max-width: 100%; max-height: min(56vh, 620px)
 .cu-agenda select { flex: none; width: auto; height: 36px; padding: 0 6px; border: 1px solid var(--raya); border-radius: 6px; background: transparent; color: var(--tinta); font: 14px/1 inherit; font-variant-numeric: tabular-nums; }
 .cu-agenda .qu { flex: none; width: 36px; height: 36px; border-radius: 18px; font-size: 20px; color: var(--suave); }
 .cu-agenda .ag-mas-b { margin-top: 8px; height: 40px; padding: 0 14px; border-radius: 20px; font-size: 14px; color: var(--burdeos); }
+/* Stickers: con su borde blanco de troquel y una sombra corta, como pegados en el papel */
+.cu .cu-stb { inset-inline-end: 156px; } .cerrado ~ .cu-stb { visibility: hidden; } .cu.shut .cu-stb { display: none; } .cu .cu-stb svg { width: 22px; height: 22px; }
+.stk-capa { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+.stk { position: absolute; width: calc(var(--u) * 17); height: calc(var(--u) * 17); transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(var(--e, 1)); pointer-events: auto; touch-action: none; cursor: grab; display: grid; place-items: center;
+  filter: drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 2px 2.5px rgba(40,28,16,.28)); }
+.stk svg { width: 100%; height: 100%; display: block; }
+.stk.sel { outline: 1.5px dashed var(--burdeos); outline-offset: 3px; }
+.stk-t { width: max-content; padding: calc(var(--u) * 1.4) calc(var(--u) * 3); border-radius: calc(var(--u) * 2); font: 600 calc(var(--u) * 4.2)/1 var(--letra); color: #fff; white-space: nowrap; }
+.stk:has(.stk-t) { width: auto; height: auto; }
+.stk-logre { background: #7A2E1F; } .stk-paso { background: #3E7A5A; } .stk-cumbre { background: #2F5D7C; }
+.stk-menu { position: absolute; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; border-radius: 22px; background: var(--papel); box-shadow: 0 4px 14px rgba(0,0,0,.25); pointer-events: auto; z-index: 4; }
+.stk-menu button { width: 40px; height: 40px; border-radius: 20px; font-size: 20px; line-height: 1; color: var(--burdeos); }
+.cu.pegando .pg { cursor: copy; }
+.cu-stk .stk-caja { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; margin-top: 8px; }
+.cu-stk .stk-caja button { display: grid; place-items: center; height: 72px; border-radius: 12px; padding: 8px; filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(0 1.5px 2px rgba(40,28,16,.25)); }
+.cu-stk .stk-caja svg { width: 100%; height: 100%; }
+.cu-stk .stk-caja .stk-t { --u: 3.2px; }
+@media (hover: hover) and (pointer: fine) { .cu-stk .stk-caja button:hover { transform: scale(1.08); } }

@@ -6,6 +6,14 @@ import html, json, os, re
 RAIZ = os.path.join(os.path.dirname(__file__), "..", "app", "src", "main")
 ID = ["es", "en", "pt", "fr", "de", "it", "zh", "ja", "ko", "ar", "hi", "ru"]
 T = """
+stickers|Stickers|Stickers|Adesivos|Autocollants|Sticker|Adesivi|贴纸|ステッカー|스티커|ملصقات|स्टिकर|Стикеры
+stpega|Toca la página donde quieres pegarlo|Tap the page where you want to stick it|Toque a página onde quer colar|Touchez la page où le coller|Tippe auf die Seite, wo er kleben soll|Tocca la pagina dove vuoi attaccarlo|点按要贴的页面位置|貼りたいページの場所をタップ|붙일 페이지 위치를 누르세요|المس الصفحة حيث تريد لصقه|जहाँ चिपकाना है, उस पन्ने पर टैप करें|Нажмите на страницу, куда приклеить
+st_logre|¡Lo logré!|I did it!|Consegui!|J’ai réussi !|Geschafft!|Ce l’ho fatta!|我做到了！|できた！|해냈다!|لقد نجحت!|मैंने कर दिखाया!|Я смог!
+st_paso|Paso a paso|Step by step|Passo a passo|Pas à pas|Schritt für Schritt|Passo dopo passo|一步一步|一歩ずつ|한 걸음씩|خطوة بخطوة|कदम दर कदम|Шаг за шагом
+st_cumbre|¡Cumbre!|Summit!|Cume!|Sommet !|Gipfel!|Cima!|登顶！|登頂！|정상!|القمة!|शिखर!|Вершина!
+girar|Girar|Rotate|Girar|Tourner|Drehen|Ruota|旋转|回転|회전|تدوير|घुमाएँ|Повернуть
+masgrande|Más grande|Bigger|Maior|Plus grand|Größer|Più grande|放大|大きく|크게|أكبر|बड़ा|Больше
+maschico|Más pequeño|Smaller|Menor|Plus petit|Kleiner|Più piccolo|缩小|小さく|작게|أصغر|छोटा|Меньше
 hecha|Hecha|Done|Feita|Fait|Erledigt|Fatta|已完成|済み|완료|منجزة|पूरा|Сделано
 quitar|Quitar|Remove|Remover|Retirer|Entfernen|Rimuovi|删除|削除|삭제|إزالة|हटाएँ|Убрать
 hora|Hora|Time|Hora|Heure|Uhrzeit|Ora|时间|時刻|시간|الساعة|समय|Время
