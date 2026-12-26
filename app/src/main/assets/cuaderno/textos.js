@@ -1,5 +1,61 @@
 /* Generado por tools/cuaderno_textos.py: no editar aquí. */
 window.CUADERNO_TEXTOS = {
+"hecha": {
+"es": "Hecha",
+"en": "Done",
+"pt": "Feita",
+"fr": "Fait",
+"de": "Erledigt",
+"it": "Fatta",
+"zh": "已完成",
+"ja": "済み",
+"ko": "완료",
+"ar": "منجزة",
+"hi": "पूरा",
+"ru": "Сделано"
+},
+"quitar": {
+"es": "Quitar",
+"en": "Remove",
+"pt": "Remover",
+"fr": "Retirer",
+"de": "Entfernen",
+"it": "Rimuovi",
+"zh": "删除",
+"ja": "削除",
+"ko": "삭제",
+"ar": "إزالة",
+"hi": "हटाएँ",
+"ru": "Убрать"
+},
+"hora": {
+"es": "Hora",
+"en": "Time",
+"pt": "Hora",
+"fr": "Heure",
+"de": "Uhrzeit",
+"it": "Ora",
+"zh": "时间",
+"ja": "時刻",
+"ko": "시간",
+"ar": "الساعة",
+"hi": "समय",
+"ru": "Время"
+},
+"agregaract": {
+"es": "Agregar actividad",
+"en": "Add activity",
+"pt": "Adicionar atividade",
+"fr": "Ajouter une activité",
+"de": "Aktivität hinzufügen",
+"it": "Aggiungi attività",
+"zh": "添加活动",
+"ja": "予定を追加",
+"ko": "활동 추가",
+"ar": "إضافة نشاط",
+"hi": "गतिविधि जोड़ें",
+"ru": "Добавить дело"
+},
 "continua": {
 "es": "continúa",
 "en": "continued",

@@ -6,6 +6,10 @@ import html, json, os, re
 RAIZ = os.path.join(os.path.dirname(__file__), "..", "app", "src", "main")
 ID = ["es", "en", "pt", "fr", "de", "it", "zh", "ja", "ko", "ar", "hi", "ru"]
 T = """
+hecha|Hecha|Done|Feita|Fait|Erledigt|Fatta|已完成|済み|완료|منجزة|पूरा|Сделано
+quitar|Quitar|Remove|Remover|Retirer|Entfernen|Rimuovi|删除|削除|삭제|إزالة|हटाएँ|Убрать
+hora|Hora|Time|Hora|Heure|Uhrzeit|Ora|时间|時刻|시간|الساعة|समय|Время
+agregaract|Agregar actividad|Add activity|Adicionar atividade|Ajouter une activité|Aktivität hinzufügen|Aggiungi attività|添加活动|予定を追加|활동 추가|إضافة نشاط|गतिविधि जोड़ें|Добавить дело
 continua|continúa|continued|continua|suite|Fortsetzung|continua|续|つづき|이어서|تتمة|जारी|продолжение
 agenda|Agenda|Planner|Agenda|Agenda|Tagesplan|Agenda|日程|手帳|일정|الأجندة|दिनचर्या|Ежедневник
 intencion|Intención del día|Intention for the day|Intenção do dia|Intention du jour|Absicht des Tages|Intenzione del giorno|今日的意图|今日の意図|오늘의 의도|نية اليوم|आज का इरादा|Намерение дня

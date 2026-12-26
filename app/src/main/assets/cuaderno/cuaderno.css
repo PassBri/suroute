@@ -251,3 +251,15 @@ form.cu-gran img { display: block; max-width: 100%; max-height: min(56vh, 620px)
 /* Muchas actividades: dos columnas, las primeras horas a la izquierda */
 .ag-act.dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(var(--filas), var(--r)); grid-auto-flow: column; column-gap: calc(var(--u) * 5); }
 .ag-act.dos time { width: calc(var(--u) * 8.5); }
+/* Su nota debajo de la agenda, y el cuadro para cambiar la agenda desde el cuaderno */
+.ag-nota { margin-top: calc(var(--u) * 1.5); }
+.cu-agenda fieldset { display: block; min-width: 0; border: 0; margin: 14px 0 0; padding: 0; }
+.cu-agenda legend { padding: 0; font-size: 14px; color: var(--burdeos); }
+.cu-nota.cu-agenda input[name=i], .cu-nota.cu-agenda input[name^=t], .cu-nota.cu-agenda input[name=a] { flex: 1; min-width: 0; width: 100%; border: 0; border-bottom: 1px solid var(--oro); border-radius: 0; background: none; font: calc(22px * var(--fm, 1))/30px var(--mano); color: var(--tinta); padding: 2px; outline: none; user-select: text; -webkit-user-select: text; }
+.cu-agenda input:focus { border-bottom: 2px solid var(--burdeos); }
+.cu-agenda .ag-ed { display: flex; align-items: center; gap: 8px; margin-top: 4px; min-height: 44px; }
+.cu-agenda .ag-lista { display: block; }
+.cu-agenda input[type=checkbox] { flex: none; width: 22px; height: 22px; accent-color: var(--burdeos); }
+.cu-agenda select { flex: none; width: auto; height: 36px; padding: 0 6px; border: 1px solid var(--raya); border-radius: 6px; background: transparent; color: var(--tinta); font: 14px/1 inherit; font-variant-numeric: tabular-nums; }
+.cu-agenda .qu { flex: none; width: 36px; height: 36px; border-radius: 18px; font-size: 20px; color: var(--suave); }
+.cu-agenda .ag-mas-b { margin-top: 8px; height: 40px; padding: 0 14px; border-radius: 20px; font-size: 14px; color: var(--burdeos); }

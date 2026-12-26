@@ -66,6 +66,7 @@ import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import com.rutaalacima.app.data.local.ids
+import com.rutaalacima.app.ui.planner.conHora
 import com.rutaalacima.app.ui.planner.horarioMapa
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -152,6 +153,30 @@ class CuadernoViewModel(private val c: AppContainer) : ViewModel() {
     /** Lo propio de cada página (su letra y su nota): todas las respuestas «cuaderno#…», sin el prefijo. */
     suspend fun ajustes(): Map<String, String> = c.respuestas.cargar("cuaderno").mapKeys { it.key.removePrefix("cuaderno#") }
     /** El balance del mes y del año, el mismo que se escribe en Mi ruta. */
+    /** La agenda cambiada desde el cuaderno (el lápiz): lo mismo que se escribe en «Tu día» (igual que la web y el iPhone). */
+    fun guardarAgenda(fecha: String, o: JsonObject) = viewModelScope.launch {
+        val f = runCatching { java.time.LocalDate.parse(fecha) }.getOrNull() ?: return@launch
+        val resp = dao().respuestas().associate { it.clave to it.valor }
+        var ag = c.agenda.dia(f)
+        o["i"]?.jsonPrimitive?.contentOrNull?.let { ag = ag.copy(intencion = it.take(200)) }
+        (o["act"] as? JsonObject)?.let { act ->
+            val nuevo = act.entries.mapNotNull { (h, v) -> h.toIntOrNull()?.let { it to ((v as? JsonArray)?.getOrNull(0)?.jsonPrimitive?.contentOrNull.orEmpty().take(200)) } }.toMap()
+            (ag.horarioMapa().keys + nuevo.keys).forEach { h -> ag = ag.conHora(h, nuevo[h].orEmpty()) }
+            for (h in 0..23) {
+                val si = (act[h.toString()] as? JsonArray)?.getOrNull(1)?.jsonPrimitive?.booleanOrNull == true
+                if (si != (resp["dia#$fecha#$h#hecho"] == "1")) c.respuestas.guardar(com.rutaalacima.app.ui.planner.WB_DIA, "dia#$fecha#$h#hecho", if (si) "1" else "")
+            }
+        }
+        (o["top"] as? JsonArray)?.let { top ->
+            val antes = com.rutaalacima.app.ui.planner.leerTops(resp["dia#$fecha#top"])
+            val l = top.mapIndexedNotNull { i, x -> (x as? JsonObject)?.let { q ->
+                val t = q["t"]?.jsonPrimitive?.contentOrNull.orEmpty().trim().take(160)
+                if (t.isEmpty()) null else com.rutaalacima.app.ui.planner.TopDia(t, antes.getOrNull(i)?.takeIf { it.t == t }?.meta.orEmpty(), q["h"]?.jsonPrimitive?.booleanOrNull == true) } }
+            c.respuestas.guardar(com.rutaalacima.app.ui.planner.WB_DIA, "dia#$fecha#top", if (l.isEmpty()) "" else Json.encodeToString(kotlinx.serialization.builtins.ListSerializer(com.rutaalacima.app.ui.planner.TopDia.serializer()), l))
+            ag = ag.copy(prioridad = l.firstOrNull()?.t.orEmpty())
+        }
+        c.agenda.guardar(ag)
+    }
     fun guardarMes(clave: String, o: JsonObject) = viewModelScope.launch {
         val (a, m) = clave.split("-").mapNotNull { it.toIntOrNull() }.takeIf { it.size == 2 } ?: return@launch
         val x = c.planAnual.mes(a, m); fun t(k: String, y: String) = o[k]?.jsonPrimitive?.contentOrNull ?: y
@@ -266,6 +291,7 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
                                 "sacar" -> if (s("k") == "ex" || s("k") == "exf") album.alternar(s("a"), s("k"), s("v"))
                                 "crear" -> album.guardar(recuerdoNuevo(runCatching { LocalDate.parse(s("f")) }.getOrDefault(LocalDate.now())).copy(n = s("n")), null)
                                 "ajuste" -> vm.guardarAjuste(s("k"), s("v"))
+                                "agenda" -> (o["o"] as? JsonObject)?.let { vm.guardarAgenda(s("f"), it) }
                                 "mes" -> (o["o"] as? JsonObject)?.let { vm.guardarMes(s("f"), it) }
                                 "anio" -> (o["o"] as? JsonObject)?.let { x -> s("f").toIntOrNull()?.let { vm.guardarAnio(it, x) } }
                                 "tapas" -> vm.guardarTapas(s("v"))

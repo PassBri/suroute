@@ -222,9 +222,10 @@
       if (a.en) pie.push("<span><b>" + esc(tx("energia")) + '</b><em class="ag-en" aria-label="' + a.en + ' / 5">' + [1, 2, 3, 4, 5].map(function (n) { return n <= a.en ? "●" : "○"; }).join("") + "</em></span>");
       if (a.cl) pie.push("<span><b>" + esc(tx("clima")) + '</b><i class="ag-cl" style="background:' + esc(a.cc || "#7A8896") + '"></i>' + esc(a.cl) + "</span>");
       var li = a.i ? (a.i.length > LETRAS[letraDe(p)] * 1.2 ? 2 : 1) : 0, fijo = (a.i ? li + 1 : 0) + (top.length ? top.length + 1 : 0) + (act.length ? 1 : 0);
-      var e = encaje(fijo, (pie.length ? 11 : 12) - 0.4, act.length), pags = [{ g: e.g, cols: e.cols, desde: 0, n: Math.min(e.n, act.length) }], hecho = pags[0].n;
+      var nota = (NO["agd:" + f] || "").trim(), lnN = nota ? Math.min(3, Math.ceil(nota.length / (LETRAS[letraDe(p)] * 1.15)) || 1) : 0;   // su nota propia, debajo de la agenda
+      var e = encaje(fijo, (pie.length ? 11 : 12) - 0.4 - (lnN ? lnN + 0.6 : 0), act.length), pags = [{ g: e.g, cols: e.cols, desde: 0, n: Math.min(e.n, act.length) }], hecho = pags[0].n;
       while (hecho < act.length && pags.length < 20) { var c = encaje(1, 12 - 0.4, act.length - hecho); pags.push({ g: c.g, cols: c.cols, desde: hecho, n: Math.min(c.n, act.length - hecho) }); hecho += pags[pags.length - 1].n; }
-      return { li: li, top: top, act: act, pie: pie, pags: pags };
+      return { li: li, top: top, act: act, pie: pie, pags: pags, nota: nota, lnN: lnN };
     }
     function tieneAg(f) { var a = D.dias[f] && D.dias[f].ag; return !!(a && (a.i || (a.top && a.top.length) || (a.act && a.act.length) || (a.hab && a.hab.n) || a.en || a.cl)); }
     function mano(t, l, cls) { return '<p dir="auto" class="mano ' + (cls || "") + '" style="--l:' + l + '">' + esc(String(t).trim()) + "</p>"; }
@@ -288,7 +289,9 @@
         if (!sig && pl.top.length) h += "<h4>" + esc(tx("cumbresdia")) + '</h4><ol class="ag-top">' + pl.top.map(function (q, i) { return '<li class="' + (q.h ? "si" : "") + '"><i>' + (q.h ? "✓" : i + 1) + '</i><span dir="auto">' + esc(q.t) + "</span></li>"; }).join("") + "</ol>";
         var xs = pl.act.slice(pg.desde, pg.desde + pg.n);
         if (xs.length) h += "<h4>" + esc(tx("actividades")) + (sig ? " · " + esc(tx("continua")) : "") + '</h4><ul class="ag-act' + (pg.cols === 2 ? " dos" : "") + '"' + (pg.cols === 2 ? ' style="--filas:' + Math.ceil(xs.length / 2) + '"' : "") + ">" + xs.map(function (q) { return '<li class="' + (q[2] ? "si" : "") + '"><time>' + esc(q[0]) + '</time><span dir="auto">' + esc(q[1]) + "</span>" + (q[2] ? "<i>✓</i>" : "") + "</li>"; }).join("") + "</ul>";
-        return h + "</div>" + (!sig && pl.pie.length ? '<div class="ag-pie">' + pl.pie.join("") + "</div>" : "");
+        h += "</div>" + (!sig && pl.nota ? '<div class="ag-nota">' + mano(pl.nota, pl.lnN, "nl") + "</div>" : "") + (!sig && pl.pie.length ? '<div class="ag-pie">' + pl.pie.join("") + "</div>" : "");
+        // El lápiz: cambiar la agenda (y escribir una nota) sin salir del cuaderno; lo mismo queda en «Tu día»
+        return h + (!imprimiendo && op.alAgenda ? '<div class="pg-pie"><span><button type="button" data-agenda="' + f + '">' + I.pluma + esc(tx("escribir")) + "</button></span></div>" : "");
       },
       blanca: function () { return '<div class="rayas"></div>'; },
       mes1: function (p) {
@@ -495,6 +498,7 @@
     R.addEventListener("click", function (e) {
       if (R.dataset.arrastre) return; var c = function (s) { return e.target.closest(s); }, b;
       if (c(".cu-velo")) return; if (c(".cu-imp")) return elegirImpresion(); if (c(".cu-aa")) return elegirLetra(); if (c(".cu-col")) return elegirColor(); if ((b = c("[data-cuaderno]"))) return sacarLibro(b.dataset.cuaderno, false); if ((b = c("[data-album]"))) return sacarLibro(b.dataset.album, true); if ((b = c("[data-otro]"))) { masViejo = +b.dataset.otro; return cambiarAnio(b.dataset.otro); }
+      if ((b = c("[data-agenda]"))) return escribirAgenda(b.dataset.agenda);
       if ((b = c("[data-nota]"))) return escribirNota(b.dataset.nota); if ((b = c("[data-campos]"))) return escribirCampos.apply(null, b.dataset.campos.split("|")); if (c("[data-carta]")) return escribirAlbum("carta"); if ((b = c("[data-acom]"))) return elegirAcomodo(b.dataset.acom, +b.dataset.k); if (c("[data-diseno]")) return elegirDiseno(); if (c("[data-pfoto]")) return op.alFoto && op.alFoto(hoyC()); if (c(".hoja-alb")) { b = e.composedPath && e.composedPath()[0]; if (b && b.closest && b.closest(".pg-portada")) return elegirPortada(); if (b && b.closest && op.alPortada && !b.closest("[data-r]")) { b = b.closest(".pg"); b = b && (/pg-(apertura|carta|blanca|contra|viaje)/.exec(b.className) || [])[1]; return b && CAMPOS[b] ? escribirAlbum(b) : undefined; } b = tocada(e); return b ? grande(b.r, b.i, b.de, b.texto) : undefined; } if (c("[data-mas]")) return c("[data-mas]").dataset.mas === "foto" ? op.alFoto(hoyC()) : escribirRecuerdo(); if (c(".cu-x")) return cerrado ? cerrar() : cerrarTapa(); if (c(".cu-bru") || c("[data-brujula]")) return op.alBrujula && op.alBrujula(brujula().anio || null); if (c(".cu-tapa")) return abrirTapa(); if (e.target === R && !cerrado) return cerrarTapa(); if (c(".cu-cinta")) return ir("dia", D.hoy);
       if ((b = c("[data-paso]"))) return pasar(+b.dataset.paso); if ((b = c("[data-v]"))) return ir(b.dataset.v); if ((b = c("[data-escribir]"))) return escribir(b.dataset.escribir);
       if ((b = c("[data-revista]"))) return op.alRevista(b.dataset.revista); if (c("[data-armar]")) { return op.alAlbum(anioC); } if ((b = c("[data-nueva]"))) return op.alFoto(b.dataset.nueva); if ((b = c("[data-foto]"))) { var dk = deClave(b.dataset.foto); return grande(dk[0], dk[1], b); } if ((b = c("[data-mes]"))) return ir("mes", b.dataset.mes);
@@ -552,6 +556,41 @@
       var v = velo('<form class="cu-nota l-' + letraDe(P[vista][pos[vista]]) + '" role="dialog" aria-label="' + esc(titulo) + '"><h2>' + esc(titulo) + "</h2>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + cs.map(function (c) { return "<label>" + esc(c[1]) + '<textarea dir="auto" name="' + c[0] + '" rows="' + c[3] + '" maxlength="' + c[4] + '">' + esc(c[2] || "") + "</textarea></label>"; }).join("") + '<div><button type="button" class="no">' + esc(tx("cancelar")) + '</button><button class="ok">' + esc(tx("guardar")) + "</button></div></form>", "textarea");
       v.querySelector(".no").onclick = v.cerrar;
       v.querySelector("form").onsubmit = function (e) { e.preventDefault(); var o = {}, F = e.target; cs.forEach(function (c) { var t = F.elements[c[0]].value.trim(); if (t !== String(c[2] || "").trim()) o[c[0]] = t; }); v.cerrar(); if (Object.keys(o).length) { listo(o); refrescar(); } };
+    }
+    /** La agenda de un día, para cambiarla desde el cuaderno: intención, las 3 cumbres, actividades por hora (con su ✓) y una nota.
+     *  Al guardar va a «Tu día» (op.alAgenda) y la nota, a las notas del cuaderno (op.alAjuste). */
+    function escribirAgenda(f) {
+      var a = (D.dias[f] = D.dias[f] || { v: "", a: "", g: "" }).ag = (D.dias[f].ag || {}), top = (a.top || []).slice(0, 3), act = (a.act || []).slice(), clN = "agd:" + f;
+      var horas = []; for (var i = 0; i < 24; i++) horas.push((i + 4) % 24);
+      function sel(h) { return '<select name="h" aria-label="' + esc(tx("hora")) + '">' + horas.map(function (x) { return '<option value="' + x + '"' + (x === h ? " selected" : "") + ">" + dos(x) + ":00</option>"; }).join("") + "</select>"; }
+      function fila(h, t, x) { return '<span class="ag-ed ag-ea">' + sel(h) + '<input name="a" dir="auto" maxlength="200" autocomplete="off" value="' + esc(t || "") + '" aria-label="' + esc(tx("actividades")) + '"><input type="checkbox" name="x"' + (x ? " checked" : "") + ' aria-label="' + esc(tx("hecha")) + '"><button type="button" class="qu" aria-label="' + esc(tx("quitar")) + '">×</button></span>'; }
+      var html = '<form class="cu-nota cu-agenda l-' + letraDe({ t: "agd", k: f }) + '" role="dialog" aria-label="' + esc(tx("agenda")) + '"><h2>' + esc(tx("agenda")) + "</h2><p>" + esc(may(fmt(deIso(f), { weekday: "long", day: "numeric", month: "long" }))) + "</p>" +
+        "<label>" + esc(tx("intencion")) + '<input name="i" dir="auto" maxlength="200" autocomplete="off" value="' + esc(a.i || "") + '"></label>' +
+        "<fieldset><legend>" + esc(tx("cumbresdia")) + "</legend>" + [0, 1, 2].map(function (k) { var q = top[k] || {}; return '<span class="ag-ed"><input type="checkbox" name="th' + k + '"' + (q.h ? " checked" : "") + ' aria-label="' + esc(tx("hecha")) + '"><input name="t' + k + '" dir="auto" maxlength="160" autocomplete="off" value="' + esc(q.t || "") + '" aria-label="' + esc(tx("cumbresdia")) + " " + (k + 1) + '"></span>'; }).join("") + "</fieldset>" +
+        "<fieldset><legend>" + esc(tx("actividades")) + '</legend><span class="ag-lista">' + act.map(function (q) { return fila(+String(q[0]).slice(0, 2), q[1], q[2]); }).join("") + '</span><button type="button" class="ag-mas-b">+ ' + esc(tx("agregaract")) + "</button></fieldset>" +
+        "<label>" + esc(tx("tunota")) + '<textarea dir="auto" name="n" rows="2" maxlength="300">' + esc(NO[clN] || "") + "</textarea></label>" +
+        '<div><button type="button" class="no">' + esc(tx("cancelar")) + '</button><button class="ok">' + esc(tx("guardar")) + "</button></div></form>";
+      var v = velo(html, "input"), F = v.querySelector("form"), L = F.querySelector(".ag-lista");
+      v.querySelector(".no").onclick = v.cerrar;
+      L.onclick = function (e) { var q = e.target.closest(".qu"); if (q) q.parentNode.remove(); };
+      F.querySelector(".ag-mas-b").onclick = function () {   // la siguiente hora libre después de la última
+        var us = [].map.call(L.querySelectorAll("select"), function (x) { return +x.value; }), ult = us.length ? us[us.length - 1] : 3, h = (ult + 1) % 24, n = 0;
+        while (us.indexOf(h) >= 0 && n++ < 24) h = (h + 1) % 24;
+        L.insertAdjacentHTML("beforeend", fila(h, "", false)); var ins = L.lastChild.querySelector("input[name=a]"); ins.focus();
+      };
+      F.onsubmit = function (e) {
+        e.preventDefault();
+        var top2 = [0, 1, 2].map(function (k) { return { t: F.elements["t" + k].value.trim(), h: F.elements["th" + k].checked }; });
+        var hor = {}; [].forEach.call(L.querySelectorAll(".ag-ea"), function (r) { var h = +r.querySelector("select").value, t = r.querySelector("input[name=a]").value.trim(), x = r.querySelector("input[name=x]").checked;
+          if (!t) return; if (hor[h]) { hor[h][0] += " · " + t; hor[h][1] = hor[h][1] && x; } else hor[h] = [t, x]; });
+        var o = { i: F.elements.i.value.trim(), top: top2, act: hor }, n = F.elements.n.value.trim();
+        v.cerrar();
+        a.i = o.i; a.top = top2.filter(function (q) { return q.t; });
+        a.act = Object.keys(hor).map(Number).sort(function (x, y) { return (x + 20) % 24 - (y + 20) % 24; }).map(function (h) { return [dos(h) + ":00", hor[h][0], hor[h][1]]; });
+        op.alAgenda(f, o);
+        if (n !== (NO[clN] || "").trim()) { NO[clN] = n; if (op.alAjuste) op.alAjuste("nota:" + clN, n); }
+        refrescar();
+      };
     }
     function escribirNota(k) { escribirTextos(tx("escribir"), "", [["n", tx("tunota"), NO[k], 4, 600]], function (o) { NO[k] = o.n; op.alAjuste("nota:" + k, o.n); }); }
     /** El balance del mes y del año: lo mismo que se escribe en Mi ruta. */
@@ -792,7 +831,7 @@
   /* En las apps: la página index.html abre el cuaderno y habla con Kotlin o Swift por mensajes. */
   function app(d) {
     var avisar = function (o) { var s = JSON.stringify(o); if (raiz.SuRouteApp) raiz.SuRouteApp.mensaje(s); else if (raiz.webkit && webkit.messageHandlers && webkit.messageHandlers.suroute) webkit.messageHandlers.suroute.postMessage(s); }, espera = {};
-    raiz.CUADERNO = abrir({ suelto: d.suelto, ajustes: d.ajustes, alAjuste: function (k, v) { avisar({ que: "ajuste", k: k, v: v }); }, alMes: function (f, o) { avisar({ que: "mes", f: f, o: o }); }, alAnio: function (f, o) { avisar({ que: "anio", f: f, o: o }); }, hoja: d.hoja, nombre: d.nombre, alHoja: function (v) { avisar({ que: "hoja", v: v }); }, alNombre: function (v) { avisar({ que: "nombre", v: v }); }, alCambiar: function (id, o, a) { avisar({ que: "cambiar", id: id, t: o.t, n: o.n, f: o.f, a: a }); }, alSacar: function (k, v, a) { avisar({ que: "sacar", k: k, v: v, a: a }); }, alCrear: function (f, o) { avisar({ que: "crear", f: f, t: o.t, n: o.n }); }, datos: d.datos, dia: d.dia, idioma: d.idioma, noche: d.noche, letra: d.letra, alLetra: function (k) { avisar({ que: "letra", v: k }); }, tapas: d.tapas, alTapa: function (v) { avisar({ que: "tapas", v: v }); }, foto: function (r) { return /^https?:/.test(r) ? r : new Promise(function (ok) { espera[r] = ok; avisar({ que: "foto", r: r }); }); },
+    raiz.CUADERNO = abrir({ suelto: d.suelto, ajustes: d.ajustes, alAjuste: function (k, v) { avisar({ que: "ajuste", k: k, v: v }); }, alAgenda: function (f, o) { avisar({ que: "agenda", f: f, o: o }); }, alMes: function (f, o) { avisar({ que: "mes", f: f, o: o }); }, alAnio: function (f, o) { avisar({ que: "anio", f: f, o: o }); }, hoja: d.hoja, nombre: d.nombre, alHoja: function (v) { avisar({ que: "hoja", v: v }); }, alNombre: function (v) { avisar({ que: "nombre", v: v }); }, alCambiar: function (id, o, a) { avisar({ que: "cambiar", id: id, t: o.t, n: o.n, f: o.f, a: a }); }, alSacar: function (k, v, a) { avisar({ que: "sacar", k: k, v: v, a: a }); }, alCrear: function (f, o) { avisar({ que: "crear", f: f, t: o.t, n: o.n }); }, datos: d.datos, dia: d.dia, idioma: d.idioma, noche: d.noche, letra: d.letra, alLetra: function (k) { avisar({ que: "letra", v: k }); }, tapas: d.tapas, alTapa: function (v) { avisar({ que: "tapas", v: v }); }, foto: function (r) { return /^https?:/.test(r) ? r : new Promise(function (ok) { espera[r] = ok; avisar({ que: "foto", r: r }); }); },
       alGuardar: function (f, o) { avisar({ que: "guardar", f: f, v: o.v, a: o.a, g: o.g }); }, alFoto: function (f) { avisar({ que: "nueva", f: f }); }, alImprimir: function (h, n) { avisar({ que: "imprimir", h: h, n: n }); }, alPortada: function (a, o) { avisar({ que: "portada", f: a, o: o }); }, alInforme: function (a, r) { avisar({ que: "informe", f: a, r: r ? "1" : "" }); }, alBrujula: function (a) { avisar({ que: "brujula", f: a ? String(a) : "" }); }, alAcomodar: function (id, o, a) { avisar({ que: "acomodar", id: id, o: o, f: a }); }, alDatos: function (id) { avisar({ que: "datos", id: id }); }, alRevista: function (a) { avisar({ que: "revista", f: a }); }, alEditar: function (id, f, k, a) { avisar({ que: "editar", id: id, f: f, k: k, a: a }); }, alAlbum: function (a) { avisar({ que: "album", f: a }); }, vista: d.vista, anio: d.anio, album: d.album ? function (a) { return new Promise(function (ok) { var k = "alb:" + a, ya = espera[k]; espera[k] = ya ? function (x) { ya(x); ok(x); } : ok; avisar({ que: "albumDatos", f: a }); }); } : null, alCerrar: function () { avisar({ que: "cerrar" }); } });
     raiz.CUADERNO.albumDatos = function (a, x) { if (espera["alb:" + a]) { espera["alb:" + a](x); delete espera["alb:" + a]; } };
     raiz.CUADERNO.foto = function (r, u) { if (espera[r]) { espera[r](u); delete espera[r]; } };

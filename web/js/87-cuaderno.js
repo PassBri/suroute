@@ -98,6 +98,12 @@ alAcomodar: async (id, o, a) => { await Album.acomodar(a, id, o); libro?.datos(d
       // Lo propio de cada página (letra y notas): respuestas del cuaderno, las mismas en la web y en los teléfonos
       ajustes: Object.fromEntries(Store.lista("respuesta").filter(r => String(r.clave).startsWith("cuaderno#")).map(r => [r.clave.slice(9), r.valor || ""])),
       alAjuste: (k, v) => { responder("cuaderno", "cuaderno#" + k, v); },
+      // La agenda cambiada desde el cuaderno (el lápiz): lo mismo que se escribe en «Tu día»
+      alAgenda: (f, o) => {
+        Store.cambiar("agenda", f, { intencion: o.i || "", horario: JSON.stringify(Object.fromEntries(Object.entries(o.act || {}).map(([h, x]) => [h, x[0]]))) }, BASES.agenda(f));
+        const antes = topDe(f); guardarTop(f, (o.top || []).map((q, i) => ({ t: q.t, hecho: q.h, meta: antes[i]?.t === q.t ? antes[i].meta : "" })));
+        for (let h = 0; h < 24; h++) { const x = o.act?.[h], v = x && x[1] ? "1" : "", ya = respuesta(`dia#${f}#${h}#hecho`) === "1" ? "1" : ""; if (v !== ya) responder("dia", `dia#${f}#${h}#hecho`, v); }
+      },
       alMes: (k, o) => { Store.cambiar("mes", k, o, BASES.mes(k)); },
       alAnio: (a, o) => { Store.cambiar("balance", a, { ...("mejor" in o ? { loMejor: o.mejor } : {}), ...("sigue" in o ? { objetivosProximo: o.sigue } : {}) }, BASES.balance(a)); },
       // La portada del Álbum es la misma de «Armar mi álbum»: título, subtítulo y foto

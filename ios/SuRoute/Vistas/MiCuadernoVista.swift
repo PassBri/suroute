@@ -64,6 +64,10 @@ struct MiCuadernoVista: View {
                     Task { pdf = await PdfCuaderno.crear(s("h"), nombre: s("n")); preparando = false }
                 // Lo propio de cada página: su letra y su nota
                 case "ajuste": a.responder("cuaderno", "cuaderno#" + s("k"), s("v"))
+                // La agenda cambiada desde el cuaderno (el lápiz): lo mismo que se escribe en «Tu día» (igual que la web y Android)
+                case "agenda":
+                    let f = s("f"); guard Fecha.de(f) != nil, let x = o["o"] as? [String: Any] else { return }
+                    MiCuaderno.guardarAgenda(a, f, x)
                 // El balance del mes y del año, el mismo que se escribe en Mi ruta
                 case "mes":
                     let p = s("f").split(separator: "-").compactMap { Int64($0) }, x = o["o"] as? [String: String] ?? [:]
@@ -116,6 +120,25 @@ struct MiCuadernoVista: View {
 
 @MainActor
 enum MiCuaderno {
+    /// Guarda en «Tu día» lo que se cambió en la agenda del cuaderno: intención, las 3 cumbres y las actividades con su ✓.
+    static func guardarAgenda(_ a: Almacen, _ f: String, _ x: [String: Any]) {
+        if let i = x["i"] as? String { Plan.campo(a, f, "intencion", .texto(String(i.prefix(200)))) }
+        if let act = x["act"] as? [String: Any] {
+            var nuevo: [Int: (String, Bool)] = [:]
+            for (k, v) in act { if let h = Int(k), let l = v as? [Any] { nuevo[h] = (String(((l.first as? String) ?? "").prefix(200)), (l.count > 1 ? l[1] as? Bool : nil) ?? false) } }
+            for h in Set(Plan.horario(a, f).keys).union(nuevo.keys) { Plan.hora(a, f, h, nuevo[h]?.0 ?? "") }
+            for h in 0..<24 { let si = nuevo[h]?.1 ?? false; if si != Plan.hecha(a, f, h) { a.responder("dia", "dia#\(f)#\(h)#hecho", si ? "1" : "") } }
+        }
+        if let top = x["top"] as? [[String: Any]] {
+            let antes = Plan.tops(a, f)
+            let l: [Plan.Top] = top.enumerated().map { i, q in
+                let t = ((q["t"] as? String) ?? "").trimmingCharacters(in: .whitespaces)
+                return Plan.Top(t: t, meta: i < antes.count && antes[i].t == t ? antes[i].meta : "", hecho: (q["h"] as? Bool) ?? false)
+            }
+            Plan.guardarTops(a, f, l)
+        }
+    }
+
     /// La agenda de cada día: intención, las 3 cumbres, actividades por hora, hábitos, energía y clima.
     static func agendaDeCadaDia(_ a: Almacen) -> [String: [String: Any]] {
         var fechas = Set((a.docs["agenda"] ?? [:]).keys).union((a.docs["checklist"] ?? [:]).keys)
