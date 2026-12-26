@@ -65,6 +65,8 @@ import com.rutaalacima.app.ui.vision.nombreCodigo
 import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import com.rutaalacima.app.data.local.ids
+import com.rutaalacima.app.ui.planner.horarioMapa
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -84,15 +86,20 @@ import kotlinx.serialization.json.put
 class CuadernoViewModel(private val c: AppContainer) : ViewModel() {
     private fun dao() = c.db.sincroniaDao()
     /** Los datos del cuaderno, con las mismas claves de la web. */
-    suspend fun datos(recuerdos: List<Recuerdo>, nombres: List<String>, fotos: Map<String, String>): JsonObject {
+    suspend fun datos(ctx: Context, recuerdos: List<Recuerdo>, nombres: List<String>, fotos: Map<String, String>): JsonObject {
         val cumbres = dao().propositos().associate { it.id to it.titulo }
         val dao = dao()
-        val dias = dao.agenda("").filter { it.victorias.isNotBlank() || it.aprendizaje.isNotBlank() || it.gratitud.isNotBlank() }
+        val agendas = dao.agenda("")
+        val dias = agendas.filter { it.victorias.isNotBlank() || it.aprendizaje.isNotBlank() || it.gratitud.isNotBlank() }
+        val ags = agendaDeCadaDia(ctx, agendas)
         val meses = dao.meses().associateBy { it.clave }
         val metas = dao.metasMensuales().sortedWith(compareBy({ it.orden }, { it.id })).groupBy { "%04d-%02d".format(java.util.Locale.ROOT, it.anio, it.mes) }
         return buildJsonObject {
             put("hoy", LocalDate.now().toString())
-            put("dias", buildJsonObject { dias.forEach { d -> put(d.fecha, buildJsonObject { put("v", d.victorias); put("a", d.aprendizaje); put("g", d.gratitud) }) } })
+            put("dias", buildJsonObject {
+                (dias.map { it.fecha } + ags.keys).distinct().forEach { f -> val d = dias.firstOrNull { it.fecha == f }
+                    put(f, buildJsonObject { put("v", d?.victorias.orEmpty()); put("a", d?.aprendizaje.orEmpty()); put("g", d?.gratitud.orEmpty()); ags[f]?.let { put("ag", it) } }) }
+            })
             put("meses", buildJsonObject {
                 (meses.keys + metas.keys).forEach { k -> put(k, buildJsonObject {
                     put("logros", meses[k]?.logros.orEmpty()); put("agradecido", meses[k]?.agradecido.orEmpty())
@@ -155,6 +162,34 @@ class CuadernoViewModel(private val c: AppContainer) : ViewModel() {
         c.planificador.guardarBalance(x.copy(loMejor = t("mejor", x.loMejor), objetivosProximo = t("sigue", x.objetivosProximo)))
     }
     fun guardarLetra(k: String) = viewModelScope.launch { c.respuestas.guardar("cuaderno", "cuaderno#letra", k) }
+    /** La agenda de cada día (igual que la web): lo anotado en «Tu día» — intención, las 3 cumbres, actividades por hora, hábitos, energía y clima. */
+    private suspend fun agendaDeCadaDia(ctx: Context, agendas: List<com.rutaalacima.app.data.local.AgendaDiaEntity>): Map<String, JsonObject> {
+        val dao = dao(); val resp = dao.respuestas().associate { it.clave to it.valor }
+        val checks = dao.checklist("").associate { it.fecha to it.ids().size }
+        val porFecha = agendas.associateBy { it.fecha }
+        val fechas = (porFecha.keys + checks.keys + resp.keys.mapNotNull { Regex("^(?:dia#(\\d{4}-\\d\\d-\\d\\d)#top|bien#(\\d{4}-\\d\\d-\\d\\d))$").find(it)?.groupValues?.drop(1)?.firstOrNull { g -> g.isNotEmpty() } }).toSet()
+        val total = com.rutaalacima.app.domain.model.ChecklistDiario.TOTAL
+        val colores = mapOf("sol" to "#E8A317", "tormenta" to "#E0662A", "niebla" to "#7A8896", "valle" to "#3E8A5A")
+        val out = mutableMapOf<String, JsonObject>()
+        fechas.filter { Regex("^\\d{4}-\\d\\d-\\d\\d$").matches(it) }.forEach { f ->
+            val ag = porFecha[f]
+            val tops = com.rutaalacima.app.ui.planner.leerTops(resp["dia#$f#top"]).filter { it.t.isNotBlank() }.take(3)
+            val acts = (ag?.horarioMapa() ?: emptyMap()).filterValues { it.isNotBlank() }.toList().sortedBy { (it.first + 20) % 24 }
+            val clima = com.rutaalacima.app.domain.model.Bienestar.leer(resp["bien#$f"]).clima
+            val climaN = clima?.let { k -> ctx.resources.getIdentifier("bi_clima_$k", "string", ctx.packageName).takeIf { it != 0 }?.let { ctx.getString(it) } }.orEmpty()
+            val n = checks[f] ?: 0; val en = ag?.energia ?: 0; val int = ag?.intencion.orEmpty().trim()
+            if (int.isEmpty() && tops.isEmpty() && acts.isEmpty() && n == 0 && en == 0 && climaN.isEmpty()) return@forEach
+            out[f] = buildJsonObject {
+                put("i", int)
+                put("top", JsonArray(tops.map { t -> buildJsonObject { put("t", t.t); put("h", t.hecho) } }))
+                put("act", JsonArray(acts.map { (h, t) -> JsonArray(listOf(JsonPrimitive("%02d:00".format(java.util.Locale.ROOT, h)), JsonPrimitive(t.trim()), JsonPrimitive(resp["dia#$f#$h#hecho"] == "1"))) }))
+                put("hab", buildJsonObject { put("n", n); put("de", total) })
+                put("en", en); put("cl", climaN); put("cc", clima?.let { colores[it] }.orEmpty())
+            }
+        }
+        return out
+    }
+
     fun guardar(fecha: String, victorias: String, aprendizaje: String, gratitud: String) = viewModelScope.launch {
         val f = runCatching { LocalDate.parse(fecha) }.getOrNull() ?: return@launch
         c.agenda.guardar(c.agenda.dia(f).copy(victorias = victorias, aprendizaje = aprendizaje, gratitud = gratitud))
@@ -166,7 +201,7 @@ private val PORTADA = setOf("d", "ti", "su", "tapa", "ct", "fr", "ca", "fi", "ma
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
-fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () -> Unit, albumDe: String = "") {
+fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () -> Unit, albumDe: String = "", dia: String = "") {
     val vm = rutaViewModel { CuadernoViewModel(it) }
     val album = rutaViewModel { AlbumViewModel(it) }
     val privados by album.recuerdos.collectAsStateWithLifecycle()
@@ -193,19 +228,20 @@ fun CuadernoScreen(onBack: () -> Unit, onArmar: (String) -> Unit, onBrujula: () 
     val armar by rememberUpdatedState(onArmar)
     val brujula by rememberUpdatedState(onBrujula)
     val nombres = Mandala.CAMPAMENTOS_FIJOS.map { nombreCodigo(it) }
+    val ctxC = androidx.compose.ui.platform.LocalContext.current
 
     // Se abre cuando la página está lista, y se vuelve a pintar (sin perder la página) cuando cambia un recuerdo
     LaunchedEffect(lista, recuerdos, posts, cfgs) {
         val w = web ?: return@LaunchedEffect
         if (!lista) return@LaunchedEffect
-        val d = vm.datos(recuerdos, nombres, posts.associate { it.id to it.foto })
+        val d = vm.datos(ctxC, recuerdos, nombres, posts.associate { it.id to it.foto })
         if (abierto) w.evaluateJavascript("window.CUADERNO&&CUADERNO.datos($d)", null)
         else {
             val letra = vm.letra(); val tapas = vm.tapas(); val hoja = vm.ajuste("hoja"); val nombreTapa = vm.ajuste("nombre"); val ajustes = vm.ajustes()
             abierto = true
             w.evaluateJavascript("CuadernoSR.app(${buildJsonObject { put("datos", d); put("idioma", idioma); put("noche", noche); put("letra", letra); put("tapas", tapas); put("hoja", hoja); put("nombre", nombreTapa)
                 put("ajustes", JsonObject(ajustes.mapValues { JsonPrimitive(it.value) }))
-                put("album", true); if (albumDe.isNotBlank()) { put("vista", "album"); put(if (AlbumViewModel.esAnio(albumDe)) "anio" else "suelto", albumDe) } }})", null)
+                put("album", true); if (dia.isNotBlank()) put("dia", dia); if (albumDe.isNotBlank()) { put("vista", "album"); put(if (AlbumViewModel.esAnio(albumDe)) "anio" else "suelto", albumDe) } }})", null)
         }
     }
     Box(Modifier.fillMaxSize().background(if (noche) Color(0xFF14191D) else Color(0xFFD3D9D9)).systemBarsPadding().imePadding()) {

@@ -40,6 +40,19 @@
   function datos() {
     const dias = {}, meses = {}, anios = {};
     Store.lista("agenda").forEach(a => { if (a.victorias || a.aprendizaje || a.gratitud) dias[a.fecha] = { v: a.victorias || "", a: a.aprendizaje || "", g: a.gratitud || "" }; });
+    // La agenda de cada día: lo que se anotó en «Tu día» (intención, las 3 cumbres, actividades por hora, hábitos, energía y clima)
+    const fechasAg = new Set([...Store.lista("agenda").map(x => x.fecha), ...Store.lista("checklist").map(x => x.fecha)]);
+    Store.lista("respuesta").forEach(r => { const m = /^(?:dia#(\d{4}-\d\d-\d\d)#top|bien#(\d{4}-\d\d-\d\d))$/.exec(r.clave || ""); if (m) fechasAg.add(m[1] || m[2]); });
+    const totalHab = habitos().length;
+    fechasAg.forEach(f => {
+      if (!/^\d{4}-\d\d-\d\d$/.test(f || "")) return;
+      const ag = Store.get("agenda", f) || {}, b = bienDia(f), cl = b.clima && CLIMAS[b.clima];
+      const top = topDe(f).filter(x => x?.t).map(x => ({ t: x.t, h: !!x.hecho }));
+      const act = Object.entries(horarioDe(ag)).filter(([, t]) => String(t || "").trim()).sort((x, y) => (Number(x[0]) + 20) % 24 - (Number(y[0]) + 20) % 24)
+        .map(([h, t]) => [`${String(h).padStart(2, "0")}:00`, String(t).trim(), respuesta(`dia#${f}#${h}#hecho`) === "1"]);
+      const x = { i: (ag.intencion || "").trim(), top, act, hab: { n: marcadosDe(f).size, de: totalHab }, en: Number(ag.energia) || 0, cl: cl ? cl.n : "", cc: cl ? cl.c : "" };
+      if (x.i || top.length || act.length || x.hab.n || x.en || x.cl) (dias[f] ||= { v: "", a: "", g: "" }).ag = x;
+    });
     Store.lista("mes").forEach(m => { meses[m.clave] = { logros: m.logros || "", agradecido: m.agradecido || "" }; });
     Store.lista("meta_mes").sort((x, y) => (x.orden || 0) - (y.orden || 0) || x.id - y.id).forEach(m => {
       const k = `${m.anio}-${String(m.mes).padStart(2, "0")}`; ((meses[k] ||= {}).metas ||= []).push({ t: m.texto, p: avanceMetaMes(m), m: m.metaAnualId ?? null, d: numeros(m.dias) });
@@ -114,6 +127,7 @@ alAcomodar: async (id, o, a) => { await Album.acomodar(a, id, o); libro?.datos(d
     }; }
   for (const k of ["ruta.d", "hoy.d"]) {
     const base = DET[k]; if (!base) continue;
-    DET[k] = arg => { const h = base(arg); return arg > iso(hoyFecha()) ? h : h.replace("</nav>", `<button type="button" class="chip" data-acc="cuaderno" data-arg="${esc(arg)}">${ic("cuaderno")}Cuaderno</button></nav>`); };
+    // «Ver mi agenda»: el primero de la fila; abre el cuaderno en la agenda de ese día (lo anotado aquí, escrito en el papel)
+    DET[k] = arg => { const h = base(arg); return arg > iso(hoyFecha()) ? h : h.replace(/(<nav[^>]*>)/, `$1<button type="button" class="chip" data-acc="cuaderno" data-arg="${esc(arg)}">${ic("cuaderno")}Ver mi agenda</button>`); };
   }
 })();

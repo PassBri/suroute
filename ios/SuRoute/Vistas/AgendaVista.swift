@@ -30,6 +30,7 @@ struct AgendaVista: View {
     @AppStorage("hora24") private var h24 = false
     @State private var aviso: String?
     @State private var pdf: URL?
+    @State private var verAgenda = false
 
     var body: some View {
         let _ = a.version
@@ -43,6 +44,13 @@ struct AgendaVista: View {
                 Semana(fecha: $fecha)
             }
             .listRowBackground(Color.clear).listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+
+            // «Ver mi agenda»: lo anotado aquí, escrito en el papel de Mi cuaderno (igual que la web y Android)
+            if fecha <= Date() {
+                Section {
+                    Button { verAgenda = true } label: { Label(L("cuaderno_veragenda"), systemImage: "book.closed") }
+                }
+            }
 
             // La jornada del senderista: las 7 fases del día en tres momentos (sale de lo que ya se escribe; igual que la web y Android)
             Section {
@@ -160,6 +168,7 @@ struct AgendaVista: View {
             }
         }
         .sheet(item: $pdf) { HojaCompartir(url: $0) }
+        .fullScreenCover(isPresented: $verAgenda) { NavigationStack { MiCuadernoVista(dia: Fecha.iso(fecha)) } }
         .overlay(alignment: .bottom) {
             if let aviso {
                 Text(aviso).font(.subheadline).padding(.horizontal, 16).padding(.vertical, 10)

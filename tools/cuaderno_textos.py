@@ -6,6 +6,16 @@ import html, json, os, re
 RAIZ = os.path.join(os.path.dirname(__file__), "..", "app", "src", "main")
 ID = ["es", "en", "pt", "fr", "de", "it", "zh", "ja", "ko", "ar", "hi", "ru"]
 T = """
+agenda|Agenda|Planner|Agenda|Agenda|Tagesplan|Agenda|日程|手帳|일정|الأجندة|दिनचर्या|Ежедневник
+intencion|Intención del día|Intention for the day|Intenção do dia|Intention du jour|Absicht des Tages|Intenzione del giorno|今日的意图|今日の意図|오늘의 의도|نية اليوم|आज का इरादा|Намерение дня
+cumbresdia|Las 3 cumbres del día|The day's 3 summits|Os 3 cumes do dia|Les 3 sommets du jour|Die 3 Gipfel des Tages|Le 3 cime del giorno|当天的 3 座山峰|その日の3つの頂|그날의 3개 봉우리|قمم اليوم الثلاث|दिन के 3 शिखर|3 вершины дня
+actividades|Actividades|Activities|Atividades|Activités|Aktivitäten|Attività|活动|予定|활동|الأنشطة|गतिविधियाँ|Дела
+habitos|Hábitos|Habits|Hábitos|Habitudes|Gewohnheiten|Abitudini|习惯|習慣|습관|العادات|आदतें|Привычки
+energia|Energía|Energy|Energia|Énergie|Energie|Energia|精力|エネルギー|에너지|الطاقة|ऊर्जा|Энергия
+clima|Clima interior|Inner weather|Clima interior|Météo intérieure|Inneres Wetter|Clima interiore|内心天气|心の天気|마음 날씨|الطقس الداخلي|अंदर का मौसम|Внутренняя погода
+masact|+{n} más en «Tu día»|+{n} more in "Your day"|+{n} a mais em «Seu dia»|+{n} de plus dans « Ta journée »|+{n} weitere in „Dein Tag“|+{n} in più in «La tua giornata»|「你的一天」中还有 {n} 项|「あなたの一日」にあと{n}件|‘나의 하루’에 {n}개 더|+{n} أخرى في «يومك»|«आपका दिन» में {n} और|ещё {n} в «Вашем дне»
+nde|{n} de {m}|{n} of {m}|{n} de {m}|{n} sur {m}|{n} von {m}|{n} su {m}|{n} / {m}|{n} / {m}|{n} / {m}|{n} من {m}|{m} में से {n}|{n} из {m}
+veragenda|Ver mi agenda en el cuaderno|See my planner in the notebook|Ver minha agenda no caderno|Voir mon agenda dans le carnet|Meinen Tagesplan im Notizbuch ansehen|Vedi la mia agenda nel quaderno|在笔记本中查看我的日程|ノートで手帳を見る|노트에서 내 일정 보기|عرض أجندتي في الدفتر|डायरी में मेरी दिनचर्या देखें|Мой ежедневник в тетради
 titulo|Mi cuaderno|My notebook|Meu caderno|Mon carnet|Mein Notizbuch|Il mio quaderno|我的笔记本|わたしのノート|나의 노트|دفتري|मेरी डायरी|Моя тетрадь
 dia|Día|Day|Dia|Jour|Tag|Giorno|日|日|일|يوم|दिन|День
 mes|Mes|Month|Mês|Mois|Monat|Mese|月|月|월|شهر|महीना|Месяц
@@ -164,7 +174,7 @@ with open(f"{RAIZ}/assets/cuaderno/textos.js", "w", encoding="utf-8") as o:
 for i, idi in enumerate(ID):
     p = f"{RAIZ}/res/values{'' if idi == 'es' else '-' + idi}/strings.xml"; s = open(p, encoding="utf-8").read()
     for f in filas:
-        if f[0] not in ("titulo", "sub", "editalb", "editalbd", "hito", "hitod", "hitov"): continue
+        if f[0] not in ("titulo", "sub", "editalb", "editalbd", "hito", "hitod", "hitov", "veragenda"): continue
         k = "cuaderno_" + f[0]; v = f[i + 1].replace("'", "\\'")
         s = re.sub(rf'\n    <string name="{k}">.*?</string>', "", s); s = s.replace("</resources>", f'    <string name="{k}">{v}</string>\n</resources>')
     open(p, "w", encoding="utf-8").write(s)

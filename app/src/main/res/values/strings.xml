@@ -4927,6 +4927,7 @@
     <string name="rc_franja_ayuda">Cada barra es un mes: su largo es lo que gastaste y sus colores, en qué. Toca un mes para abrirlo.</string>
     <string name="rc_otras">Otras</string>
     <string name="rc_sin_gastos">sin gastos</string>
+    <string name="cuaderno_veragenda">Ver mi agenda en el cuaderno</string>
     <string name="cuaderno_titulo">Mi cuaderno</string>
     <string name="cuaderno_editalb">Abrir y editar mi álbum</string>
     <string name="cuaderno_editalbd">En el libro escribes, cambias la portada, las fotos, la letra y el diseño.</string>

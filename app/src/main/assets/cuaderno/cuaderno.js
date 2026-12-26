@@ -170,7 +170,7 @@
       conMedidas();
       REC = {}; D.recuerdos.forEach(function (r) { if (r.f) (REC[r.f] = REC[r.f] || []).push(r); });
       var hoy = hoyC(), fs = {}, k, deEste = function (f) { return !SU && f.slice(0, 4) === anioC; }; if (hoy === D.hoy) fs[hoy] = 1; for (k in extra) fs[k] = 1;
-      for (k in D.dias) if (escrito(k)) fs[k] = 1; for (k in REC) fs[k] = 1;
+      for (k in D.dias) if (escrito(k) || tieneAg(k)) fs[k] = 1; for (k in REC) fs[k] = 1;
       var dias = Object.keys(fs).filter(function (f) { return f <= hoy && deEste(f); }).sort(); if (!dias.length) dias = [hoy];
       var ms = [], m, M1 = +hoy.slice(5, 7);
       for (m = 1; m <= M1; m++) ms.push(anioC + "-" + dos(m));
@@ -179,7 +179,12 @@
       var alb = [{ t: "guarda" }]; for (k = 0; k < fotos.length; k += 2) alb.push({ t: "album", x: fotos.slice(k, k + 2) }); if (!fotos.length) alb.push({ t: "sinfotos" });
       var x = AL[anioC]; if (conAlbum() && !(x && x.ps && !x.ps.length)) alb = [alb[0]].concat(x && x.ps ? x.ps.map(function (_, i) { return { t: "hoja", n: i, k: anioC + "-a" + i }; }).concat(!SU && (op.alFoto || op.alCrear) ? [{ t: "mas", k: anioC + "-mas" }] : []) : [{ t: "espera" }]);
       var par = function (t) { return function (l, c) { l.push({ t: t + 1, k: c }, { t: t + 2, k: c }); return l; }; };
-      var pd = dias.map(function (f) { return { t: "dia", k: f }; }); if (!una && pd.length % 2) pd.unshift({ t: "portada" });   // así la página de hoy queda a la derecha
+      /* La agenda de cada día (lo que se anotó en «Tu día») va antes de su página: en el libro abierto, la agenda a la izquierda
+       * y el día a la derecha. Se arma desde el final para que hoy quede a la derecha; si hace falta, una hoja en blanco. */
+      var pd = []; dias.slice().reverse().forEach(function (f) {
+        if (tieneAg(f)) { if (!una && pd.length % 2) pd.push({ t: "blanca", k: "b" + f }); pd.push({ t: "dia", k: f }, { t: "agd", k: f }); }
+        else pd.push({ t: "dia", k: f });
+      }); pd.reverse(); if (!una && pd.length % 2) pd.unshift({ t: "portada" });   // así la página de hoy queda a la derecha
       var an = delAnio(), cu = [{ t: "cumbre1" }]; for (k = 0; k === 0 || k < an.length; k += 7) cu.push({ t: "cumbre2", x: an.slice(k, k + 7), n: k }); cu.push({ t: "cumbre3" }, { t: "cumbre4" }); cu.forEach(function (p, i) { p.k = anioC + "-c" + i; });
       return { cumbre: cu, dia: pd, mes: ms.reduce(par("mes"), []), anio: as.reduce(par("anio"), []), album: alb };
     }
@@ -194,6 +199,8 @@
     function sube(l) { return l.length ? '<small class="sube" dir="auto">' + PICO + "<span>" + esc(l.join(" · ")) + "</span></small>" : ""; }
     function barra(v) { return '<i style="--p:' + v + '%"></i>'; }
     function escrito(f) { var d = D.dias[f]; return !!(d && (d.v || d.a || d.g)); }
+    /** Si ese día tiene agenda: intención, cumbres, actividades, hábitos, energía o clima anotados en «Tu día». */
+    function tieneAg(f) { var a = D.dias[f] && D.dias[f].ag; return !!(a && (a.i || (a.top && a.top.length) || (a.act && a.act.length) || (a.hab && a.hab.n) || a.en || a.cl)); }
     function mano(t, l, cls) { return '<p dir="auto" class="mano ' + (cls || "") + '" style="--l:' + l + '">' + esc(String(t).trim()) + "</p>"; }
     var imprimiendo = false;
     function renglones(s) { return '<div class="rayas">' + s.map(function (q) { return (q[0] ? "<h4>" + esc(q[0]) + "</h4>" : "") + mano(q[1], 999); }).join("") + "</div>"; }
@@ -246,11 +253,29 @@
         h += '<div class="rayas">' + (s.length ? s.map(function (q, i) { return (q[0] ? "<h4>" + esc(q[0]) + "</h4>" : "") + mano(q[1], pide[i], nuevo === f ? "tinta" : ""); }).join("") : '<button type="button" dir="auto" class="lapiz" data-escribir="' + f + '">' + esc(tx(f === D.hoy ? "paso" : "pasoantes")) + "</button>") + "</div>";
         return h + '<div class="pg-pie"><span><button type="button" data-escribir="' + f + '">' + I.pluma + esc(tx("escribir")) + "</button>" + (op.alFoto ? '<button type="button" data-nueva="' + f + '">' + I.foto + esc(tx("foto")) + "</button>" : "") + "</span></div>";
       },
+      /* La agenda del día: lo que se anotó en «Tu día», escrito en el papel. Solo se lee; se cambia en «Tu día». */
+      agd: function (p) {
+        var f = p.k, d = deIso(f), a = (D.dias[f] || {}).ag || {}, h = '<div class="dia-c"><b>' + d.getDate() + "</b><span>" + esc(may(fmt(d, { weekday: "long" }))) + "<small>" + esc(tx("agenda")) + " · " + esc(fmt(d, { month: "long", year: "numeric" })) + "</small></span></div>", cab = 12;
+        var top = (a.top || []).filter(function (q) { return q && q.t; }).slice(0, 3), act = (a.act || []).filter(function (q) { return q && q[1]; });
+        h += '<div class="ag">';
+        if (a.i) { var li = a.i.length > LETRAS[letraDe(p)] ? 2 : 1; h += "<h4>" + esc(tx("intencion")) + "</h4>" + mano(a.i, li); cab -= li + 1; }
+        if (top.length) { h += "<h4>" + esc(tx("cumbresdia")) + '</h4><ol class="ag-top">' + top.map(function (q, i) { return '<li class="' + (q.h ? "si" : "") + '"><i>' + (q.h ? "✓" : i + 1) + '</i><span dir="auto">' + esc(q.t) + "</span></li>"; }).join("") + "</ol>"; cab -= top.length + 1; }
+        if (act.length) {
+          var lib = cab - 1, caben = imprimiendo || act.length <= lib ? act.length : Math.max(2, lib - 1), mas = act.length - caben;
+          h += "<h4>" + esc(tx("actividades")) + '</h4><ul class="ag-act">' + act.slice(0, caben).map(function (q) { return '<li class="' + (q[2] ? "si" : "") + '"><time>' + esc(q[0]) + '</time><span dir="auto">' + esc(q[1]) + "</span>" + (q[2] ? "<i>✓</i>" : "") + "</li>"; }).join("") + (mas > 0 ? '<li class="ag-mas">' + esc(tx("masact").replace("{n}", mas)) + "</li>" : "") + "</ul>";
+        }
+        var pie = [];
+        if (a.hab && a.hab.de) pie.push("<span><b>" + esc(tx("habitos")) + "</b>" + esc(tx("nde").replace("{n}", a.hab.n || 0).replace("{m}", a.hab.de)) + barra(Math.round((a.hab.n || 0) / a.hab.de * 100)) + "</span>");
+        if (a.en) pie.push("<span><b>" + esc(tx("energia")) + '</b><em class="ag-en" aria-label="' + a.en + ' / 5">' + [1, 2, 3, 4, 5].map(function (n) { return n <= a.en ? "●" : "○"; }).join("") + "</em></span>");
+        if (a.cl) pie.push("<span><b>" + esc(tx("clima")) + '</b><i class="ag-cl" style="background:' + esc(a.cc || "#7A8896") + '"></i>' + esc(a.cl) + "</span>");
+        return h + "</div>" + (pie.length ? '<div class="ag-pie">' + pie.join("") + "</div>" : "");
+      },
+      blanca: function () { return '<div class="rayas"></div>'; },
       mes1: function (p) {
         var a = +p.k.slice(0, 4), m = +p.k.slice(5), n = new Date(a, m, 0).getDate(), ini = (new Date(a, m - 1, 1).getDay() + 6) % 7, h = "", i;
         for (i = 0; i < 7; i++) h += "<span>" + esc(fmt(new Date(2024, 0, 1 + i), { weekday: "narrow" })) + "</span>";
         for (i = 0; i < ini; i++) h += "<em></em>";
-        for (i = 1; i <= n; i++) { var f = p.k + "-" + dos(i), e = escrito(f), r = REC[f]; h += f > D.hoy ? "<em>" + i + "</em>" : '<button type="button" data-dia="' + f + '" class="' + (e || r ? "" : "v") + (r ? " f" : "") + '" style="' + (e || r || f === D.hoy ? "" : "text-decoration:none;color:#75665A") + '" aria-label="' + esc(fmt(deIso(f), { day: "numeric", month: "long" })) + (e || r ? ", " + esc(tx("escrito")) : "") + '">' + i + "</button>"; }
+        for (i = 1; i <= n; i++) { var f = p.k + "-" + dos(i), e = escrito(f) || tieneAg(f), r = REC[f]; h += f > D.hoy ? "<em>" + i + "</em>" : '<button type="button" data-dia="' + f + '" class="' + (e || r ? "" : "v") + (r ? " f" : "") + '" style="' + (e || r || f === D.hoy ? "" : "text-decoration:none;color:#75665A") + '" aria-label="' + esc(fmt(deIso(f), { day: "numeric", month: "long" })) + (e || r ? ", " + esc(tx("escrito")) : "") + '">' + i + "</button>"; }
         var ft = []; D.recuerdos.forEach(function (r) { if ((r.f || "").slice(0, 7) === p.k && r.fotos && r.fotos[0]) ft.push(r); }); ft = ft.slice(0, 3);
         return "<h2>" + esc(may(fmt(new Date(a, m - 1, 1), { month: "long" }))) + " <small>" + a + '</small></h2><div class="cal">' + h + "</div>" + (ft.length && ini + n <= 35 && !(NO["mes1:" + p.k] || "").trim() ? '<div class="fts">' + ft.map(function (r) { return foto(r, r.fotos[0], 24, 20); }).join("") + "</div>" : "");
       },
@@ -747,7 +772,7 @@
   /* En las apps: la página index.html abre el cuaderno y habla con Kotlin o Swift por mensajes. */
   function app(d) {
     var avisar = function (o) { var s = JSON.stringify(o); if (raiz.SuRouteApp) raiz.SuRouteApp.mensaje(s); else if (raiz.webkit && webkit.messageHandlers && webkit.messageHandlers.suroute) webkit.messageHandlers.suroute.postMessage(s); }, espera = {};
-    raiz.CUADERNO = abrir({ suelto: d.suelto, ajustes: d.ajustes, alAjuste: function (k, v) { avisar({ que: "ajuste", k: k, v: v }); }, alMes: function (f, o) { avisar({ que: "mes", f: f, o: o }); }, alAnio: function (f, o) { avisar({ que: "anio", f: f, o: o }); }, hoja: d.hoja, nombre: d.nombre, alHoja: function (v) { avisar({ que: "hoja", v: v }); }, alNombre: function (v) { avisar({ que: "nombre", v: v }); }, alCambiar: function (id, o, a) { avisar({ que: "cambiar", id: id, t: o.t, n: o.n, f: o.f, a: a }); }, alSacar: function (k, v, a) { avisar({ que: "sacar", k: k, v: v, a: a }); }, alCrear: function (f, o) { avisar({ que: "crear", f: f, t: o.t, n: o.n }); }, datos: d.datos, idioma: d.idioma, noche: d.noche, letra: d.letra, alLetra: function (k) { avisar({ que: "letra", v: k }); }, tapas: d.tapas, alTapa: function (v) { avisar({ que: "tapas", v: v }); }, foto: function (r) { return /^https?:/.test(r) ? r : new Promise(function (ok) { espera[r] = ok; avisar({ que: "foto", r: r }); }); },
+    raiz.CUADERNO = abrir({ suelto: d.suelto, ajustes: d.ajustes, alAjuste: function (k, v) { avisar({ que: "ajuste", k: k, v: v }); }, alMes: function (f, o) { avisar({ que: "mes", f: f, o: o }); }, alAnio: function (f, o) { avisar({ que: "anio", f: f, o: o }); }, hoja: d.hoja, nombre: d.nombre, alHoja: function (v) { avisar({ que: "hoja", v: v }); }, alNombre: function (v) { avisar({ que: "nombre", v: v }); }, alCambiar: function (id, o, a) { avisar({ que: "cambiar", id: id, t: o.t, n: o.n, f: o.f, a: a }); }, alSacar: function (k, v, a) { avisar({ que: "sacar", k: k, v: v, a: a }); }, alCrear: function (f, o) { avisar({ que: "crear", f: f, t: o.t, n: o.n }); }, datos: d.datos, dia: d.dia, idioma: d.idioma, noche: d.noche, letra: d.letra, alLetra: function (k) { avisar({ que: "letra", v: k }); }, tapas: d.tapas, alTapa: function (v) { avisar({ que: "tapas", v: v }); }, foto: function (r) { return /^https?:/.test(r) ? r : new Promise(function (ok) { espera[r] = ok; avisar({ que: "foto", r: r }); }); },
       alGuardar: function (f, o) { avisar({ que: "guardar", f: f, v: o.v, a: o.a, g: o.g }); }, alFoto: function (f) { avisar({ que: "nueva", f: f }); }, alImprimir: function (h, n) { avisar({ que: "imprimir", h: h, n: n }); }, alPortada: function (a, o) { avisar({ que: "portada", f: a, o: o }); }, alInforme: function (a, r) { avisar({ que: "informe", f: a, r: r ? "1" : "" }); }, alBrujula: function (a) { avisar({ que: "brujula", f: a ? String(a) : "" }); }, alAcomodar: function (id, o, a) { avisar({ que: "acomodar", id: id, o: o, f: a }); }, alDatos: function (id) { avisar({ que: "datos", id: id }); }, alRevista: function (a) { avisar({ que: "revista", f: a }); }, alEditar: function (id, f, k, a) { avisar({ que: "editar", id: id, f: f, k: k, a: a }); }, alAlbum: function (a) { avisar({ que: "album", f: a }); }, vista: d.vista, anio: d.anio, album: d.album ? function (a) { return new Promise(function (ok) { var k = "alb:" + a, ya = espera[k]; espera[k] = ya ? function (x) { ya(x); ok(x); } : ok; avisar({ que: "albumDatos", f: a }); }); } : null, alCerrar: function () { avisar({ que: "cerrar" }); } });
     raiz.CUADERNO.albumDatos = function (a, x) { if (espera["alb:" + a]) { espera["alb:" + a](x); delete espera["alb:" + a]; } };
     raiz.CUADERNO.foto = function (r, u) { if (espera[r]) { espera[r](u); delete espera[r]; } };

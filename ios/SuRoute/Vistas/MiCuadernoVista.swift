@@ -19,7 +19,9 @@ struct MiCuadernoVista: View {
     private struct Recorte: Identifiable { let r: Recuerdo, k: Int, alc: String; var id: String { "\(r.id)-\(k)" } }
     /// «Hojear» el Álbum de un año abre el cuaderno directo en su Álbum
     let albumDe: String
-    init(albumDe: String = "") { self.albumDe = albumDe }
+    /// «Ver mi agenda» desde «Tu día» abre el cuaderno en ese día
+    let dia: String
+    init(albumDe: String = "", dia: String = "") { self.albumDe = albumDe; self.dia = dia }
     /// Un recuerdo o una publicación propia, para cambiar sus páginas o sus fotos desde el libro
     private func fuente(_ alc: String, _ id: String) -> Recuerdo? {
         if id.hasPrefix("post:") { return posts.first { "post:\($0.id)" == id }.map { Album.recuerdoPost(a, alc, $0) } }
@@ -32,7 +34,7 @@ struct MiCuadernoVista: View {
         let _ = a.version
         ZStack {
             (esquema == .dark ? Color(red: 0.078, green: 0.098, blue: 0.114) : Color(red: 0.827, green: 0.851, blue: 0.851)).ignoresSafeArea()
-            MiCuadernoWeb(datos: MiCuaderno.datos(a, posts: posts), noche: esquema == .dark, letra: a.respuesta("cuaderno#letra"), tapas: a.respuesta("cuaderno#tapas"), hoja: a.respuesta("cuaderno#hoja"), nombre: a.respuesta("cuaderno#nombre"), albumDe: albumDe, ajustes: MiCuaderno.ajustes(a),
+            MiCuadernoWeb(datos: MiCuaderno.datos(a, posts: posts), noche: esquema == .dark, letra: a.respuesta("cuaderno#letra"), tapas: a.respuesta("cuaderno#tapas"), hoja: a.respuesta("cuaderno#hoja"), nombre: a.respuesta("cuaderno#nombre"), albumDe: albumDe, dia: dia, ajustes: MiCuaderno.ajustes(a),
                          album: { await Album.datos(a, $0, posts: posts, nombre: Perfil(a).nombre) }) { o in
                 func s(_ k: String) -> String { o[k] as? String ?? "" }
                 switch s("que") {
@@ -114,11 +116,40 @@ struct MiCuadernoVista: View {
 
 @MainActor
 enum MiCuaderno {
+    /// La agenda de cada día: intención, las 3 cumbres, actividades por hora, hábitos, energía y clima.
+    static func agendaDeCadaDia(_ a: Almacen) -> [String: [String: Any]] {
+        var fechas = Set((a.docs["agenda"] ?? [:]).keys).union((a.docs["checklist"] ?? [:]).keys)
+        for k in (a.docs["respuesta"] ?? [:]).keys {
+            if k.hasPrefix("bien#") { fechas.insert(String(k.dropFirst(5))) }
+            else if k.hasPrefix("dia#") && k.hasSuffix("#top") { fechas.insert(String(k.dropFirst(4).dropLast(4))) }
+        }
+        let total = Habitos.lista(a).count
+        let colores = ["sol": "#E8A317", "tormenta": "#E0662A", "niebla": "#7A8896", "valle": "#3E8A5A"]
+        var out: [String: [String: Any]] = [:]
+        for f in fechas where f.range(of: #"^\d{4}-\d{2}-\d{2}$"#, options: .regularExpression) != nil {
+            let ag = Plan.agenda(a, f)
+            let tops: [[String: Any]] = Plan.tops(a, f).filter { !$0.t.trimmingCharacters(in: .whitespaces).isEmpty }.prefix(3).map { ["t": $0.t, "h": $0.hecho] }
+            let horas = Plan.horario(a, f).filter { !$0.value.trimmingCharacters(in: .whitespaces).isEmpty }.sorted { ($0.key + 20) % 24 < ($1.key + 20) % 24 }
+            let acts: [[Any]] = horas.map { [String(format: "%02d:00", $0.key), $0.value.trimmingCharacters(in: .whitespaces), Plan.hecha(a, f, $0.key)] }
+            let clima = Bienestar.leer(a, f).clima ?? ""
+            let n = Habitos.marcados(a, f).count, en = ag.i("energia") ?? 0, int = ag.t("intencion").trimmingCharacters(in: .whitespaces)
+            if int.isEmpty && tops.isEmpty && acts.isEmpty && n == 0 && en == 0 && clima.isEmpty { continue }
+            out[f] = ["i": int, "top": tops, "act": acts, "hab": ["n": n, "de": total], "en": en,
+                      "cl": clima.isEmpty ? "" : L("bi_clima_\(clima)"), "cc": colores[clima] ?? ""]
+        }
+        return out
+    }
+
     /// Los datos del cuaderno, con las mismas claves de la web
     static func datos(_ a: Almacen, posts: [Post]) -> [String: Any] {
         var dias: [String: Any] = [:], meses: [String: [String: Any]] = [:], anios: [String: Any] = [:]
         for d in a.lista("agenda") where !(d.t("victorias") + d.t("aprendizaje") + d.t("gratitud")).isEmpty {
             dias[d.t("fecha")] = ["v": d.t("victorias"), "a": d.t("aprendizaje"), "g": d.t("gratitud")]
+        }
+        // La agenda de cada día (igual que la web y Android): lo anotado en «Tu día»
+        for (f, ag) in agendaDeCadaDia(a) {
+            var x = dias[f] as? [String: Any] ?? ["v": "", "a": "", "g": ""]
+            x["ag"] = ag; dias[f] = x
         }
         for m in a.lista("mes") { meses[m.t("clave")] = ["logros": m.t("logros"), "agradecido": m.t("agradecido")] }
         let metas = (a.docs["meta_mes"] ?? [:]).map { MetaMes(d: $0.value, clave: $0.key) }.sorted { ($0.orden, $0.clave) < ($1.orden, $1.clave) }
@@ -238,6 +269,7 @@ private struct MiCuadernoWeb: UIViewRepresentable {
     let hoja: String
     let nombre: String
     let albumDe: String
+    let dia: String
     let ajustes: [String: String]
     let album: (String) async -> String
     let alMensaje: ([String: Any]) -> Void
@@ -274,6 +306,7 @@ private struct MiCuadernoWeb: UIViewRepresentable {
             firma = firmaDe(padre.datos)
             var d: [String: Any] = ["album": true, "datos": padre.datos, "idioma": Locale.current.language.languageCode?.identifier ?? "es", "noche": padre.noche, "letra": padre.letra, "tapas": padre.tapas, "hoja": padre.hoja, "nombre": padre.nombre]
             d["ajustes"] = padre.ajustes
+            if !padre.dia.isEmpty { d["dia"] = padre.dia }
             if !padre.albumDe.isEmpty { d["vista"] = "album"; d[Album.esAnio(padre.albumDe) ? "anio" : "suelto"] = padre.albumDe }
             w.callAsyncJavaScript("CuadernoSR.app(d)", arguments: ["d": d], in: nil, in: .page, completionHandler: nil)
         }

@@ -14,6 +14,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.platform.LocalContext
@@ -50,6 +51,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material3.CircularProgressIndicator
@@ -389,6 +391,8 @@ fun DayPlannerTab(vm: AgendaViewModel, bottom: Dp) {
             item { Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { com.rutaalacima.app.ui.components.CargandoMarca() } }
             return@LazyColumn
         }
+        // «Ver mi agenda»: lo anotado aquí, escrito en el papel de Mi cuaderno (igual que la web y el iPhone)
+        if (!f.isAfter(LocalDate.now())) item(key = "ver-agenda") { VerMiAgenda(f) }
         // La jornada del senderista: las 7 fases del día en tres momentos (sale de lo que ya se escribe; igual que la web)
         item(key = "jornada") {
             val tops = vm.tops(f, r); val topsM = vm.tops(f.plusDays(1), r)
@@ -658,5 +662,17 @@ private fun SemanaDias(abierto: LocalDate, onElegir: (LocalDate) -> Unit) {
                 Text(if (esHoy) tuDia else " ", style = MaterialTheme.typography.labelSmall, color = cs.primary, maxLines = 1, modifier = Modifier.padding(top = 2.dp))
             }
         }
+    }
+}
+
+/** Abre Mi cuaderno en la agenda de ese día: la intención, las 3 cumbres, las actividades, los hábitos, la energía y el clima. */
+@Composable
+fun VerMiAgenda(f: LocalDate) {
+    var abierto by remember { mutableStateOf(false) }
+    OutlinedButton(onClick = { abierto = true }, Modifier.padding(horizontal = 16.dp, vertical = 4.dp).heightIn(min = 48.dp)) {
+        Icon(Icons.AutoMirrored.Filled.MenuBook, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.cuaderno_veragenda))
+    }
+    if (abierto) androidx.compose.ui.window.Dialog(onDismissRequest = { abierto = false }, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        com.rutaalacima.app.ui.cuaderno.CuadernoScreen(onBack = { abierto = false }, onArmar = { abierto = false }, onBrujula = { abierto = false }, dia = f.toString())
     }
 }
